@@ -1,0 +1,207 @@
+/**
+ * [INPUT]: 依赖 @tanstack/react-router、../components/ExhibitCard、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [OUTPUT]: 导出 AI 六章断代史时间长廊路由 /{-$locale}/eras
+ * [POS]: apps/web/src/pages 的断代史纵览页，通过 createServerFn 加载最小 DTO，提供粘性年代锚点与各章节代表模型及标本
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { ExhibitCard } from "../components/ExhibitCard";
+import {
+  ArchetypeBadge,
+  LifecycleBadge,
+  OpenWeightsBadge,
+} from "../components/SpecimenBadges";
+import {
+  UI_COPY,
+  formatLifespanStamp,
+  resolveLocale,
+  t,
+} from "../lib/i18n";
+import { getErasPageDataFn } from "../lib/museum-server";
+import { buildRouteHead } from "../lib/seo";
+
+export const Route = createFileRoute("/{-$locale}/eras")({
+  loader: () => getErasPageDataFn(),
+  head: ({ params }) => {
+    const locale = resolveLocale(params.locale);
+    return buildRouteHead({
+      locale,
+      path: "/eras",
+      title:
+        locale === "en"
+          ? "Six-Chapter AI Chronology"
+          : "AI 六章断代史时间长廊",
+      description:
+        locale === "en"
+          ? "Walk through the six chapters of modern AI checkpoints, from early sparks to open-weight reasoning."
+          : "按时间纵览现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑与标本。",
+      ogImagePath: `/og/eras-${locale}.svg`,
+    });
+  },
+  component: ErasChronologyPage,
+});
+
+function ErasChronologyPage() {
+  const { locale } = Route.useParams();
+  const { eras, modelsByEra, exhibitsByEra, modelsBySlug, templatesBySlug } =
+    Route.useLoaderData();
+
+  return (
+    <div>
+      <header style={{ marginBottom: "2.25rem" }}>
+        <h1 className="display-title">
+          {locale === "en"
+            ? "Six-Chapter AI Chronology"
+            : "AI 六章断代史时间长廊"}
+        </h1>
+        <p className="lead-copy">
+          {locale === "en"
+            ? "Every chapter captures the prevailing technical climate, the checkpoints that flared brightest, and the artifacts they left behind."
+            : "每一章记录一段技术气候的转向、那一季最耀眼的模型烟花，以及它们留在同一批测试题上的亲笔标本。"}
+        </p>
+      </header>
+
+      <div className="era-layout">
+        <aside className="era-rail" aria-label="Era anchors">
+          {eras.map((era) => (
+            <a key={era.slug} href={`#${era.slug}`}>
+              <div className="mono-stamp">
+                {String(era.order).padStart(2, "0")} · {era.period}
+              </div>
+              <div style={{ marginTop: "0.15rem", color: "var(--ink)" }}>
+                {t(era.title, locale)}
+              </div>
+            </a>
+          ))}
+        </aside>
+
+        <div>
+          {eras.map((era) => {
+            const models = modelsByEra[era.slug] ?? [];
+            const eraExhibits = exhibitsByEra[era.slug] ?? [];
+
+            return (
+              <section key={era.slug} id={era.slug} className="era-chapter">
+                <div className="mono-stamp">
+                  {String(era.order).padStart(2, "0")} · {era.period}
+                </div>
+                <h2
+                  className="section-title"
+                  style={{ fontSize: "2rem", marginTop: "0.25rem" }}
+                >
+                  {t(era.title, locale)}
+                </h2>
+                <p
+                  style={{
+                    margin: "0.35rem 0 0",
+                    fontFamily: "var(--font-serif)",
+                    fontSize: "1.12rem",
+                    color: "var(--accent)",
+                  }}
+                >
+                  {t(era.subtitle, locale)}
+                </p>
+                <p className="lead-copy">{t(era.summary, locale)}</p>
+                <p
+                  style={{
+                    marginTop: "0.85rem",
+                    fontSize: "0.88rem",
+                    color: "var(--ink-muted)",
+                  }}
+                >
+                  {locale === "en" ? "Defining shift: " : "时代拐点："}
+                  <span style={{ color: "var(--ink)" }}>
+                    {t(era.definingShift, locale)}
+                  </span>
+                </p>
+
+                {models.length > 0 ? (
+                  <div className="grid-2" style={{ marginTop: "1.4rem" }}>
+                    {models.map((model) => (
+                      <Link
+                        key={model.slug}
+                        to="/{-$locale}/models/$modelSlug"
+                        params={{ locale, modelSlug: model.slug }}
+                        className="plate-card"
+                      >
+                        <div className="plate-card__body">
+                          <div className="badge-row">
+                            <LifecycleBadge
+                              status={model.status}
+                              locale={locale}
+                            />
+                            <ArchetypeBadge
+                              archetype={model.archetype}
+                              locale={locale}
+                            />
+                            <OpenWeightsBadge
+                              openWeights={model.openWeights}
+                              locale={locale}
+                            />
+                          </div>
+                          <h3 className="plate-title">{model.name}</h3>
+                          <span className="mono-stamp">
+                            {model.provider.name} ·{" "}
+                            {formatLifespanStamp(
+                              model.releasedAt,
+                              model.retiredAt,
+                              locale,
+                            )}
+                          </span>
+                          <p
+                            style={{
+                              margin: 0,
+                              fontSize: "0.86rem",
+                              color: "var(--ink-muted)",
+                            }}
+                          >
+                            {t(model.curatorEpitaph, locale)}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+
+                {eraExhibits.length > 0 ? (
+                  <div style={{ marginTop: "1.5rem" }}>
+                    <div
+                      className="mono-stamp"
+                      style={{ marginBottom: "0.75rem" }}
+                    >
+                      {locale === "en"
+                        ? "Representative specimens from this chapter"
+                        : "本断代代表展品"}
+                    </div>
+                    <div className="grid-2">
+                      {eraExhibits.map((exhibit) => (
+                        <ExhibitCard
+                          key={exhibit.id}
+                          exhibit={exhibit}
+                          locale={locale}
+                          model={modelsBySlug[exhibit.modelSlug]}
+                          template={templatesBySlug[exhibit.templateSlug]}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </section>
+            );
+          })}
+        </div>
+      </div>
+
+      <div style={{ marginTop: "1rem" }}>
+        <Link
+          to="/{-$locale}/compare"
+          params={{ locale }}
+          className="action-btn"
+        >
+          {t(UI_COPY.home.openCompare, locale)}
+        </Link>
+      </div>
+    </div>
+  );
+}

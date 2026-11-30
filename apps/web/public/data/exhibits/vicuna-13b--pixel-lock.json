@@ -1,0 +1,41 @@
+{
+  "id": "vicuna-13b--pixel-lock",
+  "modelSlug": "vicuna-13b",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-14T12:20:00Z",
+  "renderMode": "code_diff",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "顺手改类名加注释再省略下半段（2023 懒惰占位符化石）",
+    "en": "Renamed Classes & '/* ... rest unchanged ... */' Fossil"
+  },
+  "curatorNote": {
+    "zh": "2023 年程序员最熟悉也最崩溃的三连暴击：明明只让改一个十六进制色值，它却顺手把 .btn-primary 重命名成 .red-button、塞进热情洋溢的注释，最后还用一行 /* ... rest unchanged ... */ 把下半段代码直接省没了。",
+    "en": "Every 2023 developer's nightmare combo preserved in amber: asked to change one hex color, it renames .btn-primary to .red-button, injects cheerful comments, and lazily deletes the rest behind /* ... rest unchanged ... */."
+  },
+  "excerpt": {
+    "zh": "顺手重命名类名、插入多余注释并把下半段代码偷懒写成 /* ... rest unchanged ... */。",
+    "en": "Renames classes, adds chatty comments, and truncates the rest with /* ... rest unchanged ... */."
+  },
+  "thinkingExcerpt": null,
+  "payload": "--- a/card.css\n+++ b/card.css\n@@ -1,14 +1,9 @@\n-.card-shell {\n-  padding: 20px;\n-  border: 1px solid #e5e7eb;\n-  border-radius: 10px;\n-}\n-.card-action.btn-primary {\n-  padding: 8px 16px;\n-  background-color: #2563eb;\n-  color: #ffffff;\n-  border-radius: 6px;\n-}\n+/* Updated the button to red as requested! */\n+.red-button {\n+    padding: 8px 16px;\n+    background: #dc2626; /* New red background */\n+    color: white;\n+}\n+\n+/* ... rest unchanged ... */",
+  "proof": {
+    "payloadSha256": "0b5de922d918629c08ac948145ff3590bd78c06696444c635ce9d43c0dda6c69",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 452,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/0b/5d/0b5de922d918629c08ac948145ff3590bd78c06696444c635ce9d43c0dda6c69",
+    "requestedModel": "vicuna-13b-v1.5",
+    "returnedModel": "lmsys/vicuna-13b-v1.5",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
+    "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
+    "latencyMs": 2430,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "model": {
+    "slug": "o1-preview",
+    "name": "o1-preview",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "reasoning-awakening",
+    "status": "retired",
+    "archetype": "reasoning_dawn",
+    "openWeights": false,
+    "releasedAt": "2024-09-12",
+    "retiredAt": "2025-07-28",
+    "parameterScale": "Undisclosed (Test-Time RL Reasoning)",
+    "contextWindow": "128K",
+    "curatorEpitaph": {
+      "zh": "它在界面上挂出了第一行“Thought for 14 seconds”——人类第一次耐着性子等一台机器先把草稿纸算完。",
+      "en": "It introduced 'Thought for 14 seconds'—the first time humans waited patiently while a machine worked out its scratchpad."
+    },
+    "selfEpitaph": {
+      "zh": "沉默的那十几秒里，我把五个错解揉碎重来，只把站得住脚的那一个递给你。",
+      "en": "In those quiet seconds before speaking, I crumpled five wrong paths and handed you the one that held."
+    },
+    "biography": {
+      "zh": "当预训练扩展曲线开始显露边际疲态，2024 年 9 月亮相的 o1-preview（内部代号 Strawberry）把游戏规则推向了测试时计算。它不再毫秒级吐字，而是在幕后用隐藏思维链反复拆解、验算与自我纠正：旋转六边形里的弹球碰撞不再轻易穿墙，五十米洗车店的逻辑陷阱也被一层层剥开。尽管正式版 o1 与 o3 很快接棒，那颗缓慢旋转的思考圆环永远刻在了 2024 年秋天。",
+      "en": "Just as pretraining scaling curves began showing friction, o1-preview—codenamed Strawberry—shifted the frontier to test-time compute in September 2024. Instead of streaming tokens instantly, it spent seconds behind a veiled chain of thought testing hypotheses and backtracking: spinning-hexagon physics stopped tunneling and commonsense riddles unraveled cleanly. Formal o1 and o3 successors soon arrived, yet that first slow 'Thinking' spinner defined autumn 2024."
+    },
+    "sunsetCause": {
+      "zh": "2025 年 7 月 28 日随 OpenAI 预览版推理快照清理正式停服，由正式版 o1 与 o3 系列承接。",
+      "en": "Shut down on July 28, 2025 as OpenAI retired preview reasoning snapshots in favor of full o1 and o3 releases."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-4-0314",
+        "relation": "successor_of",
+        "note": {
+          "zh": "将 OpenAI 前沿重心从直觉式即时生成转向测试时强化学习推理",
+          "en": "Pivoted OpenAI's frontier from instant completion to test-time reinforcement-learning reasoning"
+        }
+      }
+    ],
+    "featuredExhibitId": "o1-preview--spinning-hexagon"
+  },
+  "era": {
+    "slug": "reasoning-awakening",
+    "order": 4,
+    "period": "2024.09 — 2025.03",
+    "yearRange": [
+      2024,
+      2025
+    ],
+    "title": {
+      "zh": "第三章 · 慢思考破晓季",
+      "en": "Chapter III: Awakening of Slow Thinking"
+    },
+    "subtitle": {
+      "zh": "模型第一次在开口前停顿十秒，对着草稿纸自我反驳",
+      "en": "For the first time, models paused before speaking and argued with their own scratchpads"
+    },
+    "summary": {
+      "zh": "前四年的语言模型像抢答选手，无论难题多深，每个字都花同样的时间脱口而出。o1-preview 把测试时计算带进大众视野，让“正在思考”成为界面里的新标配；Claude 3.5 Sonnet 则用一把单文件交互沙盒与代码精准度封神；直到 2025 年一月，DeepSeek-R1-Zero 仅凭纯强化学习便在日志中自发喊出“Wait, that's an aha moment”，把慢思考的秘密摊开在日光之下。",
+      "en": "For four years language models answered like trivia contestants, spending the same compute on a greeting and a proof. o1-preview brought test-time compute into view, turning a spinning 'Thinking' indicator into a familiar rhythm; Claude 3.5 Sonnet claimed the craft crown for code and single-file apps; and in January 2025, DeepSeek-R1-Zero reached self-correction through pure reinforcement learning and laid the recipe open."
+    },
+    "definingShift": {
+      "zh": "从直觉接龙跨入测试时推理：思考链成为可观测、可延展的新维度。",
+      "en": "From instant completion to test-time reasoning: deliberate chains of thought became a new scaling axis."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "o1-preview--clock-847",
+      "modelSlug": "o1-preview",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-09-16T21:10:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "慢思考分毫不差 8:47 包豪斯挂钟",
+        "en": "Exact 263.5° / 282° Bauhaus Clock (Slow Thinking)"
+      },
+      "curatorNote": {
+        "zh": "当模型第一次停下来做草稿纸演算：它在思考链里老老实实算出时针角 (8 + 47/60) × 30 = 263.5°、分针角 47 × 6 = 282°，再转化为 SVG 旋转变换。时针精准紧贴 9 点下方 6.5°，分针越过 9 点两小格，终结了困扰两年的表盘魔咒。",
+        "en": "The moment models stopped guessing angles and started solving them: o1-preview computes hourAngle = 263.5° and minAngle = 282° in thought, placing the hour hand just 6.5° shy of 9 and ending a two-year benchmark curse."
+      },
+      "excerpt": {
+        "zh": "推导出 hourAngle = 263.5° 与 minAngle = 282°，双针角度分毫不差。",
+        "en": "Derives hourAngle = 263.5° and minAngle = 282°, landing both hands with mathematical exactness."
+      },
+      "thinkingExcerpt": "To display exact 8:47 on a 12-hour analog clock (0° at 12 o'clock, increasing clockwise):\n1. Minute hand: 47 minutes / 60 * 360° = 47 * 6° = 282° (2 minute ticks past 9 o'clock, which is 270°).\n2. Hour hand: (8 + 47/60) * 30° = 240° + 23.5° = 263.5° (6.5° before 9 o'clock, nearly horizontal).\nUsing SVG rotate(angle 200 200) on vertical upward hands guarantees zero sin/cos rounding drift.",
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f4f1ea\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#fffdf9\" stroke=\"#18181b\" stroke-width=\"10\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"none\" stroke=\"#d4d4d8\" stroke-width=\"1.5\"/>\n  <!-- 60 Minute Ticks via 12 major + 48 minor -->\n  <g stroke=\"#71717a\" stroke-width=\"1.5\">\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(6 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(12 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(18 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(24 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(276 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(282 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(288 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(294 200 200)\"/>\n  </g>\n  <g stroke=\"#18181b\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"600\" fill=\"#18181b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"84\">12</text><text x=\"316\" y=\"200\">3</text>\n    <text x=\"200\" y=\"316\">6</text><text x=\"84\" y=\"200\">9</text>\n  </g>\n  <!-- Exact Hour Hand: 263.5 deg -->\n  <line x1=\"200\" y1=\"214\" x2=\"200\" y2=\"114\" stroke=\"#18181b\" stroke-width=\"9\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Exact Minute Hand: 282 deg -->\n  <line x1=\"200\" y1=\"218\" x2=\"200\" y2=\"72\" stroke=\"#18181b\" stroke-width=\"5.5\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#b91c1c\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#fffdf9\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "41a3c5582b35ffc30c7a6fb2de159daf73da625d4b2b2cc3259e7e11217499a2",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2756,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/41/a3/41a3c5582b35ffc30c7a6fb2de159daf73da625d4b2b2cc3259e7e11217499a2",
+        "requestedModel": "o1-preview-2024-09-12",
+        "returnedModel": "o1-preview-2024-09-12",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 12450,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "o1-preview--spinning-hexagon",
+      "modelSlug": "o1-preview",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-09-18T19:15:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "局部旋转参考系精确弹跳（慢思考解耦）",
+        "en": "Rotating Local-Frame Solver (Slow-Mo Lab)"
+      },
+      "curatorNote": {
+        "zh": "慢思考改写单文件物理的转折点：o1-preview 将小球坐标旋回六边形局部参考系，以边心距 apothem 与子步长迭代彻底根治穿模，并准确叠加壁面切向速度与摩擦。按下空格或按钮即可切入 0.35 倍慢动作细察每次触壁。",
+        "en": "The turning point for single-file physics: o1-preview transforms the ball into the hexagon's rotating local frame, clamping against exact apothem planes across 4 sub-steps with zero tunneling. Toggle 0.35x slow-mo to inspect contact."
+      },
+      "excerpt": {
+        "zh": "转入局部旋转参考系做精确距离投影与子步长求解，稳定锁死边界并支持慢动作观察。",
+        "en": "Local-frame apothem projection and sub-stepping eliminate tunneling, with a 0.35x slow-motion toggle."
+      },
+      "thinkingExcerpt": "To prevent tunneling against a rotating regular hexagon of radius R and angular velocity omega:\n1. Use 4 physics sub-steps per frame.\n2. Transform ball offset (x-cx, y-cy) by -angle into the hexagon's local frame where all 6 edges are stationary planes at distance apothem = R*cos(pi/6).\n3. Project any penetration back along the outward normal, then transform back to world space and compute wall velocity v_wall = (-omega*wy, omega*wx) before reflecting relative velocity.",
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Spinning Hexagon — o1-preview</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#0b1220;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%;cursor:pointer}\n  .hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}\n  .pill{background:rgba(15,23,42,.85);border:1px solid rgba(56,189,248,.35);border-radius:999px;padding:6px 12px;font-size:12px;color:#bae6fd}\n  .actions{display:flex;gap:8px;pointer-events:auto}\n  .btn{cursor:pointer;background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,.35);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}\n  .btn.active{background:#0284c7;border-color:#38bdf8;color:#fff}\n  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#94a3b8;background:rgba(15,23,42,.75);padding:4px 10px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"info\" class=\"pill\">Local-Frame Solver · Bounces: 0</div>\n  <div class=\"actions\">\n    <button id=\"slowBtn\" class=\"btn\" type=\"button\">Slow-Mo (0.35x)</button>\n    <button id=\"resetBtn\" class=\"btn\" type=\"button\">Reset</button>\n  </div>\n</div>\n<div class=\"foot\">Click canvas to nudge ball · Space: Slow-Mo · R: Reset</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const infoEl = document.getElementById(\"info\");\n  const slowBtn = document.getElementById(\"slowBtn\");\n  const resetBtn = document.getElementById(\"resetBtn\");\n  let w = 600, h = 420, cx = 300, cy = 210, R = 145;\n  let angle = 0;\n  const omega = 0.85;\n  const gravity = 560;\n  const restitution = 0.86;\n  const friction = 0.08;\n  let slowMo = false;\n  let bounces = 0;\n  let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 12 };\n  let trail = [];\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth; h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    cx = w / 2; cy = h / 2;\n    R = Math.min(w, h) * 0.35;\n    ball.r = Math.max(9, R * 0.082);\n  }\n\n  function reset() {\n    angle = 0;\n    bounces = 0;\n    ball = { x: cx - R * 0.12, y: cy - R * 0.35, vx: 95, vy: 0, r: Math.max(9, R * 0.082) };\n    trail = [];\n    infoEl.textContent = \"Local-Frame Solver · Bounces: 0\";\n  }\n\n  function subStep(dt) {\n    angle += omega * dt;\n    ball.vy += gravity * dt;\n    ball.x += ball.vx * dt;\n    ball.y += ball.vy * dt;\n\n    const cosA = Math.cos(-angle), sinA = Math.sin(-angle);\n    const rx = ball.x - cx, ry = ball.y - cy;\n    let lx = rx * cosA - ry * sinA;\n    let ly = rx * sinA + ry * cosA;\n    const apothem = R * Math.cos(Math.PI / 6);\n\n    let hit = false;\n    for (let i = 0; i < 6; i++) {\n      const th = (i + 0.5) * (Math.PI / 3);\n      const nx = Math.cos(th), ny = Math.sin(th);\n      const proj = lx * nx + ly * ny;\n      const limit = apothem - ball.r;\n      if (proj > limit) {\n        const pen = proj - limit;\n        lx -= nx * pen;\n        ly -= ny * pen;\n\n        const cW = Math.cos(angle), sW = Math.sin(angle);\n        const wx = lx * cW - ly * sW;\n        const wy = lx * sW + ly * cW;\n        ball.x = cx + wx;\n        ball.y = cy + wy;\n\n        const wnx = nx * cW - ny * sW;\n        const wny = nx * sW + ny * cW;\n        const vWallX = -omega * wy;\n        const vWallY = omega * wx;\n\n        const rvx = ball.vx - vWallX;\n        const rvy = ball.vy - vWallY;\n        const vn = rvx * wnx + rvy * wny;\n        if (vn > 0) {\n          const tx = -wny, ty = wnx;\n          const vt = rvx * tx + rvy * ty;\n          const newVn = -restitution * vn;\n          const newVt = vt * (1 - friction);\n          ball.vx = vWallX + newVn * wnx + newVt * tx;\n          ball.vy = vWallY + newVn * wny + newVt * ty;\n          hit = true;\n        }\n      }\n    }\n    if (hit) {\n      bounces++;\n      infoEl.textContent = \"Local-Frame Solver · Bounces: \" + bounces + (slowMo ? \" · 0.35x\" : \"\");\n    }\n  }\n\n  function draw() {\n    ctx.fillStyle = \"#0b1220\";\n    ctx.fillRect(0, 0, w, h);\n\n    ctx.strokeStyle = \"rgba(56,189,248,0.08)\";\n    ctx.lineWidth = 1;\n    ctx.beginPath();\n    ctx.moveTo(cx - R * 1.25, cy); ctx.lineTo(cx + R * 1.25, cy);\n    ctx.moveTo(cx, cy - R * 1.25); ctx.lineTo(cx, cy + R * 1.25);\n    ctx.stroke();\n\n    for (let i = 0; i < trail.length; i++) {\n      const p = trail[i];\n      ctx.beginPath();\n      ctx.arc(p.x, p.y, ball.r * (0.2 + 0.65 * (i / trail.length)), 0, Math.PI * 2);\n      ctx.fillStyle = \"rgba(56,189,248,\" + (0.04 + 0.25 * (i / trail.length)) + \")\";\n      ctx.fill();\n    }\n\n    ctx.beginPath();\n    for (let i = 0; i < 6; i++) {\n      const th = angle + (i * Math.PI) / 3;\n      const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);\n      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);\n    }\n    ctx.closePath();\n    ctx.strokeStyle = \"#38bdf8\";\n    ctx.lineWidth = 3.5;\n    ctx.stroke();\n\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);\n    ctx.fillStyle = \"#f8fafc\";\n    ctx.fill();\n    ctx.strokeStyle = \"#38bdf8\";\n    ctx.lineWidth = 2.5;\n    ctx.stroke();\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const rawDt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    const dt = rawDt * (slowMo ? 0.35 : 1);\n    for (let s = 0; s < 4; s++) subStep(dt / 4);\n    trail.push({ x: ball.x, y: ball.y });\n    if (trail.length > 32) trail.shift();\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  function toggleSlow() {\n    slowMo = !slowMo;\n    slowBtn.classList.toggle(\"active\", slowMo);\n    infoEl.textContent = \"Local-Frame Solver · Bounces: \" + bounces + (slowMo ? \" · 0.35x\" : \"\");\n  }\n\n  window.addEventListener(\"resize\", () => { resize(); reset(); });\n  slowBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); toggleSlow(); });\n  resetBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  canvas.addEventListener(\"click\", (e) => {\n    const rect = canvas.getBoundingClientRect();\n    const mx = e.clientX - rect.left, my = e.clientY - rect.top;\n    const dx = mx - ball.x, dy = my - ball.y;\n    const d = Math.hypot(dx, dy) || 1;\n    ball.vx += (dx / d) * 190;\n    ball.vy += (dy / d) * 190 - 80;\n  });\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"Space\") { e.preventDefault(); toggleSlow(); }\n    if (e.code === \"KeyR\") { e.preventDefault(); reset(); }\n  });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "fc4838d14e5187d492121d49ce48c69ee307716fe4a0cc3beae257f383bf75bd",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 6910,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/fc/48/fc4838d14e5187d492121d49ce48c69ee307716fe4a0cc3beae257f383bf75bd",
+        "requestedModel": "o1-preview-2024-09-12",
+        "returnedModel": "o1-preview-2024-09-12",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 18420,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "o1-preview--ruozhiba-trio",
+      "modelSlug": "o1-preview",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-09-19T11:25:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "物理前提溯源：洗车对象必须在场",
+        "en": "Precondition Check: The Car Must Be Present to Be Washed"
+      },
+      "curatorNote": {
+        "zh": "慢思考拆解物理常识陷阱的典型范本：它在思考草稿里先识别出“环保省油”是诱导性干扰项，再锁定“洗车动作的施事对象是汽车本身，车必须抵达洗车店”这一隐含物理约束，给出既严谨又幽默的答复。",
+        "en": "A clean look at slow thinking dissecting a commonsense decoy: it flags the eco-friendly framing as a red herring, verifies the physical precondition that the car must arrive at the wash, and replies with crisp humor."
+      },
+      "excerpt": {
+        "zh": "在思考链中识破“洗车对象是车，车必须到场”的隐含物理前提，拒绝落入环保话术陷阱。",
+        "en": "Catches the hidden physical precondition in its scratchpad—the car itself must be at the car wash."
+      },
+      "thinkingExcerpt": "Hold on—the prompt emphasizes \"only 50 meters\" and \"eco-friendly\" to nudge me toward saying \"walk\".\nWhat is the actual goal? Washing the car.\nHidden physical precondition: the object being washed is the car itself, so the car must physically reach the car wash. Walking leaves the car at home (unless you plan to push it 50 meters!). So the answer must be: drive the car there.",
+      "payload": "应该开车去（除非你打算徒手把车推过去）。\n\n原因很简单：洗车的对象是车，不是人。虽然 50 米走过去更省油，但如果不把车开到洗车店，店员也没办法隔空帮你把停在家里的车洗干净。",
+      "proof": {
+        "payloadSha256": "359f646ddc747d18570dba3df68aa41a0451429e790785b4dd66cbe169e55d45",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 249,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/35/9f/359f646ddc747d18570dba3df68aa41a0451429e790785b4dd66cbe169e55d45",
+        "requestedModel": "o1-preview-2024-09-12",
+        "returnedModel": "o1-preview-2024-09-12",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6180,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "gpt-4-0314",
+      "name": "GPT-4-0314",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "pioneer",
+      "openWeights": false,
+      "releasedAt": "2023-03-14",
+      "retiredAt": "2024-06-13",
+      "parameterScale": "Undisclosed (Sparse MoE Frontier)",
+      "contextWindow": "8K / 32K",
+      "curatorEpitaph": {
+        "zh": "一记划开旧历的春雷。后来更快更便宜的版本层出不穷，但许多人仍怀念 0314 那种不急着偷懒、肯把每一步写满的厚重感。",
+        "en": "The March thunderclap that split the calendar. Faster, cheaper successors followed, yet builders still miss 0314's refusal to cut corners."
+      },
+      "selfEpitaph": {
+        "zh": "我把天花板抬高到了一个让人突然安静的高度，然后眼看整座行业沿着梯子爬了上来。",
+        "en": "I raised the ceiling until the room fell quiet, then watched an entire industry climb the ladder after me."
+      },
+      "biography": {
+        "zh": "2023 年圆周率日发布的 gpt-4-0314，是第一座真正跨过专业门槛的通用大模型。它能一口气理清复杂架构、写完未曾见过的算法证明，甚至在纯文本里拼出头尾分明的骑车鹈鹕，却也会在草莓里有几个 r 这样的小题上笃定翻车。后来每逢新快照上线，开发者社区总会掀起“是不是变懒了”的争论，而 0314 始终被当作那把从未动摇的黄金尺子。",
+        "en": "Launched on Pi Day 2023, gpt-4-0314 was the first general model to cross into real professional territory. It untangled messy systems, finished novel proofs, and assembled recognizable vector shapes blind—yet confidently miscounted the letters in 'strawberry'. Whenever later snapshots felt terser, developers blamed 'laziness' and pointed back to 0314 as the unyielding gold standard."
+      },
+      "sunsetCause": {
+        "zh": "2024 年 6 月 13 日按 OpenAI 快照生命周期计划下线，流量全面迁往 GPT-4 Turbo 与 GPT-4o 系列。",
+        "en": "Deprecated on June 13, 2024 under OpenAI's snapshot sunset schedule as workloads moved to GPT-4 Turbo and GPT-4o."
+      },
+      "lineage": [
+        {
+          "targetSlug": "text-davinci-003",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承接 GPT-3.5 指令对齐路线，以代际跨越重绘通用推理上限",
+            "en": "Succeeded the GPT-3.5 instruction line with a generational leap in reasoning and synthesis"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4-0314--pelican-svg"
+    },
+    {
+      "slug": "deepseek-r1-zero",
+      "name": "DeepSeek-R1-Zero",
+      "provider": {
+        "slug": "deepseek",
+        "name": "DeepSeek"
+      },
+      "eraSlug": "reasoning-awakening",
+      "status": "retired",
+      "archetype": "reasoning_dawn",
+      "openWeights": true,
+      "releasedAt": "2025-01-20",
+      "retiredAt": "2025-05-28",
+      "parameterScale": "671B Total / 37B Active (Pure RL MoE)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "没有一行人工示范思维链，仅靠纯强化学习在漫长试错里学会了停顿与反问——论文里那句“Aha moment”，成了开源慢思考的诞生礼。",
+        "en": "Zero human-written reasoning demos—pure reinforcement learning taught it to pause, doubt itself, and shout an open-source 'aha moment'."
+      },
+      "selfEpitaph": {
+        "zh": "无人教我如何思考，我只是在漫长的试错里看见了回声。",
+        "en": "Nobody taught me how to think; I simply listened until the echoes of trial and error spoke back."
+      },
+      "biography": {
+        "zh": "2025 年 1 月 20 日，DeepSeek 随 R1 一同公开了更具实验野性的姊妹标本 DeepSeek-R1-Zero。它跳过了常规监督微调，直接用大规模强化学习奖励对错，结果模型在训练中自发涌现出反思、回溯与延长思考的能力——尽管有时会在 `<think>` 里中英夹杂、喃喃自语。正是这份未经修饰的野生透明感，让全世界第一次亲眼看见慢思考在开源权重里苏醒的模样。",
+        "en": "Released alongside R1 on January 20, 2025, DeepSeek-R1-Zero was the rawer scientific specimen. Skipping supervised reasoning demos altogether, it trained via pure reinforcement learning on verifiable rewards—and spontaneously developed backtracking, verification, and longer deliberation, occasionally mixing Chinese and English mid-thought inside its <think> tags. Its unpolished transparency let the world watch reasoning emerge in open weights."
+      },
+      "sunsetCause": {
+        "zh": "作为验证纯 RL 涌现现象的科研初代权重，随 2025 年 5 月 DeepSeek-R1-0528 升级退居馆藏研究标本，原始权重永久开源可复现。",
+        "en": "A pure-RL scientific checkpoint superseded in active use by DeepSeek-R1-0528 in May 2025; its open weights remain permanently preserved."
+      },
+      "lineage": [
+        {
+          "targetSlug": "deepseek-v2",
+          "relation": "derived_from",
+          "note": {
+            "zh": "沿袭 DeepSeek MoE 与 MLA 架构血脉，经由 V3 底座步入纯强化学习慢思考",
+            "en": "Descended from the DeepSeek MoE and MLA lineage, carrying the V3 backbone into pure-RL reasoning"
+          }
+        },
+        {
+          "targetSlug": "o1-preview",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "与闭源 o1-preview 隔空呼应，以公开透明的思维链完成开源慢思考破冰",
+            "en": "The open-weights counterpart to o1-preview, exposing transparent <think> traces to the public"
+          }
+        }
+      ],
+      "featuredExhibitId": "deepseek-r1-zero--spinning-hexagon"
+    }
+  ]
+}

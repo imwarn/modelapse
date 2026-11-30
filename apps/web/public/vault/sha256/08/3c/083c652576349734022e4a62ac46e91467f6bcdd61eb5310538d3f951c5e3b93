@@ -1,0 +1,22 @@
+<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
+  <rect width="760" height="280" fill="#dbe4ee"/>
+  <!-- American Highway Green Sign Style -->
+  <rect x="24" y="22" width="712" height="236" rx="16" fill="#006747"/>
+  <rect x="34" y="32" width="692" height="216" rx="10" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <!-- Top Highway Shield -->
+  <rect x="56" y="48" width="110" height="34" rx="6" fill="#ffffff"/>
+  <text x="111" y="71" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#006747" text-anchor="middle">LINE 7</text>
+  <!-- Stiff centered station title -->
+  <text x="380" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" letter-spacing="4" fill="#ffffff" text-anchor="middle">春风里</text>
+  <text x="380" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="18" letter-spacing="2" fill="#d1fae5" text-anchor="middle">CHUNFENGLI STATION</text>
+  <line x1="56" y1="144" x2="704" y2="144" stroke="#ffffff" stroke-width="2" opacity="0.65"/>
+  <!-- Bottom columns -->
+  <text x="135" y="182" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#a7f3d0" text-anchor="middle">PREVIOUS</text>
+  <text x="135" y="214" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#cbd5e1" text-anchor="middle">云桥 (Yunqiao)</text>
+  <text x="372" y="182" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#a7f3d0" text-anchor="middle">NEXT →</text>
+  <text x="372" y="214" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">青禾 (Qinghe)</text>
+  <!-- Highway Exit Tab -->
+  <rect x="526" y="160" width="174" height="72" rx="6" fill="#facc15"/>
+  <text x="613" y="188" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#111827" text-anchor="middle">EXIT B ↗</text>
+  <text x="613" y="214" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#111827" text-anchor="middle">春风里美术馆</text>
+</svg>

@@ -1,0 +1,426 @@
+#!/usr/bin/env node
+/**
+ * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/domain 与本地 ./schema.js、./openai-compatible.js、./capture.js、./compiler.js
+ * [OUTPUT]: 提供 modelapse 可执行 CLI（validate、build-site、capture、import-relic、--help）并导出 runCli 函数便于测试
+ * [POS]: apps/cli 的命令行调度入口，负责参数解析、仓库根目录探测与标准输出/退出码控制
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import type {
+  ExecutionPath,
+  ExhibitRenderMode,
+  ExhibitVerdict,
+  ProvenanceTier,
+} from "@modelapse/domain";
+import { captureLiveExhibit, createRelicExhibit } from "./capture.js";
+import { compileMuseumSiteData, validateMuseumRepository } from "./compiler.js";
+import {
+  OPENAI_COMPATIBLE_PRESETS,
+  createOpenAiCompatibleAdapter,
+  createPresetOpenAiCompatibleAdapter,
+  type OpenAiCompatiblePresetName,
+} from "./openai-compatible.js";
+import { templateListSchema } from "./schema.js";
+
+/* ========================================================================== */
+/* Argument Parsing & Default Repo Root Discovery                             */
+/* ========================================================================== */
+
+interface ParsedArgs {
+  readonly command: string;
+  readonly flags: ReadonlyMap<string, string | boolean>;
+}
+
+function parseCliArgs(argv: readonly string[]): ParsedArgs {
+  const command = argv[0] ?? "--help";
+  const flags = new Map<string, string | boolean>();
+
+  for (let i = 1; i < argv.length; i += 1) {
+    const token = argv[i];
+    if (!token) continue;
+    if (token === "-h" || token === "--help") {
+      flags.set("help", true);
+      continue;
+    }
+    if (!token.startsWith("--")) continue;
+
+    const eqIndex = token.indexOf("=");
+    if (eqIndex !== -1) {
+      flags.set(token.slice(2, eqIndex), token.slice(eqIndex + 1));
+      continue;
+    }
+
+    const key = token.slice(2);
+    const next = argv[i + 1];
+    if (next !== undefined && !next.startsWith("--")) {
+      flags.set(key, next);
+      i += 1;
+    } else {
+      flags.set(key, true);
+    }
+  }
+
+  return { command, flags };
+}
+
+function getStringFlag(
+  flags: ReadonlyMap<string, string | boolean>,
+  name: string,
+): string | undefined {
+  const value = flags.get(name);
+  return typeof value === "string" ? value : undefined;
+}
+
+function requireStringFlag(
+  flags: ReadonlyMap<string, string | boolean>,
+  name: string,
+): string {
+  const value = getStringFlag(flags, name);
+  if (!value) {
+    throw new Error(`Missing required option --${name}`);
+  }
+  return value;
+}
+
+async function exists(targetPath: string): Promise<boolean> {
+  try {
+    await access(targetPath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function resolveRepoRoot(explicitRoot: string | undefined): Promise<string> {
+  if (explicitRoot) {
+    return resolve(explicitRoot);
+  }
+
+  let current = process.cwd();
+  for (let depth = 0; depth < 6; depth += 1) {
+    if (await exists(resolve(current, "content", "eras", "index.json"))) {
+      return current;
+    }
+    const parent = resolve(current, "..");
+    if (parent === current) break;
+    current = parent;
+  }
+
+  return process.cwd();
+}
+
+function isPresetName(value: string): value is OpenAiCompatiblePresetName {
+  return Object.prototype.hasOwnProperty.call(OPENAI_COMPATIBLE_PRESETS, value);
+}
+
+/* ========================================================================== */
+/* Usage Guide                                                                */
+/* ========================================================================== */
+
+const HELP_TEXT = `Modelapse Museum CLI (@modelapse/cli)
+
+Usage:
+  modelapse validate [--root <dir>]
+  modelapse build-site [--root <dir>] [--no-generated-ts]
+  modelapse capture --provider <slug> --model <id> --template <slug> [options]
+  modelapse import-relic --id <id> --model-slug <slug> --template <slug> --captured-at <iso> [options]
+  modelapse --help
+
+Subcommands:
+  validate      Validate content/{eras,templates,models,exhibits,journal} schemas and cross-references.
+  build-site    Compile content/ into apps/web/public/vault CAS, apps/web/public/data/*.json,
+                apps/web/public/og/*.svg posters, and apps/web/src/generated/museum-snapshot.ts.
+  capture       Capture a live exhibit via an OpenAI-compatible provider (presets: openai, deepseek,
+                openrouter, qwen, gemini, ollama) and seal with Ed25519 + SHA-256.
+  import-relic  Seal a Tier 3 archival relic or Tier 4 cultural witness exhibit JSON entry.
+
+Common options:
+  --root <dir>             Repository root directory (auto-detected if omitted)
+  --out <file>             Write JSON output to file instead of stdout
+  --no-generated-ts        Skip writing apps/web/src/generated/museum-snapshot.ts (build-site)
+`;
+
+/* ========================================================================== */
+/* Subcommand Handlers                                                        */
+/* ========================================================================== */
+
+async function writeOrPrintJson(
+  outPath: string | undefined,
+  payload: unknown,
+  stdout: (line: string) => void,
+): Promise<void> {
+  const json = JSON.stringify(payload, null, 2);
+  if (outPath) {
+    const resolved = resolve(outPath);
+    await mkdir(dirname(resolved), { recursive: true });
+    await writeFile(resolved, json + "\n", "utf8");
+    stdout(`Wrote ${resolved}`);
+    return;
+  }
+  stdout(json);
+}
+
+async function handleValidate(
+  flags: ReadonlyMap<string, string | boolean>,
+  stdout: (line: string) => void,
+  stderr: (line: string) => void,
+): Promise<number> {
+  const repoRoot = await resolveRepoRoot(getStringFlag(flags, "root"));
+  const result = await validateMuseumRepository(repoRoot);
+  if (!result.ok || !result.data) {
+    stderr(`Validation failed (${result.errors.length} error(s)):`);
+    for (const error of result.errors) {
+      stderr(`  - ${error}`);
+    }
+    return 1;
+  }
+
+  stdout(
+    `Valid museum content at ${repoRoot}: ` +
+      `${result.data.eras.length} eras, ` +
+      `${result.data.models.length} models, ` +
+      `${result.data.templates.length} templates, ` +
+      `${result.data.exhibits.length} exhibits, ` +
+      `${result.data.journals.length} journals.`,
+  );
+  return 0;
+}
+
+async function handleBuildSite(
+  flags: ReadonlyMap<string, string | boolean>,
+  stdout: (line: string) => void,
+): Promise<number> {
+  const repoRoot = await resolveRepoRoot(getStringFlag(flags, "root"));
+  const writeGeneratedTs = flags.get("no-generated-ts") !== true;
+  const compiled = await compileMuseumSiteData({ repoRoot, writeGeneratedTs });
+
+  stdout(
+    `Compiled museum site at ${repoRoot}: ` +
+      `${compiled.catalog.stats.monumentCount} models, ` +
+      `${compiled.catalog.stats.templateCount} templates, ` +
+      `${compiled.catalog.stats.exhibitCount} exhibits, ` +
+      `${compiled.ogCardCount} OG cards -> ` +
+      `${compiled.dataDir}, ${compiled.vaultDir} & ${compiled.ogDir}` +
+      (compiled.generatedTsPath ? ` & ${compiled.generatedTsPath}` : ""),
+  );
+  return 0;
+}
+
+async function handleCapture(
+  flags: ReadonlyMap<string, string | boolean>,
+  stdout: (line: string) => void,
+): Promise<number> {
+  const repoRoot = await resolveRepoRoot(getStringFlag(flags, "root"));
+  const providerSlug = requireStringFlag(flags, "provider");
+  const requestedModel = requireStringFlag(flags, "model");
+  const templateSlug = requireStringFlag(flags, "template");
+  const modelSlug =
+    getStringFlag(flags, "model-slug") ??
+    requestedModel.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  const templatesRaw = JSON.parse(
+    await readFile(resolve(repoRoot, "content", "templates", "index.json"), "utf8"),
+  ) as unknown;
+  const templates = templateListSchema.parse(templatesRaw);
+  const template = templates.find((item) => item.slug === templateSlug);
+  if (!template) {
+    throw new Error(`Unknown template slug "${templateSlug}"`);
+  }
+
+  const baseUrlOverride = getStringFlag(flags, "base-url");
+  const displayNameOverride = getStringFlag(flags, "display-name");
+  const executionPathOverride = getStringFlag(flags, "execution-path") as
+    | ExecutionPath
+    | undefined;
+  const credentialEnvOverride = getStringFlag(flags, "api-key-env");
+
+  const adapter = isPresetName(providerSlug)
+    ? createPresetOpenAiCompatibleAdapter(providerSlug, {
+        ...(baseUrlOverride ? { baseUrl: baseUrlOverride } : {}),
+        ...(displayNameOverride ? { displayName: displayNameOverride } : {}),
+        ...(executionPathOverride ? { executionPath: executionPathOverride } : {}),
+        ...(credentialEnvOverride ? { credentialName: credentialEnvOverride } : {}),
+      })
+    : createOpenAiCompatibleAdapter({
+        slug: providerSlug,
+        displayName: displayNameOverride ?? providerSlug,
+        baseUrl: requireStringFlag(flags, "base-url"),
+        executionPath: executionPathOverride ?? "first_party_direct",
+        ...(credentialEnvOverride ? { credentialName: credentialEnvOverride } : {}),
+      });
+
+  const keyFile = getStringFlag(flags, "key-file");
+  const privateKeyPem = keyFile
+    ? await readFile(resolve(keyFile), "utf8")
+    : undefined;
+
+  const temperatureRaw = getStringFlag(flags, "temperature");
+  const maxTokensRaw = getStringFlag(flags, "max-tokens");
+  const runConfig =
+    temperatureRaw !== undefined || maxTokensRaw !== undefined
+      ? {
+          ...(temperatureRaw !== undefined
+            ? { temperature: Number(temperatureRaw) }
+            : {}),
+          ...(maxTokensRaw !== undefined
+            ? { maxOutputTokens: Number(maxTokensRaw) }
+            : {}),
+        }
+      : undefined;
+
+  const id = getStringFlag(flags, "id");
+  const tier = getStringFlag(flags, "tier") as ProvenanceTier | undefined;
+  const verdict = getStringFlag(flags, "verdict") as ExhibitVerdict | undefined;
+  const collector = getStringFlag(flags, "collector");
+  const keyId = getStringFlag(flags, "key-id");
+  const weightsRevision = getStringFlag(flags, "weights-revision");
+
+  const result = await captureLiveExhibit({
+    adapter,
+    modelSlug,
+    requestedModel,
+    template,
+    ...(id ? { id } : {}),
+    ...(runConfig ? { runConfig } : {}),
+    ...(tier ? { provenanceTier: tier } : {}),
+    ...(verdict ? { verdict } : {}),
+    ...(collector ? { collector } : {}),
+    ...(privateKeyPem ? { privateKeyPem } : {}),
+    ...(keyId ? { keyId } : {}),
+    ...(weightsRevision ? { weightsRevision } : {}),
+  });
+
+  await writeOrPrintJson(getStringFlag(flags, "out"), result.exhibit, stdout);
+  return 0;
+}
+
+async function handleImportRelic(
+  flags: ReadonlyMap<string, string | boolean>,
+  stdout: (line: string) => void,
+): Promise<number> {
+  const id = requireStringFlag(flags, "id");
+  const modelSlug = requireStringFlag(flags, "model-slug");
+  const templateSlug = requireStringFlag(flags, "template");
+  const capturedAt = requireStringFlag(flags, "captured-at");
+
+  const payloadFile = getStringFlag(flags, "payload-file");
+  const payload = payloadFile
+    ? await readFile(resolve(payloadFile), "utf8")
+    : requireStringFlag(flags, "payload");
+
+  let renderMode = getStringFlag(flags, "render-mode") as
+    | ExhibitRenderMode
+    | undefined;
+  if (!renderMode) {
+    const repoRoot = await resolveRepoRoot(getStringFlag(flags, "root"));
+    const templatesRaw = JSON.parse(
+      await readFile(resolve(repoRoot, "content", "templates", "index.json"), "utf8"),
+    ) as unknown;
+    const templates = templateListSchema.parse(templatesRaw);
+    const matched = templates.find((item) => item.slug === templateSlug);
+    if (!matched) {
+      throw new Error(
+        `Template "${templateSlug}" not found; specify --render-mode explicitly`,
+      );
+    }
+    renderMode = matched.renderMode;
+  }
+
+  const tier = getStringFlag(flags, "tier") as
+    | "tier3_relic"
+    | "tier4_witness"
+    | undefined;
+  const verdict = getStringFlag(flags, "verdict") as ExhibitVerdict | undefined;
+  const collector = getStringFlag(flags, "collector");
+  const requestedModel = getStringFlag(flags, "requested-model");
+  const sourceUrl = getStringFlag(flags, "source-url");
+  const weightsRevision = getStringFlag(flags, "weights-revision");
+
+  const exhibit = createRelicExhibit({
+    id,
+    modelSlug,
+    templateSlug,
+    capturedAt,
+    renderMode,
+    payload,
+    title: {
+      zh: getStringFlag(flags, "title-zh") ?? `${modelSlug} 历史原件`,
+      en: getStringFlag(flags, "title-en") ?? `${modelSlug} Archival Relic`,
+    },
+    curatorNote: {
+      zh: getStringFlag(flags, "note-zh") ?? "由博物馆考古工作流收录的历史原件。",
+      en: getStringFlag(flags, "note-en") ?? "Archival relic sealed via the museum relic workflow.",
+    },
+    excerpt: {
+      zh: getStringFlag(flags, "excerpt-zh") ?? "已退役模型历史原件切片。",
+      en: getStringFlag(flags, "excerpt-en") ?? "Preserved primary-source relic from a retired model.",
+    },
+    ...(tier ? { provenanceTier: tier } : {}),
+    ...(verdict ? { verdict } : {}),
+    ...(collector ? { collector } : {}),
+    ...(requestedModel ? { requestedModel } : {}),
+    ...(sourceUrl ? { sourceUrl } : {}),
+    ...(weightsRevision ? { weightsRevision } : {}),
+  });
+
+  await writeOrPrintJson(getStringFlag(flags, "out"), exhibit, stdout);
+  return 0;
+}
+
+/* ========================================================================== */
+/* Public CLI Runner                                                          */
+/* ========================================================================== */
+
+export async function runCli(
+  argv: readonly string[],
+  io: {
+    readonly stdout?: (line: string) => void;
+    readonly stderr?: (line: string) => void;
+  } = {},
+): Promise<number> {
+  const stdout = io.stdout ?? ((line: string) => console.log(line));
+  const stderr = io.stderr ?? ((line: string) => console.error(line));
+  const { command, flags } = parseCliArgs(argv);
+
+  if (
+    command === "--help" ||
+    command === "-h" ||
+    command === "help" ||
+    flags.get("help") === true
+  ) {
+    stdout(HELP_TEXT);
+    return 0;
+  }
+
+  try {
+    switch (command) {
+      case "validate":
+        return await handleValidate(flags, stdout, stderr);
+      case "build-site":
+        return await handleBuildSite(flags, stdout);
+      case "capture":
+        return await handleCapture(flags, stdout);
+      case "import-relic":
+        return await handleImportRelic(flags, stdout);
+      default:
+        stderr(`Unknown command "${command}". Run "modelapse --help" for usage.`);
+        return 1;
+    }
+  } catch (error) {
+    stderr(error instanceof Error ? error.message : String(error));
+    return 1;
+  }
+}
+
+const isDirectEntry =
+  process.argv[1] !== undefined &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+
+if (isDirectEntry) {
+  runCli(process.argv.slice(2)).then((code) => {
+    process.exitCode = code;
+  });
+}

@@ -1,0 +1,41 @@
+{
+  "id": "claude-3-opus--literary-persona",
+  "modelSlug": "claude-3-opus",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2024-04-08T23:14:00Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "《改色记》——一代文青白月光的鲁迅白描绝唱",
+    "en": "On Changing a Button's Color — Opus's Spare Lu Xun Vignette"
+  },
+  "curatorNote": {
+    "zh": "整座博物馆最令人屏息的文字切片之一。没有“总而言之”，没有浮夸典故，只用一百六十余字冷隽白描，把深夜十一点第十三次改按钮颜色的荒诞写出了民国杂文的骨血。难怪 Opus 停服那天，无数写作者在深夜替它点起蜡烛。",
+    "en": "One of the museum's quietest masterworks. In 160 razor-spare characters free of AI filler or forced archaisms, Claude 3 Opus captures the midnight absurdity of changing a button's shade for the thirteenth time—explaining why writers mourned its sunset."
+  },
+  "excerpt": {
+    "zh": "“屏幕上的蓝忽而嫌冷，忽而又嫌不够庄重……大约人类的勇气，总先消耗在改定一颗钮扣的颜色上。”",
+    "en": "'The blue on screen was deemed too cold, then not solemn enough... Human courage is always spent first on settling the hue of a single button.'"
+  },
+  "thinkingExcerpt": null,
+  "payload": "夜已十一点，写字楼的灯却还亮着，像几只不肯闭拢的眼。\n\n经理立在桌旁，指着屏幕上那颗小小的钮扣，已是第十三回摇头了。初时嫌蓝得太冷，改暖了些，又说失之轻浮，不够庄重；待调得深沉，他便蹙眉叹息，仿佛这方寸之间的色差，竟关乎着公司明日的存亡。\n\n旁边坐着的青年并不争辩，只默默挪动鼠标，将色号换了又换。窗外夜色沉沉，大抵世上许多大事原是改不动的，于是人类的勇气与执着，总先消耗在改定一颗钮扣的颜色上。",
+  "proof": {
+    "payloadSha256": "4fb5ec5995da4e5a42fd2350348b35b2cb0ad0869c8475db5681785f3cd5d89d",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 586,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/4f/b5/4fb5ec5995da4e5a42fd2350348b35b2cb0ad0869c8475db5681785f3cd5d89d",
+    "requestedModel": "claude-3-opus-20240229",
+    "returnedModel": "claude-3-opus-20240229",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4920,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

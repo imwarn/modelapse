@@ -1,0 +1,120 @@
+name: "捐赠历史模型遗物 / Donate an Archival Relic"
+description: "向 Modelapse 博物馆捐赠已退役或绝版 AI 模型的原始对话、SVG/HTML 切片或名场面遗物（Tier 3 / Tier 4）"
+title: "[Relic] <Model Name> × <Template or Moment>"
+labels:
+  - relic-donation
+  - curation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢为 **Modelapse（AI 烟花模型数字博物馆）** 打捞历史标本！
+        Thank you for helping preserve ephemeral AI models in **Modelapse**.
+
+        - **Tier 3（考古原件 / Archival Relic）**：需提供未经事后美化的完整原始输出 + 可查验的第三方时间戳链接（如 Wayback Machine、GitHub Gist、arXiv 论文或早期公开评测集）。
+        - **Tier 4（历史残片 / Cultural Witness）**：仅存截图、节选或社区口述记忆的经典名场面亦可收录，馆内将明确标注为历史证言以区分一手 API 封存。
+
+  - type: input
+    id: model_name
+    attributes:
+      label: "模型名称与快照版本 / Model Name & Snapshot"
+      description: "请尽量填写精确的模型版本或发布称谓（例如 gpt-4-0314、Bing Sydney、Claude 3 Opus 20240229）。"
+      placeholder: "gpt-4-0314"
+    validations:
+      required: true
+
+  - type: input
+    id: captured_date
+    attributes:
+      label: "采样或退役日期 / Capture or Retirement Date"
+      description: "请填写原始生成日期（YYYY-MM-DD）；若仅知晓大致月份，请补充说明。"
+      placeholder: "2023-03-18"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: template_or_moment
+    attributes:
+      label: "对应经典测试母版或绝版名场面 / Template or Historic Moment"
+      description: "请选择最匹配的馆藏母版，或选择「其他绝版名场面」。"
+      options:
+        - "pelican-svg — 鹈鹕骑自行车 (Pelican Riding a Bicycle)"
+        - "clock-847 — 停在 8:47 的挂钟 (Analog Clock at 8:47)"
+        - "spinning-hexagon — 旋转六边形里的弹球 (Ball Inside a Spinning Hexagon)"
+        - "retro-racer — 八十年代单文件街机赛车 (1980s Single-File Arcade Racer)"
+        - "metro-sign-zh — 春风里地铁灯箱站牌 (Chunfengli Metro Lightbox Sign)"
+        - "literary-persona — 深夜改按钮 · 鲁迅笔意 (Midnight Button Revision in Lu Xun's Voice)"
+        - "token-traps — Strawberry 与 9.11 化石 (Strawberry & 9.11 Tokenizer Fossils)"
+        - "ruozhiba-trio — 五十米外的洗车店 (The Car Wash 50 Meters Away)"
+        - "pixel-lock — 甲方像素锁 (One-Line Pixel Lock)"
+        - "epitaph-interview — 三问时代胶囊与墓志铭 (Three Time-Capsule Questions & Epitaph)"
+        - "other — 其他绝版名场面 (Other Historic Moment)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: provenance_tier
+    attributes:
+      label: "溯源等级 / Provenance Tier"
+      description: "请根据所附佐证材料如实选择等级，策展人会在入库前复核。"
+      options:
+        - "tier3_relic — Tier 3 考古原件（完整原始输出 + 第三方时间戳/存档链接）"
+        - "tier4_witness — Tier 4 历史残片（截图、论文摘录或早期社区存档片段）"
+    validations:
+      required: true
+
+  - type: textarea
+    id: raw_prompt
+    attributes:
+      label: "原始完整 Prompt / Verbatim Prompt"
+      description: "请原样粘贴当时的提问文本（如有 System Prompt 或温度参数也请一并注明）。"
+      placeholder: "Generate an SVG of a pelican riding a bicycle"
+    validations:
+      required: true
+
+  - type: textarea
+    id: raw_output
+    attributes:
+      label: "模型原始完整输出 / Verbatim Raw Output"
+      description: "请粘贴未经人工润色或修复的完整原始输出（SVG / HTML 代码、文本回答、或原始 <think> 思考段）；如需脱敏个人隐私请仅替换敏感字段并说明。"
+      placeholder: "<svg viewBox=\"0 0 400 300\">...</svg>"
+      render: markdown
+    validations:
+      required: true
+
+  - type: input
+    id: proof_url
+    attributes:
+      label: "时间戳与来源证明链接 / Timestamp Proof URL"
+      description: "Wayback Machine 快照、GitHub Gist / Commit、arXiv 论文、Hugging Face 数据集或公开发布帖链接（Tier 3 强烈建议提供）。"
+      placeholder: "https://web.archive.org/web/..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: curatorial_context
+    attributes:
+      label: "时代背景与策展看点 / Context & Curatorial Notes"
+      description: "可选：补充采样环境（网页版/API/本地量化）、翻车或惊艳之处，以及你希望写进展签的观察。"
+      placeholder: "2023 年春在 Playground 默认 temperature=0.7 下生成，车轮虽偏移但首次画出清晰喉囊。"
+    validations:
+      required: false
+
+  - type: input
+    id: donor_handle
+    attributes:
+      label: "捐赠者署名 / Donor Attribution Handle"
+      description: "入馆后将记录在展品 collector 署名栏（可填 GitHub @handle、昵称或 Anonymous）。"
+      placeholder: "@your-github-handle"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: "入馆核验确认 / Archival Confirmations"
+      options:
+        - label: "我确认原始输出未被事后手工修改或美化，保留了模型当时的真实表现（包括错位与瑕疵）。 / I confirm the raw output was not edited or improved after capture."
+          required: true
+        - label: "我确认有权公开分享上述文本/代码片段，并同意以开源数字馆藏形式在 Modelapse 署名展示。 / I have the right to share this material for public archival display on Modelapse."
+          required: true

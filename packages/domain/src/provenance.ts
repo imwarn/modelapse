@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 无外部模块依赖，定义纯领域溯源常量与等级映射表
+ * [OUTPUT]: 导出 ExecutionPath、EvidenceLevel、evidenceRank、isEvidenceCompatible 与 EvidenceSummary
+ * [POS]: packages/domain 的来源与可信证据等级契约，支撑四级博物馆火漆印章与执行路径校验
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
 export const executionPaths = [
   "first_party_direct",
   "first_party_product",

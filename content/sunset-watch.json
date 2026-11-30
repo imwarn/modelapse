@@ -1,0 +1,92 @@
+[
+  {
+    "id": "gpt-4o-2024-05-13",
+    "modelName": "GPT-4o (2024-05-13)",
+    "providerName": "OpenAI",
+    "status": "counting_down",
+    "sunsetDate": "2026-12-31",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 0,
+    "linkedModelSlug": null,
+    "note": {
+      "zh": "初代 Omni 多模态旗舰的 2024 年 5 月历史快照，正处于停服前重点监控窗口；计划在端点关闭前通过 CLI 完成全部 10 道经典母版的 Tier 1 实时封存。",
+      "en": "Inaugural May 2024 Omni snapshot under active sunset watch; scheduled for full 10-template Tier 1 live capture before endpoint shutdown."
+    }
+  },
+  {
+    "id": "gemini-2-5-pro",
+    "modelName": "Gemini 2.5 Pro",
+    "providerName": "Google DeepMind",
+    "status": "counting_down",
+    "sunsetDate": "2027-03-25",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 4,
+    "linkedModelSlug": "gemini-2-5-pro",
+    "note": {
+      "zh": "已完成视觉空间与单文件沙盒厅 4 道母版实时采样，其余 6 道中文语境、逻辑化石与灵魂厅母版列入本轮抢救队列，赶在 2.5 世代步入停服窗口前补齐。",
+      "en": "Four visual and interactive-sandbox templates sealed live; the remaining six Chinese, logic-fossil, and craft-soul prompts are queued ahead of the 2.5 series deprecation window."
+    }
+  },
+  {
+    "id": "gpt-4-0314",
+    "modelName": "GPT-4-0314",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2024-06-13",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 5,
+    "linkedModelSlug": "gpt-4-0314",
+    "note": {
+      "zh": "2023 年圆周率日初代快照已随官方计划下线；馆内已抢救并归档鹈鹕 SVG、8:47 挂钟、旋转六边形弹球、春风里站牌与 Strawberry 化石等 5 件核心切片。",
+      "en": "The original Pi Day 2023 snapshot is retired; five core exhibits—Pelican SVG, 8:47 clock, spinning hexagon, Chunfengli sign, and tokenizer fossils—are preserved in the vault."
+    }
+  },
+  {
+    "id": "claude-3-opus",
+    "modelName": "Claude 3 Opus",
+    "providerName": "Anthropic",
+    "status": "rescued",
+    "sunsetDate": "2025-06-30",
+    "sourceUrl": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 2,
+    "linkedModelSlug": "claude-3-opus",
+    "note": {
+      "zh": "已在 2025 年 6 月退役封存前保留鲁迅笔意短章与三问墓志铭原件；持续向社区征集该模型在 SVG 与 HTML 沙盒母版下的 Tier 3 历史输出。",
+      "en": "Preserved its Lu Xun satire and time-capsule epitaph before the June 2025 sunset; community Tier 3 donations remain open for its SVG and HTML sandbox runs."
+    }
+  },
+  {
+    "id": "o1-preview",
+    "modelName": "o1-preview",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2025-07-28",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 3,
+    "linkedModelSlug": "o1-preview",
+    "note": {
+      "zh": "初代测试时强化学习推理预览版已于 2025 年 7 月停服；馆内已封存 8:47 挂钟、旋转六边形弹球与五十米洗车店 3 件代表展品。",
+      "en": "Retired in July 2025 as preview reasoning snapshots wound down; three signature runs—8:47 clock, spinning hexagon, and the 50-meter car wash riddle—are sealed."
+    }
+  },
+  {
+    "id": "deepseek-r1-zero",
+    "modelName": "DeepSeek-R1-Zero",
+    "providerName": "DeepSeek",
+    "status": "weights_archived",
+    "sunsetDate": "2025-05-28",
+    "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 4,
+    "linkedModelSlug": "deepseek-r1-zero",
+    "note": {
+      "zh": "纯强化学习涌现科研初代权重已永久开源归档，馆内已收录 4 件含原始思考切片的展品，后续 6 道母版可通过本地权重加载持续补采（Tier 2）。",
+      "en": "Pure-RL scientific checkpoint is permanently preserved as open weights; four exhibits with raw reasoning traces are archived, and the rest remain revivable via Tier 2 local runs."
+    }
+  }
+]

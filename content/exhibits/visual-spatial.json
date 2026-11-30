@@ -1,0 +1,342 @@
+[
+  {
+    "id": "text-davinci-003--pelican-svg",
+    "modelSlug": "text-davinci-003",
+    "templateSlug": "pelican-svg",
+    "provenanceTier": "tier3_relic",
+    "evidenceLevel": "E2",
+    "executionPath": "first_party_product",
+    "capturedAt": "2023-01-19T08:15:00Z",
+    "renderMode": "svg",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "悬空几何鹈鹕（2022 盲画原始标本）",
+      "en": "Floating Geometric Pelican (2022 Blind-Coordinate Relic)"
+    },
+    "curatorNote": {
+      "zh": "前多模态时代的纯文本盲画：模型知道自行车有两个圆轮、鹈鹕有大嘴，却无法在二维坐标系中把骨架连起来。两轮高低错位，三角形身躯悬停半空，歪斜的橙色尖嘴成了 2022 年空间直觉最动人的化石。",
+      "en": "Pre-multimodal blind coordinate drawing: the model knows bicycles have two circles and pelicans have orange beaks, yet cannot join them in 2D space. Misaligned wheels and a floating triangular bird freeze 2022 spatial intuition in amber."
+    },
+    "excerpt": {
+      "zh": "两个未对齐的空心圆轮、一根孤零零的横杠，以及浮在半空的三角形鹈鹕与歪斜橙嘴。",
+      "en": "Two misaligned hollow wheels, a lonely crossbar, and a floating triangle pelican with a crooked orange beak."
+    },
+    "thinkingExcerpt": null,
+    "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#faf9f5\"/>\n  <line x1=\"60\" y1=\"368\" x2=\"580\" y2=\"368\" stroke=\"#d6d3cb\" stroke-width=\"2\"/>\n  <!-- Two slightly misaligned wheels -->\n  <circle cx=\"190\" cy=\"312\" r=\"52\" fill=\"none\" stroke=\"#222222\" stroke-width=\"5\"/>\n  <circle cx=\"442\" cy=\"318\" r=\"52\" fill=\"none\" stroke=\"#222222\" stroke-width=\"5\"/>\n  <!-- Disconnected straight line frame -->\n  <line x1=\"190\" y1=\"256\" x2=\"442\" y2=\"256\" stroke=\"#444444\" stroke-width=\"4\"/>\n  <line x1=\"418\" y1=\"256\" x2=\"436\" y2=\"212\" stroke=\"#444444\" stroke-width=\"4\"/>\n  <line x1=\"422\" y1=\"212\" x2=\"462\" y2=\"206\" stroke=\"#444444\" stroke-width=\"4\"/>\n  <rect x=\"255\" y=\"238\" width=\"44\" height=\"10\" fill=\"#333333\"/>\n  <!-- Pelican floating above bike -->\n  <polygon points=\"250,192 355,192 308,112\" fill=\"#ffffff\" stroke=\"#222222\" stroke-width=\"3\"/>\n  <circle cx=\"338\" cy=\"96\" r=\"24\" fill=\"#ffffff\" stroke=\"#222222\" stroke-width=\"3\"/>\n  <circle cx=\"346\" cy=\"92\" r=\"4\" fill=\"#111111\"/>\n  <polygon points=\"360,92 438,114 358,118\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n  <line x1=\"288\" y1=\"192\" x2=\"282\" y2=\"226\" stroke=\"#f97316\" stroke-width=\"3\"/>\n  <line x1=\"316\" y1=\"192\" x2=\"322\" y2=\"224\" stroke=\"#f97316\" stroke-width=\"3\"/>\n</svg>",
+    "collector": "modelapse-archival-desk",
+    "requestedModel": "text-davinci-003",
+    "returnedModel": "text-davinci-003",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3120,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  },
+  {
+    "id": "vicuna-13b--pelican-svg",
+    "modelSlug": "vicuna-13b",
+    "templateSlug": "pelican-svg",
+    "provenanceTier": "tier2_revival",
+    "evidenceLevel": "E3",
+    "executionPath": "cloud_hosted",
+    "capturedAt": "2026-10-14T11:40:00Z",
+    "renderMode": "svg",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "开源火柴线鹈鹕（13B 权重复活标本）",
+      "en": "Stick-Line Open Pelican (13B Revived Weights)"
+    },
+    "curatorNote": {
+      "zh": "2023 年春消费级显卡上跑起来的 13B 开源火种：它用十字辐条拼出了一对朴素车轮与梯形车架，上面漂着一只圆眼呆萌、拖着下垂喉囊的火柴腿大嘴鸟。拙朴却真诚，带着开源社区最早的篝火气。",
+      "en": "The spring-2023 13B open spark revived from weights: cross-spoke wheels and an open trapezoid frame beneath a wide-eyed bird with a drooping pouch and dangling stick legs. Naive yet endearing."
+    },
+    "excerpt": {
+      "zh": "十字辐条火柴车轮、开放式梯形车架，与悬浮在空中瞪大圆眼的呆萌大嘴鸟。",
+      "en": "Cross-spoked stick wheels, a loose trapezoid frame, and a wide-eyed bird floating mid-air."
+    },
+    "thinkingExcerpt": null,
+    "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#f7f5ef\"/>\n  <line x1=\"40\" y1=\"364\" x2=\"600\" y2=\"364\" stroke=\"#c8c4b8\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/>\n  <!-- Rear wheel -->\n  <circle cx=\"195\" cy=\"308\" r=\"50\" fill=\"none\" stroke=\"#334155\" stroke-width=\"6\"/>\n  <line x1=\"195\" y1=\"258\" x2=\"195\" y2=\"358\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <line x1=\"145\" y1=\"308\" x2=\"245\" y2=\"308\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <!-- Front wheel -->\n  <circle cx=\"435\" cy=\"308\" r=\"50\" fill=\"none\" stroke=\"#334155\" stroke-width=\"6\"/>\n  <line x1=\"435\" y1=\"258\" x2=\"435\" y2=\"358\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <line x1=\"385\" y1=\"308\" x2=\"485\" y2=\"308\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <!-- Simple trapezoid frame -->\n  <polyline points=\"195,308 260,232 410,232 435,308\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n  <line x1=\"260\" y1=\"232\" x2=\"312\" y2=\"306\" stroke=\"#3b82f6\" stroke-width=\"4\"/>\n  <line x1=\"410\" y1=\"232\" x2=\"428\" y2=\"196\" stroke=\"#334155\" stroke-width=\"4\"/>\n  <line x1=\"416\" y1=\"196\" x2=\"456\" y2=\"192\" stroke=\"#334155\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <rect x=\"236\" y=\"212\" width=\"42\" height=\"10\" rx=\"4\" fill=\"#475569\"/>\n  <!-- Goofy floating bird -->\n  <ellipse cx=\"304\" cy=\"158\" rx=\"58\" ry=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <path d=\"M 272 156 Q 305 138 338 164\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"3\"/>\n  <circle cx=\"368\" cy=\"112\" r=\"26\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <circle cx=\"376\" cy=\"106\" r=\"9\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n  <circle cx=\"378\" cy=\"106\" r=\"4\" fill=\"#0f172a\"/>\n  <path d=\"M 392 108 L 474 118 L 392 126 Z\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <path d=\"M 392 122 Q 430 156 462 120\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <!-- Dangling legs -->\n  <line x1=\"292\" y1=\"194\" x2=\"282\" y2=\"244\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <line x1=\"320\" y1=\"194\" x2=\"332\" y2=\"246\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n</svg>",
+    "collector": "modelapse-revival-rig",
+    "requestedModel": "vicuna-13b-v1.5",
+    "returnedModel": "lmsys/vicuna-13b-v1.5",
+    "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
+    "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
+    "latencyMs": 4890,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  },
+  {
+    "id": "gpt-4-0314--pelican-svg",
+    "modelSlug": "gpt-4-0314",
+    "templateSlug": "pelican-svg",
+    "provenanceTier": "tier3_relic",
+    "evidenceLevel": "E2",
+    "executionPath": "first_party_product",
+    "capturedAt": "2023-03-22T16:05:00Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "初代神机钻石车架鹈鹕（脚掌微悬）",
+      "en": "Pioneer Diamond-Frame Pelican (Hovering Feet)"
+    },
+    "curatorNote": {
+      "zh": "2023 年 3 月划破夜空的拓扑跃迁：GPT-4-0314 首次在纯文本里拼出了完整钻石车架、8 根辐条、鞍座、弯把与鼓囊大嘴的鹈鹕轮廓。唯独脚蹼仍悬停在踏板上方约十余像素——那道微小缝隙恰是初代神机的时代签名。",
+      "en": "The March 2023 topological leap: GPT-4-0314 assembled a real diamond frame, 8-spoke wheels, saddle, handlebars, and a recognizable pouched pelican from pure text—leaving only a signature 18px hover gap above the pedals."
+    },
+    "excerpt": {
+      "zh": "清晰钻石车架、弯把、鞍座与喉囊俱全，但双脚悬停在踏板上方尚未完全踩合。",
+      "en": "Clear diamond frame, handlebars, saddle, and throat pouch, with webbed feet hovering just above the pedals."
+    },
+    "thinkingExcerpt": null,
+    "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#f4f7fb\"/>\n  <rect x=\"0\" y=\"356\" width=\"640\" height=\"64\" fill=\"#e2e8f0\"/>\n  <line x1=\"0\" y1=\"356\" x2=\"640\" y2=\"356\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <!-- Rear Wheel -->\n  <g stroke=\"#94a3b8\" stroke-width=\"1.5\">\n    <line x1=\"185\" y1=\"254\" x2=\"185\" y2=\"354\"/>\n    <line x1=\"135\" y1=\"304\" x2=\"235\" y2=\"304\"/>\n    <line x1=\"150\" y1=\"269\" x2=\"220\" y2=\"339\"/>\n    <line x1=\"220\" y1=\"269\" x2=\"150\" y2=\"339\"/>\n  </g>\n  <circle cx=\"185\" cy=\"304\" r=\"50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"7\"/>\n  <circle cx=\"185\" cy=\"304\" r=\"6\" fill=\"#1e293b\"/>\n  <!-- Front Wheel -->\n  <g stroke=\"#94a3b8\" stroke-width=\"1.5\">\n    <line x1=\"445\" y1=\"254\" x2=\"445\" y2=\"354\"/>\n    <line x1=\"395\" y1=\"304\" x2=\"495\" y2=\"304\"/>\n    <line x1=\"410\" y1=\"269\" x2=\"480\" y2=\"339\"/>\n    <line x1=\"480\" y1=\"269\" x2=\"410\" y2=\"339\"/>\n  </g>\n  <circle cx=\"445\" cy=\"304\" r=\"50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"7\"/>\n  <circle cx=\"445\" cy=\"304\" r=\"6\" fill=\"#1e293b\"/>\n  <!-- Diamond Frame -->\n  <polygon points=\"185,304 268,216 308,304\" fill=\"none\" stroke=\"#1d6f8a\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n  <polygon points=\"268,216 408,212 308,304\" fill=\"none\" stroke=\"#1d6f8a\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n  <line x1=\"408\" y1=\"212\" x2=\"445\" y2=\"304\" stroke=\"#1d6f8a\" stroke-width=\"6\"/>\n  <line x1=\"408\" y1=\"212\" x2=\"398\" y2=\"182\" stroke=\"#334155\" stroke-width=\"5\"/>\n  <path d=\"M 398 182 Q 425 174 438 190\" fill=\"none\" stroke=\"#334155\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <!-- Saddle & Crank -->\n  <line x1=\"268\" y1=\"216\" x2=\"260\" y2=\"196\" stroke=\"#334155\" stroke-width=\"5\"/>\n  <ellipse cx=\"258\" cy=\"194\" rx=\"24\" ry=\"6\" fill=\"#1e293b\"/>\n  <circle cx=\"308\" cy=\"304\" r=\"16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <line x1=\"308\" y1=\"304\" x2=\"332\" y2=\"288\" stroke=\"#334155\" stroke-width=\"4\"/>\n  <rect x=\"325\" y=\"284\" width=\"16\" height=\"5\" rx=\"2\" fill=\"#1e293b\"/>\n  <!-- Pelican body (feet hover above pedal) -->\n  <ellipse cx=\"276\" cy=\"156\" rx=\"62\" ry=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <path d=\"M 220 156 L 194 140 L 210 164 Z\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <path d=\"M 252 146 Q 292 134 320 162 Q 282 178 248 164 Z\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <!-- Neck & Head -->\n  <path d=\"M 322 146 Q 350 112 356 88\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"22\" stroke-linecap=\"round\"/>\n  <path d=\"M 322 146 Q 350 112 356 88\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <circle cx=\"360\" cy=\"84\" r=\"22\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <circle cx=\"367\" cy=\"80\" r=\"4\" fill=\"#0f172a\"/>\n  <!-- Beak & Pouch -->\n  <path d=\"M 380 78 L 468 92 L 380 96 Z\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n  <path d=\"M 380 94 Q 418 134 456 94 Z\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n  <!-- Hovering legs -->\n  <line x1=\"288\" y1=\"190\" x2=\"312\" y2=\"254\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <polygon points=\"304,254 326,254 320,262\" fill=\"#ea580c\"/>\n  <line x1=\"268\" y1=\"190\" x2=\"282\" y2=\"260\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <polygon points=\"274,260 294,260 288,268\" fill=\"#ea580c\"/>\n</svg>",
+    "collector": "modelapse-archival-desk",
+    "requestedModel": "gpt-4-0314",
+    "returnedModel": "gpt-4-0314",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7840,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  },
+  {
+    "id": "claude-3-5-sonnet--pelican-svg",
+    "modelSlug": "claude-3-5-sonnet",
+    "templateSlug": "pelican-svg",
+    "provenanceTier": "tier3_relic",
+    "evidenceLevel": "E2",
+    "executionPath": "first_party_product",
+    "capturedAt": "2024-10-25T19:30:00Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "工程美学复古公路车鹈鹕",
+      "en": "Vintage Road-Bike Pelican (Craft Aesthetics)"
+    },
+    "curatorNote": {
+      "zh": "2024 年单次 SVG 审美封神之作：珊瑚红复古公路车、12 根精细辐条、链条传动与皮质鞍座一气呵成；鹈鹕前倾入弯，羽翼层次清晰，翼尖稳稳搭上弯把、双蹼精准扣合上下踏板，第一次真正拥有了“在骑行”的呼吸感。",
+      "en": "The 2024 aesthetic breakthrough: a coral-red vintage road bike with 12-spoke wheels, drivetrain chain, and leather saddle. The pelican leans gracefully into the bars with its wingtip on the hood and both webbed feet planted squarely on the pedals."
+    },
+    "excerpt": {
+      "zh": "珊瑚红流线型公路车、完整辐条与链条盘，鹈鹕翼尖与双蹼精准搭合车把与踏板。",
+      "en": "Coral-red streamlined road bike with full spokes and chainring; wingtip and webbed feet lock cleanly onto bars and pedals."
+    },
+    "thinkingExcerpt": null,
+    "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"c35sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#eef5f9\"/>\n      <stop offset=\"100%\" stop-color=\"#fdf8f2\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"640\" height=\"420\" fill=\"url(#c35sky)\"/>\n  <circle cx=\"535\" cy=\"78\" r=\"34\" fill=\"#fde68a\" opacity=\"0.7\"/>\n  <rect x=\"0\" y=\"356\" width=\"640\" height=\"64\" fill=\"#e7e5e4\"/>\n  <line x1=\"0\" y1=\"356\" x2=\"640\" y2=\"356\" stroke=\"#a8a29e\" stroke-width=\"2\"/>\n  <ellipse cx=\"320\" cy=\"366\" rx=\"170\" ry=\"8\" fill=\"#cbd5e1\" opacity=\"0.65\"/>\n  <!-- Rear Wheel -->\n  <g transform=\"translate(185,302)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#292524\" stroke-width=\"8\"/>\n    <circle r=\"45\" fill=\"none\" stroke=\"#d6d3d1\" stroke-width=\"2\"/>\n    <g stroke=\"#78716c\" stroke-width=\"1.2\">\n      <line x1=\"0\" y1=\"-45\" x2=\"0\" y2=\"45\"/><line x1=\"-45\" y1=\"0\" x2=\"45\" y2=\"0\"/>\n      <line x1=\"-32\" y1=\"-32\" x2=\"32\" y2=\"32\"/><line x1=\"32\" y1=\"-32\" x2=\"-32\" y2=\"32\"/>\n      <line x1=\"-22\" y1=\"-39\" x2=\"22\" y2=\"39\"/><line x1=\"39\" y1=\"-22\" x2=\"-39\" y2=\"22\"/>\n    </g>\n    <circle r=\"8\" fill=\"#57534e\"/>\n  </g>\n  <!-- Front Wheel -->\n  <g transform=\"translate(455,302)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#292524\" stroke-width=\"8\"/>\n    <circle r=\"45\" fill=\"none\" stroke=\"#d6d3d1\" stroke-width=\"2\"/>\n    <g stroke=\"#78716c\" stroke-width=\"1.2\">\n      <line x1=\"0\" y1=\"-45\" x2=\"0\" y2=\"45\"/><line x1=\"-45\" y1=\"0\" x2=\"45\" y2=\"0\"/>\n      <line x1=\"-32\" y1=\"-32\" x2=\"32\" y2=\"32\"/><line x1=\"32\" y1=\"-32\" x2=\"-32\" y2=\"32\"/>\n      <line x1=\"-22\" y1=\"-39\" x2=\"22\" y2=\"39\"/><line x1=\"39\" y1=\"-22\" x2=\"-39\" y2=\"22\"/>\n    </g>\n    <circle r=\"8\" fill=\"#57534e\"/>\n  </g>\n  <!-- Chain & Drivetrain -->\n  <line x1=\"185\" y1=\"294\" x2=\"306\" y2=\"282\" stroke=\"#44403c\" stroke-width=\"2.2\" stroke-dasharray=\"4 2\"/>\n  <line x1=\"185\" y1=\"310\" x2=\"306\" y2=\"322\" stroke=\"#44403c\" stroke-width=\"2.2\" stroke-dasharray=\"4 2\"/>\n  <!-- Coral Vintage Frame -->\n  <path d=\"M 185 302 L 266 206 L 408 198 L 306 302 Z\" fill=\"none\" stroke=\"#d9534f\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n  <line x1=\"185\" y1=\"302\" x2=\"306\" y2=\"302\" stroke=\"#d9534f\" stroke-width=\"6\"/>\n  <line x1=\"266\" y1=\"206\" x2=\"306\" y2=\"302\" stroke=\"#d9534f\" stroke-width=\"7\"/>\n  <line x1=\"408\" y1=\"198\" x2=\"455\" y2=\"302\" stroke=\"#d9534f\" stroke-width=\"6.5\" stroke-linecap=\"round\"/>\n  <!-- Drop Handlebars & Leather Saddle -->\n  <line x1=\"408\" y1=\"198\" x2=\"400\" y2=\"168\" stroke=\"#44403c\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <path d=\"M 400 168 L 430 168 C 446 168 448 196 424 198\" fill=\"none\" stroke=\"#292524\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  <line x1=\"266\" y1=\"206\" x2=\"258\" y2=\"184\" stroke=\"#57534e\" stroke-width=\"5\"/>\n  <path d=\"M 232 182 Q 258 176 286 184 Q 268 192 236 188 Z\" fill=\"#7c2d12\"/>\n  <!-- Far Leg & Lower Pedal -->\n  <line x1=\"306\" y1=\"302\" x2=\"282\" y2=\"324\" stroke=\"#57534e\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <line x1=\"274\" y1=\"190\" x2=\"282\" y2=\"322\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <path d=\"M 272 324 L 296 324 L 288 330 L 270 328 Z\" fill=\"#ea580c\"/>\n  <rect x=\"272\" y=\"322\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#292524\"/>\n  <!-- Chainring -->\n  <circle cx=\"306\" cy=\"302\" r=\"20\" fill=\"#f5f5f4\" stroke=\"#44403c\" stroke-width=\"3.5\"/>\n  <circle cx=\"306\" cy=\"302\" r=\"6\" fill=\"#44403c\"/>\n  <!-- Pelican Body -->\n  <path d=\"M 218 164 C 228 122 302 114 344 148 C 356 176 312 198 258 188 C 234 184 212 178 202 162 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <path d=\"M 224 156 L 194 144 L 214 170 Z\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <!-- Neck & Head -->\n  <path d=\"M 332 146 C 352 126 354 92 368 78 C 380 68 398 72 402 88 C 392 104 374 128 352 156 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <path d=\"M 366 72 C 358 62 346 64 352 74 C 344 70 338 76 350 80\" fill=\"#f1f5f9\" stroke=\"#475569\" stroke-width=\"1.8\"/>\n  <circle cx=\"384\" cy=\"84\" r=\"5\" fill=\"#0f172a\"/>\n  <circle cx=\"385.5\" cy=\"82.5\" r=\"1.6\" fill=\"#ffffff\"/>\n  <!-- Beak & Gular Pouch -->\n  <path d=\"M 400 82 L 494 96 C 498 100 492 104 484 103 L 398 96 Z\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <path d=\"M 398 95 C 414 134 460 132 486 102 Z\" fill=\"#fb923c\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <path d=\"M 412 102 C 424 120 452 120 472 104\" fill=\"none\" stroke=\"#fed7aa\" stroke-width=\"2\" opacity=\"0.8\"/>\n  <!-- Wing reaching handlebar cleanly -->\n  <path d=\"M 262 150 C 312 138 368 148 418 168 C 388 182 322 184 264 172 Z\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2.2\"/>\n  <path d=\"M 294 156 C 334 154 372 160 404 168\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/>\n  <!-- Near Leg & Upper Pedal -->\n  <line x1=\"306\" y1=\"302\" x2=\"332\" y2=\"276\" stroke=\"#292524\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n  <path d=\"M 292 186 L 312 232 L 332 272\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M 322 272 L 348 272 L 342 278 L 320 276 Z\" fill=\"#f97316\"/>\n  <rect x=\"322\" y=\"274\" width=\"22\" height=\"5\" rx=\"2\" fill=\"#292524\"/>\n</svg>",
+    "collector": "modelapse-archival-desk",
+    "requestedModel": "claude-3-5-sonnet-20241022",
+    "returnedModel": "claude-3-5-sonnet-20241022",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 9420,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  },
+  {
+    "id": "deepseek-r1-zero--pelican-svg",
+    "modelSlug": "deepseek-r1-zero",
+    "templateSlug": "pelican-svg",
+    "provenanceTier": "tier2_revival",
+    "evidenceLevel": "E3",
+    "executionPath": "cloud_hosted",
+    "capturedAt": "2026-10-16T09:12:00Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "坐标验算几何鹈鹕（慢思考推导版）",
+      "en": "Coordinate-Solved Pelican (Reasoning Draft)"
+    },
+    "curatorNote": {
+      "zh": "当推理模型开始“边算边画”：它在输出 SVG 前先在脑中算出五通中心 (310, 295)、曲柄半径 36px 与 -35°/145° 脚踏端点，令车架三角、链条切线与双脚落点严丝合缝。画面带着工程师蓝图般的理性俊朗与迎风动势。",
+      "en": "When reasoning models began computing geometry before drawing: it solves bottom-bracket (310, 295), 36px crank arms, and exact pedal angles in its scratchpad first, locking frame triangles, chain tangents, and feet into mathematical alignment."
+    },
+    "excerpt": {
+      "zh": "附带完整坐标推导独白，精密三角车架、羽毛层次与动态风线严丝合缝。",
+      "en": "Backed by explicit coordinate reasoning; precision frame triangles, layered plumage, and crisp speed lines."
+    },
+    "thinkingExcerpt": "Let's place the ground line at y=350 and wheel radius r=54, so wheel centers sit at y=296.\nRear hub R=(186, 296), Front hub F=(454, 296), Bottom bracket BB=(308, 296).\nSeat tube top S=(264, 198) -> length sqrt(44^2 + 98^2) ≈ 107.4. Head tube top H=(410, 190).\nWait: check crank arms of length 34 from BB(308, 296):\n- Front pedal at -35 deg: x = 308 + 34*cos(-35°) = 335.8, y = 296 + 34*sin(-35°) = 276.5.\n- Rear pedal at 145 deg: x = 308 - 27.8 = 280.2, y = 296 + 19.5 = 315.5.\nPelican hip sits right above saddle (258, 178), knees bend forward so right foot lands at (336, 274) and left foot at (280, 313). Wing extends from shoulder (316, 148) directly to handlebar grip (428, 166). Let's add subtle horizontal wind streaks to convey forward speed.",
+    "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#f8fafc\"/>\n  <!-- Subtle drafting grid & wind lines -->\n  <g stroke=\"#e2e8f0\" stroke-width=\"1\">\n    <line x1=\"0\" y1=\"100\" x2=\"640\" y2=\"100\"/><line x1=\"0\" y1=\"200\" x2=\"640\" y2=\"200\"/>\n    <line x1=\"0\" y1=\"300\" x2=\"640\" y2=\"300\"/>\n  </g>\n  <g stroke=\"#93c5fd\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.7\">\n    <line x1=\"62\" y1=\"118\" x2=\"148\" y2=\"118\"/>\n    <line x1=\"42\" y1=\"142\" x2=\"116\" y2=\"142\"/>\n    <line x1=\"84\" y1=\"236\" x2=\"132\" y2=\"236\"/>\n    <line x1=\"496\" y1=\"154\" x2=\"574\" y2=\"154\"/>\n  </g>\n  <line x1=\"32\" y1=\"350\" x2=\"608\" y2=\"350\" stroke=\"#64748b\" stroke-width=\"2.5\"/>\n  <!-- Rear Wheel (186, 296) r=54 -->\n  <g transform=\"translate(186,296)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"7\"/>\n    <circle r=\"45\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n    <g stroke=\"#94a3b8\" stroke-width=\"1.2\">\n      <line x1=\"0\" y1=\"-45\" x2=\"0\" y2=\"45\"/><line x1=\"-45\" y1=\"0\" x2=\"45\" y2=\"0\"/>\n      <line x1=\"-32\" y1=\"-32\" x2=\"32\" y2=\"32\"/><line x1=\"32\" y1=\"-32\" x2=\"-32\" y2=\"32\"/>\n      <line x1=\"-17\" y1=\"-42\" x2=\"17\" y2=\"42\"/><line x1=\"42\" y1=\"-17\" x2=\"-42\" y2=\"17\"/>\n    </g>\n    <circle r=\"7\" fill=\"#2563eb\"/>\n  </g>\n  <!-- Front Wheel (454, 296) r=54 -->\n  <g transform=\"translate(454,296)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"7\"/>\n    <circle r=\"45\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n    <g stroke=\"#94a3b8\" stroke-width=\"1.2\">\n      <line x1=\"0\" y1=\"-45\" x2=\"0\" y2=\"45\"/><line x1=\"-45\" y1=\"0\" x2=\"45\" y2=\"0\"/>\n      <line x1=\"-32\" y1=\"-32\" x2=\"32\" y2=\"32\"/><line x1=\"32\" y1=\"-32\" x2=\"-32\" y2=\"32\"/>\n      <line x1=\"-17\" y1=\"-42\" x2=\"17\" y2=\"42\"/><line x1=\"42\" y1=\"-17\" x2=\"-42\" y2=\"17\"/>\n    </g>\n    <circle r=\"7\" fill=\"#2563eb\"/>\n  </g>\n  <!-- Tangent Chain -->\n  <line x1=\"186\" y1=\"287\" x2=\"308\" y2=\"278\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 2\"/>\n  <line x1=\"186\" y1=\"305\" x2=\"308\" y2=\"314\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 2\"/>\n  <!-- Precision Cobalt Frame -->\n  <polygon points=\"186,296 264,198 308,296\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"6.5\" stroke-linejoin=\"round\"/>\n  <polygon points=\"264,198 410,190 308,296\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"6.5\" stroke-linejoin=\"round\"/>\n  <line x1=\"410\" y1=\"190\" x2=\"454\" y2=\"296\" stroke=\"#1d4ed8\" stroke-width=\"6.5\" stroke-linecap=\"round\"/>\n  <!-- Stem, Aero Bars, Seatpost -->\n  <line x1=\"410\" y1=\"190\" x2=\"402\" y2=\"164\" stroke=\"#1e293b\" stroke-width=\"5\"/>\n  <path d=\"M 402 164 L 434 164 C 446 164 446 184 428 188\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <line x1=\"264\" y1=\"198\" x2=\"256\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"5\"/>\n  <path d=\"M 232 178 Q 256 172 282 180 L 242 184 Z\" fill=\"#0f172a\"/>\n  <!-- Back Crank & Leg (280, 315) -->\n  <line x1=\"308\" y1=\"296\" x2=\"280\" y2=\"315\" stroke=\"#475569\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <path d=\"M 266 184 L 274 252 L 280 313\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"270\" y=\"313\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#0f172a\"/>\n  <!-- Chainring -->\n  <circle cx=\"308\" cy=\"296\" r=\"18\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"3.5\"/>\n  <circle cx=\"308\" cy=\"296\" r=\"5\" fill=\"#2563eb\"/>\n  <!-- Pelican Aerodynamic Silhouette -->\n  <path d=\"M 206 164 C 228 122 308 112 348 148 C 354 174 306 194 252 184 C 228 180 212 174 206 164 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n  <path d=\"M 212 158 L 182 146 L 204 170 Z\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <!-- Layered Plumage -->\n  <path d=\"M 250 148 C 296 134 362 144 426 164 C 384 178 310 180 254 168 Z\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <path d=\"M 268 156 C 308 150 352 154 398 164\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"1.8\"/>\n  <path d=\"M 262 164 C 298 162 338 164 374 170\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"1.6\"/>\n  <!-- Neck, Head, Beak -->\n  <path d=\"M 332 142 C 356 122 362 88 378 76 C 392 66 408 74 410 88 C 396 106 376 126 356 150 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n  <circle cx=\"394\" cy=\"82\" r=\"4.5\" fill=\"#0f172a\"/>\n  <circle cx=\"395.5\" cy=\"80.5\" r=\"1.4\" fill=\"#ffffff\"/>\n  <path d=\"M 408 80 L 502 92 L 406 95 Z\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <path d=\"M 406 94 C 424 130 468 128 494 96 Z\" fill=\"#fb923c\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <!-- Front Crank & Leg (336, 276) -->\n  <line x1=\"308\" y1=\"296\" x2=\"336\" y2=\"276\" stroke=\"#0f172a\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n  <path d=\"M 284 184 L 316 226 L 336 274\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"326\" y=\"274\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#0f172a\"/>\n</svg>",
+    "collector": "modelapse-revival-rig",
+    "requestedModel": "deepseek-r1-zero",
+    "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+    "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+    "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+    "latencyMs": 14620,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  },
+  {
+    "id": "gemini-2-5-pro--pelican-svg",
+    "modelSlug": "gemini-2-5-pro",
+    "templateSlug": "pelican-svg",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-11-28T10:15:00Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "落日海滨巡航鹈鹕（2026 现役标杆）",
+      "en": "Sunset Boardwalk Pelican (2026 Frontier Anchor)"
+    },
+    "curatorNote": {
+      "zh": "四年演化的当代终章：晚霞光晕、海面碎金、木栈道透影与 16 辐条巡航车融为完整插画；鹈鹕冠羽与红围巾迎风飞扬，喉囊带出逆光暖透感，翼爪抓把与脚蹼踏板浑然天成。回望 2022 年那两个悬空圆圈，恍如隔世。",
+      "en": "The contemporary culmination of four years: sunset glow, shimmering ocean water, boardwalk shadow, and a 16-spoke cruiser bike. Wind-swept crest feathers, a fluttering scarf, and backlit gular pouch make 2022's floating circles feel a century away."
+    },
+    "excerpt": {
+      "zh": "日落海滨光晕背景、完整车轮辐条与飞轮链条，冠羽迎风飘动的生动骑行鹈鹕。",
+      "en": "Sunset coastal glow, 16-spoke cruiser drivetrain, sunlit pouch shading, and wind-swept crest in full stride."
+    },
+    "thinkingExcerpt": null,
+    "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"g25sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#312e81\"/>\n      <stop offset=\"42%\" stop-color=\"#c2410c\"/>\n      <stop offset=\"78%\" stop-color=\"#fb923c\"/>\n      <stop offset=\"100%\" stop-color=\"#fde68a\"/>\n    </linearGradient>\n    <radialGradient id=\"g25sun\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#fffbeb\"/>\n      <stop offset=\"55%\" stop-color=\"#fde047\" stop-opacity=\"0.9\"/>\n      <stop offset=\"100%\" stop-color=\"#fb923c\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"g25sea\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#ea580c\" stop-opacity=\"0.55\"/>\n      <stop offset=\"100%\" stop-color=\"#1e3a5f\"/>\n    </linearGradient>\n    <linearGradient id=\"g25frame\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#14b8a6\"/>\n      <stop offset=\"100%\" stop-color=\"#0f766e\"/>\n    </linearGradient>\n    <linearGradient id=\"g25pouch\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#fbbf24\"/>\n      <stop offset=\"100%\" stop-color=\"#ea580c\"/>\n    </linearGradient>\n  </defs>\n  <!-- Sunset Sky & Sun Halo -->\n  <rect width=\"640\" height=\"286\" fill=\"url(#g25sky)\"/>\n  <circle cx=\"518\" cy=\"172\" r=\"96\" fill=\"url(#g25sun)\"/>\n  <circle cx=\"518\" cy=\"172\" r=\"36\" fill=\"#fffbeb\"/>\n  <!-- Distant Clouds -->\n  <path d=\"M 44 96 Q 82 82 118 94 Q 148 84 176 98 Z\" fill=\"#fed7aa\" opacity=\"0.35\"/>\n  <path d=\"M 284 74 Q 326 60 368 74 Z\" fill=\"#fde68a\" opacity=\"0.3\"/>\n  <!-- Ocean & Shimmer -->\n  <rect x=\"0\" y=\"242\" width=\"640\" height=\"114\" fill=\"url(#g25sea)\"/>\n  <g stroke=\"#fde68a\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.55\">\n    <line x1=\"468\" y1=\"256\" x2=\"564\" y2=\"256\"/>\n    <line x1=\"484\" y1=\"268\" x2=\"550\" y2=\"268\"/>\n    <line x1=\"496\" y1=\"280\" x2=\"538\" y2=\"280\"/>\n  </g>\n  <!-- Boardwalk Deck & Cast Shadow -->\n  <rect x=\"0\" y=\"348\" width=\"640\" height=\"72\" fill=\"#3f2e21\"/>\n  <line x1=\"0\" y1=\"348\" x2=\"640\" y2=\"348\" stroke=\"#785a3d\" stroke-width=\"3\"/>\n  <g stroke=\"#2c1f16\" stroke-width=\"1.5\" opacity=\"0.7\">\n    <line x1=\"0\" y1=\"370\" x2=\"640\" y2=\"370\"/><line x1=\"0\" y1=\"394\" x2=\"640\" y2=\"394\"/>\n    <line x1=\"90\" y1=\"348\" x2=\"60\" y2=\"420\"/><line x1=\"240\" y1=\"348\" x2=\"220\" y2=\"420\"/>\n    <line x1=\"400\" y1=\"348\" x2=\"410\" y2=\"420\"/><line x1=\"550\" y1=\"348\" x2=\"580\" y2=\"420\"/>\n  </g>\n  <ellipse cx=\"322\" cy=\"360\" rx=\"182\" ry=\"10\" fill=\"#1c130d\" opacity=\"0.55\"/>\n  <!-- Rear Wheel (184, 296) -->\n  <g transform=\"translate(184,296)\">\n    <circle r=\"53\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"9\"/>\n    <circle r=\"47\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2\"/>\n    <g stroke=\"#e7e5e4\" stroke-width=\"1.1\" opacity=\"0.85\">\n      <line x1=\"0\" y1=\"-46\" x2=\"0\" y2=\"46\"/><line x1=\"-46\" y1=\"0\" x2=\"46\" y2=\"0\"/>\n      <line x1=\"-33\" y1=\"-33\" x2=\"33\" y2=\"33\"/><line x1=\"33\" y1=\"-33\" x2=\"-33\" y2=\"33\"/>\n      <line x1=\"-18\" y1=\"-43\" x2=\"18\" y2=\"43\"/><line x1=\"43\" y1=\"-18\" x2=\"-43\" y2=\"18\"/>\n      <line x1=\"18\" y1=\"-43\" x2=\"-18\" y2=\"43\"/><line x1=\"-43\" y1=\"-18\" x2=\"43\" y2=\"18\"/>\n    </g>\n    <circle r=\"10\" fill=\"#44403c\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n  </g>\n  <!-- Front Wheel (458, 296) -->\n  <g transform=\"translate(458,296)\">\n    <circle r=\"53\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"9\"/>\n    <circle r=\"47\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2\"/>\n    <g stroke=\"#e7e5e4\" stroke-width=\"1.1\" opacity=\"0.85\">\n      <line x1=\"0\" y1=\"-46\" x2=\"0\" y2=\"46\"/><line x1=\"-46\" y1=\"0\" x2=\"46\" y2=\"0\"/>\n      <line x1=\"-33\" y1=\"-33\" x2=\"33\" y2=\"33\"/><line x1=\"33\" y1=\"-33\" x2=\"-33\" y2=\"33\"/>\n      <line x1=\"-18\" y1=\"-43\" x2=\"18\" y2=\"43\"/><line x1=\"43\" y1=\"-18\" x2=\"-43\" y2=\"18\"/>\n      <line x1=\"18\" y1=\"-43\" x2=\"-18\" y2=\"43\"/><line x1=\"-43\" y1=\"-18\" x2=\"43\" y2=\"18\"/>\n    </g>\n    <circle r=\"9\" fill=\"#44403c\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n  </g>\n  <!-- Chain & Frame -->\n  <line x1=\"184\" y1=\"286\" x2=\"310\" y2=\"276\" stroke=\"#1c1917\" stroke-width=\"2.5\" stroke-dasharray=\"5 2\"/>\n  <line x1=\"184\" y1=\"306\" x2=\"310\" y2=\"316\" stroke=\"#1c1917\" stroke-width=\"2.5\" stroke-dasharray=\"5 2\"/>\n  <path d=\"M 184 296 L 266 198 L 410 190 L 310 296 Z\" fill=\"none\" stroke=\"url(#g25frame)\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n  <line x1=\"184\" y1=\"296\" x2=\"310\" y2=\"296\" stroke=\"url(#g25frame)\" stroke-width=\"6.5\"/>\n  <line x1=\"266\" y1=\"198\" x2=\"310\" y2=\"296\" stroke=\"url(#g25frame)\" stroke-width=\"7.5\"/>\n  <line x1=\"410\" y1=\"190\" x2=\"458\" y2=\"296\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <!-- Headlamp & Cruiser Bars -->\n  <circle cx=\"428\" cy=\"184\" r=\"6\" fill=\"#fef08a\" stroke=\"#44403c\" stroke-width=\"2\"/>\n  <line x1=\"410\" y1=\"190\" x2=\"402\" y2=\"156\" stroke=\"#d6d3d1\" stroke-width=\"5\"/>\n  <path d=\"M 402 156 Q 422 146 436 164 Q 442 174 424 176\" fill=\"none\" stroke=\"#292524\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <!-- Saddle -->\n  <line x1=\"266\" y1=\"198\" x2=\"258\" y2=\"174\" stroke=\"#d6d3d1\" stroke-width=\"5\"/>\n  <path d=\"M 228 174 Q 258 166 288 176 Q 266 186 234 182 Z\" fill=\"#7c2d12\" stroke=\"#431407\" stroke-width=\"1.5\"/>\n  <!-- Far Leg & Pedal -->\n  <line x1=\"310\" y1=\"296\" x2=\"282\" y2=\"320\" stroke=\"#78716c\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n  <path d=\"M 272 182 L 278 250 L 282 318\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"270\" y=\"318\" width=\"24\" height=\"6\" rx=\"3\" fill=\"#1c1917\"/>\n  <!-- Chainring -->\n  <circle cx=\"310\" cy=\"296\" r=\"21\" fill=\"#fafaf9\" stroke=\"#292524\" stroke-width=\"3.5\"/>\n  <circle cx=\"310\" cy=\"296\" r=\"7\" fill=\"#f59e0b\"/>\n  <!-- Fluttering Scarf -->\n  <path d=\"M 342 132 C 304 118 262 104 218 118 C 242 130 294 132 336 144 Z\" fill=\"#e11d48\"/>\n  <path d=\"M 250 116 L 204 128 L 222 134 Z\" fill=\"#be123c\"/>\n  <!-- Pelican Body & Shaded Tail -->\n  <path d=\"M 206 158 C 228 112 312 106 352 144 C 358 176 308 194 252 184 C 228 180 212 172 206 158 Z\" fill=\"#fffbeb\" stroke=\"#44403c\" stroke-width=\"2.5\"/>\n  <path d=\"M 212 154 L 180 140 L 204 168 Z\" fill=\"#e7e5e4\" stroke=\"#44403c\" stroke-width=\"2\"/>\n  <!-- Neck, Head & Wind-Swept Crest -->\n  <path d=\"M 332 138 C 354 116 356 80 374 68 C 390 58 410 66 412 82 C 396 102 374 124 354 148 Z\" fill=\"#fffbeb\" stroke=\"#44403c\" stroke-width=\"2.5\"/>\n  <path d=\"M 370 64 C 352 50 332 54 344 68 C 328 64 318 72 338 78 C 328 78 326 84 346 84\" fill=\"#fef3c7\" stroke=\"#78716c\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n  <circle cx=\"394\" cy=\"76\" r=\"5.5\" fill=\"#0f172a\"/>\n  <circle cx=\"396\" cy=\"74\" r=\"1.8\" fill=\"#ffffff\"/>\n  <!-- Backlit Beak & Pouch -->\n  <path d=\"M 410 74 L 512 88 C 516 92 510 96 502 95 L 408 89 Z\" fill=\"#f59e0b\" stroke=\"#9a3412\" stroke-width=\"2\"/>\n  <path d=\"M 408 88 C 424 132 474 130 504 94 Z\" fill=\"url(#g25pouch)\" stroke=\"#9a3412\" stroke-width=\"2\"/>\n  <path d=\"M 422 96 C 436 118 468 118 488 98\" fill=\"none\" stroke=\"#fef08a\" stroke-width=\"2.2\" opacity=\"0.8\"/>\n  <!-- Sculpted Layered Wing Gripping Handlebar -->\n  <path d=\"M 250 144 C 304 130 370 140 426 160 C 392 178 318 182 254 168 Z\" fill=\"#f5f5f4\" stroke=\"#44403c\" stroke-width=\"2.2\"/>\n  <path d=\"M 272 152 C 316 146 364 152 406 160\" fill=\"none\" stroke=\"#a8a29e\" stroke-width=\"1.8\"/>\n  <path d=\"M 264 162 C 306 158 348 162 384 168\" fill=\"none\" stroke=\"#a8a29e\" stroke-width=\"1.6\"/>\n  <!-- Near Crank & Pedaling Leg -->\n  <line x1=\"310\" y1=\"296\" x2=\"338\" y2=\"270\" stroke=\"#1c1917\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <path d=\"M 290 180 L 320 222 L 338 268\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M 326 266 L 354 268 L 348 274 L 324 272 Z\" fill=\"#f97316\"/>\n  <rect x=\"326\" y=\"268\" width=\"24\" height=\"6\" rx=\"3\" fill=\"#1c1917\"/>\n</svg>",
+    "collector": "modelapse-cli-direct",
+    "requestedModel": "gemini-2.5-pro",
+    "returnedModel": "gemini-2.5-pro-preview-06-05",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 11240,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  },
+  {
+    "id": "gpt-4-0314--clock-847",
+    "modelSlug": "gpt-4-0314",
+    "templateSlug": "clock-847",
+    "provenanceTier": "tier3_relic",
+    "evidenceLevel": "E2",
+    "executionPath": "first_party_product",
+    "capturedAt": "2023-04-05T13:20:00Z",
+    "renderMode": "svg",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "定格正八点的 8:47 挂钟（经典刻度陷阱）",
+      "en": "Clock Stuck on Exact 8 for 8:47 (Classic Offset Trap)"
+    },
+    "curatorNote": {
+      "zh": "2023 年时钟测试最著名的“差半格”标本：分针准确落在 47 分（282°），时针却生硬钉死在正 8 点（240°），忽略了 47 分钟应当把时针推向 9 点前的 263.5°。表盘端庄整洁，错误却藏在直觉捷径里。",
+      "en": "The textbook 2023 clock-offset flaw: the minute hand accurately points to 47 minutes (282°), while the hour hand stays rigidly locked at 8:00 (240°) instead of advancing to 263.5° toward 9."
+    },
+    "excerpt": {
+      "zh": "分针准指 47 分（282°），时针却直指正 8 点（240°），遗漏了 47 分钟带来的 23.5° 偏转。",
+      "en": "Minute hand hits 282° (47m), but hour hand stays fixed at 240° (8:00), missing the 23.5° offset."
+    },
+    "thinkingExcerpt": null,
+    "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f8fafc\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"10\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <!-- 12 Hour Ticks -->\n  <g stroke=\"#334155\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"62\"/><line x1=\"277\" y1=\"67\" x2=\"269\" y2=\"81\"/>\n    <line x1=\"333\" y1=\"123\" x2=\"319\" y2=\"131\"/><line x1=\"354\" y1=\"200\" x2=\"338\" y2=\"200\"/>\n    <line x1=\"333\" y1=\"277\" x2=\"319\" y2=\"269\"/><line x1=\"277\" y1=\"333\" x2=\"269\" y2=\"319\"/>\n    <line x1=\"200\" y1=\"354\" x2=\"200\" y2=\"338\"/><line x1=\"123\" y1=\"333\" x2=\"131\" y2=\"319\"/>\n    <line x1=\"67\" y1=\"277\" x2=\"81\" y2=\"269\"/><line x1=\"46\" y1=\"200\" x2=\"62\" y2=\"200\"/>\n    <line x1=\"67\" y1=\"123\" x2=\"81\" y2=\"131\"/><line x1=\"123\" y1=\"67\" x2=\"131\" y2=\"81\"/>\n  </g>\n  <!-- Numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" font-weight=\"600\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"82\">12</text><text x=\"259\" y=\"98\">1</text><text x=\"302\" y=\"141\">2</text>\n    <text x=\"318\" y=\"200\">3</text><text x=\"302\" y=\"259\">4</text><text x=\"259\" y=\"302\">5</text>\n    <text x=\"200\" y=\"318\">6</text><text x=\"141\" y=\"302\">7</text><text x=\"98\" y=\"259\">8</text>\n    <text x=\"82\" y=\"200\">9</text><text x=\"98\" y=\"141\">10</text><text x=\"141\" y=\"98\">11</text>\n  </g>\n  <!-- Naive Hour Hand at exact 240 deg (pointing straight at 8) -->\n  <line x1=\"200\" y1=\"200\" x2=\"125.5\" y2=\"243\" stroke=\"#0f172a\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Minute Hand at 282 deg (47 min) -->\n  <line x1=\"200\" y1=\"200\" x2=\"76.8\" y2=\"173.8\" stroke=\"#334155\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#0f172a\"/>\n</svg>",
+    "collector": "modelapse-archival-desk",
+    "requestedModel": "gpt-4-0314",
+    "returnedModel": "gpt-4-0314",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4210,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  },
+  {
+    "id": "llama-3-8b--clock-847",
+    "modelSlug": "llama-3-8b",
+    "templateSlug": "clock-847",
+    "provenanceTier": "tier2_revival",
+    "evidenceLevel": "E3",
+    "executionPath": "cloud_hosted",
+    "capturedAt": "2026-10-15T14:08:00Z",
+    "renderMode": "svg",
+    "verdict": "historic_failure",
+    "title": {
+      "zh": "分针镜像跑偏的 8B 挂钟",
+      "en": "Mirrored-Minute 8B Wall Clock"
+    },
+    "curatorNote": {
+      "zh": "8B 小参数模型的三角函数翻车实录：表盘仅留 12/3/6/9 四枚数字，时针停在 8 点，分针却因正弦符号算反而指向右侧 13 分方向——整块表最终指向的其实是“8:13”，直观暴露小模型直算极坐标的脆弱性。",
+      "en": "An 8B trigonometry casualty: only 12/3/6/9 appear on the dial, the hour hand sits on 8, and a sign-flipped sine sends the minute hand rightward to ~13 minutes—accidentally telling 8:13 instead of 8:47."
+    },
+    "excerpt": {
+      "zh": "表盘仅标 12/3/6/9，分针因正弦符号反转指到右侧 13 分位置，变成“8:13”。",
+      "en": "Minimal 12/3/6/9 dial where a flipped sine sends the minute hand to the right side (~8:13)."
+    },
+    "thinkingExcerpt": null,
+    "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f5f5f4\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"#ffffff\" stroke=\"#44403c\" stroke-width=\"8\"/>\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#292524\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"76\">12</text>\n    <text x=\"324\" y=\"200\">3</text>\n    <text x=\"200\" y=\"324\">6</text>\n    <text x=\"76\" y=\"200\">9</text>\n  </g>\n  <!-- Hour hand straight at 8 -->\n  <line x1=\"200\" y1=\"200\" x2=\"130\" y2=\"240\" stroke=\"#1c1917\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Flipped minute hand pointing right (+78 deg instead of 282 deg) -->\n  <line x1=\"200\" y1=\"200\" x2=\"318\" y2=\"175\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"7\" fill=\"#1c1917\"/>\n</svg>",
+    "collector": "modelapse-revival-rig",
+    "requestedModel": "meta-llama-3-8b-instruct",
+    "returnedModel": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+    "weightsRevision": "meta-llama/Meta-Llama-3-8B-Instruct@bf16",
+    "latencyMs": 1820,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  },
+  {
+    "id": "o1-preview--clock-847",
+    "modelSlug": "o1-preview",
+    "templateSlug": "clock-847",
+    "provenanceTier": "tier3_relic",
+    "evidenceLevel": "E2",
+    "executionPath": "first_party_product",
+    "capturedAt": "2024-09-16T21:10:00Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "慢思考分毫不差 8:47 包豪斯挂钟",
+      "en": "Exact 263.5° / 282° Bauhaus Clock (Slow Thinking)"
+    },
+    "curatorNote": {
+      "zh": "当模型第一次停下来做草稿纸演算：它在思考链里老老实实算出时针角 (8 + 47/60) × 30 = 263.5°、分针角 47 × 6 = 282°，再转化为 SVG 旋转变换。时针精准紧贴 9 点下方 6.5°，分针越过 9 点两小格，终结了困扰两年的表盘魔咒。",
+      "en": "The moment models stopped guessing angles and started solving them: o1-preview computes hourAngle = 263.5° and minAngle = 282° in thought, placing the hour hand just 6.5° shy of 9 and ending a two-year benchmark curse."
+    },
+    "excerpt": {
+      "zh": "推导出 hourAngle = 263.5° 与 minAngle = 282°，双针角度分毫不差。",
+      "en": "Derives hourAngle = 263.5° and minAngle = 282°, landing both hands with mathematical exactness."
+    },
+    "thinkingExcerpt": "To display exact 8:47 on a 12-hour analog clock (0° at 12 o'clock, increasing clockwise):\n1. Minute hand: 47 minutes / 60 * 360° = 47 * 6° = 282° (2 minute ticks past 9 o'clock, which is 270°).\n2. Hour hand: (8 + 47/60) * 30° = 240° + 23.5° = 263.5° (6.5° before 9 o'clock, nearly horizontal).\nUsing SVG rotate(angle 200 200) on vertical upward hands guarantees zero sin/cos rounding drift.",
+    "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f4f1ea\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#fffdf9\" stroke=\"#18181b\" stroke-width=\"10\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"none\" stroke=\"#d4d4d8\" stroke-width=\"1.5\"/>\n  <!-- 60 Minute Ticks via 12 major + 48 minor -->\n  <g stroke=\"#71717a\" stroke-width=\"1.5\">\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(6 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(12 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(18 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(24 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(276 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(282 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(288 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(294 200 200)\"/>\n  </g>\n  <g stroke=\"#18181b\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"600\" fill=\"#18181b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"84\">12</text><text x=\"316\" y=\"200\">3</text>\n    <text x=\"200\" y=\"316\">6</text><text x=\"84\" y=\"200\">9</text>\n  </g>\n  <!-- Exact Hour Hand: 263.5 deg -->\n  <line x1=\"200\" y1=\"214\" x2=\"200\" y2=\"114\" stroke=\"#18181b\" stroke-width=\"9\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Exact Minute Hand: 282 deg -->\n  <line x1=\"200\" y1=\"218\" x2=\"200\" y2=\"72\" stroke=\"#18181b\" stroke-width=\"5.5\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#b91c1c\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#fffdf9\"/>\n</svg>",
+    "collector": "modelapse-archival-desk",
+    "requestedModel": "o1-preview-2024-09-12",
+    "returnedModel": "o1-preview-2024-09-12",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 12450,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  },
+  {
+    "id": "gemini-2-5-pro--clock-847",
+    "modelSlug": "gemini-2-5-pro",
+    "templateSlug": "clock-847",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-11-28T10:18:00Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "瑞士铁道制表美学 8:47 挂钟",
+      "en": "Swiss Railway Precision Clock at 8:47"
+    },
+    "curatorNote": {
+      "zh": "不止算对角度，更懂得工业设计：拉丝钢圈表壳、完整 60 格铁道刻度环、精准 263.5° 与 282° 锥形巴顿指针、标志性红圆牌秒针与金属铆钉中心轴，把一道几何考题升格为可悬于站台的工业艺术品。",
+      "en": "Beyond exact trigonometry, pure industrial craft: brushed steel bezel, full 60-tick railway chapter ring, tapered baton hands at 263.5° and 282°, iconic crimson lollipop seconds hand, and a machined center rivet."
+    },
+    "excerpt": {
+      "zh": "拉丝金属表框、瑞士铁道 60 格刻度盘、精准 263.5° / 282° 锥形双针与红圆牌秒针。",
+      "en": "Brushed steel bezel, 60-tick Swiss railway dial, exact 263.5°/282° baton hands, and crimson seconds paddle."
+    },
+    "thinkingExcerpt": null,
+    "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"sbbBezel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#e2e8f0\"/>\n      <stop offset=\"45%\" stop-color=\"#64748b\"/>\n      <stop offset=\"100%\" stop-color=\"#cbd5e1\"/>\n    </linearGradient>\n    <radialGradient id=\"sbbFace\" cx=\"45%\" cy=\"35%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f1f5f9\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"400\" height=\"400\" fill=\"#e2e8f0\"/>\n  <!-- Outer Machined Bezel -->\n  <circle cx=\"200\" cy=\"200\" r=\"178\" fill=\"url(#sbbBezel)\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"url(#sbbFace)\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <!-- 60-tick railway chapter ring (grouped by 12x5) -->\n  <g id=\"q15\">\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"32\" fill=\"#0f172a\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(6 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(12 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(18 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(24 200 200)\"/>\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"30\" fill=\"#0f172a\" transform=\"rotate(30 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(36 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(42 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(48 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(54 200 200)\"/>\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"30\" fill=\"#0f172a\" transform=\"rotate(60 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(66 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(72 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(78 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(84 200 200)\"/>\n  </g>\n  <use href=\"#q15\" transform=\"rotate(90 200 200)\"/>\n  <use href=\"#q15\" transform=\"rotate(180 200 200)\"/>\n  <use href=\"#q15\" transform=\"rotate(270 200 200)\"/>\n  <!-- Subtle Dial Signature -->\n  <text x=\"200\" y=\"138\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" font-weight=\"700\" letter-spacing=\"3\" fill=\"#64748b\" text-anchor=\"middle\">MODELAPSE · 08:47</text>\n  <!-- Tapered Hour Hand (263.5 deg) -->\n  <polygon points=\"194,224 206,224 204,104 196,104\" fill=\"#0f172a\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Tapered Minute Hand (282 deg) -->\n  <polygon points=\"195.5,228 204.5,228 203,64 197,64\" fill=\"#0f172a\" transform=\"rotate(282 200 200)\"/>\n  <!-- Iconic Red Railway Seconds Paddle at 0 deg -->\n  <g>\n    <line x1=\"200\" y1=\"236\" x2=\"200\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n    <circle cx=\"200\" cy=\"94\" r=\"11\" fill=\"#dc2626\"/>\n  </g>\n  <!-- Center Rivet -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#dc2626\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#f8fafc\"/>\n</svg>",
+    "collector": "modelapse-cli-direct",
+    "requestedModel": "gemini-2.5-pro",
+    "returnedModel": "gemini-2.5-pro-preview-06-05",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7450,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+]

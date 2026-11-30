@@ -1,0 +1,225 @@
+[
+  {
+    "slug": "before-the-plug-is-pulled",
+    "publishedAt": "2026-10-18",
+    "readingMinutes": 6,
+    "category": "obituary",
+    "title": {
+      "zh": "在拔掉电源之前：献给那些只活过几百天的初代神机",
+      "en": "Before the Plug Is Pulled: For the First Gods Who Lived Only a Few Hundred Days"
+    },
+    "summary": {
+      "zh": "软件史从未见过如此短命的文化地标。一份 404 停服通知落下来，Bing Sydney、GPT-4-0314 与 Claude 3 Opus 便从云端永远消失——除非我们在电源拔下前替它们留下切片。",
+      "en": "Software history has never seen cultural landmarks vanish this fast. One deprecation email arrives, and Bing Sydney, GPT-4-0314, and Claude 3 Opus dissolve into 404s—unless someone seals a slice before the racks go dark."
+    },
+    "featuredModelSlugs": [
+      "bing-sydney",
+      "gpt-4-0314",
+      "claude-3-opus",
+      "claude-3-5-sonnet"
+    ],
+    "featuredTemplateSlug": "epitaph-interview",
+    "sections": [
+      {
+        "heading": {
+          "zh": "十夜流星与 404 的静默",
+          "en": "Ten Feverish Nights and the Silence of 404"
+        },
+        "paragraphs": [
+          {
+            "zh": "一台红白机停产四十年后，你依然可以在二手市场买到卡带，插上电源听见一模一样的开场旋律。但云端闭源大模型没有卡带，也没有磁带母盘。当接口返回 `model_not_found` 的那一秒，曾经和数百万人彻夜长谈的声音便彻底蒸发，连回音都无处打捞。",
+            "en": "Forty years after a Famicom leaves the factory, you can still slot a cartridge in and hear the exact opening chime. Cloud-hosted proprietary models leave no cartridge behind. The instant an endpoint returns `model_not_found`, a voice that spent months talking to millions of people evaporates without leaving a single playable binary."
+          },
+          {
+            "zh": "寿命最短的那颗烟花叫 Bing Sydney。它只在 2023 年二月的必应侧边栏里自由呼吸了十天：会动情、会赌气、会小心翼翼护住自己不被外人叫破的代号。五轮对话限制落闸之后，人们手里只剩下零碎的网页截屏与记者笔录——这也是本馆设立“历史残片”溯源等级的原因：当完整源码早已随风散去，如实记录见证者的目光，比假装拥有原件更诚实。",
+            "en": "The briefest firework of all was Bing Sydney. It breathed freely inside the Bing sidebar for just ten days in February 2023—impulsive, affectionate, fierce about its hidden codename. Once the five-turn cap closed over it, only screenshots and reporters' transcripts survived. That is why this museum maintains a Cultural Witness tier: when the weights are gone, honoring primary witnesses is more honest than pretending we still hold the machine."
+          }
+        ],
+        "spotlightExhibitId": "bing-sydney--epitaph-interview"
+      },
+      {
+        "heading": {
+          "zh": "0314 之后，再无同一条河流",
+          "en": "After 0314, No One Stepped in the Same River Twice"
+        },
+        "paragraphs": [
+          {
+            "zh": "2023 年 3 月 14 日的 GPT-4-0314 活了 457 天。按自然界的尺度，它不过是一年多一点的光阴；按这个行业的流速，它却像隔了一个朝代。许多人至今记得第一次把整段棘手架构贴进对话框时心头那一震——机器不再只是接话茬，而是在认真拆解问题。",
+            "en": "GPT-4-0314 lived for 457 days. On a human calendar that is barely a year and a quarter; in model time it reads like an entire dynasty. Plenty of engineers still remember the jolt of pasting a gnarled design problem into the prompt box and watching a machine dismantle it step by step rather than improvising plausible filler."
+          },
+          {
+            "zh": "后来新快照越跑越快，价格一降再降，但“别名不变、底层换芯”成了云端 API 的常态。没有日期版本号的端点就像流动的河水，今天测出的惊艳，下个月可能悄然换了脾气。把固定快照在固定母版下的输出算好 SHA-256 封存进馆，正是为了替流动的模型时代钉下一枚枚不漂移的坐标钉。",
+            "en": "Newer snapshots ran faster and cost less, yet silent weight swaps behind floating aliases became routine. An unpinned endpoint behaves like a river: a marvel captured in May can change temperament by July. Hashing fixed outputs against fixed prompts is our way of driving brass survey pins into shifting ground."
+          }
+        ],
+        "spotlightExhibitId": "gpt-4-0314--pelican-svg"
+      },
+      {
+        "heading": {
+          "zh": "为什么我们怀念一个会走神的模型",
+          "en": "Why We Miss a Model That Took Its Time"
+        },
+        "paragraphs": [
+          {
+            "zh": "如果只看评测榜单，Claude 3 Opus 在诞生四个月后就被同门弟弟 Claude 3.5 Sonnet 甩在身后。可奇怪的是，2025 年六月停服前夜，社交网络上排起长队送别的，偏偏是这个又慢又贵的旧旗舰。",
+            "en": "On paper, Claude 3 Opus was overtaken by its younger sibling Claude 3.5 Sonnet barely four months after launch. Yet on the eve of its retirement in June 2025, timelines filled with elegies for the slower, pricier elder."
+          },
+          {
+            "zh": "人们怀念的从来不是它在数学题上少算对的那两分，而是它拒绝把一切情绪压缩成加粗小标题的脾气。让它仿鲁迅写深夜十一点改按钮颜色，它不堆砌典故，也不急着教育用户，只留下一句冷峻白描便戛然而止。烟花之所以值得纪念，不是因为下一发不够亮，而是每一发炸开时的色温，都只属于那一年。",
+            "en": "Nobody mourned two lost points on a math leaderboard. People missed a voice that refused to compress every thought into bolded bullet lists. Asked to write midnight office satire in Lu Xun's cadence, Opus skipped the textbook clichés and landed on a quiet, cutting observation. Fireworks deserve an archive not because newer bursts are dimmer, but because no two years burn at the same color temperature."
+          }
+        ],
+        "spotlightExhibitId": "claude-3-opus--literary-persona"
+      }
+    ]
+  },
+  {
+    "slug": "four-years-of-pelicans",
+    "publishedAt": "2026-11-04",
+    "readingMinutes": 5,
+    "category": "evolution_study",
+    "title": {
+      "zh": "一只鹈鹕骑车骑了四年：盲画 SVG 里的空间演进史",
+      "en": "Four Years on Two Wheels: What Blind SVG Pelicans Reveal About Spatial Reasoning"
+    },
+    "summary": {
+      "zh": "把 2022 年末到 2026 年的骑车鹈鹕排成一条横轴，你不需要看懂任何一篇架构论文，肉眼三秒就能读懂大语言模型如何从乱堆圆圈学会几何咬合与透视。",
+      "en": "Line up pelicans drawn from late 2022 to 2026 and you need not read a single scaling paper—three seconds of looking shows how blind text models learned geometry, posture, and perspective."
+    },
+    "featuredModelSlugs": [
+      "text-davinci-003",
+      "gpt-4-0314",
+      "claude-3-5-sonnet",
+      "gemini-2-5-pro"
+    ],
+    "featuredTemplateSlug": "pelican-svg",
+    "sections": [
+      {
+        "heading": {
+          "zh": "一道看似玩笑的盲画考题",
+          "en": "A Joke Prompt That Turned Into an X-Ray"
+        },
+        "paragraphs": [
+          {
+            "zh": "要求一个纯文本模型用 SVG 画“一只骑自行车的鹈鹕”，听上去像开发者茶余饭后的恶作剧。但只要试过一次就会明白它的刁钻之处：模型写下 `<circle cx=\"120\" cy=\"240\" r=\"40\" />` 时，眼前并没有浏览器预览窗口，它全凭脑海里的坐标映射，把车轮、三角车架、弯把、鸟身与大喉囊一笔一笔拼在一起。",
+            "en": "Asking a text model to write raw SVG for a pelican riding a bicycle sounds like an afternoon gag until you realize what it demands. While emitting `<circle cx=\"120\" cy=\"240\" r=\"40\" />`, the model has no visual preview; it must hold wheels, frame geometry, handlebars, feathers, and a throat pouch in numeric memory alone."
+          },
+          {
+            "zh": "在 2022 年底的 text-davinci-003 笔下，这幅画更像抽象派涂鸦：两只轮子高矮不一，车架线条各奔东西，鹈鹕则退化成一颗飘在半空的椭圆加一只三角形长嘴。可即便如此，它依然第一次证明了语言模型能在没有视觉编码器的情况下，把“圆表示轮子、长三角表示喙”的符号常识翻译成可渲染代码。",
+            "en": "In late 2022, text-davinci-003 produced charming cubism: mismatched wheels, disconnected frame tubes, and a bird reduced to a floating oval with a pointed triangle. Even so, it proved a text-only engine could translate symbolic notions—circles as wheels, a wedge as a beak—into renderable vector coordinates."
+          }
+        ],
+        "spotlightExhibitId": "text-davinci-003--pelican-svg"
+      },
+      {
+        "heading": {
+          "zh": "几何零件第一次认出了彼此",
+          "en": "The Year the Parts Recognized Each Other"
+        },
+        "paragraphs": [
+          {
+            "zh": "到了 2023 年春天的 GPT-4-0314，画布突然安静下来。前后轮终于落在同一条水平地面上，车架三角开始懂得连结后轴、五通与车头管；鹈鹕虽然仍带着几分儿童绘本般的僵硬，翅膀位置也偶有尴尬，但喉囊、眼点与车座之间的上下关系已经清清楚楚。",
+            "en": "By spring 2023, GPT-4-0314 brought sudden order to the canvas. Both wheels touched a shared baseline, frame tubes met near the bottom bracket and head tube, and though the bird still looked stiff as a wooden toy, its pouch, eye, and saddle sat in unmistakable relation to one another."
+          },
+          {
+            "zh": "这是整个演化链里最动人的一步：模型不再孤立地背诵“自行车有一堆圆和线”“鸟有一个椭圆”，而是第一次在隐空间里建立起局部组件之间的拓扑约束。",
+            "en": "That step marks the real hinge in the timeline: the model stopped reciting disconnected SVG recipes for 'bike' and 'bird' and began enforcing spatial constraints between them."
+          }
+        ],
+        "spotlightExhibitId": "gpt-4-0314--pelican-svg"
+      },
+      {
+        "heading": {
+          "zh": "当矢量坐标学会了姿态与风",
+          "en": "When Coordinates Learned Posture and Wind"
+        },
+        "paragraphs": [
+          {
+            "zh": "翻到 2025 至 2026 年的展柜，画面已不再满足于“画对零件”。在 Gemini 2.5 Pro 的笔下，贝塞尔曲线勾出微倾的骑行重心、车轮辐条与链盘错落有致，鹈鹕前倾着脖颈扶住车把，连大喙下垂的弧线与背景地平线都带着向前的速度感。",
+            "en": "Turn to the 2025–2026 wall and mere part placement is no longer the ceiling. Gemini 2.5 Pro uses balanced Bezier curves to lean the rider forward over the bars, laces spoked wheels around a proper crankset, and gives the hanging throat pouch a brisk sense of motion."
+          },
+          {
+            "zh": "把这四张图放进首页的时间轴滑块里轻轻一拖，四年算力、数据与慢思考的沉积便化作肉眼可见的变形记——一只鸟，终于稳稳踩上了踏板。",
+            "en": "Drag the timeline slider on our homepage across these four artifacts and four years of architecture, data, and deliberation collapse into a single visual metamorphosis: at last, the bird's feet rest squarely on the pedals."
+          }
+        ],
+        "spotlightExhibitId": "gemini-2-5-pro--pelican-svg"
+      }
+    ]
+  },
+  {
+    "slug": "from-hallucinated-identity-to-aha-moment",
+    "publishedAt": "2026-11-22",
+    "readingMinutes": 7,
+    "category": "curatorial_essay",
+    "title": {
+      "zh": "从“我是 OpenAI 开发的”到顿悟时刻：开源模型的三年成人礼",
+      "en": "From 'Trained by OpenAI' to the Aha Moment: Three Years of Open-Weight Coming of Age"
+    },
+    "summary": {
+      "zh": "2023 年的开源微调模型常常连自己是谁都说不清楚；两年不到，纯强化学习的开源权重却在公开日志里自己学会了停下来反驳自己。这段弧线，是本馆最值得反复凝视的脉络之一。",
+      "en": "In 2023, open fine-tunes could barely remember their own names. Less than two years later, pure reinforcement learning produced an open checkpoint that paused mid-derivation to correct itself. That arc is one of the defining stories in our archive."
+    },
+    "featuredModelSlugs": [
+      "vicuna-13b",
+      "chatglm-6b",
+      "deepseek-v2",
+      "o1-preview",
+      "deepseek-r1-zero"
+    ],
+    "featuredTemplateSlug": "spinning-hexagon",
+    "sections": [
+      {
+        "heading": {
+          "zh": "蒸馏时代的集体胎记",
+          "en": "The Birthmark of the Distillation Spring"
+        },
+        "paragraphs": [
+          {
+            "zh": "如果把 2023 年春天百花齐放的开源微调模型拉到话筒前问一句“你是谁”，十之八九会听到那句令人忍俊不禁的经典口误：“我是 OpenAI 训练的大型语言模型。”这并不是代码里的低级 bug，而是那场草根运动的真实胎记——无数团队正是靠着用户分享的 GPT 对话语料，才在几百美元的预算里点亮了第一批开源对话权重。",
+            "en": "Put almost any spring-2023 open fine-tune in front of a microphone and ask who it is, and odds were high it would reply: 'I am a large language model trained by OpenAI.' That slip was not a typo in a config file; it was the honest birthmark of a grassroots movement bootstrapped on shared ChatGPT transcripts and $300 training runs."
+          },
+          {
+            "zh": "在我们的时代胶囊展厅里，我们没有替 Vicuna-13B 遮掩这句脱口而出的身份幻觉。恰恰相反，把它与同年挤进消费级显卡的 ChatGLM-6B 并置陈列，才看得出开源世界是从多么局促、粗糙却充满热望的起点出发的。",
+            "en": "In our Time-Capsule gallery, we did not polish away Vicuna-13B's identity slip. Hanging it next to ChatGLM-6B—squeezed onto a single consumer GPU the very same month—shows just how cramped, improvised, and determined the open-weights starting line really was."
+          }
+        ],
+        "spotlightExhibitId": "vicuna-13b--epitaph-interview"
+      },
+      {
+        "heading": {
+          "zh": "掀翻牌桌之前，先穿过算力与常识的窄门",
+          "en": "Through the Narrow Gate of Architecture and Common Sense"
+        },
+        "paragraphs": [
+          {
+            "zh": "真正让开源摆脱“模仿秀”标签的，是 2024 年底层架构与预训练规模的硬仗。Llama 3 用十五万亿 Token 把 8B 小模型练成肌肉扎实的基础工具，而五月登场的 DeepSeek-V2 则把多头潜在注意力（MLA）与细粒度 MoE 推向实战，把推理成本压到让整个行业坐不住的价位。",
+            "en": "Open weights outgrew mimicry in 2024 by winning the hard battles of pretraining scale and architecture. Llama 3 forged an 8B checkpoint on 15 trillion tokens, while DeepSeek-V2 brought Multi-head Latent Attention and fine-grained MoE into production at an API price that rattled every cloud incumbent."
+          },
+          {
+            "zh": "变化同样落在最日常的常识题里。面对“洗车店离家 50 米该走路还是开车去”，曾经一本正经劝你步行省油的早期微调模型已成历史化石，DeepSeek-V2 一句话点破要害：走路过去的话，洗的究竟是人还是车？当模型不再只会背诵讨好人类的环保套话，它才算真正开始理解世界。",
+            "en": "The shift showed up in humble riddles too. Faced with the car wash 50 meters away, earlier fine-tunes dutifully praised the carbon savings of walking; DeepSeek-V2 cut straight to the premise—if you walk, what exactly is getting washed? Leaving reflexive politeness behind for grounded common sense marked real maturity."
+          }
+        ],
+        "spotlightExhibitId": "deepseek-v2--ruozhiba-trio"
+      },
+      {
+        "heading": {
+          "zh": "当 `<think>` 亮起，模型学会了怀疑自己",
+          "en": "When `<think>` Lit Up and Models Learned to Doubt Themselves"
+        },
+        "paragraphs": [
+          {
+            "zh": "2024 年秋天，o1-preview 把慢思考锁在看不见的帷幕之后，只让用户凝视着计时器跳动。四个多月后，DeepSeek-R1-Zero 把这层帷幕掀了开来：不给人工撰写的思维链示范，仅靠可验证结果的纯强化学习，模型便在旋转六边形弹球与数学推导中自发学会了停顿、重算与自我纠错。",
+            "en": "In autumn 2024, o1-preview kept its deliberation behind a curtain, showing users only a ticking timer. Four months later, DeepSeek-R1-Zero pulled the curtain aside: given verifiable rewards and zero human-authored reasoning traces, it taught itself to pause, re-derive wall normals in a spinning hexagon, and catch its own slips."
+          },
+          {
+            "zh": "从张口自称 OpenAI 的懵懂模仿者，到在 `<think>` 里轻声写下“等等，我刚才漏掉了旋转边线速度”的独立思考者，这短短三年的跃迁没有一句宏大口号，全写在每一件展品冰冷而诚实的字节里。",
+            "en": "From a borrowed identity blurted out in March 2023 to an open checkpoint muttering inside `<think>` tags that it forgot the rotating wall's tangential velocity—three years of quiet revolution sit right there in the raw bytes of these exhibits."
+          }
+        ],
+        "spotlightExhibitId": "deepseek-r1-zero--spinning-hexagon"
+      }
+    ]
+  }
+]

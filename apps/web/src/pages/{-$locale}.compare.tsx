@@ -1,0 +1,520 @@
+/**
+ * [INPUT]: 依赖 react、@tanstack/react-router、../components/ExhibitStageView、../components/SpecimenBadges、../lib/i18n、../lib/museum-server、../lib/museum-types、../lib/template-shard-client 与 ../lib/seo
+ * [OUTPUT]: 导出跨代同题双栏/三栏对决台路由 /{-$locale}/compare
+ * [POS]: apps/web/src/pages 的横向对比展厅，支持精选对决预设一键切换、按需拉取 /data/templates/:slug.json 静态分片与一键复制永久分享链接
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import type { MuseumExhibit } from "@modelapse/domain";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ExhibitStageView } from "../components/ExhibitStageView";
+import {
+  LifecycleBadge,
+  ProvenanceBadge,
+  VerdictBadge,
+  VersionBadge,
+} from "../components/SpecimenBadges";
+import {
+  SITE_ORIGIN,
+  UI_COPY,
+  formatLifespanStamp,
+  localizePath,
+  resolveLocale,
+  t,
+} from "../lib/i18n";
+import { getCompareBootstrapFn } from "../lib/museum-server";
+import {
+  COMPARE_PRESETS,
+  filterAvailableComparePresets,
+  selectCompareExhibits,
+} from "../lib/museum-types";
+import { buildRouteHead } from "../lib/seo";
+import {
+  fetchTemplateExhibits,
+  getCachedTemplateExhibits,
+  seedTemplateShardCache,
+} from "../lib/template-shard-client";
+
+interface CompareSearch {
+  readonly template?: string | undefined;
+  readonly models?: string | undefined;
+}
+
+export const Route = createFileRoute("/{-$locale}/compare")({
+  validateSearch: (search: Record<string, unknown>): CompareSearch => ({
+    template: typeof search.template === "string" ? search.template : undefined,
+    models: typeof search.models === "string" ? search.models : undefined,
+  }),
+  loader: () => getCompareBootstrapFn(),
+  head: ({ params }) => {
+    const locale = resolveLocale(params.locale);
+    return buildRouteHead({
+      locale,
+      path: "/compare",
+      title: t(UI_COPY.compare.title, locale),
+      description: t(UI_COPY.compare.lead, locale),
+      ogImagePath: `/og/compare-${locale}.svg`,
+    });
+  },
+  component: CompareStagePage,
+});
+
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to legacy textarea copy fallback.
+    }
+  }
+  if (typeof document === "undefined") {
+    return false;
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "true");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  const ok = document.execCommand("copy");
+  document.body.removeChild(textarea);
+  return ok;
+}
+
+function CompareStagePage() {
+  const { locale } = Route.useParams();
+  const search = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
+  const {
+    templates,
+    modelsBySlug,
+    templateModelIndex,
+    initialTemplateSlug,
+    initialExhibits,
+  } = Route.useLoaderData();
+
+  const [exhibitsByTemplate, setExhibitsByTemplate] = useState<
+    Readonly<Record<string, readonly MuseumExhibit[]>>
+  >(() =>
+    initialTemplateSlug
+      ? { [initialTemplateSlug]: initialExhibits }
+      : {},
+  );
+  const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (initialTemplateSlug && initialExhibits.length > 0) {
+      seedTemplateShardCache(initialTemplateSlug, initialExhibits);
+      setExhibitsByTemplate((prev) => ({
+        ...prev,
+        [initialTemplateSlug]: initialExhibits,
+      }));
+    }
+  }, [initialTemplateSlug, initialExhibits]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const template =
+    templates.find((item) => item.slug === search.template) ??
+    templates.find((item) => item.slug === initialTemplateSlug) ??
+    templates[0] ??
+    null;
+
+  const activeTemplateSlug = template?.slug ?? "";
+
+  useEffect(() => {
+    if (!activeTemplateSlug || exhibitsByTemplate[activeTemplateSlug]) {
+      return;
+    }
+
+    const cached = getCachedTemplateExhibits(activeTemplateSlug);
+    if (cached) {
+      setExhibitsByTemplate((prev) => ({
+        ...prev,
+        [activeTemplateSlug]: cached,
+      }));
+      return;
+    }
+
+    let cancelled = false;
+    setLoadingSlug(activeTemplateSlug);
+    void fetchTemplateExhibits(activeTemplateSlug, modelsBySlug)
+      .then((loaded) => {
+        if (cancelled) {
+          return;
+        }
+        setExhibitsByTemplate((prev) => ({
+          ...prev,
+          [activeTemplateSlug]: loaded,
+        }));
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setExhibitsByTemplate((prev) => ({
+            ...prev,
+            [activeTemplateSlug]: [],
+          }));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingSlug((current) =>
+            current === activeTemplateSlug ? null : current,
+          );
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTemplateSlug, exhibitsByTemplate, modelsBySlug]);
+
+  const requestedModels = useMemo(
+    () =>
+      search.models
+        ? search.models
+            .split(",")
+            .map((item) => item.trim())
+            .filter(Boolean)
+        : undefined,
+    [search.models],
+  );
+
+  const availableExhibits = exhibitsByTemplate[activeTemplateSlug] ?? [];
+  const isLoadingShard =
+    loadingSlug === activeTemplateSlug && availableExhibits.length === 0;
+  const selectedExhibits = useMemo(
+    () => selectCompareExhibits(availableExhibits, requestedModels),
+    [availableExhibits, requestedModels],
+  );
+  const selectedModelSlugs = selectedExhibits.map((item) => item.modelSlug);
+
+  const availablePresets = useMemo(
+    () => filterAvailableComparePresets(COMPARE_PRESETS, templateModelIndex),
+    [templateModelIndex],
+  );
+
+  function selectTemplate(templateSlug: string) {
+    void navigate({
+      search: { template: templateSlug, models: undefined },
+    });
+  }
+
+  function applyPreset(templateSlug: string, modelSlugs: readonly string[]) {
+    void navigate({
+      search: { template: templateSlug, models: modelSlugs.join(",") },
+    });
+  }
+
+  function toggleModel(modelSlug: string) {
+    if (!template) {
+      return;
+    }
+    const exists = selectedModelSlugs.includes(modelSlug);
+    let next: string[];
+    if (exists) {
+      if (selectedModelSlugs.length <= 1) {
+        return;
+      }
+      next = selectedModelSlugs.filter((slug) => slug !== modelSlug);
+    } else if (selectedModelSlugs.length >= 3) {
+      next = [...selectedModelSlugs.slice(1), modelSlug];
+    } else {
+      next = [...selectedModelSlugs, modelSlug];
+    }
+    void navigate({
+      search: { template: template.slug, models: next.join(",") },
+    });
+  }
+
+  async function handleCopyPermalink() {
+    if (!template) {
+      return;
+    }
+    const origin =
+      typeof window !== "undefined" && window.location?.origin
+        ? window.location.origin
+        : SITE_ORIGIN;
+    const params = new URLSearchParams();
+    params.set("template", template.slug);
+    const activeModels =
+      selectedModelSlugs.length > 0 ? selectedModelSlugs : requestedModels;
+    if (activeModels && activeModels.length > 0) {
+      params.set("models", activeModels.join(","));
+    }
+    const permalink = `${origin}${localizePath("/compare", locale)}?${params.toString()}`;
+    const ok = await copyTextToClipboard(permalink);
+    if (ok) {
+      setCopied(true);
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    }
+  }
+
+  const gridClass =
+    selectedExhibits.length >= 3
+      ? "compare-grid compare-grid--3"
+      : "compare-grid compare-grid--2";
+
+  return (
+    <div>
+      <header>
+        <h1 className="display-title">{t(UI_COPY.compare.title, locale)}</h1>
+        <p className="lead-copy">{t(UI_COPY.compare.lead, locale)}</p>
+      </header>
+
+      <section
+        className="filter-bar"
+        style={{ flexDirection: "column", alignItems: "stretch" }}
+      >
+        {availablePresets.length > 0 ? (
+          <div
+            style={{
+              paddingBottom: "0.95rem",
+              borderBottom: "1px solid var(--border)",
+            }}
+          >
+            <div className="mono-stamp" style={{ marginBottom: "0.55rem" }}>
+              {t(UI_COPY.compare.presetsLabel, locale)}
+            </div>
+            <div className="preset-strip" role="group">
+              {availablePresets.map((preset) => {
+                const isActive =
+                  activeTemplateSlug === preset.templateSlug &&
+                  selectedModelSlugs.length === preset.modelSlugs.length &&
+                  preset.modelSlugs.every((slug) =>
+                    selectedModelSlugs.includes(slug),
+                  );
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    className="preset-pill"
+                    aria-pressed={isActive}
+                    onClick={() =>
+                      applyPreset(preset.templateSlug, preset.modelSlugs)
+                    }
+                  >
+                    <span className="preset-pill__title">
+                      {t(preset.label, locale)}
+                    </span>
+                    <span className="preset-pill__meta">
+                      {t(preset.summary, locale)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+
+        <div>
+          <div className="mono-stamp" style={{ marginBottom: "0.5rem" }}>
+            {t(UI_COPY.compare.selectTemplate, locale)}
+          </div>
+          <div className="stage-tabs">
+            {templates.map((tpl) => (
+              <button
+                key={tpl.slug}
+                type="button"
+                className="tab-btn"
+                aria-pressed={template?.slug === tpl.slug}
+                onClick={() => selectTemplate(tpl.slug)}
+              >
+                {t(tpl.title, locale)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {template && availableExhibits.length > 0 ? (
+          <div
+            style={{
+              paddingTop: "0.85rem",
+              borderTop: "1px solid var(--border)",
+            }}
+          >
+            <div className="mono-stamp" style={{ marginBottom: "0.5rem" }}>
+              {t(UI_COPY.compare.selectModels, locale)}
+            </div>
+            <div className="timeline-nodes">
+              {availableExhibits.map((exhibit) => {
+                const model = modelsBySlug[exhibit.modelSlug];
+                const isSelected = selectedModelSlugs.includes(
+                  exhibit.modelSlug,
+                );
+                const year = (model?.releasedAt ?? exhibit.capturedAt).slice(
+                  0,
+                  4,
+                );
+                return (
+                  <button
+                    key={exhibit.id}
+                    type="button"
+                    className={`node-pill ${isSelected ? "is-active" : ""}`}
+                    aria-pressed={isSelected}
+                    onClick={() => toggleModel(exhibit.modelSlug)}
+                  >
+                    <span className="node-year">{year}</span>
+                    <span>{model ? model.name : exhibit.modelSlug}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="compare-actions-row">
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: "0.82rem",
+                  color: "var(--ink-muted)",
+                }}
+              >
+                {t(UI_COPY.compare.autoPairNote, locale)}
+              </p>
+              <button
+                type="button"
+                className="action-btn"
+                onClick={() => {
+                  void handleCopyPermalink();
+                }}
+              >
+                {copied
+                  ? t(UI_COPY.compare.permalinkCopied, locale)
+                  : t(UI_COPY.compare.copyPermalink, locale)}
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </section>
+
+      {template ? (
+        <section className="prompt-plate">
+          <div className="badge-row" style={{ justifyContent: "space-between" }}>
+            <span className="plate-title">{t(template.title, locale)}</span>
+            <VersionBadge version={template.version} />
+          </div>
+          <pre>{template.prompt}</pre>
+        </section>
+      ) : null}
+
+      {isLoadingShard ? (
+        <section
+          className="plate-card"
+          style={{
+            marginTop: "1.5rem",
+            padding: "3rem 1.5rem",
+            textAlign: "center",
+          }}
+        >
+          <span className="mono-stamp">
+            {t(UI_COPY.compare.loadingShard, locale)}
+          </span>
+        </section>
+      ) : (
+        <section className={gridClass} aria-label="Side-by-side specimens">
+          {selectedExhibits.map((exhibit) => {
+            const model = modelsBySlug[exhibit.modelSlug];
+            return (
+              <article key={exhibit.id} className="plate-card">
+                <div
+                  style={{
+                    padding: "0.95rem 1.15rem",
+                    borderBottom: "1px solid var(--border)",
+                    background: "var(--surface-alt)",
+                  }}
+                >
+                  <div className="badge-row">
+                    {model ? (
+                      <LifecycleBadge status={model.status} locale={locale} />
+                    ) : null}
+                    <VerdictBadge verdict={exhibit.verdict} locale={locale} />
+                    <ProvenanceBadge
+                      tier={exhibit.provenanceTier}
+                      evidenceLevel={exhibit.evidenceLevel}
+                      locale={locale}
+                    />
+                  </div>
+                  <h2
+                    className="section-title"
+                    style={{ fontSize: "1.45rem", marginTop: "0.55rem" }}
+                  >
+                    {model ? (
+                      <Link
+                        to="/{-$locale}/models/$modelSlug"
+                        params={{ locale, modelSlug: model.slug }}
+                      >
+                        {model.name}
+                      </Link>
+                    ) : (
+                      exhibit.modelSlug
+                    )}
+                  </h2>
+                  {model ? (
+                    <div className="mono-stamp">
+                      {model.providerName} ·{" "}
+                      {formatLifespanStamp(
+                        model.releasedAt,
+                        model.retiredAt,
+                        locale,
+                      )}
+                    </div>
+                  ) : null}
+                </div>
+
+                <ExhibitStageView
+                  exhibit={exhibit}
+                  locale={locale}
+                  size="default"
+                  autoLaunchSandbox={exhibit.renderMode === "html_sandbox"}
+                />
+
+                <div className="plate-card__body">
+                  <p style={{ margin: 0, fontWeight: 500, fontSize: "0.92rem" }}>
+                    {t(exhibit.title, locale)}
+                  </p>
+                  <p
+                    style={{
+                      margin: 0,
+                      fontSize: "0.86rem",
+                      color: "var(--ink-muted)",
+                    }}
+                  >
+                    {t(exhibit.curatorNote, locale)}
+                  </p>
+                </div>
+
+                <div className="plate-card__footer">
+                  <Link
+                    to="/{-$locale}/exhibits/$exhibitId"
+                    params={{ locale, exhibitId: exhibit.id }}
+                    className="text-link"
+                  >
+                    {t(UI_COPY.stage.inspectExhibit, locale)}
+                  </Link>
+                  <span className="mono-stamp">
+                    {exhibit.proof.payloadSha256.slice(0, 10)}
+                  </span>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      )}
+    </div>
+  );
+}

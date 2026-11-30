@@ -1,0 +1,37 @@
+{
+  "name": "@modelapse/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "modelapse": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": "./dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "validate": "node ./dist/src/bin.js validate",
+    "compile": "node ./dist/src/bin.js build-site"
+  },
+  "dependencies": {
+    "@modelapse/attestation": "*",
+    "@modelapse/blob-store": "*",
+    "@modelapse/domain": "*",
+    "@modelapse/evaluation": "*",
+    "@modelapse/evidence-transport": "*",
+    "@modelapse/provider-adapter": "*",
+    "@modelapse/provider-anthropic": "*",
+    "@modelapse/provider-deepseek": "*",
+    "@modelapse/provider-openai": "*",
+    "@modelapse/runner": "*",
+    "@modelapse/testpack-sdk": "*",
+    "zod": "3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "vitest": "4.1.8"
+  }
+}

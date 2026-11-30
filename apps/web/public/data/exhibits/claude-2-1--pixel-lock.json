@@ -1,0 +1,41 @@
+{
+  "id": "claude-2-1--pixel-lock",
+  "modelSlug": "claude-2-1",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-12-14T16:50:00Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "单行外科手术式 Diff（零多余改动的克制基因）",
+    "en": "One-Line Surgical Diff (Early Restraint Gene)"
+  },
+  "curatorNote": {
+    "zh": "在大多数早期模型总爱“顺手帮用户重构代码”的 2023 年，Claude 2.1 展现出了罕见的工程纪律：严格只改 #2563eb → #dc2626 这一行，不改类名、不添注释、不省略半行上下文。这种克制感，正是后来 Claude 成为程序员首选的伏笔。",
+    "en": "In 2023, when most models compulsively rewrote surrounding code, Claude 2.1 showed rare engineering discipline: touching literally one line (#2563eb → #dc2626), keeping every class, indent, and trailing line untouched."
+  },
+  "excerpt": {
+    "zh": "严格只改 #2563eb → #dc2626 一行，零多余废话与重命名，展现早期高遵从度基因。",
+    "en": "Changes strictly #2563eb → #dc2626 on a single line with zero unsolicited edits or elisions."
+  },
+  "thinkingExcerpt": null,
+  "payload": "--- a/card.css\n+++ b/card.css\n@@ -6,7 +6,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+  "proof": {
+    "payloadSha256": "51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 203,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/51/e6/51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
+    "requestedModel": "claude-2.1",
+    "returnedModel": "claude-2.1",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2150,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

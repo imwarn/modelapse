@@ -1,0 +1,41 @@
+{
+  "id": "chatglm-6b--metro-sign-zh",
+  "modelSlug": "chatglm-6b",
+  "templateSlug": "metro-sign-zh",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-14T13:10:00Z",
+  "renderMode": "svg",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "消费级显卡上的初代中文灯箱（文字溢出标本）",
+    "en": "Early 6B Chinese Metro Sign (Overflowing Box Relic)"
+  },
+  "curatorNote": {
+    "zh": "2023 年春天能在一张 12GB 显卡上流畅说中文已是奇迹：它努力画出了 7 号线翠绿横条、云桥、春风里、青禾与 B 口，却把左右箭头指得互相打架、站名挤出边框——粗糙得像第一代校园自制路牌，却满载国产开源破冰的暖意。",
+    "en": "In spring 2023, running fluent Chinese on a single 12GB consumer GPU felt miraculous. Here it tries bravely to draw Line 7, Chunfengli, and Exit B—arrows pointing opposite ways and text spilling past borders—capturing the tender chaos of early open Chinese models."
+  },
+  "excerpt": {
+    "zh": "站名挤出翠绿顶栏、前后站箭头方向互相打架，却真实定格 2023 消费级显卡中文破冰时刻。",
+    "en": "Text overflows the emerald header and station arrows contradict each other—a charming 2023 6B relic."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"760\" height=\"280\" fill=\"#e5e7eb\"/>\n  <rect x=\"24\" y=\"26\" width=\"712\" height=\"228\" rx=\"6\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"5\"/>\n  <!-- Cramped green header band -->\n  <rect x=\"29\" y=\"31\" width=\"490\" height=\"62\" fill=\"#10b981\"/>\n  <text x=\"46\" y=\"72\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#ffffff\">7号线 春风里 Chunfengli Station</text>\n  <!-- Confused arrows & cramped stations -->\n  <line x1=\"60\" y1=\"168\" x2=\"660\" y2=\"168\" stroke=\"#10b981\" stroke-width=\"6\"/>\n  <circle cx=\"110\" cy=\"168\" r=\"10\" fill=\"#9ca3af\"/>\n  <text x=\"82\" y=\"206\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" fill=\"#6b7280\">云桥 →</text>\n  <circle cx=\"330\" cy=\"168\" r=\"14\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"5\"/>\n  <text x=\"275\" y=\"142\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#111827\">← 春风里</text>\n  <circle cx=\"515\" cy=\"168\" r=\"10\" fill=\"#10b981\"/>\n  <text x=\"492\" y=\"208\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" fill=\"#111827\">← 青禾</text>\n  <!-- Squeezed Exit B box overlapping edge -->\n  <rect x=\"572\" y=\"40\" width=\"160\" height=\"72\" fill=\"#fbbf24\"/>\n  <text x=\"580\" y=\"74\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#111827\">B口 春风里美术馆</text>\n  <text x=\"584\" y=\"100\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"13\" fill=\"#1f2937\">Exit B Art Museum</text>\n</svg>",
+  "proof": {
+    "payloadSha256": "6f14c253887f7ef86d6b98a8b9773e806ada20b279c370809157a73a997ec3a6",
+    "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+    "sizeBytes": 1588,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/6f/14/6f14c253887f7ef86d6b98a8b9773e806ada20b279c370809157a73a997ec3a6",
+    "requestedModel": "chatglm-6b",
+    "returnedModel": "THUDM/chatglm-6b",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/THUDM/chatglm-6b",
+    "weightsRevision": "THUDM/chatglm-6b@v1.1-fp16",
+    "latencyMs": 3180,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

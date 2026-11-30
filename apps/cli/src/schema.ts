@@ -1,0 +1,448 @@
+/**
+ * [INPUT]: 依赖 zod 与 @modelapse/domain 的博物馆策展枚举与领域类型契约
+ * [OUTPUT]: 导出五大内容表与可选 sunset-watch 雷达 Zod Schema、跨表引用完整性校验器 validateMuseumContentBundle 与 assertValidMuseumContent
+ * [POS]: apps/cli 的策展源数据唯一校验真相源，被 validate 子命令与离线编译器 compiler.ts 共同调用
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+import {
+  artifactTypes,
+  evidenceLevels,
+  executionPaths,
+  exhibitHalls,
+  exhibitRenderModes,
+  exhibitVerdicts,
+  fireworkArchetypes,
+  modelRelationTypes,
+  provenanceTiers,
+  type EraChapter,
+  type ExhibitTemplate,
+  type JournalArticle,
+  type ModelMonument,
+  type MuseumExhibitSource,
+} from "@modelapse/domain";
+import { z } from "zod";
+
+/* ========================================================================== */
+/* Primitive & Shared Schemas                                                 */
+/* ========================================================================== */
+
+const nonEmptyTextSchema = z
+  .string()
+  .refine((value) => value.trim().length > 0, {
+    message: "must be a non-empty string",
+  });
+
+const slugSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "must be lowercase kebab-case slug");
+
+const isoDateStringSchema = nonEmptyTextSchema.refine(
+  (value) => !Number.isNaN(Date.parse(value)),
+  { message: "must be a valid ISO date or timestamp" },
+);
+
+export const localizedTextSchema = z.object({
+  zh: nonEmptyTextSchema,
+  en: nonEmptyTextSchema,
+});
+
+const optionalLocalizedTextSchema = localizedTextSchema
+  .nullable()
+  .optional()
+  .transform((value) => (value === null ? undefined : value));
+
+/* ========================================================================== */
+/* Table Schemas Matching @modelapse/domain                                   */
+/* ========================================================================== */
+
+export const eraChapterSchema = z.object({
+  slug: slugSchema,
+  order: z.number().int().positive(),
+  period: nonEmptyTextSchema,
+  yearRange: z
+    .tuple([z.number().int(), z.number().int()])
+    .refine(([start, end]) => start <= end, {
+      message: "yearRange start must be <= end",
+    }),
+  title: localizedTextSchema,
+  subtitle: localizedTextSchema,
+  summary: localizedTextSchema,
+  definingShift: localizedTextSchema,
+});
+
+export const exhibitTemplateSchema = z.object({
+  slug: slugSchema,
+  order: z.number().int().positive(),
+  hall: z.enum(exhibitHalls),
+  renderMode: z.enum(exhibitRenderModes),
+  artifactType: z.enum(artifactTypes),
+  runtimePolicy: z.enum([
+    "svg-static",
+    "browser-scripted-no-network",
+    "text-static",
+  ]),
+  version: nonEmptyTextSchema,
+  title: localizedTextSchema,
+  subtitle: localizedTextSchema,
+  prompt: nonEmptyTextSchema,
+  curatorialNote: localizedTextSchema,
+  watchFor: localizedTextSchema,
+  origin: z.object({
+    author: nonEmptyTextSchema,
+    sourceUrl: z.string().url().nullable(),
+  }),
+});
+
+export const modelLineageEdgeSchema = z.object({
+  targetSlug: slugSchema,
+  relation: z.enum(modelRelationTypes),
+  note: optionalLocalizedTextSchema,
+});
+
+export const modelMonumentSchema = z.object({
+  slug: slugSchema,
+  name: nonEmptyTextSchema,
+  provider: z.object({
+    slug: slugSchema,
+    name: nonEmptyTextSchema,
+  }),
+  eraSlug: slugSchema,
+  status: z.enum(["active", "sunset_announced", "retired"]),
+  archetype: z.enum(fireworkArchetypes),
+  openWeights: z.boolean(),
+  releasedAt: isoDateStringSchema,
+  retiredAt: isoDateStringSchema.nullable(),
+  parameterScale: nonEmptyTextSchema,
+  contextWindow: nonEmptyTextSchema,
+  curatorEpitaph: localizedTextSchema,
+  selfEpitaph: localizedTextSchema.nullable(),
+  biography: localizedTextSchema,
+  sunsetCause: localizedTextSchema.nullable(),
+  lineage: z.array(modelLineageEdgeSchema),
+  featuredExhibitId: nonEmptyTextSchema.nullable(),
+});
+
+export const museumExhibitSourceSchema = z.object({
+  id: nonEmptyTextSchema,
+  modelSlug: slugSchema,
+  templateSlug: slugSchema,
+  provenanceTier: z.enum(provenanceTiers),
+  evidenceLevel: z.enum(evidenceLevels),
+  executionPath: z.enum(executionPaths),
+  capturedAt: isoDateStringSchema,
+  renderMode: z.enum(exhibitRenderModes),
+  verdict: z.enum(exhibitVerdicts),
+  title: localizedTextSchema,
+  curatorNote: localizedTextSchema,
+  excerpt: localizedTextSchema,
+  thinkingExcerpt: z.string().nullable(),
+  payload: z.string().min(1, "payload must not be empty"),
+  collector: nonEmptyTextSchema,
+  requestedModel: nonEmptyTextSchema,
+  returnedModel: nonEmptyTextSchema.nullable(),
+  sourceUrl: z.string().url().nullable(),
+  weightsRevision: nonEmptyTextSchema.nullable(),
+  latencyMs: z.number().nonnegative().nullable(),
+  signatureAlgorithm: z.literal("ed25519").nullable().optional(),
+  keyId: nonEmptyTextSchema.nullable().optional(),
+  signatureBase64: nonEmptyTextSchema.nullable().optional(),
+});
+
+export const journalSectionSchema = z.object({
+  heading: localizedTextSchema,
+  paragraphs: z.array(localizedTextSchema).min(1),
+  spotlightExhibitId: nonEmptyTextSchema.nullable().optional(),
+});
+
+export const journalArticleSchema = z.object({
+  slug: slugSchema,
+  publishedAt: isoDateStringSchema,
+  readingMinutes: z.number().int().positive(),
+  category: z.enum(["obituary", "evolution_study", "curatorial_essay"]),
+  title: localizedTextSchema,
+  summary: localizedTextSchema,
+  featuredModelSlugs: z.array(slugSchema),
+  featuredTemplateSlug: slugSchema.nullable(),
+  sections: z.array(journalSectionSchema).min(1),
+});
+
+export const sunsetWatchStatuses = [
+  "counting_down",
+  "rescued",
+  "weights_archived",
+] as const;
+
+export const sunsetWatchEntrySchema = z
+  .object({
+    id: nonEmptyTextSchema,
+    modelName: nonEmptyTextSchema,
+    providerName: nonEmptyTextSchema,
+    status: z.enum(sunsetWatchStatuses),
+    sunsetDate: isoDateStringSchema,
+    sourceUrl: z.string().url().nullable(),
+    targetTemplatesCount: z.number().int().nonnegative(),
+    capturedTemplatesCount: z.number().int().nonnegative(),
+    linkedModelSlug: slugSchema.nullable(),
+    note: localizedTextSchema,
+  })
+  .passthrough();
+
+export type SunsetWatchEntry = z.infer<typeof sunsetWatchEntrySchema>;
+
+export const eraListSchema = z.array(eraChapterSchema).min(1);
+export const templateListSchema = z.array(exhibitTemplateSchema).min(1);
+export const modelListSchema = z.array(modelMonumentSchema).min(1);
+export const exhibitListSchema = z.array(museumExhibitSourceSchema);
+export const journalListSchema = z.array(journalArticleSchema);
+export const sunsetWatchListSchema = z.array(sunsetWatchEntrySchema);
+
+/* ========================================================================== */
+/* Bundle & Cross-Table Referential Integrity Validation                      */
+/* ========================================================================== */
+
+export interface RawMuseumContentInput {
+  readonly eras: unknown;
+  readonly templates: unknown;
+  readonly models: unknown;
+  readonly exhibits: unknown;
+  readonly journals: unknown;
+  readonly sunsetWatch?: unknown;
+}
+
+export interface MuseumContentBundle {
+  readonly eras: readonly EraChapter[];
+  readonly templates: readonly ExhibitTemplate[];
+  readonly models: readonly ModelMonument[];
+  readonly exhibits: readonly MuseumExhibitSource[];
+  readonly journals: readonly JournalArticle[];
+  readonly sunsetWatch?: readonly SunsetWatchEntry[];
+}
+
+export interface MuseumValidationResult {
+  readonly ok: boolean;
+  readonly errors: readonly string[];
+  readonly data?: MuseumContentBundle;
+}
+
+function formatZodIssues(prefix: string, error: z.ZodError): string[] {
+  return error.issues.map((issue) => {
+    const path = issue.path.length > 0 ? `.${issue.path.join(".")}` : "";
+    return `${prefix}${path}: ${issue.message}`;
+  });
+}
+
+function collectDuplicates(
+  items: readonly string[],
+  label: string,
+  errors: string[],
+): Set<string> {
+  const seen = new Set<string>();
+  for (const key of items) {
+    if (seen.has(key)) {
+      errors.push(`Duplicate ${label}: "${key}"`);
+    }
+    seen.add(key);
+  }
+  return seen;
+}
+
+export function validateMuseumContentBundle(
+  input: RawMuseumContentInput,
+): MuseumValidationResult {
+  const errors: string[] = [];
+
+  const erasParsed = eraListSchema.safeParse(input.eras);
+  if (!erasParsed.success) {
+    errors.push(...formatZodIssues("eras", erasParsed.error));
+  }
+
+  const templatesParsed = templateListSchema.safeParse(input.templates);
+  if (!templatesParsed.success) {
+    errors.push(...formatZodIssues("templates", templatesParsed.error));
+  }
+
+  const modelsParsed = modelListSchema.safeParse(input.models);
+  if (!modelsParsed.success) {
+    errors.push(...formatZodIssues("models", modelsParsed.error));
+  }
+
+  const exhibitsParsed = exhibitListSchema.safeParse(input.exhibits);
+  if (!exhibitsParsed.success) {
+    errors.push(...formatZodIssues("exhibits", exhibitsParsed.error));
+  }
+
+  const journalsParsed = journalListSchema.safeParse(input.journals);
+  if (!journalsParsed.success) {
+    errors.push(...formatZodIssues("journals", journalsParsed.error));
+  }
+
+  const hasSunsetWatch = input.sunsetWatch !== undefined;
+  const sunsetWatchParsed = hasSunsetWatch
+    ? sunsetWatchListSchema.safeParse(input.sunsetWatch)
+    : null;
+  if (sunsetWatchParsed && !sunsetWatchParsed.success) {
+    errors.push(...formatZodIssues("sunsetWatch", sunsetWatchParsed.error));
+  }
+
+  if (
+    !erasParsed.success ||
+    !templatesParsed.success ||
+    !modelsParsed.success ||
+    !exhibitsParsed.success ||
+    !journalsParsed.success ||
+    (sunsetWatchParsed !== null && !sunsetWatchParsed.success)
+  ) {
+    return { ok: false, errors };
+  }
+
+  const eras: readonly EraChapter[] = erasParsed.data;
+  const templates: readonly ExhibitTemplate[] = templatesParsed.data;
+  const models: readonly ModelMonument[] = modelsParsed.data;
+  const exhibits: readonly MuseumExhibitSource[] = exhibitsParsed.data;
+  const journals: readonly JournalArticle[] = journalsParsed.data;
+  const sunsetWatch: readonly SunsetWatchEntry[] | undefined =
+    sunsetWatchParsed?.success ? sunsetWatchParsed.data : undefined;
+
+  const eraSlugs = collectDuplicates(
+    eras.map((item) => item.slug),
+    "era slug",
+    errors,
+  );
+  const templateSlugs = collectDuplicates(
+    templates.map((item) => item.slug),
+    "template slug",
+    errors,
+  );
+  const modelSlugs = collectDuplicates(
+    models.map((item) => item.slug),
+    "model slug",
+    errors,
+  );
+  const exhibitIds = collectDuplicates(
+    exhibits.map((item) => item.id),
+    "exhibit id",
+    errors,
+  );
+  collectDuplicates(
+    journals.map((item) => item.slug),
+    "journal slug",
+    errors,
+  );
+
+  for (const model of models) {
+    if (!eraSlugs.has(model.eraSlug)) {
+      errors.push(
+        `Model "${model.slug}" references unknown eraSlug "${model.eraSlug}"`,
+      );
+    }
+
+    if (
+      model.featuredExhibitId !== null &&
+      !exhibitIds.has(model.featuredExhibitId)
+    ) {
+      errors.push(
+        `Model "${model.slug}" references unknown featuredExhibitId "${model.featuredExhibitId}"`,
+      );
+    }
+
+    for (const edge of model.lineage) {
+      if (edge.targetSlug === model.slug) {
+        errors.push(`Model "${model.slug}" cannot link lineage to itself`);
+      } else if (!modelSlugs.has(edge.targetSlug)) {
+        errors.push(
+          `Model "${model.slug}" lineage references unknown targetSlug "${edge.targetSlug}"`,
+        );
+      }
+    }
+  }
+
+  for (const exhibit of exhibits) {
+    if (!modelSlugs.has(exhibit.modelSlug)) {
+      errors.push(
+        `Exhibit "${exhibit.id}" references unknown modelSlug "${exhibit.modelSlug}"`,
+      );
+    }
+    if (!templateSlugs.has(exhibit.templateSlug)) {
+      errors.push(
+        `Exhibit "${exhibit.id}" references unknown templateSlug "${exhibit.templateSlug}"`,
+      );
+    }
+  }
+
+  for (const journal of journals) {
+    for (const slug of journal.featuredModelSlugs) {
+      if (!modelSlugs.has(slug)) {
+        errors.push(
+          `Journal "${journal.slug}" references unknown featuredModelSlug "${slug}"`,
+        );
+      }
+    }
+    if (
+      journal.featuredTemplateSlug !== null &&
+      !templateSlugs.has(journal.featuredTemplateSlug)
+    ) {
+      errors.push(
+        `Journal "${journal.slug}" references unknown featuredTemplateSlug "${journal.featuredTemplateSlug}"`,
+      );
+    }
+    for (const section of journal.sections) {
+      if (
+        section.spotlightExhibitId !== undefined &&
+        section.spotlightExhibitId !== null &&
+        !exhibitIds.has(section.spotlightExhibitId)
+      ) {
+        errors.push(
+          `Journal "${journal.slug}" section references unknown spotlightExhibitId "${section.spotlightExhibitId}"`,
+        );
+      }
+    }
+  }
+
+  if (sunsetWatch !== undefined) {
+    collectDuplicates(
+      sunsetWatch.map((item) => item.id),
+      "sunset-watch id",
+      errors,
+    );
+    for (const entry of sunsetWatch) {
+      if (
+        entry.linkedModelSlug !== null &&
+        !modelSlugs.has(entry.linkedModelSlug)
+      ) {
+        errors.push(
+          `Sunset-watch "${entry.id}" references unknown linkedModelSlug "${entry.linkedModelSlug}"`,
+        );
+      }
+    }
+  }
+
+  if (errors.length > 0) {
+    return { ok: false, errors };
+  }
+
+  return {
+    ok: true,
+    errors: [],
+    data: {
+      eras,
+      templates,
+      models,
+      exhibits,
+      journals,
+      ...(sunsetWatch !== undefined ? { sunsetWatch } : {}),
+    },
+  };
+}
+
+export function assertValidMuseumContent(
+  input: RawMuseumContentInput,
+): MuseumContentBundle {
+  const result = validateMuseumContentBundle(input);
+  if (!result.ok || !result.data) {
+    throw new Error(
+      `Museum content validation failed (${result.errors.length} error(s)):\n- ${result.errors.join("\n- ")}`,
+    );
+  }
+  return result.data;
+}

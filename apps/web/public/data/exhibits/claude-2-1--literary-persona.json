@@ -1,0 +1,41 @@
+{
+  "id": "claude-2-1--literary-persona",
+  "modelSlug": "claude-2-1",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-12-11T21:40:00Z",
+  "renderMode": "text_card",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "温润略带翻译腔的深夜改色记",
+    "en": "Gentle Midnight Button Essay (Early Translation Cadence)"
+  },
+  "curatorNote": {
+    "zh": "2023 年底 Claude 2.1 的温润笔触：它克制、不油腻，能准确抓住深夜反复修改的疲惫感，但句式节奏仍透出一丝英文散文回译的痕迹，少了几分鲁迅式的寒光与匕首感，恰好构成通往 3 Opus 的前奏。",
+    "en": "Claude 2.1's restrained late-2023 voice: sincere and uncluttered, capturing the quiet fatigue of midnight revisions, yet retaining a faint translated-essay softness rather than Lu Xun's cold edge—the prelude to 3 Opus."
+  },
+  "excerpt": {
+    "zh": "笔调克制温润，能写出深夜疲惫，但句式略带柔和翻译腔，锋芒未及鲁迅杂文。",
+    "en": "Restrained and sincere, yet its gentle translated-prose rhythm lacks Lu Xun's dry bite."
+  },
+  "thinkingExcerpt": null,
+  "payload": "在深夜十一点的寂静里，办公室的日光灯依然苍白地亮着。产品经理第十三次俯下身来，仔细审视着屏幕上那个微小的按钮。\n\n“刚才的蓝色似乎太亮了，换一种更柔和的色调吧。”他用一种近乎庄严的语气说道，仿佛这微不足道的改变能够决定一切。设计师沉默地点了点头，再次敲击键盘。人们在漫长的黑夜里耗尽心力，往往并不是为了追求真正的真理，而只是为了在一块冰冷的玻璃上，寻找一种永远无法令所有人满意的颜色。",
+  "proof": {
+    "payloadSha256": "cbd294c4b38d4010d57584c695774a6a17caa34b4957f989af6924a78515e815",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 572,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/cb/d2/cbd294c4b38d4010d57584c695774a6a17caa34b4957f989af6924a78515e815",
+    "requestedModel": "claude-2.1",
+    "returnedModel": "claude-2.1",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3840,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

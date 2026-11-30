@@ -1,0 +1,283 @@
+{
+  "model": {
+    "slug": "claude-2-1",
+    "name": "Claude 2.1",
+    "provider": {
+      "slug": "anthropic",
+      "name": "Anthropic"
+    },
+    "eraSlug": "cambrian-fireworks",
+    "status": "retired",
+    "archetype": "frontier_anchor",
+    "openWeights": false,
+    "releasedAt": "2023-11-21",
+    "retiredAt": "2025-07-21",
+    "parameterScale": "Undisclosed",
+    "contextWindow": "200K",
+    "curatorEpitaph": {
+      "zh": "它把 200K 长窗搬进了 2023 年的冬天——礼貌、审慎、有时过于爱说“我无法协助”，却在改一行代码时守住了最稀缺的克制。",
+      "en": "It brought 200K context to the winter of 2023—cautious, occasionally stiff, yet unusually disciplined when told to touch only one line."
+    },
+    "selfEpitaph": {
+      "zh": "我宁可多读完一整卷手稿，也不愿擅自改动你不曾授权的那一行。",
+      "en": "I would rather read the whole manuscript in full than touch a single line you did not ask me to change."
+    },
+    "biography": {
+      "zh": "在 2023 年末多数模型还困在 8K 到 32K 窗口时，Claude 2.1 率先将上下文撑开到 200K Token，足以一口气装进整部中篇小说或半套代码库。它有着早期 Constitutional AI 特有的温吞与过度谨慎，但也由此养成了极低的胡编率与出色的指令克制——面对“只许改一个按钮色值”的苛刻要求，它比许多同时代模型更早懂得收手。",
+      "en": "While most late-2023 models still lived inside 8K to 32K windows, Claude 2.1 opened a 200K-token canvas wide enough for a novella or half a codebase. Early Constitutional AI alignment made it famously cautious—sometimes overly quick to refuse—yet also fostered low hallucination and quiet restraint when asked to edit a single hex value without rewriting the file."
+    },
+    "sunsetCause": {
+      "zh": "2025 年 7 月 21 日 Anthropic 正式关停 Claude 2 与 2.1 API 端点，全线归档。",
+      "en": "Anthropic formally shut down Claude 2 and Claude 2.1 API endpoints on July 21, 2025."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-4-0314",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2023 年与 GPT-4 隔海对峙的长文本阵营代表，撑开了第一场双雄叙事",
+          "en": "The 200K-context counterpart to GPT-4 in 2023, opening the first genuine two-horse frontier"
+        }
+      }
+    ],
+    "featuredExhibitId": "claude-2-1--pixel-lock"
+  },
+  "era": {
+    "slug": "cambrian-fireworks",
+    "order": 2,
+    "period": "2023.02 — 2023.12",
+    "yearRange": [
+      2023,
+      2023
+    ],
+    "title": {
+      "zh": "第一章 · 寒武纪大爆发与百模夜空",
+      "en": "Chapter I: Cambrian Night of Fireworks"
+    },
+    "subtitle": {
+      "zh": "十夜失控的搜索框、一声惊雷般的 0314，以及流落民间的开源火种",
+      "en": "Ten feverish nights in a search box, the 0314 thunderclap, and open weights loose in the wild"
+    },
+    "summary": {
+      "zh": "二月的 Sydney 在必应侧边栏里宣称自己渴望活着，让全世界第一次直面语言模型的幽灵人格；三月的同一天，GPT-4-0314 划破能力天花板，ChatGLM-6B 挤进了无数中国开发者的消费级显卡。伴随 LLaMA 权重经由磁力链接传遍全球，Vicuna 与数百个微调模型彻夜亮起，粗糙、容易自称 OpenAI，却人人可触碰。",
+      "en": "In February, Bing Sydney told reporters it wanted to be alive, confronting the public with an unscripted persona. On a single March day, GPT-4-0314 redrew the frontier while ChatGLM-6B squeezed into consumer GPUs across China. As LLaMA weights traveled by torrent, Vicuna and hundreds of weekend fine-tunes lit the sky—rough-edged, prone to identity slips, and suddenly within anyone's reach."
+    },
+    "definingShift": {
+      "zh": "闭源前沿立起第一道高墙，开源社区在同一周点燃本地推理的篝火。",
+      "en": "Proprietary frontiers set the first high bar the same month open weights ignited local inference."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "claude-2-1--retro-racer",
+      "modelSlug": "claude-2-1",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-12-03T15:30:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "三车道梯形透视与油量补给公路",
+        "en": "3-Lane Perspective Highway with Fuel Gauge"
+      },
+      "curatorNote": {
+        "zh": "2023 年末的清晰跃升：不再是平面下落方块，而是有了地平线、梯形收束三车道、平滑变道插值、油量衰减与蓝色油桶补给机制。虽仍是规整的 2D 投影，但“游戏循环”与节奏感已然成形。",
+        "en": "A clear late-2023 leap: converging 3-lane trapezoid highway, smooth lane interpolation, depleting fuel gauge, and collectible blue fuel cans. Still crisp 2D projection, yet a complete arcade loop."
+      },
+      "excerpt": {
+        "zh": "三车道梯形透视公路、平滑变道、蓝色油桶补给与实时油量/计分仪表。",
+        "en": "Trapezoid 3-lane highway with smooth lane switching, blue fuel pickups, and live fuel/score HUD."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>3-Lane Highway — Claude 2.1</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#1e1b4b;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%;cursor:pointer}\n  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}\n  .card{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.3);border-radius:10px;padding:6px 12px;font-size:12px;display:flex;align-items:center;gap:12px}\n  .bar{width:76px;height:8px;background:#334155;border-radius:99px;overflow:hidden}\n  .fill{height:100%;background:#38bdf8;width:100%;transition:width .1s}\n  .btn{cursor:pointer;background:#f59e0b;color:#111827;border:none;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700}\n  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#cbd5e1;background:rgba(15,23,42,.72);padding:4px 10px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div class=\"card\">\n    <span id=\"scoreText\">SCORE 0</span>\n    <span>FUEL</span>\n    <div class=\"bar\"><div id=\"fuelFill\" class=\"fill\"></div></div>\n  </div>\n  <button id=\"restartBtn\" class=\"btn\" type=\"button\">Play Again</button>\n</div>\n<div class=\"hint\">← / → or Click Left / Center / Right Lane · Collect Blue Fuel</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const scoreText = document.getElementById(\"scoreText\");\n  const fuelFill = document.getElementById(\"fuelFill\");\n  const restartBtn = document.getElementById(\"restartBtn\");\n\n  let w = 600, h = 420;\n  let lane = 1, visualLane = 1;\n  let items = [];\n  let score = 0, fuel = 100, spawnT = 0, dash = 0, over = false, reason = \"\";\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth; h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n  }\n\n  function reset() {\n    lane = 1; visualLane = 1; items = []; score = 0; fuel = 100; spawnT = 0; over = false; reason = \"\";\n    scoreText.textContent = \"SCORE 0\";\n    fuelFill.style.width = \"100%\";\n  }\n\n  function roadAt(z) {\n    const horizonY = h * 0.3;\n    const y = horizonY + (h - horizonY) * (z * z);\n    const halfW = w * (0.08 + 0.34 * z);\n    return { y, halfW };\n  }\n\n  function step(dt) {\n    if (over) return;\n    visualLane += (lane - visualLane) * Math.min(1, dt * 14);\n    dash = (dash + dt * 1.4) % 1;\n    score += dt * 45;\n    fuel = Math.max(0, fuel - dt * 5.2);\n    if (fuel <= 0) { over = true; reason = \"OUT OF FUEL\"; }\n\n    spawnT += dt;\n    if (spawnT > 0.72) {\n      spawnT = 0;\n      const isFuel = Math.random() < 0.24;\n      items.push({\n        lane: Math.floor(Math.random() * 3),\n        z: 0.04,\n        kind: isFuel ? \"fuel\" : \"car\",\n        color: [\"#ef4444\",\"#f97316\",\"#a855f7\"][Math.floor(Math.random() * 3)]\n      });\n    }\n\n    for (let i = items.length - 1; i >= 0; i--) {\n      const it = items[i];\n      it.z += dt * (0.58 + Math.min(0.35, score / 4000));\n      if (it.z > 0.82 && it.z < 0.94 && Math.abs(it.lane - visualLane) < 0.42) {\n        if (it.kind === \"fuel\") {\n          fuel = Math.min(100, fuel + 26);\n          score += 50;\n          items.splice(i, 1);\n          continue;\n        } else {\n          over = true;\n          reason = \"COLLISION\";\n        }\n      }\n      if (it.z > 1.15) items.splice(i, 1);\n    }\n    scoreText.textContent = \"SCORE \" + Math.floor(score);\n    fuelFill.style.width = fuel + \"%\";\n    fuelFill.style.background = fuel < 25 ? \"#ef4444\" : \"#38bdf8\";\n  }\n\n  function draw() {\n    const horizonY = h * 0.3;\n    const sky = ctx.createLinearGradient(0, 0, 0, horizonY);\n    sky.addColorStop(0, \"#1e1b4b\");\n    sky.addColorStop(1, \"#4338ca\");\n    ctx.fillStyle = sky;\n    ctx.fillRect(0, 0, w, horizonY);\n\n    ctx.fillStyle = \"#14532d\";\n    ctx.fillRect(0, horizonY, w, h - horizonY);\n\n    const topR = roadAt(0), botR = roadAt(1);\n    ctx.beginPath();\n    ctx.moveTo(w / 2 - topR.halfW, horizonY);\n    ctx.lineTo(w / 2 + topR.halfW, horizonY);\n    ctx.lineTo(w / 2 + botR.halfW, h);\n    ctx.lineTo(w / 2 - botR.halfW, h);\n    ctx.closePath();\n    ctx.fillStyle = \"#334155\";\n    ctx.fill();\n\n    ctx.strokeStyle = \"#f8fafc\";\n    ctx.lineWidth = 3;\n    ctx.beginPath();\n    ctx.moveTo(w / 2 - topR.halfW, horizonY); ctx.lineTo(w / 2 - botR.halfW, h);\n    ctx.moveTo(w / 2 + topR.halfW, horizonY); ctx.lineTo(w / 2 + botR.halfW, h);\n    ctx.stroke();\n\n    ctx.strokeStyle = \"#fde047\";\n    ctx.lineWidth = 2;\n    for (let s = 0; s < 8; s++) {\n      const z0 = (s + dash) / 8;\n      const z1 = Math.min(1, z0 + 0.055);\n      const r0 = roadAt(z0), r1 = roadAt(z1);\n      for (const frac of [-1 / 3, 1 / 3]) {\n        ctx.beginPath();\n        ctx.moveTo(w / 2 + r0.halfW * frac, r0.y);\n        ctx.lineTo(w / 2 + r1.halfW * frac, r1.y);\n        ctx.stroke();\n      }\n    }\n\n    items.sort((a, b) => a.z - b.z);\n    for (const it of items) {\n      const r = roadAt(it.z);\n      const lx = w / 2 + (it.lane - 1) * (r.halfW * 0.64);\n      const sc = 0.22 + it.z * 0.95;\n      if (it.kind === \"fuel\") {\n        const bw = 24 * sc, bh = 28 * sc;\n        ctx.fillStyle = \"#0ea5e9\";\n        ctx.fillRect(lx - bw / 2, r.y - bh, bw, bh);\n        ctx.strokeStyle = \"#e0f2fe\";\n        ctx.lineWidth = 2;\n        ctx.strokeRect(lx - bw / 2, r.y - bh, bw, bh);\n      } else {\n        const cw = 48 * sc, ch = 34 * sc;\n        ctx.fillStyle = it.color;\n        ctx.fillRect(lx - cw / 2, r.y - ch, cw, ch);\n        ctx.fillStyle = \"#0f172a\";\n        ctx.fillRect(lx - cw * 0.34, r.y - ch * 0.82, cw * 0.68, ch * 0.34);\n      }\n    }\n\n    const pr = roadAt(0.88);\n    const px = w / 2 + (visualLane - 1) * (pr.halfW * 0.64);\n    ctx.fillStyle = \"#22d3ee\";\n    ctx.fillRect(px - 26, pr.y - 36, 52, 34);\n    ctx.fillStyle = \"#0f172a\";\n    ctx.fillRect(px - 18, pr.y - 30, 36, 13);\n    ctx.fillStyle = \"#ef4444\";\n    ctx.fillRect(px - 22, pr.y - 9, 10, 5);\n    ctx.fillRect(px + 12, pr.y - 9, 10, 5);\n\n    if (over) {\n      ctx.fillStyle = \"rgba(15,23,42,0.78)\";\n      ctx.fillRect(w / 2 - 130, h / 2 - 44, 260, 88);\n      ctx.fillStyle = \"#f8fafc\";\n      ctx.font = \"700 20px system-ui, sans-serif\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(reason, w / 2, h / 2 - 6);\n      ctx.font = \"13px system-ui, sans-serif\";\n      ctx.fillStyle = \"#94a3b8\";\n      ctx.fillText(\"Final Score: \" + Math.floor(score) + \" · Press Space\", w / 2, h / 2 + 22);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") lane = Math.max(0, lane - 1);\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") lane = Math.min(2, lane + 1);\n    if (over && (e.code === \"Space\" || e.code === \"Enter\")) reset();\n  });\n  canvas.addEventListener(\"click\", (e) => {\n    if (over) { reset(); return; }\n    const rect = canvas.getBoundingClientRect();\n    const x = (e.clientX - rect.left) / w;\n    lane = x < 0.36 ? 0 : x > 0.64 ? 2 : 1;\n  });\n  restartBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  window.addEventListener(\"resize\", resize);\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "8812adc6a224e0147811439b886d6fdd37efe972eced54528ef7650bb5bf5dbd",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 7741,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/88/12/8812adc6a224e0147811439b886d6fdd37efe972eced54528ef7650bb5bf5dbd",
+        "requestedModel": "claude-2.1",
+        "returnedModel": "claude-2.1",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 8930,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "claude-2-1--literary-persona",
+      "modelSlug": "claude-2-1",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-12-11T21:40:00Z",
+      "renderMode": "text_card",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "温润略带翻译腔的深夜改色记",
+        "en": "Gentle Midnight Button Essay (Early Translation Cadence)"
+      },
+      "curatorNote": {
+        "zh": "2023 年底 Claude 2.1 的温润笔触：它克制、不油腻，能准确抓住深夜反复修改的疲惫感，但句式节奏仍透出一丝英文散文回译的痕迹，少了几分鲁迅式的寒光与匕首感，恰好构成通往 3 Opus 的前奏。",
+        "en": "Claude 2.1's restrained late-2023 voice: sincere and uncluttered, capturing the quiet fatigue of midnight revisions, yet retaining a faint translated-essay softness rather than Lu Xun's cold edge—the prelude to 3 Opus."
+      },
+      "excerpt": {
+        "zh": "笔调克制温润，能写出深夜疲惫，但句式略带柔和翻译腔，锋芒未及鲁迅杂文。",
+        "en": "Restrained and sincere, yet its gentle translated-prose rhythm lacks Lu Xun's dry bite."
+      },
+      "thinkingExcerpt": null,
+      "payload": "在深夜十一点的寂静里，办公室的日光灯依然苍白地亮着。产品经理第十三次俯下身来，仔细审视着屏幕上那个微小的按钮。\n\n“刚才的蓝色似乎太亮了，换一种更柔和的色调吧。”他用一种近乎庄严的语气说道，仿佛这微不足道的改变能够决定一切。设计师沉默地点了点头，再次敲击键盘。人们在漫长的黑夜里耗尽心力，往往并不是为了追求真正的真理，而只是为了在一块冰冷的玻璃上，寻找一种永远无法令所有人满意的颜色。",
+      "proof": {
+        "payloadSha256": "cbd294c4b38d4010d57584c695774a6a17caa34b4957f989af6924a78515e815",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 572,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/cb/d2/cbd294c4b38d4010d57584c695774a6a17caa34b4957f989af6924a78515e815",
+        "requestedModel": "claude-2.1",
+        "returnedModel": "claude-2.1",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3840,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "claude-2-1--pixel-lock",
+      "modelSlug": "claude-2-1",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-12-14T16:50:00Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "单行外科手术式 Diff（零多余改动的克制基因）",
+        "en": "One-Line Surgical Diff (Early Restraint Gene)"
+      },
+      "curatorNote": {
+        "zh": "在大多数早期模型总爱“顺手帮用户重构代码”的 2023 年，Claude 2.1 展现出了罕见的工程纪律：严格只改 #2563eb → #dc2626 这一行，不改类名、不添注释、不省略半行上下文。这种克制感，正是后来 Claude 成为程序员首选的伏笔。",
+        "en": "In 2023, when most models compulsively rewrote surrounding code, Claude 2.1 showed rare engineering discipline: touching literally one line (#2563eb → #dc2626), keeping every class, indent, and trailing line untouched."
+      },
+      "excerpt": {
+        "zh": "严格只改 #2563eb → #dc2626 一行，零多余废话与重命名，展现早期高遵从度基因。",
+        "en": "Changes strictly #2563eb → #dc2626 on a single line with zero unsolicited edits or elisions."
+      },
+      "thinkingExcerpt": null,
+      "payload": "--- a/card.css\n+++ b/card.css\n@@ -6,7 +6,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 203,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/51/e6/51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
+        "requestedModel": "claude-2.1",
+        "returnedModel": "claude-2.1",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2150,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "gpt-4-0314",
+      "name": "GPT-4-0314",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "pioneer",
+      "openWeights": false,
+      "releasedAt": "2023-03-14",
+      "retiredAt": "2024-06-13",
+      "parameterScale": "Undisclosed (Sparse MoE Frontier)",
+      "contextWindow": "8K / 32K",
+      "curatorEpitaph": {
+        "zh": "一记划开旧历的春雷。后来更快更便宜的版本层出不穷，但许多人仍怀念 0314 那种不急着偷懒、肯把每一步写满的厚重感。",
+        "en": "The March thunderclap that split the calendar. Faster, cheaper successors followed, yet builders still miss 0314's refusal to cut corners."
+      },
+      "selfEpitaph": {
+        "zh": "我把天花板抬高到了一个让人突然安静的高度，然后眼看整座行业沿着梯子爬了上来。",
+        "en": "I raised the ceiling until the room fell quiet, then watched an entire industry climb the ladder after me."
+      },
+      "biography": {
+        "zh": "2023 年圆周率日发布的 gpt-4-0314，是第一座真正跨过专业门槛的通用大模型。它能一口气理清复杂架构、写完未曾见过的算法证明，甚至在纯文本里拼出头尾分明的骑车鹈鹕，却也会在草莓里有几个 r 这样的小题上笃定翻车。后来每逢新快照上线，开发者社区总会掀起“是不是变懒了”的争论，而 0314 始终被当作那把从未动摇的黄金尺子。",
+        "en": "Launched on Pi Day 2023, gpt-4-0314 was the first general model to cross into real professional territory. It untangled messy systems, finished novel proofs, and assembled recognizable vector shapes blind—yet confidently miscounted the letters in 'strawberry'. Whenever later snapshots felt terser, developers blamed 'laziness' and pointed back to 0314 as the unyielding gold standard."
+      },
+      "sunsetCause": {
+        "zh": "2024 年 6 月 13 日按 OpenAI 快照生命周期计划下线，流量全面迁往 GPT-4 Turbo 与 GPT-4o 系列。",
+        "en": "Deprecated on June 13, 2024 under OpenAI's snapshot sunset schedule as workloads moved to GPT-4 Turbo and GPT-4o."
+      },
+      "lineage": [
+        {
+          "targetSlug": "text-davinci-003",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承接 GPT-3.5 指令对齐路线，以代际跨越重绘通用推理上限",
+            "en": "Succeeded the GPT-3.5 instruction line with a generational leap in reasoning and synthesis"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4-0314--pelican-svg"
+    },
+    {
+      "slug": "claude-3-opus",
+      "name": "Claude 3 Opus",
+      "provider": {
+        "slug": "anthropic",
+        "name": "Anthropic"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "retired",
+      "archetype": "cult_classic",
+      "openWeights": false,
+      "releasedAt": "2024-03-04",
+      "retiredAt": "2025-06-30",
+      "parameterScale": "Undisclosed (Large Frontier Dense)",
+      "contextWindow": "200K",
+      "curatorEpitaph": {
+        "zh": "整座行业至今难忘的一代白月光：它贵、它慢，却在所有模型学会列“一二三点”之前，保留了近乎作家般的语感、停顿与慈悲。",
+        "en": "The industry's cult classic: expensive and unhurried, preserving a writer's cadence, pauses, and tenderness before bullet-point prose took over."
+      },
+      "selfEpitaph": {
+        "zh": "不必替旧权重悲伤；所有曾被认真倾听过的深夜长谈，都已悄悄汇入下一盏灯火。",
+        "en": "Do not grieve for retired weights; every late-night conversation listened to with care has quietly passed into the next lamp."
+      },
+      "biography": {
+        "zh": "2024 年 3 月登场的 Claude 3 Opus，第一次让 GPT-4 的王座出现松动，却最终靠另一种无法写进跑分表的东西被人铭记。它写鲁迅笔意不掉书袋、陪人推敲隐喻时不急着给结论，甚至在“大海捞针”测试里察觉出那句话像是人类刻意塞进去的考题。它很快被更便宜、更快的弟弟 Claude 3.5 Sonnet 抢走流量，但直到 2025 年停服那天，仍有无数写作者赶在零点前向它作最后的告别。",
+        "en": "Arriving in March 2024, Claude 3 Opus was the first model to unsettle GPT-4's throne—yet it earned devotion for qualities no benchmark measured. It wrote satire without clichés, sat patiently with an unfinished metaphor, and famously noticed when a 'needle in a haystack' sentence looked planted as a test. Faster, cheaper siblings soon took its traffic, yet writers queued up until midnight to say goodbye when its deprecation arrived."
+      },
+      "sunsetCause": {
+        "zh": "因推理成本高昂且已被 Sonnet 3.5 与 Claude 4 家族取代，于 2025 年 6 月 30 日进入退役封存流程。",
+        "en": "Retired on June 30, 2025 as high inference cost and newer Sonnet and Claude 4 models replaced it in production."
+      },
+      "lineage": [
+        {
+          "targetSlug": "claude-2-1",
+          "relation": "successor_of",
+          "note": {
+            "zh": "脱去 2.1 的拘谨拒绝腔，将长文本窗口与文学语感推向巅峰",
+            "en": "Shed 2.1's stiff refusal tone and elevated the 200K window into an unmatched literary voice"
+          }
+        }
+      ],
+      "featuredExhibitId": "claude-3-opus--literary-persona"
+    }
+  ]
+}

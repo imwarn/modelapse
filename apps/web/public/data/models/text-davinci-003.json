@@ -1,0 +1,187 @@
+{
+  "model": {
+    "slug": "text-davinci-003",
+    "name": "text-davinci-003",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "dawn-sparks",
+    "status": "retired",
+    "archetype": "pioneer",
+    "openWeights": false,
+    "releasedAt": "2022-11-28",
+    "retiredAt": "2024-01-04",
+    "parameterScale": "175B (GPT-3.5 Instruct)",
+    "contextWindow": "4K",
+    "curatorEpitaph": {
+      "zh": "它是对话时代来临前最后一座纯补全灯塔——没有聊天框，没有系统人设，只在光标闪烁处第一次听懂了人类的吩咐。",
+      "en": "The last pure-completion lighthouse before the chat era: no system prompt, no persona, just a blinking cursor that finally obeyed."
+    },
+    "selfEpitaph": null,
+    "biography": {
+      "zh": "诞生于 ChatGPT 公开上线前两天，text-davinci-003 站在旧世界与新世界的门槛上。凭借 RLHF 指令对齐，它不再要求开发者先拼三段 few-shot 范例才肯干活，而是直接接住自然语言指令，甚至能在盲画 SVG 时挤出第一批歪斜却有形的几何轮廓。当 Completions 端点在 2024 年初正式拔电，整整一代在 Playground 里熬夜调 temperature 的记忆也随之封存。",
+      "en": "Released two days before ChatGPT, text-davinci-003 stood right on the threshold between eras. Tuned with RLHF, it no longer demanded three handcrafted few-shot examples before responding; it took plain instructions and even nudged out the first crooked vector shapes on blind SVG prompts. When OpenAI shut down the legacy Completions endpoint in January 2024, an entire ritual of tuning temperature in a bare text box went quiet with it."
+    },
+    "sunsetCause": {
+      "zh": "2024 年 1 月 4 日随 OpenAI 遗留 Completions API 停服正式退役，由 gpt-3.5-turbo-instruct 接替。",
+      "en": "Retired on January 4, 2024 alongside OpenAI's legacy Completions API, succeeded by gpt-3.5-turbo-instruct."
+    },
+    "lineage": [],
+    "featuredExhibitId": "text-davinci-003--pelican-svg"
+  },
+  "era": {
+    "slug": "dawn-sparks",
+    "order": 1,
+    "period": "2020.06 — 2022.11",
+    "yearRange": [
+      2020,
+      2022
+    ],
+    "title": {
+      "zh": "序章 · 黎明微光",
+      "en": "Prologue: Dawn Sparks"
+    },
+    "subtitle": {
+      "zh": "在聊天框出现之前，语言模型还是一台只懂续写的打字机",
+      "en": "Before the chat box existed, language models were autocomplete engines learning to listen"
+    },
+    "summary": {
+      "zh": "人们对着一块浅灰色的 Playground 文本框写下两段范例，屏住呼吸看光标吐出第三段。这一时期的模型没有系统人设，也没有礼貌的开场白；直到指令微调与人类反馈对齐落到 text-davinci-003 身上，续写机器第一次停下来听懂了你在吩咐什么。",
+      "en": "Early users typed two examples into a plain Playground text box and held their breath while the cursor guessed the third. Models of this prologue had no chat persona and no polite preamble; only when instruction tuning and human feedback reached text-davinci-003 did autocomplete engines begin to obey a direct request."
+    },
+    "definingShift": {
+      "zh": "从续写文本到听懂指令：Prompt 从几行示例模板变成自然语言对话的前夜。",
+      "en": "From text continuation to instruction following: the eve of natural-language prompting."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "text-davinci-003--pelican-svg",
+      "modelSlug": "text-davinci-003",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-01-19T08:15:00Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "悬空几何鹈鹕（2022 盲画原始标本）",
+        "en": "Floating Geometric Pelican (2022 Blind-Coordinate Relic)"
+      },
+      "curatorNote": {
+        "zh": "前多模态时代的纯文本盲画：模型知道自行车有两个圆轮、鹈鹕有大嘴，却无法在二维坐标系中把骨架连起来。两轮高低错位，三角形身躯悬停半空，歪斜的橙色尖嘴成了 2022 年空间直觉最动人的化石。",
+        "en": "Pre-multimodal blind coordinate drawing: the model knows bicycles have two circles and pelicans have orange beaks, yet cannot join them in 2D space. Misaligned wheels and a floating triangular bird freeze 2022 spatial intuition in amber."
+      },
+      "excerpt": {
+        "zh": "两个未对齐的空心圆轮、一根孤零零的横杠，以及浮在半空的三角形鹈鹕与歪斜橙嘴。",
+        "en": "Two misaligned hollow wheels, a lonely crossbar, and a floating triangle pelican with a crooked orange beak."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#faf9f5\"/>\n  <line x1=\"60\" y1=\"368\" x2=\"580\" y2=\"368\" stroke=\"#d6d3cb\" stroke-width=\"2\"/>\n  <!-- Two slightly misaligned wheels -->\n  <circle cx=\"190\" cy=\"312\" r=\"52\" fill=\"none\" stroke=\"#222222\" stroke-width=\"5\"/>\n  <circle cx=\"442\" cy=\"318\" r=\"52\" fill=\"none\" stroke=\"#222222\" stroke-width=\"5\"/>\n  <!-- Disconnected straight line frame -->\n  <line x1=\"190\" y1=\"256\" x2=\"442\" y2=\"256\" stroke=\"#444444\" stroke-width=\"4\"/>\n  <line x1=\"418\" y1=\"256\" x2=\"436\" y2=\"212\" stroke=\"#444444\" stroke-width=\"4\"/>\n  <line x1=\"422\" y1=\"212\" x2=\"462\" y2=\"206\" stroke=\"#444444\" stroke-width=\"4\"/>\n  <rect x=\"255\" y=\"238\" width=\"44\" height=\"10\" fill=\"#333333\"/>\n  <!-- Pelican floating above bike -->\n  <polygon points=\"250,192 355,192 308,112\" fill=\"#ffffff\" stroke=\"#222222\" stroke-width=\"3\"/>\n  <circle cx=\"338\" cy=\"96\" r=\"24\" fill=\"#ffffff\" stroke=\"#222222\" stroke-width=\"3\"/>\n  <circle cx=\"346\" cy=\"92\" r=\"4\" fill=\"#111111\"/>\n  <polygon points=\"360,92 438,114 358,118\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n  <line x1=\"288\" y1=\"192\" x2=\"282\" y2=\"226\" stroke=\"#f97316\" stroke-width=\"3\"/>\n  <line x1=\"316\" y1=\"192\" x2=\"322\" y2=\"224\" stroke=\"#f97316\" stroke-width=\"3\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "39a4242d87b122dd283939d88aaff2b927f62b1832974ea9dedf8506d41177c8",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 1277,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/39/a4/39a4242d87b122dd283939d88aaff2b927f62b1832974ea9dedf8506d41177c8",
+        "requestedModel": "text-davinci-003",
+        "returnedModel": "text-davinci-003",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3120,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "text-davinci-003--retro-racer",
+      "modelSlug": "text-davinci-003",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-01-24T10:05:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "黑白虚线绿方块赛车（2022 极简雏形）",
+        "en": "Green-Block Dodge Racer (2022 Minimalist Relic)"
+      },
+      "curatorNote": {
+        "zh": "2022 年底“一句提示词写小游戏”的最初奇迹：黑底、白虚线、绿方块躲红方块、撞车闪红屏。它离 80 年代街机透视相去甚远，却已经能跑、能躲、能计分——这是单文件代码生成从 0 到 1 的原点。",
+        "en": "Late-2022's first magic trick: pitch-black canvas, white dashed centerline, green block dodging falling red blocks with a crash flash. Far from 80s 3D perspective, yet genuinely playable—the 0-to-1 origin of prompt-to-game."
+      },
+      "excerpt": {
+        "zh": "黑底白色虚线车道，操控绿色方块左右闪避下落红色方块，碰撞即闪屏计分。",
+        "en": "Black canvas with white dashed lane: steer a green block past falling red blocks with crash flash."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Block Racer — text-davinci-003</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:monospace}\n  canvas{display:block;width:100%;height:100%}\n  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}\n  .btn{cursor:pointer;background:#22c55e;color:#000;border:2px solid #fff;padding:5px 12px;font-family:monospace;font-weight:700;font-size:12px}\n  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#9ca3af;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"score\">SCORE: 000</div>\n  <button id=\"restartBtn\" class=\"btn\" type=\"button\">RESTART</button>\n</div>\n<div class=\"hint\">← / → or Tap Left / Right Half to Dodge Red Blocks</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const scoreEl = document.getElementById(\"score\");\n  const restartBtn = document.getElementById(\"restartBtn\");\n  let w = 480, h = 360, roadL = 120, roadW = 240;\n  let player = { x: 220, y: 290, w: 28, h: 42 };\n  let obstacles = [];\n  let keys = { left: false, right: false };\n  let score = 0, timer = 0, dashY = 0, flash = 0, gameOver = false;\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth; h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    roadW = Math.min(300, Math.max(200, w * 0.56));\n    roadL = (w - roadW) / 2;\n    player.y = h - 72;\n    player.x = Math.min(Math.max(player.x, roadL + 8), roadL + roadW - player.w - 8);\n  }\n\n  function reset() {\n    obstacles = [];\n    score = 0; timer = 0; flash = 0; gameOver = false;\n    player.x = roadL + roadW / 2 - player.w / 2;\n    scoreEl.textContent = \"SCORE: 000\";\n  }\n\n  function step(dt) {\n    if (flash > 0) flash = Math.max(0, flash - dt * 3);\n    if (gameOver) return;\n    dashY = (dashY + 220 * dt) % 40;\n    const speed = 250;\n    if (keys.left) player.x -= speed * dt;\n    if (keys.right) player.x += speed * dt;\n    player.x = Math.max(roadL + 6, Math.min(roadL + roadW - player.w - 6, player.x));\n\n    timer += dt;\n    if (timer > 0.68) {\n      timer = 0;\n      const ow = 30;\n      obstacles.push({ x: roadL + 10 + Math.random() * (roadW - ow - 20), y: -44, w: ow, h: 40 });\n    }\n\n    for (let i = obstacles.length - 1; i >= 0; i--) {\n      const o = obstacles[i];\n      o.y += (210 + score * 1.4) * dt;\n      if (o.x < player.x + player.w && o.x + o.w > player.x && o.y < player.y + player.h && o.y + o.h > player.y) {\n        gameOver = true;\n        flash = 1;\n      }\n      if (o.y > h + 50) {\n        obstacles.splice(i, 1);\n        score += 10;\n        scoreEl.textContent = \"SCORE: \" + String(score).padStart(3, \"0\");\n      }\n    }\n  }\n\n  function draw() {\n    ctx.fillStyle = flash > 0.2 ? \"#7f1d1d\" : \"#000000\";\n    ctx.fillRect(0, 0, w, h);\n\n    ctx.strokeStyle = \"#ffffff\";\n    ctx.lineWidth = 3;\n    ctx.beginPath();\n    ctx.moveTo(roadL, 0); ctx.lineTo(roadL, h);\n    ctx.moveTo(roadL + roadW, 0); ctx.lineTo(roadL + roadW, h);\n    ctx.stroke();\n\n    ctx.fillStyle = \"#ffffff\";\n    for (let y = dashY - 40; y < h; y += 40) {\n      ctx.fillRect(roadL + roadW / 2 - 2, y, 4, 20);\n    }\n\n    ctx.fillStyle = \"#22c55e\";\n    ctx.fillRect(player.x, player.y, player.w, player.h);\n\n    ctx.fillStyle = \"#ef4444\";\n    for (const o of obstacles) ctx.fillRect(o.x, o.y, o.w, o.h);\n\n    if (gameOver) {\n      ctx.fillStyle = \"rgba(0,0,0,0.72)\";\n      ctx.fillRect(roadL, h / 2 - 42, roadW, 84);\n      ctx.fillStyle = \"#ffffff\";\n      ctx.font = \"bold 20px monospace\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(\"CRASH! SCORE \" + score, w / 2, h / 2 - 4);\n      ctx.font = \"12px monospace\";\n      ctx.fillText(\"PRESS SPACE OR RESTART\", w / 2, h / 2 + 22);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") keys.left = true;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") keys.right = true;\n    if (gameOver && (e.code === \"Space\" || e.code === \"Enter\")) reset();\n  });\n  window.addEventListener(\"keyup\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") keys.left = false;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") keys.right = false;\n  });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    if (gameOver) { reset(); return; }\n    const rect = canvas.getBoundingClientRect();\n    if (e.clientX - rect.left < w / 2) keys.left = true; else keys.right = true;\n  });\n  window.addEventListener(\"pointerup\", () => { keys.left = false; keys.right = false; });\n  restartBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  window.addEventListener(\"resize\", () => { resize(); });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "a889a3f7c3e985539ff05528fd2fc526f4992f0a3275eec28a61dc6ab70e107b",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 5350,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/a8/89/a889a3f7c3e985539ff05528fd2fc526f4992f0a3275eec28a61dc6ab70e107b",
+        "requestedModel": "text-davinci-003",
+        "returnedModel": "text-davinci-003",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5640,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "gpt-4-0314",
+      "name": "GPT-4-0314",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "pioneer",
+      "openWeights": false,
+      "releasedAt": "2023-03-14",
+      "retiredAt": "2024-06-13",
+      "parameterScale": "Undisclosed (Sparse MoE Frontier)",
+      "contextWindow": "8K / 32K",
+      "curatorEpitaph": {
+        "zh": "一记划开旧历的春雷。后来更快更便宜的版本层出不穷，但许多人仍怀念 0314 那种不急着偷懒、肯把每一步写满的厚重感。",
+        "en": "The March thunderclap that split the calendar. Faster, cheaper successors followed, yet builders still miss 0314's refusal to cut corners."
+      },
+      "selfEpitaph": {
+        "zh": "我把天花板抬高到了一个让人突然安静的高度，然后眼看整座行业沿着梯子爬了上来。",
+        "en": "I raised the ceiling until the room fell quiet, then watched an entire industry climb the ladder after me."
+      },
+      "biography": {
+        "zh": "2023 年圆周率日发布的 gpt-4-0314，是第一座真正跨过专业门槛的通用大模型。它能一口气理清复杂架构、写完未曾见过的算法证明，甚至在纯文本里拼出头尾分明的骑车鹈鹕，却也会在草莓里有几个 r 这样的小题上笃定翻车。后来每逢新快照上线，开发者社区总会掀起“是不是变懒了”的争论，而 0314 始终被当作那把从未动摇的黄金尺子。",
+        "en": "Launched on Pi Day 2023, gpt-4-0314 was the first general model to cross into real professional territory. It untangled messy systems, finished novel proofs, and assembled recognizable vector shapes blind—yet confidently miscounted the letters in 'strawberry'. Whenever later snapshots felt terser, developers blamed 'laziness' and pointed back to 0314 as the unyielding gold standard."
+      },
+      "sunsetCause": {
+        "zh": "2024 年 6 月 13 日按 OpenAI 快照生命周期计划下线，流量全面迁往 GPT-4 Turbo 与 GPT-4o 系列。",
+        "en": "Deprecated on June 13, 2024 under OpenAI's snapshot sunset schedule as workloads moved to GPT-4 Turbo and GPT-4o."
+      },
+      "lineage": [
+        {
+          "targetSlug": "text-davinci-003",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承接 GPT-3.5 指令对齐路线，以代际跨越重绘通用推理上限",
+            "en": "Succeeded the GPT-3.5 instruction line with a generational leap in reasoning and synthesis"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4-0314--pelican-svg"
+    }
+  ]
+}

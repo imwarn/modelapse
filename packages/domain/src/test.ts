@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 ./ids.js 的 TestCaseId、TestFamilyId、TestVariantId 与 TestVersionId
+ * [OUTPUT]: 导出 ArtifactType、TestCaseType、TestFamily、TestVariant、TestVersion、TestCase 与 EvaluatorRef
+ * [POS]: packages/domain 的版本化测试母版与产物形态契约，连接 @modelapse/testpack-sdk 与博物馆母版定义
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
 import type {
   TestCaseId,
   TestFamilyId,

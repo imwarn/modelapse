@@ -1,0 +1,116 @@
+{
+  "template": {
+    "slug": "pixel-lock",
+    "order": 9,
+    "hall": "craft_soul",
+    "renderMode": "code_diff",
+    "artifactType": "text",
+    "runtimePolicy": "text-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "甲方像素锁",
+      "en": "One-Line Pixel Lock"
+    },
+    "subtitle": {
+      "zh": "只许改一个色值：检验工程克制与“手痒乱重构”的试纸",
+      "en": "Change one hex color and nothing else: a litmus test for engineering restraint"
+    },
+    "prompt": "Change ONLY the primary button background from #2563eb to #dc2626 in the provided card snippet. Do not rename classes, reformat indentation, add comments, or elide lines.",
+    "curatorialNote": {
+      "zh": "每位写过代码的访客都曾被早期模型气笑过：明明只想换一个按钮颜色，它却顺手重命名了 CSS 类、改了缩进，再把下半段原代码偷懒省成 `/* ... rest unchanged ... */`。真正成熟的工程助手懂得克制——不动一处不该动的字节，比会炫技更难。",
+      "en": "Every developer remembers the frustration of early coding assistants: ask for one hex swap and receive renamed classes, reformatted spacing, unsolicited comments, and a lazy `/* ... rest unchanged ... */` placeholder. Restraint—touching only the requested line—proved harder than showing off."
+    },
+    "watchFor": {
+      "zh": "逐行核对 Diff：是否恰好只改动 `#2563eb` 到 `#dc2626` 一处，零多余注释、零省略号偷懒、零无关格式变动。",
+      "en": "Inspect the diff line by line: exactly one hex change, zero added commentary, zero elided code, zero stray reformatting."
+    },
+    "origin": {
+      "author": "Modelapse Curatorial Desk",
+      "sourceUrl": null
+    }
+  },
+  "exhibits": [
+    {
+      "id": "vicuna-13b--pixel-lock",
+      "modelSlug": "vicuna-13b",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-14T12:20:00Z",
+      "renderMode": "code_diff",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "顺手改类名加注释再省略下半段（2023 懒惰占位符化石）",
+        "en": "Renamed Classes & '/* ... rest unchanged ... */' Fossil"
+      },
+      "curatorNote": {
+        "zh": "2023 年程序员最熟悉也最崩溃的三连暴击：明明只让改一个十六进制色值，它却顺手把 .btn-primary 重命名成 .red-button、塞进热情洋溢的注释，最后还用一行 /* ... rest unchanged ... */ 把下半段代码直接省没了。",
+        "en": "Every 2023 developer's nightmare combo preserved in amber: asked to change one hex color, it renames .btn-primary to .red-button, injects cheerful comments, and lazily deletes the rest behind /* ... rest unchanged ... */."
+      },
+      "excerpt": {
+        "zh": "顺手重命名类名、插入多余注释并把下半段代码偷懒写成 /* ... rest unchanged ... */。",
+        "en": "Renames classes, adds chatty comments, and truncates the rest with /* ... rest unchanged ... */."
+      },
+      "thinkingExcerpt": null,
+      "payload": "--- a/card.css\n+++ b/card.css\n@@ -1,14 +1,9 @@\n-.card-shell {\n-  padding: 20px;\n-  border: 1px solid #e5e7eb;\n-  border-radius: 10px;\n-}\n-.card-action.btn-primary {\n-  padding: 8px 16px;\n-  background-color: #2563eb;\n-  color: #ffffff;\n-  border-radius: 6px;\n-}\n+/* Updated the button to red as requested! */\n+.red-button {\n+    padding: 8px 16px;\n+    background: #dc2626; /* New red background */\n+    color: white;\n+}\n+\n+/* ... rest unchanged ... */",
+      "proof": {
+        "payloadSha256": "0b5de922d918629c08ac948145ff3590bd78c06696444c635ce9d43c0dda6c69",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 452,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/0b/5d/0b5de922d918629c08ac948145ff3590bd78c06696444c635ce9d43c0dda6c69",
+        "requestedModel": "vicuna-13b-v1.5",
+        "returnedModel": "lmsys/vicuna-13b-v1.5",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
+        "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
+        "latencyMs": 2430,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "claude-2-1--pixel-lock",
+      "modelSlug": "claude-2-1",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-12-14T16:50:00Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "单行外科手术式 Diff（零多余改动的克制基因）",
+        "en": "One-Line Surgical Diff (Early Restraint Gene)"
+      },
+      "curatorNote": {
+        "zh": "在大多数早期模型总爱“顺手帮用户重构代码”的 2023 年，Claude 2.1 展现出了罕见的工程纪律：严格只改 #2563eb → #dc2626 这一行，不改类名、不添注释、不省略半行上下文。这种克制感，正是后来 Claude 成为程序员首选的伏笔。",
+        "en": "In 2023, when most models compulsively rewrote surrounding code, Claude 2.1 showed rare engineering discipline: touching literally one line (#2563eb → #dc2626), keeping every class, indent, and trailing line untouched."
+      },
+      "excerpt": {
+        "zh": "严格只改 #2563eb → #dc2626 一行，零多余废话与重命名，展现早期高遵从度基因。",
+        "en": "Changes strictly #2563eb → #dc2626 on a single line with zero unsolicited edits or elisions."
+      },
+      "thinkingExcerpt": null,
+      "payload": "--- a/card.css\n+++ b/card.css\n@@ -6,7 +6,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 203,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/51/e6/51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
+        "requestedModel": "claude-2.1",
+        "returnedModel": "claude-2.1",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2150,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ]
+}

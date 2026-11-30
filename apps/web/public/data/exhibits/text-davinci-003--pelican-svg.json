@@ -1,0 +1,41 @@
+{
+  "id": "text-davinci-003--pelican-svg",
+  "modelSlug": "text-davinci-003",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-01-19T08:15:00Z",
+  "renderMode": "svg",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "悬空几何鹈鹕（2022 盲画原始标本）",
+    "en": "Floating Geometric Pelican (2022 Blind-Coordinate Relic)"
+  },
+  "curatorNote": {
+    "zh": "前多模态时代的纯文本盲画：模型知道自行车有两个圆轮、鹈鹕有大嘴，却无法在二维坐标系中把骨架连起来。两轮高低错位，三角形身躯悬停半空，歪斜的橙色尖嘴成了 2022 年空间直觉最动人的化石。",
+    "en": "Pre-multimodal blind coordinate drawing: the model knows bicycles have two circles and pelicans have orange beaks, yet cannot join them in 2D space. Misaligned wheels and a floating triangular bird freeze 2022 spatial intuition in amber."
+  },
+  "excerpt": {
+    "zh": "两个未对齐的空心圆轮、一根孤零零的横杠，以及浮在半空的三角形鹈鹕与歪斜橙嘴。",
+    "en": "Two misaligned hollow wheels, a lonely crossbar, and a floating triangle pelican with a crooked orange beak."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#faf9f5\"/>\n  <line x1=\"60\" y1=\"368\" x2=\"580\" y2=\"368\" stroke=\"#d6d3cb\" stroke-width=\"2\"/>\n  <!-- Two slightly misaligned wheels -->\n  <circle cx=\"190\" cy=\"312\" r=\"52\" fill=\"none\" stroke=\"#222222\" stroke-width=\"5\"/>\n  <circle cx=\"442\" cy=\"318\" r=\"52\" fill=\"none\" stroke=\"#222222\" stroke-width=\"5\"/>\n  <!-- Disconnected straight line frame -->\n  <line x1=\"190\" y1=\"256\" x2=\"442\" y2=\"256\" stroke=\"#444444\" stroke-width=\"4\"/>\n  <line x1=\"418\" y1=\"256\" x2=\"436\" y2=\"212\" stroke=\"#444444\" stroke-width=\"4\"/>\n  <line x1=\"422\" y1=\"212\" x2=\"462\" y2=\"206\" stroke=\"#444444\" stroke-width=\"4\"/>\n  <rect x=\"255\" y=\"238\" width=\"44\" height=\"10\" fill=\"#333333\"/>\n  <!-- Pelican floating above bike -->\n  <polygon points=\"250,192 355,192 308,112\" fill=\"#ffffff\" stroke=\"#222222\" stroke-width=\"3\"/>\n  <circle cx=\"338\" cy=\"96\" r=\"24\" fill=\"#ffffff\" stroke=\"#222222\" stroke-width=\"3\"/>\n  <circle cx=\"346\" cy=\"92\" r=\"4\" fill=\"#111111\"/>\n  <polygon points=\"360,92 438,114 358,118\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n  <line x1=\"288\" y1=\"192\" x2=\"282\" y2=\"226\" stroke=\"#f97316\" stroke-width=\"3\"/>\n  <line x1=\"316\" y1=\"192\" x2=\"322\" y2=\"224\" stroke=\"#f97316\" stroke-width=\"3\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "39a4242d87b122dd283939d88aaff2b927f62b1832974ea9dedf8506d41177c8",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 1277,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/39/a4/39a4242d87b122dd283939d88aaff2b927f62b1832974ea9dedf8506d41177c8",
+    "requestedModel": "text-davinci-003",
+    "returnedModel": "text-davinci-003",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3120,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

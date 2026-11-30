@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spinning Hexagon — DeepSeek-R1-Zero</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0a0f12;color:#ecfdf5;font-family:system-ui,-apple-system,sans-serif}
+  canvas{display:block;width:100%;height:100%;cursor:crosshair}
+  .hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .pill{background:rgba(6,24,20,.84);border:1px solid rgba(52,211,153,.38);border-radius:999px;padding:6px 12px;font-size:12px;color:#a7f3d0}
+  .actions{display:flex;gap:8px;pointer-events:auto}
+  .btn{cursor:pointer;background:#064e3b;color:#ecfdf5;border:1px solid rgba(52,211,153,.5);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+  .btn:hover{background:#047857}
+  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#6ee7b7;background:rgba(6,24,20,.78);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="hud" class="pill">v_wall = ω × r · Balls: 1/12</div>
+  <div class="actions">
+    <button id="spawnBtn" class="btn" type="button">+ Spawn Ball</button>
+    <button id="resetBtn" class="btn" type="button">Reset</button>
+  </div>
+</div>
+<div class="foot">Click anywhere inside hexagon to spawn colorful balls · Space: Pause · R: Reset</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const hud = document.getElementById("hud");
+  const spawnBtn = document.getElementById("spawnBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const palette = ["#fbbf24","#34d399","#38bdf8","#f472b6","#a78bfa","#fb7185","#2dd4bf","#facc15"];
+  let w = 600, h = 420, cx = 300, cy = 210, R = 148;
+  let angle = 0;
+  const omega = 0.95;
+  let paused = false;
+  let balls = [];
+  let ripples = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2; cy = h / 2;
+    R = Math.min(w, h) * 0.36;
+  }
+
+  function addBall(x, y) {
+    if (balls.length >= 12) balls.shift();
+    const color = palette[balls.length % palette.length];
+    balls.push({
+      x: x ?? cx + (Math.random() - 0.5) * R * 0.4,
+      y: y ?? cy - R * 0.25,
+      vx: (Math.random() - 0.5) * 180,
+      vy: -60 - Math.random() * 60,
+      r: Math.max(8, R * 0.068),
+      color,
+      trail: []
+    });
+    hud.textContent = "v_wall = ω × r · Balls: " + balls.length + "/12";
+  }
+
+  function reset() {
+    balls = [];
+    ripples = [];
+    angle = 0;
+    paused = false;
+    addBall(cx - R * 0.14, cy - R * 0.28);
+  }
+
+  function subStep(dt) {
+    angle += omega * dt;
+    const apothem = R * Math.cos(Math.PI / 6);
+    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);
+    const cosW = Math.cos(angle), sinW = Math.sin(angle);
+
+    for (const b of balls) {
+      b.vy += 540 * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+
+      const rx = b.x - cx, ry = b.y - cy;
+      let lx = rx * cosN - ry * sinN;
+      let ly = rx * sinN + ry * cosN;
+
+      for (let i = 0; i < 6; i++) {
+        const th = (i + 0.5) * (Math.PI / 3);
+        const nx = Math.cos(th), ny = Math.sin(th);
+        const proj = lx * nx + ly * ny;
+        const limit = apothem - b.r;
+        if (proj > limit) {
+          lx -= nx * (proj - limit);
+          ly -= ny * (proj - limit);
+          const wx = lx * cosW - ly * sinW;
+          const wy = lx * sinW + ly * cosW;
+          b.x = cx + wx; b.y = cy + wy;
+
+          const wnx = nx * cosW - ny * sinW;
+          const wny = nx * sinW + ny * cosW;
+          const vWallX = -omega * wy, vWallY = omega * wx;
+          const rvx = b.vx - vWallX, rvy = b.vy - vWallY;
+          const vn = rvx * wnx + rvy * wny;
+          if (vn > 0) {
+            const tx = -wny, ty = wnx;
+            const vt = rvx * tx + rvy * ty;
+            b.vx = vWallX + (-0.87 * vn) * wnx + (vt * 0.94) * tx;
+            b.vy = vWallY + (-0.87 * vn) * wny + (vt * 0.94) * ty;
+            if (vn > 45) ripples.push({ x: b.x + wnx * b.r, y: b.y + wny * b.r, r: 4, a: 0.75, color: b.color });
+          }
+        }
+      }
+    }
+
+    for (let i = 0; i < balls.length; i++) {
+      for (let j = i + 1; j < balls.length; j++) {
+        const a = balls[i], b = balls[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 0.001;
+        const minD = a.r + b.r;
+        if (dist < minD) {
+          const nx = dx / dist, ny = dy / dist;
+          const overlap = (minD - dist) * 0.5;
+          a.x -= nx * overlap; a.y -= ny * overlap;
+          b.x += nx * overlap; b.y += ny * overlap;
+          const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+          const vn = rvx * nx + rvy * ny;
+          if (vn < 0) {
+            const imp = -0.92 * vn;
+            a.vx -= imp * nx; a.vy -= imp * ny;
+            b.vx += imp * nx; b.vy += imp * ny;
+          }
+        }
+      }
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = "#0a0f12";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const th = angle + (i * Math.PI) / 3;
+      const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 1.4; rp.a -= 0.032;
+      if (rp.a <= 0) { ripples.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = rp.color;
+      ctx.globalAlpha = rp.a;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    for (const b of balls) {
+      if (b.trail.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(b.trail[0].x, b.trail[0].y);
+        for (let i = 1; i < b.trail.length; i++) ctx.lineTo(b.trail[i].x, b.trail[i].y);
+        ctx.strokeStyle = b.color;
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = b.r * 0.7;
+        ctx.lineCap = "round";
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = b.color;
+      ctx.fill();
+      ctx.strokeStyle = "#ecfdf5";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    if (!paused) {
+      for (let s = 0; s < 4; s++) subStep(dt / 4);
+      for (const b of balls) {
+        b.trail.push({ x: b.x, y: b.y });
+        if (b.trail.length > 22) b.trail.shift();
+      }
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("resize", () => { resize(); reset(); });
+  spawnBtn.addEventListener("click", (e) => { e.stopPropagation(); addBall(); });
+  resetBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  canvas.addEventListener("click", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    if (Math.hypot(mx - cx, my - cy) < R * 0.8) addBall(mx, my);
+    else addBall();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space") { e.preventDefault(); paused = !paused; }
+    if (e.code === "KeyR") { e.preventDefault(); reset(); }
+  });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

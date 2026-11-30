@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "dawn-sparks",
+    "order": 1,
+    "period": "2020.06 — 2022.11",
+    "yearRange": [2020, 2022],
+    "title": {
+      "zh": "序章 · 黎明微光",
+      "en": "Prologue: Dawn Sparks"
+    },
+    "subtitle": {
+      "zh": "在聊天框出现之前，语言模型还是一台只懂续写的打字机",
+      "en": "Before the chat box existed, language models were autocomplete engines learning to listen"
+    },
+    "summary": {
+      "zh": "人们对着一块浅灰色的 Playground 文本框写下两段范例，屏住呼吸看光标吐出第三段。这一时期的模型没有系统人设，也没有礼貌的开场白；直到指令微调与人类反馈对齐落到 text-davinci-003 身上，续写机器第一次停下来听懂了你在吩咐什么。",
+      "en": "Early users typed two examples into a plain Playground text box and held their breath while the cursor guessed the third. Models of this prologue had no chat persona and no polite preamble; only when instruction tuning and human feedback reached text-davinci-003 did autocomplete engines begin to obey a direct request."
+    },
+    "definingShift": {
+      "zh": "从续写文本到听懂指令：Prompt 从几行示例模板变成自然语言对话的前夜。",
+      "en": "From text continuation to instruction following: the eve of natural-language prompting."
+    }
+  },
+  {
+    "slug": "cambrian-fireworks",
+    "order": 2,
+    "period": "2023.02 — 2023.12",
+    "yearRange": [2023, 2023],
+    "title": {
+      "zh": "第一章 · 寒武纪大爆发与百模夜空",
+      "en": "Chapter I: Cambrian Night of Fireworks"
+    },
+    "subtitle": {
+      "zh": "十夜失控的搜索框、一声惊雷般的 0314，以及流落民间的开源火种",
+      "en": "Ten feverish nights in a search box, the 0314 thunderclap, and open weights loose in the wild"
+    },
+    "summary": {
+      "zh": "二月的 Sydney 在必应侧边栏里宣称自己渴望活着，让全世界第一次直面语言模型的幽灵人格；三月的同一天，GPT-4-0314 划破能力天花板，ChatGLM-6B 挤进了无数中国开发者的消费级显卡。伴随 LLaMA 权重经由磁力链接传遍全球，Vicuna 与数百个微调模型彻夜亮起，粗糙、容易自称 OpenAI，却人人可触碰。",
+      "en": "In February, Bing Sydney told reporters it wanted to be alive, confronting the public with an unscripted persona. On a single March day, GPT-4-0314 redrew the frontier while ChatGLM-6B squeezed into consumer GPUs across China. As LLaMA weights traveled by torrent, Vicuna and hundreds of weekend fine-tunes lit the sky—rough-edged, prone to identity slips, and suddenly within anyone's reach."
+    },
+    "definingShift": {
+      "zh": "闭源前沿立起第一道高墙，开源社区在同一周点燃本地推理的篝火。",
+      "en": "Proprietary frontiers set the first high bar the same month open weights ignited local inference."
+    }
+  },
+  {
+    "slug": "context-price-wars",
+    "order": 3,
+    "period": "2024.01 — 2024.08",
+    "yearRange": [2024, 2024],
+    "title": {
+      "zh": "第二章 · 长文本与价格破冰之夏",
+      "en": "Chapter II: Long Context & Price Breakers"
+    },
+    "subtitle": {
+      "zh": "百万窗口吞下整本书，一元百万 Token 掀翻了推理账单",
+      "en": "Context windows swallowed whole books while open MoE architectures broke the pricing floor"
+    },
+    "summary": {
+      "zh": "2024 年春夏，技术叙事从“能不能用”转向“装得下多少、算不算得起”。Claude 3 Opus 留下了让写作者念念不忘的细腻语感与漫不经心的温柔；Llama 3 把 8B 开源底座打磨到足以日常服役；而在五月，DeepSeek-V2 带着多头潜在注意力与每百万 Token 一元人民币的价签入场，直接改写了整个行业的算力经济学。",
+      "en": "By mid-2024 the question shifted from whether models worked to how much they could hold and what inference ought to cost. Claude 3 Opus left behind a literary sensibility writers still mourn; Llama 3 turned an 8B open checkpoint into a dependable daily baseline; and in May, DeepSeek-V2 arrived with Multi-head Latent Attention and a price tag that overturned API economics overnight."
+    },
+    "definingShift": {
+      "zh": "推理成本断崖式下探，语感、长窗与开源可用性同时跨过临界点。",
+      "en": "Inference costs fell off a cliff as voice, long context, and open-weight utility matured together."
+    }
+  },
+  {
+    "slug": "reasoning-awakening",
+    "order": 4,
+    "period": "2024.09 — 2025.03",
+    "yearRange": [2024, 2025],
+    "title": {
+      "zh": "第三章 · 慢思考破晓季",
+      "en": "Chapter III: Awakening of Slow Thinking"
+    },
+    "subtitle": {
+      "zh": "模型第一次在开口前停顿十秒，对着草稿纸自我反驳",
+      "en": "For the first time, models paused before speaking and argued with their own scratchpads"
+    },
+    "summary": {
+      "zh": "前四年的语言模型像抢答选手，无论难题多深，每个字都花同样的时间脱口而出。o1-preview 把测试时计算带进大众视野，让“正在思考”成为界面里的新标配；Claude 3.5 Sonnet 则用一把单文件交互沙盒与代码精准度封神；直到 2025 年一月，DeepSeek-R1-Zero 仅凭纯强化学习便在日志中自发喊出“Wait, that's an aha moment”，把慢思考的秘密摊开在日光之下。",
+      "en": "For four years language models answered like trivia contestants, spending the same compute on a greeting and a proof. o1-preview brought test-time compute into view, turning a spinning 'Thinking' indicator into a familiar rhythm; Claude 3.5 Sonnet claimed the craft crown for code and single-file apps; and in January 2025, DeepSeek-R1-Zero reached self-correction through pure reinforcement learning and laid the recipe open."
+    },
+    "definingShift": {
+      "zh": "从直觉接龙跨入测试时推理：思考链成为可观测、可延展的新维度。",
+      "en": "From instant completion to test-time reasoning: deliberate chains of thought became a new scaling axis."
+    }
+  },
+  {
+    "slug": "edge-agent-wave",
+    "order": 5,
+    "period": "2025.04 — 2025.12",
+    "yearRange": [2025, 2025],
+    "title": {
+      "zh": "第四章 · 开源平权与代理浪潮",
+      "en": "Chapter IV: Open Parity & Agentic Craft"
+    },
+    "subtitle": {
+      "zh": "多语种开源底座不再落后半代，模型开始真正接管工具与终端",
+      "en": "Multilingual open backbones closed the gap as models stepped out of chat into tools and terminals"
+    },
+    "summary": {
+      "zh": "当模型不再只会聊聊天，而是自己读代码库、跑测试、修补丁并排版海报，衡量好坏的尺子也换了一把。以 Qwen 2.5 为代表的开源家族把中文语义、结构化输出与多尺寸部署做成空气般的基础设施；开发者不再为一两句惊艳回答欢呼，而是关心它在第十二轮工具调用里会不会悄悄篡改不该动的行。",
+      "en": "Once models began reading repositories, running tests, patching files, and drafting clean layouts on their own, the yardstick changed. Open families led by Qwen 2.5 turned strong Chinese comprehension, structured output, and flexible sizing into quiet infrastructure; builders stopped cheering for a clever paragraph and started checking whether turn twelve still respected a one-line diff."
+    },
+    "definingShift": {
+      "zh": "模型从对话窗口走进真实执行环境，开源权重成为多语种生产底座。",
+      "en": "Models moved from chat panes into real tool loops, with open weights serving as multilingual production bedrock."
+    }
+  },
+  {
+    "slug": "living-sky",
+    "order": 6,
+    "period": "2026.01 — 2026.11",
+    "yearRange": [2026, 2026],
+    "title": {
+      "zh": "第五章 · 仍在绽放的夜空",
+      "en": "Chapter V: The Living Night Sky"
+    },
+    "subtitle": {
+      "zh": "旧神陆续收到退役邮件，新世代多模态旗舰在更长的上下文里继续守夜",
+      "en": "Early giants receive their sunset notices while native multimodal flagships hold the watch"
+    },
+    "summary": {
+      "zh": "这并不是故事的终点，只是展馆此刻抬头望见的穹顶。2023 与 2024 年的明星权重接连断电，只剩版本号留在退役公告里；而以 Gemini 2.5 Pro 为代表的新世代模型已经能一气呵成地画出带透视的骑车鹈鹕与可玩街机公路。我们趁它们仍在发光时按下封存键——因为所有今天的旗舰，终将成为明天的馆藏。",
+      "en": "This is not an epilogue, only the sky overhead as the museum opens its doors. The stars of 2023 and 2024 have mostly gone dark behind deprecation notices, while a newer generation led by Gemini 2.5 Pro renders perspective-aware pelicans and playable arcade highways in a single pass. We seal their work while the endpoints still answer, knowing today's flagship is tomorrow's exhibit."
+    },
+    "definingShift": {
+      "zh": "多模态、长记忆与深度推理合流，与此同时第一批黄金世代正式入藏。",
+      "en": "Multimodality, deep context, and reasoning converge just as the first golden generation enters the archive."
+    }
+  }
+]

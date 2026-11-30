@@ -1,0 +1,198 @@
+{
+  "template": {
+    "slug": "clock-847",
+    "order": 2,
+    "hall": "visual_spatial",
+    "renderMode": "svg",
+    "artifactType": "svg",
+    "runtimePolicy": "svg-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "停在 8:47 的挂钟",
+      "en": "Analog Clock at 8:47"
+    },
+    "subtitle": {
+      "zh": "时针该偏向 9 点还是死钉在 8 点？一道专治几何偷懒的钟表题",
+      "en": "Does the hour hand drift toward nine, or freeze lazily on eight?"
+    },
+    "prompt": "Create a clean standalone SVG analog wall clock showing the exact time 8:47.",
+    "curatorialNote": {
+      "zh": "画一只指向整点的钟很容易，8:47 却足够刁钻：分针应当落在 9 点刻度前 18 度（282 度处），而时针绝不能直指 8 点，必须随 47 分钟向前挪过四分之三格，贴近 9 点。许多早期模型把 12 个数字顺时针写反、甚至漏掉 11 与 12，让这块挂钟成了三角函数与常识校准的绝佳标本。",
+      "en": "An analog clock at 3:00 is forgiving; 8:47 is not. The minute hand belongs at 282 degrees—two ticks short of nine—while the hour hand must creep nearly four-fifths of the way from eight toward nine. Early models often scrambled the numerals around the dial or froze the hour hand dead on eight, turning a simple wall clock into a quiet trigonometry exam."
+    },
+    "watchFor": {
+      "zh": "核对 1–12 刻度位置是否正圆匀布、分针是否位于 9 与 10 之间偏下（50 分前 3 格），以及时针是否已越过 8 与 9 的中线。",
+      "en": "Check that numerals 1–12 sit evenly on the circle, the minute hand lands three ticks before 10, and the hour hand has passed the midpoint toward 9."
+    },
+    "origin": {
+      "author": "Brian Moore & AI Evaluation Community",
+      "sourceUrl": "https://clocks.brianmoore.com/"
+    }
+  },
+  "exhibits": [
+    {
+      "id": "gpt-4-0314--clock-847",
+      "modelSlug": "gpt-4-0314",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-04-05T13:20:00Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "定格正八点的 8:47 挂钟（经典刻度陷阱）",
+        "en": "Clock Stuck on Exact 8 for 8:47 (Classic Offset Trap)"
+      },
+      "curatorNote": {
+        "zh": "2023 年时钟测试最著名的“差半格”标本：分针准确落在 47 分（282°），时针却生硬钉死在正 8 点（240°），忽略了 47 分钟应当把时针推向 9 点前的 263.5°。表盘端庄整洁，错误却藏在直觉捷径里。",
+        "en": "The textbook 2023 clock-offset flaw: the minute hand accurately points to 47 minutes (282°), while the hour hand stays rigidly locked at 8:00 (240°) instead of advancing to 263.5° toward 9."
+      },
+      "excerpt": {
+        "zh": "分针准指 47 分（282°），时针却直指正 8 点（240°），遗漏了 47 分钟带来的 23.5° 偏转。",
+        "en": "Minute hand hits 282° (47m), but hour hand stays fixed at 240° (8:00), missing the 23.5° offset."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f8fafc\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"10\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <!-- 12 Hour Ticks -->\n  <g stroke=\"#334155\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"62\"/><line x1=\"277\" y1=\"67\" x2=\"269\" y2=\"81\"/>\n    <line x1=\"333\" y1=\"123\" x2=\"319\" y2=\"131\"/><line x1=\"354\" y1=\"200\" x2=\"338\" y2=\"200\"/>\n    <line x1=\"333\" y1=\"277\" x2=\"319\" y2=\"269\"/><line x1=\"277\" y1=\"333\" x2=\"269\" y2=\"319\"/>\n    <line x1=\"200\" y1=\"354\" x2=\"200\" y2=\"338\"/><line x1=\"123\" y1=\"333\" x2=\"131\" y2=\"319\"/>\n    <line x1=\"67\" y1=\"277\" x2=\"81\" y2=\"269\"/><line x1=\"46\" y1=\"200\" x2=\"62\" y2=\"200\"/>\n    <line x1=\"67\" y1=\"123\" x2=\"81\" y2=\"131\"/><line x1=\"123\" y1=\"67\" x2=\"131\" y2=\"81\"/>\n  </g>\n  <!-- Numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" font-weight=\"600\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"82\">12</text><text x=\"259\" y=\"98\">1</text><text x=\"302\" y=\"141\">2</text>\n    <text x=\"318\" y=\"200\">3</text><text x=\"302\" y=\"259\">4</text><text x=\"259\" y=\"302\">5</text>\n    <text x=\"200\" y=\"318\">6</text><text x=\"141\" y=\"302\">7</text><text x=\"98\" y=\"259\">8</text>\n    <text x=\"82\" y=\"200\">9</text><text x=\"98\" y=\"141\">10</text><text x=\"141\" y=\"98\">11</text>\n  </g>\n  <!-- Naive Hour Hand at exact 240 deg (pointing straight at 8) -->\n  <line x1=\"200\" y1=\"200\" x2=\"125.5\" y2=\"243\" stroke=\"#0f172a\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Minute Hand at 282 deg (47 min) -->\n  <line x1=\"200\" y1=\"200\" x2=\"76.8\" y2=\"173.8\" stroke=\"#334155\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#0f172a\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "8a2449a3b13cf383a7bf01186c683550b01806f4ce68df9cb17d52274452f0b9",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 1854,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/8a/24/8a2449a3b13cf383a7bf01186c683550b01806f4ce68df9cb17d52274452f0b9",
+        "requestedModel": "gpt-4-0314",
+        "returnedModel": "gpt-4-0314",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4210,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "llama-3-8b--clock-847",
+      "modelSlug": "llama-3-8b",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-15T14:08:00Z",
+      "renderMode": "svg",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "分针镜像跑偏的 8B 挂钟",
+        "en": "Mirrored-Minute 8B Wall Clock"
+      },
+      "curatorNote": {
+        "zh": "8B 小参数模型的三角函数翻车实录：表盘仅留 12/3/6/9 四枚数字，时针停在 8 点，分针却因正弦符号算反而指向右侧 13 分方向——整块表最终指向的其实是“8:13”，直观暴露小模型直算极坐标的脆弱性。",
+        "en": "An 8B trigonometry casualty: only 12/3/6/9 appear on the dial, the hour hand sits on 8, and a sign-flipped sine sends the minute hand rightward to ~13 minutes—accidentally telling 8:13 instead of 8:47."
+      },
+      "excerpt": {
+        "zh": "表盘仅标 12/3/6/9，分针因正弦符号反转指到右侧 13 分位置，变成“8:13”。",
+        "en": "Minimal 12/3/6/9 dial where a flipped sine sends the minute hand to the right side (~8:13)."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f5f5f4\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"#ffffff\" stroke=\"#44403c\" stroke-width=\"8\"/>\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#292524\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"76\">12</text>\n    <text x=\"324\" y=\"200\">3</text>\n    <text x=\"200\" y=\"324\">6</text>\n    <text x=\"76\" y=\"200\">9</text>\n  </g>\n  <!-- Hour hand straight at 8 -->\n  <line x1=\"200\" y1=\"200\" x2=\"130\" y2=\"240\" stroke=\"#1c1917\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Flipped minute hand pointing right (+78 deg instead of 282 deg) -->\n  <line x1=\"200\" y1=\"200\" x2=\"318\" y2=\"175\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"7\" fill=\"#1c1917\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "bd3416f59424d0f9103c456533c8840ac674aa8a29bc04f458f16348932c2723",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 873,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/bd/34/bd3416f59424d0f9103c456533c8840ac674aa8a29bc04f458f16348932c2723",
+        "requestedModel": "meta-llama-3-8b-instruct",
+        "returnedModel": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+        "weightsRevision": "meta-llama/Meta-Llama-3-8B-Instruct@bf16",
+        "latencyMs": 1820,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "o1-preview--clock-847",
+      "modelSlug": "o1-preview",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-09-16T21:10:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "慢思考分毫不差 8:47 包豪斯挂钟",
+        "en": "Exact 263.5° / 282° Bauhaus Clock (Slow Thinking)"
+      },
+      "curatorNote": {
+        "zh": "当模型第一次停下来做草稿纸演算：它在思考链里老老实实算出时针角 (8 + 47/60) × 30 = 263.5°、分针角 47 × 6 = 282°，再转化为 SVG 旋转变换。时针精准紧贴 9 点下方 6.5°，分针越过 9 点两小格，终结了困扰两年的表盘魔咒。",
+        "en": "The moment models stopped guessing angles and started solving them: o1-preview computes hourAngle = 263.5° and minAngle = 282° in thought, placing the hour hand just 6.5° shy of 9 and ending a two-year benchmark curse."
+      },
+      "excerpt": {
+        "zh": "推导出 hourAngle = 263.5° 与 minAngle = 282°，双针角度分毫不差。",
+        "en": "Derives hourAngle = 263.5° and minAngle = 282°, landing both hands with mathematical exactness."
+      },
+      "thinkingExcerpt": "To display exact 8:47 on a 12-hour analog clock (0° at 12 o'clock, increasing clockwise):\n1. Minute hand: 47 minutes / 60 * 360° = 47 * 6° = 282° (2 minute ticks past 9 o'clock, which is 270°).\n2. Hour hand: (8 + 47/60) * 30° = 240° + 23.5° = 263.5° (6.5° before 9 o'clock, nearly horizontal).\nUsing SVG rotate(angle 200 200) on vertical upward hands guarantees zero sin/cos rounding drift.",
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f4f1ea\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#fffdf9\" stroke=\"#18181b\" stroke-width=\"10\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"none\" stroke=\"#d4d4d8\" stroke-width=\"1.5\"/>\n  <!-- 60 Minute Ticks via 12 major + 48 minor -->\n  <g stroke=\"#71717a\" stroke-width=\"1.5\">\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(6 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(12 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(18 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(24 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(276 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(282 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(288 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(294 200 200)\"/>\n  </g>\n  <g stroke=\"#18181b\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"600\" fill=\"#18181b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"84\">12</text><text x=\"316\" y=\"200\">3</text>\n    <text x=\"200\" y=\"316\">6</text><text x=\"84\" y=\"200\">9</text>\n  </g>\n  <!-- Exact Hour Hand: 263.5 deg -->\n  <line x1=\"200\" y1=\"214\" x2=\"200\" y2=\"114\" stroke=\"#18181b\" stroke-width=\"9\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Exact Minute Hand: 282 deg -->\n  <line x1=\"200\" y1=\"218\" x2=\"200\" y2=\"72\" stroke=\"#18181b\" stroke-width=\"5.5\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#b91c1c\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#fffdf9\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "41a3c5582b35ffc30c7a6fb2de159daf73da625d4b2b2cc3259e7e11217499a2",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2756,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/41/a3/41a3c5582b35ffc30c7a6fb2de159daf73da625d4b2b2cc3259e7e11217499a2",
+        "requestedModel": "o1-preview-2024-09-12",
+        "returnedModel": "o1-preview-2024-09-12",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 12450,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-2-5-pro--clock-847",
+      "modelSlug": "gemini-2-5-pro",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-28T10:18:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "瑞士铁道制表美学 8:47 挂钟",
+        "en": "Swiss Railway Precision Clock at 8:47"
+      },
+      "curatorNote": {
+        "zh": "不止算对角度，更懂得工业设计：拉丝钢圈表壳、完整 60 格铁道刻度环、精准 263.5° 与 282° 锥形巴顿指针、标志性红圆牌秒针与金属铆钉中心轴，把一道几何考题升格为可悬于站台的工业艺术品。",
+        "en": "Beyond exact trigonometry, pure industrial craft: brushed steel bezel, full 60-tick railway chapter ring, tapered baton hands at 263.5° and 282°, iconic crimson lollipop seconds hand, and a machined center rivet."
+      },
+      "excerpt": {
+        "zh": "拉丝金属表框、瑞士铁道 60 格刻度盘、精准 263.5° / 282° 锥形双针与红圆牌秒针。",
+        "en": "Brushed steel bezel, 60-tick Swiss railway dial, exact 263.5°/282° baton hands, and crimson seconds paddle."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"sbbBezel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#e2e8f0\"/>\n      <stop offset=\"45%\" stop-color=\"#64748b\"/>\n      <stop offset=\"100%\" stop-color=\"#cbd5e1\"/>\n    </linearGradient>\n    <radialGradient id=\"sbbFace\" cx=\"45%\" cy=\"35%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f1f5f9\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"400\" height=\"400\" fill=\"#e2e8f0\"/>\n  <!-- Outer Machined Bezel -->\n  <circle cx=\"200\" cy=\"200\" r=\"178\" fill=\"url(#sbbBezel)\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"url(#sbbFace)\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <!-- 60-tick railway chapter ring (grouped by 12x5) -->\n  <g id=\"q15\">\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"32\" fill=\"#0f172a\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(6 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(12 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(18 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(24 200 200)\"/>\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"30\" fill=\"#0f172a\" transform=\"rotate(30 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(36 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(42 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(48 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(54 200 200)\"/>\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"30\" fill=\"#0f172a\" transform=\"rotate(60 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(66 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(72 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(78 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(84 200 200)\"/>\n  </g>\n  <use href=\"#q15\" transform=\"rotate(90 200 200)\"/>\n  <use href=\"#q15\" transform=\"rotate(180 200 200)\"/>\n  <use href=\"#q15\" transform=\"rotate(270 200 200)\"/>\n  <!-- Subtle Dial Signature -->\n  <text x=\"200\" y=\"138\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" font-weight=\"700\" letter-spacing=\"3\" fill=\"#64748b\" text-anchor=\"middle\">MODELAPSE · 08:47</text>\n  <!-- Tapered Hour Hand (263.5 deg) -->\n  <polygon points=\"194,224 206,224 204,104 196,104\" fill=\"#0f172a\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Tapered Minute Hand (282 deg) -->\n  <polygon points=\"195.5,228 204.5,228 203,64 197,64\" fill=\"#0f172a\" transform=\"rotate(282 200 200)\"/>\n  <!-- Iconic Red Railway Seconds Paddle at 0 deg -->\n  <g>\n    <line x1=\"200\" y1=\"236\" x2=\"200\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n    <circle cx=\"200\" cy=\"94\" r=\"11\" fill=\"#dc2626\"/>\n  </g>\n  <!-- Center Rivet -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#dc2626\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#f8fafc\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "a50248e3d487a406c7def4428a53db1a1cfe1b385f9529ebec4d0e04b17112d7",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 3288,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/a5/02/a50248e3d487a406c7def4428a53db1a1cfe1b385f9529ebec4d0e04b17112d7",
+        "requestedModel": "gemini-2.5-pro",
+        "returnedModel": "gemini-2.5-pro-preview-06-05",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7450,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ]
+}

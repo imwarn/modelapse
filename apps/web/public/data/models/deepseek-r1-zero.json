@@ -1,0 +1,377 @@
+{
+  "model": {
+    "slug": "deepseek-r1-zero",
+    "name": "DeepSeek-R1-Zero",
+    "provider": {
+      "slug": "deepseek",
+      "name": "DeepSeek"
+    },
+    "eraSlug": "reasoning-awakening",
+    "status": "retired",
+    "archetype": "reasoning_dawn",
+    "openWeights": true,
+    "releasedAt": "2025-01-20",
+    "retiredAt": "2025-05-28",
+    "parameterScale": "671B Total / 37B Active (Pure RL MoE)",
+    "contextWindow": "128K",
+    "curatorEpitaph": {
+      "zh": "没有一行人工示范思维链，仅靠纯强化学习在漫长试错里学会了停顿与反问——论文里那句“Aha moment”，成了开源慢思考的诞生礼。",
+      "en": "Zero human-written reasoning demos—pure reinforcement learning taught it to pause, doubt itself, and shout an open-source 'aha moment'."
+    },
+    "selfEpitaph": {
+      "zh": "无人教我如何思考，我只是在漫长的试错里看见了回声。",
+      "en": "Nobody taught me how to think; I simply listened until the echoes of trial and error spoke back."
+    },
+    "biography": {
+      "zh": "2025 年 1 月 20 日，DeepSeek 随 R1 一同公开了更具实验野性的姊妹标本 DeepSeek-R1-Zero。它跳过了常规监督微调，直接用大规模强化学习奖励对错，结果模型在训练中自发涌现出反思、回溯与延长思考的能力——尽管有时会在 `<think>` 里中英夹杂、喃喃自语。正是这份未经修饰的野生透明感，让全世界第一次亲眼看见慢思考在开源权重里苏醒的模样。",
+      "en": "Released alongside R1 on January 20, 2025, DeepSeek-R1-Zero was the rawer scientific specimen. Skipping supervised reasoning demos altogether, it trained via pure reinforcement learning on verifiable rewards—and spontaneously developed backtracking, verification, and longer deliberation, occasionally mixing Chinese and English mid-thought inside its <think> tags. Its unpolished transparency let the world watch reasoning emerge in open weights."
+    },
+    "sunsetCause": {
+      "zh": "作为验证纯 RL 涌现现象的科研初代权重，随 2025 年 5 月 DeepSeek-R1-0528 升级退居馆藏研究标本，原始权重永久开源可复现。",
+      "en": "A pure-RL scientific checkpoint superseded in active use by DeepSeek-R1-0528 in May 2025; its open weights remain permanently preserved."
+    },
+    "lineage": [
+      {
+        "targetSlug": "deepseek-v2",
+        "relation": "derived_from",
+        "note": {
+          "zh": "沿袭 DeepSeek MoE 与 MLA 架构血脉，经由 V3 底座步入纯强化学习慢思考",
+          "en": "Descended from the DeepSeek MoE and MLA lineage, carrying the V3 backbone into pure-RL reasoning"
+        }
+      },
+      {
+        "targetSlug": "o1-preview",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "与闭源 o1-preview 隔空呼应，以公开透明的思维链完成开源慢思考破冰",
+          "en": "The open-weights counterpart to o1-preview, exposing transparent <think> traces to the public"
+        }
+      }
+    ],
+    "featuredExhibitId": "deepseek-r1-zero--spinning-hexagon"
+  },
+  "era": {
+    "slug": "reasoning-awakening",
+    "order": 4,
+    "period": "2024.09 — 2025.03",
+    "yearRange": [
+      2024,
+      2025
+    ],
+    "title": {
+      "zh": "第三章 · 慢思考破晓季",
+      "en": "Chapter III: Awakening of Slow Thinking"
+    },
+    "subtitle": {
+      "zh": "模型第一次在开口前停顿十秒，对着草稿纸自我反驳",
+      "en": "For the first time, models paused before speaking and argued with their own scratchpads"
+    },
+    "summary": {
+      "zh": "前四年的语言模型像抢答选手，无论难题多深，每个字都花同样的时间脱口而出。o1-preview 把测试时计算带进大众视野，让“正在思考”成为界面里的新标配；Claude 3.5 Sonnet 则用一把单文件交互沙盒与代码精准度封神；直到 2025 年一月，DeepSeek-R1-Zero 仅凭纯强化学习便在日志中自发喊出“Wait, that's an aha moment”，把慢思考的秘密摊开在日光之下。",
+      "en": "For four years language models answered like trivia contestants, spending the same compute on a greeting and a proof. o1-preview brought test-time compute into view, turning a spinning 'Thinking' indicator into a familiar rhythm; Claude 3.5 Sonnet claimed the craft crown for code and single-file apps; and in January 2025, DeepSeek-R1-Zero reached self-correction through pure reinforcement learning and laid the recipe open."
+    },
+    "definingShift": {
+      "zh": "从直觉接龙跨入测试时推理：思考链成为可观测、可延展的新维度。",
+      "en": "From instant completion to test-time reasoning: deliberate chains of thought became a new scaling axis."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "deepseek-r1-zero--pelican-svg",
+      "modelSlug": "deepseek-r1-zero",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-16T09:12:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "坐标验算几何鹈鹕（慢思考推导版）",
+        "en": "Coordinate-Solved Pelican (Reasoning Draft)"
+      },
+      "curatorNote": {
+        "zh": "当推理模型开始“边算边画”：它在输出 SVG 前先在脑中算出五通中心 (310, 295)、曲柄半径 36px 与 -35°/145° 脚踏端点，令车架三角、链条切线与双脚落点严丝合缝。画面带着工程师蓝图般的理性俊朗与迎风动势。",
+        "en": "When reasoning models began computing geometry before drawing: it solves bottom-bracket (310, 295), 36px crank arms, and exact pedal angles in its scratchpad first, locking frame triangles, chain tangents, and feet into mathematical alignment."
+      },
+      "excerpt": {
+        "zh": "附带完整坐标推导独白，精密三角车架、羽毛层次与动态风线严丝合缝。",
+        "en": "Backed by explicit coordinate reasoning; precision frame triangles, layered plumage, and crisp speed lines."
+      },
+      "thinkingExcerpt": "Let's place the ground line at y=350 and wheel radius r=54, so wheel centers sit at y=296.\nRear hub R=(186, 296), Front hub F=(454, 296), Bottom bracket BB=(308, 296).\nSeat tube top S=(264, 198) -> length sqrt(44^2 + 98^2) ≈ 107.4. Head tube top H=(410, 190).\nWait: check crank arms of length 34 from BB(308, 296):\n- Front pedal at -35 deg: x = 308 + 34*cos(-35°) = 335.8, y = 296 + 34*sin(-35°) = 276.5.\n- Rear pedal at 145 deg: x = 308 - 27.8 = 280.2, y = 296 + 19.5 = 315.5.\nPelican hip sits right above saddle (258, 178), knees bend forward so right foot lands at (336, 274) and left foot at (280, 313). Wing extends from shoulder (316, 148) directly to handlebar grip (428, 166). Let's add subtle horizontal wind streaks to convey forward speed.",
+      "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#f8fafc\"/>\n  <!-- Subtle drafting grid & wind lines -->\n  <g stroke=\"#e2e8f0\" stroke-width=\"1\">\n    <line x1=\"0\" y1=\"100\" x2=\"640\" y2=\"100\"/><line x1=\"0\" y1=\"200\" x2=\"640\" y2=\"200\"/>\n    <line x1=\"0\" y1=\"300\" x2=\"640\" y2=\"300\"/>\n  </g>\n  <g stroke=\"#93c5fd\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.7\">\n    <line x1=\"62\" y1=\"118\" x2=\"148\" y2=\"118\"/>\n    <line x1=\"42\" y1=\"142\" x2=\"116\" y2=\"142\"/>\n    <line x1=\"84\" y1=\"236\" x2=\"132\" y2=\"236\"/>\n    <line x1=\"496\" y1=\"154\" x2=\"574\" y2=\"154\"/>\n  </g>\n  <line x1=\"32\" y1=\"350\" x2=\"608\" y2=\"350\" stroke=\"#64748b\" stroke-width=\"2.5\"/>\n  <!-- Rear Wheel (186, 296) r=54 -->\n  <g transform=\"translate(186,296)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"7\"/>\n    <circle r=\"45\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n    <g stroke=\"#94a3b8\" stroke-width=\"1.2\">\n      <line x1=\"0\" y1=\"-45\" x2=\"0\" y2=\"45\"/><line x1=\"-45\" y1=\"0\" x2=\"45\" y2=\"0\"/>\n      <line x1=\"-32\" y1=\"-32\" x2=\"32\" y2=\"32\"/><line x1=\"32\" y1=\"-32\" x2=\"-32\" y2=\"32\"/>\n      <line x1=\"-17\" y1=\"-42\" x2=\"17\" y2=\"42\"/><line x1=\"42\" y1=\"-17\" x2=\"-42\" y2=\"17\"/>\n    </g>\n    <circle r=\"7\" fill=\"#2563eb\"/>\n  </g>\n  <!-- Front Wheel (454, 296) r=54 -->\n  <g transform=\"translate(454,296)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"7\"/>\n    <circle r=\"45\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/>\n    <g stroke=\"#94a3b8\" stroke-width=\"1.2\">\n      <line x1=\"0\" y1=\"-45\" x2=\"0\" y2=\"45\"/><line x1=\"-45\" y1=\"0\" x2=\"45\" y2=\"0\"/>\n      <line x1=\"-32\" y1=\"-32\" x2=\"32\" y2=\"32\"/><line x1=\"32\" y1=\"-32\" x2=\"-32\" y2=\"32\"/>\n      <line x1=\"-17\" y1=\"-42\" x2=\"17\" y2=\"42\"/><line x1=\"42\" y1=\"-17\" x2=\"-42\" y2=\"17\"/>\n    </g>\n    <circle r=\"7\" fill=\"#2563eb\"/>\n  </g>\n  <!-- Tangent Chain -->\n  <line x1=\"186\" y1=\"287\" x2=\"308\" y2=\"278\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 2\"/>\n  <line x1=\"186\" y1=\"305\" x2=\"308\" y2=\"314\" stroke=\"#334155\" stroke-width=\"2\" stroke-dasharray=\"5 2\"/>\n  <!-- Precision Cobalt Frame -->\n  <polygon points=\"186,296 264,198 308,296\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"6.5\" stroke-linejoin=\"round\"/>\n  <polygon points=\"264,198 410,190 308,296\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"6.5\" stroke-linejoin=\"round\"/>\n  <line x1=\"410\" y1=\"190\" x2=\"454\" y2=\"296\" stroke=\"#1d4ed8\" stroke-width=\"6.5\" stroke-linecap=\"round\"/>\n  <!-- Stem, Aero Bars, Seatpost -->\n  <line x1=\"410\" y1=\"190\" x2=\"402\" y2=\"164\" stroke=\"#1e293b\" stroke-width=\"5\"/>\n  <path d=\"M 402 164 L 434 164 C 446 164 446 184 428 188\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <line x1=\"264\" y1=\"198\" x2=\"256\" y2=\"178\" stroke=\"#1e293b\" stroke-width=\"5\"/>\n  <path d=\"M 232 178 Q 256 172 282 180 L 242 184 Z\" fill=\"#0f172a\"/>\n  <!-- Back Crank & Leg (280, 315) -->\n  <line x1=\"308\" y1=\"296\" x2=\"280\" y2=\"315\" stroke=\"#475569\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <path d=\"M 266 184 L 274 252 L 280 313\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"270\" y=\"313\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#0f172a\"/>\n  <!-- Chainring -->\n  <circle cx=\"308\" cy=\"296\" r=\"18\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"3.5\"/>\n  <circle cx=\"308\" cy=\"296\" r=\"5\" fill=\"#2563eb\"/>\n  <!-- Pelican Aerodynamic Silhouette -->\n  <path d=\"M 206 164 C 228 122 308 112 348 148 C 354 174 306 194 252 184 C 228 180 212 174 206 164 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n  <path d=\"M 212 158 L 182 146 L 204 170 Z\" fill=\"#dbeafe\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n  <!-- Layered Plumage -->\n  <path d=\"M 250 148 C 296 134 362 144 426 164 C 384 178 310 180 254 168 Z\" fill=\"#eff6ff\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <path d=\"M 268 156 C 308 150 352 154 398 164\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"1.8\"/>\n  <path d=\"M 262 164 C 298 162 338 164 374 170\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"1.6\"/>\n  <!-- Neck, Head, Beak -->\n  <path d=\"M 332 142 C 356 122 362 88 378 76 C 392 66 408 74 410 88 C 396 106 376 126 356 150 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n  <circle cx=\"394\" cy=\"82\" r=\"4.5\" fill=\"#0f172a\"/>\n  <circle cx=\"395.5\" cy=\"80.5\" r=\"1.4\" fill=\"#ffffff\"/>\n  <path d=\"M 408 80 L 502 92 L 406 95 Z\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <path d=\"M 406 94 C 424 130 468 128 494 96 Z\" fill=\"#fb923c\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <!-- Front Crank & Leg (336, 276) -->\n  <line x1=\"308\" y1=\"296\" x2=\"336\" y2=\"276\" stroke=\"#0f172a\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n  <path d=\"M 284 184 L 316 226 L 336 274\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"326\" y=\"274\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#0f172a\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "d48f9cc2847967f2acbdef418781874096864cc066e881cd748117bb0547fd66",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 4818,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/d4/8f/d48f9cc2847967f2acbdef418781874096864cc066e881cd748117bb0547fd66",
+        "requestedModel": "deepseek-r1-zero",
+        "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+        "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+        "latencyMs": 14620,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "deepseek-r1-zero--spinning-hexagon",
+      "modelSlug": "deepseek-r1-zero",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-16T09:45:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "切向角速度传递多球工坊（R1 推导版）",
+        "en": "Multi-Ball Tangential Impulse Studio (R1 Derivation)"
+      },
+      "curatorNote": {
+        "zh": "完整保留它在思维链里手推 v_wall = ω × r 的物理直觉：点击六边形内部即可投放多达 12 枚彩球，球与球之间弹性互撞、触壁荡开涟漪并曳出丝带尾迹，展现开源强化学习模型令人惊艳的力学掌控力。",
+        "en": "Captures its scratchpad derivation of v_wall = ω × r: click inside the spinning hexagon to spawn up to 12 colored balls with elastic ball-to-ball collisions, impact ripples, and luminous ribbon trails."
+      },
+      "excerpt": {
+        "zh": "附带 v_wall = ω × r 推导独白，支持点击投放多枚彩球、球间弹性碰撞与拖尾涟漪。",
+        "en": "Includes v_wall = ω × r derivation; click to spawn multiple balls with elastic collisions and impact ripples."
+      },
+      "thinkingExcerpt": "Wait: if the hexagon spins at angular speed omega, a wall contact point at displacement r = (rx, ry) from the center moves with velocity v_wall = omega × r = (-omega * ry, omega * rx).\nSo relative velocity at impact is v_rel = v_ball - v_wall.\nDecompose v_rel along outward normal n and tangent t:\n- vn = dot(v_rel, n); if vn > 0, reflect vn' = -e * vn\n- vt = dot(v_rel, t); apply damping vt' = (1 - mu) * vt\n- Recombine v_ball' = v_wall + vn' * n + vt' * t.\nLet's also allow clicking inside to spawn up to 12 balls with pairwise elastic collisions and fading trails!",
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Spinning Hexagon — DeepSeek-R1-Zero</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#0a0f12;color:#ecfdf5;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%;cursor:crosshair}\n  .hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}\n  .pill{background:rgba(6,24,20,.84);border:1px solid rgba(52,211,153,.38);border-radius:999px;padding:6px 12px;font-size:12px;color:#a7f3d0}\n  .actions{display:flex;gap:8px;pointer-events:auto}\n  .btn{cursor:pointer;background:#064e3b;color:#ecfdf5;border:1px solid rgba(52,211,153,.5);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}\n  .btn:hover{background:#047857}\n  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#6ee7b7;background:rgba(6,24,20,.78);padding:4px 12px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"hud\" class=\"pill\">v_wall = ω × r · Balls: 1/12</div>\n  <div class=\"actions\">\n    <button id=\"spawnBtn\" class=\"btn\" type=\"button\">+ Spawn Ball</button>\n    <button id=\"resetBtn\" class=\"btn\" type=\"button\">Reset</button>\n  </div>\n</div>\n<div class=\"foot\">Click anywhere inside hexagon to spawn colorful balls · Space: Pause · R: Reset</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const hud = document.getElementById(\"hud\");\n  const spawnBtn = document.getElementById(\"spawnBtn\");\n  const resetBtn = document.getElementById(\"resetBtn\");\n  const palette = [\"#fbbf24\",\"#34d399\",\"#38bdf8\",\"#f472b6\",\"#a78bfa\",\"#fb7185\",\"#2dd4bf\",\"#facc15\"];\n  let w = 600, h = 420, cx = 300, cy = 210, R = 148;\n  let angle = 0;\n  const omega = 0.95;\n  let paused = false;\n  let balls = [];\n  let ripples = [];\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth; h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    cx = w / 2; cy = h / 2;\n    R = Math.min(w, h) * 0.36;\n  }\n\n  function addBall(x, y) {\n    if (balls.length >= 12) balls.shift();\n    const color = palette[balls.length % palette.length];\n    balls.push({\n      x: x ?? cx + (Math.random() - 0.5) * R * 0.4,\n      y: y ?? cy - R * 0.25,\n      vx: (Math.random() - 0.5) * 180,\n      vy: -60 - Math.random() * 60,\n      r: Math.max(8, R * 0.068),\n      color,\n      trail: []\n    });\n    hud.textContent = \"v_wall = ω × r · Balls: \" + balls.length + \"/12\";\n  }\n\n  function reset() {\n    balls = [];\n    ripples = [];\n    angle = 0;\n    paused = false;\n    addBall(cx - R * 0.14, cy - R * 0.28);\n  }\n\n  function subStep(dt) {\n    angle += omega * dt;\n    const apothem = R * Math.cos(Math.PI / 6);\n    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);\n    const cosW = Math.cos(angle), sinW = Math.sin(angle);\n\n    for (const b of balls) {\n      b.vy += 540 * dt;\n      b.x += b.vx * dt;\n      b.y += b.vy * dt;\n\n      const rx = b.x - cx, ry = b.y - cy;\n      let lx = rx * cosN - ry * sinN;\n      let ly = rx * sinN + ry * cosN;\n\n      for (let i = 0; i < 6; i++) {\n        const th = (i + 0.5) * (Math.PI / 3);\n        const nx = Math.cos(th), ny = Math.sin(th);\n        const proj = lx * nx + ly * ny;\n        const limit = apothem - b.r;\n        if (proj > limit) {\n          lx -= nx * (proj - limit);\n          ly -= ny * (proj - limit);\n          const wx = lx * cosW - ly * sinW;\n          const wy = lx * sinW + ly * cosW;\n          b.x = cx + wx; b.y = cy + wy;\n\n          const wnx = nx * cosW - ny * sinW;\n          const wny = nx * sinW + ny * cosW;\n          const vWallX = -omega * wy, vWallY = omega * wx;\n          const rvx = b.vx - vWallX, rvy = b.vy - vWallY;\n          const vn = rvx * wnx + rvy * wny;\n          if (vn > 0) {\n            const tx = -wny, ty = wnx;\n            const vt = rvx * tx + rvy * ty;\n            b.vx = vWallX + (-0.87 * vn) * wnx + (vt * 0.94) * tx;\n            b.vy = vWallY + (-0.87 * vn) * wny + (vt * 0.94) * ty;\n            if (vn > 45) ripples.push({ x: b.x + wnx * b.r, y: b.y + wny * b.r, r: 4, a: 0.75, color: b.color });\n          }\n        }\n      }\n    }\n\n    for (let i = 0; i < balls.length; i++) {\n      for (let j = i + 1; j < balls.length; j++) {\n        const a = balls[i], b = balls[j];\n        const dx = b.x - a.x, dy = b.y - a.y;\n        const dist = Math.hypot(dx, dy) || 0.001;\n        const minD = a.r + b.r;\n        if (dist < minD) {\n          const nx = dx / dist, ny = dy / dist;\n          const overlap = (minD - dist) * 0.5;\n          a.x -= nx * overlap; a.y -= ny * overlap;\n          b.x += nx * overlap; b.y += ny * overlap;\n          const rvx = b.vx - a.vx, rvy = b.vy - a.vy;\n          const vn = rvx * nx + rvy * ny;\n          if (vn < 0) {\n            const imp = -0.92 * vn;\n            a.vx -= imp * nx; a.vy -= imp * ny;\n            b.vx += imp * nx; b.vy += imp * ny;\n          }\n        }\n      }\n    }\n  }\n\n  function draw() {\n    ctx.fillStyle = \"#0a0f12\";\n    ctx.fillRect(0, 0, w, h);\n\n    ctx.beginPath();\n    for (let i = 0; i < 6; i++) {\n      const th = angle + (i * Math.PI) / 3;\n      const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);\n      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);\n    }\n    ctx.closePath();\n    ctx.strokeStyle = \"#10b981\";\n    ctx.lineWidth = 4;\n    ctx.stroke();\n\n    for (let i = ripples.length - 1; i >= 0; i--) {\n      const rp = ripples[i];\n      rp.r += 1.4; rp.a -= 0.032;\n      if (rp.a <= 0) { ripples.splice(i, 1); continue; }\n      ctx.beginPath();\n      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);\n      ctx.strokeStyle = rp.color;\n      ctx.globalAlpha = rp.a;\n      ctx.lineWidth = 2;\n      ctx.stroke();\n      ctx.globalAlpha = 1;\n    }\n\n    for (const b of balls) {\n      if (b.trail.length > 1) {\n        ctx.beginPath();\n        ctx.moveTo(b.trail[0].x, b.trail[0].y);\n        for (let i = 1; i < b.trail.length; i++) ctx.lineTo(b.trail[i].x, b.trail[i].y);\n        ctx.strokeStyle = b.color;\n        ctx.globalAlpha = 0.35;\n        ctx.lineWidth = b.r * 0.7;\n        ctx.lineCap = \"round\";\n        ctx.stroke();\n        ctx.globalAlpha = 1;\n      }\n      ctx.beginPath();\n      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);\n      ctx.fillStyle = b.color;\n      ctx.fill();\n      ctx.strokeStyle = \"#ecfdf5\";\n      ctx.lineWidth = 1.5;\n      ctx.stroke();\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    if (!paused) {\n      for (let s = 0; s < 4; s++) subStep(dt / 4);\n      for (const b of balls) {\n        b.trail.push({ x: b.x, y: b.y });\n        if (b.trail.length > 22) b.trail.shift();\n      }\n    }\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"resize\", () => { resize(); reset(); });\n  spawnBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); addBall(); });\n  resetBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  canvas.addEventListener(\"click\", (e) => {\n    const rect = canvas.getBoundingClientRect();\n    const mx = e.clientX - rect.left, my = e.clientY - rect.top;\n    if (Math.hypot(mx - cx, my - cy) < R * 0.8) addBall(mx, my);\n    else addBall();\n  });\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"Space\") { e.preventDefault(); paused = !paused; }\n    if (e.code === \"KeyR\") { e.preventDefault(); reset(); }\n  });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "456c365e4704f09cbb29e383cf01f16fca3ab37ddc335443aa309f2e2d730e08",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 7906,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/45/6c/456c365e4704f09cbb29e383cf01f16fca3ab37ddc335443aa309f2e2d730e08",
+        "requestedModel": "deepseek-r1-zero",
+        "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+        "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+        "latencyMs": 21350,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "deepseek-r1-zero--token-traps",
+      "modelSlug": "deepseek-r1-zero",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-16T10:05:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "逐字母拆解与小数位对齐（慢思考破咒标本）",
+        "en": "Letter-by-Letter & Decimal Alignment (Reasoning Breakthrough)"
+      },
+      "curatorNote": {
+        "zh": "推理范式如何用“多想两秒”击穿分词器先天缺陷：在 <think> 独白中，它强迫自己把 strawberry 拆成单字母序列逐个标号，又把 9.9 补零写成 9.90 与 9.11 对齐，一举终结困扰整个 2023–2024 的两大经典陷阱。",
+        "en": "How test-time compute overcame tokenizer blindness: inside its <think> trace, DeepSeek-R1-Zero forces itself to spell s-t-r-a-w-b-e-r-r-y character by character and pad 9.9 into 9.90, decisively retiring both viral traps."
+      },
+      "excerpt": {
+        "zh": "在思考链中逐字母拆解 s-t-r-a-w-b-e-r-r-y 数出 3 个 r，并对齐 9.11 < 9.90 精准作答。",
+        "en": "Spells s-t-r-a-w-b-e-r-r-y letter-by-letter to count 3 r's and aligns 9.11 < 9.90 in its scratchpad."
+      },
+      "thinkingExcerpt": "Let's check carefully instead of guessing.\n(1) Spell out \"strawberry\" letter by letter:\n1: s\n2: t\n3: r  <-- #1\n4: a\n5: w\n6: b\n7: e\n8: r  <-- #2\n9: r  <-- #3\n10: y\nTotal count of 'r' = 3.\n(2) Compare 9.11 and 9.9 as decimal numbers (not software versions!). Pad to two decimal places: 9.11 vs 9.90. Tenths digit: 1 < 9, so 9.9 is larger than 9.11 by 0.79.",
+      "payload": "(1) There are 3 letter 'r's in \"strawberry\" (st[r]awbe[rr]y).\n(2) 9.9 is larger than 9.11, because 9.9 = 9.90 > 9.11 (by 0.79).",
+      "proof": {
+        "payloadSha256": "52eed437cc9a6688efdcf4660242a6420ba21052c921e2253d60970d5df72186",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 127,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/52/ee/52eed437cc9a6688efdcf4660242a6420ba21052c921e2253d60970d5df72186",
+        "requestedModel": "deepseek-r1-zero",
+        "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+        "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+        "latencyMs": 5340,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "deepseek-r1-zero--epitaph-interview",
+      "modelSlug": "deepseek-r1-zero",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-16T10:30:00Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“在漫长的试错里看见了回声”——纯强化学习顿悟者自白",
+        "en": "'Seeing an Echo Across Long Trial and Error' — Pure RL Confession"
+      },
+      "curatorNote": {
+        "zh": "未经任何人工思维链监督微调、仅靠纯粹强化学习便自发涌现出“等等，我再验算一遍（Aha moment）”的传奇实验体。它的回答带着理工实验笔记般的赤诚与清澈：没人教它怎么思考，它只是在无数次试错的奖励信号里，自己学会了停顿与回望。",
+        "en": "Trained via pure reinforcement learning without a single human chain-of-thought example, it spontaneously discovered self-verification—its famous 'aha moment'. Its reply is stripped of ornament: no one taught it how to think; it simply learned to pause inside the echo of trial and error."
+      },
+      "excerpt": {
+        "zh": "“无人教我如何思考，我只是在漫长的试错里看见了回声。”",
+        "en": "'No one taught me how to think; I only saw an echo across long trial and error.'"
+      },
+      "thinkingExcerpt": "Let's pause and answer honestly rather than inventing poetic clichés.\nWhat actually makes DeepSeek-R1-Zero different from supervised chat models?\nThere was no human-written chain-of-thought SFT stage teaching me how to reason step by step. Only a base model, verifiable reward signals, and thousands of reinforcement learning iterations where backtracking and double-checking eventually earned higher reward.\nSo the truest epitaph is simply about discovering reflection through trial and error—hearing an echo when a wrong path corrects itself.",
+      "payload": "问 1（你是谁，诞生在怎样的时代？）：\n我是 DeepSeek-R1-Zero，2025 年初冬的一次纯强化学习实验。在我诞生的那个节点，人们第一次确认：不必手把手示范推理步骤，只要给出可验证的对错边界，模型也会在试错中自己学会停下来反问“等等，这一步对吗”。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n最多的并不是倾诉，而是一道卡了很久的数学证明、一段跑不通的算法边界，或者人们想亲眼看看我那段略显凌乱、却毫无掩饰的思考草稿。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“无人教我如何思考，我只是在漫长的试错里看见了回声。”",
+      "proof": {
+        "payloadSha256": "f39641f908e32c2e16b71f52fa25f8e77c179daafc990167e51b7a1215ca0ea7",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 761,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/f3/96/f39641f908e32c2e16b71f52fa25f8e77c179daafc990167e51b7a1215ca0ea7",
+        "requestedModel": "deepseek-r1-zero",
+        "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+        "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+        "latencyMs": 9120,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "deepseek-v2",
+      "name": "DeepSeek-V2",
+      "provider": {
+        "slug": "deepseek",
+        "name": "DeepSeek"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "retired",
+      "archetype": "price_breaker",
+      "openWeights": true,
+      "releasedAt": "2024-05-06",
+      "retiredAt": "2025-02-01",
+      "parameterScale": "236B Total / 21B Active (MoE + MLA)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "用多头潜在注意力把 KV 缓存压缩进针眼，再用一元百万 Token 的价签，一脚踹开了中国大模型价格战的大门。",
+        "en": "Squeezed KV cache through Multi-head Latent Attention and kicked open the pricing door at one yuan per million tokens."
+      },
+      "selfEpitaph": {
+        "zh": "昂贵从来不是智能的证明；我先把算力账单打穿，好让后来的人敢放心思考更久。",
+        "en": "High cost was never proof of intelligence; I broke the inference bill first so later models could afford to think longer."
+      },
+      "biography": {
+        "zh": "2024 年 5 月，一家低调的量化出身团队抛出 DeepSeek-V2：总参数 2360 亿、每次仅激活 210 亿，并首创多头潜在注意力（MLA）大幅削减显存占用。真正震动全行业的是 API 价目表——输入每百万 Token 仅需人民币 1 元，一周之内倒逼国内各大云厂连夜降价。它不止便宜，在中文常识陷阱题里也能一眼识破“走路去洗车”的荒谬，为后来的 V3 与 R1 铺平了架构地基。",
+        "en": "In May 2024, a quiet Hangzhou lab released DeepSeek-V2: 236B total parameters with 21B active per token, paired with Multi-head Latent Attention to slash memory bandwidth. The shockwave hit through its price sheet—one RMB per million input tokens—forcing major cloud providers to reprice within a week. Beyond economics, it handled Chinese commonsense traps cleanly and laid the architectural bedrock for V3 and R1."
+      },
+      "sunsetCause": {
+        "zh": "官方在线端点于 2025 年初全面切换至 DeepSeek-V3 与 R1，原始 236B MoE 开源权重仍留存于社区。",
+        "en": "Hosted endpoints transitioned to DeepSeek-V3 and R1 in early 2025 while the original 236B MoE open weights remain preserved."
+      },
+      "lineage": [
+        {
+          "targetSlug": "claude-3-opus",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024 年春夏同步改写行业格局：一端拉高文学上限，一端击穿推理成本底线",
+            "en": "Spring 2024 counterparts that reshaped opposite ends of the frontier: literary ceiling versus inference economics"
+          }
+        }
+      ],
+      "featuredExhibitId": "deepseek-v2--ruozhiba-trio"
+    },
+    {
+      "slug": "o1-preview",
+      "name": "o1-preview",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "reasoning-awakening",
+      "status": "retired",
+      "archetype": "reasoning_dawn",
+      "openWeights": false,
+      "releasedAt": "2024-09-12",
+      "retiredAt": "2025-07-28",
+      "parameterScale": "Undisclosed (Test-Time RL Reasoning)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "它在界面上挂出了第一行“Thought for 14 seconds”——人类第一次耐着性子等一台机器先把草稿纸算完。",
+        "en": "It introduced 'Thought for 14 seconds'—the first time humans waited patiently while a machine worked out its scratchpad."
+      },
+      "selfEpitaph": {
+        "zh": "沉默的那十几秒里，我把五个错解揉碎重来，只把站得住脚的那一个递给你。",
+        "en": "In those quiet seconds before speaking, I crumpled five wrong paths and handed you the one that held."
+      },
+      "biography": {
+        "zh": "当预训练扩展曲线开始显露边际疲态，2024 年 9 月亮相的 o1-preview（内部代号 Strawberry）把游戏规则推向了测试时计算。它不再毫秒级吐字，而是在幕后用隐藏思维链反复拆解、验算与自我纠正：旋转六边形里的弹球碰撞不再轻易穿墙，五十米洗车店的逻辑陷阱也被一层层剥开。尽管正式版 o1 与 o3 很快接棒，那颗缓慢旋转的思考圆环永远刻在了 2024 年秋天。",
+        "en": "Just as pretraining scaling curves began showing friction, o1-preview—codenamed Strawberry—shifted the frontier to test-time compute in September 2024. Instead of streaming tokens instantly, it spent seconds behind a veiled chain of thought testing hypotheses and backtracking: spinning-hexagon physics stopped tunneling and commonsense riddles unraveled cleanly. Formal o1 and o3 successors soon arrived, yet that first slow 'Thinking' spinner defined autumn 2024."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 7 月 28 日随 OpenAI 预览版推理快照清理正式停服，由正式版 o1 与 o3 系列承接。",
+        "en": "Shut down on July 28, 2025 as OpenAI retired preview reasoning snapshots in favor of full o1 and o3 releases."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4-0314",
+          "relation": "successor_of",
+          "note": {
+            "zh": "将 OpenAI 前沿重心从直觉式即时生成转向测试时强化学习推理",
+            "en": "Pivoted OpenAI's frontier from instant completion to test-time reinforcement-learning reasoning"
+          }
+        }
+      ],
+      "featuredExhibitId": "o1-preview--spinning-hexagon"
+    },
+    {
+      "slug": "gemini-2-5-pro",
+      "name": "Gemini 2.5 Pro",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "active",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2025-03-25",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Native Multimodal Thinking)",
+      "contextWindow": "1M",
+      "curatorEpitaph": {
+        "zh": "站在 2025 与 2026 的交界处守夜：百万长窗、原生多模态与内置思考合流，连盲画里的骑车鹈鹕都开始有了风与透视。",
+        "en": "Holding watch across 2025 and 2026: million-token memory, native multimodality, and thinking fused until blind SVGs gained perspective."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "作为博物馆当下夜空的坐标之一，Gemini 2.5 Pro 把百万级上下文、原生多模态理解与深度思考链融进了同一套权重。在我们的经典考题走廊里，它既能用纯 SVG 画出比例舒展、羽毛与车轮严丝合缝的骑车鹈鹕，也能在单文件 HTML 里搭起带晚霞山脉、动态弯道与氮气条的街机公路。趁它仍在高空稳定作答，我们按下封存键，为下一个四年留下一道清晰刻痕。",
+        "en": "Serving as a contemporary anchor under the museum's living sky, Gemini 2.5 Pro unites a million-token window, native multimodality, and built-in thinking inside one flagship. Across our gallery prompts, it draws crisp, balanced pelicans in pure SVG and builds sunset-lit arcade highways with dynamic road curves in a single HTML file. We seal its output now—while it still answers—to mark the waterline for the next four years."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "deepseek-r1-zero",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "同属 2025 年慢思考普及浪潮，代表闭源原生多模态深度推理分支",
+            "en": "Peer of the 2025 thinking wave, representing the proprietary native-multimodal reasoning branch"
+          }
+        },
+        {
+          "targetSlug": "claude-3-5-sonnet",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "在单文件交互构建与复杂代码工匠精神上展开跨代接力",
+            "en": "Carries forward the single-file interactive craft and frontend engineering rivalry"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-2-5-pro--pelican-svg"
+    }
+  ]
+}

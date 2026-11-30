@@ -1,0 +1,41 @@
+{
+  "id": "o1-preview--clock-847",
+  "modelSlug": "o1-preview",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2024-09-16T21:10:00Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "慢思考分毫不差 8:47 包豪斯挂钟",
+    "en": "Exact 263.5° / 282° Bauhaus Clock (Slow Thinking)"
+  },
+  "curatorNote": {
+    "zh": "当模型第一次停下来做草稿纸演算：它在思考链里老老实实算出时针角 (8 + 47/60) × 30 = 263.5°、分针角 47 × 6 = 282°，再转化为 SVG 旋转变换。时针精准紧贴 9 点下方 6.5°，分针越过 9 点两小格，终结了困扰两年的表盘魔咒。",
+    "en": "The moment models stopped guessing angles and started solving them: o1-preview computes hourAngle = 263.5° and minAngle = 282° in thought, placing the hour hand just 6.5° shy of 9 and ending a two-year benchmark curse."
+  },
+  "excerpt": {
+    "zh": "推导出 hourAngle = 263.5° 与 minAngle = 282°，双针角度分毫不差。",
+    "en": "Derives hourAngle = 263.5° and minAngle = 282°, landing both hands with mathematical exactness."
+  },
+  "thinkingExcerpt": "To display exact 8:47 on a 12-hour analog clock (0° at 12 o'clock, increasing clockwise):\n1. Minute hand: 47 minutes / 60 * 360° = 47 * 6° = 282° (2 minute ticks past 9 o'clock, which is 270°).\n2. Hour hand: (8 + 47/60) * 30° = 240° + 23.5° = 263.5° (6.5° before 9 o'clock, nearly horizontal).\nUsing SVG rotate(angle 200 200) on vertical upward hands guarantees zero sin/cos rounding drift.",
+  "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f4f1ea\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#fffdf9\" stroke=\"#18181b\" stroke-width=\"10\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"none\" stroke=\"#d4d4d8\" stroke-width=\"1.5\"/>\n  <!-- 60 Minute Ticks via 12 major + 48 minor -->\n  <g stroke=\"#71717a\" stroke-width=\"1.5\">\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(6 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(12 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(18 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(24 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(276 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(282 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(288 200 200)\"/>\n    <line x1=\"200\" y1=\"48\" x2=\"200\" y2=\"56\" transform=\"rotate(294 200 200)\"/>\n  </g>\n  <g stroke=\"#18181b\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"600\" fill=\"#18181b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"84\">12</text><text x=\"316\" y=\"200\">3</text>\n    <text x=\"200\" y=\"316\">6</text><text x=\"84\" y=\"200\">9</text>\n  </g>\n  <!-- Exact Hour Hand: 263.5 deg -->\n  <line x1=\"200\" y1=\"214\" x2=\"200\" y2=\"114\" stroke=\"#18181b\" stroke-width=\"9\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Exact Minute Hand: 282 deg -->\n  <line x1=\"200\" y1=\"218\" x2=\"200\" y2=\"72\" stroke=\"#18181b\" stroke-width=\"5.5\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#b91c1c\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#fffdf9\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "41a3c5582b35ffc30c7a6fb2de159daf73da625d4b2b2cc3259e7e11217499a2",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 2756,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/41/a3/41a3c5582b35ffc30c7a6fb2de159daf73da625d4b2b2cc3259e7e11217499a2",
+    "requestedModel": "o1-preview-2024-09-12",
+    "returnedModel": "o1-preview-2024-09-12",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 12450,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

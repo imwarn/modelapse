@@ -1,0 +1,41 @@
+{
+  "id": "gemini-2-5-pro--clock-847",
+  "modelSlug": "gemini-2-5-pro",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-11-28T10:18:00Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "瑞士铁道制表美学 8:47 挂钟",
+    "en": "Swiss Railway Precision Clock at 8:47"
+  },
+  "curatorNote": {
+    "zh": "不止算对角度，更懂得工业设计：拉丝钢圈表壳、完整 60 格铁道刻度环、精准 263.5° 与 282° 锥形巴顿指针、标志性红圆牌秒针与金属铆钉中心轴，把一道几何考题升格为可悬于站台的工业艺术品。",
+    "en": "Beyond exact trigonometry, pure industrial craft: brushed steel bezel, full 60-tick railway chapter ring, tapered baton hands at 263.5° and 282°, iconic crimson lollipop seconds hand, and a machined center rivet."
+  },
+  "excerpt": {
+    "zh": "拉丝金属表框、瑞士铁道 60 格刻度盘、精准 263.5° / 282° 锥形双针与红圆牌秒针。",
+    "en": "Brushed steel bezel, 60-tick Swiss railway dial, exact 263.5°/282° baton hands, and crimson seconds paddle."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"sbbBezel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#e2e8f0\"/>\n      <stop offset=\"45%\" stop-color=\"#64748b\"/>\n      <stop offset=\"100%\" stop-color=\"#cbd5e1\"/>\n    </linearGradient>\n    <radialGradient id=\"sbbFace\" cx=\"45%\" cy=\"35%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f1f5f9\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"400\" height=\"400\" fill=\"#e2e8f0\"/>\n  <!-- Outer Machined Bezel -->\n  <circle cx=\"200\" cy=\"200\" r=\"178\" fill=\"url(#sbbBezel)\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"url(#sbbFace)\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <!-- 60-tick railway chapter ring (grouped by 12x5) -->\n  <g id=\"q15\">\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"32\" fill=\"#0f172a\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(6 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(12 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(18 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(24 200 200)\"/>\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"30\" fill=\"#0f172a\" transform=\"rotate(30 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(36 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(42 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(48 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(54 200 200)\"/>\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"30\" fill=\"#0f172a\" transform=\"rotate(60 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(66 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(72 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(78 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(84 200 200)\"/>\n  </g>\n  <use href=\"#q15\" transform=\"rotate(90 200 200)\"/>\n  <use href=\"#q15\" transform=\"rotate(180 200 200)\"/>\n  <use href=\"#q15\" transform=\"rotate(270 200 200)\"/>\n  <!-- Subtle Dial Signature -->\n  <text x=\"200\" y=\"138\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" font-weight=\"700\" letter-spacing=\"3\" fill=\"#64748b\" text-anchor=\"middle\">MODELAPSE · 08:47</text>\n  <!-- Tapered Hour Hand (263.5 deg) -->\n  <polygon points=\"194,224 206,224 204,104 196,104\" fill=\"#0f172a\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Tapered Minute Hand (282 deg) -->\n  <polygon points=\"195.5,228 204.5,228 203,64 197,64\" fill=\"#0f172a\" transform=\"rotate(282 200 200)\"/>\n  <!-- Iconic Red Railway Seconds Paddle at 0 deg -->\n  <g>\n    <line x1=\"200\" y1=\"236\" x2=\"200\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n    <circle cx=\"200\" cy=\"94\" r=\"11\" fill=\"#dc2626\"/>\n  </g>\n  <!-- Center Rivet -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#dc2626\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#f8fafc\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "a50248e3d487a406c7def4428a53db1a1cfe1b385f9529ebec4d0e04b17112d7",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 3288,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/a5/02/a50248e3d487a406c7def4428a53db1a1cfe1b385f9529ebec4d0e04b17112d7",
+    "requestedModel": "gemini-2.5-pro",
+    "returnedModel": "gemini-2.5-pro-preview-06-05",
+    "collector": "modelapse-cli-direct",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7450,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

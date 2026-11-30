@@ -1,0 +1,630 @@
+/* ========================================================================== */
+/* Modelapse Archival Museum Stylesheet                                       */
+/* ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ========================================================================== */
+/* Shell & Header                                                             */
+/* ========================================================================== */
+
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.header-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  border-left: 1px solid var(--border-strong);
+  padding-left: 0.65rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  border-radius: var(--radius-sm);
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+
+.nav-link[aria-current="page"] {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.7rem;
+  font-size: 0.82rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.ctrl-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.footer-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+}
+
+.footer-colophon {
+  max-width: 58ch;
+  margin: 0;
+}
+
+.footer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-end;
+}
+
+/* ========================================================================== */
+/* Editorial Typography & Section Headers                                     */
+/* ========================================================================== */
+
+.display-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.22;
+  margin: 0;
+}
+
+.plate-title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 400;
+  line-height: 1.28;
+  margin: 0;
+}
+
+.lead-copy {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  max-width: 68ch;
+  margin: 0.85rem 0 0;
+}
+
+.mono-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.section-block {
+  margin-top: 4rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.text-link {
+  font-size: 0.88rem;
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: border-color 0.16s ease;
+}
+
+.text-link:hover {
+  border-color: var(--accent);
+}
+
+/* ========================================================================== */
+/* Badges & Archival Seals                                                    */
+/* ========================================================================== */
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.52rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  background: var(--surface-alt);
+}
+
+.badge--amber {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--accent-soft);
+}
+
+.badge--ember {
+  color: var(--ember);
+  border-color: color-mix(in srgb, var(--ember) 48%, var(--border));
+  background: var(--ember-soft);
+}
+
+.badge--cobalt {
+  color: var(--cobalt);
+  border-color: color-mix(in srgb, var(--cobalt) 48%, var(--border));
+  background: var(--cobalt-soft);
+}
+
+.badge--mono {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+}
+
+/* ========================================================================== */
+/* Hero & Telemetry Strip                                                     */
+/* ========================================================================== */
+
+.hero-band {
+  padding: 0.75rem 0 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.8fr);
+  gap: 2.25rem;
+  align-items: end;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.metric-cell {
+  padding: 0.9rem 1rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.metric-value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.metric-value--ember {
+  color: var(--ember);
+}
+
+.metric-label {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* ========================================================================== */
+/* Evolution Stage (Flagship Interactive Centerpiece)                         */
+/* ========================================================================== */
+
+.evolution-stage {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tab-btn {
+  padding: 0.36rem 0.78rem;
+  font-size: 0.84rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.tab-btn[aria-pressed="true"],
+.tab-btn.is-active {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.stage-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.95fr);
+}
+
+.stage-canvas-col {
+  padding: 1.25rem;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stage-plaque-col {
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.stage-timeline {
+  padding: 1rem 1.25rem 1.15rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.timeline-range {
+  width: 100%;
+  margin: 0.35rem 0 0.75rem;
+  cursor: pointer;
+}
+
+.timeline-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.node-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.65rem;
+  font-size: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.node-pill.is-active {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.node-year {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--accent);
+}
+
+/* ========================================================================== */
+/* Specimen Stage View (SVG / Sandboxed iframe / Text / Code Diff)            */
+/* ========================================================================== */
+
+.specimen-frame {
+  position: relative;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+}
+
+.specimen-frame--compact {
+  min-height: 205px;
+}
+
+.specimen-frame--tall {
+  min-height: 440px;
+}
+
+.svg-plate {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.svg-plate svg {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  display: block;
+}
+
+.specimen-frame--compact .svg-plate svg {
+  max-height: 210px;
+}
+
+.specimen-frame--tall .svg-plate svg {
+  max-height: 520px;
+}
+
+.sandbox-iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 320px;
+  border: 0;
+  display: block;
+  background: var(--bg);
+}
+
+.specimen-frame--compact .sandbox-iframe {
+  min-height: 220px;
+}
+
+.specimen-frame--tall .sandbox-iframe {
+  min-height: 460px;
+}
+
+.sandbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.sandbox-curtain {
+  flex: 1;
+  min-height: 230px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.85rem;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 55%
+    ),
+    var(--bg);
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.46rem 0.92rem;
+  font-size: 0.86rem;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.action-btn:hover {
+  background: var(--accent-soft);
+}
+
+.action-btn--subtle {
+  border-color: var(--border-strong);
+  color: var(--ink-muted);
+}
+
+.action-btn--subtle:hover {
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+
+.text-specimen {
+  padding: 1.35rem 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.code-diff-specimen {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow: auto;
+  max-height: 420px;
+}
+
+.diff-line {
+  display: block;
+  padding: 0 0.35rem;
+}
+
+.diff-line--add {
+  background: color-mix(in srgb, var(--cobalt) 16%, transparent);
+}
+
+.diff-line--del {
+  background: color-mix(in srgb, var(--ember) 18%, transparent);
+}
+
+.diff-line--hunk {
+  color: var(--accent);
+}

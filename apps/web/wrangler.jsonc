@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "modelapse",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-07-07",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "head_sampling_rate": 1
+    }
+  },
+  "cache": {
+    "enabled": true,
+    "cross_version_cache": false
+  }
+  // Optional future R2 extension slot for large binary artifacts:
+  // "r2_buckets": [
+  //   {
+  //     "binding": "EXHIBIT_VAULT",
+  //     "bucket_name": "modelapse-exhibit-vault"
+  //   }
+  // ]
+}

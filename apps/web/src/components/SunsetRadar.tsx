@@ -1,0 +1,227 @@
+/**
+ * [INPUT]: 依赖 react、@tanstack/react-router 的 Link、@modelapse/domain 的 Locale、../lib/i18n 与 ../lib/museum-types
+ * [OUTPUT]: 导出 SunsetRadar 烟花抢救雷达与社区考古遗物征集组件
+ * [POS]: apps/web/src/components 的退役抢救监测与社区捐赠展栏，呈现待退役/已封存模型进度条与遗物提交入口
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+import { Link } from "@tanstack/react-router";
+import type { Locale } from "@modelapse/domain";
+import { useEffect, useState } from "react";
+import { UI_COPY, formatDateDot, t } from "../lib/i18n";
+import {
+  normalizeSunsetWatchEntries,
+  type SunsetWatchEntry,
+  type SunsetWatchStatus,
+} from "../lib/museum-types";
+
+const DONATE_RELIC_ISSUE_URL =
+  "https://github.com/modelapse/modelapse/issues/new?template=donate-relic.yml";
+const CONTRIBUTING_GUIDE_URL =
+  "https://github.com/modelapse/modelapse/blob/main/CONTRIBUTING.md";
+
+function renderStatusBadge(status: SunsetWatchStatus, locale: Locale) {
+  if (status === "counting_down") {
+    return (
+      <span className="badge badge--ember">
+        {t(UI_COPY.radar.statusCountingDown, locale)}
+      </span>
+    );
+  }
+  if (status === "weights_archived") {
+    return (
+      <span className="badge badge--cobalt">
+        {t(UI_COPY.radar.statusWeightsArchived, locale)}
+      </span>
+    );
+  }
+  return (
+    <span className="badge badge--amber">
+      {t(UI_COPY.radar.statusRescued, locale)}
+    </span>
+  );
+}
+
+export function SunsetRadar({
+  entries,
+  locale,
+}: Readonly<{
+  entries: readonly SunsetWatchEntry[];
+  locale: Locale;
+}>) {
+  const [watchItems, setWatchItems] =
+    useState<readonly SunsetWatchEntry[]>(entries);
+
+  useEffect(() => {
+    setWatchItems(entries);
+  }, [entries]);
+
+  useEffect(() => {
+    if (entries.length > 0 || typeof fetch !== "function") {
+      return;
+    }
+    let cancelled = false;
+    void fetch("/data/sunset-watch.json", {
+      headers: { Accept: "application/json" },
+    })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((payload) => {
+        if (cancelled) {
+          return;
+        }
+        const normalized = normalizeSunsetWatchEntries(payload);
+        if (normalized.length > 0) {
+          setWatchItems(normalized);
+        }
+      })
+      .catch(() => {
+        // Gracefully stay empty if static radar shard is unavailable.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [entries.length]);
+
+  return (
+    <section
+      className="section-block"
+      aria-label={t(UI_COPY.radar.title, locale)}
+    >
+      <div className="section-head">
+        <div>
+          <h2 className="section-title">{t(UI_COPY.radar.title, locale)}</h2>
+          <p className="lead-copy" style={{ marginTop: "0.35rem" }}>
+            {t(UI_COPY.radar.lead, locale)}
+          </p>
+        </div>
+        <span className="mono-stamp">
+          {watchItems.length}{" "}
+          {locale === "en" ? "tracked windows" : "条监测窗口"}
+        </span>
+      </div>
+
+      {watchItems.length > 0 ? (
+        <div className="grid-3">
+          {watchItems.map((entry) => {
+            const pct = Math.min(
+              100,
+              Math.round(
+                (entry.capturedTemplatesCount / entry.targetTemplatesCount) *
+                  100,
+              ),
+            );
+
+            return (
+              <article key={entry.id} className="plate-card radar-card">
+                <div className="plate-card__body">
+                  <div className="badge-row">
+                    {renderStatusBadge(entry.status, locale)}
+                    <span className="mono-stamp">
+                      {t(UI_COPY.radar.sunsetDateLabel, locale)}{" "}
+                      {formatDateDot(entry.sunsetDate)}
+                    </span>
+                  </div>
+
+                  <h3 className="plate-title">
+                    {entry.linkedModelSlug ? (
+                      <Link
+                        to="/{-$locale}/models/$modelSlug"
+                        params={{ locale, modelSlug: entry.linkedModelSlug }}
+                        className="text-link"
+                      >
+                        {entry.modelName}
+                      </Link>
+                    ) : (
+                      entry.modelName
+                    )}
+                  </h3>
+
+                  <span className="mono-stamp">{entry.providerName}</span>
+
+                  <div className="radar-progress">
+                    <div className="radar-progress__head">
+                      <span className="mono-stamp">
+                        {entry.capturedTemplatesCount}/
+                        {entry.targetTemplatesCount}{" "}
+                        {t(UI_COPY.radar.sealedProgress, locale)}
+                      </span>
+                      <span className="mono-stamp">{pct}%</span>
+                    </div>
+                    <div className="lifespan-track" aria-hidden="true">
+                      <div
+                        className={`lifespan-fill ${
+                          entry.status === "counting_down"
+                            ? "lifespan-fill--retired"
+                            : ""
+                        }`}
+                        style={{ width: `${Math.max(pct, 6)}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <p className="radar-note">{t(entry.note, locale)}</p>
+                </div>
+
+                <div className="plate-card__footer">
+                  {entry.linkedModelSlug ? (
+                    <Link
+                      to="/{-$locale}/models/$modelSlug"
+                      params={{ locale, modelSlug: entry.linkedModelSlug }}
+                      className="text-link"
+                    >
+                      {t(UI_COPY.stage.inspectMonument, locale)}
+                    </Link>
+                  ) : (
+                    <span className="mono-stamp">
+                      {locale === "en" ? "Rescue queue" : "待归档队列"}
+                    </span>
+                  )}
+                  {entry.sourceUrl ? (
+                    <a
+                      href={entry.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      {t(UI_COPY.radar.viewSource, locale)}
+                    </a>
+                  ) : null}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : null}
+
+      <div className="relic-callout">
+        <div>
+          <h3 className="plate-title">
+            {t(UI_COPY.radar.donateTitle, locale)}
+          </h3>
+          <p className="lead-copy" style={{ marginTop: "0.4rem", fontSize: "0.9rem" }}>
+            {t(UI_COPY.radar.donateBody, locale)}
+          </p>
+        </div>
+        <div className="relic-callout__actions">
+          <a
+            href={DONATE_RELIC_ISSUE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="action-btn"
+          >
+            {t(UI_COPY.radar.donateButton, locale)}
+          </a>
+          <a
+            href={CONTRIBUTING_GUIDE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="action-btn action-btn--subtle"
+          >
+            {t(UI_COPY.radar.guideButton, locale)}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

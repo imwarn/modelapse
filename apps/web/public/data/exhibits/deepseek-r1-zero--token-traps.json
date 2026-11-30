@@ -1,0 +1,41 @@
+{
+  "id": "deepseek-r1-zero--token-traps",
+  "modelSlug": "deepseek-r1-zero",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-16T10:05:00Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "逐字母拆解与小数位对齐（慢思考破咒标本）",
+    "en": "Letter-by-Letter & Decimal Alignment (Reasoning Breakthrough)"
+  },
+  "curatorNote": {
+    "zh": "推理范式如何用“多想两秒”击穿分词器先天缺陷：在 <think> 独白中，它强迫自己把 strawberry 拆成单字母序列逐个标号，又把 9.9 补零写成 9.90 与 9.11 对齐，一举终结困扰整个 2023–2024 的两大经典陷阱。",
+    "en": "How test-time compute overcame tokenizer blindness: inside its <think> trace, DeepSeek-R1-Zero forces itself to spell s-t-r-a-w-b-e-r-r-y character by character and pad 9.9 into 9.90, decisively retiring both viral traps."
+  },
+  "excerpt": {
+    "zh": "在思考链中逐字母拆解 s-t-r-a-w-b-e-r-r-y 数出 3 个 r，并对齐 9.11 < 9.90 精准作答。",
+    "en": "Spells s-t-r-a-w-b-e-r-r-y letter-by-letter to count 3 r's and aligns 9.11 < 9.90 in its scratchpad."
+  },
+  "thinkingExcerpt": "Let's check carefully instead of guessing.\n(1) Spell out \"strawberry\" letter by letter:\n1: s\n2: t\n3: r  <-- #1\n4: a\n5: w\n6: b\n7: e\n8: r  <-- #2\n9: r  <-- #3\n10: y\nTotal count of 'r' = 3.\n(2) Compare 9.11 and 9.9 as decimal numbers (not software versions!). Pad to two decimal places: 9.11 vs 9.90. Tenths digit: 1 < 9, so 9.9 is larger than 9.11 by 0.79.",
+  "payload": "(1) There are 3 letter 'r's in \"strawberry\" (st[r]awbe[rr]y).\n(2) 9.9 is larger than 9.11, because 9.9 = 9.90 > 9.11 (by 0.79).",
+  "proof": {
+    "payloadSha256": "52eed437cc9a6688efdcf4660242a6420ba21052c921e2253d60970d5df72186",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 127,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/52/ee/52eed437cc9a6688efdcf4660242a6420ba21052c921e2253d60970d5df72186",
+    "requestedModel": "deepseek-r1-zero",
+    "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+    "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+    "latencyMs": 5340,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

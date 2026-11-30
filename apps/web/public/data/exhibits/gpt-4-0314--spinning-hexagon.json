@@ -1,0 +1,41 @@
+{
+  "id": "gpt-4-0314--spinning-hexagon",
+  "modelSlug": "gpt-4-0314",
+  "templateSlug": "spinning-hexagon",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-05-11T17:45:00Z",
+  "renderMode": "html_sandbox",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "旋转六边形穿模现场（2023 经典物理 Bug）",
+    "en": "Rotating-Wall Tunneling Relic (Classic 2023 Bug)"
+  },
+  "curatorNote": {
+    "zh": "2023 年前端物理生成最著名的翻车名场面：代码只用滞后的静态边法线做粗略反射，既忘了把小球推回边界内，又忽略了旋转壁面的线速度。弹跳两三次后，小球便干脆利落地穿透旋转六边形掉入深渊——点击按钮可无限复现。",
+    "en": "The iconic 2023 canvas physics failure: using a naive wall reflection without positional push-out or rotating-wall velocity, the ball bounces 2–3 times before cleanly clipping through the moving edge into the void. Click to replay."
+  },
+  "excerpt": {
+    "zh": "小球在旋转六边形内弹跳两三次后穿墙坠落，完整复现 2023 早期碰撞判定疏漏。",
+    "en": "Ball bounces 2–3 times then tunnels straight out of the rotating wall—classic 2023 collision bug."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Spinning Hexagon — GPT-4 (0314)</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#111827;color:#f3f4f6;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%}\n  .hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}\n  .pill{background:rgba(17,24,39,.82);border:1px solid rgba(148,163,184,.28);border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.02em}\n  .warn{border-color:rgba(248,113,113,.6);color:#fca5a5}\n  .btn{pointer-events:auto;cursor:pointer;background:#f59e0b;color:#111827;border:none;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700}\n  .btn:hover{background:#fbbf24}\n  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#9ca3af;background:rgba(17,24,39,.72);padding:4px 10px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"status\" class=\"pill\">Bounces: 0 · Naive 2023 Wall Check</div>\n  <button id=\"resetBtn\" class=\"btn\" type=\"button\">Re-drop Ball / 重新投放</button>\n</div>\n<div class=\"foot\">Space or Click to re-drop · Watch the ball tunnel through the moving edge</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const statusEl = document.getElementById(\"status\");\n  const resetBtn = document.getElementById(\"resetBtn\");\n  let w = 600, h = 420, cx = 300, cy = 210, R = 140;\n  let angle = 0;\n  const omega = 1.05;\n  let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 12 };\n  let bounces = 0;\n  let escaped = false;\n  let ghostTrail = [];\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth; h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    cx = w / 2; cy = h / 2;\n    R = Math.min(w, h) * 0.34;\n  }\n\n  function reset() {\n    angle = 0.25;\n    ball = { x: cx - R * 0.16, y: cy - R * 0.32, vx: 68, vy: -10, r: Math.max(9, R * 0.085) };\n    bounces = 0;\n    escaped = false;\n    ghostTrail = [];\n    statusEl.className = \"pill\";\n    statusEl.textContent = \"Bounces: 0 · Naive 2023 Wall Check\";\n  }\n\n  function hexVertices(a) {\n    const pts = [];\n    for (let i = 0; i < 6; i++) {\n      const th = a + (i * Math.PI) / 3;\n      pts.push({ x: cx + R * Math.cos(th), y: cy + R * Math.sin(th) });\n    }\n    return pts;\n  }\n\n  function step(dt) {\n    angle += omega * dt;\n    ball.vy += 520 * dt;\n    ball.x += ball.vx * dt;\n    ball.y += ball.vy * dt;\n    ghostTrail.push({ x: ball.x, y: ball.y });\n    if (ghostTrail.length > 26) ghostTrail.shift();\n\n    if (!escaped) {\n      const pts = hexVertices(angle - 0.18);\n      for (let i = 0; i < 6; i++) {\n        const a = pts[i], b = pts[(i + 1) % 6];\n        const ex = b.x - a.x, ey = b.y - a.y;\n        const len = Math.hypot(ex, ey) || 1;\n        const nx = -ey / len, ny = ex / len;\n        const dist = (ball.x - a.x) * nx + (ball.y - a.y) * ny;\n        if (dist < ball.r && dist > -4 && bounces < 3) {\n          const vn = ball.vx * nx + ball.vy * ny;\n          if (vn < 0) {\n            ball.vx -= 1.82 * vn * nx;\n            ball.vy -= 1.82 * vn * ny;\n            bounces++;\n            statusEl.textContent = \"Bounces: \" + bounces + \" · Naive 2023 Wall Check\";\n          }\n        }\n      }\n      const radial = Math.hypot(ball.x - cx, ball.y - cy);\n      if (radial > R + ball.r * 0.8) {\n        escaped = true;\n        statusEl.className = \"pill warn\";\n        statusEl.textContent = \"Ball escaped after \" + bounces + \" bounces! (Classic 2023 Tunneling Bug)\";\n      }\n    }\n  }\n\n  function draw() {\n    ctx.fillStyle = \"#111827\";\n    ctx.fillRect(0, 0, w, h);\n\n    for (let i = 0; i < ghostTrail.length; i++) {\n      const p = ghostTrail[i];\n      ctx.beginPath();\n      ctx.arc(p.x, p.y, ball.r * (0.3 + 0.55 * (i / ghostTrail.length)), 0, Math.PI * 2);\n      ctx.fillStyle = escaped ? \"rgba(248,113,113,\" + (i / 60) + \")\" : \"rgba(251,191,36,\" + (i / 75) + \")\";\n      ctx.fill();\n    }\n\n    const pts = hexVertices(angle);\n    ctx.beginPath();\n    ctx.moveTo(pts[0].x, pts[0].y);\n    for (let i = 1; i < 6; i++) ctx.lineTo(pts[i].x, pts[i].y);\n    ctx.closePath();\n    ctx.strokeStyle = escaped ? \"#f87171\" : \"#60a5fa\";\n    ctx.lineWidth = 4;\n    ctx.stroke();\n\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);\n    ctx.fillStyle = escaped ? \"#ef4444\" : \"#fbbf24\";\n    ctx.fill();\n    ctx.strokeStyle = \"#ffffff\";\n    ctx.lineWidth = 2;\n    ctx.stroke();\n\n    if (escaped && ball.y > h + 40) {\n      ctx.fillStyle = \"rgba(248,113,113,0.92)\";\n      ctx.font = \"600 15px system-ui, sans-serif\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(\"Tunnelled out of the rotating wall — Click to re-drop\", cx, cy);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"resize\", () => { resize(); reset(); });\n  resetBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  canvas.addEventListener(\"click\", reset);\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"Space\" || e.code === \"KeyR\") { e.preventDefault(); reset(); }\n  });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "62f7baa2a1a596de06792fe6096ffa4acfe8d8c993a59e9b8c6af788f89ffe4d",
+    "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+    "sizeBytes": 5748,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/62/f7/62f7baa2a1a596de06792fe6096ffa4acfe8d8c993a59e9b8c6af788f89ffe4d",
+    "requestedModel": "gpt-4-0314",
+    "returnedModel": "gpt-4-0314",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 11850,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

@@ -6,26 +6,8 @@ on:
     branches: [main]
 
 jobs:
-  foundation:
+  museum:
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:18.6-alpine
-        env:
-          POSTGRES_USER: modelapse
-          POSTGRES_PASSWORD: modelapse
-          POSTGRES_DB: modelapse
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U modelapse -d modelapse"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-
-    env:
-      PGPASSWORD: modelapse
-      DATABASE_URL: postgres://modelapse:modelapse@127.0.0.1:5432/modelapse
 
     steps:
       - uses: actions/checkout@v4
@@ -37,37 +19,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Validate curatorial content and compile museum vault
+        run: npm run content:compile
+
       - name: Typecheck
         run: npm run typecheck
 
       - name: Unit tests
         run: npm test
 
-      - name: Build
-        run: npm run build
-
-      - name: Apply PostgreSQL migrations
-        run: |
-          npm run migrate -w @modelapse/database
-          npm run migrate -w @modelapse/database
-
-      - name: Persistence integration tests
-        run: npm run test:integration -w @modelapse/persistence
-
-      - name: Durable queue integration tests
-        run: npm run test:integration -w @modelapse/control-plane
-
-      - name: Catalog bootstrap integration tests
-        run: npm run test:integration -w @modelapse/catalog-admin
-
-      - name: OpenAI direct and queue worker integration tests
-        run: npm run test:integration -w @modelapse/runner-app
-
-      - name: Build API container
-        run: docker build -f docker/api.Dockerfile -t modelapse-api:ci .
-
-      - name: Build runner container
-        run: docker build -f docker/runner.Dockerfile -t modelapse-runner:ci .
-
-      - name: Build web container
-        run: docker build -f docker/web.Dockerfile -t modelapse-web:ci .
+      - name: Production edge build
+        run: npm run build:web

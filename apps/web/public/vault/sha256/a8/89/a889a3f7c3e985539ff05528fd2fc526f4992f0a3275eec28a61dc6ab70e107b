@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Block Racer — text-davinci-003</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:monospace}
+  canvas{display:block;width:100%;height:100%}
+  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}
+  .btn{cursor:pointer;background:#22c55e;color:#000;border:2px solid #fff;padding:5px 12px;font-family:monospace;font-weight:700;font-size:12px}
+  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#9ca3af;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="score">SCORE: 000</div>
+  <button id="restartBtn" class="btn" type="button">RESTART</button>
+</div>
+<div class="hint">← / → or Tap Left / Right Half to Dodge Red Blocks</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const scoreEl = document.getElementById("score");
+  const restartBtn = document.getElementById("restartBtn");
+  let w = 480, h = 360, roadL = 120, roadW = 240;
+  let player = { x: 220, y: 290, w: 28, h: 42 };
+  let obstacles = [];
+  let keys = { left: false, right: false };
+  let score = 0, timer = 0, dashY = 0, flash = 0, gameOver = false;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    roadW = Math.min(300, Math.max(200, w * 0.56));
+    roadL = (w - roadW) / 2;
+    player.y = h - 72;
+    player.x = Math.min(Math.max(player.x, roadL + 8), roadL + roadW - player.w - 8);
+  }
+
+  function reset() {
+    obstacles = [];
+    score = 0; timer = 0; flash = 0; gameOver = false;
+    player.x = roadL + roadW / 2 - player.w / 2;
+    scoreEl.textContent = "SCORE: 000";
+  }
+
+  function step(dt) {
+    if (flash > 0) flash = Math.max(0, flash - dt * 3);
+    if (gameOver) return;
+    dashY = (dashY + 220 * dt) % 40;
+    const speed = 250;
+    if (keys.left) player.x -= speed * dt;
+    if (keys.right) player.x += speed * dt;
+    player.x = Math.max(roadL + 6, Math.min(roadL + roadW - player.w - 6, player.x));
+
+    timer += dt;
+    if (timer > 0.68) {
+      timer = 0;
+      const ow = 30;
+      obstacles.push({ x: roadL + 10 + Math.random() * (roadW - ow - 20), y: -44, w: ow, h: 40 });
+    }
+
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+      const o = obstacles[i];
+      o.y += (210 + score * 1.4) * dt;
+      if (o.x < player.x + player.w && o.x + o.w > player.x && o.y < player.y + player.h && o.y + o.h > player.y) {
+        gameOver = true;
+        flash = 1;
+      }
+      if (o.y > h + 50) {
+        obstacles.splice(i, 1);
+        score += 10;
+        scoreEl.textContent = "SCORE: " + String(score).padStart(3, "0");
+      }
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = flash > 0.2 ? "#7f1d1d" : "#000000";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(roadL, 0); ctx.lineTo(roadL, h);
+    ctx.moveTo(roadL + roadW, 0); ctx.lineTo(roadL + roadW, h);
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    for (let y = dashY - 40; y < h; y += 40) {
+      ctx.fillRect(roadL + roadW / 2 - 2, y, 4, 20);
+    }
+
+    ctx.fillStyle = "#22c55e";
+    ctx.fillRect(player.x, player.y, player.w, player.h);
+
+    ctx.fillStyle = "#ef4444";
+    for (const o of obstacles) ctx.fillRect(o.x, o.y, o.w, o.h);
+
+    if (gameOver) {
+      ctx.fillStyle = "rgba(0,0,0,0.72)";
+      ctx.fillRect(roadL, h / 2 - 42, roadW, 84);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 20px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("CRASH! SCORE " + score, w / 2, h / 2 - 4);
+      ctx.font = "12px monospace";
+      ctx.fillText("PRESS SPACE OR RESTART", w / 2, h / 2 + 22);
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = true;
+    if (e.code === "ArrowRight" || e.code === "KeyD") keys.right = true;
+    if (gameOver && (e.code === "Space" || e.code === "Enter")) reset();
+  });
+  window.addEventListener("keyup", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = false;
+    if (e.code === "ArrowRight" || e.code === "KeyD") keys.right = false;
+  });
+  canvas.addEventListener("pointerdown", (e) => {
+    if (gameOver) { reset(); return; }
+    const rect = canvas.getBoundingClientRect();
+    if (e.clientX - rect.left < w / 2) keys.left = true; else keys.right = true;
+  });
+  window.addEventListener("pointerup", () => { keys.left = false; keys.right = false; });
+  restartBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  window.addEventListener("resize", () => { resize(); });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

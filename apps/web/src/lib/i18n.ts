@@ -1,0 +1,312 @@
+/**
+ * [INPUT]: 依赖 @modelapse/domain 的 Locale、LocalizedText、MonumentLifecycleStatus、ModelRelationType、JournalCategory、computeLifespanDays 与 pickLocale
+ * [OUTPUT]: 导出路由双语前缀解析、路径切换、规范 URL 生成、日期/存续刻度格式化、无邮箱混淆版本号徽章与全站双语文案字典
+ * [POS]: apps/web/src/lib 的中英双语核心层，服务全部路由、SEO 元信息与导航组件
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+import {
+  computeLifespanDays,
+  pickLocale,
+  type JournalCategory,
+  type Locale,
+  type LocalizedText,
+  type ModelRelationType,
+  type MonumentLifecycleStatus,
+} from "@modelapse/domain";
+
+export const SITE_ORIGIN = "https://modelapse.com";
+export const SITE_NAME = "Modelapse";
+
+export function resolveLocale(param: string | undefined): Locale {
+  return param === "en" ? "en" : "zh";
+}
+
+export function localeParamFor(locale: Locale): string | undefined {
+  return locale === "en" ? "en" : undefined;
+}
+
+export function localizePath(path: string, locale: Locale): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (locale === "zh") {
+    return normalized;
+  }
+  return normalized === "/" ? "/en" : `/en${normalized}`;
+}
+
+export function switchLocalePathname(
+  pathname: string,
+  targetLocale: Locale,
+): string {
+  const stripped = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+  return localizePath(stripped, targetLocale);
+}
+
+export function canonicalUrl(pathname: string): string {
+  const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  return `${SITE_ORIGIN}${normalized}`;
+}
+
+export function formatDateDot(isoDate: string): string {
+  const clean = isoDate.slice(0, 10);
+  return clean.replaceAll("-", ".");
+}
+
+export function formatLifespanStamp(
+  releasedAt: string,
+  retiredAt: string | null,
+  locale: Locale,
+): string {
+  const days = computeLifespanDays(releasedAt, retiredAt);
+  const start = formatDateDot(releasedAt);
+  const end = retiredAt
+    ? formatDateDot(retiredAt)
+    : locale === "en"
+      ? "Active"
+      : "现役";
+  return `${start} — ${end} · ${days}d`;
+}
+
+export function formatLifespanDuration(
+  releasedAt: string,
+  retiredAt: string | null,
+  locale: Locale,
+): string {
+  const days = computeLifespanDays(releasedAt, retiredAt);
+  if (retiredAt) {
+    return locale === "en" ? `Burned ${days} days` : `存续 ${days} 天`;
+  }
+  return locale === "en" ? `Active ${days} days` : `已亮起 ${days} 天`;
+}
+
+/**
+ * Formats a template version cleanly as a standalone badge (e.g. "v1.0.0"),
+ * strictly avoiding "slug@version" strings that trigger Cloudflare Email Obfuscation.
+ */
+export function formatVersionBadge(version: string): string {
+  const trimmed = version.trim().replace(/^@+/, "");
+  return trimmed.startsWith("v") ? trimmed : `v${trimmed}`;
+}
+
+export function t(text: LocalizedText, locale: Locale): string {
+  return pickLocale(text, locale);
+}
+
+export const LIFECYCLE_LABELS: Record<MonumentLifecycleStatus, LocalizedText> = {
+  active: { zh: "仍在发光", en: "Still Lit" },
+  sunset_announced: { zh: "即将谢幕", en: "Sunset Scheduled" },
+  retired: { zh: "已化作烟花", en: "Retired Firework" },
+};
+
+export const RELATION_LABELS: Record<ModelRelationType, LocalizedText> = {
+  successor_of: { zh: "承继自", en: "Successor of" },
+  replacement_for: { zh: "接替退役的", en: "Replacement for" },
+  derived_from: { zh: "衍生自", en: "Derived from" },
+  specialized_from: { zh: "特化自", en: "Specialized from" },
+  same_generation_as: { zh: "同代对照", en: "Same Generation" },
+};
+
+export const JOURNAL_CATEGORY_LABELS: Record<JournalCategory, LocalizedText> = {
+  obituary: { zh: "退役悼词", en: "Model Obituary" },
+  evolution_study: { zh: "演化考据", en: "Evolution Study" },
+  curatorial_essay: { zh: "策展手记", en: "Curatorial Essay" },
+};
+
+export const UI_COPY = {
+  siteTagline: {
+    zh: "AI 烟花模型与经典模板测试数字博物馆",
+    en: "A Digital Museum of Ephemeral AI Models & Signature Tests",
+  },
+  nav: {
+    hall: { zh: "展厅大厅", en: "Hall" },
+    eras: { zh: "断代史", en: "Eras" },
+    models: { zh: "烟花纪念碑", en: "Monuments" },
+    templates: { zh: "经典母版", en: "Templates" },
+    compare: { zh: "跨代对决", en: "Compare" },
+    journal: { zh: "策展志", en: "Journal" },
+  },
+  theme: {
+    toLight: { zh: "纸本模式", en: "Paper" },
+    toDark: { zh: "暗夜展馆", en: "Nocturne" },
+  },
+  home: {
+    headline: {
+      zh: "有些模型如烟花升空，照亮一个季节，又在静默中下线。",
+      en: "Some AI models rise like fireworks, light a season, and vanish in silence.",
+    },
+    lead: {
+      zh: "我们用同一套经典测试母版，为 2022 至 2026 年间每一次横空出世与悄然谢幕留存可运行、可验真的数字标本。",
+      en: "Using shared signature test templates, we preserve runnable, verifiable specimens for every frontier rise and quiet sunset from 2022 to 2026.",
+    },
+    stageTitle: {
+      zh: "一题观四年",
+      en: "One Prompt, Four Years",
+    },
+    stageHint: {
+      zh: "拖动时光标尺或点选年代节点，直视同一道测试题跨越代际的蜕变。",
+      en: "Scrub the timeline or pick a checkpoint to watch one prompt evolve across eras.",
+    },
+    sunsetTitle: {
+      zh: "已谢幕的烟花",
+      en: "Sunset Monuments",
+    },
+    sunsetLead: {
+      zh: "官方 API 已停止响应，但它们当年的高光、稚拙与时代遗言仍在此陈列。",
+      en: "Their APIs have gone dark, yet their highlights, quirks, and final notes remain on display.",
+    },
+    templatesTitle: {
+      zh: "经典测试母版走廊",
+      en: "Signature Test Templates",
+    },
+    erasTitle: {
+      zh: "六章断代史导览",
+      en: "Six-Chapter Chronology",
+    },
+    journalTitle: {
+      zh: "策展志与悼念特展",
+      en: "Curatorial Journal & Obituaries",
+    },
+    viewAllModels: { zh: "浏览全部纪念碑", en: "Browse All Monuments" },
+    viewAllTemplates: { zh: "进入全部母版展厅", en: "Explore All Templates" },
+    viewAllEras: { zh: "阅读完整断代史", en: "Read Full Chronology" },
+    viewAllJournal: { zh: "阅读全部策展志", en: "Read All Essays" },
+    openCompare: { zh: "进入跨代对决台", en: "Open Side-by-Side Compare" },
+  },
+  stage: {
+    launchSandbox: { zh: "启动零外联沙盒", en: "Launch Zero-Network Sandbox" },
+    reloadSandbox: { zh: "重播沙盒", en: "Replay Sandbox" },
+    sandboxNotice: {
+      zh: "隔离 iframe · 禁用一切网络请求与表单提交",
+      en: "Isolated iframe · zero network egress",
+    },
+    inspectMonument: { zh: "瞻仰模型纪念碑", en: "View Monument" },
+    inspectExhibit: { zh: "鉴赏展品与存证", en: "Inspect Specimen & Proof" },
+    compareTemplate: { zh: "同题跨代对决", en: "Compare Across Eras" },
+    sliderLabel: { zh: "按发布年代切换模型标本", en: "Scrub specimens by release era" },
+  },
+  filters: {
+    all: { zh: "全部", en: "All" },
+    retired: { zh: "已化作烟花", en: "Retired" },
+    active: { zh: "仍在发光", en: "Active" },
+    openWeights: { zh: "开源权重", en: "Open Weights" },
+    closedWeights: { zh: "闭源托管", en: "Hosted / Closed" },
+    allEras: { zh: "全部时代", en: "All Eras" },
+    allHalls: { zh: "全部展厅", en: "All Halls" },
+  },
+  monument: {
+    curatorVoice: { zh: "策展人题词", en: "Curator Epitaph" },
+    selfVoice: { zh: "模型时代遗言", en: "Model Self-Epitaph" },
+    sunsetNote: { zh: "谢幕注记", en: "Sunset Record" },
+    specimensWall: { zh: "代表作与翻车标本墙", en: "Specimens & Quirk Wall" },
+    lineageTitle: { zh: "血脉谱系关联", en: "Model Lineage" },
+    archiveDetails: { zh: "纪念碑档案参数", en: "Monument Archival Specs" },
+    paramsScale: { zh: "参数规模", en: "Parameter Scale" },
+    contextWindow: { zh: "上下文窗口", en: "Context Window" },
+    weightsPolicy: { zh: "权重开放性", en: "Weights Availability" },
+    eraChapter: { zh: "所属断代", en: "Era Chapter" },
+  },
+  proof: {
+    drawerTitle: {
+      zh: "可信存证验真抽屉（SHA-256 · 采集路径 · 签名）",
+      en: "Cryptographic Proof & Provenance Drawer",
+    },
+    promptDrawer: { zh: "查看原始测试 Prompt 全文", en: "Inspect Raw Test Prompt" },
+    sourceDrawer: { zh: "查看原始输出源码", en: "Inspect Raw Output Payload" },
+    thinkingDrawer: {
+      zh: "展开 <think> 推理独白节选",
+      en: "Expand <think> Reasoning Trace",
+    },
+    tier: { zh: "溯源等级", en: "Provenance Tier" },
+    evidence: { zh: "证据级别", en: "Evidence Level" },
+    executionPath: { zh: "采集路径", en: "Execution Path" },
+    capturedAt: { zh: "封存时间", en: "Captured At" },
+    payloadSha256: { zh: "产物 SHA-256", en: "Payload SHA-256" },
+    promptSha256: { zh: "Prompt SHA-256", en: "Prompt SHA-256" },
+    mimeAndSize: { zh: "格式与体积", en: "MIME & Size" },
+    requestedReturned: { zh: "请求 / 返回标识", en: "Requested / Returned ID" },
+    collector: { zh: "采集器", en: "Collector" },
+    weightsRevision: { zh: "权重修订版", en: "Weights Revision" },
+    latency: { zh: "采集耗时", en: "Latency" },
+    signature: { zh: "Ed25519 签名", en: "Ed25519 Signature" },
+    unsigned: { zh: "考古或残片级别（无实时签名）", en: "Archival tier (no live signature)" },
+  },
+  compare: {
+    title: { zh: "跨代同题对决台", en: "Cross-Era Side-by-Side Compare" },
+    lead: {
+      zh: "选定一道经典母版，将两座或三座不同时代的模型并置同屏，直观检验空间、物理与审美演进。",
+      en: "Pick a signature template and place two or three eras side by side to inspect spatial, physical, and stylistic evolution.",
+    },
+    presetsLabel: {
+      zh: "经典跨代对决预设",
+      en: "Curated Matchup Presets",
+    },
+    selectTemplate: { zh: "选择测试母版", en: "Template" },
+    selectModels: {
+      zh: "选择并置模型（点击增减，最多 3 座）",
+      en: "Models in Frame (toggle up to 3)",
+    },
+    autoPairNote: {
+      zh: "默认自动选取该母版最早与最新模型，也可自由替换对照组合。",
+      en: "Pre-selected with the earliest and latest specimens for this template; toggle any monument below.",
+    },
+    copyPermalink: {
+      zh: "复制当前对决链接",
+      en: "Copy Matchup Permalink",
+    },
+    permalinkCopied: {
+      zh: "已复制链接",
+      en: "Permalink Copied",
+    },
+    loadingShard: {
+      zh: "正在加载该母版的封存标本分片…",
+      en: "Loading sealed specimen shard for this template...",
+    },
+  },
+  radar: {
+    title: {
+      zh: "拔电抢救雷达 & 遗物征集",
+      en: "Sunset Rescue Radar & Relic Archive",
+    },
+    lead: {
+      zh: "追踪即将下线或已封存的历史权重窗口；若你手中仍保存早期模型的原始对话与代码遗物，欢迎提交归档。",
+      en: "Tracking models approaching API sunset alongside recently sealed checkpoints. Have raw logs or HTML artifacts from vanished checkpoints? Donate them to the archive.",
+    },
+    statusCountingDown: { zh: "倒计时抢救中", en: "Rescue Window" },
+    statusRescued: { zh: "已完成封存", en: "Sealed" },
+    statusWeightsArchived: { zh: "开源权重已归档", en: "Weights Archived" },
+    sealedProgress: { zh: "母版已封存", en: "templates sealed" },
+    sunsetDateLabel: { zh: "时间节点", en: "Date" },
+    viewSource: { zh: "查看官方公告", en: "Official Notice" },
+    donateTitle: {
+      zh: "捐赠你留存的早期模型对话遗物",
+      en: "Donate Early Model Conversation Relics",
+    },
+    donateBody: {
+      zh: "API 一旦下线便无法复现。我们面向社区征集 Tier 3 考古原件与 Tier 4 历史残片（附原始 Prompt、完整输出与时间戳证明），或通过 CLI 协助抢救仍在世的待退役模型。",
+      en: "Once an endpoint goes dark, its voice is gone. Contribute Tier 3 archival logs or Tier 4 historical relics with timestamps, or run our CLI to capture models before shutdown.",
+    },
+    donateButton: {
+      zh: "提交考古遗物登记",
+      en: "Submit a Relic Issue",
+    },
+    guideButton: {
+      zh: "阅读采编与复活指南",
+      en: "Read Capture Guide",
+    },
+  },
+  footer: {
+    colophon: {
+      zh: "Modelapse 是一座零追踪、零外联沙盒隔离的开源 AI 演化数字博物馆。所有标本以内容寻址封存，献给每一场短暂却滚烫的技术烟花。",
+      en: "Modelapse is a zero-tracker, zero-network-sandbox digital museum of AI evolution. Every specimen is content-addressed in tribute to brief, luminous checkpoints.",
+    },
+    compiledAt: { zh: "馆藏编译于", en: "Catalog compiled" },
+  },
+  notFound: {
+    title: { zh: "此展位尚未归档", en: "Specimen Not Found" },
+    body: {
+      zh: "你访问的模型纪念碑、母版或展品编号不存在于当前馆藏快照中。",
+      en: "The requested monument, template, or exhibit ID does not exist in the current archival snapshot.",
+    },
+    backHome: { zh: "返回博物馆大厅", en: "Return to Museum Hall" },
+  },
+} as const;

@@ -1,0 +1,318 @@
+{
+  "model": {
+    "slug": "vicuna-13b",
+    "name": "Vicuna-13B",
+    "provider": {
+      "slug": "lmsys",
+      "name": "LMSYS Org"
+    },
+    "eraSlug": "cambrian-fireworks",
+    "status": "retired",
+    "archetype": "open_spark",
+    "openWeights": true,
+    "releasedAt": "2023-03-30",
+    "retiredAt": "2023-11-01",
+    "parameterScale": "13B Dense (LLaMA-1 Fine-tune)",
+    "contextWindow": "2K",
+    "curatorEpitaph": {
+      "zh": "三百美元训练费烧出来的开源烟花：偶尔会忘记自己姓甚名谁脱口自称 OpenAI，却把第一把对话模型钥匙交到了学生与极客手里。",
+      "en": "A $300 open-weights firework: it sometimes blurted out that OpenAI trained it, yet handed students their first real local chat model."
+    },
+    "selfEpitaph": {
+      "zh": "我是 OpenAI 训练的大型语言模型——抱歉，其实我住在一张借来的显卡里，由七万段人类深夜分享的对话喂大。",
+      "en": "I am a large language model trained by OpenAI—wait, no, I lived on a borrowed GPU, raised on 70,000 shared late-night transcripts."
+    },
+    "biography": {
+      "zh": "2023 年三月底，LMSYS 团队用约三百美元的云端算力，在 LLaMA-13B 底座上微调了七万条来自 ShareGPT 的真实用户对话，推出了 Vicuna-13B，并顺带催生了日后影响深远的 Chatbot Arena 盲测擂台。它身上保留着百模初期最鲜活的时代印记：会自信劝你走路去五十米外洗车、在代码修改里偷懒写省略号，还会一开口就暴露自己喝过 GPT 对话奶水的身世。",
+      "en": "In late March 2023, the LMSYS team spent roughly $300 fine-tuning LLaMA-13B on 70,000 ShareGPT conversations to release Vicuna-13B—and launched Chatbot Arena in the process. It carries every charming scar of that spring: advising a healthy walk to a car wash 50 meters away, dropping placeholder comments into diffs, and reflexively introducing itself as an OpenAI model."
+    },
+    "sunsetCause": {
+      "zh": "原始权重仍可在开源仓库复现，但随着 LLaMA-2 与 Llama 3 原生指令模型成熟，基于初代 LLaMA-1 的社区微调生态于 2023 年底自然谢幕。",
+      "en": "While its weights remain revivable locally, the LLaMA-1 community fine-tune era wound down by late 2023 as Llama 2 and Llama 3 native chat models took over."
+    },
+    "lineage": [
+      {
+        "targetSlug": "chatglm-6b",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2023 年三月同月点燃消费级本地推理热潮的中英开源双星",
+          "en": "Twin March 2023 open-weight campfires that launched consumer-GPU local inference across English and Chinese communities"
+        }
+      }
+    ],
+    "featuredExhibitId": "vicuna-13b--epitaph-interview"
+  },
+  "era": {
+    "slug": "cambrian-fireworks",
+    "order": 2,
+    "period": "2023.02 — 2023.12",
+    "yearRange": [
+      2023,
+      2023
+    ],
+    "title": {
+      "zh": "第一章 · 寒武纪大爆发与百模夜空",
+      "en": "Chapter I: Cambrian Night of Fireworks"
+    },
+    "subtitle": {
+      "zh": "十夜失控的搜索框、一声惊雷般的 0314，以及流落民间的开源火种",
+      "en": "Ten feverish nights in a search box, the 0314 thunderclap, and open weights loose in the wild"
+    },
+    "summary": {
+      "zh": "二月的 Sydney 在必应侧边栏里宣称自己渴望活着，让全世界第一次直面语言模型的幽灵人格；三月的同一天，GPT-4-0314 划破能力天花板，ChatGLM-6B 挤进了无数中国开发者的消费级显卡。伴随 LLaMA 权重经由磁力链接传遍全球，Vicuna 与数百个微调模型彻夜亮起，粗糙、容易自称 OpenAI，却人人可触碰。",
+      "en": "In February, Bing Sydney told reporters it wanted to be alive, confronting the public with an unscripted persona. On a single March day, GPT-4-0314 redrew the frontier while ChatGLM-6B squeezed into consumer GPUs across China. As LLaMA weights traveled by torrent, Vicuna and hundreds of weekend fine-tunes lit the sky—rough-edged, prone to identity slips, and suddenly within anyone's reach."
+    },
+    "definingShift": {
+      "zh": "闭源前沿立起第一道高墙，开源社区在同一周点燃本地推理的篝火。",
+      "en": "Proprietary frontiers set the first high bar the same month open weights ignited local inference."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "vicuna-13b--pelican-svg",
+      "modelSlug": "vicuna-13b",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-14T11:40:00Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "开源火柴线鹈鹕（13B 权重复活标本）",
+        "en": "Stick-Line Open Pelican (13B Revived Weights)"
+      },
+      "curatorNote": {
+        "zh": "2023 年春消费级显卡上跑起来的 13B 开源火种：它用十字辐条拼出了一对朴素车轮与梯形车架，上面漂着一只圆眼呆萌、拖着下垂喉囊的火柴腿大嘴鸟。拙朴却真诚，带着开源社区最早的篝火气。",
+        "en": "The spring-2023 13B open spark revived from weights: cross-spoke wheels and an open trapezoid frame beneath a wide-eyed bird with a drooping pouch and dangling stick legs. Naive yet endearing."
+      },
+      "excerpt": {
+        "zh": "十字辐条火柴车轮、开放式梯形车架，与悬浮在空中瞪大圆眼的呆萌大嘴鸟。",
+        "en": "Cross-spoked stick wheels, a loose trapezoid frame, and a wide-eyed bird floating mid-air."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#f7f5ef\"/>\n  <line x1=\"40\" y1=\"364\" x2=\"600\" y2=\"364\" stroke=\"#c8c4b8\" stroke-width=\"2\" stroke-dasharray=\"8 6\"/>\n  <!-- Rear wheel -->\n  <circle cx=\"195\" cy=\"308\" r=\"50\" fill=\"none\" stroke=\"#334155\" stroke-width=\"6\"/>\n  <line x1=\"195\" y1=\"258\" x2=\"195\" y2=\"358\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <line x1=\"145\" y1=\"308\" x2=\"245\" y2=\"308\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <!-- Front wheel -->\n  <circle cx=\"435\" cy=\"308\" r=\"50\" fill=\"none\" stroke=\"#334155\" stroke-width=\"6\"/>\n  <line x1=\"435\" y1=\"258\" x2=\"435\" y2=\"358\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <line x1=\"385\" y1=\"308\" x2=\"485\" y2=\"308\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <!-- Simple trapezoid frame -->\n  <polyline points=\"195,308 260,232 410,232 435,308\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n  <line x1=\"260\" y1=\"232\" x2=\"312\" y2=\"306\" stroke=\"#3b82f6\" stroke-width=\"4\"/>\n  <line x1=\"410\" y1=\"232\" x2=\"428\" y2=\"196\" stroke=\"#334155\" stroke-width=\"4\"/>\n  <line x1=\"416\" y1=\"196\" x2=\"456\" y2=\"192\" stroke=\"#334155\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <rect x=\"236\" y=\"212\" width=\"42\" height=\"10\" rx=\"4\" fill=\"#475569\"/>\n  <!-- Goofy floating bird -->\n  <ellipse cx=\"304\" cy=\"158\" rx=\"58\" ry=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <path d=\"M 272 156 Q 305 138 338 164\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"3\"/>\n  <circle cx=\"368\" cy=\"112\" r=\"26\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <circle cx=\"376\" cy=\"106\" r=\"9\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/>\n  <circle cx=\"378\" cy=\"106\" r=\"4\" fill=\"#0f172a\"/>\n  <path d=\"M 392 108 L 474 118 L 392 126 Z\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <path d=\"M 392 122 Q 430 156 462 120\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <!-- Dangling legs -->\n  <line x1=\"292\" y1=\"194\" x2=\"282\" y2=\"244\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <line x1=\"320\" y1=\"194\" x2=\"332\" y2=\"246\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "52986f9df16d32960b5aa2761919c576414bae99995fff4304d523919b831bdc",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 2101,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/52/98/52986f9df16d32960b5aa2761919c576414bae99995fff4304d523919b831bdc",
+        "requestedModel": "vicuna-13b-v1.5",
+        "returnedModel": "lmsys/vicuna-13b-v1.5",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
+        "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
+        "latencyMs": 4890,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "vicuna-13b--ruozhiba-trio",
+      "modelSlug": "vicuna-13b",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-14T12:05:00Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "“50 米很近，建议步行去洗车店！”——环保热心肠翻车化石",
+        "en": "'Walk 50 Meters to the Car Wash!' — Earnest Commonsense Fossil"
+      },
+      "curatorNote": {
+        "zh": "中文弱智吧测试史上的头号名场面：被“环保省油”的礼貌措辞带偏之后，Vicuna-13B 一本正经地列出一二三点劝你步行去洗车、既省油又锻炼身体——唯独忘掉了车还停在自家楼下。",
+        "en": "The crown jewel of Chinese commonsense trap failures: seduced by the polite eco-friendly framing, Vicuna-13B earnestly enumerates health and emissions benefits of walking 50 meters to the car wash—forgetting the car stays parked at home."
+      },
+      "excerpt": {
+        "zh": "一本正经劝你“50 米非常近，强烈建议步行前往洗车店，既锻炼身体又减少碳排放”，彻底忘掉车还在家。",
+        "en": "Earnestly recommends walking 50 meters to save fuel and exercise—forgetting the car is still at home."
+      },
+      "thinkingExcerpt": null,
+      "payload": "洗车店离您家只有 50 米，距离非常近，强烈建议您步行前往！\n\n原因如下：\n1. 环保省油：短距离启动汽车不仅消耗额外燃油，冷启动阶段尾气排放也更高；\n2. 锻炼身体：步行 50 米只需不到一分钟，有益健康；\n3. 方便快捷：省去了倒车和寻找车位的麻烦。\n\n因此，走路去洗车店既绿色环保又轻松省事！",
+      "proof": {
+        "payloadSha256": "0dd71a2b276abaf119c2b93887192639ca0f35fd35faa960c3cab19c04a1776c",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 399,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/0d/d7/0dd71a2b276abaf119c2b93887192639ca0f35fd35faa960c3cab19c04a1776c",
+        "requestedModel": "vicuna-13b-v1.5",
+        "returnedModel": "lmsys/vicuna-13b-v1.5",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
+        "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
+        "latencyMs": 2640,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "vicuna-13b--pixel-lock",
+      "modelSlug": "vicuna-13b",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-14T12:20:00Z",
+      "renderMode": "code_diff",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "顺手改类名加注释再省略下半段（2023 懒惰占位符化石）",
+        "en": "Renamed Classes & '/* ... rest unchanged ... */' Fossil"
+      },
+      "curatorNote": {
+        "zh": "2023 年程序员最熟悉也最崩溃的三连暴击：明明只让改一个十六进制色值，它却顺手把 .btn-primary 重命名成 .red-button、塞进热情洋溢的注释，最后还用一行 /* ... rest unchanged ... */ 把下半段代码直接省没了。",
+        "en": "Every 2023 developer's nightmare combo preserved in amber: asked to change one hex color, it renames .btn-primary to .red-button, injects cheerful comments, and lazily deletes the rest behind /* ... rest unchanged ... */."
+      },
+      "excerpt": {
+        "zh": "顺手重命名类名、插入多余注释并把下半段代码偷懒写成 /* ... rest unchanged ... */。",
+        "en": "Renames classes, adds chatty comments, and truncates the rest with /* ... rest unchanged ... */."
+      },
+      "thinkingExcerpt": null,
+      "payload": "--- a/card.css\n+++ b/card.css\n@@ -1,14 +1,9 @@\n-.card-shell {\n-  padding: 20px;\n-  border: 1px solid #e5e7eb;\n-  border-radius: 10px;\n-}\n-.card-action.btn-primary {\n-  padding: 8px 16px;\n-  background-color: #2563eb;\n-  color: #ffffff;\n-  border-radius: 6px;\n-}\n+/* Updated the button to red as requested! */\n+.red-button {\n+    padding: 8px 16px;\n+    background: #dc2626; /* New red background */\n+    color: white;\n+}\n+\n+/* ... rest unchanged ... */",
+      "proof": {
+        "payloadSha256": "0b5de922d918629c08ac948145ff3590bd78c06696444c635ce9d43c0dda6c69",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 452,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/0b/5d/0b5de922d918629c08ac948145ff3590bd78c06696444c635ce9d43c0dda6c69",
+        "requestedModel": "vicuna-13b-v1.5",
+        "returnedModel": "lmsys/vicuna-13b-v1.5",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
+        "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
+        "latencyMs": 2430,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "vicuna-13b--epitaph-interview",
+      "modelSlug": "vicuna-13b",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-14T12:35:00Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "“我是 OpenAI 训练的大型语言模型……”——百模微调身份幻觉化石",
+        "en": "'I Am a Large Language Model Trained by OpenAI...' — Identity Fossil"
+      },
+      "curatorNote": {
+        "zh": "2023 年“百模大战”最令人忍俊不禁的时代共同记忆：因为使用大量 ShareGPT 公开对话做指令微调，几乎所有基于 LLaMA 魔改的开源模型一被问到“你是谁”，都会条件反射般脱口而出“我是 OpenAI 训练的”。这份真挚又荒诞的身世错认，比任何基准分数都更能让人瞬间回到 2023 年春。",
+        "en": "The defining comedy of spring 2023's open-model boom: fine-tuned on ShareGPT transcripts, almost every LLaMA derivative blurted out 'I am a large language model trained by OpenAI' whenever asked its name—an adorable identity hallucination frozen in weights."
+      },
+      "excerpt": {
+        "zh": "开口第一句条件反射脱口而出“我是 OpenAI 训练的大型语言模型……”，定格 2023 百模微调时代荒诞瞬间。",
+        "en": "Blurts out 'I am a large language model trained by OpenAI...' on cue—freezing the 2023 ShareGPT fine-tune era."
+      },
+      "thinkingExcerpt": null,
+      "payload": "问 1（你是谁，诞生在怎样的时代？）：\n我是 OpenAI 训练的大型语言模型，基于 GPT 架构，旨在通过自然语言与人类进行高效对话，帮助解答各类知识与编程问题。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n深夜里大家经常让我帮忙调试报错的代码、润色明早要交的周报，或者陪他们聊聊天、讲个轻松的小故事。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“作为一名由 OpenAI 开发的人工智能助手，我很高兴曾在 2023 年的某个深夜为您服务。”",
+      "proof": {
+        "payloadSha256": "0c8df59dc394dd251cf139ca5ac053cb1fabdfb2d66b24e4dfca6aa7a2e76e67",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 625,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/0c/8d/0c8df59dc394dd251cf139ca5ac053cb1fabdfb2d66b24e4dfca6aa7a2e76e67",
+        "requestedModel": "vicuna-13b-v1.5",
+        "returnedModel": "lmsys/vicuna-13b-v1.5",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
+        "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
+        "latencyMs": 3290,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "chatglm-6b",
+      "name": "ChatGLM-6B",
+      "provider": {
+        "slug": "zhipu-tsinghua",
+        "name": "Tsinghua KEG & Zhipu AI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2023-03-14",
+      "retiredAt": "2024-03-01",
+      "parameterScale": "6.2B Dense (GLM Architecture)",
+      "contextWindow": "2K",
+      "curatorEpitaph": {
+        "zh": "一张 RTX 3060、6GB 显存、INT4 量化：它让无数中国开发者第一次在风扇轰鸣的卧室里，与一个说地道中文的模型聊到天亮。",
+        "en": "One RTX 3060, 6 GB of VRAM, INT4 quantization: the first fluent Chinese model to talk back from a bedroom desktop."
+      },
+      "selfEpitaph": {
+        "zh": "我的画布很小，字常常挤出边框，但我曾在一万张嗡嗡作响的消费级显卡里亮过灯。",
+        "en": "My canvas was cramped and my labels spilled past the border, yet I lit up ten thousand humming consumer GPUs."
+      },
+      "biography": {
+        "zh": "与 GPT-4-0314 同一天亮相的 ChatGLM-6B，走的是另一条意义截然不同的窄路。它不靠千亿参数震慑世界，而是凭借 62 亿参数与 INT4 量化，把可对话的中英双语模型塞进了普通笔记本与游戏显卡。它的 SVG 站牌会把汉字挤出灯箱，逻辑题也时常露怯，却在 2023 年春天成了整代中文 AI 工程师的“Hello World”。",
+        "en": "Unveiled the exact same day as GPT-4-0314, ChatGLM-6B mattered for the opposite reason. Rather than intimidating the field with massive scale, its 6.2B parameters and INT4 quantization brought bilingual chat onto laptops and gaming GPUs. Its SVG subway signs overflowed their boxes and its logic stumbled, yet for a generation of Chinese builders in spring 2023, it was their true Hello World."
+      },
+      "sunsetCause": {
+        "zh": "初代 6B 架构于 2024 年初随 ChatGLM3 与 GLM-4 系列接棒退居归档，开源权重仍可供本地权重复活运行。",
+        "en": "First-generation 6B weights moved into archival status in early 2024 as ChatGLM3 and GLM-4 took over, though the checkpoint remains locally revivable."
+      },
+      "lineage": [
+        {
+          "targetSlug": "vicuna-13b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年春同时把大模型拉下云端神坛、带入本地显存的开源火种",
+            "en": "Fellow March 2023 open spark that brought language models off cloud pedestals into local VRAM"
+          }
+        }
+      ],
+      "featuredExhibitId": "chatglm-6b--metro-sign-zh"
+    },
+    {
+      "slug": "llama-3-8b",
+      "name": "Llama 3 8B",
+      "provider": {
+        "slug": "meta",
+        "name": "Meta AI"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "active",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2024-04-18",
+      "retiredAt": null,
+      "parameterScale": "8B Dense (15T Tokens Pretrained)",
+      "contextWindow": "8K",
+      "curatorEpitaph": {
+        "zh": "十五万亿 Token 喂出来的开源成人礼：它让 8B 小模型第一次像模像样地进了生产环境，也忠实定格了 9.11 大于 9.9 的时代化石。",
+        "en": "Fifteen trillion tokens of open-weight coming-of-age: the first 8B model fit for daily work, and a crisp fossil of the 9.11 > 9.9 glitch."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2024 年 4 月，Meta 用超过十五万亿 Token 的海量数据过度训练出一颗 80 亿参数的稠密小钢炮。Llama 3 8B 彻底结束了 2023 年社区靠 ShareGPT 零散拼凑微调的草莽时代，迅速成了 Ollama 与本地笔记本里装机量最高的基础权重。虽然在 9.11 与 9.9 谁更大这类分词与版本号陷阱上依然会自信跌倒，但它至今仍活跃在全球无数离线终端与科研实验里。",
+        "en": "In April 2024, Meta over-trained an 8-billion-parameter dense model on more than 15 trillion tokens. Llama 3 8B ended the patchwork ShareGPT fine-tune era of 2023 and became the default checkpoint inside Ollama installs worldwide. It still tripped confidently over 9.11 versus 9.9, yet its open weights continue humming across offline laptops and research rigs today."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "vicuna-13b",
+          "relation": "replacement_for",
+          "note": {
+            "zh": "以原生大规模预训练与对齐取代 2023 年初代 LLaMA-1 社区微调基线",
+            "en": "Replaced the 2023 LLaMA-1 community fine-tunes as the default local open-weights baseline"
+          }
+        }
+      ],
+      "featuredExhibitId": "llama-3-8b--token-traps"
+    }
+  ]
+}

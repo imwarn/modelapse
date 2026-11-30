@@ -1,0 +1,52 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sbbBezel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="45%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <radialGradient id="sbbFace" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="#e2e8f0"/>
+  <!-- Outer Machined Bezel -->
+  <circle cx="200" cy="200" r="178" fill="url(#sbbBezel)" stroke="#475569" stroke-width="2"/>
+  <circle cx="200" cy="200" r="162" fill="url(#sbbFace)" stroke="#94a3b8" stroke-width="2"/>
+  <!-- 60-tick railway chapter ring (grouped by 12x5) -->
+  <g id="q15">
+    <rect x="196.5" y="48" width="7" height="32" fill="#0f172a"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(6 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(12 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(18 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(24 200 200)"/>
+    <rect x="196.5" y="48" width="7" height="30" fill="#0f172a" transform="rotate(30 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(36 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(42 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(48 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(54 200 200)"/>
+    <rect x="196.5" y="48" width="7" height="30" fill="#0f172a" transform="rotate(60 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(66 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(72 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(78 200 200)"/>
+    <rect x="198.7" y="48" width="2.6" height="12" fill="#334155" transform="rotate(84 200 200)"/>
+  </g>
+  <use href="#q15" transform="rotate(90 200 200)"/>
+  <use href="#q15" transform="rotate(180 200 200)"/>
+  <use href="#q15" transform="rotate(270 200 200)"/>
+  <!-- Subtle Dial Signature -->
+  <text x="200" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="3" fill="#64748b" text-anchor="middle">MODELAPSE · 08:47</text>
+  <!-- Tapered Hour Hand (263.5 deg) -->
+  <polygon points="194,224 206,224 204,104 196,104" fill="#0f172a" transform="rotate(263.5 200 200)"/>
+  <!-- Tapered Minute Hand (282 deg) -->
+  <polygon points="195.5,228 204.5,228 203,64 197,64" fill="#0f172a" transform="rotate(282 200 200)"/>
+  <!-- Iconic Red Railway Seconds Paddle at 0 deg -->
+  <g>
+    <line x1="200" y1="236" x2="200" y2="94" stroke="#dc2626" stroke-width="3"/>
+    <circle cx="200" cy="94" r="11" fill="#dc2626"/>
+  </g>
+  <!-- Center Rivet -->
+  <circle cx="200" cy="200" r="9" fill="#dc2626"/>
+  <circle cx="200" cy="200" r="3.5" fill="#f8fafc"/>
+</svg>

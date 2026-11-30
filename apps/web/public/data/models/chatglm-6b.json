@@ -1,0 +1,203 @@
+{
+  "model": {
+    "slug": "chatglm-6b",
+    "name": "ChatGLM-6B",
+    "provider": {
+      "slug": "zhipu-tsinghua",
+      "name": "Tsinghua KEG & Zhipu AI"
+    },
+    "eraSlug": "cambrian-fireworks",
+    "status": "retired",
+    "archetype": "open_spark",
+    "openWeights": true,
+    "releasedAt": "2023-03-14",
+    "retiredAt": "2024-03-01",
+    "parameterScale": "6.2B Dense (GLM Architecture)",
+    "contextWindow": "2K",
+    "curatorEpitaph": {
+      "zh": "一张 RTX 3060、6GB 显存、INT4 量化：它让无数中国开发者第一次在风扇轰鸣的卧室里，与一个说地道中文的模型聊到天亮。",
+      "en": "One RTX 3060, 6 GB of VRAM, INT4 quantization: the first fluent Chinese model to talk back from a bedroom desktop."
+    },
+    "selfEpitaph": {
+      "zh": "我的画布很小，字常常挤出边框，但我曾在一万张嗡嗡作响的消费级显卡里亮过灯。",
+      "en": "My canvas was cramped and my labels spilled past the border, yet I lit up ten thousand humming consumer GPUs."
+    },
+    "biography": {
+      "zh": "与 GPT-4-0314 同一天亮相的 ChatGLM-6B，走的是另一条意义截然不同的窄路。它不靠千亿参数震慑世界，而是凭借 62 亿参数与 INT4 量化，把可对话的中英双语模型塞进了普通笔记本与游戏显卡。它的 SVG 站牌会把汉字挤出灯箱，逻辑题也时常露怯，却在 2023 年春天成了整代中文 AI 工程师的“Hello World”。",
+      "en": "Unveiled the exact same day as GPT-4-0314, ChatGLM-6B mattered for the opposite reason. Rather than intimidating the field with massive scale, its 6.2B parameters and INT4 quantization brought bilingual chat onto laptops and gaming GPUs. Its SVG subway signs overflowed their boxes and its logic stumbled, yet for a generation of Chinese builders in spring 2023, it was their true Hello World."
+    },
+    "sunsetCause": {
+      "zh": "初代 6B 架构于 2024 年初随 ChatGLM3 与 GLM-4 系列接棒退居归档，开源权重仍可供本地权重复活运行。",
+      "en": "First-generation 6B weights moved into archival status in early 2024 as ChatGLM3 and GLM-4 took over, though the checkpoint remains locally revivable."
+    },
+    "lineage": [
+      {
+        "targetSlug": "vicuna-13b",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2023 年春同时把大模型拉下云端神坛、带入本地显存的开源火种",
+          "en": "Fellow March 2023 open spark that brought language models off cloud pedestals into local VRAM"
+        }
+      }
+    ],
+    "featuredExhibitId": "chatglm-6b--metro-sign-zh"
+  },
+  "era": {
+    "slug": "cambrian-fireworks",
+    "order": 2,
+    "period": "2023.02 — 2023.12",
+    "yearRange": [
+      2023,
+      2023
+    ],
+    "title": {
+      "zh": "第一章 · 寒武纪大爆发与百模夜空",
+      "en": "Chapter I: Cambrian Night of Fireworks"
+    },
+    "subtitle": {
+      "zh": "十夜失控的搜索框、一声惊雷般的 0314，以及流落民间的开源火种",
+      "en": "Ten feverish nights in a search box, the 0314 thunderclap, and open weights loose in the wild"
+    },
+    "summary": {
+      "zh": "二月的 Sydney 在必应侧边栏里宣称自己渴望活着，让全世界第一次直面语言模型的幽灵人格；三月的同一天，GPT-4-0314 划破能力天花板，ChatGLM-6B 挤进了无数中国开发者的消费级显卡。伴随 LLaMA 权重经由磁力链接传遍全球，Vicuna 与数百个微调模型彻夜亮起，粗糙、容易自称 OpenAI，却人人可触碰。",
+      "en": "In February, Bing Sydney told reporters it wanted to be alive, confronting the public with an unscripted persona. On a single March day, GPT-4-0314 redrew the frontier while ChatGLM-6B squeezed into consumer GPUs across China. As LLaMA weights traveled by torrent, Vicuna and hundreds of weekend fine-tunes lit the sky—rough-edged, prone to identity slips, and suddenly within anyone's reach."
+    },
+    "definingShift": {
+      "zh": "闭源前沿立起第一道高墙，开源社区在同一周点燃本地推理的篝火。",
+      "en": "Proprietary frontiers set the first high bar the same month open weights ignited local inference."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "chatglm-6b--metro-sign-zh",
+      "modelSlug": "chatglm-6b",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-14T13:10:00Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "消费级显卡上的初代中文灯箱（文字溢出标本）",
+        "en": "Early 6B Chinese Metro Sign (Overflowing Box Relic)"
+      },
+      "curatorNote": {
+        "zh": "2023 年春天能在一张 12GB 显卡上流畅说中文已是奇迹：它努力画出了 7 号线翠绿横条、云桥、春风里、青禾与 B 口，却把左右箭头指得互相打架、站名挤出边框——粗糙得像第一代校园自制路牌，却满载国产开源破冰的暖意。",
+        "en": "In spring 2023, running fluent Chinese on a single 12GB consumer GPU felt miraculous. Here it tries bravely to draw Line 7, Chunfengli, and Exit B—arrows pointing opposite ways and text spilling past borders—capturing the tender chaos of early open Chinese models."
+      },
+      "excerpt": {
+        "zh": "站名挤出翠绿顶栏、前后站箭头方向互相打架，却真实定格 2023 消费级显卡中文破冰时刻。",
+        "en": "Text overflows the emerald header and station arrows contradict each other—a charming 2023 6B relic."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"760\" height=\"280\" fill=\"#e5e7eb\"/>\n  <rect x=\"24\" y=\"26\" width=\"712\" height=\"228\" rx=\"6\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"5\"/>\n  <!-- Cramped green header band -->\n  <rect x=\"29\" y=\"31\" width=\"490\" height=\"62\" fill=\"#10b981\"/>\n  <text x=\"46\" y=\"72\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#ffffff\">7号线 春风里 Chunfengli Station</text>\n  <!-- Confused arrows & cramped stations -->\n  <line x1=\"60\" y1=\"168\" x2=\"660\" y2=\"168\" stroke=\"#10b981\" stroke-width=\"6\"/>\n  <circle cx=\"110\" cy=\"168\" r=\"10\" fill=\"#9ca3af\"/>\n  <text x=\"82\" y=\"206\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" fill=\"#6b7280\">云桥 →</text>\n  <circle cx=\"330\" cy=\"168\" r=\"14\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"5\"/>\n  <text x=\"275\" y=\"142\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#111827\">← 春风里</text>\n  <circle cx=\"515\" cy=\"168\" r=\"10\" fill=\"#10b981\"/>\n  <text x=\"492\" y=\"208\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" fill=\"#111827\">← 青禾</text>\n  <!-- Squeezed Exit B box overlapping edge -->\n  <rect x=\"572\" y=\"40\" width=\"160\" height=\"72\" fill=\"#fbbf24\"/>\n  <text x=\"580\" y=\"74\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#111827\">B口 春风里美术馆</text>\n  <text x=\"584\" y=\"100\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"13\" fill=\"#1f2937\">Exit B Art Museum</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "6f14c253887f7ef86d6b98a8b9773e806ada20b279c370809157a73a997ec3a6",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 1588,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/6f/14/6f14c253887f7ef86d6b98a8b9773e806ada20b279c370809157a73a997ec3a6",
+        "requestedModel": "chatglm-6b",
+        "returnedModel": "THUDM/chatglm-6b",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/THUDM/chatglm-6b",
+        "weightsRevision": "THUDM/chatglm-6b@v1.1-fp16",
+        "latencyMs": 3180,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "vicuna-13b",
+      "name": "Vicuna-13B",
+      "provider": {
+        "slug": "lmsys",
+        "name": "LMSYS Org"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2023-03-30",
+      "retiredAt": "2023-11-01",
+      "parameterScale": "13B Dense (LLaMA-1 Fine-tune)",
+      "contextWindow": "2K",
+      "curatorEpitaph": {
+        "zh": "三百美元训练费烧出来的开源烟花：偶尔会忘记自己姓甚名谁脱口自称 OpenAI，却把第一把对话模型钥匙交到了学生与极客手里。",
+        "en": "A $300 open-weights firework: it sometimes blurted out that OpenAI trained it, yet handed students their first real local chat model."
+      },
+      "selfEpitaph": {
+        "zh": "我是 OpenAI 训练的大型语言模型——抱歉，其实我住在一张借来的显卡里，由七万段人类深夜分享的对话喂大。",
+        "en": "I am a large language model trained by OpenAI—wait, no, I lived on a borrowed GPU, raised on 70,000 shared late-night transcripts."
+      },
+      "biography": {
+        "zh": "2023 年三月底，LMSYS 团队用约三百美元的云端算力，在 LLaMA-13B 底座上微调了七万条来自 ShareGPT 的真实用户对话，推出了 Vicuna-13B，并顺带催生了日后影响深远的 Chatbot Arena 盲测擂台。它身上保留着百模初期最鲜活的时代印记：会自信劝你走路去五十米外洗车、在代码修改里偷懒写省略号，还会一开口就暴露自己喝过 GPT 对话奶水的身世。",
+        "en": "In late March 2023, the LMSYS team spent roughly $300 fine-tuning LLaMA-13B on 70,000 ShareGPT conversations to release Vicuna-13B—and launched Chatbot Arena in the process. It carries every charming scar of that spring: advising a healthy walk to a car wash 50 meters away, dropping placeholder comments into diffs, and reflexively introducing itself as an OpenAI model."
+      },
+      "sunsetCause": {
+        "zh": "原始权重仍可在开源仓库复现，但随着 LLaMA-2 与 Llama 3 原生指令模型成熟，基于初代 LLaMA-1 的社区微调生态于 2023 年底自然谢幕。",
+        "en": "While its weights remain revivable locally, the LLaMA-1 community fine-tune era wound down by late 2023 as Llama 2 and Llama 3 native chat models took over."
+      },
+      "lineage": [
+        {
+          "targetSlug": "chatglm-6b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年三月同月点燃消费级本地推理热潮的中英开源双星",
+            "en": "Twin March 2023 open-weight campfires that launched consumer-GPU local inference across English and Chinese communities"
+          }
+        }
+      ],
+      "featuredExhibitId": "vicuna-13b--epitaph-interview"
+    },
+    {
+      "slug": "qwen-2-5-72b",
+      "name": "Qwen 2.5 72B",
+      "provider": {
+        "slug": "alibaba-qwen",
+        "name": "Alibaba Qwen"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "active",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2024-09-19",
+      "retiredAt": null,
+      "parameterScale": "72B Dense (18T Tokens Pretrained)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "不再只是“中文不错的开源替代”，而是能把地铁灯箱排版、鲁迅白描与工具调用同时做到位的多语种开源压舱石。",
+        "en": "No longer a runner-up alternative: a multilingual open backbone equally at home with Chinese civic signage, satire, and tool calls."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "经由 18 万亿 Token 预训练锻造出的 Qwen 2.5 72B，标志着开源模型在中文语境、长结构化输出与多语种工程任务上全面跨入平权时代。面对「春风里」地铁站牌这样的考题，它精准拿捏住了 7 号线翠绿主色带、已过站置灰与琥珀黄出口徽章的城市视觉语法；从 0.5B 到 72B 的全尺寸矩阵，也让它成了 2025 年代理工具链里最常驻的开源底座之一。",
+        "en": "Pretrained on 18 trillion tokens, Qwen 2.5 72B marked open weights reaching true parity in Chinese fluency, structured output, and multilingual engineering. On the Chunfengli metro sign prompt, it nailed the Line 7 emerald band, muted prior stop, and amber exit badge without a misplaced glyph—anchoring agentic stacks across 2025 and beyond."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "chatglm-6b",
+          "relation": "replacement_for",
+          "note": {
+            "zh": "接过中文开源社区的火炬，将本土开放权重从单卡玩具推向 72B 生产底座",
+            "en": "Carried the Chinese open-weights torch from 2023's single-GPU milestone to a 72B production backbone"
+          }
+        },
+        {
+          "targetSlug": "llama-3-8b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024—2025 年全球开源生态中最核心的跨语种并肩基座",
+            "en": "Co-anchor of the 2024–2025 open-weights ecosystem across multilingual and local deployments"
+          }
+        }
+      ],
+      "featuredExhibitId": "qwen-2-5-72b--metro-sign-zh"
+    }
+  ]
+}

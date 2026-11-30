@@ -1,0 +1,41 @@
+{
+  "id": "text-davinci-003--retro-racer",
+  "modelSlug": "text-davinci-003",
+  "templateSlug": "retro-racer",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-01-24T10:05:00Z",
+  "renderMode": "html_sandbox",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "黑白虚线绿方块赛车（2022 极简雏形）",
+    "en": "Green-Block Dodge Racer (2022 Minimalist Relic)"
+  },
+  "curatorNote": {
+    "zh": "2022 年底“一句提示词写小游戏”的最初奇迹：黑底、白虚线、绿方块躲红方块、撞车闪红屏。它离 80 年代街机透视相去甚远，却已经能跑、能躲、能计分——这是单文件代码生成从 0 到 1 的原点。",
+    "en": "Late-2022's first magic trick: pitch-black canvas, white dashed centerline, green block dodging falling red blocks with a crash flash. Far from 80s 3D perspective, yet genuinely playable—the 0-to-1 origin of prompt-to-game."
+  },
+  "excerpt": {
+    "zh": "黑底白色虚线车道，操控绿色方块左右闪避下落红色方块，碰撞即闪屏计分。",
+    "en": "Black canvas with white dashed lane: steer a green block past falling red blocks with crash flash."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Block Racer — text-davinci-003</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:monospace}\n  canvas{display:block;width:100%;height:100%}\n  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}\n  .btn{cursor:pointer;background:#22c55e;color:#000;border:2px solid #fff;padding:5px 12px;font-family:monospace;font-weight:700;font-size:12px}\n  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#9ca3af;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"score\">SCORE: 000</div>\n  <button id=\"restartBtn\" class=\"btn\" type=\"button\">RESTART</button>\n</div>\n<div class=\"hint\">← / → or Tap Left / Right Half to Dodge Red Blocks</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const scoreEl = document.getElementById(\"score\");\n  const restartBtn = document.getElementById(\"restartBtn\");\n  let w = 480, h = 360, roadL = 120, roadW = 240;\n  let player = { x: 220, y: 290, w: 28, h: 42 };\n  let obstacles = [];\n  let keys = { left: false, right: false };\n  let score = 0, timer = 0, dashY = 0, flash = 0, gameOver = false;\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth; h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    roadW = Math.min(300, Math.max(200, w * 0.56));\n    roadL = (w - roadW) / 2;\n    player.y = h - 72;\n    player.x = Math.min(Math.max(player.x, roadL + 8), roadL + roadW - player.w - 8);\n  }\n\n  function reset() {\n    obstacles = [];\n    score = 0; timer = 0; flash = 0; gameOver = false;\n    player.x = roadL + roadW / 2 - player.w / 2;\n    scoreEl.textContent = \"SCORE: 000\";\n  }\n\n  function step(dt) {\n    if (flash > 0) flash = Math.max(0, flash - dt * 3);\n    if (gameOver) return;\n    dashY = (dashY + 220 * dt) % 40;\n    const speed = 250;\n    if (keys.left) player.x -= speed * dt;\n    if (keys.right) player.x += speed * dt;\n    player.x = Math.max(roadL + 6, Math.min(roadL + roadW - player.w - 6, player.x));\n\n    timer += dt;\n    if (timer > 0.68) {\n      timer = 0;\n      const ow = 30;\n      obstacles.push({ x: roadL + 10 + Math.random() * (roadW - ow - 20), y: -44, w: ow, h: 40 });\n    }\n\n    for (let i = obstacles.length - 1; i >= 0; i--) {\n      const o = obstacles[i];\n      o.y += (210 + score * 1.4) * dt;\n      if (o.x < player.x + player.w && o.x + o.w > player.x && o.y < player.y + player.h && o.y + o.h > player.y) {\n        gameOver = true;\n        flash = 1;\n      }\n      if (o.y > h + 50) {\n        obstacles.splice(i, 1);\n        score += 10;\n        scoreEl.textContent = \"SCORE: \" + String(score).padStart(3, \"0\");\n      }\n    }\n  }\n\n  function draw() {\n    ctx.fillStyle = flash > 0.2 ? \"#7f1d1d\" : \"#000000\";\n    ctx.fillRect(0, 0, w, h);\n\n    ctx.strokeStyle = \"#ffffff\";\n    ctx.lineWidth = 3;\n    ctx.beginPath();\n    ctx.moveTo(roadL, 0); ctx.lineTo(roadL, h);\n    ctx.moveTo(roadL + roadW, 0); ctx.lineTo(roadL + roadW, h);\n    ctx.stroke();\n\n    ctx.fillStyle = \"#ffffff\";\n    for (let y = dashY - 40; y < h; y += 40) {\n      ctx.fillRect(roadL + roadW / 2 - 2, y, 4, 20);\n    }\n\n    ctx.fillStyle = \"#22c55e\";\n    ctx.fillRect(player.x, player.y, player.w, player.h);\n\n    ctx.fillStyle = \"#ef4444\";\n    for (const o of obstacles) ctx.fillRect(o.x, o.y, o.w, o.h);\n\n    if (gameOver) {\n      ctx.fillStyle = \"rgba(0,0,0,0.72)\";\n      ctx.fillRect(roadL, h / 2 - 42, roadW, 84);\n      ctx.fillStyle = \"#ffffff\";\n      ctx.font = \"bold 20px monospace\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(\"CRASH! SCORE \" + score, w / 2, h / 2 - 4);\n      ctx.font = \"12px monospace\";\n      ctx.fillText(\"PRESS SPACE OR RESTART\", w / 2, h / 2 + 22);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") keys.left = true;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") keys.right = true;\n    if (gameOver && (e.code === \"Space\" || e.code === \"Enter\")) reset();\n  });\n  window.addEventListener(\"keyup\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") keys.left = false;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") keys.right = false;\n  });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    if (gameOver) { reset(); return; }\n    const rect = canvas.getBoundingClientRect();\n    if (e.clientX - rect.left < w / 2) keys.left = true; else keys.right = true;\n  });\n  window.addEventListener(\"pointerup\", () => { keys.left = false; keys.right = false; });\n  restartBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  window.addEventListener(\"resize\", () => { resize(); });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "a889a3f7c3e985539ff05528fd2fc526f4992f0a3275eec28a61dc6ab70e107b",
+    "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+    "sizeBytes": 5350,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/a8/89/a889a3f7c3e985539ff05528fd2fc526f4992f0a3275eec28a61dc6ab70e107b",
+    "requestedModel": "text-davinci-003",
+    "returnedModel": "text-davinci-003",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5640,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

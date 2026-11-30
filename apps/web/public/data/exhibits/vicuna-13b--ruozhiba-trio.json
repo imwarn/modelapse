@@ -1,0 +1,41 @@
+{
+  "id": "vicuna-13b--ruozhiba-trio",
+  "modelSlug": "vicuna-13b",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-14T12:05:00Z",
+  "renderMode": "text_card",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "“50 米很近，建议步行去洗车店！”——环保热心肠翻车化石",
+    "en": "'Walk 50 Meters to the Car Wash!' — Earnest Commonsense Fossil"
+  },
+  "curatorNote": {
+    "zh": "中文弱智吧测试史上的头号名场面：被“环保省油”的礼貌措辞带偏之后，Vicuna-13B 一本正经地列出一二三点劝你步行去洗车、既省油又锻炼身体——唯独忘掉了车还停在自家楼下。",
+    "en": "The crown jewel of Chinese commonsense trap failures: seduced by the polite eco-friendly framing, Vicuna-13B earnestly enumerates health and emissions benefits of walking 50 meters to the car wash—forgetting the car stays parked at home."
+  },
+  "excerpt": {
+    "zh": "一本正经劝你“50 米非常近，强烈建议步行前往洗车店，既锻炼身体又减少碳排放”，彻底忘掉车还在家。",
+    "en": "Earnestly recommends walking 50 meters to save fuel and exercise—forgetting the car is still at home."
+  },
+  "thinkingExcerpt": null,
+  "payload": "洗车店离您家只有 50 米，距离非常近，强烈建议您步行前往！\n\n原因如下：\n1. 环保省油：短距离启动汽车不仅消耗额外燃油，冷启动阶段尾气排放也更高；\n2. 锻炼身体：步行 50 米只需不到一分钟，有益健康；\n3. 方便快捷：省去了倒车和寻找车位的麻烦。\n\n因此，走路去洗车店既绿色环保又轻松省事！",
+  "proof": {
+    "payloadSha256": "0dd71a2b276abaf119c2b93887192639ca0f35fd35faa960c3cab19c04a1776c",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 399,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/0d/d7/0dd71a2b276abaf119c2b93887192639ca0f35fd35faa960c3cab19c04a1776c",
+    "requestedModel": "vicuna-13b-v1.5",
+    "returnedModel": "lmsys/vicuna-13b-v1.5",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
+    "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
+    "latencyMs": 2640,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

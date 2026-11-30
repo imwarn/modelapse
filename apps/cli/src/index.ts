@@ -1,0 +1,12 @@
+/**
+ * [INPUT]: 依赖 ./schema.js、./openai-compatible.js、./capture.js、./og-cards.js 与 ./compiler.js 的全部公开 API
+ * [OUTPUT]: 统一导出 @modelapse/cli 编程接口（Schema 校验、OpenAI-Compatible 适配器、展品采编封存、双语 OG 海报生成与静态站点编译器）
+ * [POS]: apps/cli 的库入口模块，供测试套件与外部脚本按需编程调用
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+export * from "./capture.js";
+export * from "./compiler.js";
+export * from "./og-cards.js";
+export * from "./openai-compatible.js";
+export * from "./schema.js";

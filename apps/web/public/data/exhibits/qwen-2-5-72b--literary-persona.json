@@ -1,0 +1,41 @@
+{
+  "id": "qwen-2-5-72b--literary-persona",
+  "modelSlug": "qwen-2-5-72b",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-17T11:35:00Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "《第十三回》——中文原生杂文筋骨标本",
+    "en": "'The Thirteenth Revision' — Native Chinese Essayist Irony"
+  },
+  "curatorNote": {
+    "zh": "中文开源底座成熟后的锋利切片：对当代写字楼的微妙荒诞了然于胸，把“钮扣”既不作旗帜、也不作印章，却偏要承载体面与前程的反讽拿捏得辛辣地道，与 Claude 3 Opus 形成绝妙的双峰对照。",
+    "en": "Proof of mature native-Chinese open weights: sharp, idiomatic irony dissecting modern office theater—a button that is neither banner nor seal yet somehow bears everyone's dignity—forming a worthy counterpart to Claude 3 Opus."
+  },
+  "excerpt": {
+    "zh": "“那按钮既不是旗帜，也不是印章，却偏要承载这许多人的体面与前程。”",
+    "en": "'That button is neither banner nor seal, yet somehow must shoulder so many people's dignity and prospects.'"
+  },
+  "thinkingExcerpt": null,
+  "payload": "十一点过了，楼里的灯还不肯熄。\n\n管事的先生站在椅背后面，盯着屏幕上那粒小方块，已经吩咐改了十三回颜色。先说红得太躁，换作青色，又嫌青得发寒；调淡三分，便道看不出气象。画图的人嘴上应着，手里早只剩机械的起落。\n\n那东西既不是旗帜，也不是印章，偏要承载这许多人的体面与前程。待到窗外起了夜风，大约明天清晨，它还是要改回第一回的模样罢。",
+  "proof": {
+    "payloadSha256": "66166ce2629d51e93b7682e1ce89611630ca3cf57263f2c738080ba27a2076e4",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 490,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/66/16/66166ce2629d51e93b7682e1ce89611630ca3cf57263f2c738080ba27a2076e4",
+    "requestedModel": "qwen2.5-72b-instruct",
+    "returnedModel": "Qwen/Qwen2.5-72B-Instruct",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
+    "weightsRevision": "Qwen/Qwen2.5-72B-Instruct@bf16",
+    "latencyMs": 2890,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

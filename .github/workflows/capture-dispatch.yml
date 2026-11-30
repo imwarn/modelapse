@@ -1,0 +1,197 @@
+name: Capture Live Exhibit
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "Provider endpoint to query"
+        type: choice
+        required: true
+        default: openai
+        options:
+          - openai
+          - deepseek
+          - anthropic
+          - openrouter
+          - qwen
+          - gemini
+      model:
+        description: "Exact provider model ID (e.g. gpt-4o-2024-05-13, deepseek-chat, gemini-2.5-pro)"
+        type: string
+        required: true
+      template_slug:
+        description: "Canonical template slug from content/templates/index.json (e.g. pelican-svg, clock-847, spinning-hexagon)"
+        type: string
+        required: true
+      exhibit_id:
+        description: "Optional exhibit ID override (defaults to <model-slug>--<template-slug>--<YYYYMMDD>)"
+        type: string
+        required: false
+        default: ""
+      provenance_tier:
+        description: "Museum provenance tier"
+        type: choice
+        required: true
+        default: tier1_direct
+        options:
+          - tier1_direct
+          - tier2_revival
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Capture ${{ inputs.provider }} / ${{ inputs.model }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build @modelapse/cli and workspace packages
+        run: npm run build:packages
+
+      - name: Capture and seal exhibit
+        id: capture
+        shell: bash
+        env:
+          INPUT_PROVIDER: ${{ inputs.provider }}
+          INPUT_MODEL: ${{ inputs.model }}
+          INPUT_TEMPLATE_SLUG: ${{ inputs.template_slug }}
+          INPUT_EXHIBIT_ID: ${{ inputs.exhibit_id }}
+          INPUT_PROVENANCE_TIER: ${{ inputs.provenance_tier }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODELAPSE_ATTESTATION_KEY_ID: ${{ secrets.MODELAPSE_ATTESTATION_KEY_ID }}
+          MODELAPSE_ATTESTATION_PRIVATE_KEY_PEM: ${{ secrets.MODELAPSE_ATTESTATION_PRIVATE_KEY_PEM }}
+        run: |
+          set -euo pipefail
+
+          case "$INPUT_PROVIDER" in
+            openai)
+              REQUIRED_SECRET="OPENAI_API_KEY"
+              EXTRA_ARGS=()
+              ;;
+            deepseek)
+              REQUIRED_SECRET="DEEPSEEK_API_KEY"
+              EXTRA_ARGS=()
+              ;;
+            anthropic)
+              REQUIRED_SECRET="ANTHROPIC_API_KEY"
+              EXTRA_ARGS=(
+                --base-url "https://api.anthropic.com/v1"
+                --display-name "Anthropic"
+                --api-key-env "ANTHROPIC_API_KEY"
+              )
+              ;;
+            openrouter)
+              REQUIRED_SECRET="OPENROUTER_API_KEY"
+              EXTRA_ARGS=()
+              ;;
+            qwen)
+              REQUIRED_SECRET="DASHSCOPE_API_KEY"
+              EXTRA_ARGS=()
+              ;;
+            gemini)
+              REQUIRED_SECRET="GEMINI_API_KEY"
+              EXTRA_ARGS=()
+              ;;
+            *)
+              echo "::error::Unsupported provider: $INPUT_PROVIDER"
+              exit 1
+              ;;
+          esac
+
+          if [ -z "${!REQUIRED_SECRET:-}" ]; then
+            echo "::error::Missing required repository secret: ${REQUIRED_SECRET}. Configure it in GitHub Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+          OUT_DIR="${RUNNER_TEMP}/modelapse-capture"
+          mkdir -p "$OUT_DIR"
+          SAFE_SLUG="$(printf '%s-%s' "$INPUT_MODEL" "$INPUT_TEMPLATE_SLUG" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')"
+          OUT_FILE="${OUT_DIR}/${SAFE_SLUG}.json"
+
+          CMD=(
+            node ./apps/cli/dist/src/bin.js capture
+            --provider "$INPUT_PROVIDER"
+            --model "$INPUT_MODEL"
+            --template "$INPUT_TEMPLATE_SLUG"
+            --tier "$INPUT_PROVENANCE_TIER"
+            --collector "github-actions-capture-dispatch"
+            --out "$OUT_FILE"
+          )
+
+          if [ "${#EXTRA_ARGS[@]}" -gt 0 ]; then
+            CMD+=("${EXTRA_ARGS[@]}")
+          fi
+
+          if [ -n "$INPUT_EXHIBIT_ID" ]; then
+            CMD+=(--id "$INPUT_EXHIBIT_ID")
+          fi
+
+          KEY_FILE=""
+          cleanup() {
+            if [ -n "$KEY_FILE" ] && [ -f "$KEY_FILE" ]; then
+              rm -f "$KEY_FILE"
+            fi
+          }
+          trap cleanup EXIT
+
+          if [ -n "${MODELAPSE_ATTESTATION_PRIVATE_KEY_PEM:-}" ]; then
+            KEY_FILE="${RUNNER_TEMP}/attestation-key.pem"
+            (umask 077 && printf '%s\n' "$MODELAPSE_ATTESTATION_PRIVATE_KEY_PEM" > "$KEY_FILE")
+            CMD+=(--key-file "$KEY_FILE")
+            if [ -n "${MODELAPSE_ATTESTATION_KEY_ID:-}" ]; then
+              CMD+=(--key-id "$MODELAPSE_ATTESTATION_KEY_ID")
+            fi
+          fi
+
+          "${CMD[@]}"
+
+          node -e '
+            const fs = require("node:fs");
+            const exhibit = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            if (!exhibit.id || !exhibit.payload || !exhibit.signatureBase64) {
+              throw new Error("Sealed exhibit JSON is missing required fields (id, payload, signatureBase64)");
+            }
+            console.log(`Sealed exhibit ${exhibit.id} (${Buffer.byteLength(exhibit.payload, "utf8")} bytes, tier=${exhibit.provenanceTier}, keyId=${exhibit.keyId})`);
+          ' "$OUT_FILE"
+
+          {
+            echo "artifact_file=${OUT_FILE}"
+            echo "artifact_name=exhibit-${SAFE_SLUG}-${GITHUB_RUN_ID}"
+          } >> "$GITHUB_OUTPUT"
+
+          {
+            echo "### Sealed Exhibit Ready for Curatorial Review"
+            echo ""
+            echo "- **Provider**: \`${INPUT_PROVIDER}\`"
+            echo "- **Requested Model**: \`${INPUT_MODEL}\`"
+            echo "- **Template**: \`${INPUT_TEMPLATE_SLUG}\`"
+            echo "- **Provenance Tier**: \`${INPUT_PROVENANCE_TIER}\`"
+            echo "- **Next Step**: Download the workflow artifact, review the bilingual \`title\` / \`curatorNote\` / \`excerpt\` fields, append to \`content/exhibits/*.json\`, and run \`npm run content:validate && npm run content:compile\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload sealed exhibit JSON artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.capture.outputs.artifact_name }}
+          path: ${{ steps.capture.outputs.artifact_file }}
+          if-no-files-found: error
+          retention-days: 30

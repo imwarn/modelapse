@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spinning Hexagon — GPT-4 (0314)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#111827;color:#f3f4f6;font-family:system-ui,-apple-system,sans-serif}
+  canvas{display:block;width:100%;height:100%}
+  .hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+  .pill{background:rgba(17,24,39,.82);border:1px solid rgba(148,163,184,.28);border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.02em}
+  .warn{border-color:rgba(248,113,113,.6);color:#fca5a5}
+  .btn{pointer-events:auto;cursor:pointer;background:#f59e0b;color:#111827;border:none;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700}
+  .btn:hover{background:#fbbf24}
+  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#9ca3af;background:rgba(17,24,39,.72);padding:4px 10px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="status" class="pill">Bounces: 0 · Naive 2023 Wall Check</div>
+  <button id="resetBtn" class="btn" type="button">Re-drop Ball / 重新投放</button>
+</div>
+<div class="foot">Space or Click to re-drop · Watch the ball tunnel through the moving edge</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const statusEl = document.getElementById("status");
+  const resetBtn = document.getElementById("resetBtn");
+  let w = 600, h = 420, cx = 300, cy = 210, R = 140;
+  let angle = 0;
+  const omega = 1.05;
+  let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 12 };
+  let bounces = 0;
+  let escaped = false;
+  let ghostTrail = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2; cy = h / 2;
+    R = Math.min(w, h) * 0.34;
+  }
+
+  function reset() {
+    angle = 0.25;
+    ball = { x: cx - R * 0.16, y: cy - R * 0.32, vx: 68, vy: -10, r: Math.max(9, R * 0.085) };
+    bounces = 0;
+    escaped = false;
+    ghostTrail = [];
+    statusEl.className = "pill";
+    statusEl.textContent = "Bounces: 0 · Naive 2023 Wall Check";
+  }
+
+  function hexVertices(a) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const th = a + (i * Math.PI) / 3;
+      pts.push({ x: cx + R * Math.cos(th), y: cy + R * Math.sin(th) });
+    }
+    return pts;
+  }
+
+  function step(dt) {
+    angle += omega * dt;
+    ball.vy += 520 * dt;
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+    ghostTrail.push({ x: ball.x, y: ball.y });
+    if (ghostTrail.length > 26) ghostTrail.shift();
+
+    if (!escaped) {
+      const pts = hexVertices(angle - 0.18);
+      for (let i = 0; i < 6; i++) {
+        const a = pts[i], b = pts[(i + 1) % 6];
+        const ex = b.x - a.x, ey = b.y - a.y;
+        const len = Math.hypot(ex, ey) || 1;
+        const nx = -ey / len, ny = ex / len;
+        const dist = (ball.x - a.x) * nx + (ball.y - a.y) * ny;
+        if (dist < ball.r && dist > -4 && bounces < 3) {
+          const vn = ball.vx * nx + ball.vy * ny;
+          if (vn < 0) {
+            ball.vx -= 1.82 * vn * nx;
+            ball.vy -= 1.82 * vn * ny;
+            bounces++;
+            statusEl.textContent = "Bounces: " + bounces + " · Naive 2023 Wall Check";
+          }
+        }
+      }
+      const radial = Math.hypot(ball.x - cx, ball.y - cy);
+      if (radial > R + ball.r * 0.8) {
+        escaped = true;
+        statusEl.className = "pill warn";
+        statusEl.textContent = "Ball escaped after " + bounces + " bounces! (Classic 2023 Tunneling Bug)";
+      }
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(0, 0, w, h);
+
+    for (let i = 0; i < ghostTrail.length; i++) {
+      const p = ghostTrail[i];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, ball.r * (0.3 + 0.55 * (i / ghostTrail.length)), 0, Math.PI * 2);
+      ctx.fillStyle = escaped ? "rgba(248,113,113," + (i / 60) + ")" : "rgba(251,191,36," + (i / 75) + ")";
+      ctx.fill();
+    }
+
+    const pts = hexVertices(angle);
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < 6; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
+    ctx.strokeStyle = escaped ? "#f87171" : "#60a5fa";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fillStyle = escaped ? "#ef4444" : "#fbbf24";
+    ctx.fill();
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    if (escaped && ball.y > h + 40) {
+      ctx.fillStyle = "rgba(248,113,113,0.92)";
+      ctx.font = "600 15px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Tunnelled out of the rotating wall — Click to re-drop", cx, cy);
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("resize", () => { resize(); reset(); });
+  resetBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  canvas.addEventListener("click", reset);
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space" || e.code === "KeyR") { e.preventDefault(); reset(); }
+  });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

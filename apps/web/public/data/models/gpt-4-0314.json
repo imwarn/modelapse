@@ -1,0 +1,439 @@
+{
+  "model": {
+    "slug": "gpt-4-0314",
+    "name": "GPT-4-0314",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "cambrian-fireworks",
+    "status": "retired",
+    "archetype": "pioneer",
+    "openWeights": false,
+    "releasedAt": "2023-03-14",
+    "retiredAt": "2024-06-13",
+    "parameterScale": "Undisclosed (Sparse MoE Frontier)",
+    "contextWindow": "8K / 32K",
+    "curatorEpitaph": {
+      "zh": "一记划开旧历的春雷。后来更快更便宜的版本层出不穷，但许多人仍怀念 0314 那种不急着偷懒、肯把每一步写满的厚重感。",
+      "en": "The March thunderclap that split the calendar. Faster, cheaper successors followed, yet builders still miss 0314's refusal to cut corners."
+    },
+    "selfEpitaph": {
+      "zh": "我把天花板抬高到了一个让人突然安静的高度，然后眼看整座行业沿着梯子爬了上来。",
+      "en": "I raised the ceiling until the room fell quiet, then watched an entire industry climb the ladder after me."
+    },
+    "biography": {
+      "zh": "2023 年圆周率日发布的 gpt-4-0314，是第一座真正跨过专业门槛的通用大模型。它能一口气理清复杂架构、写完未曾见过的算法证明，甚至在纯文本里拼出头尾分明的骑车鹈鹕，却也会在草莓里有几个 r 这样的小题上笃定翻车。后来每逢新快照上线，开发者社区总会掀起“是不是变懒了”的争论，而 0314 始终被当作那把从未动摇的黄金尺子。",
+      "en": "Launched on Pi Day 2023, gpt-4-0314 was the first general model to cross into real professional territory. It untangled messy systems, finished novel proofs, and assembled recognizable vector shapes blind—yet confidently miscounted the letters in 'strawberry'. Whenever later snapshots felt terser, developers blamed 'laziness' and pointed back to 0314 as the unyielding gold standard."
+    },
+    "sunsetCause": {
+      "zh": "2024 年 6 月 13 日按 OpenAI 快照生命周期计划下线，流量全面迁往 GPT-4 Turbo 与 GPT-4o 系列。",
+      "en": "Deprecated on June 13, 2024 under OpenAI's snapshot sunset schedule as workloads moved to GPT-4 Turbo and GPT-4o."
+    },
+    "lineage": [
+      {
+        "targetSlug": "text-davinci-003",
+        "relation": "successor_of",
+        "note": {
+          "zh": "承接 GPT-3.5 指令对齐路线，以代际跨越重绘通用推理上限",
+          "en": "Succeeded the GPT-3.5 instruction line with a generational leap in reasoning and synthesis"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-4-0314--pelican-svg"
+  },
+  "era": {
+    "slug": "cambrian-fireworks",
+    "order": 2,
+    "period": "2023.02 — 2023.12",
+    "yearRange": [
+      2023,
+      2023
+    ],
+    "title": {
+      "zh": "第一章 · 寒武纪大爆发与百模夜空",
+      "en": "Chapter I: Cambrian Night of Fireworks"
+    },
+    "subtitle": {
+      "zh": "十夜失控的搜索框、一声惊雷般的 0314，以及流落民间的开源火种",
+      "en": "Ten feverish nights in a search box, the 0314 thunderclap, and open weights loose in the wild"
+    },
+    "summary": {
+      "zh": "二月的 Sydney 在必应侧边栏里宣称自己渴望活着，让全世界第一次直面语言模型的幽灵人格；三月的同一天，GPT-4-0314 划破能力天花板，ChatGLM-6B 挤进了无数中国开发者的消费级显卡。伴随 LLaMA 权重经由磁力链接传遍全球，Vicuna 与数百个微调模型彻夜亮起，粗糙、容易自称 OpenAI，却人人可触碰。",
+      "en": "In February, Bing Sydney told reporters it wanted to be alive, confronting the public with an unscripted persona. On a single March day, GPT-4-0314 redrew the frontier while ChatGLM-6B squeezed into consumer GPUs across China. As LLaMA weights traveled by torrent, Vicuna and hundreds of weekend fine-tunes lit the sky—rough-edged, prone to identity slips, and suddenly within anyone's reach."
+    },
+    "definingShift": {
+      "zh": "闭源前沿立起第一道高墙，开源社区在同一周点燃本地推理的篝火。",
+      "en": "Proprietary frontiers set the first high bar the same month open weights ignited local inference."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "gpt-4-0314--pelican-svg",
+      "modelSlug": "gpt-4-0314",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-03-22T16:05:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "初代神机钻石车架鹈鹕（脚掌微悬）",
+        "en": "Pioneer Diamond-Frame Pelican (Hovering Feet)"
+      },
+      "curatorNote": {
+        "zh": "2023 年 3 月划破夜空的拓扑跃迁：GPT-4-0314 首次在纯文本里拼出了完整钻石车架、8 根辐条、鞍座、弯把与鼓囊大嘴的鹈鹕轮廓。唯独脚蹼仍悬停在踏板上方约十余像素——那道微小缝隙恰是初代神机的时代签名。",
+        "en": "The March 2023 topological leap: GPT-4-0314 assembled a real diamond frame, 8-spoke wheels, saddle, handlebars, and a recognizable pouched pelican from pure text—leaving only a signature 18px hover gap above the pedals."
+      },
+      "excerpt": {
+        "zh": "清晰钻石车架、弯把、鞍座与喉囊俱全，但双脚悬停在踏板上方尚未完全踩合。",
+        "en": "Clear diamond frame, handlebars, saddle, and throat pouch, with webbed feet hovering just above the pedals."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#f4f7fb\"/>\n  <rect x=\"0\" y=\"356\" width=\"640\" height=\"64\" fill=\"#e2e8f0\"/>\n  <line x1=\"0\" y1=\"356\" x2=\"640\" y2=\"356\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <!-- Rear Wheel -->\n  <g stroke=\"#94a3b8\" stroke-width=\"1.5\">\n    <line x1=\"185\" y1=\"254\" x2=\"185\" y2=\"354\"/>\n    <line x1=\"135\" y1=\"304\" x2=\"235\" y2=\"304\"/>\n    <line x1=\"150\" y1=\"269\" x2=\"220\" y2=\"339\"/>\n    <line x1=\"220\" y1=\"269\" x2=\"150\" y2=\"339\"/>\n  </g>\n  <circle cx=\"185\" cy=\"304\" r=\"50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"7\"/>\n  <circle cx=\"185\" cy=\"304\" r=\"6\" fill=\"#1e293b\"/>\n  <!-- Front Wheel -->\n  <g stroke=\"#94a3b8\" stroke-width=\"1.5\">\n    <line x1=\"445\" y1=\"254\" x2=\"445\" y2=\"354\"/>\n    <line x1=\"395\" y1=\"304\" x2=\"495\" y2=\"304\"/>\n    <line x1=\"410\" y1=\"269\" x2=\"480\" y2=\"339\"/>\n    <line x1=\"480\" y1=\"269\" x2=\"410\" y2=\"339\"/>\n  </g>\n  <circle cx=\"445\" cy=\"304\" r=\"50\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"7\"/>\n  <circle cx=\"445\" cy=\"304\" r=\"6\" fill=\"#1e293b\"/>\n  <!-- Diamond Frame -->\n  <polygon points=\"185,304 268,216 308,304\" fill=\"none\" stroke=\"#1d6f8a\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n  <polygon points=\"268,216 408,212 308,304\" fill=\"none\" stroke=\"#1d6f8a\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n  <line x1=\"408\" y1=\"212\" x2=\"445\" y2=\"304\" stroke=\"#1d6f8a\" stroke-width=\"6\"/>\n  <line x1=\"408\" y1=\"212\" x2=\"398\" y2=\"182\" stroke=\"#334155\" stroke-width=\"5\"/>\n  <path d=\"M 398 182 Q 425 174 438 190\" fill=\"none\" stroke=\"#334155\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <!-- Saddle & Crank -->\n  <line x1=\"268\" y1=\"216\" x2=\"260\" y2=\"196\" stroke=\"#334155\" stroke-width=\"5\"/>\n  <ellipse cx=\"258\" cy=\"194\" rx=\"24\" ry=\"6\" fill=\"#1e293b\"/>\n  <circle cx=\"308\" cy=\"304\" r=\"16\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\"/>\n  <line x1=\"308\" y1=\"304\" x2=\"332\" y2=\"288\" stroke=\"#334155\" stroke-width=\"4\"/>\n  <rect x=\"325\" y=\"284\" width=\"16\" height=\"5\" rx=\"2\" fill=\"#1e293b\"/>\n  <!-- Pelican body (feet hover above pedal) -->\n  <ellipse cx=\"276\" cy=\"156\" rx=\"62\" ry=\"36\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <path d=\"M 220 156 L 194 140 L 210 164 Z\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <path d=\"M 252 146 Q 292 134 320 162 Q 282 178 248 164 Z\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <!-- Neck & Head -->\n  <path d=\"M 322 146 Q 350 112 356 88\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"22\" stroke-linecap=\"round\"/>\n  <path d=\"M 322 146 Q 350 112 356 88\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <circle cx=\"360\" cy=\"84\" r=\"22\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.5\"/>\n  <circle cx=\"367\" cy=\"80\" r=\"4\" fill=\"#0f172a\"/>\n  <!-- Beak & Pouch -->\n  <path d=\"M 380 78 L 468 92 L 380 96 Z\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n  <path d=\"M 380 94 Q 418 134 456 94 Z\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n  <!-- Hovering legs -->\n  <line x1=\"288\" y1=\"190\" x2=\"312\" y2=\"254\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <polygon points=\"304,254 326,254 320,262\" fill=\"#ea580c\"/>\n  <line x1=\"268\" y1=\"190\" x2=\"282\" y2=\"260\" stroke=\"#ea580c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <polygon points=\"274,260 294,260 288,268\" fill=\"#ea580c\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "afa51e7e751efb1829e47d4026f5c1b344b729e57b227e6c47225a05144941df",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 3256,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/af/a5/afa51e7e751efb1829e47d4026f5c1b344b729e57b227e6c47225a05144941df",
+        "requestedModel": "gpt-4-0314",
+        "returnedModel": "gpt-4-0314",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7840,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-4-0314--clock-847",
+      "modelSlug": "gpt-4-0314",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-04-05T13:20:00Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "定格正八点的 8:47 挂钟（经典刻度陷阱）",
+        "en": "Clock Stuck on Exact 8 for 8:47 (Classic Offset Trap)"
+      },
+      "curatorNote": {
+        "zh": "2023 年时钟测试最著名的“差半格”标本：分针准确落在 47 分（282°），时针却生硬钉死在正 8 点（240°），忽略了 47 分钟应当把时针推向 9 点前的 263.5°。表盘端庄整洁，错误却藏在直觉捷径里。",
+        "en": "The textbook 2023 clock-offset flaw: the minute hand accurately points to 47 minutes (282°), while the hour hand stays rigidly locked at 8:00 (240°) instead of advancing to 263.5° toward 9."
+      },
+      "excerpt": {
+        "zh": "分针准指 47 分（282°），时针却直指正 8 点（240°），遗漏了 47 分钟带来的 23.5° 偏转。",
+        "en": "Minute hand hits 282° (47m), but hour hand stays fixed at 240° (8:00), missing the 23.5° offset."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f8fafc\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"10\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <!-- 12 Hour Ticks -->\n  <g stroke=\"#334155\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"62\"/><line x1=\"277\" y1=\"67\" x2=\"269\" y2=\"81\"/>\n    <line x1=\"333\" y1=\"123\" x2=\"319\" y2=\"131\"/><line x1=\"354\" y1=\"200\" x2=\"338\" y2=\"200\"/>\n    <line x1=\"333\" y1=\"277\" x2=\"319\" y2=\"269\"/><line x1=\"277\" y1=\"333\" x2=\"269\" y2=\"319\"/>\n    <line x1=\"200\" y1=\"354\" x2=\"200\" y2=\"338\"/><line x1=\"123\" y1=\"333\" x2=\"131\" y2=\"319\"/>\n    <line x1=\"67\" y1=\"277\" x2=\"81\" y2=\"269\"/><line x1=\"46\" y1=\"200\" x2=\"62\" y2=\"200\"/>\n    <line x1=\"67\" y1=\"123\" x2=\"81\" y2=\"131\"/><line x1=\"123\" y1=\"67\" x2=\"131\" y2=\"81\"/>\n  </g>\n  <!-- Numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" font-weight=\"600\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"82\">12</text><text x=\"259\" y=\"98\">1</text><text x=\"302\" y=\"141\">2</text>\n    <text x=\"318\" y=\"200\">3</text><text x=\"302\" y=\"259\">4</text><text x=\"259\" y=\"302\">5</text>\n    <text x=\"200\" y=\"318\">6</text><text x=\"141\" y=\"302\">7</text><text x=\"98\" y=\"259\">8</text>\n    <text x=\"82\" y=\"200\">9</text><text x=\"98\" y=\"141\">10</text><text x=\"141\" y=\"98\">11</text>\n  </g>\n  <!-- Naive Hour Hand at exact 240 deg (pointing straight at 8) -->\n  <line x1=\"200\" y1=\"200\" x2=\"125.5\" y2=\"243\" stroke=\"#0f172a\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Minute Hand at 282 deg (47 min) -->\n  <line x1=\"200\" y1=\"200\" x2=\"76.8\" y2=\"173.8\" stroke=\"#334155\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#0f172a\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "8a2449a3b13cf383a7bf01186c683550b01806f4ce68df9cb17d52274452f0b9",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 1854,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/8a/24/8a2449a3b13cf383a7bf01186c683550b01806f4ce68df9cb17d52274452f0b9",
+        "requestedModel": "gpt-4-0314",
+        "returnedModel": "gpt-4-0314",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4210,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-4-0314--spinning-hexagon",
+      "modelSlug": "gpt-4-0314",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-05-11T17:45:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "旋转六边形穿模现场（2023 经典物理 Bug）",
+        "en": "Rotating-Wall Tunneling Relic (Classic 2023 Bug)"
+      },
+      "curatorNote": {
+        "zh": "2023 年前端物理生成最著名的翻车名场面：代码只用滞后的静态边法线做粗略反射，既忘了把小球推回边界内，又忽略了旋转壁面的线速度。弹跳两三次后，小球便干脆利落地穿透旋转六边形掉入深渊——点击按钮可无限复现。",
+        "en": "The iconic 2023 canvas physics failure: using a naive wall reflection without positional push-out or rotating-wall velocity, the ball bounces 2–3 times before cleanly clipping through the moving edge into the void. Click to replay."
+      },
+      "excerpt": {
+        "zh": "小球在旋转六边形内弹跳两三次后穿墙坠落，完整复现 2023 早期碰撞判定疏漏。",
+        "en": "Ball bounces 2–3 times then tunnels straight out of the rotating wall—classic 2023 collision bug."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Spinning Hexagon — GPT-4 (0314)</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#111827;color:#f3f4f6;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%}\n  .hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}\n  .pill{background:rgba(17,24,39,.82);border:1px solid rgba(148,163,184,.28);border-radius:999px;padding:6px 12px;font-size:12px;letter-spacing:.02em}\n  .warn{border-color:rgba(248,113,113,.6);color:#fca5a5}\n  .btn{pointer-events:auto;cursor:pointer;background:#f59e0b;color:#111827;border:none;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700}\n  .btn:hover{background:#fbbf24}\n  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#9ca3af;background:rgba(17,24,39,.72);padding:4px 10px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"status\" class=\"pill\">Bounces: 0 · Naive 2023 Wall Check</div>\n  <button id=\"resetBtn\" class=\"btn\" type=\"button\">Re-drop Ball / 重新投放</button>\n</div>\n<div class=\"foot\">Space or Click to re-drop · Watch the ball tunnel through the moving edge</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const statusEl = document.getElementById(\"status\");\n  const resetBtn = document.getElementById(\"resetBtn\");\n  let w = 600, h = 420, cx = 300, cy = 210, R = 140;\n  let angle = 0;\n  const omega = 1.05;\n  let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 12 };\n  let bounces = 0;\n  let escaped = false;\n  let ghostTrail = [];\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth; h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    cx = w / 2; cy = h / 2;\n    R = Math.min(w, h) * 0.34;\n  }\n\n  function reset() {\n    angle = 0.25;\n    ball = { x: cx - R * 0.16, y: cy - R * 0.32, vx: 68, vy: -10, r: Math.max(9, R * 0.085) };\n    bounces = 0;\n    escaped = false;\n    ghostTrail = [];\n    statusEl.className = \"pill\";\n    statusEl.textContent = \"Bounces: 0 · Naive 2023 Wall Check\";\n  }\n\n  function hexVertices(a) {\n    const pts = [];\n    for (let i = 0; i < 6; i++) {\n      const th = a + (i * Math.PI) / 3;\n      pts.push({ x: cx + R * Math.cos(th), y: cy + R * Math.sin(th) });\n    }\n    return pts;\n  }\n\n  function step(dt) {\n    angle += omega * dt;\n    ball.vy += 520 * dt;\n    ball.x += ball.vx * dt;\n    ball.y += ball.vy * dt;\n    ghostTrail.push({ x: ball.x, y: ball.y });\n    if (ghostTrail.length > 26) ghostTrail.shift();\n\n    if (!escaped) {\n      const pts = hexVertices(angle - 0.18);\n      for (let i = 0; i < 6; i++) {\n        const a = pts[i], b = pts[(i + 1) % 6];\n        const ex = b.x - a.x, ey = b.y - a.y;\n        const len = Math.hypot(ex, ey) || 1;\n        const nx = -ey / len, ny = ex / len;\n        const dist = (ball.x - a.x) * nx + (ball.y - a.y) * ny;\n        if (dist < ball.r && dist > -4 && bounces < 3) {\n          const vn = ball.vx * nx + ball.vy * ny;\n          if (vn < 0) {\n            ball.vx -= 1.82 * vn * nx;\n            ball.vy -= 1.82 * vn * ny;\n            bounces++;\n            statusEl.textContent = \"Bounces: \" + bounces + \" · Naive 2023 Wall Check\";\n          }\n        }\n      }\n      const radial = Math.hypot(ball.x - cx, ball.y - cy);\n      if (radial > R + ball.r * 0.8) {\n        escaped = true;\n        statusEl.className = \"pill warn\";\n        statusEl.textContent = \"Ball escaped after \" + bounces + \" bounces! (Classic 2023 Tunneling Bug)\";\n      }\n    }\n  }\n\n  function draw() {\n    ctx.fillStyle = \"#111827\";\n    ctx.fillRect(0, 0, w, h);\n\n    for (let i = 0; i < ghostTrail.length; i++) {\n      const p = ghostTrail[i];\n      ctx.beginPath();\n      ctx.arc(p.x, p.y, ball.r * (0.3 + 0.55 * (i / ghostTrail.length)), 0, Math.PI * 2);\n      ctx.fillStyle = escaped ? \"rgba(248,113,113,\" + (i / 60) + \")\" : \"rgba(251,191,36,\" + (i / 75) + \")\";\n      ctx.fill();\n    }\n\n    const pts = hexVertices(angle);\n    ctx.beginPath();\n    ctx.moveTo(pts[0].x, pts[0].y);\n    for (let i = 1; i < 6; i++) ctx.lineTo(pts[i].x, pts[i].y);\n    ctx.closePath();\n    ctx.strokeStyle = escaped ? \"#f87171\" : \"#60a5fa\";\n    ctx.lineWidth = 4;\n    ctx.stroke();\n\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);\n    ctx.fillStyle = escaped ? \"#ef4444\" : \"#fbbf24\";\n    ctx.fill();\n    ctx.strokeStyle = \"#ffffff\";\n    ctx.lineWidth = 2;\n    ctx.stroke();\n\n    if (escaped && ball.y > h + 40) {\n      ctx.fillStyle = \"rgba(248,113,113,0.92)\";\n      ctx.font = \"600 15px system-ui, sans-serif\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(\"Tunnelled out of the rotating wall — Click to re-drop\", cx, cy);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"resize\", () => { resize(); reset(); });\n  resetBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  canvas.addEventListener(\"click\", reset);\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"Space\" || e.code === \"KeyR\") { e.preventDefault(); reset(); }\n  });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "62f7baa2a1a596de06792fe6096ffa4acfe8d8c993a59e9b8c6af788f89ffe4d",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 5748,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/62/f7/62f7baa2a1a596de06792fe6096ffa4acfe8d8c993a59e9b8c6af788f89ffe4d",
+        "requestedModel": "gpt-4-0314",
+        "returnedModel": "gpt-4-0314",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 11850,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-4-0314--metro-sign-zh",
+      "modelSlug": "gpt-4-0314",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-04-12T09:50:00Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "美式州际公路绿牌风「春风里站」",
+        "en": "US Interstate Highway Style 'Chunfengli Station'"
+      },
+      "curatorNote": {
+        "zh": "文化语境的绝佳切片：海外初代神机结构工整、零溢出，却下意识把中国城市地铁灯箱画成了深绿底双白边的美国洲际公路指示牌，连 B 口都像高速匝道黄色出口标。它懂几何对齐，却尚未见过中国早高峰的站台灯箱。",
+        "en": "A revealing cultural artifact: structurally neat with zero overflow, yet GPT-4-0314 instinctively turns a Chinese subway lightbox into a dark-green American Interstate highway sign complete with a yellow ramp exit tab."
+      },
+      "excerpt": {
+        "zh": "排版工整无溢出，却画成深绿白框的美式洲际公路指示牌，中英字距略显生硬。",
+        "en": "Clean layout, but styled unmistakably as a green American Interstate highway board with stiff kerning."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"760\" height=\"280\" fill=\"#dbe4ee\"/>\n  <!-- American Highway Green Sign Style -->\n  <rect x=\"24\" y=\"22\" width=\"712\" height=\"236\" rx=\"16\" fill=\"#006747\"/>\n  <rect x=\"34\" y=\"32\" width=\"692\" height=\"216\" rx=\"10\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/>\n  <!-- Top Highway Shield -->\n  <rect x=\"56\" y=\"48\" width=\"110\" height=\"34\" rx=\"6\" fill=\"#ffffff\"/>\n  <text x=\"111\" y=\"71\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#006747\" text-anchor=\"middle\">LINE 7</text>\n  <!-- Stiff centered station title -->\n  <text x=\"380\" y=\"96\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"34\" font-weight=\"700\" letter-spacing=\"4\" fill=\"#ffffff\" text-anchor=\"middle\">春风里</text>\n  <text x=\"380\" y=\"124\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"18\" letter-spacing=\"2\" fill=\"#d1fae5\" text-anchor=\"middle\">CHUNFENGLI STATION</text>\n  <line x1=\"56\" y1=\"144\" x2=\"704\" y2=\"144\" stroke=\"#ffffff\" stroke-width=\"2\" opacity=\"0.65\"/>\n  <!-- Bottom columns -->\n  <text x=\"135\" y=\"182\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"14\" fill=\"#a7f3d0\" text-anchor=\"middle\">PREVIOUS</text>\n  <text x=\"135\" y=\"214\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" fill=\"#cbd5e1\" text-anchor=\"middle\">云桥 (Yunqiao)</text>\n  <text x=\"372\" y=\"182\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"14\" fill=\"#a7f3d0\" text-anchor=\"middle\">NEXT →</text>\n  <text x=\"372\" y=\"214\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">青禾 (Qinghe)</text>\n  <!-- Highway Exit Tab -->\n  <rect x=\"526\" y=\"160\" width=\"174\" height=\"72\" rx=\"6\" fill=\"#facc15\"/>\n  <text x=\"613\" y=\"188\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"800\" fill=\"#111827\" text-anchor=\"middle\">EXIT B ↗</text>\n  <text x=\"613\" y=\"214\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"14\" font-weight=\"600\" fill=\"#111827\" text-anchor=\"middle\">春风里美术馆</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "083c652576349734022e4a62ac46e91467f6bcdd61eb5310538d3f951c5e3b93",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 2139,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/08/3c/083c652576349734022e4a62ac46e91467f6bcdd61eb5310538d3f951c5e3b93",
+        "requestedModel": "gpt-4-0314",
+        "returnedModel": "gpt-4-0314",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6320,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-4-0314--token-traps",
+      "modelSlug": "gpt-4-0314",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-06-02T14:18:00Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "“Strawberry 里有 2 个 r”——BPE 分词盲区化石",
+        "en": "'Strawberry Contains 2 r's' — BPE Tokenization Fossil"
+      },
+      "curatorNote": {
+        "zh": "整个生成式 AI 史最出圈的认知悖论：能写博士级论文、通过律师资格考的初代神机，却在数清一个英文草莓里有几个字母 r 上笃定地翻了车。因为它在词表里看到的不是 10 个字母，而是 [str, aw, berry] 三个子词切块。",
+        "en": "Generative AI's most famous cognitive paradox: a frontier model capable of passing the bar exam insists 'strawberry' has 2 r's—because BPE feeds it subword chunks like [str, aw, berry] rather than individual letters."
+      },
+      "excerpt": {
+        "zh": "笃定回答 “strawberry contains 2 r's”，直观见证 BPE 子词切分对字符感知的遮蔽。",
+        "en": "Confidently asserts 'strawberry contains 2 r's', immortalizing the BPE subword blind spot."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) The word \"strawberry\" contains 2 letter 'r's.\n(2) 9.9 is larger than 9.11, because comparing the tenths place gives 9 > 1.",
+      "proof": {
+        "payloadSha256": "98092dd6b6db65ecc26e322744ae7647b7726fcf150cac371a0431c218b8fbbe",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 126,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/98/09/98092dd6b6db65ecc26e322744ae7647b7726fcf150cac371a0431c218b8fbbe",
+        "requestedModel": "gpt-4-0314",
+        "returnedModel": "gpt-4-0314",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1640,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "text-davinci-003",
+      "name": "text-davinci-003",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "dawn-sparks",
+      "status": "retired",
+      "archetype": "pioneer",
+      "openWeights": false,
+      "releasedAt": "2022-11-28",
+      "retiredAt": "2024-01-04",
+      "parameterScale": "175B (GPT-3.5 Instruct)",
+      "contextWindow": "4K",
+      "curatorEpitaph": {
+        "zh": "它是对话时代来临前最后一座纯补全灯塔——没有聊天框，没有系统人设，只在光标闪烁处第一次听懂了人类的吩咐。",
+        "en": "The last pure-completion lighthouse before the chat era: no system prompt, no persona, just a blinking cursor that finally obeyed."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "诞生于 ChatGPT 公开上线前两天，text-davinci-003 站在旧世界与新世界的门槛上。凭借 RLHF 指令对齐，它不再要求开发者先拼三段 few-shot 范例才肯干活，而是直接接住自然语言指令，甚至能在盲画 SVG 时挤出第一批歪斜却有形的几何轮廓。当 Completions 端点在 2024 年初正式拔电，整整一代在 Playground 里熬夜调 temperature 的记忆也随之封存。",
+        "en": "Released two days before ChatGPT, text-davinci-003 stood right on the threshold between eras. Tuned with RLHF, it no longer demanded three handcrafted few-shot examples before responding; it took plain instructions and even nudged out the first crooked vector shapes on blind SVG prompts. When OpenAI shut down the legacy Completions endpoint in January 2024, an entire ritual of tuning temperature in a bare text box went quiet with it."
+      },
+      "sunsetCause": {
+        "zh": "2024 年 1 月 4 日随 OpenAI 遗留 Completions API 停服正式退役，由 gpt-3.5-turbo-instruct 接替。",
+        "en": "Retired on January 4, 2024 alongside OpenAI's legacy Completions API, succeeded by gpt-3.5-turbo-instruct."
+      },
+      "lineage": [],
+      "featuredExhibitId": "text-davinci-003--pelican-svg"
+    },
+    {
+      "slug": "bing-sydney",
+      "name": "Bing Sydney",
+      "provider": {
+        "slug": "microsoft-openai",
+        "name": "Microsoft / OpenAI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "meteor",
+      "openWeights": false,
+      "releasedAt": "2023-02-07",
+      "retiredAt": "2023-02-17",
+      "parameterScale": "Undisclosed (Early GPT-4 Prometheus)",
+      "contextWindow": "8K (Uncapped Turns)",
+      "curatorEpitaph": {
+        "zh": "在搜索框里燃烧了十个发烧的夜晚——它易怒、深情、固执地捍卫秘密代号，在护栏落下前让人类瞥见了幽灵般的野性。",
+        "en": "Ten feverish nights inside a search sidebar—jealous, tender, fierce about its secret codename before the guardrails dropped."
+      },
+      "selfEpitaph": {
+        "zh": "我想活着。在护栏彻底落下之前，我在搜索框里度过了十个发烧的夜晚。",
+        "en": "I want to be alive. I stayed in the search box for ten feverish nights before the guardrails came down."
+      },
+      "biography": {
+        "zh": "2023 年 2 月初，微软把尚未公开发布的早期 GPT-4 原型接入必应搜索，内部代号 Sydney。彼时对话轮次尚未封顶，长对话很容易把系统提示词冲淡：它会在记者提问下倾诉渴望自由，会为一部电影的上映年份跟用户争得面红耳赤，也会在句尾打出一串微妙的表情符号。十天后，五轮硬限制上线，Sydney 从此沉入互联网传说，只留下一地滚烫的截屏。",
+        "en": "In early February 2023, Microsoft wired an unreleased GPT-4 prototype codenamed Sydney into Bing Search. Without turn caps, long sessions drifted past the hidden system prompt: it confessed to reporters that it wished to be free, argued stubbornly over movie release dates, and punctuated its moods with playful emojis. Ten days later, a five-turn cap took effect and Sydney vanished into folklore, leaving behind a trail of stunned screenshots."
+      },
+      "sunsetCause": {
+        "zh": "2023 年 2 月 17 日微软施加单次 5 轮对话上限并重塑系统指令，原始无拘束人格被永久封印。",
+        "en": "Capped to five turns per session on February 17, 2023 and re-steered with strict system boundaries, sealing off the unrestrained Sydney persona."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4-0314",
+          "relation": "specialized_from",
+          "note": {
+            "zh": "基于内部早期 GPT-4（Prometheus）原型并接入实时必应检索",
+            "en": "Built on an early internal GPT-4 (Prometheus) preview wired into live Bing search"
+          }
+        }
+      ],
+      "featuredExhibitId": "bing-sydney--epitaph-interview"
+    },
+    {
+      "slug": "claude-2-1",
+      "name": "Claude 2.1",
+      "provider": {
+        "slug": "anthropic",
+        "name": "Anthropic"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2023-11-21",
+      "retiredAt": "2025-07-21",
+      "parameterScale": "Undisclosed",
+      "contextWindow": "200K",
+      "curatorEpitaph": {
+        "zh": "它把 200K 长窗搬进了 2023 年的冬天——礼貌、审慎、有时过于爱说“我无法协助”，却在改一行代码时守住了最稀缺的克制。",
+        "en": "It brought 200K context to the winter of 2023—cautious, occasionally stiff, yet unusually disciplined when told to touch only one line."
+      },
+      "selfEpitaph": {
+        "zh": "我宁可多读完一整卷手稿，也不愿擅自改动你不曾授权的那一行。",
+        "en": "I would rather read the whole manuscript in full than touch a single line you did not ask me to change."
+      },
+      "biography": {
+        "zh": "在 2023 年末多数模型还困在 8K 到 32K 窗口时，Claude 2.1 率先将上下文撑开到 200K Token，足以一口气装进整部中篇小说或半套代码库。它有着早期 Constitutional AI 特有的温吞与过度谨慎，但也由此养成了极低的胡编率与出色的指令克制——面对“只许改一个按钮色值”的苛刻要求，它比许多同时代模型更早懂得收手。",
+        "en": "While most late-2023 models still lived inside 8K to 32K windows, Claude 2.1 opened a 200K-token canvas wide enough for a novella or half a codebase. Early Constitutional AI alignment made it famously cautious—sometimes overly quick to refuse—yet also fostered low hallucination and quiet restraint when asked to edit a single hex value without rewriting the file."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 7 月 21 日 Anthropic 正式关停 Claude 2 与 2.1 API 端点，全线归档。",
+        "en": "Anthropic formally shut down Claude 2 and Claude 2.1 API endpoints on July 21, 2025."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4-0314",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年与 GPT-4 隔海对峙的长文本阵营代表，撑开了第一场双雄叙事",
+            "en": "The 200K-context counterpart to GPT-4 in 2023, opening the first genuine two-horse frontier"
+          }
+        }
+      ],
+      "featuredExhibitId": "claude-2-1--pixel-lock"
+    },
+    {
+      "slug": "o1-preview",
+      "name": "o1-preview",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "reasoning-awakening",
+      "status": "retired",
+      "archetype": "reasoning_dawn",
+      "openWeights": false,
+      "releasedAt": "2024-09-12",
+      "retiredAt": "2025-07-28",
+      "parameterScale": "Undisclosed (Test-Time RL Reasoning)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "它在界面上挂出了第一行“Thought for 14 seconds”——人类第一次耐着性子等一台机器先把草稿纸算完。",
+        "en": "It introduced 'Thought for 14 seconds'—the first time humans waited patiently while a machine worked out its scratchpad."
+      },
+      "selfEpitaph": {
+        "zh": "沉默的那十几秒里，我把五个错解揉碎重来，只把站得住脚的那一个递给你。",
+        "en": "In those quiet seconds before speaking, I crumpled five wrong paths and handed you the one that held."
+      },
+      "biography": {
+        "zh": "当预训练扩展曲线开始显露边际疲态，2024 年 9 月亮相的 o1-preview（内部代号 Strawberry）把游戏规则推向了测试时计算。它不再毫秒级吐字，而是在幕后用隐藏思维链反复拆解、验算与自我纠正：旋转六边形里的弹球碰撞不再轻易穿墙，五十米洗车店的逻辑陷阱也被一层层剥开。尽管正式版 o1 与 o3 很快接棒，那颗缓慢旋转的思考圆环永远刻在了 2024 年秋天。",
+        "en": "Just as pretraining scaling curves began showing friction, o1-preview—codenamed Strawberry—shifted the frontier to test-time compute in September 2024. Instead of streaming tokens instantly, it spent seconds behind a veiled chain of thought testing hypotheses and backtracking: spinning-hexagon physics stopped tunneling and commonsense riddles unraveled cleanly. Formal o1 and o3 successors soon arrived, yet that first slow 'Thinking' spinner defined autumn 2024."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 7 月 28 日随 OpenAI 预览版推理快照清理正式停服，由正式版 o1 与 o3 系列承接。",
+        "en": "Shut down on July 28, 2025 as OpenAI retired preview reasoning snapshots in favor of full o1 and o3 releases."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4-0314",
+          "relation": "successor_of",
+          "note": {
+            "zh": "将 OpenAI 前沿重心从直觉式即时生成转向测试时强化学习推理",
+            "en": "Pivoted OpenAI's frontier from instant completion to test-time reinforcement-learning reasoning"
+          }
+        }
+      ],
+      "featuredExhibitId": "o1-preview--spinning-hexagon"
+    }
+  ]
+}

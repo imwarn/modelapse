@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spinning Hexagon — Gemini 2.5 Pro</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#070812;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif}
+  canvas{display:block;width:100%;height:100%;cursor:pointer}
+  .panel{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;pointer-events:none}
+  .ctrl{pointer-events:auto;display:flex;align-items:center;gap:10px;background:rgba(15,23,42,.82);border:1px solid rgba(99,102,241,.4);border-radius:12px;padding:6px 12px;font-size:11px;color:#cbd5e1}
+  label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+  input[type=range]{width:74px;accent-color:#22d3ee}
+  .btn{pointer-events:auto;cursor:pointer;background:linear-gradient(135deg,#06b6d4,#6366f1);color:#fff;border:none;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:700}
+  .btn.alt{background:#1e293b;border:1px solid rgba(148,163,184,.35)}
+  .stat{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#94a3b8;background:rgba(15,23,42,.8);border:1px solid rgba(34,211,238,.25);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="panel">
+  <div class="ctrl">
+    <label>Gravity <input id="gSlider" type="range" min="0" max="2" step="0.1" value="1" /><span id="gVal">1.0g</span></label>
+    <label>Spin <input id="wSlider" type="range" min="-2.4" max="2.4" step="0.1" value="1.1" /><span id="wVal">1.1</span></label>
+  </div>
+  <div style="display:flex;gap:6px">
+    <button id="addBtn" class="btn" type="button">+ Orb</button>
+    <button id="resetBtn" class="btn alt" type="button">Reset</button>
+  </div>
+</div>
+<div id="stat" class="stat">Speed: 0 px/s · Hits: 0 · Click to impulse · Space: Spawn</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const gSlider = document.getElementById("gSlider");
+  const wSlider = document.getElementById("wSlider");
+  const gVal = document.getElementById("gVal");
+  const wVal = document.getElementById("wVal");
+  const statEl = document.getElementById("stat");
+  const addBtn = document.getElementById("addBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  let w = 600, h = 420, cx = 300, cy = 210, R = 148;
+  let angle = 0, hits = 0;
+  let gScale = 1.0, omega = 1.1;
+  let edgeFlash = [0,0,0,0,0,0];
+  let sparks = [];
+  let balls = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2; cy = h / 2 + 8;
+    R = Math.min(w, h) * 0.34;
+  }
+
+  function spawnOrb(x, y) {
+    if (balls.length >= 6) balls.shift();
+    const hues = [190, 320, 48, 155, 265, 16];
+    balls.push({
+      x: x ?? cx + (Math.random() - 0.5) * R * 0.3,
+      y: y ?? cy - R * 0.25,
+      vx: (Math.random() - 0.5) * 200,
+      vy: -80,
+      r: Math.max(9, R * 0.072),
+      hue: hues[balls.length % hues.length],
+      trail: []
+    });
+  }
+
+  function reset() {
+    angle = 0; hits = 0; sparks = []; balls = []; edgeFlash = [0,0,0,0,0,0];
+    spawnOrb(cx - R * 0.14, cy - R * 0.3);
+  }
+
+  function emitSparks(x, y, nx, ny, hue) {
+    for (let i = 0; i < 10; i++) {
+      const a = Math.atan2(-ny, -nx) + (Math.random() - 0.5) * 1.6;
+      const spd = 70 + Math.random() * 190;
+      sparks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, life: 1, hue });
+    }
+  }
+
+  function subStep(dt) {
+    angle += omega * dt;
+    const apothem = R * Math.cos(Math.PI / 6);
+    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);
+    const cosW = Math.cos(angle), sinW = Math.sin(angle);
+
+    for (const b of balls) {
+      b.vy += 580 * gScale * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+
+      const rx = b.x - cx, ry = b.y - cy;
+      let lx = rx * cosN - ry * sinN;
+      let ly = rx * sinN + ry * cosN;
+
+      for (let i = 0; i < 6; i++) {
+        const th = (i + 0.5) * (Math.PI / 3);
+        const nx = Math.cos(th), ny = Math.sin(th);
+        const proj = lx * nx + ly * ny;
+        const limit = apothem - b.r;
+        if (proj > limit) {
+          lx -= nx * (proj - limit);
+          ly -= ny * (proj - limit);
+          const wx = lx * cosW - ly * sinW;
+          const wy = lx * sinW + ly * cosW;
+          b.x = cx + wx; b.y = cy + wy;
+
+          const wnx = nx * cosW - ny * sinW;
+          const wny = nx * sinW + ny * cosW;
+          const vWallX = -omega * wy, vWallY = omega * wx;
+          const rvx = b.vx - vWallX, rvy = b.vy - vWallY;
+          const vn = rvx * wnx + rvy * wny;
+          if (vn > 0) {
+            const tx = -wny, ty = wnx;
+            const vt = rvx * tx + rvy * ty;
+            b.vx = vWallX + (-0.89 * vn) * wnx + (vt * 0.95) * tx;
+            b.vy = vWallY + (-0.89 * vn) * wny + (vt * 0.95) * ty;
+            if (vn > 55) {
+              hits++;
+              edgeFlash[i] = 1;
+              emitSparks(b.x + wnx * b.r, b.y + wny * b.r, wnx, wny, b.hue);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  function draw() {
+    const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(w, h) * 0.7);
+    grad.addColorStop(0, "#111631");
+    grad.addColorStop(1, "#06070f");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const th = angle + (i * Math.PI) / 3;
+      pts.push({ x: cx + R * Math.cos(th), y: cy + R * Math.sin(th) });
+    }
+    for (let i = 0; i < 6; i++) {
+      const a = pts[i], b = pts[(i + 1) % 6];
+      const f = edgeFlash[i];
+      edgeFlash[i] = Math.max(0, f - 0.05);
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = f > 0.05 ? "hsl(190,100%," + (62 + f * 30) + "%)" : "#6366f1";
+      ctx.lineWidth = 3.5 + f * 3;
+      ctx.stroke();
+    }
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.x += s.vx * 0.016; s.y += s.vy * 0.016; s.life -= 0.038;
+      if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.fillStyle = "hsla(" + s.hue + ",95%,68%," + s.life + ")";
+      ctx.fillRect(s.x - 1.5, s.y - 1.5, 3, 3);
+    }
+
+    balls.forEach((b, idx) => {
+      for (let i = 0; i < b.trail.length; i++) {
+        const t = b.trail[i];
+        ctx.beginPath();
+        ctx.arc(t.x, t.y, b.r * (0.2 + 0.6 * i / b.trail.length), 0, Math.PI * 2);
+        ctx.fillStyle = "hsla(" + b.hue + ",90%,60%," + (0.28 * i / b.trail.length) + ")";
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = "hsl(" + b.hue + ",92%,62%)";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      if (idx === 0) {
+        const vx = b.vx * 0.14, vy = b.vy * 0.14;
+        const len = Math.hypot(vx, vy);
+        if (len > 4) {
+          const ex = b.x + vx, ey = b.y + vy;
+          const ang = Math.atan2(vy, vx);
+          ctx.beginPath();
+          ctx.moveTo(b.x, b.y); ctx.lineTo(ex, ey);
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(ex, ey);
+          ctx.lineTo(ex - 7 * Math.cos(ang - 0.5), ey - 7 * Math.sin(ang - 0.5));
+          ctx.lineTo(ex - 7 * Math.cos(ang + 0.5), ey - 7 * Math.sin(ang + 0.5));
+          ctx.closePath();
+          ctx.fillStyle = "#fde047";
+          ctx.fill();
+        }
+      }
+    });
+
+    if (balls[0]) {
+      const spd = Math.round(Math.hypot(balls[0].vx, balls[0].vy));
+      statEl.textContent = "Speed: " + spd + " px/s · Hits: " + hits + " · Orbs: " + balls.length + " · Click to impulse";
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    for (let s = 0; s < 4; s++) subStep(dt / 4);
+    for (const b of balls) {
+      b.trail.push({ x: b.x, y: b.y });
+      if (b.trail.length > 20) b.trail.shift();
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  gSlider.addEventListener("input", () => { gScale = parseFloat(gSlider.value); gVal.textContent = gScale.toFixed(1) + "g"; });
+  wSlider.addEventListener("input", () => { omega = parseFloat(wSlider.value); wVal.textContent = omega.toFixed(1); });
+  addBtn.addEventListener("click", (e) => { e.stopPropagation(); spawnOrb(); });
+  resetBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  canvas.addEventListener("click", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    if (balls[0]) {
+      const dx = mx - balls[0].x, dy = my - balls[0].y;
+      const d = Math.hypot(dx, dy) || 1;
+      balls[0].vx += (dx / d) * 260;
+      balls[0].vy += (dy / d) * 260;
+    }
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space") { e.preventDefault(); spawnOrb(); }
+    if (e.code === "KeyR") { e.preventDefault(); reset(); }
+  });
+  window.addEventListener("resize", () => { resize(); reset(); });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

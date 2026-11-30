@@ -1,0 +1,41 @@
+{
+  "id": "gpt-4-0314--metro-sign-zh",
+  "modelSlug": "gpt-4-0314",
+  "templateSlug": "metro-sign-zh",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-04-12T09:50:00Z",
+  "renderMode": "svg",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "美式州际公路绿牌风「春风里站」",
+    "en": "US Interstate Highway Style 'Chunfengli Station'"
+  },
+  "curatorNote": {
+    "zh": "文化语境的绝佳切片：海外初代神机结构工整、零溢出，却下意识把中国城市地铁灯箱画成了深绿底双白边的美国洲际公路指示牌，连 B 口都像高速匝道黄色出口标。它懂几何对齐，却尚未见过中国早高峰的站台灯箱。",
+    "en": "A revealing cultural artifact: structurally neat with zero overflow, yet GPT-4-0314 instinctively turns a Chinese subway lightbox into a dark-green American Interstate highway sign complete with a yellow ramp exit tab."
+  },
+  "excerpt": {
+    "zh": "排版工整无溢出，却画成深绿白框的美式洲际公路指示牌，中英字距略显生硬。",
+    "en": "Clean layout, but styled unmistakably as a green American Interstate highway board with stiff kerning."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"760\" height=\"280\" fill=\"#dbe4ee\"/>\n  <!-- American Highway Green Sign Style -->\n  <rect x=\"24\" y=\"22\" width=\"712\" height=\"236\" rx=\"16\" fill=\"#006747\"/>\n  <rect x=\"34\" y=\"32\" width=\"692\" height=\"216\" rx=\"10\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/>\n  <!-- Top Highway Shield -->\n  <rect x=\"56\" y=\"48\" width=\"110\" height=\"34\" rx=\"6\" fill=\"#ffffff\"/>\n  <text x=\"111\" y=\"71\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#006747\" text-anchor=\"middle\">LINE 7</text>\n  <!-- Stiff centered station title -->\n  <text x=\"380\" y=\"96\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"34\" font-weight=\"700\" letter-spacing=\"4\" fill=\"#ffffff\" text-anchor=\"middle\">春风里</text>\n  <text x=\"380\" y=\"124\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"18\" letter-spacing=\"2\" fill=\"#d1fae5\" text-anchor=\"middle\">CHUNFENGLI STATION</text>\n  <line x1=\"56\" y1=\"144\" x2=\"704\" y2=\"144\" stroke=\"#ffffff\" stroke-width=\"2\" opacity=\"0.65\"/>\n  <!-- Bottom columns -->\n  <text x=\"135\" y=\"182\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"14\" fill=\"#a7f3d0\" text-anchor=\"middle\">PREVIOUS</text>\n  <text x=\"135\" y=\"214\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" fill=\"#cbd5e1\" text-anchor=\"middle\">云桥 (Yunqiao)</text>\n  <text x=\"372\" y=\"182\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"14\" fill=\"#a7f3d0\" text-anchor=\"middle\">NEXT →</text>\n  <text x=\"372\" y=\"214\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">青禾 (Qinghe)</text>\n  <!-- Highway Exit Tab -->\n  <rect x=\"526\" y=\"160\" width=\"174\" height=\"72\" rx=\"6\" fill=\"#facc15\"/>\n  <text x=\"613\" y=\"188\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"800\" fill=\"#111827\" text-anchor=\"middle\">EXIT B ↗</text>\n  <text x=\"613\" y=\"214\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"14\" font-weight=\"600\" fill=\"#111827\" text-anchor=\"middle\">春风里美术馆</text>\n</svg>",
+  "proof": {
+    "payloadSha256": "083c652576349734022e4a62ac46e91467f6bcdd61eb5310538d3f951c5e3b93",
+    "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+    "sizeBytes": 2139,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/08/3c/083c652576349734022e4a62ac46e91467f6bcdd61eb5310538d3f951c5e3b93",
+    "requestedModel": "gpt-4-0314",
+    "returnedModel": "gpt-4-0314",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6320,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

@@ -1,0 +1,29 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="420" fill="#f7f5ef"/>
+  <line x1="40" y1="364" x2="600" y2="364" stroke="#c8c4b8" stroke-width="2" stroke-dasharray="8 6"/>
+  <!-- Rear wheel -->
+  <circle cx="195" cy="308" r="50" fill="none" stroke="#334155" stroke-width="6"/>
+  <line x1="195" y1="258" x2="195" y2="358" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="145" y1="308" x2="245" y2="308" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Front wheel -->
+  <circle cx="435" cy="308" r="50" fill="none" stroke="#334155" stroke-width="6"/>
+  <line x1="435" y1="258" x2="435" y2="358" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="385" y1="308" x2="485" y2="308" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Simple trapezoid frame -->
+  <polyline points="195,308 260,232 410,232 435,308" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="260" y1="232" x2="312" y2="306" stroke="#3b82f6" stroke-width="4"/>
+  <line x1="410" y1="232" x2="428" y2="196" stroke="#334155" stroke-width="4"/>
+  <line x1="416" y1="196" x2="456" y2="192" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <rect x="236" y="212" width="42" height="10" rx="4" fill="#475569"/>
+  <!-- Goofy floating bird -->
+  <ellipse cx="304" cy="158" rx="58" ry="36" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <path d="M 272 156 Q 305 138 338 164" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+  <circle cx="368" cy="112" r="26" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <circle cx="376" cy="106" r="9" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="378" cy="106" r="4" fill="#0f172a"/>
+  <path d="M 392 108 L 474 118 L 392 126 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <path d="M 392 122 Q 430 156 462 120" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+  <!-- Dangling legs -->
+  <line x1="292" y1="194" x2="282" y2="244" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  <line x1="320" y1="194" x2="332" y2="246" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+</svg>

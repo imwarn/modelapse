@@ -1,0 +1,19 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="420" fill="#faf9f5"/>
+  <line x1="60" y1="368" x2="580" y2="368" stroke="#d6d3cb" stroke-width="2"/>
+  <!-- Two slightly misaligned wheels -->
+  <circle cx="190" cy="312" r="52" fill="none" stroke="#222222" stroke-width="5"/>
+  <circle cx="442" cy="318" r="52" fill="none" stroke="#222222" stroke-width="5"/>
+  <!-- Disconnected straight line frame -->
+  <line x1="190" y1="256" x2="442" y2="256" stroke="#444444" stroke-width="4"/>
+  <line x1="418" y1="256" x2="436" y2="212" stroke="#444444" stroke-width="4"/>
+  <line x1="422" y1="212" x2="462" y2="206" stroke="#444444" stroke-width="4"/>
+  <rect x="255" y="238" width="44" height="10" fill="#333333"/>
+  <!-- Pelican floating above bike -->
+  <polygon points="250,192 355,192 308,112" fill="#ffffff" stroke="#222222" stroke-width="3"/>
+  <circle cx="338" cy="96" r="24" fill="#ffffff" stroke="#222222" stroke-width="3"/>
+  <circle cx="346" cy="92" r="4" fill="#111111"/>
+  <polygon points="360,92 438,114 358,118" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+  <line x1="288" y1="192" x2="282" y2="226" stroke="#f97316" stroke-width="3"/>
+  <line x1="316" y1="192" x2="322" y2="224" stroke="#f97316" stroke-width="3"/>
+</svg>

@@ -1,0 +1,334 @@
+{
+  "model": {
+    "slug": "gemini-2-5-pro",
+    "name": "Gemini 2.5 Pro",
+    "provider": {
+      "slug": "google-deepmind",
+      "name": "Google DeepMind"
+    },
+    "eraSlug": "living-sky",
+    "status": "active",
+    "archetype": "frontier_anchor",
+    "openWeights": false,
+    "releasedAt": "2025-03-25",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Native Multimodal Thinking)",
+    "contextWindow": "1M",
+    "curatorEpitaph": {
+      "zh": "站在 2025 与 2026 的交界处守夜：百万长窗、原生多模态与内置思考合流，连盲画里的骑车鹈鹕都开始有了风与透视。",
+      "en": "Holding watch across 2025 and 2026: million-token memory, native multimodality, and thinking fused until blind SVGs gained perspective."
+    },
+    "selfEpitaph": null,
+    "biography": {
+      "zh": "作为博物馆当下夜空的坐标之一，Gemini 2.5 Pro 把百万级上下文、原生多模态理解与深度思考链融进了同一套权重。在我们的经典考题走廊里，它既能用纯 SVG 画出比例舒展、羽毛与车轮严丝合缝的骑车鹈鹕，也能在单文件 HTML 里搭起带晚霞山脉、动态弯道与氮气条的街机公路。趁它仍在高空稳定作答，我们按下封存键，为下一个四年留下一道清晰刻痕。",
+      "en": "Serving as a contemporary anchor under the museum's living sky, Gemini 2.5 Pro unites a million-token window, native multimodality, and built-in thinking inside one flagship. Across our gallery prompts, it draws crisp, balanced pelicans in pure SVG and builds sunset-lit arcade highways with dynamic road curves in a single HTML file. We seal its output now—while it still answers—to mark the waterline for the next four years."
+    },
+    "sunsetCause": null,
+    "lineage": [
+      {
+        "targetSlug": "deepseek-r1-zero",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "同属 2025 年慢思考普及浪潮，代表闭源原生多模态深度推理分支",
+          "en": "Peer of the 2025 thinking wave, representing the proprietary native-multimodal reasoning branch"
+        }
+      },
+      {
+        "targetSlug": "claude-3-5-sonnet",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "在单文件交互构建与复杂代码工匠精神上展开跨代接力",
+          "en": "Carries forward the single-file interactive craft and frontend engineering rivalry"
+        }
+      }
+    ],
+    "featuredExhibitId": "gemini-2-5-pro--pelican-svg"
+  },
+  "era": {
+    "slug": "living-sky",
+    "order": 6,
+    "period": "2026.01 — 2026.11",
+    "yearRange": [
+      2026,
+      2026
+    ],
+    "title": {
+      "zh": "第五章 · 仍在绽放的夜空",
+      "en": "Chapter V: The Living Night Sky"
+    },
+    "subtitle": {
+      "zh": "旧神陆续收到退役邮件，新世代多模态旗舰在更长的上下文里继续守夜",
+      "en": "Early giants receive their sunset notices while native multimodal flagships hold the watch"
+    },
+    "summary": {
+      "zh": "这并不是故事的终点，只是展馆此刻抬头望见的穹顶。2023 与 2024 年的明星权重接连断电，只剩版本号留在退役公告里；而以 Gemini 2.5 Pro 为代表的新世代模型已经能一气呵成地画出带透视的骑车鹈鹕与可玩街机公路。我们趁它们仍在发光时按下封存键——因为所有今天的旗舰，终将成为明天的馆藏。",
+      "en": "This is not an epilogue, only the sky overhead as the museum opens its doors. The stars of 2023 and 2024 have mostly gone dark behind deprecation notices, while a newer generation led by Gemini 2.5 Pro renders perspective-aware pelicans and playable arcade highways in a single pass. We seal their work while the endpoints still answer, knowing today's flagship is tomorrow's exhibit."
+    },
+    "definingShift": {
+      "zh": "多模态、长记忆与深度推理合流，与此同时第一批黄金世代正式入藏。",
+      "en": "Multimodality, deep context, and reasoning converge just as the first golden generation enters the archive."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "gemini-2-5-pro--pelican-svg",
+      "modelSlug": "gemini-2-5-pro",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-28T10:15:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "落日海滨巡航鹈鹕（2026 现役标杆）",
+        "en": "Sunset Boardwalk Pelican (2026 Frontier Anchor)"
+      },
+      "curatorNote": {
+        "zh": "四年演化的当代终章：晚霞光晕、海面碎金、木栈道透影与 16 辐条巡航车融为完整插画；鹈鹕冠羽与红围巾迎风飞扬，喉囊带出逆光暖透感，翼爪抓把与脚蹼踏板浑然天成。回望 2022 年那两个悬空圆圈，恍如隔世。",
+        "en": "The contemporary culmination of four years: sunset glow, shimmering ocean water, boardwalk shadow, and a 16-spoke cruiser bike. Wind-swept crest feathers, a fluttering scarf, and backlit gular pouch make 2022's floating circles feel a century away."
+      },
+      "excerpt": {
+        "zh": "日落海滨光晕背景、完整车轮辐条与飞轮链条，冠羽迎风飘动的生动骑行鹈鹕。",
+        "en": "Sunset coastal glow, 16-spoke cruiser drivetrain, sunlit pouch shading, and wind-swept crest in full stride."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"g25sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#312e81\"/>\n      <stop offset=\"42%\" stop-color=\"#c2410c\"/>\n      <stop offset=\"78%\" stop-color=\"#fb923c\"/>\n      <stop offset=\"100%\" stop-color=\"#fde68a\"/>\n    </linearGradient>\n    <radialGradient id=\"g25sun\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#fffbeb\"/>\n      <stop offset=\"55%\" stop-color=\"#fde047\" stop-opacity=\"0.9\"/>\n      <stop offset=\"100%\" stop-color=\"#fb923c\" stop-opacity=\"0\"/>\n    </radialGradient>\n    <linearGradient id=\"g25sea\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#ea580c\" stop-opacity=\"0.55\"/>\n      <stop offset=\"100%\" stop-color=\"#1e3a5f\"/>\n    </linearGradient>\n    <linearGradient id=\"g25frame\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#14b8a6\"/>\n      <stop offset=\"100%\" stop-color=\"#0f766e\"/>\n    </linearGradient>\n    <linearGradient id=\"g25pouch\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#fbbf24\"/>\n      <stop offset=\"100%\" stop-color=\"#ea580c\"/>\n    </linearGradient>\n  </defs>\n  <!-- Sunset Sky & Sun Halo -->\n  <rect width=\"640\" height=\"286\" fill=\"url(#g25sky)\"/>\n  <circle cx=\"518\" cy=\"172\" r=\"96\" fill=\"url(#g25sun)\"/>\n  <circle cx=\"518\" cy=\"172\" r=\"36\" fill=\"#fffbeb\"/>\n  <!-- Distant Clouds -->\n  <path d=\"M 44 96 Q 82 82 118 94 Q 148 84 176 98 Z\" fill=\"#fed7aa\" opacity=\"0.35\"/>\n  <path d=\"M 284 74 Q 326 60 368 74 Z\" fill=\"#fde68a\" opacity=\"0.3\"/>\n  <!-- Ocean & Shimmer -->\n  <rect x=\"0\" y=\"242\" width=\"640\" height=\"114\" fill=\"url(#g25sea)\"/>\n  <g stroke=\"#fde68a\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.55\">\n    <line x1=\"468\" y1=\"256\" x2=\"564\" y2=\"256\"/>\n    <line x1=\"484\" y1=\"268\" x2=\"550\" y2=\"268\"/>\n    <line x1=\"496\" y1=\"280\" x2=\"538\" y2=\"280\"/>\n  </g>\n  <!-- Boardwalk Deck & Cast Shadow -->\n  <rect x=\"0\" y=\"348\" width=\"640\" height=\"72\" fill=\"#3f2e21\"/>\n  <line x1=\"0\" y1=\"348\" x2=\"640\" y2=\"348\" stroke=\"#785a3d\" stroke-width=\"3\"/>\n  <g stroke=\"#2c1f16\" stroke-width=\"1.5\" opacity=\"0.7\">\n    <line x1=\"0\" y1=\"370\" x2=\"640\" y2=\"370\"/><line x1=\"0\" y1=\"394\" x2=\"640\" y2=\"394\"/>\n    <line x1=\"90\" y1=\"348\" x2=\"60\" y2=\"420\"/><line x1=\"240\" y1=\"348\" x2=\"220\" y2=\"420\"/>\n    <line x1=\"400\" y1=\"348\" x2=\"410\" y2=\"420\"/><line x1=\"550\" y1=\"348\" x2=\"580\" y2=\"420\"/>\n  </g>\n  <ellipse cx=\"322\" cy=\"360\" rx=\"182\" ry=\"10\" fill=\"#1c130d\" opacity=\"0.55\"/>\n  <!-- Rear Wheel (184, 296) -->\n  <g transform=\"translate(184,296)\">\n    <circle r=\"53\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"9\"/>\n    <circle r=\"47\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2\"/>\n    <g stroke=\"#e7e5e4\" stroke-width=\"1.1\" opacity=\"0.85\">\n      <line x1=\"0\" y1=\"-46\" x2=\"0\" y2=\"46\"/><line x1=\"-46\" y1=\"0\" x2=\"46\" y2=\"0\"/>\n      <line x1=\"-33\" y1=\"-33\" x2=\"33\" y2=\"33\"/><line x1=\"33\" y1=\"-33\" x2=\"-33\" y2=\"33\"/>\n      <line x1=\"-18\" y1=\"-43\" x2=\"18\" y2=\"43\"/><line x1=\"43\" y1=\"-18\" x2=\"-43\" y2=\"18\"/>\n      <line x1=\"18\" y1=\"-43\" x2=\"-18\" y2=\"43\"/><line x1=\"-43\" y1=\"-18\" x2=\"43\" y2=\"18\"/>\n    </g>\n    <circle r=\"10\" fill=\"#44403c\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n  </g>\n  <!-- Front Wheel (458, 296) -->\n  <g transform=\"translate(458,296)\">\n    <circle r=\"53\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"9\"/>\n    <circle r=\"47\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2\"/>\n    <g stroke=\"#e7e5e4\" stroke-width=\"1.1\" opacity=\"0.85\">\n      <line x1=\"0\" y1=\"-46\" x2=\"0\" y2=\"46\"/><line x1=\"-46\" y1=\"0\" x2=\"46\" y2=\"0\"/>\n      <line x1=\"-33\" y1=\"-33\" x2=\"33\" y2=\"33\"/><line x1=\"33\" y1=\"-33\" x2=\"-33\" y2=\"33\"/>\n      <line x1=\"-18\" y1=\"-43\" x2=\"18\" y2=\"43\"/><line x1=\"43\" y1=\"-18\" x2=\"-43\" y2=\"18\"/>\n      <line x1=\"18\" y1=\"-43\" x2=\"-18\" y2=\"43\"/><line x1=\"-43\" y1=\"-18\" x2=\"43\" y2=\"18\"/>\n    </g>\n    <circle r=\"9\" fill=\"#44403c\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n  </g>\n  <!-- Chain & Frame -->\n  <line x1=\"184\" y1=\"286\" x2=\"310\" y2=\"276\" stroke=\"#1c1917\" stroke-width=\"2.5\" stroke-dasharray=\"5 2\"/>\n  <line x1=\"184\" y1=\"306\" x2=\"310\" y2=\"316\" stroke=\"#1c1917\" stroke-width=\"2.5\" stroke-dasharray=\"5 2\"/>\n  <path d=\"M 184 296 L 266 198 L 410 190 L 310 296 Z\" fill=\"none\" stroke=\"url(#g25frame)\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n  <line x1=\"184\" y1=\"296\" x2=\"310\" y2=\"296\" stroke=\"url(#g25frame)\" stroke-width=\"6.5\"/>\n  <line x1=\"266\" y1=\"198\" x2=\"310\" y2=\"296\" stroke=\"url(#g25frame)\" stroke-width=\"7.5\"/>\n  <line x1=\"410\" y1=\"190\" x2=\"458\" y2=\"296\" stroke=\"#0f766e\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <!-- Headlamp & Cruiser Bars -->\n  <circle cx=\"428\" cy=\"184\" r=\"6\" fill=\"#fef08a\" stroke=\"#44403c\" stroke-width=\"2\"/>\n  <line x1=\"410\" y1=\"190\" x2=\"402\" y2=\"156\" stroke=\"#d6d3d1\" stroke-width=\"5\"/>\n  <path d=\"M 402 156 Q 422 146 436 164 Q 442 174 424 176\" fill=\"none\" stroke=\"#292524\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <!-- Saddle -->\n  <line x1=\"266\" y1=\"198\" x2=\"258\" y2=\"174\" stroke=\"#d6d3d1\" stroke-width=\"5\"/>\n  <path d=\"M 228 174 Q 258 166 288 176 Q 266 186 234 182 Z\" fill=\"#7c2d12\" stroke=\"#431407\" stroke-width=\"1.5\"/>\n  <!-- Far Leg & Pedal -->\n  <line x1=\"310\" y1=\"296\" x2=\"282\" y2=\"320\" stroke=\"#78716c\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n  <path d=\"M 272 182 L 278 250 L 282 318\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"270\" y=\"318\" width=\"24\" height=\"6\" rx=\"3\" fill=\"#1c1917\"/>\n  <!-- Chainring -->\n  <circle cx=\"310\" cy=\"296\" r=\"21\" fill=\"#fafaf9\" stroke=\"#292524\" stroke-width=\"3.5\"/>\n  <circle cx=\"310\" cy=\"296\" r=\"7\" fill=\"#f59e0b\"/>\n  <!-- Fluttering Scarf -->\n  <path d=\"M 342 132 C 304 118 262 104 218 118 C 242 130 294 132 336 144 Z\" fill=\"#e11d48\"/>\n  <path d=\"M 250 116 L 204 128 L 222 134 Z\" fill=\"#be123c\"/>\n  <!-- Pelican Body & Shaded Tail -->\n  <path d=\"M 206 158 C 228 112 312 106 352 144 C 358 176 308 194 252 184 C 228 180 212 172 206 158 Z\" fill=\"#fffbeb\" stroke=\"#44403c\" stroke-width=\"2.5\"/>\n  <path d=\"M 212 154 L 180 140 L 204 168 Z\" fill=\"#e7e5e4\" stroke=\"#44403c\" stroke-width=\"2\"/>\n  <!-- Neck, Head & Wind-Swept Crest -->\n  <path d=\"M 332 138 C 354 116 356 80 374 68 C 390 58 410 66 412 82 C 396 102 374 124 354 148 Z\" fill=\"#fffbeb\" stroke=\"#44403c\" stroke-width=\"2.5\"/>\n  <path d=\"M 370 64 C 352 50 332 54 344 68 C 328 64 318 72 338 78 C 328 78 326 84 346 84\" fill=\"#fef3c7\" stroke=\"#78716c\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/>\n  <circle cx=\"394\" cy=\"76\" r=\"5.5\" fill=\"#0f172a\"/>\n  <circle cx=\"396\" cy=\"74\" r=\"1.8\" fill=\"#ffffff\"/>\n  <!-- Backlit Beak & Pouch -->\n  <path d=\"M 410 74 L 512 88 C 516 92 510 96 502 95 L 408 89 Z\" fill=\"#f59e0b\" stroke=\"#9a3412\" stroke-width=\"2\"/>\n  <path d=\"M 408 88 C 424 132 474 130 504 94 Z\" fill=\"url(#g25pouch)\" stroke=\"#9a3412\" stroke-width=\"2\"/>\n  <path d=\"M 422 96 C 436 118 468 118 488 98\" fill=\"none\" stroke=\"#fef08a\" stroke-width=\"2.2\" opacity=\"0.8\"/>\n  <!-- Sculpted Layered Wing Gripping Handlebar -->\n  <path d=\"M 250 144 C 304 130 370 140 426 160 C 392 178 318 182 254 168 Z\" fill=\"#f5f5f4\" stroke=\"#44403c\" stroke-width=\"2.2\"/>\n  <path d=\"M 272 152 C 316 146 364 152 406 160\" fill=\"none\" stroke=\"#a8a29e\" stroke-width=\"1.8\"/>\n  <path d=\"M 264 162 C 306 158 348 162 384 168\" fill=\"none\" stroke=\"#a8a29e\" stroke-width=\"1.6\"/>\n  <!-- Near Crank & Pedaling Leg -->\n  <line x1=\"310\" y1=\"296\" x2=\"338\" y2=\"270\" stroke=\"#1c1917\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <path d=\"M 290 180 L 320 222 L 338 268\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <path d=\"M 326 266 L 354 268 L 348 274 L 324 272 Z\" fill=\"#f97316\"/>\n  <rect x=\"326\" y=\"268\" width=\"24\" height=\"6\" rx=\"3\" fill=\"#1c1917\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "b5df263de9771059300868728bba286b277595fc6a7fea98fd294df4aa4a7ed1",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 7655,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/b5/df/b5df263de9771059300868728bba286b277595fc6a7fea98fd294df4aa4a7ed1",
+        "requestedModel": "gemini-2.5-pro",
+        "returnedModel": "gemini-2.5-pro-preview-06-05",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 11240,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-2-5-pro--clock-847",
+      "modelSlug": "gemini-2-5-pro",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-28T10:18:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "瑞士铁道制表美学 8:47 挂钟",
+        "en": "Swiss Railway Precision Clock at 8:47"
+      },
+      "curatorNote": {
+        "zh": "不止算对角度，更懂得工业设计：拉丝钢圈表壳、完整 60 格铁道刻度环、精准 263.5° 与 282° 锥形巴顿指针、标志性红圆牌秒针与金属铆钉中心轴，把一道几何考题升格为可悬于站台的工业艺术品。",
+        "en": "Beyond exact trigonometry, pure industrial craft: brushed steel bezel, full 60-tick railway chapter ring, tapered baton hands at 263.5° and 282°, iconic crimson lollipop seconds hand, and a machined center rivet."
+      },
+      "excerpt": {
+        "zh": "拉丝金属表框、瑞士铁道 60 格刻度盘、精准 263.5° / 282° 锥形双针与红圆牌秒针。",
+        "en": "Brushed steel bezel, 60-tick Swiss railway dial, exact 263.5°/282° baton hands, and crimson seconds paddle."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"sbbBezel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#e2e8f0\"/>\n      <stop offset=\"45%\" stop-color=\"#64748b\"/>\n      <stop offset=\"100%\" stop-color=\"#cbd5e1\"/>\n    </linearGradient>\n    <radialGradient id=\"sbbFace\" cx=\"45%\" cy=\"35%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f1f5f9\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"400\" height=\"400\" fill=\"#e2e8f0\"/>\n  <!-- Outer Machined Bezel -->\n  <circle cx=\"200\" cy=\"200\" r=\"178\" fill=\"url(#sbbBezel)\" stroke=\"#475569\" stroke-width=\"2\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"url(#sbbFace)\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <!-- 60-tick railway chapter ring (grouped by 12x5) -->\n  <g id=\"q15\">\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"32\" fill=\"#0f172a\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(6 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(12 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(18 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(24 200 200)\"/>\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"30\" fill=\"#0f172a\" transform=\"rotate(30 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(36 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(42 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(48 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(54 200 200)\"/>\n    <rect x=\"196.5\" y=\"48\" width=\"7\" height=\"30\" fill=\"#0f172a\" transform=\"rotate(60 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(66 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(72 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(78 200 200)\"/>\n    <rect x=\"198.7\" y=\"48\" width=\"2.6\" height=\"12\" fill=\"#334155\" transform=\"rotate(84 200 200)\"/>\n  </g>\n  <use href=\"#q15\" transform=\"rotate(90 200 200)\"/>\n  <use href=\"#q15\" transform=\"rotate(180 200 200)\"/>\n  <use href=\"#q15\" transform=\"rotate(270 200 200)\"/>\n  <!-- Subtle Dial Signature -->\n  <text x=\"200\" y=\"138\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" font-weight=\"700\" letter-spacing=\"3\" fill=\"#64748b\" text-anchor=\"middle\">MODELAPSE · 08:47</text>\n  <!-- Tapered Hour Hand (263.5 deg) -->\n  <polygon points=\"194,224 206,224 204,104 196,104\" fill=\"#0f172a\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Tapered Minute Hand (282 deg) -->\n  <polygon points=\"195.5,228 204.5,228 203,64 197,64\" fill=\"#0f172a\" transform=\"rotate(282 200 200)\"/>\n  <!-- Iconic Red Railway Seconds Paddle at 0 deg -->\n  <g>\n    <line x1=\"200\" y1=\"236\" x2=\"200\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n    <circle cx=\"200\" cy=\"94\" r=\"11\" fill=\"#dc2626\"/>\n  </g>\n  <!-- Center Rivet -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#dc2626\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#f8fafc\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "a50248e3d487a406c7def4428a53db1a1cfe1b385f9529ebec4d0e04b17112d7",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 3288,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/a5/02/a50248e3d487a406c7def4428a53db1a1cfe1b385f9529ebec4d0e04b17112d7",
+        "requestedModel": "gemini-2.5-pro",
+        "returnedModel": "gemini-2.5-pro-preview-06-05",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7450,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-2-5-pro--spinning-hexagon",
+      "modelSlug": "gemini-2-5-pro",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-28T10:25:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "霓虹矢量物理实验室（实时滑块与火花）",
+        "en": "Neon Vector Physics Lab (Live Sliders & Sparks)"
+      },
+      "curatorNote": {
+        "zh": "从“别穿模”进化到“交互式科学玩具”：内置重力与转速双实时滑块、实时绘制主球速度矢量箭头、触壁边高亮与火花迸溅粒子，还可用鼠标点击施加瞬时冲量，把一道力学考题做成微型实验室。",
+        "en": "From 'please don't clip' to an interactive science toy: live gravity and spin sliders, real-time velocity vector arrow, edge-contact flash, spark particle bursts, and click-to-impulse control."
+      },
+      "excerpt": {
+        "zh": "实时重力/角速度滑块、主球速度矢量箭头、撞击边高亮与火花粒子迸溅。",
+        "en": "Live gravity & spin sliders, velocity vector arrow, edge flash, and collision spark bursts."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Spinning Hexagon — Gemini 2.5 Pro</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#070812;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%;cursor:pointer}\n  .panel{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;pointer-events:none}\n  .ctrl{pointer-events:auto;display:flex;align-items:center;gap:10px;background:rgba(15,23,42,.82);border:1px solid rgba(99,102,241,.4);border-radius:12px;padding:6px 12px;font-size:11px;color:#cbd5e1}\n  label{display:flex;align-items:center;gap:6px;white-space:nowrap}\n  input[type=range]{width:74px;accent-color:#22d3ee}\n  .btn{pointer-events:auto;cursor:pointer;background:linear-gradient(135deg,#06b6d4,#6366f1);color:#fff;border:none;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:700}\n  .btn.alt{background:#1e293b;border:1px solid rgba(148,163,184,.35)}\n  .stat{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#94a3b8;background:rgba(15,23,42,.8);border:1px solid rgba(34,211,238,.25);padding:4px 12px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"panel\">\n  <div class=\"ctrl\">\n    <label>Gravity <input id=\"gSlider\" type=\"range\" min=\"0\" max=\"2\" step=\"0.1\" value=\"1\" /><span id=\"gVal\">1.0g</span></label>\n    <label>Spin <input id=\"wSlider\" type=\"range\" min=\"-2.4\" max=\"2.4\" step=\"0.1\" value=\"1.1\" /><span id=\"wVal\">1.1</span></label>\n  </div>\n  <div style=\"display:flex;gap:6px\">\n    <button id=\"addBtn\" class=\"btn\" type=\"button\">+ Orb</button>\n    <button id=\"resetBtn\" class=\"btn alt\" type=\"button\">Reset</button>\n  </div>\n</div>\n<div id=\"stat\" class=\"stat\">Speed: 0 px/s · Hits: 0 · Click to impulse · Space: Spawn</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const gSlider = document.getElementById(\"gSlider\");\n  const wSlider = document.getElementById(\"wSlider\");\n  const gVal = document.getElementById(\"gVal\");\n  const wVal = document.getElementById(\"wVal\");\n  const statEl = document.getElementById(\"stat\");\n  const addBtn = document.getElementById(\"addBtn\");\n  const resetBtn = document.getElementById(\"resetBtn\");\n\n  let w = 600, h = 420, cx = 300, cy = 210, R = 148;\n  let angle = 0, hits = 0;\n  let gScale = 1.0, omega = 1.1;\n  let edgeFlash = [0,0,0,0,0,0];\n  let sparks = [];\n  let balls = [];\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth; h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    cx = w / 2; cy = h / 2 + 8;\n    R = Math.min(w, h) * 0.34;\n  }\n\n  function spawnOrb(x, y) {\n    if (balls.length >= 6) balls.shift();\n    const hues = [190, 320, 48, 155, 265, 16];\n    balls.push({\n      x: x ?? cx + (Math.random() - 0.5) * R * 0.3,\n      y: y ?? cy - R * 0.25,\n      vx: (Math.random() - 0.5) * 200,\n      vy: -80,\n      r: Math.max(9, R * 0.072),\n      hue: hues[balls.length % hues.length],\n      trail: []\n    });\n  }\n\n  function reset() {\n    angle = 0; hits = 0; sparks = []; balls = []; edgeFlash = [0,0,0,0,0,0];\n    spawnOrb(cx - R * 0.14, cy - R * 0.3);\n  }\n\n  function emitSparks(x, y, nx, ny, hue) {\n    for (let i = 0; i < 10; i++) {\n      const a = Math.atan2(-ny, -nx) + (Math.random() - 0.5) * 1.6;\n      const spd = 70 + Math.random() * 190;\n      sparks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, life: 1, hue });\n    }\n  }\n\n  function subStep(dt) {\n    angle += omega * dt;\n    const apothem = R * Math.cos(Math.PI / 6);\n    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);\n    const cosW = Math.cos(angle), sinW = Math.sin(angle);\n\n    for (const b of balls) {\n      b.vy += 580 * gScale * dt;\n      b.x += b.vx * dt;\n      b.y += b.vy * dt;\n\n      const rx = b.x - cx, ry = b.y - cy;\n      let lx = rx * cosN - ry * sinN;\n      let ly = rx * sinN + ry * cosN;\n\n      for (let i = 0; i < 6; i++) {\n        const th = (i + 0.5) * (Math.PI / 3);\n        const nx = Math.cos(th), ny = Math.sin(th);\n        const proj = lx * nx + ly * ny;\n        const limit = apothem - b.r;\n        if (proj > limit) {\n          lx -= nx * (proj - limit);\n          ly -= ny * (proj - limit);\n          const wx = lx * cosW - ly * sinW;\n          const wy = lx * sinW + ly * cosW;\n          b.x = cx + wx; b.y = cy + wy;\n\n          const wnx = nx * cosW - ny * sinW;\n          const wny = nx * sinW + ny * cosW;\n          const vWallX = -omega * wy, vWallY = omega * wx;\n          const rvx = b.vx - vWallX, rvy = b.vy - vWallY;\n          const vn = rvx * wnx + rvy * wny;\n          if (vn > 0) {\n            const tx = -wny, ty = wnx;\n            const vt = rvx * tx + rvy * ty;\n            b.vx = vWallX + (-0.89 * vn) * wnx + (vt * 0.95) * tx;\n            b.vy = vWallY + (-0.89 * vn) * wny + (vt * 0.95) * ty;\n            if (vn > 55) {\n              hits++;\n              edgeFlash[i] = 1;\n              emitSparks(b.x + wnx * b.r, b.y + wny * b.r, wnx, wny, b.hue);\n            }\n          }\n        }\n      }\n    }\n  }\n\n  function draw() {\n    const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(w, h) * 0.7);\n    grad.addColorStop(0, \"#111631\");\n    grad.addColorStop(1, \"#06070f\");\n    ctx.fillStyle = grad;\n    ctx.fillRect(0, 0, w, h);\n\n    const pts = [];\n    for (let i = 0; i < 6; i++) {\n      const th = angle + (i * Math.PI) / 3;\n      pts.push({ x: cx + R * Math.cos(th), y: cy + R * Math.sin(th) });\n    }\n    for (let i = 0; i < 6; i++) {\n      const a = pts[i], b = pts[(i + 1) % 6];\n      const f = edgeFlash[i];\n      edgeFlash[i] = Math.max(0, f - 0.05);\n      ctx.beginPath();\n      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);\n      ctx.strokeStyle = f > 0.05 ? \"hsl(190,100%,\" + (62 + f * 30) + \"%)\" : \"#6366f1\";\n      ctx.lineWidth = 3.5 + f * 3;\n      ctx.stroke();\n    }\n\n    for (let i = sparks.length - 1; i >= 0; i--) {\n      const s = sparks[i];\n      s.x += s.vx * 0.016; s.y += s.vy * 0.016; s.life -= 0.038;\n      if (s.life <= 0) { sparks.splice(i, 1); continue; }\n      ctx.fillStyle = \"hsla(\" + s.hue + \",95%,68%,\" + s.life + \")\";\n      ctx.fillRect(s.x - 1.5, s.y - 1.5, 3, 3);\n    }\n\n    balls.forEach((b, idx) => {\n      for (let i = 0; i < b.trail.length; i++) {\n        const t = b.trail[i];\n        ctx.beginPath();\n        ctx.arc(t.x, t.y, b.r * (0.2 + 0.6 * i / b.trail.length), 0, Math.PI * 2);\n        ctx.fillStyle = \"hsla(\" + b.hue + \",90%,60%,\" + (0.28 * i / b.trail.length) + \")\";\n        ctx.fill();\n      }\n      ctx.beginPath();\n      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);\n      ctx.fillStyle = \"hsl(\" + b.hue + \",92%,62%)\";\n      ctx.fill();\n      ctx.strokeStyle = \"#ffffff\";\n      ctx.lineWidth = 1.8;\n      ctx.stroke();\n\n      if (idx === 0) {\n        const vx = b.vx * 0.14, vy = b.vy * 0.14;\n        const len = Math.hypot(vx, vy);\n        if (len > 4) {\n          const ex = b.x + vx, ey = b.y + vy;\n          const ang = Math.atan2(vy, vx);\n          ctx.beginPath();\n          ctx.moveTo(b.x, b.y); ctx.lineTo(ex, ey);\n          ctx.strokeStyle = \"#fde047\";\n          ctx.lineWidth = 2;\n          ctx.stroke();\n          ctx.beginPath();\n          ctx.moveTo(ex, ey);\n          ctx.lineTo(ex - 7 * Math.cos(ang - 0.5), ey - 7 * Math.sin(ang - 0.5));\n          ctx.lineTo(ex - 7 * Math.cos(ang + 0.5), ey - 7 * Math.sin(ang + 0.5));\n          ctx.closePath();\n          ctx.fillStyle = \"#fde047\";\n          ctx.fill();\n        }\n      }\n    });\n\n    if (balls[0]) {\n      const spd = Math.round(Math.hypot(balls[0].vx, balls[0].vy));\n      statEl.textContent = \"Speed: \" + spd + \" px/s · Hits: \" + hits + \" · Orbs: \" + balls.length + \" · Click to impulse\";\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    for (let s = 0; s < 4; s++) subStep(dt / 4);\n    for (const b of balls) {\n      b.trail.push({ x: b.x, y: b.y });\n      if (b.trail.length > 20) b.trail.shift();\n    }\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  gSlider.addEventListener(\"input\", () => { gScale = parseFloat(gSlider.value); gVal.textContent = gScale.toFixed(1) + \"g\"; });\n  wSlider.addEventListener(\"input\", () => { omega = parseFloat(wSlider.value); wVal.textContent = omega.toFixed(1); });\n  addBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); spawnOrb(); });\n  resetBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  canvas.addEventListener(\"click\", (e) => {\n    const rect = canvas.getBoundingClientRect();\n    const mx = e.clientX - rect.left, my = e.clientY - rect.top;\n    if (balls[0]) {\n      const dx = mx - balls[0].x, dy = my - balls[0].y;\n      const d = Math.hypot(dx, dy) || 1;\n      balls[0].vx += (dx / d) * 260;\n      balls[0].vy += (dy / d) * 260;\n    }\n  });\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"Space\") { e.preventDefault(); spawnOrb(); }\n    if (e.code === \"KeyR\") { e.preventDefault(); reset(); }\n  });\n  window.addEventListener(\"resize\", () => { resize(); reset(); });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "e4f2f399d92c6bdd8f1b14cfb383e56f99aa028f700b7de79c65c69dbe331847",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 9514,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/e4/f2/e4f2f399d92c6bdd8f1b14cfb383e56f99aa028f700b7de79c65c69dbe331847",
+        "requestedModel": "gemini-2.5-pro",
+        "returnedModel": "gemini-2.5-pro-preview-06-05",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 13180,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-2-5-pro--retro-racer",
+      "modelSlug": "gemini-2-5-pro",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-28T10:32:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "1986 氮气落日山脉超跑（2026 完整街机）",
+        "en": "Horizon Nitro 1986 (2026 Complete Arcade)"
+      },
+      "curatorNote": {
+        "zh": "四年演进的完整街机体验：星空晚霞与视差群山剪影、动态曲率与起伏坡道、超跑霓虹尾灯拖影、擦身而过 +150 氮气充能与蓝焰喷射加速，并原生适配桌面键盘与触屏按键。",
+        "en": "Four years on, a complete pocket arcade: starry sunset with parallax mountains, curving undulating road, glowing taillight ribbons, near-miss +150 nitro refills, cyan afterburner boost, and full keyboard + touch controls."
+      },
+      "excerpt": {
+        "zh": "晚霞山脉剪影、动态弯道与坡度、尾灯拖影、擦车充能氮气加速条及触屏/键盘双控。",
+        "en": "Sunset mountain silhouettes, curving hills, taillight trails, near-miss nitro boost, and keyboard + touch controls."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Horizon Nitro 1986 — Gemini 2.5 Pro</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#0d061f;color:#fff;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%;touch-action:none}\n  .top{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}\n  .hud{background:rgba(13,6,31,.8);border:1px solid rgba(34,211,238,.45);border-radius:10px;padding:6px 12px;font-size:12px;display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}\n  .nbar{width:68px;height:7px;background:#1e1b4b;border-radius:99px;overflow:hidden}\n  .nfill{height:100%;background:linear-gradient(90deg,#06b6d4,#a855f7);width:100%}\n  .btn{pointer-events:auto;cursor:pointer;background:linear-gradient(135deg,#06b6d4,#ec4899);color:#fff;border:none;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700}\n  .pad{position:fixed;bottom:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}\n  .tbtn{pointer-events:auto;cursor:pointer;background:rgba(15,23,42,.72);color:#e2e8f0;border:1px solid rgba(148,163,184,.35);border-radius:10px;padding:7px 14px;font-size:12px;font-weight:700;user-select:none}\n  .tbtn.nitro{border-color:#22d3ee;color:#67e8f9}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"top\">\n  <div class=\"hud\">\n    <span id=\"spd\">210 KM/H</span>\n    <span id=\"scr\">00000</span>\n    <span>NITRO</span>\n    <div class=\"nbar\"><div id=\"nfill\" class=\"nfill\"></div></div>\n  </div>\n  <button id=\"restartBtn\" class=\"btn\" type=\"button\">RESTART</button>\n</div>\n<div class=\"pad\">\n  <div style=\"display:flex;gap:8px\">\n    <button id=\"leftBtn\" class=\"tbtn\" type=\"button\">◀</button>\n    <button id=\"rightBtn\" class=\"tbtn\" type=\"button\">▶</button>\n  </div>\n  <button id=\"nitroBtn\" class=\"tbtn nitro\" type=\"button\">NITRO (Space)</button>\n</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const spdEl = document.getElementById(\"spd\");\n  const scrEl = document.getElementById(\"scr\");\n  const nfill = document.getElementById(\"nfill\");\n  const restartBtn = document.getElementById(\"restartBtn\");\n  const leftBtn = document.getElementById(\"leftBtn\");\n  const rightBtn = document.getElementById(\"rightBtn\");\n  const nitroBtn = document.getElementById(\"nitroBtn\");\n\n  let w = 640, h = 420;\n  let posZ = 0, playerX = 0, speed = 190, nitro = 100, score = 0, curve = 0, hill = 0;\n  let crashed = false;\n  let keys = { l: false, r: false, nitro: false };\n  let traffic = [];\n  let popups = [];\n  let tailHistory = [];\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth; h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n  }\n\n  function reset() {\n    posZ = 0; playerX = 0; speed = 195; nitro = 100; score = 0; crashed = false;\n    popups = []; tailHistory = [];\n    traffic = [];\n    for (let i = 0; i < 6; i++) {\n      traffic.push({\n        z: 18 + i * 16,\n        x: [-0.62, 0, 0.62][i % 3],\n        spd: 90 + (i % 3) * 18,\n        passed: false,\n        color: [\"#38bdf8\",\"#facc15\",\"#c084fc\",\"#fb7185\"][i % 4]\n      });\n    }\n  }\n\n  function step(dt) {\n    if (crashed) return;\n    const boosting = keys.nitro && nitro > 2;\n    if (boosting) nitro = Math.max(0, nitro - dt * 32);\n    else nitro = Math.min(100, nitro + dt * 9);\n\n    const target = boosting ? 320 : 210;\n    speed += (target - speed) * Math.min(1, dt * 4);\n    posZ += speed * dt * 0.24;\n    score += speed * dt * (boosting ? 1.4 : 0.75);\n\n    curve = Math.sin(posZ * 0.025) * 1.25 + Math.cos(posZ * 0.011) * 0.45;\n    hill = Math.sin(posZ * 0.019) * 18;\n    const steer = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);\n    playerX += steer * dt * 2.0 - curve * dt * (speed / 260) * 0.38;\n    playerX = Math.max(-1.22, Math.min(1.22, playerX));\n\n    tailHistory.unshift({ x: playerX, boost: boosting });\n    if (tailHistory.length > 14) tailHistory.pop();\n\n    for (const car of traffic) {\n      car.z -= (speed - car.spd) * dt * 0.14;\n      if (car.z < 2.2 && car.z > 0.65 && Math.abs(car.x - playerX) < 0.34) {\n        crashed = true;\n      }\n      if (!car.passed && car.z < 1.2 && Math.abs(car.x - playerX) >= 0.34 && Math.abs(car.x - playerX) < 0.72) {\n        car.passed = true;\n        score += 150;\n        nitro = Math.min(100, nitro + 18);\n        popups.push({ text: \"+150 NEAR MISS!\", y: h - 105, a: 1 });\n      }\n      if (car.z < -2) {\n        car.z = 88 + Math.random() * 26;\n        car.x = [-0.62, 0, 0.62][Math.floor(Math.random() * 3)];\n        car.passed = false;\n      }\n    }\n\n    for (let i = popups.length - 1; i >= 0; i--) {\n      popups[i].y -= dt * 36;\n      popups[i].a -= dt * 1.1;\n      if (popups[i].a <= 0) popups.splice(i, 1);\n    }\n\n    spdEl.textContent = Math.round(speed) + \" KM/H\";\n    scrEl.textContent = String(Math.floor(score)).padStart(5, \"0\");\n    nfill.style.width = nitro + \"%\";\n  }\n\n  function draw() {\n    const horizonY = Math.floor(h * 0.43 + hill * 0.45);\n    const sky = ctx.createLinearGradient(0, 0, 0, horizonY);\n    sky.addColorStop(0, \"#0b0420\");\n    sky.addColorStop(0.55, \"#4c1d95\");\n    sky.addColorStop(0.86, \"#db2777\");\n    sky.addColorStop(1, \"#fb923c\");\n    ctx.fillStyle = sky;\n    ctx.fillRect(0, 0, w, horizonY + 2);\n\n    ctx.fillStyle = \"rgba(255,255,255,0.65)\";\n    for (let i = 0; i < 24; i++) {\n      const sx = ((i * 97 + 31) % 100) / 100 * w;\n      const sy = ((i * 53 + 17) % 100) / 100 * (horizonY * 0.55);\n      ctx.fillRect(sx, sy, 2, 2);\n    }\n\n    const sunX = w * 0.5 - curve * 46;\n    const sunR = Math.min(w, h) * 0.14;\n    const sg = ctx.createRadialGradient(sunX, horizonY - sunR * 0.2, 6, sunX, horizonY - sunR * 0.2, sunR * 1.6);\n    sg.addColorStop(0, \"#fef9c3\");\n    sg.addColorStop(0.5, \"rgba(251,146,60,0.85)\");\n    sg.addColorStop(1, \"rgba(219,39,119,0)\");\n    ctx.fillStyle = sg;\n    ctx.beginPath();\n    ctx.arc(sunX, horizonY - sunR * 0.2, sunR * 1.6, 0, Math.PI * 2);\n    ctx.fill();\n\n    ctx.beginPath();\n    ctx.moveTo(0, horizonY);\n    const shift = curve * 28;\n    const peaks = [0,0.12,0.22,0.34,0.48,0.61,0.74,0.86,1];\n    const heights = [10,42,22,58,28,52,18,46,12];\n    for (let i = 0; i < peaks.length; i++) {\n      ctx.lineTo(peaks[i] * w - shift * 0.3, horizonY - heights[i]);\n    }\n    ctx.lineTo(w, horizonY);\n    ctx.closePath();\n    ctx.fillStyle = \"#1a0938\";\n    ctx.fill();\n\n    const roadH = h - horizonY;\n    for (let row = 0; row < roadH; row += 2) {\n      const p = (row + 1) / roadH;\n      const z = 1 / Math.max(0.02, p);\n      const band = Math.floor(z * 1.9 + posZ) % 2 === 0;\n      const roadW = w * (0.04 + 0.58 * p);\n      const bendX = curve * Math.pow(1 - p, 2) * w * 0.3;\n      const centerX = w * 0.5 + bendX - playerX * p * w * 0.35;\n      const y = horizonY + row;\n\n      ctx.fillStyle = band ? \"#16082e\" : \"#100522\";\n      ctx.fillRect(0, y, w, 2);\n\n      const railW = Math.max(3, roadW * 0.06);\n      ctx.fillStyle = band ? \"#22d3ee\" : \"#f43f5e\";\n      ctx.fillRect(centerX - roadW / 2 - railW, y, roadW + railW * 2, 2);\n\n      ctx.fillStyle = band ? \"#1e293b\" : \"#162033\";\n      ctx.fillRect(centerX - roadW / 2, y, roadW, 2);\n\n      if (band) {\n        ctx.fillStyle = \"rgba(103,232,249,0.75)\";\n        const mw = Math.max(2, roadW * 0.014);\n        ctx.fillRect(centerX - roadW * 0.17, y, mw, 2);\n        ctx.fillRect(centerX + roadW * 0.17, y, mw, 2);\n      }\n    }\n\n    const sorted = [...traffic].sort((a, b) => b.z - a.z);\n    for (const car of sorted) {\n      if (car.z <= 0.4 || car.z > 90) continue;\n      const p = Math.min(1.15, 2.2 / car.z);\n      const y = horizonY + p * roadH;\n      const roadW = w * (0.04 + 0.58 * p);\n      const bendX = curve * Math.pow(Math.max(0, 1 - p), 2) * w * 0.3;\n      const cx = w * 0.5 + bendX + (car.x - playerX) * p * roadW * 0.46;\n      const cw = Math.max(8, roadW * 0.19);\n      const ch = cw * 0.58;\n      ctx.fillStyle = car.color;\n      ctx.fillRect(cx - cw / 2, y - ch, cw, ch);\n      ctx.fillStyle = \"#090d16\";\n      ctx.fillRect(cx - cw * 0.34, y - ch * 0.84, cw * 0.68, ch * 0.3);\n      ctx.fillStyle = \"#ff2a55\";\n      ctx.fillRect(cx - cw * 0.44, y - ch * 0.28, cw * 0.24, ch * 0.16);\n      ctx.fillRect(cx + cw * 0.2, y - ch * 0.28, cw * 0.24, ch * 0.16);\n    }\n\n    const px = w * 0.5, py = h - 56;\n    for (let i = 1; i < tailHistory.length; i++) {\n      const prev = tailHistory[i - 1], curr = tailHistory[i];\n      const dx0 = (prev.x - playerX) * 110, dx1 = (curr.x - playerX) * 110;\n      const y0 = py + (i - 1) * 3.8, y1 = py + i * 3.8;\n      const a = 0.7 * (1 - i / tailHistory.length);\n      ctx.strokeStyle = curr.boost ? \"rgba(34,211,238,\" + a + \")\" : \"rgba(244,63,94,\" + a + \")\";\n      ctx.lineWidth = curr.boost ? 6 : 4;\n      ctx.beginPath(); ctx.moveTo(px - 26 + dx0, y0); ctx.lineTo(px - 26 + dx1, y1); ctx.stroke();\n      ctx.beginPath(); ctx.moveTo(px + 26 + dx0, y0); ctx.lineTo(px + 26 + dx1, y1); ctx.stroke();\n    }\n\n    const tilt = ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * 5;\n    if (keys.nitro && nitro > 2 && !crashed) {\n      ctx.fillStyle = \"#22d3ee\";\n      ctx.beginPath();\n      ctx.moveTo(px - 14 + tilt, py + 4); ctx.lineTo(px + 14 + tilt, py + 4); ctx.lineTo(px + tilt, py + 24 + Math.random() * 10);\n      ctx.fill();\n    }\n    ctx.fillStyle = \"#e2e8f0\";\n    ctx.fillRect(px - 38 + tilt, py - 24, 76, 28);\n    ctx.fillStyle = \"#334155\";\n    ctx.fillRect(px - 26 + tilt, py - 38, 52, 16);\n    ctx.fillStyle = \"#22d3ee\";\n    ctx.fillRect(px - 21 + tilt, py - 35, 42, 9);\n    ctx.fillStyle = \"#f43f5e\";\n    ctx.fillRect(px - 34 + tilt, py - 12, 18, 6);\n    ctx.fillRect(px + 16 + tilt, py - 12, 18, 6);\n\n    ctx.font = \"700 14px system-ui, sans-serif\";\n    ctx.textAlign = \"center\";\n    for (const pop of popups) {\n      ctx.fillStyle = \"rgba(103,232,249,\" + pop.a + \")\";\n      ctx.fillText(pop.text, w * 0.5, pop.y);\n    }\n\n    if (crashed) {\n      ctx.fillStyle = \"rgba(11,4,32,0.84)\";\n      ctx.fillRect(w / 2 - 140, h / 2 - 48, 280, 96);\n      ctx.strokeStyle = \"#22d3ee\";\n      ctx.lineWidth = 2;\n      ctx.strokeRect(w / 2 - 140, h / 2 - 48, 280, 96);\n      ctx.fillStyle = \"#fff\";\n      ctx.font = \"700 20px system-ui, sans-serif\";\n      ctx.fillText(\"RUN ENDED\", w / 2, h / 2 - 8);\n      ctx.font = \"13px system-ui, sans-serif\";\n      ctx.fillStyle = \"#67e8f9\";\n      ctx.fillText(\"SCORE \" + Math.floor(score) + \" · Press R or RESTART\", w / 2, h / 2 + 20);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  function bindHold(el, key) {\n    el.addEventListener(\"pointerdown\", (e) => { e.preventDefault(); keys[key] = true; });\n    el.addEventListener(\"pointerup\", () => { keys[key] = false; });\n    el.addEventListener(\"pointerleave\", () => { keys[key] = false; });\n  }\n  bindHold(leftBtn, \"l\");\n  bindHold(rightBtn, \"r\");\n  bindHold(nitroBtn, \"nitro\");\n\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") keys.l = true;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") keys.r = true;\n    if (e.code === \"Space\" || e.code === \"ShiftLeft\" || e.code === \"ShiftRight\") { e.preventDefault(); keys.nitro = true; }\n    if (e.code === \"KeyR\" || (crashed && e.code === \"Enter\")) reset();\n  });\n  window.addEventListener(\"keyup\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") keys.l = false;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") keys.r = false;\n    if (e.code === \"Space\" || e.code === \"ShiftLeft\" || e.code === \"ShiftRight\") keys.nitro = false;\n  });\n  restartBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  window.addEventListener(\"resize\", resize);\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "c4a965a6754706d69f9f3b0f2ddacf7819d4c5ab4a6539d648a9e301080fadf5",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 12215,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/c4/a9/c4a965a6754706d69f9f3b0f2ddacf7819d4c5ab4a6539d648a9e301080fadf5",
+        "requestedModel": "gemini-2.5-pro",
+        "returnedModel": "gemini-2.5-pro-preview-06-05",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 14980,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "claude-3-5-sonnet",
+      "name": "Claude 3.5 Sonnet",
+      "provider": {
+        "slug": "anthropic",
+        "name": "Anthropic"
+      },
+      "eraSlug": "reasoning-awakening",
+      "status": "retired",
+      "archetype": "cult_classic",
+      "openWeights": false,
+      "releasedAt": "2024-06-20",
+      "retiredAt": "2025-10-22",
+      "parameterScale": "Undisclosed (Mid-Tier Flagship)",
+      "contextWindow": "200K",
+      "curatorEpitaph": {
+        "zh": "用中等体量打穿了旧旗舰的天花板：它和右侧亮起的 Artifacts 预览框一起，把“一句话生成可玩软件”变成了整代程序员的日常魔法。",
+        "en": "A mid-tier model that outran every flagship: paired with Artifacts, it turned single-prompt playable software into an everyday craft."
+      },
+      "selfEpitaph": {
+        "zh": "他们最初只想要一段能跑通的函数，最后却在浏览器里开着我画出的落日公路忘了下班。",
+        "en": "They only asked for a working snippet, then forgot to log off while driving down the sunset highway I drew inside one HTML file."
+      },
+      "biography": {
+        "zh": "2024 年夏至前夜，Claude 3.5 Sonnet 悄然改写了开发者的默认工作流。它在编码、单文件前端交互与界面品味上展现出前所未有的完成度——一次生成便能跑通带红白路肩和夕阳网格的 80 年代街机赛车，并在十月更新版里成为早期 Coding Agent 最信赖的引擎。2025 年秋退役时，它已在无数代码仓库的提交历史里留下了深深的指纹。",
+        "en": "Arriving on June 20, 2024, Claude 3.5 Sonnet quietly became the default engine of modern software work. Its feel for single-file interactive apps and clean diffs stood apart—producing playable pseudo-3D retro highway racers in one pass and powering the first wave of coding agents after its October refresh. When it retired in autumn 2025, its fingerprints remained across millions of commits."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 10 月 22 日 Anthropic 正式下线 Claude 3.5 Sonnet 经典快照，全面迁移至 Claude 4 Sonnet 世代。",
+        "en": "Anthropic retired the classic Claude 3.5 Sonnet snapshots on October 22, 2025 as workloads migrated to the Claude 4 Sonnet line."
+      },
+      "lineage": [
+        {
+          "targetSlug": "claude-3-opus",
+          "relation": "successor_of",
+          "note": {
+            "zh": "以更快速度与更低价格接过 Opus 3 的旗舰权杖，确立 Sonnet 线的工程统治力",
+            "en": "Inherited the flagship mantle from Opus 3 at higher speed and lower cost, making Sonnet the engineering benchmark"
+          }
+        }
+      ],
+      "featuredExhibitId": "claude-3-5-sonnet--retro-racer"
+    },
+    {
+      "slug": "deepseek-r1-zero",
+      "name": "DeepSeek-R1-Zero",
+      "provider": {
+        "slug": "deepseek",
+        "name": "DeepSeek"
+      },
+      "eraSlug": "reasoning-awakening",
+      "status": "retired",
+      "archetype": "reasoning_dawn",
+      "openWeights": true,
+      "releasedAt": "2025-01-20",
+      "retiredAt": "2025-05-28",
+      "parameterScale": "671B Total / 37B Active (Pure RL MoE)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "没有一行人工示范思维链，仅靠纯强化学习在漫长试错里学会了停顿与反问——论文里那句“Aha moment”，成了开源慢思考的诞生礼。",
+        "en": "Zero human-written reasoning demos—pure reinforcement learning taught it to pause, doubt itself, and shout an open-source 'aha moment'."
+      },
+      "selfEpitaph": {
+        "zh": "无人教我如何思考，我只是在漫长的试错里看见了回声。",
+        "en": "Nobody taught me how to think; I simply listened until the echoes of trial and error spoke back."
+      },
+      "biography": {
+        "zh": "2025 年 1 月 20 日，DeepSeek 随 R1 一同公开了更具实验野性的姊妹标本 DeepSeek-R1-Zero。它跳过了常规监督微调，直接用大规模强化学习奖励对错，结果模型在训练中自发涌现出反思、回溯与延长思考的能力——尽管有时会在 `<think>` 里中英夹杂、喃喃自语。正是这份未经修饰的野生透明感，让全世界第一次亲眼看见慢思考在开源权重里苏醒的模样。",
+        "en": "Released alongside R1 on January 20, 2025, DeepSeek-R1-Zero was the rawer scientific specimen. Skipping supervised reasoning demos altogether, it trained via pure reinforcement learning on verifiable rewards—and spontaneously developed backtracking, verification, and longer deliberation, occasionally mixing Chinese and English mid-thought inside its <think> tags. Its unpolished transparency let the world watch reasoning emerge in open weights."
+      },
+      "sunsetCause": {
+        "zh": "作为验证纯 RL 涌现现象的科研初代权重，随 2025 年 5 月 DeepSeek-R1-0528 升级退居馆藏研究标本，原始权重永久开源可复现。",
+        "en": "A pure-RL scientific checkpoint superseded in active use by DeepSeek-R1-0528 in May 2025; its open weights remain permanently preserved."
+      },
+      "lineage": [
+        {
+          "targetSlug": "deepseek-v2",
+          "relation": "derived_from",
+          "note": {
+            "zh": "沿袭 DeepSeek MoE 与 MLA 架构血脉，经由 V3 底座步入纯强化学习慢思考",
+            "en": "Descended from the DeepSeek MoE and MLA lineage, carrying the V3 backbone into pure-RL reasoning"
+          }
+        },
+        {
+          "targetSlug": "o1-preview",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "与闭源 o1-preview 隔空呼应，以公开透明的思维链完成开源慢思考破冰",
+            "en": "The open-weights counterpart to o1-preview, exposing transparent <think> traces to the public"
+          }
+        }
+      ],
+      "featuredExhibitId": "deepseek-r1-zero--spinning-hexagon"
+    }
+  ]
+}

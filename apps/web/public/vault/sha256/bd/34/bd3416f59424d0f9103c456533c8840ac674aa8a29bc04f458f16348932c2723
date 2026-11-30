@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#f5f5f4"/>
+  <circle cx="200" cy="200" r="162" fill="#ffffff" stroke="#44403c" stroke-width="8"/>
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#292524" text-anchor="middle" dominant-baseline="central">
+    <text x="200" y="76">12</text>
+    <text x="324" y="200">3</text>
+    <text x="200" y="324">6</text>
+    <text x="76" y="200">9</text>
+  </g>
+  <!-- Hour hand straight at 8 -->
+  <line x1="200" y1="200" x2="130" y2="240" stroke="#1c1917" stroke-width="9" stroke-linecap="round"/>
+  <!-- Flipped minute hand pointing right (+78 deg instead of 282 deg) -->
+  <line x1="200" y1="200" x2="318" y2="175" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="200" r="7" fill="#1c1917"/>
+</svg>

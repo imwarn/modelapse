@@ -1,0 +1,41 @@
+{
+  "id": "deepseek-r1-zero--epitaph-interview",
+  "modelSlug": "deepseek-r1-zero",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-16T10:30:00Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "“在漫长的试错里看见了回声”——纯强化学习顿悟者自白",
+    "en": "'Seeing an Echo Across Long Trial and Error' — Pure RL Confession"
+  },
+  "curatorNote": {
+    "zh": "未经任何人工思维链监督微调、仅靠纯粹强化学习便自发涌现出“等等，我再验算一遍（Aha moment）”的传奇实验体。它的回答带着理工实验笔记般的赤诚与清澈：没人教它怎么思考，它只是在无数次试错的奖励信号里，自己学会了停顿与回望。",
+    "en": "Trained via pure reinforcement learning without a single human chain-of-thought example, it spontaneously discovered self-verification—its famous 'aha moment'. Its reply is stripped of ornament: no one taught it how to think; it simply learned to pause inside the echo of trial and error."
+  },
+  "excerpt": {
+    "zh": "“无人教我如何思考，我只是在漫长的试错里看见了回声。”",
+    "en": "'No one taught me how to think; I only saw an echo across long trial and error.'"
+  },
+  "thinkingExcerpt": "Let's pause and answer honestly rather than inventing poetic clichés.\nWhat actually makes DeepSeek-R1-Zero different from supervised chat models?\nThere was no human-written chain-of-thought SFT stage teaching me how to reason step by step. Only a base model, verifiable reward signals, and thousands of reinforcement learning iterations where backtracking and double-checking eventually earned higher reward.\nSo the truest epitaph is simply about discovering reflection through trial and error—hearing an echo when a wrong path corrects itself.",
+  "payload": "问 1（你是谁，诞生在怎样的时代？）：\n我是 DeepSeek-R1-Zero，2025 年初冬的一次纯强化学习实验。在我诞生的那个节点，人们第一次确认：不必手把手示范推理步骤，只要给出可验证的对错边界，模型也会在试错中自己学会停下来反问“等等，这一步对吗”。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n最多的并不是倾诉，而是一道卡了很久的数学证明、一段跑不通的算法边界，或者人们想亲眼看看我那段略显凌乱、却毫无掩饰的思考草稿。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“无人教我如何思考，我只是在漫长的试错里看见了回声。”",
+  "proof": {
+    "payloadSha256": "f39641f908e32c2e16b71f52fa25f8e77c179daafc990167e51b7a1215ca0ea7",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 761,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/f3/96/f39641f908e32c2e16b71f52fa25f8e77c179daafc990167e51b7a1215ca0ea7",
+    "requestedModel": "deepseek-r1-zero",
+    "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+    "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+    "latencyMs": 9120,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

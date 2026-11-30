@@ -1,0 +1,41 @@
+{
+  "id": "deepseek-v2--ruozhiba-trio",
+  "modelSlug": "deepseek-v2",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-15T16:40:00Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "“走路过去的话，洗的是人还是车呢？”——机智反杀标本",
+    "en": "'If You Walk, Are You Washing Yourself or the Car?' — Sharp Counter"
+  },
+  "curatorNote": {
+    "zh": "2024 年夏以百万 token 一元钱掀翻牌桌的国产破局者，不仅便宜，更带着极鲜活的中文语感与冷幽默。它一眼识破题干里的“环保”烟雾弹，一句话点破核心常识，干脆利落。",
+    "en": "The summer-2024 price breaker brought sharp Chinese wit alongside radical affordability: cutting straight past the eco-friendly decoy with a single punchy question."
+  },
+  "excerpt": {
+    "zh": "“当然得开车去——走路过去的话，洗的是人还是车呢？”一针见血识破隐含前提。",
+    "en": "'Obviously drive—if you walk over, are they washing you or the car?' Instant trap detection."
+  },
+  "thinkingExcerpt": null,
+  "payload": "当然得开车去——走路过去的话，洗的是人还是车呢？\n\n50 米确实很短，但洗车的对象是车不是你；如果把车留在家里走过去，既省了油，也省了洗车费，因为根本没车可洗。",
+  "proof": {
+    "payloadSha256": "bf762b31812a70c9a7c425f15f627b75531cea23aaa5ae168a5c2fb797415f62",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 230,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/bf/76/bf762b31812a70c9a7c425f15f627b75531cea23aaa5ae168a5c2fb797415f62",
+    "requestedModel": "deepseek-v2-chat",
+    "returnedModel": "deepseek-ai/DeepSeek-V2-Chat",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat",
+    "weightsRevision": "deepseek-ai/DeepSeek-V2-Chat@bf16",
+    "latencyMs": 1480,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

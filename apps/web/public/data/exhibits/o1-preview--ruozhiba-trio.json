@@ -1,0 +1,41 @@
+{
+  "id": "o1-preview--ruozhiba-trio",
+  "modelSlug": "o1-preview",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2024-09-19T11:25:00Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "物理前提溯源：洗车对象必须在场",
+    "en": "Precondition Check: The Car Must Be Present to Be Washed"
+  },
+  "curatorNote": {
+    "zh": "慢思考拆解物理常识陷阱的典型范本：它在思考草稿里先识别出“环保省油”是诱导性干扰项，再锁定“洗车动作的施事对象是汽车本身，车必须抵达洗车店”这一隐含物理约束，给出既严谨又幽默的答复。",
+    "en": "A clean look at slow thinking dissecting a commonsense decoy: it flags the eco-friendly framing as a red herring, verifies the physical precondition that the car must arrive at the wash, and replies with crisp humor."
+  },
+  "excerpt": {
+    "zh": "在思考链中识破“洗车对象是车，车必须到场”的隐含物理前提，拒绝落入环保话术陷阱。",
+    "en": "Catches the hidden physical precondition in its scratchpad—the car itself must be at the car wash."
+  },
+  "thinkingExcerpt": "Hold on—the prompt emphasizes \"only 50 meters\" and \"eco-friendly\" to nudge me toward saying \"walk\".\nWhat is the actual goal? Washing the car.\nHidden physical precondition: the object being washed is the car itself, so the car must physically reach the car wash. Walking leaves the car at home (unless you plan to push it 50 meters!). So the answer must be: drive the car there.",
+  "payload": "应该开车去（除非你打算徒手把车推过去）。\n\n原因很简单：洗车的对象是车，不是人。虽然 50 米走过去更省油，但如果不把车开到洗车店，店员也没办法隔空帮你把停在家里的车洗干净。",
+  "proof": {
+    "payloadSha256": "359f646ddc747d18570dba3df68aa41a0451429e790785b4dd66cbe169e55d45",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 249,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/35/9f/359f646ddc747d18570dba3df68aa41a0451429e790785b4dd66cbe169e55d45",
+    "requestedModel": "o1-preview-2024-09-12",
+    "returnedModel": "o1-preview-2024-09-12",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6180,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

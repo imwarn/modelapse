@@ -11,5 +11,6 @@
     "declarationMap": false,
     "allowImportingTsExtensions": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "test/**/*.ts", "vite.config.ts"],
+  "exclude": ["src/routes", "src/modelapse.ts", "dist", ".wrangler"]
 }

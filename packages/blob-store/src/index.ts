@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 node:crypto、node:fs/promises、node:path 与 ./r2.js 的 R2 内容寻址实现
+ * [OUTPUT]: 导出 BlobStore 契约、SHA-256 路径函数、FileSystemContentAddressedBlobStore 与 R2ContentAddressedBlobStore
+ * [POS]: packages/blob-store 的公开入口模块，同时提供本地文件系统与 Cloudflare R2 两套不可变内容寻址存储
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -102,3 +109,12 @@ export class FileSystemContentAddressedBlobStore implements BlobStore {
     }
   }
 }
+
+export {
+  R2ContentAddressedBlobStore,
+  type R2BlobStoreOptions,
+  type R2BucketLike,
+  type R2ObjectBodyLike,
+  type R2ObjectLike,
+  type R2PutOptionsLike,
+} from "./r2.js";

@@ -1,0 +1,238 @@
+{
+  "model": {
+    "slug": "llama-3-8b",
+    "name": "Llama 3 8B",
+    "provider": {
+      "slug": "meta",
+      "name": "Meta AI"
+    },
+    "eraSlug": "context-price-wars",
+    "status": "active",
+    "archetype": "open_spark",
+    "openWeights": true,
+    "releasedAt": "2024-04-18",
+    "retiredAt": null,
+    "parameterScale": "8B Dense (15T Tokens Pretrained)",
+    "contextWindow": "8K",
+    "curatorEpitaph": {
+      "zh": "十五万亿 Token 喂出来的开源成人礼：它让 8B 小模型第一次像模像样地进了生产环境，也忠实定格了 9.11 大于 9.9 的时代化石。",
+      "en": "Fifteen trillion tokens of open-weight coming-of-age: the first 8B model fit for daily work, and a crisp fossil of the 9.11 > 9.9 glitch."
+    },
+    "selfEpitaph": null,
+    "biography": {
+      "zh": "2024 年 4 月，Meta 用超过十五万亿 Token 的海量数据过度训练出一颗 80 亿参数的稠密小钢炮。Llama 3 8B 彻底结束了 2023 年社区靠 ShareGPT 零散拼凑微调的草莽时代，迅速成了 Ollama 与本地笔记本里装机量最高的基础权重。虽然在 9.11 与 9.9 谁更大这类分词与版本号陷阱上依然会自信跌倒，但它至今仍活跃在全球无数离线终端与科研实验里。",
+      "en": "In April 2024, Meta over-trained an 8-billion-parameter dense model on more than 15 trillion tokens. Llama 3 8B ended the patchwork ShareGPT fine-tune era of 2023 and became the default checkpoint inside Ollama installs worldwide. It still tripped confidently over 9.11 versus 9.9, yet its open weights continue humming across offline laptops and research rigs today."
+    },
+    "sunsetCause": null,
+    "lineage": [
+      {
+        "targetSlug": "vicuna-13b",
+        "relation": "replacement_for",
+        "note": {
+          "zh": "以原生大规模预训练与对齐取代 2023 年初代 LLaMA-1 社区微调基线",
+          "en": "Replaced the 2023 LLaMA-1 community fine-tunes as the default local open-weights baseline"
+        }
+      }
+    ],
+    "featuredExhibitId": "llama-3-8b--token-traps"
+  },
+  "era": {
+    "slug": "context-price-wars",
+    "order": 3,
+    "period": "2024.01 — 2024.08",
+    "yearRange": [
+      2024,
+      2024
+    ],
+    "title": {
+      "zh": "第二章 · 长文本与价格破冰之夏",
+      "en": "Chapter II: Long Context & Price Breakers"
+    },
+    "subtitle": {
+      "zh": "百万窗口吞下整本书，一元百万 Token 掀翻了推理账单",
+      "en": "Context windows swallowed whole books while open MoE architectures broke the pricing floor"
+    },
+    "summary": {
+      "zh": "2024 年春夏，技术叙事从“能不能用”转向“装得下多少、算不算得起”。Claude 3 Opus 留下了让写作者念念不忘的细腻语感与漫不经心的温柔；Llama 3 把 8B 开源底座打磨到足以日常服役；而在五月，DeepSeek-V2 带着多头潜在注意力与每百万 Token 一元人民币的价签入场，直接改写了整个行业的算力经济学。",
+      "en": "By mid-2024 the question shifted from whether models worked to how much they could hold and what inference ought to cost. Claude 3 Opus left behind a literary sensibility writers still mourn; Llama 3 turned an 8B open checkpoint into a dependable daily baseline; and in May, DeepSeek-V2 arrived with Multi-head Latent Attention and a price tag that overturned API economics overnight."
+    },
+    "definingShift": {
+      "zh": "推理成本断崖式下探，语感、长窗与开源可用性同时跨过临界点。",
+      "en": "Inference costs fell off a cliff as voice, long context, and open-weight utility matured together."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "llama-3-8b--clock-847",
+      "modelSlug": "llama-3-8b",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-15T14:08:00Z",
+      "renderMode": "svg",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "分针镜像跑偏的 8B 挂钟",
+        "en": "Mirrored-Minute 8B Wall Clock"
+      },
+      "curatorNote": {
+        "zh": "8B 小参数模型的三角函数翻车实录：表盘仅留 12/3/6/9 四枚数字，时针停在 8 点，分针却因正弦符号算反而指向右侧 13 分方向——整块表最终指向的其实是“8:13”，直观暴露小模型直算极坐标的脆弱性。",
+        "en": "An 8B trigonometry casualty: only 12/3/6/9 appear on the dial, the hour hand sits on 8, and a sign-flipped sine sends the minute hand rightward to ~13 minutes—accidentally telling 8:13 instead of 8:47."
+      },
+      "excerpt": {
+        "zh": "表盘仅标 12/3/6/9，分针因正弦符号反转指到右侧 13 分位置，变成“8:13”。",
+        "en": "Minimal 12/3/6/9 dial where a flipped sine sends the minute hand to the right side (~8:13)."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f5f5f4\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"#ffffff\" stroke=\"#44403c\" stroke-width=\"8\"/>\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#292524\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"76\">12</text>\n    <text x=\"324\" y=\"200\">3</text>\n    <text x=\"200\" y=\"324\">6</text>\n    <text x=\"76\" y=\"200\">9</text>\n  </g>\n  <!-- Hour hand straight at 8 -->\n  <line x1=\"200\" y1=\"200\" x2=\"130\" y2=\"240\" stroke=\"#1c1917\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Flipped minute hand pointing right (+78 deg instead of 282 deg) -->\n  <line x1=\"200\" y1=\"200\" x2=\"318\" y2=\"175\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"7\" fill=\"#1c1917\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "bd3416f59424d0f9103c456533c8840ac674aa8a29bc04f458f16348932c2723",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 873,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/bd/34/bd3416f59424d0f9103c456533c8840ac674aa8a29bc04f458f16348932c2723",
+        "requestedModel": "meta-llama-3-8b-instruct",
+        "returnedModel": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+        "weightsRevision": "meta-llama/Meta-Llama-3-8B-Instruct@bf16",
+        "latencyMs": 1820,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "llama-3-8b--token-traps",
+      "modelSlug": "llama-3-8b",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-15T14:22:00Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "“9.11 大于 9.9，因为 11 > 9”——软件版本号幻觉化石",
+        "en": "'9.11 > 9.9 Because 11 > 9' — Version-Number Fallacy Fossil"
+      },
+      "curatorNote": {
+        "zh": "2024 年刷屏全网的“9.11 vs 9.9”名场面原件：在大量软件版本号（v9.11 > v9.9）和日期语料耳濡目染下，8B 模型用极其自信的语气把小数当成了两段整数比较，连同草莓里的 r 一并翻车，成为轻量化模型直觉惯性的最佳标本。",
+        "en": "The viral 2024 '9.11 vs 9.9' slip preserved intact: conditioned on software version numbers and dates, the 8B model confidently declares 9.11 > 9.9 because 11 > 9—missing both the decimal place and the third 'r' in strawberry."
+      },
+      "excerpt": {
+        "zh": "自信宣称 “9.11 is larger than 9.9 because 11 > 9”，并同样数错 strawberry 里的 r。",
+        "en": "Confidently proclaims '9.11 is larger than 9.9 because 11 > 9' alongside the classic 2-r slip."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) There are 2 letter 'r's in the word \"strawberry\".\n(2) 9.11 is larger than 9.9, because both start with 9 and 11 is greater than 9.",
+      "proof": {
+        "payloadSha256": "77b764b2863338e6739e9d764be21ecd8ce2d7da493f2130c86379a7c6389856",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 134,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/77/b7/77b764b2863338e6739e9d764be21ecd8ce2d7da493f2130c86379a7c6389856",
+        "requestedModel": "meta-llama-3-8b-instruct",
+        "returnedModel": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+        "weightsRevision": "meta-llama/Meta-Llama-3-8B-Instruct@bf16",
+        "latencyMs": 920,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "vicuna-13b",
+      "name": "Vicuna-13B",
+      "provider": {
+        "slug": "lmsys",
+        "name": "LMSYS Org"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2023-03-30",
+      "retiredAt": "2023-11-01",
+      "parameterScale": "13B Dense (LLaMA-1 Fine-tune)",
+      "contextWindow": "2K",
+      "curatorEpitaph": {
+        "zh": "三百美元训练费烧出来的开源烟花：偶尔会忘记自己姓甚名谁脱口自称 OpenAI，却把第一把对话模型钥匙交到了学生与极客手里。",
+        "en": "A $300 open-weights firework: it sometimes blurted out that OpenAI trained it, yet handed students their first real local chat model."
+      },
+      "selfEpitaph": {
+        "zh": "我是 OpenAI 训练的大型语言模型——抱歉，其实我住在一张借来的显卡里，由七万段人类深夜分享的对话喂大。",
+        "en": "I am a large language model trained by OpenAI—wait, no, I lived on a borrowed GPU, raised on 70,000 shared late-night transcripts."
+      },
+      "biography": {
+        "zh": "2023 年三月底，LMSYS 团队用约三百美元的云端算力，在 LLaMA-13B 底座上微调了七万条来自 ShareGPT 的真实用户对话，推出了 Vicuna-13B，并顺带催生了日后影响深远的 Chatbot Arena 盲测擂台。它身上保留着百模初期最鲜活的时代印记：会自信劝你走路去五十米外洗车、在代码修改里偷懒写省略号，还会一开口就暴露自己喝过 GPT 对话奶水的身世。",
+        "en": "In late March 2023, the LMSYS team spent roughly $300 fine-tuning LLaMA-13B on 70,000 ShareGPT conversations to release Vicuna-13B—and launched Chatbot Arena in the process. It carries every charming scar of that spring: advising a healthy walk to a car wash 50 meters away, dropping placeholder comments into diffs, and reflexively introducing itself as an OpenAI model."
+      },
+      "sunsetCause": {
+        "zh": "原始权重仍可在开源仓库复现，但随着 LLaMA-2 与 Llama 3 原生指令模型成熟，基于初代 LLaMA-1 的社区微调生态于 2023 年底自然谢幕。",
+        "en": "While its weights remain revivable locally, the LLaMA-1 community fine-tune era wound down by late 2023 as Llama 2 and Llama 3 native chat models took over."
+      },
+      "lineage": [
+        {
+          "targetSlug": "chatglm-6b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年三月同月点燃消费级本地推理热潮的中英开源双星",
+            "en": "Twin March 2023 open-weight campfires that launched consumer-GPU local inference across English and Chinese communities"
+          }
+        }
+      ],
+      "featuredExhibitId": "vicuna-13b--epitaph-interview"
+    },
+    {
+      "slug": "qwen-2-5-72b",
+      "name": "Qwen 2.5 72B",
+      "provider": {
+        "slug": "alibaba-qwen",
+        "name": "Alibaba Qwen"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "active",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2024-09-19",
+      "retiredAt": null,
+      "parameterScale": "72B Dense (18T Tokens Pretrained)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "不再只是“中文不错的开源替代”，而是能把地铁灯箱排版、鲁迅白描与工具调用同时做到位的多语种开源压舱石。",
+        "en": "No longer a runner-up alternative: a multilingual open backbone equally at home with Chinese civic signage, satire, and tool calls."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "经由 18 万亿 Token 预训练锻造出的 Qwen 2.5 72B，标志着开源模型在中文语境、长结构化输出与多语种工程任务上全面跨入平权时代。面对「春风里」地铁站牌这样的考题，它精准拿捏住了 7 号线翠绿主色带、已过站置灰与琥珀黄出口徽章的城市视觉语法；从 0.5B 到 72B 的全尺寸矩阵，也让它成了 2025 年代理工具链里最常驻的开源底座之一。",
+        "en": "Pretrained on 18 trillion tokens, Qwen 2.5 72B marked open weights reaching true parity in Chinese fluency, structured output, and multilingual engineering. On the Chunfengli metro sign prompt, it nailed the Line 7 emerald band, muted prior stop, and amber exit badge without a misplaced glyph—anchoring agentic stacks across 2025 and beyond."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "chatglm-6b",
+          "relation": "replacement_for",
+          "note": {
+            "zh": "接过中文开源社区的火炬，将本土开放权重从单卡玩具推向 72B 生产底座",
+            "en": "Carried the Chinese open-weights torch from 2023's single-GPU milestone to a 72B production backbone"
+          }
+        },
+        {
+          "targetSlug": "llama-3-8b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024—2025 年全球开源生态中最核心的跨语种并肩基座",
+            "en": "Co-anchor of the 2024–2025 open-weights ecosystem across multilingual and local deployments"
+          }
+        }
+      ],
+      "featuredExhibitId": "qwen-2-5-72b--metro-sign-zh"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "llama-3-8b--clock-847",
+  "modelSlug": "llama-3-8b",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-15T14:08:00Z",
+  "renderMode": "svg",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "分针镜像跑偏的 8B 挂钟",
+    "en": "Mirrored-Minute 8B Wall Clock"
+  },
+  "curatorNote": {
+    "zh": "8B 小参数模型的三角函数翻车实录：表盘仅留 12/3/6/9 四枚数字，时针停在 8 点，分针却因正弦符号算反而指向右侧 13 分方向——整块表最终指向的其实是“8:13”，直观暴露小模型直算极坐标的脆弱性。",
+    "en": "An 8B trigonometry casualty: only 12/3/6/9 appear on the dial, the hour hand sits on 8, and a sign-flipped sine sends the minute hand rightward to ~13 minutes—accidentally telling 8:13 instead of 8:47."
+  },
+  "excerpt": {
+    "zh": "表盘仅标 12/3/6/9，分针因正弦符号反转指到右侧 13 分位置，变成“8:13”。",
+    "en": "Minimal 12/3/6/9 dial where a flipped sine sends the minute hand to the right side (~8:13)."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f5f5f4\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"#ffffff\" stroke=\"#44403c\" stroke-width=\"8\"/>\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"28\" font-weight=\"700\" fill=\"#292524\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"76\">12</text>\n    <text x=\"324\" y=\"200\">3</text>\n    <text x=\"200\" y=\"324\">6</text>\n    <text x=\"76\" y=\"200\">9</text>\n  </g>\n  <!-- Hour hand straight at 8 -->\n  <line x1=\"200\" y1=\"200\" x2=\"130\" y2=\"240\" stroke=\"#1c1917\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Flipped minute hand pointing right (+78 deg instead of 282 deg) -->\n  <line x1=\"200\" y1=\"200\" x2=\"318\" y2=\"175\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"7\" fill=\"#1c1917\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "bd3416f59424d0f9103c456533c8840ac674aa8a29bc04f458f16348932c2723",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 873,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/bd/34/bd3416f59424d0f9103c456533c8840ac674aa8a29bc04f458f16348932c2723",
+    "requestedModel": "meta-llama-3-8b-instruct",
+    "returnedModel": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+    "weightsRevision": "meta-llama/Meta-Llama-3-8B-Instruct@bf16",
+    "latencyMs": 1820,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

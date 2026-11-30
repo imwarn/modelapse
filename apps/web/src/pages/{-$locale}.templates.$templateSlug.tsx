@@ -1,0 +1,163 @@
+/**
+ * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain 的 EXHIBIT_HALL_LABELS，依赖 ../components/EvolutionStage、../components/ExhibitCard、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [OUTPUT]: 导出单套母版一题跨代画廊路由 /{-$locale}/templates/$templateSlug
+ * [POS]: apps/web/src/pages 的母版专题展厅，通过 createServerFn 按母版加载单题全模型标本墙并配置专属 OG 海报
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { EXHIBIT_HALL_LABELS } from "@modelapse/domain";
+import { EvolutionStage } from "../components/EvolutionStage";
+import { ExhibitCard } from "../components/ExhibitCard";
+import { VersionBadge } from "../components/SpecimenBadges";
+import { UI_COPY, resolveLocale, t } from "../lib/i18n";
+import { getTemplateDetailDataFn } from "../lib/museum-server";
+import type { TemplateBrief } from "../lib/museum-types";
+import { buildRouteHead } from "../lib/seo";
+
+export const Route = createFileRoute("/{-$locale}/templates/$templateSlug")({
+  loader: async ({ params }) => {
+    const data = await getTemplateDetailDataFn({
+      data: { templateSlug: params.templateSlug },
+    });
+    if (!data) {
+      throw notFound();
+    }
+    return data;
+  },
+  head: ({ loaderData, params }) => {
+    const locale = resolveLocale(params.locale);
+    const template = loaderData?.template;
+    if (!template) {
+      return buildRouteHead({
+        locale,
+        path: `/templates/${params.templateSlug}`,
+        title: t(UI_COPY.notFound.title, locale),
+        description: t(UI_COPY.notFound.body, locale),
+        ogImagePath: `/og/templates-${locale}.svg`,
+      });
+    }
+    return buildRouteHead({
+      locale,
+      path: `/templates/${template.slug}`,
+      title: t(template.title, locale),
+      description: t(template.curatorialNote, locale),
+      ogImagePath: `/og/templates/${template.slug}-${locale}.svg`,
+    });
+  },
+  component: TemplateGalleryPage,
+});
+
+function TemplateGalleryPage() {
+  const { locale } = Route.useParams();
+  const { template, exhibits, modelsBySlug } = Route.useLoaderData();
+
+  const templateBrief: TemplateBrief = {
+    slug: template.slug,
+    order: template.order,
+    hall: template.hall,
+    renderMode: template.renderMode,
+    runtimePolicy: template.runtimePolicy,
+    version: template.version,
+    title: template.title,
+    subtitle: template.subtitle,
+    watchFor: template.watchFor,
+    prompt: template.prompt,
+  };
+
+  return (
+    <div>
+      <header style={{ marginBottom: "1.75rem" }}>
+        <div className="badge-row">
+          <span className="mono-stamp">
+            No.{String(template.order).padStart(2, "0")}
+          </span>
+          <span className="badge">
+            {t(EXHIBIT_HALL_LABELS[template.hall], locale)}
+          </span>
+          <VersionBadge version={template.version} />
+          <span className="badge badge--mono">{template.runtimePolicy}</span>
+        </div>
+
+        <h1 className="display-title" style={{ marginTop: "0.7rem" }}>
+          {t(template.title, locale)}
+        </h1>
+        <p className="lead-copy">{t(template.curatorialNote, locale)}</p>
+      </header>
+
+      <section className="prompt-plate" style={{ marginBottom: "1.75rem" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "0.75rem",
+          }}
+        >
+          <span className="mono-stamp">
+            {locale === "en" ? "Canonical Test Prompt" : "公开完整 Prompt 全文"}
+          </span>
+          <span className="mono-stamp">
+            {locale === "en" ? "Origin" : "出处"}: {template.origin.author}
+          </span>
+        </div>
+        <pre>{template.prompt}</pre>
+        <p
+          style={{
+            margin: "0.9rem 0 0",
+            paddingTop: "0.85rem",
+            borderTop: "1px solid var(--border)",
+            fontSize: "0.88rem",
+            color: "var(--ink-muted)",
+          }}
+        >
+          <strong style={{ color: "var(--ink)", fontWeight: 500 }}>
+            {locale === "en" ? "What to watch for: " : "鉴赏看点："}
+          </strong>
+          {t(template.watchFor, locale)}
+        </p>
+      </section>
+
+      <EvolutionStage
+        locale={locale}
+        templates={[templateBrief]}
+        initialTemplateSlug={template.slug}
+        initialExhibits={exhibits}
+        modelsBySlug={modelsBySlug}
+        lockedTemplateSlug={template.slug}
+      />
+
+      <section className="section-block">
+        <div className="section-head">
+          <h2 className="section-title">
+            {locale === "en"
+              ? `Chronological Specimen Gallery (${exhibits.length})`
+              : `全模型年代作品墙（${exhibits.length}）`}
+          </h2>
+          <Link
+            to="/{-$locale}/compare"
+            params={{ locale }}
+            search={{ template: template.slug }}
+            className="action-btn"
+          >
+            {t(UI_COPY.stage.compareTemplate, locale)}
+          </Link>
+        </div>
+
+        <div className="grid-2">
+          {exhibits.map((exhibit) => (
+            <ExhibitCard
+              key={exhibit.id}
+              exhibit={exhibit}
+              locale={locale}
+              model={modelsBySlug[exhibit.modelSlug]}
+              showModel={true}
+              showTemplate={false}
+            />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

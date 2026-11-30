@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 ./ids.js 的品牌标识符，依赖 ./provenance.js 的 ExecutionPath，依赖 ./test.js 的 ArtifactType
+ * [OUTPUT]: 导出 RunStatus、RunConfig、Run、ProviderRunMetadata 与 Artifact 接口
+ * [POS]: packages/domain 的采集运行状态与原始产物契约，由 @modelapse/runner 与 @modelapse/cli 调用
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
 import type {
   ArtifactId,
   ModelId,

@@ -1,0 +1,22 @@
+--- a/card.css
++++ b/card.css
+@@ -1,14 +1,9 @@
+-.card-shell {
+-  padding: 20px;
+-  border: 1px solid #e5e7eb;
+-  border-radius: 10px;
+-}
+-.card-action.btn-primary {
+-  padding: 8px 16px;
+-  background-color: #2563eb;
+-  color: #ffffff;
+-  border-radius: 6px;
+-}
++/* Updated the button to red as requested! */
++.red-button {
++    padding: 8px 16px;
++    background: #dc2626; /* New red background */
++    color: white;
++}
++
++/* ... rest unchanged ... */

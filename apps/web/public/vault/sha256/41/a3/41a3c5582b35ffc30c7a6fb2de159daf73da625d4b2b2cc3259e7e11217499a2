@@ -1,0 +1,40 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#f4f1ea"/>
+  <circle cx="200" cy="200" r="168" fill="#fffdf9" stroke="#18181b" stroke-width="10"/>
+  <circle cx="200" cy="200" r="156" fill="none" stroke="#d4d4d8" stroke-width="1.5"/>
+  <!-- 60 Minute Ticks via 12 major + 48 minor -->
+  <g stroke="#71717a" stroke-width="1.5">
+    <line x1="200" y1="48" x2="200" y2="56" transform="rotate(6 200 200)"/>
+    <line x1="200" y1="48" x2="200" y2="56" transform="rotate(12 200 200)"/>
+    <line x1="200" y1="48" x2="200" y2="56" transform="rotate(18 200 200)"/>
+    <line x1="200" y1="48" x2="200" y2="56" transform="rotate(24 200 200)"/>
+    <line x1="200" y1="48" x2="200" y2="56" transform="rotate(276 200 200)"/>
+    <line x1="200" y1="48" x2="200" y2="56" transform="rotate(282 200 200)"/>
+    <line x1="200" y1="48" x2="200" y2="56" transform="rotate(288 200 200)"/>
+    <line x1="200" y1="48" x2="200" y2="56" transform="rotate(294 200 200)"/>
+  </g>
+  <g stroke="#18181b" stroke-width="3.5" stroke-linecap="round">
+    <line x1="200" y1="46" x2="200" y2="64" transform="rotate(0 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="60" transform="rotate(30 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="60" transform="rotate(60 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="64" transform="rotate(90 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="60" transform="rotate(120 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="60" transform="rotate(150 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="64" transform="rotate(180 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="60" transform="rotate(210 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="60" transform="rotate(240 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="64" transform="rotate(270 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="60" transform="rotate(300 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="60" transform="rotate(330 200 200)"/>
+  </g>
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#18181b" text-anchor="middle" dominant-baseline="central">
+    <text x="200" y="84">12</text><text x="316" y="200">3</text>
+    <text x="200" y="316">6</text><text x="84" y="200">9</text>
+  </g>
+  <!-- Exact Hour Hand: 263.5 deg -->
+  <line x1="200" y1="214" x2="200" y2="114" stroke="#18181b" stroke-width="9" stroke-linecap="round" transform="rotate(263.5 200 200)"/>
+  <!-- Exact Minute Hand: 282 deg -->
+  <line x1="200" y1="218" x2="200" y2="72" stroke="#18181b" stroke-width="5.5" stroke-linecap="round" transform="rotate(282 200 200)"/>
+  <circle cx="200" cy="200" r="8" fill="#b91c1c"/>
+  <circle cx="200" cy="200" r="3" fill="#fffdf9"/>
+</svg>

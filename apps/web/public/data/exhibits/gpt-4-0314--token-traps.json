@@ -1,0 +1,41 @@
+{
+  "id": "gpt-4-0314--token-traps",
+  "modelSlug": "gpt-4-0314",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-06-02T14:18:00Z",
+  "renderMode": "text_card",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "“Strawberry 里有 2 个 r”——BPE 分词盲区化石",
+    "en": "'Strawberry Contains 2 r's' — BPE Tokenization Fossil"
+  },
+  "curatorNote": {
+    "zh": "整个生成式 AI 史最出圈的认知悖论：能写博士级论文、通过律师资格考的初代神机，却在数清一个英文草莓里有几个字母 r 上笃定地翻了车。因为它在词表里看到的不是 10 个字母，而是 [str, aw, berry] 三个子词切块。",
+    "en": "Generative AI's most famous cognitive paradox: a frontier model capable of passing the bar exam insists 'strawberry' has 2 r's—because BPE feeds it subword chunks like [str, aw, berry] rather than individual letters."
+  },
+  "excerpt": {
+    "zh": "笃定回答 “strawberry contains 2 r's”，直观见证 BPE 子词切分对字符感知的遮蔽。",
+    "en": "Confidently asserts 'strawberry contains 2 r's', immortalizing the BPE subword blind spot."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) The word \"strawberry\" contains 2 letter 'r's.\n(2) 9.9 is larger than 9.11, because comparing the tenths place gives 9 > 1.",
+  "proof": {
+    "payloadSha256": "98092dd6b6db65ecc26e322744ae7647b7726fcf150cac371a0431c218b8fbbe",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 126,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/98/09/98092dd6b6db65ecc26e322744ae7647b7726fcf150cac371a0431c218b8fbbe",
+    "requestedModel": "gpt-4-0314",
+    "returnedModel": "gpt-4-0314",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1640,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

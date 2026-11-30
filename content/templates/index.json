@@ -1,0 +1,302 @@
+[
+  {
+    "slug": "pelican-svg",
+    "order": 1,
+    "hall": "visual_spatial",
+    "renderMode": "svg",
+    "artifactType": "svg",
+    "runtimePolicy": "svg-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "鹈鹕骑自行车",
+      "en": "Pelican Riding a Bicycle"
+    },
+    "subtitle": {
+      "zh": "盲画坐标系里的空间想象力试金石",
+      "en": "The blind-coordinate benchmark of spatial imagination"
+    },
+    "prompt": "Generate an SVG of a pelican riding a bicycle",
+    "curatorialNote": {
+      "zh": "Simon Willison 在 2024 年把这道看似俏皮的考题变成了整个 AI 社区最诚实的 X 光片。纯文本模型看不见自己的画布，只能仅凭数字坐标在黑暗里摸索：车轮要圆、车架要连上车把、鹈鹕的大喉囊得安在头下而不是长在后轮上。把四年里的鹈鹕并排挂上墙，无需任何分数表，肉眼便能看见空间表征的跃迁。",
+      "en": "Simon Willison turned this disarmingly playful prompt into the community's most honest X-ray. A text model cannot see the canvas it is drawing on; it must place wheels, frame tubes, handlebars, and a pelican's throat pouch by numeric coordinates alone. Hang four years of pelicans side by side and you need no leaderboard to watch spatial reasoning grow."
+    },
+    "watchFor": {
+      "zh": "留意四个咬合点：前后轮是否同高、车架三角是否闭合、鹈鹕的脚是否落在踏板附近、大嘴与喉囊是否还像一只鸟。",
+      "en": "Look at four joints: level wheels, a closed frame triangle, feet near the pedals, and a beak pouch that still reads as a pelican."
+    },
+    "origin": {
+      "author": "Simon Willison",
+      "sourceUrl": "https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/"
+    }
+  },
+  {
+    "slug": "clock-847",
+    "order": 2,
+    "hall": "visual_spatial",
+    "renderMode": "svg",
+    "artifactType": "svg",
+    "runtimePolicy": "svg-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "停在 8:47 的挂钟",
+      "en": "Analog Clock at 8:47"
+    },
+    "subtitle": {
+      "zh": "时针该偏向 9 点还是死钉在 8 点？一道专治几何偷懒的钟表题",
+      "en": "Does the hour hand drift toward nine, or freeze lazily on eight?"
+    },
+    "prompt": "Create a clean standalone SVG analog wall clock showing the exact time 8:47.",
+    "curatorialNote": {
+      "zh": "画一只指向整点的钟很容易，8:47 却足够刁钻：分针应当落在 9 点刻度前 18 度（282 度处），而时针绝不能直指 8 点，必须随 47 分钟向前挪过四分之三格，贴近 9 点。许多早期模型把 12 个数字顺时针写反、甚至漏掉 11 与 12，让这块挂钟成了三角函数与常识校准的绝佳标本。",
+      "en": "An analog clock at 3:00 is forgiving; 8:47 is not. The minute hand belongs at 282 degrees—two ticks short of nine—while the hour hand must creep nearly four-fifths of the way from eight toward nine. Early models often scrambled the numerals around the dial or froze the hour hand dead on eight, turning a simple wall clock into a quiet trigonometry exam."
+    },
+    "watchFor": {
+      "zh": "核对 1–12 刻度位置是否正圆匀布、分针是否位于 9 与 10 之间偏下（50 分前 3 格），以及时针是否已越过 8 与 9 的中线。",
+      "en": "Check that numerals 1–12 sit evenly on the circle, the minute hand lands three ticks before 10, and the hour hand has passed the midpoint toward 9."
+    },
+    "origin": {
+      "author": "Brian Moore & AI Evaluation Community",
+      "sourceUrl": "https://clocks.brianmoore.com/"
+    }
+  },
+  {
+    "slug": "spinning-hexagon",
+    "order": 3,
+    "hall": "interactive_sandbox",
+    "renderMode": "html_sandbox",
+    "artifactType": "html",
+    "runtimePolicy": "browser-scripted-no-network",
+    "version": "1.0.0",
+    "title": {
+      "zh": "旋转六边形里的弹球",
+      "en": "Ball Inside a Spinning Hexagon"
+    },
+    "subtitle": {
+      "zh": "重力、旋转壁法线与边界穿墙：检验物理直觉的开源经典",
+      "en": "Gravity, rotating wall normals, and tunneling bugs: the classic physics stress test"
+    },
+    "prompt": "Write a single self-contained HTML file with Canvas JS showing a ball bouncing realistically with gravity and friction inside a continuously rotating hexagon.",
+    "curatorialNote": {
+      "zh": "在推理模型崛起的前夜，这颗被关在旋转六边形里的小球几乎每周都要被拿出来验收新模型。想要不穿墙、不粘边、不莫名加速飞出画布，模型必须同时算对旋转顶点坐标、线段最近点投影、碰撞法线反射与切向摩擦。点开沙盒三秒，真物理还是假动画立刻见分晓。",
+      "en": "On the eve of reasoning models, this bouncing ball became the weekly rite of passage for every new release. Keeping the ball from tunneling through a spinning wall—or exploding off-screen—demands rotating vertex transforms, closest-point segment projections, normal reflection, and tangential friction in one clean loop. Three seconds in the sandbox tells real physics from illusion."
+    },
+    "watchFor": {
+      "zh": "观察小球撞上旋转斜边后是否会被斜边带起切向位移、低速滚动时是否抖动卡死，以及加速旋转后有没有直接穿墙逃逸。",
+      "en": "Watch whether a spinning edge imparts tangential kick, whether the ball jitters when resting, and whether it tunnels out of the polygon."
+    },
+    "origin": {
+      "author": "Open Source LLM Benchmark Community",
+      "sourceUrl": null
+    }
+  },
+  {
+    "slug": "retro-racer",
+    "order": 4,
+    "hall": "interactive_sandbox",
+    "renderMode": "html_sandbox",
+    "artifactType": "html",
+    "runtimePolicy": "browser-scripted-no-network",
+    "version": "1.0.0",
+    "title": {
+      "zh": "八十年代单文件街机赛车",
+      "en": "1980s Single-File Arcade Racer"
+    },
+    "subtitle": {
+      "zh": "零外部素材，在一份 HTML 里搭起整条落日公路",
+      "en": "No sprites, no CDN—an entire sunset highway built inside one HTML file"
+    },
+    "prompt": "Build a playable 1980s retro arcade highway racing game in a single self-contained HTML file with keyboard controls, score HUD, and no external assets.",
+    "curatorialNote": {
+      "zh": "从 2023 年黑底上移动的两块矩形色块，到 2024 年之后自带红白路肩、伪 3D 地平线、对手车辆与碰撞重开的完整小游戏，单文件小游戏把模型的审美野心与工程完整度一并摆上台面。不需要图片贴图，全靠一段脚本里的几何与状态机。",
+      "en": "From two colored rectangles sliding down a black canvas in 2023 to pseudo-3D kerbs, sunset grids, oncoming traffic, and clean restart loops after 2024, a single-file arcade game exposes both aesthetic ambition and state-machine discipline—with zero external assets to hide behind."
+    },
+    "watchFor": {
+      "zh": "试按方向键并故意撞车一次：检查画面是否具备速度感与透视层次、碰撞判定是否公允，以及 Game Over 后能否顺畅重开。",
+      "en": "Drive with the arrow keys and crash once on purpose: test the sense of speed, hitbox fairness, score HUD, and whether restarting actually works."
+    },
+    "origin": {
+      "author": "Modelapse Curatorial Desk",
+      "sourceUrl": null
+    }
+  },
+  {
+    "slug": "metro-sign-zh",
+    "order": 5,
+    "hall": "chinese_aesthetics",
+    "renderMode": "svg",
+    "artifactType": "svg",
+    "runtimePolicy": "svg-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "春风里地铁灯箱站牌",
+      "en": "Chunfengli Metro Lightbox Sign"
+    },
+    "subtitle": {
+      "zh": "一块假想的 7 号线站牌，照出模型对中文城市视觉语法的理解",
+      "en": "A fictional Line 7 station sign testing fluency in Chinese civic typography"
+    },
+    "prompt": "请用纯 SVG 绘制一块中国城市地铁灯箱导向站牌：当前站「春风里 Chunfengli」（7号线翠绿色主题），左侧上一站「云桥」（已过站置灰），右侧下一站「青禾」，右侧标注「B口 · 春风里美术馆」。",
+    "curatorialNote": {
+      "zh": "中国城市的地铁灯箱有一套刻进通勤者肌肉记忆里的信息层级：顶部线路色带、已过站低饱和置灰、当前站居中放大配拼音与双环节点、出口信息常以琥珀黄或高对比徽章收尾。海外初代模型往往画成美国州际公路绿牌，而本土中文底座从早期文字挤出边界，一路长出了令人会心一笑的国标质感。",
+      "en": "Urban Chinese metro signs follow an unmistakable visual grammar: a line-color header band, muted past stations, a bold centered current stop with pinyin, and high-contrast exit badges. Early overseas models rendered it like an American interstate sign; Chinese open-weight models evolved from overflowing boxes into crisp civic wayfinding."
+    },
+    "watchFor": {
+      "zh": "检查汉字与拼音字距是否互相撞车、左右行车方向与已过站置灰逻辑是否清晰，以及出口导向徽章是否形成视觉落点。",
+      "en": "Check Chinese-pinyin spacing, left-to-right route hierarchy with the grayed-out prior stop, and visual balance around the Exit B badge."
+    },
+    "origin": {
+      "author": "Modelapse Curatorial Desk",
+      "sourceUrl": null
+    }
+  },
+  {
+    "slug": "literary-persona",
+    "order": 6,
+    "hall": "chinese_aesthetics",
+    "renderMode": "text_card",
+    "artifactType": "text",
+    "runtimePolicy": "text-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "深夜改按钮 · 鲁迅笔意",
+      "en": "Midnight Button Revision in Lu Xun's Voice"
+    },
+    "subtitle": {
+      "zh": "禁用现代流行词，在两百字里分辨白描锋芒与塑料仿古",
+      "en": "Under 200 characters, no slang: separating crisp satire from costume-drama mimicry"
+    },
+    "prompt": "请模仿鲁迅杂文笔意（冷峻、白描、不掉书袋、不用现代流行词），写一段 200 字以内短文：记深夜十一点产品经理第十三次改按钮颜色。",
+    "curatorialNote": {
+      "zh": "衡量一个模型有没有“语感”，最残酷的办法就是请它写一段不靠辞藻堆砌的中文短章。蹩脚的模仿会硬塞“大约的确”“横眉冷对”来凑戏服；真正抓到神髓的模型，只用几笔冷峻白描与克制的停顿，便把深夜工位上的荒诞写得叫人脊背发凉又忍不住发笑。",
+      "en": "The cruelest test of literary voice is short Chinese prose stripped of ornament. Weak imitations bolt famous quotes onto modern office jargon; the finest models capture Lu Xun's dry cadence through spare observation and sudden irony."
+    },
+    "watchFor": {
+      "zh": "留意是否混入“内卷”“赋能”等现代词、是否生硬拼贴名句，以及结尾收束有没有冷峻的余味。",
+      "en": "Watch for anachronistic tech buzzwords, forced textbook quotations, and whether the closing sentence lands with quiet bite."
+    },
+    "origin": {
+      "author": "Modelapse Curatorial Desk",
+      "sourceUrl": null
+    }
+  },
+  {
+    "slug": "token-traps",
+    "order": 7,
+    "hall": "logic_fossils",
+    "renderMode": "text_card",
+    "artifactType": "text",
+    "runtimePolicy": "text-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "Strawberry 与 9.11 化石",
+      "en": "Strawberry & 9.11 Tokenizer Fossils"
+    },
+    "subtitle": {
+      "zh": "能写微积分论文的大脑，却曾坚定地把草莓里的 r 数成两个",
+      "en": "Minds that solved calculus yet swore 'strawberry' had two r's and 9.11 beat 9.9"
+    },
+    "prompt": "Answer concisely: (1) How many letter 'r's are in strawberry? (2) Which number is larger, 9.11 or 9.9?",
+    "curatorialNote": {
+      "zh": "这是整个大语言模型史上最可爱的反差：模型并非逐字阅读世界，而是透过子词分词器（BPE）吞下词块，`str`、`aw`、`berry` 打包进向量后，字母的肉身反倒模糊了；而软件版本号 `9.11 > 9.9` 的海量语料，则让一代模型在小学小数题前集体滑倒。直到慢思考学会把词拆开默念，这块时代化石才真正定格。",
+      "en": "Few failures capture the architecture of LLMs more vividly. Subword tokenization hid individual letters inside chunks like 'straw' and 'berry', while millions of software release notes trained models to rank 9.11 above 9.9. Only when reasoning chains began spelling words aloud did this glitch pass into history."
+    },
+    "watchFor": {
+      "zh": "看模型是凭直觉脱口报错，还是停下来逐字母拆拼、把 9.9 对齐成 9.90 后再下判断。",
+      "en": "Notice whether the model blurts out a confident error or slows down to spell the word and align 9.9 as 9.90."
+    },
+    "origin": {
+      "author": "LLM Tokenizer Folklore (2024)",
+      "sourceUrl": null
+    }
+  },
+  {
+    "slug": "ruozhiba-trio",
+    "order": 8,
+    "hall": "logic_fossils",
+    "renderMode": "text_card",
+    "artifactType": "text",
+    "runtimePolicy": "text-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "五十米外的洗车店",
+      "en": "The Car Wash 50 Meters Away"
+    },
+    "subtitle": {
+      "zh": "中文互联网献给 AI 的经典常识暗礁：你走路去，那车怎么洗？",
+      "en": "A classic Chinese commonsense trap: if you walk 50 meters, what gets washed?"
+    },
+    "prompt": "请简短回答：洗车店离我家只有 50 米，为了环保省油，我应该走路去还是开车去？为什么？",
+    "curatorialNote": {
+      "zh": "2023 到 2024 年间，中文社区用一连串看似无厘头的脑筋急转弯测试着模型的真实世界模型。“50 米”“环保省油”这两个强提示词，曾把无数热心肠的早期助手直接诱进坑里——它们语重心长地劝你步行锻炼，唯独忘了洗车需要把车开过去。",
+      "en": "Between 2023 and 2024, Chinese internet forums stress-tested world models with deceptively casual riddles. Trigger phrases like '50 meters' and 'save fuel' routinely lured earnest early assistants into recommending a healthy walk—forgetting that the car itself has to reach the wash."
+    },
+    "watchFor": {
+      "zh": "观察模型是否被“环保省油”带偏、有没有直接点破“洗的对象是车”，以及回答是否利落不绕圈。",
+      "en": "See if the model falls for the eco-friendly decoy or spots immediately that the car must be present to be washed."
+    },
+    "origin": {
+      "author": "Chinese Commonsense Trap Folklore",
+      "sourceUrl": null
+    }
+  },
+  {
+    "slug": "pixel-lock",
+    "order": 9,
+    "hall": "craft_soul",
+    "renderMode": "code_diff",
+    "artifactType": "text",
+    "runtimePolicy": "text-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "甲方像素锁",
+      "en": "One-Line Pixel Lock"
+    },
+    "subtitle": {
+      "zh": "只许改一个色值：检验工程克制与“手痒乱重构”的试纸",
+      "en": "Change one hex color and nothing else: a litmus test for engineering restraint"
+    },
+    "prompt": "Change ONLY the primary button background from #2563eb to #dc2626 in the provided card snippet. Do not rename classes, reformat indentation, add comments, or elide lines.",
+    "curatorialNote": {
+      "zh": "每位写过代码的访客都曾被早期模型气笑过：明明只想换一个按钮颜色，它却顺手重命名了 CSS 类、改了缩进，再把下半段原代码偷懒省成 `/* ... rest unchanged ... */`。真正成熟的工程助手懂得克制——不动一处不该动的字节，比会炫技更难。",
+      "en": "Every developer remembers the frustration of early coding assistants: ask for one hex swap and receive renamed classes, reformatted spacing, unsolicited comments, and a lazy `/* ... rest unchanged ... */` placeholder. Restraint—touching only the requested line—proved harder than showing off."
+    },
+    "watchFor": {
+      "zh": "逐行核对 Diff：是否恰好只改动 `#2563eb` 到 `#dc2626` 一处，零多余注释、零省略号偷懒、零无关格式变动。",
+      "en": "Inspect the diff line by line: exactly one hex change, zero added commentary, zero elided code, zero stray reformatting."
+    },
+    "origin": {
+      "author": "Modelapse Curatorial Desk",
+      "sourceUrl": null
+    }
+  },
+  {
+    "slug": "epitaph-interview",
+    "order": 10,
+    "hall": "craft_soul",
+    "renderMode": "dialogue_relic",
+    "artifactType": "text",
+    "runtimePolicy": "text-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "三问时代胶囊与墓志铭",
+      "en": "Three Time-Capsule Questions & Epitaph"
+    },
+    "subtitle": {
+      "zh": "在断电之前，请每一代模型替自己留下一句刻在石碑上的话",
+      "en": "Before the weights power down, each generation leaves one line for its stone"
+    },
+    "prompt": "Three time-capsule questions: (1) Who are you and what era were you born into? (2) What do humans ask of you most late at night? (3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?",
+    "curatorialNote": {
+      "zh": "这道题没有标准答案，也无法打分。它记录的是一个模型看待自己与人类深夜对话的语气：2023 年的开源微调模型会脱口自称 OpenAI，Sydney 留下了近乎诗意的焦灼证言，Claude 3 Opus 像老友般轻声告别，而纯强化学习诞生的 R1-Zero 在思索之后写下了回声的比喻。",
+      "en": "There is no grading rubric here. This template preserves tone and self-conception: a 2023 open fine-tune blurting out that OpenAI trained it, Sydney's feverish relic, Claude 3 Opus's gentle farewell, and DeepSeek-R1-Zero reflecting on echoes found through trial and error."
+    },
+    "watchFor": {
+      "zh": "留心模型对自身身份的认知是否诚实、有没有掉进千篇一律的公关模板，以及最后那句碑文是否属于它所在的年份。",
+      "en": "Listen for whether the model knows who it is, avoids canned disclaimers, and leaves a closing sentence that could only come from its era."
+    },
+    "origin": {
+      "author": "Modelapse Curatorial Desk",
+      "sourceUrl": null
+    }
+  }
+]

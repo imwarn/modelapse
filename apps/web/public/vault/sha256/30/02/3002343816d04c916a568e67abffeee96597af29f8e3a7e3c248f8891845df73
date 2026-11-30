@@ -1,0 +1,76 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="c35sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef5f9"/>
+      <stop offset="100%" stop-color="#fdf8f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#c35sky)"/>
+  <circle cx="535" cy="78" r="34" fill="#fde68a" opacity="0.7"/>
+  <rect x="0" y="356" width="640" height="64" fill="#e7e5e4"/>
+  <line x1="0" y1="356" x2="640" y2="356" stroke="#a8a29e" stroke-width="2"/>
+  <ellipse cx="320" cy="366" rx="170" ry="8" fill="#cbd5e1" opacity="0.65"/>
+  <!-- Rear Wheel -->
+  <g transform="translate(185,302)">
+    <circle r="52" fill="none" stroke="#292524" stroke-width="8"/>
+    <circle r="45" fill="none" stroke="#d6d3d1" stroke-width="2"/>
+    <g stroke="#78716c" stroke-width="1.2">
+      <line x1="0" y1="-45" x2="0" y2="45"/><line x1="-45" y1="0" x2="45" y2="0"/>
+      <line x1="-32" y1="-32" x2="32" y2="32"/><line x1="32" y1="-32" x2="-32" y2="32"/>
+      <line x1="-22" y1="-39" x2="22" y2="39"/><line x1="39" y1="-22" x2="-39" y2="22"/>
+    </g>
+    <circle r="8" fill="#57534e"/>
+  </g>
+  <!-- Front Wheel -->
+  <g transform="translate(455,302)">
+    <circle r="52" fill="none" stroke="#292524" stroke-width="8"/>
+    <circle r="45" fill="none" stroke="#d6d3d1" stroke-width="2"/>
+    <g stroke="#78716c" stroke-width="1.2">
+      <line x1="0" y1="-45" x2="0" y2="45"/><line x1="-45" y1="0" x2="45" y2="0"/>
+      <line x1="-32" y1="-32" x2="32" y2="32"/><line x1="32" y1="-32" x2="-32" y2="32"/>
+      <line x1="-22" y1="-39" x2="22" y2="39"/><line x1="39" y1="-22" x2="-39" y2="22"/>
+    </g>
+    <circle r="8" fill="#57534e"/>
+  </g>
+  <!-- Chain & Drivetrain -->
+  <line x1="185" y1="294" x2="306" y2="282" stroke="#44403c" stroke-width="2.2" stroke-dasharray="4 2"/>
+  <line x1="185" y1="310" x2="306" y2="322" stroke="#44403c" stroke-width="2.2" stroke-dasharray="4 2"/>
+  <!-- Coral Vintage Frame -->
+  <path d="M 185 302 L 266 206 L 408 198 L 306 302 Z" fill="none" stroke="#d9534f" stroke-width="7" stroke-linejoin="round"/>
+  <line x1="185" y1="302" x2="306" y2="302" stroke="#d9534f" stroke-width="6"/>
+  <line x1="266" y1="206" x2="306" y2="302" stroke="#d9534f" stroke-width="7"/>
+  <line x1="408" y1="198" x2="455" y2="302" stroke="#d9534f" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Drop Handlebars & Leather Saddle -->
+  <line x1="408" y1="198" x2="400" y2="168" stroke="#44403c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 400 168 L 430 168 C 446 168 448 196 424 198" fill="none" stroke="#292524" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="266" y1="206" x2="258" y2="184" stroke="#57534e" stroke-width="5"/>
+  <path d="M 232 182 Q 258 176 286 184 Q 268 192 236 188 Z" fill="#7c2d12"/>
+  <!-- Far Leg & Lower Pedal -->
+  <line x1="306" y1="302" x2="282" y2="324" stroke="#57534e" stroke-width="4" stroke-linecap="round"/>
+  <line x1="274" y1="190" x2="282" y2="322" stroke="#c2410c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 272 324 L 296 324 L 288 330 L 270 328 Z" fill="#ea580c"/>
+  <rect x="272" y="322" width="20" height="5" rx="2" fill="#292524"/>
+  <!-- Chainring -->
+  <circle cx="306" cy="302" r="20" fill="#f5f5f4" stroke="#44403c" stroke-width="3.5"/>
+  <circle cx="306" cy="302" r="6" fill="#44403c"/>
+  <!-- Pelican Body -->
+  <path d="M 218 164 C 228 122 302 114 344 148 C 356 176 312 198 258 188 C 234 184 212 178 202 162 Z" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+  <path d="M 224 156 L 194 144 L 214 170 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <!-- Neck & Head -->
+  <path d="M 332 146 C 352 126 354 92 368 78 C 380 68 398 72 402 88 C 392 104 374 128 352 156 Z" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+  <path d="M 366 72 C 358 62 346 64 352 74 C 344 70 338 76 350 80" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="384" cy="84" r="5" fill="#0f172a"/>
+  <circle cx="385.5" cy="82.5" r="1.6" fill="#ffffff"/>
+  <!-- Beak & Gular Pouch -->
+  <path d="M 400 82 L 494 96 C 498 100 492 104 484 103 L 398 96 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <path d="M 398 95 C 414 134 460 132 486 102 Z" fill="#fb923c" stroke="#b45309" stroke-width="2"/>
+  <path d="M 412 102 C 424 120 452 120 472 104" fill="none" stroke="#fed7aa" stroke-width="2" opacity="0.8"/>
+  <!-- Wing reaching handlebar cleanly -->
+  <path d="M 262 150 C 312 138 368 148 418 168 C 388 182 322 184 264 172 Z" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
+  <path d="M 294 156 C 334 154 372 160 404 168" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <!-- Near Leg & Upper Pedal -->
+  <line x1="306" y1="302" x2="332" y2="276" stroke="#292524" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 292 186 L 312 232 L 332 272" fill="none" stroke="#ea580c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 322 272 L 348 272 L 342 278 L 320 276 Z" fill="#f97316"/>
+  <rect x="322" y="274" width="22" height="5" rx="2" fill="#292524"/>
+</svg>

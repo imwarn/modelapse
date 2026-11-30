@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 依赖 ./ids.js 的 ProviderId、ModelFamilyId、ModelTrackId、ModelId、ModelSnapshotId 与 SourceId
+ * [OUTPUT]: 导出 Provider、ModelFamily、ModelTrack、Model、ModelSnapshot、ModelRelation 及模型状态与谱系关系枚举
+ * [POS]: packages/domain 的模型本体与家族谱系 DAG 契约，供离线采编与博物馆纪念碑谱系复用
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
 import type {
   ModelFamilyId,
   ModelId,

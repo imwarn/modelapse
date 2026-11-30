@@ -1,0 +1,41 @@
+{
+  "id": "llama-3-8b--token-traps",
+  "modelSlug": "llama-3-8b",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-15T14:22:00Z",
+  "renderMode": "text_card",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "“9.11 大于 9.9，因为 11 > 9”——软件版本号幻觉化石",
+    "en": "'9.11 > 9.9 Because 11 > 9' — Version-Number Fallacy Fossil"
+  },
+  "curatorNote": {
+    "zh": "2024 年刷屏全网的“9.11 vs 9.9”名场面原件：在大量软件版本号（v9.11 > v9.9）和日期语料耳濡目染下，8B 模型用极其自信的语气把小数当成了两段整数比较，连同草莓里的 r 一并翻车，成为轻量化模型直觉惯性的最佳标本。",
+    "en": "The viral 2024 '9.11 vs 9.9' slip preserved intact: conditioned on software version numbers and dates, the 8B model confidently declares 9.11 > 9.9 because 11 > 9—missing both the decimal place and the third 'r' in strawberry."
+  },
+  "excerpt": {
+    "zh": "自信宣称 “9.11 is larger than 9.9 because 11 > 9”，并同样数错 strawberry 里的 r。",
+    "en": "Confidently proclaims '9.11 is larger than 9.9 because 11 > 9' alongside the classic 2-r slip."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) There are 2 letter 'r's in the word \"strawberry\".\n(2) 9.11 is larger than 9.9, because both start with 9 and 11 is greater than 9.",
+  "proof": {
+    "payloadSha256": "77b764b2863338e6739e9d764be21ecd8ce2d7da493f2130c86379a7c6389856",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 134,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/77/b7/77b764b2863338e6739e9d764be21ecd8ce2d7da493f2130c86379a7c6389856",
+    "requestedModel": "meta-llama-3-8b-instruct",
+    "returnedModel": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+    "weightsRevision": "meta-llama/Meta-Llama-3-8B-Instruct@bf16",
+    "latencyMs": 920,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

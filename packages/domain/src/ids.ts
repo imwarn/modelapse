@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: 无外部依赖，基于 TypeScript 名义品牌类型（Brand）与正则校验
+ * [OUTPUT]: 导出 ProviderId、ModelId、RunId、TestCaseId、Sha256 等领域品牌标识符与 asSha256 归一化校验函数
+ * [POS]: packages/domain 的最底层原语模块，为模型、运行与测试契约提供编译期 ID 类型隔离
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
 export type Brand<T, Name extends string> = T & {
   readonly __brand: Name;
 };

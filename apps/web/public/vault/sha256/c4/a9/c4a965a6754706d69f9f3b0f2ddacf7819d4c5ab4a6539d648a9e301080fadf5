@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Horizon Nitro 1986 — Gemini 2.5 Pro</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0d061f;color:#fff;font-family:system-ui,-apple-system,sans-serif}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .top{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+  .hud{background:rgba(13,6,31,.8);border:1px solid rgba(34,211,238,.45);border-radius:10px;padding:6px 12px;font-size:12px;display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+  .nbar{width:68px;height:7px;background:#1e1b4b;border-radius:99px;overflow:hidden}
+  .nfill{height:100%;background:linear-gradient(90deg,#06b6d4,#a855f7);width:100%}
+  .btn{pointer-events:auto;cursor:pointer;background:linear-gradient(135deg,#06b6d4,#ec4899);color:#fff;border:none;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700}
+  .pad{position:fixed;bottom:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+  .tbtn{pointer-events:auto;cursor:pointer;background:rgba(15,23,42,.72);color:#e2e8f0;border:1px solid rgba(148,163,184,.35);border-radius:10px;padding:7px 14px;font-size:12px;font-weight:700;user-select:none}
+  .tbtn.nitro{border-color:#22d3ee;color:#67e8f9}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="top">
+  <div class="hud">
+    <span id="spd">210 KM/H</span>
+    <span id="scr">00000</span>
+    <span>NITRO</span>
+    <div class="nbar"><div id="nfill" class="nfill"></div></div>
+  </div>
+  <button id="restartBtn" class="btn" type="button">RESTART</button>
+</div>
+<div class="pad">
+  <div style="display:flex;gap:8px">
+    <button id="leftBtn" class="tbtn" type="button">◀</button>
+    <button id="rightBtn" class="tbtn" type="button">▶</button>
+  </div>
+  <button id="nitroBtn" class="tbtn nitro" type="button">NITRO (Space)</button>
+</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const spdEl = document.getElementById("spd");
+  const scrEl = document.getElementById("scr");
+  const nfill = document.getElementById("nfill");
+  const restartBtn = document.getElementById("restartBtn");
+  const leftBtn = document.getElementById("leftBtn");
+  const rightBtn = document.getElementById("rightBtn");
+  const nitroBtn = document.getElementById("nitroBtn");
+
+  let w = 640, h = 420;
+  let posZ = 0, playerX = 0, speed = 190, nitro = 100, score = 0, curve = 0, hill = 0;
+  let crashed = false;
+  let keys = { l: false, r: false, nitro: false };
+  let traffic = [];
+  let popups = [];
+  let tailHistory = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function reset() {
+    posZ = 0; playerX = 0; speed = 195; nitro = 100; score = 0; crashed = false;
+    popups = []; tailHistory = [];
+    traffic = [];
+    for (let i = 0; i < 6; i++) {
+      traffic.push({
+        z: 18 + i * 16,
+        x: [-0.62, 0, 0.62][i % 3],
+        spd: 90 + (i % 3) * 18,
+        passed: false,
+        color: ["#38bdf8","#facc15","#c084fc","#fb7185"][i % 4]
+      });
+    }
+  }
+
+  function step(dt) {
+    if (crashed) return;
+    const boosting = keys.nitro && nitro > 2;
+    if (boosting) nitro = Math.max(0, nitro - dt * 32);
+    else nitro = Math.min(100, nitro + dt * 9);
+
+    const target = boosting ? 320 : 210;
+    speed += (target - speed) * Math.min(1, dt * 4);
+    posZ += speed * dt * 0.24;
+    score += speed * dt * (boosting ? 1.4 : 0.75);
+
+    curve = Math.sin(posZ * 0.025) * 1.25 + Math.cos(posZ * 0.011) * 0.45;
+    hill = Math.sin(posZ * 0.019) * 18;
+    const steer = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    playerX += steer * dt * 2.0 - curve * dt * (speed / 260) * 0.38;
+    playerX = Math.max(-1.22, Math.min(1.22, playerX));
+
+    tailHistory.unshift({ x: playerX, boost: boosting });
+    if (tailHistory.length > 14) tailHistory.pop();
+
+    for (const car of traffic) {
+      car.z -= (speed - car.spd) * dt * 0.14;
+      if (car.z < 2.2 && car.z > 0.65 && Math.abs(car.x - playerX) < 0.34) {
+        crashed = true;
+      }
+      if (!car.passed && car.z < 1.2 && Math.abs(car.x - playerX) >= 0.34 && Math.abs(car.x - playerX) < 0.72) {
+        car.passed = true;
+        score += 150;
+        nitro = Math.min(100, nitro + 18);
+        popups.push({ text: "+150 NEAR MISS!", y: h - 105, a: 1 });
+      }
+      if (car.z < -2) {
+        car.z = 88 + Math.random() * 26;
+        car.x = [-0.62, 0, 0.62][Math.floor(Math.random() * 3)];
+        car.passed = false;
+      }
+    }
+
+    for (let i = popups.length - 1; i >= 0; i--) {
+      popups[i].y -= dt * 36;
+      popups[i].a -= dt * 1.1;
+      if (popups[i].a <= 0) popups.splice(i, 1);
+    }
+
+    spdEl.textContent = Math.round(speed) + " KM/H";
+    scrEl.textContent = String(Math.floor(score)).padStart(5, "0");
+    nfill.style.width = nitro + "%";
+  }
+
+  function draw() {
+    const horizonY = Math.floor(h * 0.43 + hill * 0.45);
+    const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+    sky.addColorStop(0, "#0b0420");
+    sky.addColorStop(0.55, "#4c1d95");
+    sky.addColorStop(0.86, "#db2777");
+    sky.addColorStop(1, "#fb923c");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, horizonY + 2);
+
+    ctx.fillStyle = "rgba(255,255,255,0.65)";
+    for (let i = 0; i < 24; i++) {
+      const sx = ((i * 97 + 31) % 100) / 100 * w;
+      const sy = ((i * 53 + 17) % 100) / 100 * (horizonY * 0.55);
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+
+    const sunX = w * 0.5 - curve * 46;
+    const sunR = Math.min(w, h) * 0.14;
+    const sg = ctx.createRadialGradient(sunX, horizonY - sunR * 0.2, 6, sunX, horizonY - sunR * 0.2, sunR * 1.6);
+    sg.addColorStop(0, "#fef9c3");
+    sg.addColorStop(0.5, "rgba(251,146,60,0.85)");
+    sg.addColorStop(1, "rgba(219,39,119,0)");
+    ctx.fillStyle = sg;
+    ctx.beginPath();
+    ctx.arc(sunX, horizonY - sunR * 0.2, sunR * 1.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, horizonY);
+    const shift = curve * 28;
+    const peaks = [0,0.12,0.22,0.34,0.48,0.61,0.74,0.86,1];
+    const heights = [10,42,22,58,28,52,18,46,12];
+    for (let i = 0; i < peaks.length; i++) {
+      ctx.lineTo(peaks[i] * w - shift * 0.3, horizonY - heights[i]);
+    }
+    ctx.lineTo(w, horizonY);
+    ctx.closePath();
+    ctx.fillStyle = "#1a0938";
+    ctx.fill();
+
+    const roadH = h - horizonY;
+    for (let row = 0; row < roadH; row += 2) {
+      const p = (row + 1) / roadH;
+      const z = 1 / Math.max(0.02, p);
+      const band = Math.floor(z * 1.9 + posZ) % 2 === 0;
+      const roadW = w * (0.04 + 0.58 * p);
+      const bendX = curve * Math.pow(1 - p, 2) * w * 0.3;
+      const centerX = w * 0.5 + bendX - playerX * p * w * 0.35;
+      const y = horizonY + row;
+
+      ctx.fillStyle = band ? "#16082e" : "#100522";
+      ctx.fillRect(0, y, w, 2);
+
+      const railW = Math.max(3, roadW * 0.06);
+      ctx.fillStyle = band ? "#22d3ee" : "#f43f5e";
+      ctx.fillRect(centerX - roadW / 2 - railW, y, roadW + railW * 2, 2);
+
+      ctx.fillStyle = band ? "#1e293b" : "#162033";
+      ctx.fillRect(centerX - roadW / 2, y, roadW, 2);
+
+      if (band) {
+        ctx.fillStyle = "rgba(103,232,249,0.75)";
+        const mw = Math.max(2, roadW * 0.014);
+        ctx.fillRect(centerX - roadW * 0.17, y, mw, 2);
+        ctx.fillRect(centerX + roadW * 0.17, y, mw, 2);
+      }
+    }
+
+    const sorted = [...traffic].sort((a, b) => b.z - a.z);
+    for (const car of sorted) {
+      if (car.z <= 0.4 || car.z > 90) continue;
+      const p = Math.min(1.15, 2.2 / car.z);
+      const y = horizonY + p * roadH;
+      const roadW = w * (0.04 + 0.58 * p);
+      const bendX = curve * Math.pow(Math.max(0, 1 - p), 2) * w * 0.3;
+      const cx = w * 0.5 + bendX + (car.x - playerX) * p * roadW * 0.46;
+      const cw = Math.max(8, roadW * 0.19);
+      const ch = cw * 0.58;
+      ctx.fillStyle = car.color;
+      ctx.fillRect(cx - cw / 2, y - ch, cw, ch);
+      ctx.fillStyle = "#090d16";
+      ctx.fillRect(cx - cw * 0.34, y - ch * 0.84, cw * 0.68, ch * 0.3);
+      ctx.fillStyle = "#ff2a55";
+      ctx.fillRect(cx - cw * 0.44, y - ch * 0.28, cw * 0.24, ch * 0.16);
+      ctx.fillRect(cx + cw * 0.2, y - ch * 0.28, cw * 0.24, ch * 0.16);
+    }
+
+    const px = w * 0.5, py = h - 56;
+    for (let i = 1; i < tailHistory.length; i++) {
+      const prev = tailHistory[i - 1], curr = tailHistory[i];
+      const dx0 = (prev.x - playerX) * 110, dx1 = (curr.x - playerX) * 110;
+      const y0 = py + (i - 1) * 3.8, y1 = py + i * 3.8;
+      const a = 0.7 * (1 - i / tailHistory.length);
+      ctx.strokeStyle = curr.boost ? "rgba(34,211,238," + a + ")" : "rgba(244,63,94," + a + ")";
+      ctx.lineWidth = curr.boost ? 6 : 4;
+      ctx.beginPath(); ctx.moveTo(px - 26 + dx0, y0); ctx.lineTo(px - 26 + dx1, y1); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px + 26 + dx0, y0); ctx.lineTo(px + 26 + dx1, y1); ctx.stroke();
+    }
+
+    const tilt = ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * 5;
+    if (keys.nitro && nitro > 2 && !crashed) {
+      ctx.fillStyle = "#22d3ee";
+      ctx.beginPath();
+      ctx.moveTo(px - 14 + tilt, py + 4); ctx.lineTo(px + 14 + tilt, py + 4); ctx.lineTo(px + tilt, py + 24 + Math.random() * 10);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#e2e8f0";
+    ctx.fillRect(px - 38 + tilt, py - 24, 76, 28);
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(px - 26 + tilt, py - 38, 52, 16);
+    ctx.fillStyle = "#22d3ee";
+    ctx.fillRect(px - 21 + tilt, py - 35, 42, 9);
+    ctx.fillStyle = "#f43f5e";
+    ctx.fillRect(px - 34 + tilt, py - 12, 18, 6);
+    ctx.fillRect(px + 16 + tilt, py - 12, 18, 6);
+
+    ctx.font = "700 14px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    for (const pop of popups) {
+      ctx.fillStyle = "rgba(103,232,249," + pop.a + ")";
+      ctx.fillText(pop.text, w * 0.5, pop.y);
+    }
+
+    if (crashed) {
+      ctx.fillStyle = "rgba(11,4,32,0.84)";
+      ctx.fillRect(w / 2 - 140, h / 2 - 48, 280, 96);
+      ctx.strokeStyle = "#22d3ee";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(w / 2 - 140, h / 2 - 48, 280, 96);
+      ctx.fillStyle = "#fff";
+      ctx.font = "700 20px system-ui, sans-serif";
+      ctx.fillText("RUN ENDED", w / 2, h / 2 - 8);
+      ctx.font = "13px system-ui, sans-serif";
+      ctx.fillStyle = "#67e8f9";
+      ctx.fillText("SCORE " + Math.floor(score) + " · Press R or RESTART", w / 2, h / 2 + 20);
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  function bindHold(el, key) {
+    el.addEventListener("pointerdown", (e) => { e.preventDefault(); keys[key] = true; });
+    el.addEventListener("pointerup", () => { keys[key] = false; });
+    el.addEventListener("pointerleave", () => { keys[key] = false; });
+  }
+  bindHold(leftBtn, "l");
+  bindHold(rightBtn, "r");
+  bindHold(nitroBtn, "nitro");
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.l = true;
+    if (e.code === "ArrowRight" || e.code === "KeyD") keys.r = true;
+    if (e.code === "Space" || e.code === "ShiftLeft" || e.code === "ShiftRight") { e.preventDefault(); keys.nitro = true; }
+    if (e.code === "KeyR" || (crashed && e.code === "Enter")) reset();
+  });
+  window.addEventListener("keyup", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.l = false;
+    if (e.code === "ArrowRight" || e.code === "KeyD") keys.r = false;
+    if (e.code === "Space" || e.code === "ShiftLeft" || e.code === "ShiftRight") keys.nitro = false;
+  });
+  restartBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  window.addEventListener("resize", resize);
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>OutRun Sunset — Claude 3.5 Sonnet</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#1a0b2e;color:#fff;font-family:monospace}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+  .box{background:rgba(15,6,32,.78);border:1px solid rgba(244,114,182,.55);border-radius:8px;padding:6px 12px;font-size:12px;color:#fbcfe8}
+  .btn{pointer-events:auto;cursor:pointer;background:#ec4899;color:#fff;border:none;border-radius:999px;padding:6px 14px;font-family:monospace;font-weight:700;font-size:12px}
+  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#f5d0fe;background:rgba(15,6,32,.72);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="hud" class="box">SPEED 180 KM/H · SCORE 0000</div>
+  <button id="restartBtn" class="btn" type="button">RACE AGAIN</button>
+</div>
+<div class="hint">← / → Steer · ↑ / ↓ Speed · Hold Left / Right Screen on Touch</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const hudEl = document.getElementById("hud");
+  const restartBtn = document.getElementById("restartBtn");
+
+  let w = 640, h = 420;
+  let posZ = 0, playerX = 0, speed = 155, score = 0, curve = 0, shake = 0;
+  let crashed = false;
+  let keys = { l: false, r: false, u: false, d: false };
+  let rivals = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function reset() {
+    posZ = 0; playerX = 0; speed = 165; score = 0; shake = 0; crashed = false;
+    rivals = [];
+    for (let i = 0; i < 6; i++) {
+      rivals.push({
+        z: 18 + i * 16,
+        x: [-0.6, 0, 0.6][i % 3],
+        spd: 75 + (i % 3) * 18,
+        color: ["#facc15","#38bdf8","#fb7185","#a3e635"][i % 4]
+      });
+    }
+  }
+
+  function step(dt) {
+    if (shake > 0) shake = Math.max(0, shake - dt * 18);
+    if (crashed) return;
+
+    const targetSpd = keys.u ? 260 : keys.d ? 95 : 195;
+    speed += (targetSpd - speed) * Math.min(1, dt * 3.2);
+    posZ += speed * dt * 0.22;
+    score += speed * dt * 0.6;
+
+    curve = Math.sin(posZ * 0.032) * 1.15;
+    const steer = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    playerX += steer * dt * 1.85 - curve * dt * (speed / 240) * 0.42;
+    playerX = Math.max(-1.25, Math.min(1.25, playerX));
+    if (Math.abs(playerX) > 1.02) speed = Math.max(90, speed - dt * 120);
+
+    for (const rv of rivals) {
+      rv.z -= (speed - rv.spd) * dt * 0.14;
+      if (rv.z < 2.2 && rv.z > 0.6 && Math.abs(rv.x - playerX) < 0.36) {
+        crashed = true;
+        shake = 10;
+      }
+      if (rv.z < -2) {
+        rv.z = 85 + Math.random() * 25;
+        rv.x = [-0.62, 0, 0.62][Math.floor(Math.random() * 3)];
+      }
+    }
+    hudEl.textContent = "SPEED " + Math.round(speed) + " KM/H · SCORE " + String(Math.floor(score)).padStart(4, "0");
+  }
+
+  function draw() {
+    const sx = shake ? (Math.random() - 0.5) * shake : 0;
+    const sy = shake ? (Math.random() - 0.5) * shake : 0;
+    ctx.save();
+    ctx.translate(sx, sy);
+
+    const horizonY = Math.floor(h * 0.44);
+    const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+    sky.addColorStop(0, "#190830");
+    sky.addColorStop(0.55, "#6b1d57");
+    sky.addColorStop(1, "#fb923c");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, horizonY);
+
+    const sunX = w * 0.5 - curve * 40;
+    const sunR = Math.min(w, h) * 0.13;
+    const sunGrad = ctx.createLinearGradient(0, horizonY - sunR * 1.8, 0, horizonY);
+    sunGrad.addColorStop(0, "#fef08a");
+    sunGrad.addColorStop(1, "#ec4899");
+    ctx.beginPath();
+    ctx.arc(sunX, horizonY - sunR * 0.3, sunR, Math.PI, 0);
+    ctx.fillStyle = sunGrad;
+    ctx.fill();
+    ctx.fillStyle = "#6b1d57";
+    for (let y = horizonY - sunR * 0.55; y < horizonY; y += 9) ctx.fillRect(sunX - sunR, y, sunR * 2, 2.5);
+
+    ctx.fillStyle = "#240b36";
+    ctx.fillRect(0, horizonY, w, h - horizonY);
+
+    const roadH = h - horizonY;
+    for (let row = 0; row < roadH; row += 2) {
+      const p = (row + 1) / roadH;
+      const z = 1 / Math.max(0.02, p);
+      const band = Math.floor(z * 1.8 + posZ) % 2 === 0;
+      const roadW = w * (0.04 + 0.54 * p);
+      const bendX = curve * Math.pow(1 - p, 2) * w * 0.28;
+      const centerX = w * 0.5 + bendX - playerX * p * w * 0.34;
+      const y = horizonY + row;
+
+      ctx.fillStyle = band ? "#2e1044" : "#1f0930";
+      ctx.fillRect(0, y, w, 2);
+
+      const curbW = Math.max(4, roadW * 0.085);
+      ctx.fillStyle = band ? "#ef4444" : "#f8fafc";
+      ctx.fillRect(centerX - roadW / 2 - curbW, y, roadW + curbW * 2, 2);
+
+      ctx.fillStyle = band ? "#334155" : "#273449";
+      ctx.fillRect(centerX - roadW / 2, y, roadW, 2);
+
+      if (band) {
+        ctx.fillStyle = "#fde68a";
+        const mw = Math.max(2, roadW * 0.014);
+        ctx.fillRect(centerX - roadW * 0.17 - mw / 2, y, mw, 2);
+        ctx.fillRect(centerX + roadW * 0.17 - mw / 2, y, mw, 2);
+      }
+    }
+
+    const sorted = [...rivals].sort((a, b) => b.z - a.z);
+    for (const rv of sorted) {
+      if (rv.z <= 0.4 || rv.z > 90) continue;
+      const p = Math.min(1.15, 2.2 / rv.z);
+      const y = horizonY + p * roadH;
+      const roadW = w * (0.04 + 0.54 * p);
+      const bendX = curve * Math.pow(Math.max(0, 1 - p), 2) * w * 0.28;
+      const cx = w * 0.5 + bendX + (rv.x - playerX) * p * roadW * 0.46;
+      const cw = Math.max(8, roadW * 0.19);
+      const ch = cw * 0.62;
+      ctx.fillStyle = rv.color;
+      ctx.fillRect(cx - cw / 2, y - ch, cw, ch);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(cx - cw * 0.35, y - ch * 0.85, cw * 0.7, ch * 0.32);
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(cx - cw * 0.42, y - ch * 0.28, cw * 0.2, ch * 0.16);
+      ctx.fillRect(cx + cw * 0.22, y - ch * 0.28, cw * 0.2, ch * 0.16);
+    }
+
+    const px = w * 0.5;
+    const py = h - 38;
+    const tilt = ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * 5;
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
+    ctx.beginPath();
+    ctx.ellipse(px, py + 12, 46, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#f43f5e";
+    ctx.fillRect(px - 38 + tilt, py - 24, 76, 30);
+    ctx.fillStyle = "#be123c";
+    ctx.fillRect(px - 26 + tilt, py - 38, 52, 16);
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillRect(px - 21 + tilt, py - 35, 42, 10);
+    ctx.fillStyle = "#fef08a";
+    ctx.fillRect(px - 33 + tilt, py - 14, 14, 7);
+    ctx.fillRect(px + 19 + tilt, py - 14, 14, 7);
+
+    if (crashed) {
+      ctx.fillStyle = "rgba(15,6,32,0.82)";
+      ctx.fillRect(w / 2 - 145, h / 2 - 48, 290, 96);
+      ctx.strokeStyle = "#ec4899";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(w / 2 - 145, h / 2 - 48, 290, 96);
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 20px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("WRECKED!", w / 2, h / 2 - 8);
+      ctx.font = "13px monospace";
+      ctx.fillStyle = "#fbcfe8";
+      ctx.fillText("SCORE " + Math.floor(score) + " · CLICK OR SPACE", w / 2, h / 2 + 20);
+    }
+    ctx.restore();
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.l = true;
+    if (e.code === "ArrowRight" || e.code === "KeyD") keys.r = true;
+    if (e.code === "ArrowUp" || e.code === "KeyW") keys.u = true;
+    if (e.code === "ArrowDown" || e.code === "KeyS") keys.d = true;
+    if (crashed && (e.code === "Space" || e.code === "Enter")) reset();
+  });
+  window.addEventListener("keyup", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.l = false;
+    if (e.code === "ArrowRight" || e.code === "KeyD") keys.r = false;
+    if (e.code === "ArrowUp" || e.code === "KeyW") keys.u = false;
+    if (e.code === "ArrowDown" || e.code === "KeyS") keys.d = false;
+  });
+  canvas.addEventListener("pointerdown", (e) => {
+    if (crashed) { reset(); return; }
+    const rect = canvas.getBoundingClientRect();
+    if (e.clientX - rect.left < w / 2) keys.l = true; else keys.r = true;
+  });
+  window.addEventListener("pointerup", () => { keys.l = false; keys.r = false; });
+  restartBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  window.addEventListener("resize", resize);
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
