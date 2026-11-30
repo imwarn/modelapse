@@ -9,7 +9,8 @@
 - `tsr.config.json`: TanStack Router CLI 路由扫描配置（`./src/pages` -> `./src/routeTree.gen.ts`）
 - `vite.config.ts`: `cloudflareWorkersClientShim` + `cloudflare` + `tanstackStart`（预渲染与 Sitemap）+ `viteReact` 构建管线
 - `vitest.config.ts`: 独立 Node 单元测试配置，避免加载 Cloudflare Vite 插件
-- `wrangler.jsonc`: Cloudflare Workers 边缘入口配置（`src/server.ts`，关闭 `invocation_logs`，零线上 D1 绑定，预留 `EXHIBIT_VAULT` R2 扩展位）
+- `wrangler.jsonc`: Cloudflare Workers 边缘入口配置（`src/server.ts`，开启 `workers_dev: true` 与 `assets.html_handling: "drop-trailing-slash"`，关闭 `invocation_logs`，零线上 D1 绑定，预留 `EXHIBIT_VAULT` R2 扩展位）
+- `public/_headers`: Cloudflare Workers Static Assets 静态资产响应头规则（零 Worker CPU 附加安全头与分层 `Cache-Control` 缓存策略）
 
 ## 入口与运行时 (`src/`)
 - `src/server.ts`: Workers `fetch` 入口与可测 `handleEdgeRequest`，串联扫描 403 拦截、HTTPS 308 跳转、`/sandbox/:sha256` 交付与公开页面安全/缓存响应头

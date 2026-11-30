@@ -2,6 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "modelapse",
   "main": "src/server.ts",
+  "workers_dev": true,
+  "assets": {
+    "html_handling": "drop-trailing-slash"
+  },
   "compatibility_date": "2026-07-07",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
