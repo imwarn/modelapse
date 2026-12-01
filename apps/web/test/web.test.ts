@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 vitest，依赖 ../src/lib/request-guard、../src/lib/sandbox、../src/lib/security-headers、../src/lib/i18n、../src/lib/museum-data、../src/lib/museum-types、../src/lib/seo、../src/lib/template-shard-client 与 ../src/server
- * [OUTPUT]: 提供扫描拦截 403、HTTPS 308 重定向、/sandbox/:sha256 零外联 CSP 与不可变缓存、主题注入、OG/Twitter/JSON-LD、对决台预设、分片缓存与抢救雷达解析的单元测试套件
+ * [INPUT]: 依赖 vitest，依赖 ../src/lib/request-guard、../src/lib/sandbox、../src/lib/security-headers、../src/lib/i18n、../src/lib/museum-data、../src/lib/museum-types、../src/lib/seo、../src/lib/template-shard-client、../src/pages/robots[.]txt 与 ../src/server
+ * [OUTPUT]: 提供扫描拦截 403、HTTPS 308 重定向、/sandbox/:sha256 零外联 CSP 与不可变缓存、主题注入、OG/Twitter/JSON-LD、robots.txt 规范 Sitemap、对决台预设、分片缓存与抢救雷达解析的单元测试套件
  * [POS]: apps/web/test 的边缘安全与前端核心回归测试集
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -44,6 +44,7 @@ import {
   serializeJsonLd,
 } from "../src/lib/seo";
 import { fetchTemplateExhibits } from "../src/lib/template-shard-client";
+import { buildRobotsTxt } from "../src/pages/robots[.]txt";
 import { handleEdgeRequest } from "../src/server";
 
 describe("request-guard", () => {
@@ -403,5 +404,13 @@ describe("compare presets, shard client & sunset radar normalization", () => {
     expect(entries).toHaveLength(1);
     expect(entries[0]?.modelName).toBe("GPT-4o (2024-05-13)");
     expect(entries[0]?.capturedTemplatesCount).toBe(4);
+  });
+
+  it("emits canonical https://modelapse.com sitemap in robots.txt regardless of request host", () => {
+    const robotsTxt = buildRobotsTxt();
+    expect(robotsTxt).toContain("Allow: /");
+    expect(robotsTxt).toContain("Disallow: /sandbox/");
+    expect(robotsTxt).toContain("Sitemap: https://modelapse.com/sitemap.xml");
+    expect(robotsTxt).not.toContain("workers.dev");
   });
 });

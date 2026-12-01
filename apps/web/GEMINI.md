@@ -4,7 +4,7 @@
 中英双语边缘博物馆前端、零外联隔离沙盒与 Cloudflare Workers 预渲染应用（通过 `routesDirectory: "./src/pages"` 非破坏性退役历史 `src/routes` 与 `src/modelapse.ts`）。
 
 ## 配置文件
-- `package.json`: `@modelapse/web` 工作区依赖与 `generate-routes`/`prebuild`（幂等编译 `@modelapse/domain`）/`build`/`typecheck`/`test`/`deploy` 脚本
+- `package.json`: `@modelapse/web` 工作区依赖与 `generate-routes`/`prebuild`（幂等执行根目录 `content:compile`，确保 Workers Builds 在 `apps/web` 下自动重编译策展内容）/`build`/`typecheck`/`test`/`deploy` 脚本
 - `tsconfig.json`: TypeScript 编译配置，显式排除退役的 `src/routes` 与 `src/modelapse.ts`
 - `tsr.config.json`: TanStack Router CLI 路由扫描配置（`./src/pages` -> `./src/routeTree.gen.ts`）
 - `vite.config.ts`: `cloudflareWorkersClientShim` + `cloudflare` + `tanstackStart`（预渲染与 Sitemap）+ `viteReact` 构建管线
@@ -57,9 +57,9 @@
 - `src/pages/{-$locale}.compare.tsx`: 跨代同题双栏/三栏对决台（4 组经典对决预设、按需静态分片缓存与永久分享链接一键复制）
 - `src/pages/{-$locale}.journal.index.tsx`: 双语策展志与悼念特展目录（`/og/journal-{locale}.svg`）
 - `src/pages/{-$locale}.journal.$slug.tsx`: 策展文章正文（内嵌标本卡、`Article` JSON-LD 与文章专属 OG 海报）
-- `src/pages/robots[.]txt.ts`: 允许公开抓取与 Sitemap，禁止 `/sandbox/`
+- `src/pages/robots[.]txt.ts`: 固定输出 `https://modelapse.com/sitemap.xml` 的公开爬虫策略，禁止 `/sandbox/`，避免边缘缓存跨域名串味
 
 ## 测试 (`test/`)
-- `test/web.test.ts`: 扫描拦截、HTTPS 跳转、零外联沙盒 CSP/主题注入/缓存头、双语工具、OG/Twitter/JSON-LD、对决预设、分片缓存与抢救雷达解析单元测试
+- `test/web.test.ts`: 扫描拦截、HTTPS 跳转、零外联沙盒 CSP/主题注入/缓存头、双语工具、OG/Twitter/JSON-LD、`robots.txt` 规范 Sitemap、对决预设、分片缓存与抢救雷达解析单元测试
 
 [PROTOCOL]: Update this header on change, then check GEMINI.md

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "generate-routes": "tsr generate",
-    "prebuild": "npm --prefix ../.. run build -w @modelapse/domain",
+    "prebuild": "npm --prefix ../.. run content:compile",
     "build": "vite build && tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
