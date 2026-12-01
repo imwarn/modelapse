@@ -1,0 +1,29 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bicycle Wheels -->
+  <circle cx="100" cy="300" r="40" fill="none" stroke="#333" stroke-width="6" />
+  <circle cx="300" cy="300" r="40" fill="none" stroke="#333" stroke-width="6" />
+  
+  <!-- Bicycle Frame -->
+  <line x1="100" y1="300" x2="200" y2="300" stroke="#555" stroke-width="6" />
+  <line x1="200" y1="300" x2="300" y2="300" stroke="#555" stroke-width="6" />
+  <line x1="200" y1="300" x2="250" y2="200" stroke="#555" stroke-width="6" />
+  <line x1="250" y1="200" x2="300" y2="300" stroke="#555" stroke-width="6" />
+  <line x1="250" y1="200" x2="270" y2="180" stroke="#555" stroke-width="6" /> <!-- Handlebars -->
+
+  <!-- Pelican Body -->
+  <ellipse cx="220" cy="220" rx="40" ry="30" fill="#ddd" stroke="#333" stroke-width="2" />
+  
+  <!-- Pelican Neck -->
+  <path d="M 230 200 C 230 150, 260 140, 260 100" fill="none" stroke="#ddd" stroke-width="30" stroke-linecap="round" />
+
+  <!-- Pelican Head and Beak -->
+  <circle cx="260" cy="90" r="25" fill="#ddd" stroke="#333" stroke-width="2" />
+  <path d="M 275 100 L 330 120 L 275 130 Z" fill="#ffcc00" stroke="#333" stroke-width="2" /> <!-- Beak -->
+  <path d="M 275 120 C 290 150, 310 140, 310 125" fill="#ffcc00" stroke="#333" stroke-width="2" /> <!-- Pouch -->
+  
+  <!-- Pelican Eye -->
+  <circle cx="270" cy="85" r="3" fill="#333" />
+
+  <!-- Pelican Feet on Pedals (Abstract) -->
+  <circle cx="200" cy="300" r="8" fill="#ff9900" />
+</svg>

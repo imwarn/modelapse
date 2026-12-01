@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-1-pro-preview--pixel-lock",
+  "modelSlug": "gemini-3-1-pro-preview",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:08:48.753Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "零重构的极简色值补丁（附 1 行头计数微瑕）",
+    "en": "Zero-Refactor Minimal Patch (With 1-Line Hunk Header Quirk)"
+  },
+  "curatorNote": {
+    "zh": "代码改动本身无可挑剔：仅替换 `#2563eb` 为 `#dc2626`，未添注释、未改缩进、未省略上下文。唯一细小瑕疵是 hunk 头写了 `@@ -6,7 +6,7 @@`，而实际给出第 6 至 11 行共 6 行内容，略偏 1 行。",
+    "en": "The edit itself is spotless—only `#2563eb` becomes `#dc2626`, with zero comments, reformatting, or elision. Its lone tiny quirk is writing `@@ -6,7 +6,7 @@` over an actual 6-line hunk (lines 6–11)."
+  },
+  "excerpt": {
+    "zh": "严格只改按钮底色一行、零多余重构，仅 diff hunk 头部行计数多写 1 行。",
+    "en": "Changes strictly the single hex line with zero noise; hunk header count is off by one."
+  },
+  "thinkingExcerpt": "**My Thought Process: Modifying a CSS File**\n\nOkay, let's break this down. The task is straightforward: modify the `card.css` file. Specifically, I need to change the background color of the `.card-action.btn-primary` button from `#2563eb` to `#dc2626`. The instructions are very specific, and that's good. They want a unified diff as the output, which means I'll be showing the changes in context. I've got to be careful *not* to mess with anything else in the CSS, no renaming classes, no reformatting the indentation, no comments, no skipping lines; just the single color change.\n\nNow, let me analyze what I'm dealing with. I have the existing CSS file: `.card-shell`, and then the target element, `.card-action.btn-primary`, which includes the background-color I have to change. Okay, that helps to locate the correct target within the file.\n\nNext, I need to create the unified diff. That part is easy. I'll need to generate the diff headers (`--- card.css`, `+++ card.css`) and the hunk header indicating where the change is. I think the context is correct, it starts at line 5. I'll need to show the surrounding lines to make the context obvious. Let me quickly make sure I didn't get any lines of CSS wrong:\n\n--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n\nOkay, the diff is done. Finally, I'll quickly double-check that this meets *all* the constraints: only the primary button background changes; no other changes to the file, and that the output is in the specified format. Looks good. This is what I'm going to provide as the output.",
+  "payload": "--- card.css\n+++ card.css\n@@ -6,7 +6,7 @@\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+  "proof": {
+    "payloadSha256": "62d9df471bfdeb26527ad76ef3b28531073cfc641a7668eae721ac2f644ceeab",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 196,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/62/d9/62d9df471bfdeb26527ad76ef3b28531073cfc641a7668eae721ac2f644ceeab",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "mo4Oa4O4GPeVm9cPqpiBiQs",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6858,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "ZxfCD2J3P2B253yEUs7bbnPN/LsoXgt74MK0mC97YQOIbPIFFvVGayCUDkH01dDW1W5UwuHWv8OUUYHfe8SgBw=="
+  }
+}

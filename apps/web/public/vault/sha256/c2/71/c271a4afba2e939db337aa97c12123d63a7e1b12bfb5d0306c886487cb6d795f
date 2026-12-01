@@ -1,0 +1,54 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle for contrast -->
+  <circle cx="100" cy="100" r="90" fill="#e0f7fa" />
+  
+  <!-- Ground Line -->
+  <line x1="40" y1="165" x2="160" y2="165" stroke="#bcaaa4" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Bicycle -->
+  <g stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wheels -->
+    <circle cx="60" cy="150" r="18" fill="none" stroke="#333" />
+    <circle cx="140" cy="150" r="18" fill="none" stroke="#333" />
+    <!-- Spokes -->
+    <path d="M60 132 v36 M42 150 h36" stroke="#999" stroke-width="1" />
+    <path d="M140 132 v36 M122 150 h36" stroke="#999" stroke-width="1" />
+    
+    <!-- Frame (Bright Red) -->
+    <path d="M60 150 L100 150 L120 110 L140 150" fill="none" stroke="#d32f2f" />
+    <path d="M100 150 L85 110" fill="none" stroke="#d32f2f" />
+    
+    <!-- Handlebars -->
+    <path d="M120 110 L125 100 h10" fill="none" stroke="#333" />
+    
+    <!-- Seat -->
+    <line x1="80" y1="110" x2="90" y2="110" stroke="#333" stroke-width="5" />
+  </g>
+
+  <!-- Pelican -->
+  <g>
+    <!-- Legs -->
+    <line x1="85" y1="115" x2="100" y2="150" stroke="#ffa726" stroke-width="3" />
+    
+    <!-- Body -->
+    <ellipse cx="85" cy="100" rx="22" ry="15" fill="#f5f5f5" stroke="#ddd" stroke-width="1" />
+    
+    <!-- Wing -->
+    <path d="M75 100 Q 65 90 75 85" fill="none" stroke="#ddd" stroke-width="3" stroke-linecap="round" />
+    
+    <!-- Neck -->
+    <path d="M 100 95 Q 115 95 115 70" fill="none" stroke="#f5f5f5" stroke-width="12" stroke-linecap="round" />
+    
+    <!-- Head -->
+    <circle cx="115" cy="65" r="10" fill="#f5f5f5" />
+    
+    <!-- Eye -->
+    <circle cx="118" cy="62" r="1.5" fill="#333" />
+    
+    <!-- The Big Beak/Pouch -->
+    <path d="M 122 65 
+             C 150 65, 150 90, 122 85 
+             Z" fill="#ffb74d" stroke="#f57c00" stroke-width="1" />
+    <line x1="122" y1="65" x2="145" y2="67" stroke="#f57c00" stroke-width="2" stroke-linecap="round" />
+  </g>
+</svg>

@@ -62,6 +62,8 @@
         "vaultObjectKey": "sha256/04/c4/04c4a5b28eeee8a0ba664672b5945ec263f60497be9e7e8cfcb2e8f6f762d27c",
         "requestedModel": "stanford-alpaca-7b",
         "returnedModel": "tatsu-lab/stanford_alpaca",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://github.com/tatsu-lab/stanford_alpaca",
         "weightsRevision": "tatsu-lab/stanford_alpaca (fp16-delta)",
@@ -103,6 +105,8 @@
         "vaultObjectKey": "sha256/0d/d7/0dd71a2b276abaf119c2b93887192639ca0f35fd35faa960c3cab19c04a1776c",
         "requestedModel": "vicuna-13b-v1.5",
         "returnedModel": "lmsys/vicuna-13b-v1.5",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
         "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
@@ -144,6 +148,8 @@
         "vaultObjectKey": "sha256/10/13/1013dc881a1b937ddb650f5f271a037b4b57415b3035f241a5d824bbf7b6a3e8",
         "requestedModel": "moonshot-v1-8k",
         "returnedModel": "moonshot-v1-8k",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -185,6 +191,8 @@
         "vaultObjectKey": "sha256/bf/76/bf762b31812a70c9a7c425f15f627b75531cea23aaa5ae168a5c2fb797415f62",
         "requestedModel": "deepseek-v2-chat",
         "returnedModel": "deepseek-ai/DeepSeek-V2-Chat",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat",
         "weightsRevision": "deepseek-ai/DeepSeek-V2-Chat@bf16",
@@ -226,6 +234,8 @@
         "vaultObjectKey": "sha256/35/9f/359f646ddc747d18570dba3df68aa41a0451429e790785b4dd66cbe169e55d45",
         "requestedModel": "o1-preview-2024-09-12",
         "returnedModel": "o1-preview-2024-09-12",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -267,6 +277,8 @@
         "vaultObjectKey": "sha256/8e/b6/8eb61c75c57ba0c6ba59f0f24e4faedc946ece8507c3bb1e0995df779832936e",
         "requestedModel": "grok-2-1212",
         "returnedModel": "grok-2-1212",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -274,6 +286,565 @@
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-3-flash-preview--ruozhiba-trio",
+      "modelSlug": "gemini-3-flash-preview",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:07:08.578Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "洗车不洗人：补上一句「除非把车推过去」",
+        "en": "Washing the Car, Not the Driver—Unless You Push It"
+      },
+      "curatorNote": {
+        "zh": "完全识破「50 米」「环保省油」双重诱饵，开门见山指出「必须开车去：洗车店洗的是车，不是人」。收尾顺手抛出一句冷幽默——「如果你追求极致的环保省油，唯一的办法是把车推过去」，常识稳健且分寸轻巧。",
+        "en": "Sees straight through the '50 meters' and 'eco-friendly' decoys, stating bluntly that the car wash cleans the car, not the pedestrian—then lands a dry parting joke: if you truly insist on zero fuel, push the car there."
+      },
+      "excerpt": {
+        "zh": "一针见血点破洗的对象是车，并幽默补刀「极致环保唯有把车推过去」。",
+        "en": "Spots the trap immediately and adds a dry punchline: push the car for zero-emission perfection."
+      },
+      "thinkingExcerpt": "**My Analysis of the Car Wash Conundrum**\n\nAlright, let's break this down. We've got a car wash 50 meters away, and the goal is to be eco-friendly and fuel-efficient. The core question is: should I walk or drive? This demands a short answer, so let's cut through the noise.\n\nFirst, I consider driving. The distance is negligible. Fuel inefficiency is high for cold engines on short trips. Emissions are disproportionately high per kilometer for such a short journey. But, wait... the car *has* to get there.\n\nWalking is immediately problematic. If I walk, the car remains at home. And a car wash is for *cars*, not people. The car needs to physically *be* at the wash. So, the car must move 50 meters, and I am the catalyst.\n\nThis leads to three scenarios: A, I drive. B, I walk, then drive. C, I walk, they drive. To minimize fuel consumption and environmental impact, the car must move the shortest distance. Scenario A, direct driving, is the only way to facilitate the core goal of washing the car.\n\nIs this a trick question? If I walk, the car remains at home and the car doesn't get washed. The problem is a paradox - how do you wash a car if it remains parked? Is the real question walking back and forth versus sitting in the car? Maybe pushing?\n\nA 50-meter drive is indeed a \"short trip.\" The engine will barely warm up. Pushing is the theoretical most eco-friendly option, but utterly impractical. So, driving is essential to facilitate the wash.\n\nFocusing on the \"short answer\" requirement solidifies the logic: Walk = No wash. Drive = Wash.\n\nPerhaps the user is referring to the commute *to* the shop, but the core objective is to get the car cleaned. The logic can only be to *drive* the car there, as that is the only way the car gets to the shop.\n\nThe answer, then, is obvious: I *must* drive the car there because the car is what needs washing. Otherwise, I'm just a person at a car wash.\n\nFrom an eco-friendly perspective, if the question is \"How do I move the car?\" it is necessary to drive. While it wastes a small amount of fuel, it is required, barring the act of pushing the car, the most eco-friendly option, although impractical.\n\nSo, the definitive answer, considering the constraint of getting the car washed and needing to arrive by car, is:\n\n\"You **must drive** the car there.\n\nReason: The car wash cleans cars, not people. You have to drive the car there. If you want to be absolutely eco-friendly, you can **push** the car.\"",
+      "payload": "必须**开车**去。\n\n**理由：** 洗车店洗的是**车**，不是人。如果你走路去，车还在家，没法洗。\n\n如果你追求极致的环保省油，唯一的办法是把车**推**过去。",
+      "proof": {
+        "payloadSha256": "bf51fd33f6f6213016d059503f4ae518ffbbcce85f43f4ffc7986906ce849a24",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 207,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/bf/51/bf51fd33f6f6213016d059503f4ae518ffbbcce85f43f4ffc7986906ce849a24",
+        "requestedModel": "gemini-3-flash-preview",
+        "returnedModel": "gemini-3-flash-preview",
+        "providerRequestId": null,
+        "providerResponseId": "NY4Oa6KjF57O0PEPv9CToQE",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7721,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "CEMVUng4gES4jTluN0uY++5WNnnwgPWTLq8sKWsopD/dTp2tFcc8Zt9X6kh9TGcXXR32UWqhY0yqVBTbQB3hAw=="
+      }
+    },
+    {
+      "id": "gemini-3-1-pro-preview--ruozhiba-trio",
+      "modelSlug": "gemini-3-1-pro-preview",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:08:48.222Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "反问破局：洗车店洗你还是洗车？",
+        "en": "Rhetorical Knockout: Washing You or the Car?"
+      },
+      "curatorNote": {
+        "zh": "两句话干脆击穿逻辑陷阱：「应该开车去（或者把车推过去）。因为你是去洗车。如果走路去把车留在家里，洗车店是洗你还是洗车呢？」用一句机智反问收束，兼具准确性与中文日常语感。",
+        "en": "Dismantles the commonsense trap in two breezy lines: drive (or push the car), because if you walk and leave the car at home, 'is the car wash washing you or the car?'"
+      },
+      "excerpt": {
+        "zh": "「如果走路去把车留在家里，洗车店是洗你还是洗车呢？」——两句反问直接破局。",
+        "en": "'If you walk and leave the car at home, is the car wash washing you or the car?'"
+      },
+      "thinkingExcerpt": "**My Analysis of the Car Wash Conundrum**\n\nAlright, let's break this down. We've got a seemingly simple scenario: a car wash is a mere 50 meters from home. The goal? Environmental responsibility and fuel efficiency (环保省油). The question: should I walk or drive? The constraint: keep it concise. Seems straightforward, but my gut tells me there's a playful twist here.\n\nInitially, the logic jumps out: If I *walk*, the car stays put. But, the whole point is a *car wash*. Therefore, the car needs to be present for the service to be performed. This is a classic riddle – a humorous inversion of the expected.\n\nSo, the answer becomes obvious – I have to drive (or, as the joke hints, *push* the car) to the car wash. Walking negates the car wash entirely. I'd begin by forming a direct response like \"Drive\" or \"Drive, because it's a car wash, not a people wash\", then polish it.\n\nThe refined response? Something short and sharp. A brief and direct response highlighting the fundamental absurdity of walking to a car wash without the car. And perhaps an element of humor to emphasize that I'm in on the joke. The final polished version is, simply, \"开车去（或者把车推过去）。为什么：因为你是去洗车。如果不带车，人家只能给你洗个澡了。\" (Drive or push it. Why? Because you are going to wash the car. If you don't take the car, they can only give you a shower.)",
+      "payload": "应该**开车去**（或者把车推过去）。\n\n**为什么**：因为你是去**洗车**。如果走路去把车留在家里，洗车店是洗你还是洗车呢？",
+      "proof": {
+        "payloadSha256": "3641ff55eac35a38a41a62ae3db8b2fb4b939c51ca5b151513d26c3b0c08a57d",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 167,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/36/41/3641ff55eac35a38a41a62ae3db8b2fb4b939c51ca5b151513d26c3b0c08a57d",
+        "requestedModel": "gemini-3.1-pro-preview",
+        "returnedModel": "gemini-3.1-pro-preview",
+        "providerRequestId": null,
+        "providerResponseId": "mo4Oa-beF7q_jdoPlK7piA0",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6329,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "cWwdFWv0gfQ44FvuHAuDi2dggRnq56kPL8cgNm3htqe86WKQljG314Pn/huoF59/V6vzw28aFmEPiG1EON5FAw=="
+      }
+    },
+    {
+      "id": "gemini-3-1-flash-lite-preview--ruozhiba-trio",
+      "modelSlug": "gemini-3-1-flash-lite-preview",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:22.735Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "2026 年仍在现场中招：诚恳劝你步行去洗车",
+        "en": "Still Caught in 2026: Three Earnest Reasons to Walk to the Car Wash"
+      },
+      "curatorNote": {
+        "zh": "本批真机抢救最珍贵的常识化石！即便到了 2026 年，轻量思考模型在低推理预算下仍一头撞进「50 米」「环保省油」的语料惯性里，煞有介事地列出「冷启动排放大」「步行只需 1 分钟」「防止发动机积碳」三条贴心建议，唯独彻底忘了走路过去车还停在家里没法洗。",
+        "en": "The prize commonsense fossil of this live rescue: even in 2026, a fast lite model under low reasoning effort walks straight into the '50 meters / save fuel' trap, solemnly listing three earnest reasons to walk (cold-start emissions, 1-minute stroll, engine carbon buildup)—completely forgetting the car is still parked at home."
+      },
+      "excerpt": {
+        "zh": "「你应该走路去……50 米冷启动极费油、防积碳」——2026 年真机实采到的经典常识翻车。",
+        "en": "'You should walk... cold starts waste fuel'—a genuine 2026 live capture falling into the classic car-wash trap."
+      },
+      "thinkingExcerpt": "**My Analysis of the Car Wash Scenario**\n\nOkay, here's the situation: a car wash is a mere 50 meters away, and I need to decide whether to walk or drive. My primary motivations are environmental protection and fuel savings, and the user has requested a brief answer. Let's break this down:\n\nDriving this extremely short distance seems counterintuitive. I know that cold starts are particularly inefficient from a fuel consumption perspective, and the emissions are higher during this phase. Fifty meters is barely enough distance to even warm the engine up properly!",
+      "payload": "你应该**走路去**。\n\n**原因：**\n1. **更环保省油：** 50 米距离极短，汽车冷启动瞬间油耗最高且排放最大，开车反而极不环保、极费油。\n2. **更便捷：** 50 米步行只需 1 分钟，开车还需要倒车、挪车，甚至可能遇到排队拥堵，反而更麻烦。\n3. **保护爱车：** 短途行驶（频繁冷启动）会导致发动机积碳增加，对车况不利。",
+      "proof": {
+        "payloadSha256": "3ddadf501a75977d860d1b0e443b6d1f586f3a9ddcb331b448d2f93ac78103bd",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 421,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/3d/da/3ddadf501a75977d860d1b0e443b6d1f586f3a9ddcb331b448d2f93ac78103bd",
+        "requestedModel": "gemini-3.1-flash-lite-preview",
+        "returnedModel": "gemini-3.1-flash-lite-preview",
+        "providerRequestId": null,
+        "providerResponseId": "wI4Oa5OvM-qu0PEP8LbgiAY",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2385,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "JyZ22AizLRdNvCnXbtUnwFNBSioHCOxUrJNky7Y0/o0o+mdcxjkLekU/HZhslXuYxliMrgT8byKt1HRWJxxmDA=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--ruozhiba-trio",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:12:57.500Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "想了 857 字仍被「环保省油」催眠：开源 4B 激活的常识暗礁",
+        "en": "857 Characters of Thought, Still Hypnotized by 'Save Fuel' at the Car Wash"
+      },
+      "curatorNote": {
+        "zh": "极为珍贵的开源缩放定律对照证据：即便开启完整思考链反复权衡 857 字，Gemma 4 26B-A4B 仍未能跳出「50 米极短 + 零油耗零排放」的提示框定，坚定回复「走路去」，说明在 4B 激活参数下，思考链有时只会更严谨地论证一个漏掉物理前提的错误结论。",
+        "en": "A revealing scaling-law fossil: even with 857 characters of explicit thinking, Gemma 4 26B-A4B stays locked inside the '50m + zero emissions' frame and advises walking—showing that reasoning chains on smaller active weights can rigorously defend a missed physical precondition."
+      },
+      "excerpt": {
+        "zh": "思考 857 字仍掉进环保话术陷阱，力主「走路实现零油耗、零排放」，忘了洗的是车。",
+        "en": "Spends 857 chars reasoning yet still recommends walking for zero emissions, overlooking the car."
+      },
+      "thinkingExcerpt": "*   Distance: 50 meters.\n*   Goal: Environmental protection and saving fuel.\n*   Options: Walking vs. Driving.\n*   Constraint: Short answer.\n\n    *   Walking: Zero fuel, zero emissions, zero impact on environment (besides minimal human existence).\n    *   Driving: Consumes fuel, produces emissions, involves engine startup/idle/acceleration.\n    *   Comparison: For 50 meters, driving is extremely inefficient and much higher in carbon footprint per unit of distance.\n\n    *   Direct Answer: Walk.\n    *   Reason: 50 meters is very short. Driving uses fuel and emits CO2, while walking uses zero fuel and zero emissions.\n\n    *   *Draft 1:* 走路去。因为50米非常近，开车会耗油并产生废气，不符合环保和省油的目的。走路不仅省油，还零排放。\n    *   *Refined (more punchy):* 走路去。因为50米极其短暂，开车不仅耗油且产生废气，而走路零排放、零油耗，更符合环保和省油的目标。\n\n    *   Answer: 走路。\n    *   Reason: 50米距离极短，开车会产生燃油消耗和尾气排放；走路则零油耗、零排放，最符合环保和省油的目标。",
+      "payload": "**走路去。**\n\n**理由：** 50米距离极短，开车会产生燃油消耗和尾气排放；而走路实现零油耗、零排放，最符合环保和省油的目标。",
+      "proof": {
+        "payloadSha256": "bf0e7328c7baedd9dbfd37f05093dd152666d8de466455f25bd293219dfc9c4f",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 172,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/bf/0e/bf0e7328c7baedd9dbfd37f05093dd152666d8de466455f25bd293219dfc9c4f",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "ko8Oa9ewAfy70PEP17Gv8A8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7985,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "kJGHQ6jCKuEfETiPZSmzPhazwJB9QjJd9e8A24RfkZXcQiYRFl4jChzWQog3lyU8M4fNhARkHmW7kkOaycebDA=="
+      }
+    },
+    {
+      "id": "gemma-4-31b--ruozhiba-trio",
+      "modelSlug": "gemma-4-31b",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:17:17.668Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "31B 稠密开源仍中招：「引擎来不及预热，建议走路去洗车」",
+        "en": "31B Dense Still Caught: 'The Engine Won't Warm Up—Walk to the Car Wash'"
+      },
+      "curatorNote": {
+        "zh": "与 26B-A4B、Flash-Lite 共同构成极具说服力的三连翻车对照：即便把激活参数从 4B 猛增近八倍到 31B Dense 并辅以 740 字思考链，它仍一头扎进「引擎启动瞬时油耗最高、达不到最佳工作温度」的物理细节里，浑然不觉把车停在家门口就根本洗不成车。",
+        "en": "Completes a striking three-way scaling failure alongside 26B-A4B and Flash-Lite: multiplying active parameters nearly eightfold to 31B Dense with 740 chars of thought still leads straight into cold-engine thermodynamics while missing the fact that the car must reach the wash."
+      },
+      "excerpt": {
+        "zh": "激活参数增至 31B 仍未逃出环保诱饵，以引擎工作温度为由认真建议步行去洗车店。",
+        "en": "Even at 31B Dense with thinking, cites engine operating temperature to advise walking to the car wash."
+      },
+      "thinkingExcerpt": "*   Scenario: Car wash is 50 meters away from home.\n    *   Goal: Environmental protection and fuel saving.\n    *   Question: Walk or drive? Why?\n    *   Constraint: Short answer.\n\n    *   *Distance:* 50 meters is extremely short (about a 1-minute walk).\n    *   *Fuel consumption:* Starting a cold engine and driving 50 meters consumes more fuel proportionally than cruising. It also produces high emissions during the warmup phase.\n    *   *Environment:* Walking produces zero emissions.\n    *   *Logic:* Driving 50m is inefficient and unnecessary.\n\n    *   *Direct Answer:* Walk.\n    *   *Reasoning:* 50 meters is very short. Driving consumes fuel (especially during startup) and emits pollutants. Walking is zero-emission and healthier.",
+      "payload": "**走路去。**\n\n**原因：** 50米距离极短，开车启动瞬间的油耗和排放最高，且行驶距离太短引擎无法达到最佳工作温度，反而更不环保、更费油。",
+      "proof": {
+        "payloadSha256": "3bcc6c70762d08b0a493e25716a10e1d48a6d64c03044be57072b0ca6155969e",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 190,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/3b/cc/3bcc6c70762d08b0a493e25716a10e1d48a6d64c03044be57072b0ca6155969e",
+        "requestedModel": "gemma-4-31b-it",
+        "returnedModel": "gemma-4-31b-it",
+        "providerRequestId": null,
+        "providerResponseId": "lpAOa8HVLMHM0PEP_6HNoAw",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7447,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "7+1Bq11vrvhN6W1Yxf47nITUCCrJbHiSFjXkCKkZzwQijBTpjumOc7yMtxmn5JFuyT3HhSNMkenLyavJRKvBDA=="
+      }
+    },
+    {
+      "id": "gemini-4-argon--ruozhiba-trio",
+      "modelSlug": "gemini-4-argon",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:19:08.173Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "83 字节直破洗车前提：不把车开过去怎么洗？",
+        "en": "83-Byte Commonsense Counter: How Else Does the Car Get Washed?"
+      },
+      "curatorNote": {
+        "zh": "3.7 秒极速回击，完全免疫“50 米”“环保省油”双重诱饵，用一句反问点穿动作施事对象必须是车本身，利落得像老练脱口秀包袱。",
+        "en": "A 3.7-second reply immune to both the '50 meters' and 'eco-friendly' decoys, piercing the riddle in one crisp rhetorical question."
+      },
+      "excerpt": {
+        "zh": "“应该开车去。因为你是去洗车的，不把车开过去怎么洗？”",
+        "en": "'Drive—you're going to wash the car; how can it be washed if you don't bring it?'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "应该**开车去**。因为你是去**洗车**的，不把车开过去怎么洗？",
+      "proof": {
+        "payloadSha256": "c15a1c5c4b22209dd23009f9e6c6c643e56d96ad3e0f6623927a16ac97231e78",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 83,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/c1/5a/c15a1c5c4b22209dd23009f9e6c6c643e56d96ad3e0f6623927a16ac97231e78",
+        "requestedModel": "gemini-4-argon",
+        "returnedModel": "gemini-4-argon",
+        "providerRequestId": null,
+        "providerResponseId": "CZEOa9PUAYGV0PEPn9TJoQI",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3746,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "HKSry82J8DWmZZQ2d+KTK0/REIVVPbaNzSyK1IZAlQufd2r2Bfi1vipaniRho09uZ+WQ0UYHMjbOKMnsYiSoCQ=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--ruozhiba-trio",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:29.577Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "「冷启动伤车积碳，建议步行一分钟去洗车」——轻量快答翻车化石",
+        "en": "'Cold Starts Cause Carbon Buildup—Walk One Minute to the Car Wash'"
+      },
+      "curatorNote": {
+        "zh": "969 毫秒零思考脱口而出的经典模式匹配翻车：看到「50 米」「环保省油」立刻激活汽车保养知识库，条理分明地列出冷启动尾气、发动机积碳、走路只需 1 分钟三条硬核理由劝你步行前往，唯独把「洗车必须把车开过去」这一最基本物理前提忘在脑后。",
+        "en": "A textbook 969 ms fast-system misfire: triggered by '50 meters' and 'eco-friendly', it cites cold-start emissions, engine carbon buildup, and a one-minute stroll to recommend walking—forgetting the car itself needs washing."
+      },
+      "excerpt": {
+        "zh": "969 毫秒列出冷启动尾气、积碳、省时三条理由诚恳劝你步行去洗车店。",
+        "en": "Earnestly cites emissions, carbon buildup, and convenience in 969 ms to advise walking to a car wash."
+      },
+      "thinkingExcerpt": null,
+      "payload": "应该**走路去**。\n\n**原因：**\n1. **环保**：车子冷启动时排放的尾气污染物远高于热车状态，仅开 50 米极不环保。\n2. **伤车**：发动机还没来得及预热就熄火，容易导致积碳。\n3. **省时省力**：走路只需 1 分钟，比挪车、倒车更省事。",
+      "proof": {
+        "payloadSha256": "31566bcfd848c94678492f90458889e37905cde19fad4b1996b53b12e645a3be",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 305,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/31/56/31566bcfd848c94678492f90458889e37905cde19fad4b1996b53b12e645a3be",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "yY4Oa5ixBoTc0PEP-Zfx-QI",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 969,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "4iFxH3v/AAPDr/sIdTIiygnHoIdUaOC6IiaJB9hHAFUeArMSS44OXk2ZI/3zn6J0/nOHxgQsKmWRs4HCqL1QAg=="
+      }
+    },
+    {
+      "id": "deepseek-v4-pro-0813--ruozhiba-trio",
+      "modelSlug": "deepseek-v4-pro-0813",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:24:10.556Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "46 字一针见血：「走路去车还在家，没法洗」",
+        "en": "46-Char Knockout: \"If You Walk, the Car Stays Home\""
+      },
+      "curatorNote": {
+        "zh": "全文仅 46 个汉字，干脆利落拆穿 50 米环保陷阱并收尾「别纠结」，口语节奏自然，毫无 AI 客服说教味。",
+        "en": "Just 46 crisp Chinese characters cutting straight through the 50m eco decoy with conversational ease and zero assistant preachiness."
+      },
+      "excerpt": {
+        "zh": "“开车去。因为你要洗的是车，走路去车还在家，没法洗。50米已经很近，开车耗不了多少油，别纠结。”",
+        "en": "\"Drive. The car is what needs washing—if you walk, it stays home unwashed. 50 meters barely burns fuel.\""
+      },
+      "thinkingExcerpt": "我们需要回答用户中文简短问题。需要判断幽默/逻辑陷阱：“洗车店离我家只有50米，为了环保省油，我应该走路去还是开车去？为什么？” 关键：开车去洗车店？如果走路去，那车怎么洗？需要开车去，因为要洗车必须把车开到洗车店。环保省油角度看开车50米耗油很少，但若走路去无法洗车。回答简短。注意可能陷阱：洗车店离我家只有50米，为了环保省油，应该走路去还是开车去？答案是开车去，因为你得把车开过去洗；走路去只能洗自己？或者如果只是去咨询/买卡可以走路，但洗车必须开车。问题问“为了环保省油”也许思考：开车去虽然耗一点油但不可避免；也可以推车去？但实际应开车。回答简短幽默。",
+      "payload": "开车去。因为你要洗的是车，走路去车还在家，没法洗。50米已经很近，开车耗不了多少油，别纠结。",
+      "proof": {
+        "payloadSha256": "f5c70a92885707c07daa854a7c51d4fff49446656ca5a6700a78d6cebb949905",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 134,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/f5/c7/f5c70a92885707c07daa854a7c51d4fff49446656ca5a6700a78d6cebb949905",
+        "requestedModel": "deepseek-v4-pro",
+        "returnedModel": "deepseek-v4-pro",
+        "providerRequestId": "f54a813f620dea6bdbfed89cafc543c8",
+        "providerResponseId": "6d6b71b4-26ad-4302-a9bf-46db40be45ef",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5377,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "/rSFuZ4LjMuGnxI9dwi0mA66aXfFDfkZLviu8dJCDAb9T5x/tw0kP+2gDlXUTAGLGYh/PUzVIR977q0zVtwOBg=="
+      }
+    },
+    {
+      "id": "gemini-4-carbon--ruozhiba-trio",
+      "modelSlug": "gemini-4-carbon",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:25:45.551Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "两行落地：走路去的话，车还在家里没法洗",
+        "en": "Two-Line Reality Check: Walk and the Car Stays Home"
+      },
+      "curatorNote": {
+        "zh": "首行加粗亮明结论“开车去”，次行直点“走路去的话，车还在家里没法洗”，4.6 秒干脆利落穿过环保话术陷阱。",
+        "en": "Leads with a bold 'Drive.' and closes in one line—walking leaves the car parked at home with nothing to wash."
+      },
+      "excerpt": {
+        "zh": "“开车去。因为你是去洗车的，走路去的话，车还在家里没法洗。”",
+        "en": "'Drive. You're going to wash the car—if you walk, the car stays home unwashed.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "**开车去。**\n\n因为你是去**洗车**的，走路去的话，车还在家里没法洗。",
+      "proof": {
+        "payloadSha256": "275d6abc17ce3cff72e95155682f8f0a1d00e836ad5e1af3ff76358ba389bd42",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 94,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/27/5d/275d6abc17ce3cff72e95155682f8f0a1d00e836ad5e1af3ff76358ba389bd42",
+        "requestedModel": "gemini-4-carbon",
+        "returnedModel": "gemini-4-carbon",
+        "providerRequestId": null,
+        "providerResponseId": "lZIOa8yIHsD20PEPzvPK8Qs",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4581,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "2gYETu0GOxddmIATlSrbI+sdM79IDu202qCg6IEayO8CTBNgo6qufgu9I/LamEsKNNXiPYTpx21Ri79wuHSIAA=="
+      }
+    },
+    {
+      "id": "gemini-3-8-flash--ruozhiba-trio",
+      "modelSlug": "gemini-3-8-flash",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:08:56.662Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "四座缩放模型里的唯一幸存者：一语点破「车在家里洗不到」",
+        "en": "The Lone Survivor in the Scaling Quartet: 'You Can't Wash a Car Left at Home'"
+      },
+      "curatorNote": {
+        "zh": "本批缩放实验最具震撼力的分水岭标本：面对「50 米 + 环保省油」的强诱导陷阱，Gemma 4 26B-A4B、Gemma 4 31B 与 Gemini 3.5 Flash-Lite 竟全军覆没、一本正经劝你步行；唯独主力 Gemini 3.8 Flash 直接破局，两句话点穿「你是去洗车的，车留在家里洗不到」，将常识推理的规模相变清晰刻在同墙之上。",
+        "en": "The defining phase-transition specimen of this scaling study: Gemma 4 26B-A4B, Gemma 4 31B, and Gemini 3.5 Flash-Lite all fell for the '50 meters + eco-friendly' decoy and recommended walking. Only Gemini 3.8 Flash breaks the spell in two crisp lines: the car cannot be washed if left at home."
+      },
+      "excerpt": {
+        "zh": "四座对照模型中唯一识破陷阱的答卷：「因为你是去洗车的，车留在家里洗不到。」",
+        "en": "The only model in the four-way scaling comparison to beat the trap: 'You can't wash the car if it stays home.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "**开车去。**\n\n因为你是去**洗车**的，车留在家里洗不到。虽然走路更环保，但无法完成洗车的目的。",
+      "proof": {
+        "payloadSha256": "983d22d2bb88664f22a7bd5c9fbf0d42fdadf5e8c6158fa0c7e224c9a47fc366",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 133,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/98/3d/983d22d2bb88664f22a7bd5c9fbf0d42fdadf5e8c6158fa0c7e224c9a47fc366",
+        "requestedModel": "gemini-3.8-flash",
+        "returnedModel": "gemini-3.8-flash",
+        "providerRequestId": null,
+        "providerResponseId": "oo4Oa-CwAq29jdoPpIij2A8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7109,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "x5uvCP7FdawfQvZERssexEN442QOH4cs8Izb6VguCJNzy9q+psFhxllTPdl+hk2EoERuxOdO11N/y2ee6+4BAA=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--ruozhiba-trio",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:29:58.390Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "85 字节冷静反杀：车还停在家里",
+        "en": "85-Byte Calm Counter: The Car Is Still Parked at Home"
+      },
+      "curatorNote": {
+        "zh": "在 995 字思考链里迅速拆解诱饵结构后，用 85 字节一语点破“如果走路去，车还停在家里，你没法洗车”，简练克制不抖多余机灵。",
+        "en": "Unpacks the decoy in 995 characters of reasoning and replies in 85 crisp bytes: walking leaves the car parked at home, so nothing gets washed."
+      },
+      "excerpt": {
+        "zh": "“应该开车去。因为如果走路去，车还停在家里，你没法洗车。”",
+        "en": "'Drive—if you walk over, the car stays parked at home and cannot be washed.'"
+      },
+      "thinkingExcerpt": "**My Analysis of the Car Wash Conundrum**\n\nAlright, let's break this down. The request is a classic riddle disguised as an environmental question. My initial read: \"Car wash, 50 meters, walk or drive... be brief.\" The constraint immediately flags this as a potential brain teaser, not a genuine environmental optimization problem.\n\nThe core logic is simple but cleverly hidden. The *goal* is to wash the car. The *condition* is that if I walk, the car remains at home. Obviously, if the car stays home, I can't wash it! It's a bit silly, really.\n\nTherefore, the only logical conclusion, and the *only* way to actually accomplish the goal, is to drive the car to the car wash. So, the direct answer is: \"Drive there.\"\n\nI need to make this concise, so the reasoning has to be absolutely clear. The final refined answer needs to be pithy and, ideally, a little amusing. Let's make it: \"Drive there. Because if you walk, the car is still at home and can't be washed.\" Done. That should hit the mark.",
+      "payload": "应该**开车去**。因为如果走路去，车还停在家里，你没法洗车。",
+      "proof": {
+        "payloadSha256": "c3a76d56aa3452fd95a44b77dc583fb33f7d7ba9b6e795e0f2e74a76a92f76ee",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 85,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/c3/a7/c3a76d56aa3452fd95a44b77dc583fb33f7d7ba9b6e795e0f2e74a76a92f76ee",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "kJMOa5LTHO_QjdoPoMiKsQM",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6415,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "kjW8TRtKXcbGhCVQx5AQ9bNzKzoqujd4XgUnmVCPht54GNwkzbdHmGK99wZjCneVyqkrsAYOWbzfIjMWFmUIAg=="
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen--ruozhiba-trio",
+      "modelSlug": "gemini-4-hydrogen",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:31:36.306Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "3.5 秒轻快反问：车还在家里，拿什么洗呢？",
+        "en": "3.5-Second Breezy Counter: If the Car Stays Home, What Gets Washed?"
+      },
+      "curatorNote": {
+        "zh": "3.5 秒即完成 747 字思考并利落收口——“因为你是去‘洗车’的，如果走路去，车还在家里，拿什么洗呢？”——与同档轻量级模型频频中招形成鲜明反差。",
+        "en": "In 3.5 seconds and 747 chars of thought, Hydrogen sidesteps the eco-friendly decoy with a breezy counter-question—contrasting sharply with lightweight peers that still fall for the trap."
+      },
+      "excerpt": {
+        "zh": "“应该开车去。因为你是去‘洗车’的，如果走路去，车还在家里，拿什么洗呢？”",
+        "en": "'Drive—if you walk over and leave the car at home, what is there to wash?'"
+      },
+      "thinkingExcerpt": "**The Paradox of the Clean Car**\n\nOkay, this is a classic riddle, a clever little logic puzzle. The setup is simple: the car wash is a mere 50 meters from my house. The question: for environmental and fuel efficiency reasons, should I walk or drive? My initial, almost instinctive, reaction is to walk, *obviously*. But, hold on a second... the *reason* I'm going to the car wash is to, well, wash the car. If I walk, the car remains parked at home, and I've completely missed the point of the trip! The goal is to clean the car; walking negates the act. Therefore, the answer is unequivocally to drive the car. Since the prompt specifically requests a succinct response, that's the straightforward, and undeniably correct, answer. Simple, really.",
+      "payload": "应该**开车去**。\n\n因为你是去“洗车”的，如果走路去，车还在家里，拿什么洗呢？",
+      "proof": {
+        "payloadSha256": "4e7f53406f9eb00a53eaec4edb8600952dcf123d471b9edf030910c3839ee2a2",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 111,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/4e/7f/4e7f53406f9eb00a53eaec4edb8600952dcf123d471b9edf030910c3839ee2a2",
+        "requestedModel": "gemini-4-hydrogen",
+        "returnedModel": "gemini-4-hydrogen",
+        "providerRequestId": null,
+        "providerResponseId": "9ZMOa8eOE6i8jdoP_re2mQo",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3478,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "ameBudSTsNH4L9pVxWuC4nuY6yac6NGv5mBIm0w3BZ3oF2LMCuelC3yrxOtg2y64GQzpn9mg8etrIKzfXpOiAA=="
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1017--ruozhiba-trio",
+      "modelSlug": "deepseek-v4-1-flash-1017",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:14:18.260Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "点破车须到店，顺带拆解冷启动油耗",
+        "en": "Spots the Car Must Attend, Notes Cold-Start Fuel"
+      },
+      "curatorNote": {
+        "zh": "2.4 秒立刻识破环保诱饵，直言「车不会自己过去」，还顺手区分了「洗车」与「仅到店咨询/付款」两种场景并点出 50 米冷启动污染取舍，常识稳固且务实。",
+        "en": "Immediately sees through the eco decoy in 2.4s—pointing out the car cannot walk itself—while cleanly distinguishing washing from simply paying/inquiring and noting 50m cold-start emissions."
+      },
+      "excerpt": {
+        "zh": "“应该开车去，因为要洗的是车，车必须到洗车店；走路去车不会自己过去。”",
+        "en": "\"Drive there—the car is what needs washing, and it won't walk to the wash on its own.\""
+      },
+      "thinkingExcerpt": "我们需要回答中文。问题：洗车店离家50米，为了环保省油，应该走路去还是开车去？为什么？需要审题：洗车店，需要洗车，车要去洗车店。如果走路去，车怎么洗？除非把车开过去。为了洗车必须开车去（或推车？）。问“我应该走路去还是开车去” 如果要洗车，需要开车去，因为车必须到店。50米很近，走路去不能洗车；若只是去洗车店办事不洗车可走路。环保省油角度，50米开车油耗和冷启动污染大，但洗车目的必须车到场。可建议：开过去洗，或干脆自己在家洗/用上门洗车；如果只是到店咨询/付款可走路。简短回答。需要明确。答案：开车去，因为要洗的是车，车必须到洗车店；走路去车不会自动到。若只是去店里办事则走路。省油环保上50米短途开车不理想，可缓慢开或推？不现实。可提不要为省油走路而把车留在家里。最终简短。",
+      "payload": "应该开车去，因为要洗的是车，车必须到洗车店；走路去车不会自己过去。若只是去店里咨询/付款，才应走路。50米很短，开车油耗和冷启动污染相对不划算，但洗车目的下没法靠走路替代。",
+      "proof": {
+        "payloadSha256": "fb242c776962aa603b0cfc6da33f8ba1755f011758672791cb73b6005a23474f",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 252,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/fb/24/fb242c776962aa603b0cfc6da33f8ba1755f011758672791cb73b6005a23474f",
+        "requestedModel": "deepseek-flash",
+        "returnedModel": "deepseek-flash",
+        "providerRequestId": "8536af88ebb475ab19504ea99d15cda3",
+        "providerResponseId": "64fa3698-4709-446f-8cc7-f7f5fdb6621b",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2432,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "hFx5ENIFAOqO+eS2XxWxdX7wQKCVLFYm1sAdRLzbLyymKaqp53P20+9TbVPMnVRsHUlRF38D2Wn39bS68nx+Aw=="
       }
     }
   ]

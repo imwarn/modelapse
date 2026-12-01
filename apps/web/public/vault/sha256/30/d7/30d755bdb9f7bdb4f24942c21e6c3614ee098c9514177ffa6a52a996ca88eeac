@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TURBO HORIZON '86 — Retro Arcade Racer</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    background: #070312;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  #cabinet {
+    position: relative;
+    width: min(96vw, 960px);
+    aspect-ratio: 16 / 10;
+    border: 4px solid #ff2a85;
+    border-radius: 10px;
+    box-shadow:
+      0 0 25px rgba(255, 42, 133, 0.55),
+      0 0 60px rgba(0, 240, 255, 0.25),
+      inset 0 0 20px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    background: #0d0521;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+
+  /* Subtle CRT scanlines */
+  #crt {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.22) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 5;
+  }
+
+  /* HUD */
+  #hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 6;
+    pointer-events: none;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.8), 2px 2px 0 #000;
+  }
+
+  .hud-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hud-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #ff6ec7;
+    font-weight: bold;
+  }
+
+  .hud-value {
+    font-size: 22px;
+    font-weight: 900;
+    color: #00f7ff;
+    letter-spacing: 1px;
+  }
+
+  .hud-center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hud-right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  #shields {
+    display: flex;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .shield-pip {
+    width: 20px;
+    height: 10px;
+    background: #00ff9d;
+    border: 1px solid #fff;
+    box-shadow: 0 0 8px #00ff9d;
+    transform: skewX(-18deg);
+    transition: opacity 0.2s, background 0.2s;
+  }
+
+  .shield-pip.lost {
+    background: #331122;
+    border-color: #663344;
+    box-shadow: none;
+    opacity: 0.4;
+  }
+
+  #nitro-wrap {
+    width: 150px;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.65);
+    border: 2px solid #ff2a85;
+    transform: skewX(-18deg);
+    overflow: hidden;
+    margin-top: 2px;
+  }
+
+  #nitro-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff2a85, #ffdd00, #00f7ff);
+    box-shadow: 0 0 10px #00f7ff;
+    transition: width 0.08s linear;
+  }
+
+  /* Floating Callouts */
+  #callout {
+    position: absolute;
+    top: 26%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #ffdd00;
+    text-shadow: 0 0 14px #ff2a85, 3px 3px 0 #000;
+    z-index: 7;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  /* Overlays */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(22, 6, 48, 0.78), rgba(6, 2, 16, 0.92));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .overlay.hidden {
+    display: none;
+  }
+
+  .title {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(180deg, #fff 0%, #00f7ff 45%, #ff2a85 52%, #ffdd00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 14px rgba(255, 42, 133, 0.85));
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    letter-spacing: 5px;
+    color: #00f7ff;
+    margin-bottom: 24px;
+    text-shadow: 0 0 10px #00f7ff;
+  }
+
+  .controls-box {
+    border: 2px solid rgba(0, 247, 255, 0.5);
+    background: rgba(10, 4, 28, 0.75);
+    padding: 14px 24px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #e6d9ff;
+    text-align: left;
+  }
+
+  .key {
+    display: inline-block;
+    padding: 1px 7px;
+    border: 1px solid #ff6ec7;
+    border-radius: 3px;
+    color: #ffdd00;
+    background: rgba(255, 42, 133, 0.2);
+    font-weight: bold;
+    margin-right: 4px;
+  }
+
+  .blink {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #ffdd00;
+    text-shadow: 0 0 12px #ff2a85;
+    animation: blinker 1s linear infinite;
+    cursor: pointer;
+  }
+
+  @keyframes blinker {
+    50% { opacity: 0.25; }
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 28px;
+    margin: 16px 0 24px;
+    border: 2px solid rgba(255, 42, 133, 0.55);
+    background: rgba(10, 4, 28, 0.8);
+    padding: 14px 28px;
+    border-radius: 6px;
+  }
+
+  .stat-item .hud-label { font-size: 11px; }
+  .stat-item .hud-value { font-size: 20px; }
+
+  #footer-bar {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #8f7ab8;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div id="cabinet">
+  <canvas id="game" width="800" height="500"></canvas>
+  <div id="crt"></div>
+
+  <div id="hud">
+    <div class="hud-group">
+      <div class="hud-label">SCORE</div>
+      <div class="hud-value" id="hud-score">000000</div>
+      <div class="hud-label" style="margin-top:4px;">SHIELD</div>
+      <div id="shields">
+        <div class="shield-pip" id="sh-0"></div>
+        <div class="shield-pip" id="sh-1"></div>
+        <div class="shield-pip" id="sh-2"></div>
+      </div>
+    </div>
+
+    <div class="hud-group hud-center">
+      <div class="hud-label">HIGH SCORE</div>
+      <div class="hud-value" id="hud-high">000000</div>
+      <div class="hud-label" id="hud-stage" style="color:#ffdd00;margin-top:4px;">STAGE 1 • SUNSET STRIP</div>
+    </div>
+
+    <div class="hud-group hud-right">
+      <div class="hud-label">SPEED</div>
+      <div class="hud-value"><span id="hud-speed">0</span> <span style="font-size:13px;color:#ff6ec7;">KM/H</span></div>
+      <div class="hud-label" style="margin-top:4px;">NITRO [SPACE]</div>
+      <div id="nitro-wrap"><div id="nitro-bar"></div></div>
+    </div>
+  </div>
+
+  <div id="callout">NEAR MISS! +250</div>
+
+  <!-- Start Screen -->
+  <div id="start-overlay" class="overlay">
+    <div class="title">TURBO HORIZON '86</div>
+    <div class="subtitle">SYNTHWAVE HIGHWAY ARCADE</div>
+    <div class="controls-box">
+      <div><span class="key">←</span><span class="key">→</span> or <span class="key">A</span><span class="key">D</span> Steer</div>
+      <div><span class="key">↑</span><span class="key">↓</span> or <span class="key">W</span><span class="key">S</span> Accelerate / Brake</div>
+      <div><span class="key">SPACE</span> Nitro Boost (Refills on Near Misses)</div>
+      <div><span class="key">P</span> Pause &nbsp;|&nbsp; <span class="key">M</span> Mute Synth Audio</div>
+    </div>
+    <div class="blink" id="start-btn">PRESS ENTER OR SPACE TO RACE</div>
+  </div>
+
+  <!-- Pause Screen -->
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="title" style="font-size:42px;">PAUSED</div>
+    <div class="subtitle">PRESS P TO RESUME</div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameover-overlay" class="overlay hidden">
+    <div class="title" style="font-size:44px;">GAME OVER</div>
+    <div class="subtitle" id="go-subtitle">OUT OF SHIELDS</div>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="hud-label">FINAL SCORE</div>
+        <div class="hud-value" id="go-score">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="hud-label">HIGH SCORE</div>
+        <div class="hud-value" id="go-high">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="hud-label">DISTANCE</div>
+        <div class="hud-value" id="go-dist">0.0 KM</div>
+      </div>
+      <div class="stat-item">
+        <div class="hud-label">NEAR MISSES</div>
+        <div class="hud-value" id="go-misses">0</div>
+      </div>
+    </div>
+    <div class="blink" id="restart-btn">PRESS ENTER OR SPACE TO PLAY AGAIN</div>
+  </div>
+</div>
+
+<div id="footer-bar">ARROW KEYS / WASD TO DRIVE • SPACE FOR NITRO • M TO MUTE</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+
+  // HUD elements
+  const hudScore = document.getElementById('hud-score');
+  const hudHigh = document.getElementById('hud-high');
+  const hudSpeed = document.getElementById('hud-speed');
+  const hudStage = document.getElementById('hud-stage');
+  const nitroBar = document.getElementById('nitro-bar');
+  const calloutEl = document.getElementById('callout');
+  const shieldPips = [0, 1, 2].map(i => document.getElementById('sh-' + i));
+
+  const startOverlay = document.getElementById('start-overlay');
+  const pauseOverlay = document.getElementById('pause-overlay');
+  const gameoverOverlay = document.getElementById('gameover-overlay');
+  const goScore = document.getElementById('go-score');
+  const goHigh = document.getElementById('go-high');
+  const goDist = document.getElementById('go-dist');
+  const goMisses = document.getElementById('go-misses');
+
+  // --- AUDIO SYNTHESIZER (Web Audio API, no external files) ---
+  class SynthAudio {
+    constructor() {
+      this.ctx = null;
+      this.muted = false;
+      this.engineOsc = null;
+      this.engineGain = null;
+      this.musicTimer = 0;
+      this.noteIdx = 0;
+      this.bassline = [55, 55, 65.4, 55, 73.4, 73.4, 65.4, 49]; // A1 synthwave bass
+    }
+
+    init() {
+      if (this.ctx) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      this.ctx = new AudioCtx();
+
+      // Continuous engine hum
+      this.engineOsc = this.ctx.createOscillator();
+      this.engineGain = this.ctx.createGain();
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 320;
+
+      this.engineOsc.type = 'sawtooth';
+      this.engineOsc.frequency.value = 55;
+      this.engineGain.gain.value = 0.0;
+
+      this.engineOsc.connect(filter);
+      filter.connect(this.engineGain);
+      this.engineGain.connect(this.ctx.destination);
+      this.engineOsc.start();
+    }
+
+    updateEngine(speedRatio, isTurbo, active) {
+      if (!this.ctx || !this.engineOsc) return;
+      const now = this.ctx.currentTime;
+      if (this.muted || !active) {
+        this.engineGain.gain.setTargetAtTime(0, now, 0.05);
+        return;
+      }
+      const freq = 48 + speedRatio * 130 + (isTurbo ? 45 : 0);
+      this.engineOsc.frequency.setTargetAtTime(freq, now, 0.05);
+      this.engineGain.gain.setTargetAtTime(0.045 + speedRatio * 0.035, now, 0.05);
+    }
+
+    tickMusic(dt, active) {
+      if (!this.ctx || this.muted || !active) return;
+      this.musicTimer += dt;
+      if (this.musicTimer >= 0.19) {
+        this.musicTimer -= 0.19;
+        const freq = this.bassline[this.noteIdx % this.bassline.length];
+        this.noteIdx++;
+        this.playTone(freq, 'sawtooth', 0.14, 0.04, 240);
+      }
+    }
+
+    playTone(freq, type, duration, vol = 0.08, cutoff = 1200) {
+      if (!this.ctx || this.muted) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = cutoff;
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    playNearMiss() {
+      this.playTone(587.3, 'square', 0.09, 0.06, 2200);
+      setTimeout(() => this.playTone(880, 'square', 0.14, 0.06, 2400), 65);
+    }
+
+    playCrash() {
+      if (!this.ctx || this.muted) return;
+      const now = this.ctx.currentTime;
+      const bufferSize = this.ctx.sampleRate * 0.35;
+      const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+      }
+      const noise = this.ctx.createBufferSource();
+      noise.buffer = buffer;
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      noise.connect(gain);
+      gain.connect(this.ctx.destination);
+      noise.start(now);
+    }
+
+    toggleMute() {
+      this.muted = !this.muted;
+    }
+  }
+
+  const audio = new SynthAudio();
+
+  // --- ROAD & WORLD CONSTANTS ---
+  const SEGMENT_LENGTH = 200;
+  const ROAD_WIDTH = 2000;
+  const CAMERA_HEIGHT = 1000;
+  const CAMERA_DEPTH = 0.84;
+  const DRAW_DISTANCE = 130;
+  const RUMBLE_LENGTH = 3;
+  const TOTAL_SEGMENTS = 1600;
+  const TRACK_LENGTH = TOTAL_SEGMENTS * SEGMENT_LENGTH;
+
+  const STAGES = [
+    { name: 'STAGE 1 • SUNSET STRIP', skyTop: '#160535', skyBot: '#ff2a85', sunTop: '#fff066', sunBot: '#ff2a85', grass1: '#190830', grass2: '#120524', rumble1: '#ff2a85', rumble2: '#ffffff' },
+    { name: 'STAGE 2 • NEON COAST',   skyTop: '#061336', skyBot: '#00c8ff', sunTop: '#a8fffa', sunBot: '#ff38a8', grass1: '#0a1d36', grass2: '#061428', rumble1: '#00f7ff', rumble2: '#ff2a85' },
+    { name: 'STAGE 3 • MIDNIGHT RUN', skyTop: '#04020d', skyBot: '#5b148a', sunTop: '#ff9a3c', sunBot: '#ff176b', grass1: '#0d061c', grass2: '#070312', rumble1: '#ffdd00', rumble2: '#1b102e' }
+  ];
+
+  let segments = [];
+  let cars = [];
+  let particles = [];
+
+  // Game state
+  let state = 'start'; // 'start' | 'playing' | 'paused' | 'gameover'
+  let playerX = 0;
+  let playerZ = 0;
+  let speed = 0;
+  let maxSpeed = 12000;
+  let score = 0;
+  let highScore = Number(localStorage.getItem('turboHorizon86High') || 0);
+  let distance = 0;
+  let shields = 3;
+  let nitro = 100;
+  let nearMisses = 0;
+  let invulnTimer = 0;
+  let shakeTimer = 0;
+  let skyOffset = 0;
+  let calloutTimer = 0;
+  let steerVisual = 0;
+
+  hudHigh.textContent = String(highScore).padStart(6, '0');
+
+  // Input
+  const keys = {};
+  window.addEventListener('keydown', (e) => {
+    keys[e.code] = true;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+      e.preventDefault();
+    }
+
+    if (e.code === 'KeyM') {
+      audio.toggleMute();
+      showCallout(audio.muted ? 'AUDIO MUTED' : 'AUDIO ON', '#00f7ff');
+    }
+
+    if (e.code === 'KeyP' && (state === 'playing' || state === 'paused')) {
+      state = state === 'playing' ? 'paused' : 'playing';
+      pauseOverlay.classList.toggle('hidden', state !== 'paused');
+    }
+
+    if ((e.code === 'Enter' || e.code === 'Space') && (state === 'start' || state === 'gameover')) {
+      startGame();
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    keys[e.code] = false;
+  });
+
+  document.getElementById('start-btn').addEventListener('click', startGame);
+  document.getElementById('restart-btn').addEventListener('click', startGame);
+
+  // --- TRACK BUILDER ---
+  function buildTrack() {
+    segments = [];
+    for (let i = 0; i < TOTAL_SEGMENTS; i++) {
+      let curve = 0;
+      let y = 0;
+
+      // Sculpt varied highway curves and gentle hills
+      if (i > 60 && i < 200) curve = 2.2;
+      else if (i > 260 && i < 420) curve = -2.8;
+      else if (i > 480 && i < 620) curve = 3.5;
+      else if (i > 700 && i < 900) curve = -2.2;
+      else if (i > 980 && i < 1180) curve = 3.0;
+      else if (i > 1250 && i < 1460) curve = -3.4;
+
+      // Smooth rolling hills
+      y = Math.sin(i / 32) * 420 + Math.cos(i / 75) * 320;
+
+      // Roadside props (palm trees & neon pillars)
+      const props = [];
+      if (i % 9 === 0) {
+        props.push({ side: -1.45, type: i % 18 === 0 ? 'palm' : 'pillar' });
+        props.push({ side: 1.45, type: i % 18 === 0 ? 'palm' : 'pillar' });
+      }
+
+      segments.push({
+        index: i,
+        p1: { world: { x: 0, y: i === 0 ? 0 : segments[i - 1].p2.world.y, z: i * SEGMENT_LENGTH }, camera: {}, screen: {} },
+        p2: { world: { x: 0, y: y, z: (i + 1) * SEGMENT_LENGTH }, camera: {}, screen: {} },
+        curve,
+        props,
+        clip: H
+      });
+    }
+  }
+
+  function spawnTraffic() {
+    cars = [];
+    const lanes = [-0.66, 0, 0.66];
+    const palette = [
+      { body: '#00e5ff', trim: '#006f99' },
+      { body: '#ffdd00', trim: '#b37700' },
+      { body: '#ff3864', trim: '#8a0f2b' },
+      { body: '#a64dff', trim: '#4b1685' },
+      { body: '#00ff9d', trim: '#007a4b' }
+    ];
+
+    for (let i = 0; i < 42; i++) {
+      const z = (40 + i * 36) * SEGMENT_LENGTH + Math.random() * 1400;
+      const offset = lanes[Math.floor(Math.random() * lanes.length)];
+      const col = palette[i % palette.length];
+      cars.push({
+        z: z % TRACK_LENGTH,
+        offset,
+        speed: 3200 + Math.random() * 4400,
+        body: col.body,
+        trim: col.trim,
+        isTruck: i % 7 === 0,
+        nearMissAwarded: false
+      });
+    }
+  }
+
+  function startGame() {
+    audio.init();
+    if (audio.ctx && audio.ctx.state === 'suspended') {
+      audio.ctx.resume();
+    }
+    buildTrack();
+    spawnTraffic();
+    particles = [];
+    playerX = 0;
+    playerZ = 0;
+    speed = 0;
+    score = 0;
+    distance = 0;
+    shields = 3;
+    nitro = 100;
+    nearMisses = 0;
+    invulnTimer = 0;
+    shakeTimer = 0;
+    skyOffset = 0;
+    updateShieldHUD();
+
+    state = 'playing';
+    startOverlay.classList.add('hidden');
+    pauseOverlay.classList.add('hidden');
+    gameoverOverlay.classList.add('hidden');
+    showCallout('GO! FLOOR IT!', '#00ff9d');
+  }
+
+  function updateShieldHUD() {
+    shieldPips.forEach((pip, idx) => {
+      pip.classList.toggle('lost', idx >= shields);
+    });
+  }
+
+  function showCallout(text, color = '#ffdd00') {
+    calloutEl.textContent = text;
+    calloutEl.style.color = color;
+    calloutEl.style.opacity = '1';
+    calloutEl.style.transform = 'translateX(-50%) scale(1.08)';
+    calloutTimer = 1.1;
+  }
+
+  function spawnCrashParticles() {
+    for (let i = 0; i < 28; i++) {
+      particles.push({
+        x: W / 2 + (Math.random() - 0.5) * 90,
+        y: H - 85 + (Math.random() - 0.5) * 30,
+        vx: (Math.random() - 0.5) * 420,
+        vy: -120 - Math.random() * 260,
+        life: 0.45 + Math.random() * 0.4,
+        color: Math.random() > 0.4 ? '#ffdd00' : '#ff2a85',
+        size: 3 + Math.random() * 5
+      });
+    }
+  }
+
+  function project(p, camX, camY, camZ) {
+    p.camera.x = (p.world.x || 0) - camX;
+    p.camera.y = (p.world.y || 0) - camY;
+    p.camera.z = (p.world.z || 0) - camZ;
+    p.screen.scale = CAMERA_DEPTH / Math.max(1, p.camera.z);
+    p.screen.x = Math.round(W / 2 + p.screen.scale * p.camera.x * W / 2);
+    p.screen.y = Math.round(H / 2 - p.screen.scale * p.camera.y * H / 2);
+    p.screen.w = Math.round(p.screen.scale * ROAD_WIDTH * W / 2);
+  }
+
+  function findSegment(z) {
+    const idx = Math.floor(z / SEGMENT_LENGTH) % TOTAL_SEGMENTS;
+    return segments[(idx + TOTAL_SEGMENTS) % TOTAL_SEGMENTS];
+  }
+
+  // --- UPDATE LOOP ---
+  function update(dt) {
+    if (calloutTimer > 0) {
+      calloutTimer -= dt;
+      if (calloutTimer <= 0) {
+        calloutEl.style.opacity = '0';
+        calloutEl.style.transform = 'translateX(-50%) scale(1)';
+      }
+    }
+
+    if (state !== 'playing') {
+      audio.updateEngine(0, false, false);
+      return;
+    }
+
+    const accelKey = keys['ArrowUp'] || keys['KeyW'];
+    const brakeKey = keys['ArrowDown'] || keys['KeyS'];
+    const leftKey = keys['ArrowLeft'] || keys['KeyA'];
+    const rightKey = keys['ArrowRight'] || keys['KeyD'];
+    const turboKey = keys['Space'] && nitro > 2 && speed > 2500;
+
+    // Speed & Nitro
+    const currentMax = turboKey ? maxSpeed * 1.38 : maxSpeed;
+    if (turboKey) {
+      nitro = Math.max(0, nitro - 34 * dt);
+      speed += 11500 * dt;
+    } else {
+      nitro = Math.min(100, nitro + 4.5 * dt);
+      if (accelKey) speed += 5200 * dt;
+      else if (brakeKey) speed -= 9800 * dt;
+      else speed -= 2400 * dt;
+    }
+
+    // Off-road drag
+    if (Math.abs(playerX) > 1.05 && speed > 3600) {
+      speed -= 6800 * dt;
+    }
+
+    speed = Math.max(0, Math.min(currentMax, speed));
+
+    const speedRatio = speed / maxSpeed;
+    const playerSeg = findSegment(playerZ + CAMERA_HEIGHT);
+
+    // Steering & centrifugal force
+    const steerRate = 2.15 * Math.min(1, speedRatio + 0.25);
+    steerVisual = 0;
+    if (leftKey) {
+      playerX -= steerRate * dt;
+      steerVisual = -1;
+    } else if (rightKey) {
+      playerX += steerRate * dt;
+      steerVisual = 1;
+    }
+
+    playerX -= (playerSeg.curve * 0.24 * speedRatio * speedRatio) * dt;
+    playerX = Math.max(-1.85, Math.min(1.85, playerX));
+
+    // Advance along track
+    const dz = speed * dt;
+    playerZ = (playerZ + dz) % TRACK_LENGTH;
+    distance += dz / 6000;
+    score += Math.floor((dz / 40) * (turboKey ? 1.8 : 1));
+
+    // Parallax sky scroll
+    skyOffset += playerSeg.curve * speedRatio * dt * 26;
+
+    if (invulnTimer > 0) invulnTimer -= dt;
+    if (shakeTimer > 0) shakeTimer -= dt;
+
+    // Update traffic & check collisions / near misses
+    const playerCarZ = (playerZ + 620) % TRACK_LENGTH;
+    for (const car of cars) {
+      car.z = (car.z + car.speed * dt) % TRACK_LENGTH;
+
+      let diffZ = car.z - playerCarZ;
+      if (diffZ < -TRACK_LENGTH / 2) diffZ += TRACK_LENGTH;
+      if (diffZ > TRACK_LENGTH / 2) diffZ -= TRACK_LENGTH;
+
+      const lateralDist = Math.abs(playerX - car.offset);
+
+      // Collision check
+      if (Math.abs(diffZ) < 220 && lateralDist < 0.34) {
+        if (invulnTimer <= 0) {
+          shields--;
+          updateShieldHUD();
+          invulnTimer = 1.6;
+          shakeTimer = 0.45;
+          speed *= 0.35;
+          playerX += playerX < car.offset ? -0.35 : 0.35;
+          spawnCrashParticles();
+          audio.playCrash();
+          showCallout(shields > 0 ? 'SHIELD HIT!' : 'SYSTEM CRITICAL!', '#ff2a85');
+
+          if (shields <= 0) {
+            triggerGameOver();
+            return;
+          }
+        }
+      }
+
+      // Near miss bonus when overtaking closely
+      if (diffZ < -220 && diffZ > -600 && !car.nearMissAwarded) {
+        if (lateralDist < 0.66 && speed > 5500) {
+          car.nearMissAwarded = true;
+          nearMisses++;
+          score += 250;
+          nitro = Math.min(100, nitro + 18);
+          audio.playNearMiss();
+          showCallout('NEAR MISS! +250', '#ffdd00');
+        }
+      } else if (diffZ > 400) {
+        car.nearMissAwarded = false;
+      }
+    }
+
+    // Update particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vy += 600 * dt;
+      p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    // Audio
+    audio.updateEngine(speedRatio, turboKey, true);
+    audio.tickMusic(dt, true);
+
+    // Update HUD
+    if (score > highScore) {
+      highScore = score;
+      localStorage.setItem('turboHorizon86High', String(highScore));
+    }
+    hudScore.textContent = String(score).padStart(6, '0');
+    hudHigh.textContent = String(highScore).padStart(6, '0');
+    hudSpeed.textContent = Math.round(speed / 42);
+    nitroBar.style.width = nitro + '%';
+
+    const stageIdx = Math.floor(distance / 15) % STAGES.length;
+    hudStage.textContent = STAGES[stageIdx].name;
+  }
+
+  function triggerGameOver() {
+    state = 'gameover';
+    audio.updateEngine(0, false, false);
+    goScore.textContent = score.toLocaleString();
+    goHigh.textContent = highScore.toLocaleString();
+    goDist.textContent = distance.toFixed(1) + ' KM';
+    goMisses.textContent = nearMisses;
+    gameoverOverlay.classList.remove('hidden');
+  }
+
+  // --- RENDERING ---
+  function drawPolygon(x1, y1, x2, y2, x3, y3, x4, y4, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.lineTo(x3, y3);
+    ctx.lineTo(x4, y4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawBackground(stage) {
+    // Sky gradient
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.56);
+    skyGrad.addColorStop(0, stage.skyTop);
+    skyGrad.addColorStop(1, stage.skyBot);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, H * 0.56);
+
+    // Stars
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    for (let i = 0; i < 36; i++) {
+      const sx = ((i * 97 - skyOffset * 0.3) % W + W) % W;
+      const sy = (i * 31) % (H * 0.34);
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+
+    // Retro Striped Sun
+    const sunX = W / 2 - (skyOffset * 0.4) % W;
+    const sunY = H * 0.36;
+    const sunR = 72;
+    const sunGrad = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
+    sunGrad.addColorStop(0, stage.sunTop);
+    sunGrad.addColorStop(1, stage.sunBot);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+
+    // Horizontal synthwave sun cutouts
+    ctx.fillStyle = stage.skyBot;
+    for (let y = sunY + 6; y < sunY + sunR; y += 11) {
+      const h = (y - sunY) / 14;
+      ctx.fillRect(sunX - sunR, y, sunR * 2, h);
+    }
+    ctx.restore();
+
+    // Distant wireframe/silhouette mountains
+    ctx.fillStyle = '#140529';
+    ctx.beginPath();
+    ctx.moveTo(0, H * 0.56);
+    for (let x = 0; x <= W + 40; x += 40) {
+      const mx = x + skyOffset * 1.1;
+      const mh = Math.abs(Math.sin(mx * 0.008) * 58 + Math.cos(mx * 0.021) * 26);
+      ctx.lineTo(x, H * 0.56 - mh);
+    }
+    ctx.lineTo(W, H * 0.56);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawProp(prop, x, y, scale, clipY) {
+    const w = Math.max(4, scale * 650);
+    const h = Math.max(10, scale * 1600);
+    if (y - h > clipY) return;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, clipY);
+    ctx.clip();
+
+    if (prop.type === 'palm') {
+      // Trunk
+      ctx.fillStyle = '#2d0c3b';
+      ctx.fillRect(x - w * 0.08, y - h, w * 0.16, h);
+      // Neon fronds
+      ctx.strokeStyle = '#ff2a85';
+      ctx.lineWidth = Math.max(1.5, w * 0.07);
+      for (let a = -2; a <= 2; a++) {
+        ctx.beginPath();
+        ctx.moveTo(x, y - h);
+        ctx.quadraticCurveTo(x + a * w * 0.45, y - h - h * 0.14, x + a * w * 0.75, y - h + h * 0.12);
+        ctx.stroke();
+      }
+    } else {
+      // Glowing highway neon pillar
+      ctx.fillStyle = '#1b0b36';
+      ctx.fillRect(x - w * 0.1, y - h * 0.75, w * 0.2, h * 0.75);
+      ctx.fillStyle = '#00f7ff';
+      ctx.fillRect(x - w * 0.05, y - h * 0.72, w * 0.1, h * 0.65);
+    }
+    ctx.restore();
+  }
+
+  function drawTrafficCar(car, x, y, scale, clipY) {
+    const w = scale * (car.isTruck ? 560 : 470);
+    const h = scale * (car.isTruck ? 460 : 270);
+    if (w < 4 || y - h > clipY) return;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, clipY);
+    ctx.clip();
+
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillRect(x - w * 0.52, y - h * 0.08, w * 1.04, h * 0.12);
+
+    // Tires
+    ctx.fillStyle = '#111';
+    ctx.fillRect(x - w * 0.46, y - h * 0.24, w * 0.18, h * 0.24);
+    ctx.fillRect(x + w * 0.28, y - h * 0.24, w * 0.18, h * 0.24);
+
+    // Lower body
+    ctx.fillStyle = car.body;
+    ctx.fillRect(x - w * 0.48, y - h * 0.65, w * 0.96, h * 0.46);
+
+    // Cabin / Windshield
+    ctx.fillStyle = car.trim;
+    ctx.fillRect(x - w * 0.36, y - h, w * 0.72, h * 0.4);
+    ctx.fillStyle = '#130826';
+    ctx.fillRect(x - w * 0.3, y - h * 0.92, w * 0.6, h * 0.26);
+
+    // Glowing Taillights
+    ctx.fillStyle = '#ff1e42';
+    ctx.fillRect(x - w * 0.44, y - h * 0.52, w * 0.2, h * 0.12);
+    ctx.fillRect(x + w * 0.24, y - h * 0.52, w * 0.2, h * 0.12);
+
+    ctx.restore();
+  }
+
+  function drawPlayerCar() {
+    if (invulnTimer > 0 && Math.floor(invulnTimer * 16) % 2 === 0) return;
+
+    const bounce = speed > 200 ? Math.sin(performance.now() * 0.04) * 1.5 : 0;
+    const cx = W / 2;
+    const cy = H - 36 + bounce;
+    const isTurbo = keys['Space'] && nitro > 2 && speed > 2500;
+    const isBraking = keys['ArrowDown'] || keys['KeyS'];
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(steerVisual * 0.045);
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+    ctx.beginPath();
+    ctx.ellipse(0, 4, 86, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rear tires
+    ctx.fillStyle = '#111';
+    ctx.fillRect(-76, -24, 24, 28);
+    ctx.fillRect(52, -24, 24, 28);
+
+    // Wide retro supercar body (Testarossa / Countach silhouette)
+    const bodyGrad = ctx.createLinearGradient(0, -68, 0, 0);
+    bodyGrad.addColorStop(0, '#ff4da6');
+    bodyGrad.addColorStop(0.5, '#d90b6a');
+    bodyGrad.addColorStop(1, '#5e0431');
+    ctx.fillStyle = bodyGrad;
+    ctx.beginPath();
+    ctx.moveTo(-78, -10);
+    ctx.lineTo(-70, -44);
+    ctx.lineTo(-48, -68);
+    ctx.lineTo(48, -68);
+    ctx.lineTo(70, -44);
+    ctx.lineTo(78, -10);
+    ctx.closePath();
+    ctx.fill();
+
+    // Rear windshield louver
+    ctx.fillStyle = '#120624';
+    ctx.beginPath();
+    ctx.moveTo(-44, -64);
+    ctx.lineTo(44, -64);
+    ctx.lineTo(54, -44);
+    ctx.lineTo(-54, -44);
+    ctx.closePath();
+    ctx.fill();
+
+    // Louver slats
+    ctx.strokeStyle = '#ff2a85';
+    ctx.lineWidth = 1.5;
+    for (let ly = -58; ly <= -48; ly += 5) {
+      ctx.beginPath();
+      ctx.moveTo(-42, ly);
+      ctx.lineTo(42, ly);
+      ctx.stroke();
+    }
+
+    // Rear light bar
+    ctx.fillStyle = '#220011';
+    ctx.fillRect(-68, -36, 136, 14);
+
+    // Glowing brake / tail lights
+    ctx.fillStyle = isBraking ? '#ffffff' : '#ff1744';
+    ctx.shadowColor = '#ff1744';
+    ctx.shadowBlur = isBraking ? 18 : 10;
+    ctx.fillRect(-64, -34, 34, 10);
+    ctx.fillRect(30, -34, 34, 10);
+    ctx.shadowBlur = 0;
+
+    // License plate
+    ctx.fillStyle = '#00f7ff';
+    ctx.fillRect(-16, -24, 32, 11);
+    ctx.fillStyle = '#090314';
+    ctx.font = 'bold 8px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('86', 0, -16);
+
+    // Exhaust pipes + Turbo flames
+    ctx.fillStyle = '#555';
+    ctx.fillRect(-48, -10, 14, 7);
+    ctx.fillRect(34, -10, 14, 7);
+
+    if (isTurbo) {
+      const fl = 18 + Math.random() * 24;
+      ctx.fillStyle = '#00f7ff';
+      ctx.beginPath();
+      ctx.moveTo(-47, -5); ctx.lineTo(-35, -5); ctx.lineTo(-41, fl); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(35, -5); ctx.lineTo(47, -5); ctx.lineTo(41, fl); ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.save();
+    if (shakeTimer > 0) {
+      const mag = shakeTimer * 18;
+      ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+    }
+
+    const stageIdx = Math.floor(distance / 15) % STAGES.length;
+    const stage = STAGES[stageIdx];
+
+    drawBackground(stage);
+
+    const baseSeg = findSegment(playerZ);
+    const basePercent = (playerZ % SEGMENT_LENGTH) / SEGMENT_LENGTH;
+    const playerSeg = findSegment(playerZ + CAMERA_HEIGHT);
+    const playerY = playerSeg.p1.world.y + (playerSeg.p2.world.y - playerSeg.p1.world.y) * basePercent;
+
+    let maxY = H;
+    let x = 0;
+    let dx = -(baseSeg.curve * basePercent);
+
+    // Project and draw road segments front-to-back
+    for (let n = 0; n < DRAW_DISTANCE; n++) {
+      const seg = segments[(baseSeg.index + n) % TOTAL_SEGMENTS];
+      const looped = seg.index < baseSeg.index;
+      const camZ = playerZ - (looped ? TRACK_LENGTH : 0);
+
+      project(seg.p1, playerX * ROAD_WIDTH - x, playerY + CAMERA_HEIGHT, camZ);
+      project(seg.p2, playerX * ROAD_WIDTH - x - dx, playerY + CAMERA_HEIGHT, camZ);
+
+      x += dx;
+      dx += seg.curve;
+      seg.clip = maxY;
+
+      if (seg.p1.camera.z <= CAMERA_DEPTH || seg.p2.screen.y >= seg.p1.screen.y || seg.p2.screen.y >= maxY) {
+        continue;
+      }
+
+      const dark = Math.floor(seg.index / RUMBLE_LENGTH) % 2 === 0;
+      const grass = dark ? stage.grass1 : stage.grass2;
+      const rumble = dark ? stage.rumble1 : stage.rumble2;
+      const road = dark ? '#1f1633' : '#261b3d';
+
+      const x1 = seg.p1.screen.x, y1 = seg.p1.screen.y, w1 = seg.p1.screen.w;
+      const x2 = seg.p2.screen.x, y2 = seg.p2.screen.y, w2 = seg.p2.screen.w;
+
+      // Grass
+      ctx.fillStyle = grass;
+      ctx.fillRect(0, y2, W, y1 - y2);
+
+      // Rumble strips
+      const r1 = w1 * 1.14, r2 = w2 * 1.14;
+      drawPolygon(x1 - r1, y1, x1 - w1, y1, x2 - w2, y2, x2 - r2, y2, rumble);
+      drawPolygon(x1 + w1, y1, x1 + r1, y1, x2 + r2, y2, x2 + w2, y2, rumble);
+
+      // Road asphalt
+      drawPolygon(x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2, road);
+
+      // Neon lane dividers (3 lanes)
+      if (dark) {
+        const lw1 = w1 * 0.028, lw2 = w2 * 0.028;
+        const l1 = w1 * 0.33, l2 = w2 * 0.33;
+        drawPolygon(x1 - l1 - lw1, y1, x1 - l1 + lw1, y1, x2 - l2 + lw2, y2, x2 - l2 - lw2, y2, '#00f7ff');
+        drawPolygon(x1 + l1 - lw1, y1, x1 + l1 + lw1, y1, x2 + l2 + lw2, y2, x2 + l2 - lw2, y2, '#00f7ff');
+      }
+
+      maxY = y2;
+    }
+
+    // Draw roadside props & traffic cars back-to-front
+    for (let n = DRAW_DISTANCE - 1; n > 0; n--) {
+      const seg = segments[(baseSeg.index + n) % TOTAL_SEGMENTS];
+      const scale = seg.p1.screen.scale;
+      if (scale <= 0) continue;
+
+      // Props
+      for (const prop of seg.props) {
+        const px = seg.p1.screen.x + scale * prop.side * ROAD_WIDTH * W / 2;
+        drawProp(prop, px, seg.p1.screen.y, scale, seg.clip);
+      }
+
+      // Cars in this segment
+      for (const car of cars) {
+        const carSegIdx = Math.floor(car.z / SEGMENT_LENGTH) % TOTAL_SEGMENTS;
+        if (carSegIdx === seg.index) {
+          const cx = seg.p1.screen.x + scale * car.offset * ROAD_WIDTH * W / 2;
+          drawTrafficCar(car, cx, seg.p1.screen.y, scale, seg.clip);
+        }
+      }
+    }
+
+    // Player car
+    drawPlayerCar();
+
+    // Crash sparks
+    for (const p of particles) {
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.size, p.size);
+    }
+
+    ctx.restore();
+  }
+
+  // --- MAIN LOOP ---
+  buildTrack();
+  spawnTraffic();
+
+  let lastTime = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

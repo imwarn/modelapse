@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "keys": [
+    {
+      "keyId": "modelapse-curator-2026-v1",
+      "algorithm": "ed25519",
+      "status": "active",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "holder": "Modelapse Curatorial Desk",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAq8MMl+2ZTT0816h1iYRsmqjEYg7vKlHZFd3bqLN8vJ8=\n-----END PUBLIC KEY-----\n"
+    }
+  ]
+}

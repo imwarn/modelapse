@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-1-flash-lite-preview--metro-sign-zh",
+  "modelSlug": "gemini-3-1-flash-lite-preview",
+  "templateSlug": "metro-sign-zh",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:18.678Z",
+  "renderMode": "svg",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "已过站反绿、未过站反灰的倒置进度条站牌",
+    "en": "Slim Strip Metro Sign with Inverted Passed-Track Coloring"
+  },
+  "curatorNote": {
+    "zh": "800×150 细长灯箱齐备「7」「云桥」「春风里 Chunfengli」「青禾」及「B口 · 春风里美术馆」全部要素，版式简洁。但它把轨道颜色逻辑画反了：左侧已过站段涂成亮翠绿 `#2ecc71`，右侧将赴的「青禾」段反倒留成浅灰 `#e0e0e0`，与「云桥」灰圆点、「青禾」绿圆点自相矛盾，右下 B 口药丸框也略显局促。",
+    "en": "A slim 800x150 strip carrying every required label cleanly, yet it inverts the track progress bar: painting the passed left segment bright emerald `#2ecc71` while leaving the upcoming right segment pale gray `#e0e0e0`—contradicting its own gray 'Yunqiao' and green 'Qinghe' station dots, with a snug Exit B pill."
+  },
+  "excerpt": {
+    "zh": "细长灯箱信息齐全，却把左侧已过站轨道涂绿、右侧未过站留灰，与站点圆点逻辑倒置。",
+    "en": "All labels present, but the emerald-vs-gray track progress bar is inverted relative to the station dots."
+  },
+  "thinkingExcerpt": "Okay, here's my breakdown of this SVG signage project, based on the provided specifications.\n\n**My Approach to Crafting the Subway Sign**\n\nAlright, let's dissect this request. We're building a subway signage element – specifically, a lightbox – for a Chinese subway system. The goal is a clean, professional aesthetic, something consistent with typical subway designs, which usually means clarity above all else. I need to make sure this meets those standards.\n\nFirst, I see the core focus: \"春风里 Chunfengli,\" the current station. It has a specific 7-line \"Emerald Green\" color scheme associated with it. That's a key visual cue, so the dominant color will be Emerald Green. Next to that the grayed out \"云桥\" station. This confirms that this needs to indicate a \"past\" station. And on the right there's \"青禾,\" with the auxiliary information \"B口 · 春风里美术馆\". So, the information has a direction. The challenge here is balancing visual hierarchy and ensuring that everything is legible at a glance. I need to figure out the best way to visually separate the past station from the present and future stations. Using the green and gray should be a great start for that. I'm already thinking about typography, sizing, and arrangement – how to achieve that balance between being informative and aesthetically pleasing.",
+  "payload": "<svg width=\"800\" height=\"150\" viewBox=\"0 0 800 150\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- 背景 -->\n  <rect width=\"800\" height=\"150\" rx=\"10\" fill=\"#f8f9fa\" stroke=\"#e0e0e0\" stroke-width=\"2\"/>\n  \n  <!-- 装饰边框（模仿灯箱质感） -->\n  <rect x=\"10\" y=\"10\" width=\"780\" height=\"130\" rx=\"5\" fill=\"none\" stroke=\"#ddd\" stroke-width=\"1\"/>\n\n  <!-- 地铁线路主轴 -->\n  <line x1=\"50\" y1=\"75\" x2=\"750\" y2=\"75\" stroke=\"#e0e0e0\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  \n  <!-- 进度条：已过站（左侧部分） -->\n  <line x1=\"50\" y1=\"75\" x2=\"400\" y2=\"75\" stroke=\"#2ecc71\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  \n  <!-- 车站节点 -->\n  <!-- 左：云桥（已过站置灰） -->\n  <circle cx=\"200\" cy=\"75\" r=\"8\" fill=\"#bdc3c7\"/>\n  <text x=\"200\" y=\"50\" font-family=\"Arial, 'Microsoft YaHei'\" font-size=\"16\" fill=\"#95a5a6\" text-anchor=\"middle\">云桥</text>\n  \n  <!-- 中：春风里（当前站，强调翠绿色） -->\n  <circle cx=\"400\" cy=\"75\" r=\"12\" fill=\"#2ecc71\" stroke=\"#fff\" stroke-width=\"4\"/>\n  <text x=\"400\" y=\"120\" font-family=\"Arial, 'Microsoft YaHei'\" font-weight=\"bold\" font-size=\"22\" fill=\"#27ae60\" text-anchor=\"middle\">春风里 Chunfengli</text>\n  \n  <!-- 右：青禾（下一站） -->\n  <circle cx=\"600\" cy=\"75\" r=\"8\" fill=\"#2ecc71\"/>\n  <text x=\"600\" y=\"50\" font-family=\"Arial, 'Microsoft YaHei'\" font-size=\"16\" fill=\"#34495e\" text-anchor=\"middle\">青禾</text>\n\n  <!-- B口标识（右侧标注） -->\n  <rect x=\"650\" y=\"105\" width=\"120\" height=\"25\" rx=\"4\" fill=\"#2ecc71\"/>\n  <text x=\"710\" y=\"123\" font-family=\"Arial, 'Microsoft YaHei'\" font-size=\"12\" fill=\"white\" text-anchor=\"middle\">B口 · 春风里美术馆</text>\n  \n  <!-- 线路标识小方块 (7号线) -->\n  <rect x=\"20\" y=\"65\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#2ecc71\"/>\n  <text x=\"30\" y=\"81\" font-family=\"Arial\" font-size=\"12\" fill=\"white\" text-anchor=\"middle\" font-weight=\"bold\">7</text>\n</svg>",
+  "proof": {
+    "payloadSha256": "b0156db2c94fb0ce8d01e2b37832d3a4c4bb0765f1254bc2f8df485b6f89629c",
+    "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+    "sizeBytes": 1906,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/b0/15/b0156db2c94fb0ce8d01e2b37832d3a4c4bb0765f1254bc2f8df485b6f89629c",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "uY4Oa5ncI629jdoPpIij2A8",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5658,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "1vIVZ3JghkxSFxylY7TCfAVyF5aD5psrZO0wISS/o904Q39veM6jQ7k4KjeHAG07Mz/82gv10NRsWig24gztBw=="
+  }
+}

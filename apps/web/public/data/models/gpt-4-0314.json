@@ -40,7 +40,15 @@
         }
       }
     ],
-    "featuredExhibitId": "gpt-4-0314--pelican-svg"
+    "featuredExhibitId": "gpt-4-0314--pelican-svg",
+    "checkpointId": "gpt-4-0314",
+    "apiAliases": [
+      "gpt-4"
+    ],
+    "aliasDriftNote": {
+      "zh": "2023 年 6 月后无日期别名 gpt-4 静默切往 gpt-4-0613 及后续快照，令 0314 成为开发者社区反复对照“是否变懒”的首枚锁定日期坐标。",
+      "en": "After June 2023 the unpinned gpt-4 alias shifted silently to gpt-4-0613 and later builds, making 0314 the community's first pinned benchmark against drift."
+    }
   },
   "era": {
     "slug": "cambrian-fireworks",
@@ -100,6 +108,8 @@
         "vaultObjectKey": "sha256/af/a5/afa51e7e751efb1829e47d4026f5c1b344b729e57b227e6c47225a05144941df",
         "requestedModel": "gpt-4-0314",
         "returnedModel": "gpt-4-0314",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -141,6 +151,8 @@
         "vaultObjectKey": "sha256/8a/24/8a2449a3b13cf383a7bf01186c683550b01806f4ce68df9cb17d52274452f0b9",
         "requestedModel": "gpt-4-0314",
         "returnedModel": "gpt-4-0314",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -182,6 +194,8 @@
         "vaultObjectKey": "sha256/62/f7/62f7baa2a1a596de06792fe6096ffa4acfe8d8c993a59e9b8c6af788f89ffe4d",
         "requestedModel": "gpt-4-0314",
         "returnedModel": "gpt-4-0314",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -223,6 +237,8 @@
         "vaultObjectKey": "sha256/08/3c/083c652576349734022e4a62ac46e91467f6bcdd61eb5310538d3f951c5e3b93",
         "requestedModel": "gpt-4-0314",
         "returnedModel": "gpt-4-0314",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -264,6 +280,8 @@
         "vaultObjectKey": "sha256/98/09/98092dd6b6db65ecc26e322744ae7647b7726fcf150cac371a0431c218b8fbbe",
         "requestedModel": "gpt-4-0314",
         "returnedModel": "gpt-4-0314",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -304,7 +322,11 @@
         "en": "Retired on January 4, 2024 alongside OpenAI's legacy Completions API, succeeded by gpt-3.5-turbo-instruct."
       },
       "lineage": [],
-      "featuredExhibitId": "text-davinci-003--pelican-svg"
+      "featuredExhibitId": "text-davinci-003--pelican-svg",
+      "checkpointId": "text-davinci-003",
+      "apiAliases": [
+        "text-davinci-003"
+      ]
     },
     {
       "slug": "bing-sydney",
@@ -438,7 +460,11 @@
           }
         }
       ],
-      "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon"
+      "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon",
+      "checkpointId": "gpt-4o-2024-05-13",
+      "apiAliases": [
+        "gpt-4o"
+      ]
     },
     {
       "slug": "o1-preview",
@@ -481,7 +507,11 @@
           }
         }
       ],
-      "featuredExhibitId": "o1-preview--spinning-hexagon"
+      "featuredExhibitId": "o1-preview--spinning-hexagon",
+      "checkpointId": "o1-preview-2024-09-12",
+      "apiAliases": [
+        "o1-preview"
+      ]
     }
   ]
 }

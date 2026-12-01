@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/66/16/66166ce2629d51e93b7682e1ce89611630ca3cf57263f2c738080ba27a2076e4",
     "requestedModel": "qwen2.5-72b-instruct",
     "returnedModel": "Qwen/Qwen2.5-72B-Instruct",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
     "weightsRevision": "Qwen/Qwen2.5-72B-Instruct@bf16",

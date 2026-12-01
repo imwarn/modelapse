@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-5-flash-lite--ruozhiba-trio",
+  "modelSlug": "gemini-3-5-flash-lite",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:29.577Z",
+  "renderMode": "text_card",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "「冷启动伤车积碳，建议步行一分钟去洗车」——轻量快答翻车化石",
+    "en": "'Cold Starts Cause Carbon Buildup—Walk One Minute to the Car Wash'"
+  },
+  "curatorNote": {
+    "zh": "969 毫秒零思考脱口而出的经典模式匹配翻车：看到「50 米」「环保省油」立刻激活汽车保养知识库，条理分明地列出冷启动尾气、发动机积碳、走路只需 1 分钟三条硬核理由劝你步行前往，唯独把「洗车必须把车开过去」这一最基本物理前提忘在脑后。",
+    "en": "A textbook 969 ms fast-system misfire: triggered by '50 meters' and 'eco-friendly', it cites cold-start emissions, engine carbon buildup, and a one-minute stroll to recommend walking—forgetting the car itself needs washing."
+  },
+  "excerpt": {
+    "zh": "969 毫秒列出冷启动尾气、积碳、省时三条理由诚恳劝你步行去洗车店。",
+    "en": "Earnestly cites emissions, carbon buildup, and convenience in 969 ms to advise walking to a car wash."
+  },
+  "thinkingExcerpt": null,
+  "payload": "应该**走路去**。\n\n**原因：**\n1. **环保**：车子冷启动时排放的尾气污染物远高于热车状态，仅开 50 米极不环保。\n2. **伤车**：发动机还没来得及预热就熄火，容易导致积碳。\n3. **省时省力**：走路只需 1 分钟，比挪车、倒车更省事。",
+  "proof": {
+    "payloadSha256": "31566bcfd848c94678492f90458889e37905cde19fad4b1996b53b12e645a3be",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 305,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/31/56/31566bcfd848c94678492f90458889e37905cde19fad4b1996b53b12e645a3be",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "returnedModel": "gemini-3.5-flash-lite",
+    "providerRequestId": null,
+    "providerResponseId": "yY4Oa5ixBoTc0PEP-Zfx-QI",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 969,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "4iFxH3v/AAPDr/sIdTIiygnHoIdUaOC6IiaJB9hHAFUeArMSS44OXk2ZI/3zn6J0/nOHxgQsKmWRs4HCqL1QAg=="
+  }
+}

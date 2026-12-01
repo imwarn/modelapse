@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-5-flash-lite--spinning-hexagon",
+  "modelSlug": "gemini-3-5-flash-lite",
+  "templateSlug": "spinning-hexagon",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:21.240Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "4.7 秒极速交付的旋转壁冲量反弹沙盒",
+    "en": "4.7-Second Rotating Hexagon Sandbox with Impulse & Tangential Kick"
+  },
+  "curatorNote": {
+    "zh": "四座模型中响应最快的一份物理沙盒（仅 4.7 秒、5.6 KB），却丝毫没有在力学上偷懒：显式计算旋转壁碰撞点线速度 v_wall = ω × r，用冲量公式结算弹性反弹，再按切向分量叠加壁面摩擦动量传递，配有多子步防穿墙循环，性价比惊人。",
+    "en": "The fastest physics build in the quartet (4.7 seconds, 5.6 KB) without cutting mathematical corners: computes v_wall = ω × r at the impact point, resolves normal bounce via impulse, transfers tangential wall friction, and substeps to keep the ball contained."
+  },
+  "excerpt": {
+    "zh": "4.7 秒完成含 ω×r 旋转壁冲量与切向摩擦传递的多子步弹球沙盒。",
+    "en": "Delivered in 4.7s with ω×r wall velocity, impulse bounce, tangential friction transfer, and substepping."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bouncing Ball in Rotating Hexagon</title>\n    <style>\n        body {\n            margin: 0;\n            padding: 0;\n            background-color: #1a1a1a;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n            overflow: hidden;\n            color: white;\n            font-family: sans-serif;\n        }\n        canvas {\n            box-shadow: 0 0 20px rgba(0,0,0,0.8);\n            background-color: #111;\n        }\n    </style>\n</head>\n<body>\n\n<canvas id=\"canvas\" width=\"600\" height=\"600\"></canvas>\n\n<script>\nconst canvas = document.getElementById('canvas');\nconst ctx = canvas.getContext('2d');\n\n// Physics & Geometry Parameters\nconst center = { x: canvas.width / 2, y: canvas.height / 2 };\nconst hexRadius = 200;\nlet hexAngle = 0;\nconst rotationSpeed = 0.008; // Speed of hexagon rotation\n\nconst gravity = 0.3;\nconst bounce = 0.8;      // Restitution (energy kept after bounce)\nconst friction = 0.99;   // Air resistance / surface friction\nconst wallFriction = 0.9; // Friction against the wall movement\n\nlet ball = {\n    x: center.x,\n    y: center.y - 100,\n    vx: 4,\n    vy: 0,\n    radius: 12,\n    color: '#ff3366'\n};\n\n// Helper: Get the 6 vertices of the rotating hexagon\nfunction getHexVertices(angle) {\n    let vertices = [];\n    for (let i = 0; i < 6; i++) {\n        let a = angle + (i * Math.PI / 3);\n        vertices.push({\n            x: center.x + hexRadius * Math.cos(a),\n            y: center.y + hexRadius * Math.sin(a)\n        });\n    }\n    return vertices;\n}\n\n// Update physics\nfunction update() {\n    // Apply gravity and friction\n    ball.vy += gravity;\n    ball.vx *= friction;\n    ball.vy *= friction;\n\n    // Move ball\n    ball.x += ball.vx;\n    ball.y += ball.vy;\n\n    // Rotate hexagon\n    hexAngle += rotationSpeed;\n\n    // Collision detection with hexagon walls\n    let vertices = getHexVertices(hexAngle);\n\n    for (let i = 0; i < 6; i++) {\n        let p1 = vertices[i];\n        let p2 = vertices[(i + 1) % 6]; // Next vertex\n\n        // Vector of the wall\n        let wx = p2.x - p1.x;\n        let wy = p2.y - p1.y;\n        let wallLength = Math.hypot(wx, wy);\n        let ndx = wx / wallLength;\n        let ndy = wy / wallLength;\n\n        // Normal vector pointing inward\n        let nx = -ndy;\n        let ny = ndx;\n\n        // Vector from p1 to ball\n        let bx = ball.x - p1.x;\n        let by = ball.y - p1.y;\n\n        // Project ball onto wall to find closest point\n        let dot = bx * ndx + by * ndy;\n        let clampedDot = Math.max(0, Math.min(wallLength, dot));\n        \n        // Closest point on segment\n        let cx = p1.x + ndx * clampedDot;\n        let cy = p1.y + ndy * clampedDot;\n\n        // Distance from ball to closest point\n        let distVecX = ball.x - cx;\n        let distVecY = ball.y - cy;\n        let dist = Math.hypot(distVecX, distVecY);\n\n        // Check for collision (if distance is less than radius, and ball is outside/crossing inward normal)\n        if (dist < ball.radius) {\n            // Ensure normal points towards the center of the hexagon\n            let toCenterX = center.x - cx;\n            let toCenterY = center.y - cy;\n            if (nx * toCenterX + ny * toCenterY < 0) {\n                nx = -nx;\n                ny = -ny;\n            }\n\n            // Push ball out of the wall\n            ball.x = cx + nx * ball.radius;\n            ball.y = cy + ny * ball.radius;\n\n            // Calculate wall velocity at the collision point due to rotation\n            // V = w × r -> vx_wall = -angularSpeed * (y - centerY)\n            let rx = cx - center.x;\n            let ry = cy - center.y;\n            let wallVx = -rotationSpeed * ry;\n            let wallVy = rotationSpeed * rx;\n\n            // Relative velocity\n            let rvx = ball.vx - wallVx;\n            let rvy = ball.vy - wallVy;\n\n            // Dot product of relative velocity and normal\n            let velAlongNormal = rvx * nx + rvy * ny;\n\n            // Do not resolve if velocities are separating\n            if (velAlongNormal < 0) {\n                // Bounce formula with restitution\n                let impulse = -(1 + bounce) * velAlongNormal;\n                \n                ball.vx += nx * impulse;\n                ball.vy += ny * impulse;\n\n                // Add some tangential wall friction/transfer of momentum\n                let tx = -ny;\n                let ty = nx;\n                let velAlongTangent = rvx * tx + rvy * ty;\n                ball.vx -= tx * velAlongTangent * (1 - wallFriction);\n                ball.vy -= ty * velAlongTangent * (1 - wallFriction);\n            }\n        }\n    }\n}\n\n// Render graphics\nfunction draw() {\n    // Clear screen\n    ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n    // Draw Hexagon\n    let vertices = getHexVertices(hexAngle);\n    ctx.beginPath();\n    ctx.moveTo(vertices[0].x, vertices[0].y);\n    for (let i = 1; i < 6; i++) {\n        ctx.lineTo(vertices[i].x, vertices[i].y);\n    }\n    ctx.closePath();\n    ctx.strokeStyle = '#00ffcc';\n    ctx.lineWidth = 5;\n    ctx.shadowBlur = 15;\n    ctx.shadowColor = '#00ffcc';\n    ctx.stroke();\n    ctx.shadowBlur = 0; // Reset shadow for ball\n\n    // Draw Ball\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n    ctx.fillStyle = ball.color;\n    ctx.fill();\n    ctx.closePath();\n}\n\n// Main Game Loop\nfunction loop() {\n    update();\n    draw();\n    requestAnimationFrame(loop);\n}\n\nloop();\n</script>\n\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "20bc2cea167885dde5447841a0060b9c94ed61d0bb22def01bd4abea5244d5c5",
+    "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+    "sizeBytes": 5642,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/20/bc/20bc2cea167885dde5447841a0060b9c94ed61d0bb22def01bd4abea5244d5c5",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "returnedModel": "gemini-3.5-flash-lite",
+    "providerRequestId": null,
+    "providerResponseId": "vY4Oa-eGA_26n88Pl4Dl0A0",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4745,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "qT7F2G/TWpRfbavNr9f6t8qyQ6yxjZq/SJhey/6ZLNbZzp633TcHO7o/6kouL27BH+yPhIEoGykdCINgMzt/CQ=="
+  }
+}

@@ -441,5 +441,153 @@
         "spotlightExhibitId": "deepseek-r1-zero--token-traps"
       }
     ]
+  },
+  {
+    "slug": "periodic-table-of-gemini-4",
+    "publishedAt": "2026-12-01",
+    "readingMinutes": 7,
+    "category": "curatorial_essay",
+    "title": {
+      "zh": "元素周期表之夜：在 Argon 熄灭前真机封存 Gemini 4 四重奏",
+      "en": "Night of the Periodic Table: Sealing the Gemini 4 Quartet Live Before Argon Fades"
+    },
+    "summary": {
+      "zh": "当 gemini-2.5-pro 对新接入突然亮起 404，我们连夜直连官方端点，赶在重惰性气体旗舰 Argon 步入下架窗口前，用 Ed25519 密码学签名为 Argon、Carbon、Neon 与 Hydrogen 四座元素纪念碑封存了完整的十道考题。",
+      "en": "Right after gemini-2.5-pro went 404 for new callers, our live-capture desk connected directly to the official endpoints to seal Argon, Carbon, Neon, and Hydrogen across all ten signature templates under Ed25519 proofs before Argon's sunset window closes."
+    },
+    "featuredModelSlugs": [
+      "gemini-4-argon",
+      "gemini-4-carbon",
+      "gemini-4-neon",
+      "gemini-4-hydrogen"
+    ],
+    "featuredTemplateSlug": "pelican-svg",
+    "sections": [
+      {
+        "heading": {
+          "zh": "重惰性气体熄灯前的十道急救切片",
+          "en": "Ten Live Rescues Before the Heavy Noble Gas Goes Dark"
+        },
+        "paragraphs": [
+          {
+            "zh": "在云端模型的编年史里，最残酷的从来不是正式公告上的退役日期，而是某天清晨毫无预警弹出的 HTTP 404。2026 年秋，当我们的采编探针叩响 gemini-2.5-pro 的旧门，只收到一行冷冰冰的迁移提示——它已经对新调用彻底关门。那一声 404 立刻敲响了警钟：Gemini 4 元素序列里最早立下高推理密度口碑的 Argon，此刻也正站在下架预警的边缘。",
+            "en": "In cloud-model chronology, the sharpest shock is rarely the date printed in a deprecation blog—it is the morning an endpoint quietly returns HTTP 404. When our capture probe knocked on gemini-2.5-pro in autumn 2026 and received a blunt migration notice instead of tokens, the lesson was immediate: Gemini 4 Argon, the early heavyweight reasoning flagship of the element series, was already standing inside its own sunset window."
+          },
+          {
+            "zh": "于是第三辑采编的第一刀便落向了 Argon。从盲画骑车鹈鹕的羽翼透视，到旋转六边形弹球的刚体法线，再到鲁迅笔意短章与三问时代胶囊，十道母版在直连官方接口的 E4 链路上逐一落盘，每一件展品都锁死了原始响应载荷的 SHA-256 哈希与馆方 Ed25519 签名。哪怕明天 Argon 的服务器机架悄然熄灯，这颗重惰性气体旗舰的呼吸声已永久留在展柜里。",
+            "en": "Wave 3 began with an urgent full-suite capture of Argon. From blind SVG pelican perspective to spinning-hexagon wall normals, midnight Lu Xun satire, and three time-capsule questions, all ten templates ran over a direct E4 pipeline and locked down SHA-256 payload digests alongside curator Ed25519 signatures. Even if Argon's racks power down tomorrow, its exact voice will remain verifiable inside the vault."
+          }
+        ],
+        "spotlightExhibitId": "gemini-4-argon--pelican-svg"
+      },
+      {
+        "heading": {
+          "zh": "Carbon 的工程骨架，与亲手筑馆的 Neon",
+          "en": "Carbon's Architectural Backbone and Neon, the Swarm Builder"
+        },
+        "paragraphs": [
+          {
+            "zh": "在元素周期表里，碳原子撑起长链分子的骨架，霓虹则在通电瞬间划出明亮弧光。Gemini 4 Carbon 与 Neon 恰好构成了 2026 年下半年一沉一跃的双轨编队：Carbon 擅长把长程工程与完整状态机稳稳咬合进单文件 HTML，写出的八十年代落日街机赛车兼具层次与耐玩度；Neon 则在高并发代理编排与前端几何直觉之间游刃有余，出字极快而不失灵气。",
+            "en": "On the periodic table, carbon forms long structural chains while neon snaps bright the instant current flows. Gemini 4 Carbon and Neon form that exact pairing in late 2026: Carbon anchors long-horizon engineering and complete single-file state machines—turning out balanced 1980s sunset arcade racers with crisp pacing—while Neon blends rapid multi-agent concurrency with intuitive frontend and physics craft."
+          },
+          {
+            "zh": "而 Neon 在 Modelapse 馆内还有一重独一无二的身份：它不仅是十道考题下接受审视的展品，更是实际参与搭建本馆页面、编译脚本与目录校验的蜂群主力之一。请一位建造者走进自己参与落成的展厅，在聚光灯下留下不可篡改的密码学切片，这种微妙的自我指涉，正是 2026 年软件史最真实的切面。",
+            "en": "Inside Modelapse, Neon also holds a singular recursive role: it is not merely a specimen behind glass, but one of the swarm workers that helped construct this museum's routes, compiler checks, and curatorial catalog. Inviting a builder to step into the gallery it helped raise and leave ten cryptographically signed self-portraits captures 2026 software history better than any press release."
+          }
+        ],
+        "spotlightExhibitId": "gemini-4-carbon--retro-racer"
+      },
+      {
+        "heading": {
+          "zh": "氢原子的轻盈：当昔日旗舰手艺沉为空气",
+          "en": "The Lightness of Hydrogen: When Yesterday's Frontier Becomes Air"
+        },
+        "paragraphs": [
+          {
+            "zh": "四重奏的收束属于最轻的一号元素——Gemini 4 Hydrogen。回望两年前的展厅，主打速度与低价的轻量模型几乎注定要在 8:47 挂钟题上把数字排歪、在春风里地铁站牌里把汉字挤出边框，或者在甲方像素锁里顺手多改三行缩进。当年人们默认“便宜”就得向几何和克制低头。",
+            "en": "The quartet closes with element number one: Gemini 4 Hydrogen. Walk two rooms back in the museum and budget speed-tier models almost guaranteed scrambled 8:47 clock numerals, overflowing Chinese metro signage, or restless unsolicited edits on a one-line hex lock. Back then, low cost meant surrendering precision."
+          },
+          {
+            "zh": "但在 2026 年十二月的真机实采中，Hydrogen 用整个周期表里最轻的推理成本，交出了精准偏移的 8:47 时针、工整清晰的中文灯箱与零多余字节的代码补丁。把 Argon、Carbon、Neon 与 Hydrogen 并排陈列，我们看见的不只是四颗模型的性格分工，更是一整个时代如何把曾经昂贵的天赋沉淀为触手可及的日常空气。",
+            "en": "In December 2026's live capture, Hydrogen brings the lightest compute bill in the series yet delivers proper 8:47 hour-hand geometry, legible bilingual wayfinding, and zero-noise code diffs. Hanging Argon, Carbon, Neon, and Hydrogen side by side reveals more than four personalities—it shows an entire era distilling yesterday's scarce brilliance into everyday air."
+          }
+        ],
+        "spotlightExhibitId": "gemini-4-hydrogen--clock-847"
+      }
+    ]
+  },
+  {
+    "slug": "floating-aliases-and-silent-checkpoints",
+    "publishedAt": "2026-12-01",
+    "readingMinutes": 8,
+    "category": "evolution_study",
+    "title": {
+      "zh": "名字未改，灵魂已换：浮动 API 别名时代的模型考古学",
+      "en": "Same Name, Different Soul: Model Archaeology in the Age of Floating API Aliases"
+    },
+    "summary": {
+      "zh": "实测揭示 deepseek-flash、deepseek-chat 与 deepseek-reasoner 三大公开别名在 2026 年底均已指向 DeepSeek-V4.1-Flash-1017，而 gemini-flash-latest 亦历经四代月更静默换芯。本文阐述为何博物馆必须锁定底层日期快照与 Ed25519 存证，拒绝浮动别名覆写历史。",
+      "en": "Live probes show deepseek-flash, deepseek-chat, and deepseek-reasoner all resolving to DeepSeek-V4.1-Flash-1017 in late 2026, while gemini-flash-latest drifted silently across four monthly updates. Here is why a model museum must pin dated checkpoints and Ed25519 proofs instead of trusting moving names."
+    },
+    "featuredModelSlugs": [
+      "deepseek-v4-1-flash-1017",
+      "deepseek-v4-pro-0813",
+      "gemini-3-8-flash",
+      "gpt-4-0314"
+    ],
+    "featuredTemplateSlug": "spinning-hexagon",
+    "sections": [
+      {
+        "heading": {
+          "zh": "三扇门背后，同一枚 1017 快照",
+          "en": "Three Public Doors Leading Into the Same 1017 Room"
+        },
+        "paragraphs": [
+          {
+            "zh": "2026 年十二月初，我们在筹备第三辑真机直连采集时，顺次向 DeepSeek 官方接口发送了三条看似泾渭分明的请求：`deepseek-flash`、`deepseek-chat` 与 `deepseek-reasoner`。然而当响应元数据与底层模型标识回传到终端屏幕时，三条路竟在同一扇门后汇合——它们背后站着的都是同一个 dated checkpoint：`DeepSeek-V4.1-Flash-1017`。",
+            "en": "In early December 2026, while preparing Wave 3 live captures, our CLI probed three seemingly distinct DeepSeek endpoints: `deepseek-flash`, `deepseek-chat`, and `deepseek-reasoner`. Yet when the response envelopes and backend identifiers came back, all three corridors opened into the exact same room: the dated checkpoint `DeepSeek-V4.1-Flash-1017`."
+          },
+          {
+            "zh": "类似的故事早在 2023 年夏天就埋下过伏笔：当时无数开发者调用不带日期后缀的 `gpt-4`，直到手感骤变才意识到端点已从 `gpt-4-0314` 悄悄切往 `0613`。三年过去，别名漂移不再只是偶发事件，而成了云端推理服务的默认运行机制——2024 年 5 月指向 DeepSeek-V2 的 `deepseek-chat`，如今早已历经 V2.5、V3 一路无声换芯到了 V4.1-Flash-1017。如果博物馆只按公开别名建档，2024 年的惊雷与 2026 年的轻舟便会被粗暴揉成一团无法分辨的浆糊。",
+            "en": "The earliest echo of this pattern surfaced in summer 2023, when callers of unpinned `gpt-4` noticed a sudden change in temperament only to learn traffic had moved from `gpt-4-0314` to `0613`. Three years later, alias drift is no longer an exception—it is standard cloud operations. The very `deepseek-chat` string that served DeepSeek-V2 in May 2024 has silently swapped cores through V2.5 and V3 all the way to V4.1-Flash-1017. If an archive indexed models only by public alias, 2024's thunderclap and 2026's high-speed successor would collapse into a single unreadable smear."
+          }
+        ],
+        "spotlightExhibitId": "deepseek-v4-1-flash-1017--pelican-svg"
+      },
+      {
+        "heading": {
+          "zh": "月更漂移：`gemini-flash-latest` 与恒定大版本别名",
+          "en": "Monthly Silent Swaps: `gemini-flash-latest` and Evergreen Major Names"
+        },
+        "paragraphs": [
+          {
+            "zh": "这种“名字未改、灵魂已换”的现象横跨了几乎所有主流厂商。在 Google DeepMind 侧，公开浮动别名 `gemini-flash-latest` 在 2026 年间顺着 3.5、3.6、3.7 一路按月静默漂移至 `models/gemini-3.8-flash`；而在 DeepSeek 旗舰侧，`deepseek-v4-pro` 表面上始终保持着恒定的大版本代号，底层同样按月日快照（如 `DeepSeek-V4-Pro-0813`）持续迭代。",
+            "en": "This quiet split between surface name and underlying weights spans nearly every major lab. On Google DeepMind's side, `gemini-flash-latest` drifted month by month across 3.5, 3.6, and 3.7 until arriving at `models/gemini-3.8-flash`. On DeepSeek's flagship track, `deepseek-v4-pro` holds an evergreen major-version name externally while iterating underneath across month-day checkpoints such as `DeepSeek-V4-Pro-0813`."
+          },
+          {
+            "zh": "对追求省心的生产业务而言，浮动别名是体贴的工程便利——应用不必每月改配置就能自动吃上红利。但对模型历史学与可复现评测而言，它却是一块天然的橡皮擦：昨天的骑车鹈鹕为什么突然换了画风？上个月还会翻车的挂钟指针为何今晨莫名精准？若不把漂移轨迹白纸黑字写进档案，后来者根本无从判断变化究竟来自提示词微调，还是云端早已无声换代。",
+            "en": "For production teams chasing effortless upgrades, floating aliases are welcome engineering ergonomics. For model historiography and reproducible evaluation, however, they act like an automatic eraser. Why did yesterday's SVG pelican suddenly shift posture, or last month's crooked clock hands snap into alignment overnight? Without documenting the exact routing map, future readers can never tell whether a prompt changed or the cloud swapped brains behind the curtain."
+          }
+        ],
+        "spotlightExhibitId": "gemini-3-8-flash--pelican-svg"
+      },
+      {
+        "heading": {
+          "zh": "按快照独立立碑：在流沙之上钉下密码学锚钉",
+          "en": "One Monument per Checkpoint: Driving Cryptographic Pins Into Shifting Sand"
+        },
+        "paragraphs": [
+          {
+            "zh": "为了对抗浮动别名带来的历史失忆，Modelapse 在第三辑正式确立了三条铁律：第一，严格按底层日期快照或不可变检查点独立立碑——因此馆内立起的是 `DeepSeek-V4.1-Flash-1017`、`DeepSeek-V4-Pro-0813` 与 `models/gemini-3.8-flash`，而把 `deepseek-chat`、`deepseek-flash`、`gemini-flash-latest` 诚实标注为指向它们的“公开浮动 API 别名”并附注漂移考据。",
+            "en": "To counter the amnesia of moving pointers, Wave 3 codifies three archival laws across Modelapse. First, monuments belong to immutable checkpoints rather than marketing aliases: our halls honor `DeepSeek-V4.1-Flash-1017`, `DeepSeek-V4-Pro-0813`, and `models/gemini-3.8-flash`, while transparently listing `deepseek-chat`, `deepseek-flash`, and `gemini-flash-latest` as floating aliases with drift notes."
+          },
+          {
+            "zh": "第二，每一件 E4 直连展品的证据信封必须同时留存请求时发送的 `requestedModel`、服务端真实回传的 `returnedModel` 以及厂商追踪头（如 `providerRequestId` / `providerResponseId`）。第三，所有原始响应载荷在落盘瞬间计算 SHA-256 摘要，并由公开注册表 `signing-keys.json` 对应的馆方 Ed25519 私钥完成离线密签。云端别名注定还会继续漂移，但只要这枚密码学锚钉还在，2026 年十二月每一颗曾真实作答过的模型灵魂，便再也不会被轻易覆盖。",
+            "en": "Second, every E4 direct-capture proof envelope records both `requestedModel` and the server's actual `returnedModel`, alongside provider trace headers whenever exposed. Third, each raw payload is hashed with SHA-256 on capture and signed offline using the museum's Ed25519 key published in `signing-keys.json`. Cloud aliases will keep drifting tomorrow, yet with these cryptographic survey pins in place, every model soul that answered in December 2026 remains permanently verifiable."
+          }
+        ],
+        "spotlightExhibitId": "deepseek-v4-pro-0813--spinning-hexagon"
+      }
+    ]
   }
 ]

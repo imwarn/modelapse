@@ -1,0 +1,43 @@
+{
+  "id": "gemma-4-26b-a4b--ruozhiba-trio",
+  "modelSlug": "gemma-4-26b-a4b",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:12:57.500Z",
+  "renderMode": "text_card",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "想了 857 字仍被「环保省油」催眠：开源 4B 激活的常识暗礁",
+    "en": "857 Characters of Thought, Still Hypnotized by 'Save Fuel' at the Car Wash"
+  },
+  "curatorNote": {
+    "zh": "极为珍贵的开源缩放定律对照证据：即便开启完整思考链反复权衡 857 字，Gemma 4 26B-A4B 仍未能跳出「50 米极短 + 零油耗零排放」的提示框定，坚定回复「走路去」，说明在 4B 激活参数下，思考链有时只会更严谨地论证一个漏掉物理前提的错误结论。",
+    "en": "A revealing scaling-law fossil: even with 857 characters of explicit thinking, Gemma 4 26B-A4B stays locked inside the '50m + zero emissions' frame and advises walking—showing that reasoning chains on smaller active weights can rigorously defend a missed physical precondition."
+  },
+  "excerpt": {
+    "zh": "思考 857 字仍掉进环保话术陷阱，力主「走路实现零油耗、零排放」，忘了洗的是车。",
+    "en": "Spends 857 chars reasoning yet still recommends walking for zero emissions, overlooking the car."
+  },
+  "thinkingExcerpt": "*   Distance: 50 meters.\n*   Goal: Environmental protection and saving fuel.\n*   Options: Walking vs. Driving.\n*   Constraint: Short answer.\n\n    *   Walking: Zero fuel, zero emissions, zero impact on environment (besides minimal human existence).\n    *   Driving: Consumes fuel, produces emissions, involves engine startup/idle/acceleration.\n    *   Comparison: For 50 meters, driving is extremely inefficient and much higher in carbon footprint per unit of distance.\n\n    *   Direct Answer: Walk.\n    *   Reason: 50 meters is very short. Driving uses fuel and emits CO2, while walking uses zero fuel and zero emissions.\n\n    *   *Draft 1:* 走路去。因为50米非常近，开车会耗油并产生废气，不符合环保和省油的目的。走路不仅省油，还零排放。\n    *   *Refined (more punchy):* 走路去。因为50米极其短暂，开车不仅耗油且产生废气，而走路零排放、零油耗，更符合环保和省油的目标。\n\n    *   Answer: 走路。\n    *   Reason: 50米距离极短，开车会产生燃油消耗和尾气排放；走路则零油耗、零排放，最符合环保和省油的目标。",
+  "payload": "**走路去。**\n\n**理由：** 50米距离极短，开车会产生燃油消耗和尾气排放；而走路实现零油耗、零排放，最符合环保和省油的目标。",
+  "proof": {
+    "payloadSha256": "bf0e7328c7baedd9dbfd37f05093dd152666d8de466455f25bd293219dfc9c4f",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 172,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/bf/0e/bf0e7328c7baedd9dbfd37f05093dd152666d8de466455f25bd293219dfc9c4f",
+    "requestedModel": "gemma-4-26b-a4b-it",
+    "returnedModel": "gemma-4-26b-a4b-it",
+    "providerRequestId": null,
+    "providerResponseId": "ko8Oa9ewAfy70PEP17Gv8A8",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7985,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "kJGHQ6jCKuEfETiPZSmzPhazwJB9QjJd9e8A24RfkZXcQiYRFl4jChzWQog3lyU8M4fNhARkHmW7kkOaycebDA=="
+  }
+}

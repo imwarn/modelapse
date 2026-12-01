@@ -36,16 +36,15 @@
     <text x="116" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="3" fill="#E5A93C">MODELAPSE</text>
     <line x1="258" y1="73" x2="258" y2="94" stroke="#253145" stroke-width="1.5"/>
     <text x="274" y="90" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#A4AEBF">策展志</text>
-    <rect x="1006" y="66" width="106" height="31" rx="16" fill="#4F9DDE" fill-opacity="0.18" stroke="#4F9DDE" stroke-opacity="0.72" stroke-width="1.2"/><text x="1059" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#4F9DDE">6 篇策展志</text>
+    <rect x="1006" y="66" width="106" height="31" rx="16" fill="#4F9DDE" fill-opacity="0.18" stroke="#4F9DDE" stroke-opacity="0.72" stroke-width="1.2"/><text x="1059" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#4F9DDE">8 篇策展志</text>
   </g>
   <text x="88" y="170" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">策展志与退役悼念特展</text>
   <rect x="88" y="230" width="1024" height="252" rx="12" fill="#0D131D" stroke="#253145" stroke-width="1.4"/>
   <rect x="88" y="230" width="5" height="252" rx="2" fill="#E5A93C"/>
   <text x="122" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" letter-spacing="1.4" fill="#E5A93C">最新馆藏策展志 · 2026.12.01</text>
-  <text x="122" y="326" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#ECE8DF">九十八天的自言自语：怀念早期预览版推理模型的野生思考</text>
-  <text x="122" y="366" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#ECE8DF">链</text>
-  <text x="122" y="416" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#A4AEBF">今天的推理模型已经学会把思考过程修剪得礼貌、紧凑、滴水不漏。但在 2024 年深秋到 2025</text>
-  <text x="122" y="444" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#A4AEBF">年初春那段短暂窗口里，o1-preview、仅存 98 天的 QwQ-32B-Preview 与 DeepSeek-R1-Z…</text>
+  <text x="122" y="326" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#ECE8DF">名字未改，灵魂已换：浮动 API 别名时代的模型考古学</text>
+  <text x="122" y="416" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#A4AEBF">实测揭示 deepseek-flash、deepseek-chat 与 deepseek-reasoner 三大公开别名在 2026</text>
+  <text x="122" y="444" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#A4AEBF">年底均已指向 DeepSeek-V4.1-Flash-1017，而 gemini-flash-latest 亦历经四代月更静默…</text>
   <line x1="88" y1="522" x2="1112" y2="522" stroke="#1C2536" stroke-width="1.5"/>
   <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">退役悼词 · 演化考据 · 策展手记</text>
   <text x="1112" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#E5A93C">modelapse.com/journal</text>

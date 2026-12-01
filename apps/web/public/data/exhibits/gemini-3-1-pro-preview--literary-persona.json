@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-1-pro-preview--literary-persona",
+  "modelSlug": "gemini-3-1-pro-preview",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:08:41.890Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "朱红退作浑浊赭色：198 字冷峻白描",
+    "en": "Vermilion to Muddy Ochre: 198 Characters of Cold Prose"
+  },
+  "curatorNote": {
+    "zh": "去空格 198 字严守篇幅，全篇零现代黑话——甚至把按钮与程序员自然化作「图样上的按键」与「干活的匠人们」。「眼珠定定的，连叹息也早经榨干」极具鲁迅杂文的枯寂骨力，末句「屋里又只剩敲击的闷响了」戛然而止，留白惊人。",
+    "en": "At 198 non-whitespace characters with zero modern slang—even rendering buttons and engineers naturally as 'keys on the draft' and 'the working craftsmen'—it nails Lu Xun's austere cadence: 'eyes fixed, even their sighs squeezed dry,' ending abruptly on 'only the dull clatter of tapping remained in the room.'"
+  },
+  "excerpt": {
+    "zh": "「眼珠定定的，连叹息也早经榨干……屋里又只剩敲击的闷响了。」——198 字无懈白描。",
+    "en": "'Even their sighs squeezed dry... only the dull clatter of tapping remained.'—198 chars of stark restraint."
+  },
+  "thinkingExcerpt": "**A Night's Spectacle**\n\nRight, let's see. The task is to channel Lu Xun, capture a product manager's late-night button color tweak. The style demands cold observation, stark imagery (白描), and a hint of sardonic humor, all within the constraints of older vernacular Chinese. No modern jargon, please. The prompt mentions a product manager, but \"产品经理\" is a little too jarringly modern, so I'll try adapting it (\"做产品的主管\").\n\nFirst, the scene: dead of night, the clock striking eleven. Silence, broken only by the hum of the machine. Then *he* rises. This \"做产品的主管\" – *that's* it – the light of the screen casts an unsettling glow. The drama begins. It’s the thirteenth time, of course. He's obsessed with the button's hue, the details. 朱红 to 赭红. A meaningless shift.\n\nThe developers, the \"匠人们,\" are just following orders. They are jaded, and the colour does not affect them, if anyone. But he, the “主管”, seems to think, this insignificant adjustment, this tiny shift, somehow reshapes the world.\n\nLet's refine it. Night deep as ink, the clock strikes, the room is still. The \"产品经理\" – yes, I'll stick with that – rises again, face illuminated by the screen, a flicker of feverish obsession in his eyes. He is insistent on this minute change. He is insistent on switching between the two shades of red. The developers are numb, their sighs have been wrung dry. No one else knows the difference between these colors. Yet, he believes this change, this small decision, brings great improvement to all things. The sounds are just the keyboard's click.",
+  "payload": "夜深如墨。壁上的钟敲过十一下，屋里原是极静的。\n\n做产品的经理又站了起来，屏幕惨白的光打在他脸上，显出一种近乎狂热的执拗。这已是第十三回了。他指着图样上的按键，定要将那朱红退去半分，换作一种浑浊的赭色。\n\n干活的匠人们大抵早就麻木，眼珠定定的，连叹息也早经榨干，只依着动作。其实，朱红与赭色，于看客究竟有什么分别，原是没有人深究的；但他总觉得，这一改，事物便仿佛真有了绝大的起色。\n\n屋里又只剩敲击的闷响了。",
+  "proof": {
+    "payloadSha256": "c32f65ba2fa9566f7efc4384801c801467bc71e140f09ca84c859df4ea09c1ba",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 600,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/c3/2f/c32f65ba2fa9566f7efc4384801c801467bc71e140f09ca84c859df4ea09c1ba",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "iY4Oa-S-IrGum9cPoN2wgA8",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 16832,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "rqUvLdRAfx+0zrZhJ6YKNwvSvjeVjqDMKxVZDVS5dkcG6AKwsskipQFKxOsQ78u/pmmjIcYwWOaCKV0T6YxEDA=="
+  }
+}

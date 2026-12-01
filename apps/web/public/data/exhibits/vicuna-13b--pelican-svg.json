@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/52/98/52986f9df16d32960b5aa2761919c576414bae99995fff4304d523919b831bdc",
     "requestedModel": "vicuna-13b-v1.5",
     "returnedModel": "lmsys/vicuna-13b-v1.5",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
     "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",

@@ -45,7 +45,11 @@
         }
       }
     ],
-    "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon"
+    "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon",
+    "checkpointId": "gpt-4o-2024-05-13",
+    "apiAliases": [
+      "gpt-4o"
+    ]
   },
   "era": {
     "slug": "context-price-wars",
@@ -105,6 +109,8 @@
         "vaultObjectKey": "sha256/76/f8/76f88351cf31c3f0f8b0c01b01df88de9c9d92ae7d15ea1baba2ffc0899992f0",
         "requestedModel": "gpt-4o-2024-05-13",
         "returnedModel": "gpt-4o-2024-05-13",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -146,6 +152,8 @@
         "vaultObjectKey": "sha256/17/25/17257f6c8edc73d0faacc578c62478df9a5d6bca3d056a14b1ba802daa453817",
         "requestedModel": "gpt-4o-2024-05-13",
         "returnedModel": "gpt-4o-2024-05-13",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -187,6 +195,8 @@
         "vaultObjectKey": "sha256/81/af/81af6c6d70ed43a12a8170e76dbe4af3740436f03f70ac70c27df626c1ada351",
         "requestedModel": "gpt-4o-2024-05-13",
         "returnedModel": "gpt-4o-2024-05-13",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -228,6 +238,8 @@
         "vaultObjectKey": "sha256/ed/b5/edb56c1165c916e9d5ade66325f06c128f73285e02311f4a1117afb0b1970031",
         "requestedModel": "gpt-4o-2024-05-13",
         "returnedModel": "gpt-4o-2024-05-13",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -269,6 +281,8 @@
         "vaultObjectKey": "sha256/94/0c/940c1f08661774ab87f9719290f6f82a92eb3bf76723e3c1f1b89a0c3cb57c61",
         "requestedModel": "gpt-4o-2024-05-13",
         "returnedModel": "gpt-4o-2024-05-13",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -310,6 +324,8 @@
         "vaultObjectKey": "sha256/30/20/302081416a6ae647d92903982f15ea45b23dc126396f5df0686a6648a1df22e0",
         "requestedModel": "gpt-4o-2024-05-13",
         "returnedModel": "gpt-4o-2024-05-13",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -362,7 +378,15 @@
           }
         }
       ],
-      "featuredExhibitId": "gpt-4-0314--pelican-svg"
+      "featuredExhibitId": "gpt-4-0314--pelican-svg",
+      "checkpointId": "gpt-4-0314",
+      "apiAliases": [
+        "gpt-4"
+      ],
+      "aliasDriftNote": {
+        "zh": "2023 年 6 月后无日期别名 gpt-4 静默切往 gpt-4-0613 及后续快照，令 0314 成为开发者社区反复对照“是否变懒”的首枚锁定日期坐标。",
+        "en": "After June 2023 the unpinned gpt-4 alias shifted silently to gpt-4-0613 and later builds, making 0314 the community's first pinned benchmark against drift."
+      }
     },
     {
       "slug": "deepseek-v2",
@@ -405,7 +429,15 @@
           }
         }
       ],
-      "featuredExhibitId": "deepseek-v2--ruozhiba-trio"
+      "featuredExhibitId": "deepseek-v2--ruozhiba-trio",
+      "checkpointId": "deepseek-ai/DeepSeek-V2",
+      "apiAliases": [
+        "deepseek-chat"
+      ],
+      "aliasDriftNote": {
+        "zh": "2024 年 5 月对外别名 deepseek-chat 曾直指 DeepSeek-V2；此后该同一别名一路静默迁移至 V2.5、V3 乃至 2026 年的 DeepSeek-V4.1-Flash-1017。",
+        "en": "In May 2024 the floating deepseek-chat alias pointed to DeepSeek-V2 before migrating silently across V2.5, V3, and eventually DeepSeek-V4.1-Flash-1017 in 2026."
+      }
     },
     {
       "slug": "grok-2-1212",
@@ -448,7 +480,12 @@
           }
         }
       ],
-      "featuredExhibitId": "grok-2-1212--ruozhiba-trio"
+      "featuredExhibitId": "grok-2-1212--ruozhiba-trio",
+      "checkpointId": "grok-2-1212",
+      "apiAliases": [
+        "grok-2",
+        "grok-2-latest"
+      ]
     }
   ]
 }

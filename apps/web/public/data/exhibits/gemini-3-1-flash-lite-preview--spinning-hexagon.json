@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-1-flash-lite-preview--spinning-hexagon",
+  "modelSlug": "gemini-3-1-flash-lite-preview",
+  "templateSlug": "spinning-hexagon",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:05.784Z",
+  "renderMode": "html_sandbox",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "法向硬推代替切向带动的轻量六边形弹球",
+    "en": "Lightweight Hexagon Physics Using a Normal Kick Proxy"
+  },
+  "curatorNote": {
+    "zh": "150 行紧凑代码搭起了青色旋转六边形与红色弹球，含重力、空气阻力与内法线推出，开箱可跑。但碰撞求解走捷径：省略了线段端点钳制与 `ω × r` 壁面切向速度，仅在撞壁时沿法线方向硬补一个 `nx * rotationSpeed * 10` 推力，也未校验 `dot < 0`，低速贴边滚动时偶有轻微抖动。",
+    "en": "Packs a running cyan spinning hexagon and red ball into 150 compact lines with gravity and air drag. Takes physics shortcuts, however: omits segment clamping and true `ω × r` tangential wall velocity, substituting a crude normal kick (`nx * rotationSpeed * 10`) without a `dot < 0` guard, causing mild resting jitter."
+  },
+  "excerpt": {
+    "zh": "150 行轻量可运行，但以法向硬推替代真实旋转壁切向速度，贴边低速时略显抖动。",
+    "en": "Compact and runnable, but substitutes a fake normal kick for true rotational wall velocity."
+  },
+  "thinkingExcerpt": "Okay, here's my take on those design considerations.\n\n**My Thinking on Creating a Self-Contained HTML/JS Game**\n\nAlright, let's break this down. My goal is to create a single HTML file that encapsulates the whole shebang – the rendering, the game logic, everything. No external dependencies, no fuss. Thinking like a veteran here, I can get this done.\n\nFirst, I need to visualize what's needed.  The core of this is the HTML `canvas` element; that's my render surface. Everything will be drawn there, obviously. The magic, the brains, is going to come from JavaScript. This means I'll need to define all the game mechanics in Javascript.\n\nNow, let's get into the specifics of what needs to *be* drawn and how:\n*   I have to figure out the bouncing ball. This means implementing some basic physics. Gravity is a given. I'll need to calculate velocity, handle acceleration, and make sure to correctly simulate collisions to make it look right. Friction is essential here – I want it to *feel* like a real ball, so there needs to be a loss of energy over time, both on movement and on impact.\n*   The rotating hexagon. This is basically a container for the ball and likely the game's central mechanic. I need to be able to rotate this continuously in JavaScript, and make sure the ball reacts to the rotation in a way that feels natural.\n\nEssentially, I need to consider all the pieces as a single, coordinated system, with the Javascript handling the relationships between all of them. Got it. This is achievable.",
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Rotating Hexagon Physics</title>\n    <style>\n        body {\n            margin: 0;\n            overflow: hidden;\n            background-color: #1a1a1a;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n        }\n        canvas {\n            box-shadow: 0 0 20px rgba(0,0,0,0.5);\n        }\n    </style>\n</head>\n<body>\n<canvas id=\"canvas\"></canvas>\n\n<script>\n    const canvas = document.getElementById('canvas');\n    const ctx = canvas.getContext('2d');\n\n    // Configuration\n    const width = 600;\n    const height = 600;\n    canvas.width = width;\n    canvas.height = height;\n\n    const hexRadius = 250;\n    const rotationSpeed = 0.01;\n    let hexRotation = 0;\n\n    const ball = {\n        x: width / 2,\n        y: height / 2 - 100,\n        vx: 5,\n        vy: 0,\n        radius: 15,\n        gravity: 0.25,\n        friction: 0.98, // Air resistance\n        wallBounciness: 0.8 // Energy retained on bounce\n    };\n\n    function getHexVertices(rotation) {\n        const vertices = [];\n        for (let i = 0; i < 6; i++) {\n            const angle = rotation + (i * Math.PI / 3);\n            vertices.push({\n                x: width / 2 + hexRadius * Math.cos(angle),\n                y: height / 2 + hexRadius * Math.sin(angle)\n            });\n        }\n        return vertices;\n    }\n\n    function update() {\n        // Apply Gravity\n        ball.vy += ball.gravity;\n        \n        // Apply Air Friction\n        ball.vx *= 0.995;\n        ball.vy *= 0.995;\n\n        // Apply Velocity\n        ball.x += ball.vx;\n        ball.y += ball.vy;\n\n        // Update Rotation\n        hexRotation += rotationSpeed;\n\n        // Collision Detection\n        const vertices = getHexVertices(hexRotation);\n        \n        for (let i = 0; i < 6; i++) {\n            const p1 = vertices[i];\n            const p2 = vertices[(i + 1) % 6];\n\n            // Line Vector\n            const dx = p2.x - p1.x;\n            const dy = p2.y - p1.y;\n            \n            // Normal Vector (pointing inward)\n            // The hex is defined in clockwise order, so the normal is perpendicular\n            const length = Math.sqrt(dx * dx + dy * dy);\n            const nx = -dy / length;\n            const ny = dx / length;\n\n            // Distance from point to line\n            const rx = ball.x - p1.x;\n            const ry = ball.y - p1.y;\n            const dist = rx * nx + ry * ny;\n\n            if (dist < ball.radius) {\n                // Ball is hitting the wall\n                // Reflect velocity\n                const dot = ball.vx * nx + ball.vy * ny;\n                ball.vx -= 2 * dot * nx * ball.wallBounciness;\n                ball.vy -= 2 * dot * ny * ball.wallBounciness;\n\n                // Position Correction (push out of wall)\n                ball.x += (ball.radius - dist) * nx;\n                ball.y += (ball.radius - dist) * ny;\n                \n                // Add a little kick from the moving wall\n                ball.vx += nx * rotationSpeed * 10;\n                ball.vy += ny * rotationSpeed * 10;\n            }\n        }\n    }\n\n    function draw() {\n        ctx.fillStyle = '#1a1a1a';\n        ctx.fillRect(0, 0, width, height);\n\n        // Draw Hexagon\n        const vertices = getHexVertices(hexRotation);\n        ctx.beginPath();\n        ctx.lineWidth = 5;\n        ctx.strokeStyle = '#00d2ff';\n        ctx.moveTo(vertices[0].x, vertices[0].y);\n        for (let i = 1; i < 6; i++) {\n            ctx.lineTo(vertices[i].x, vertices[i].y);\n        }\n        ctx.closePath();\n        ctx.stroke();\n\n        // Draw Ball\n        ctx.beginPath();\n        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n        ctx.fillStyle = '#ff4d4d';\n        ctx.fill();\n        ctx.closePath();\n    }\n\n    function loop() {\n        update();\n        draw();\n        requestAnimationFrame(loop);\n    }\n\n    loop();\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "ef6a5466cbf151030081c44cd621f21f5cb86aa44d1e06d68cc9f487548fb86b",
+    "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+    "sizeBytes": 4058,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/ef/6a/ef6a5466cbf151030081c44cd621f21f5cb86aa44d1e06d68cc9f487548fb86b",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "rI4Oa8KiAbuC0PEPptHYsA8",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6275,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "POeYhz7mGFEcz6LeHzad0z1O+gV7y64n0xpnG/uOtjv2mnMUXuZ8+K9Wt4j8lygMqDuWdl3ddsdsaQJEK041BA=="
+  }
+}

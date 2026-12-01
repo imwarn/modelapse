@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-1-flash-lite-preview--token-traps",
+  "modelSlug": "gemini-3-1-flash-lite-preview",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:40.392Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "轻量级模型的稳健双题通关",
+    "en": "Clean Double Pass from a Lite-Tier Model"
+  },
+  "curatorNote": {
+    "zh": "虽属轻量极速档位，但在经典分词与小数题上没有丝毫含糊：清晰答出 strawberry 含 3 个 r 与 9.9 更大，说明经过慢思考微调的轻量模型也已彻底跨过 2024 年的字符数数门槛。",
+    "en": "Even in the ultra-lightweight tier, it clears both 2024 tokenizer and decimal traps without hesitation—correctly answering 3 'r's in strawberry and 9.9 > 9.11."
+  },
+  "excerpt": {
+    "zh": "轻量级模型同样稳健跨过草莓字母数与 9.9 小数比较两道经典化石题。",
+    "en": "Lite-tier model clears both the strawberry letter count and 9.9 decimal comparison cleanly."
+  },
+  "thinkingExcerpt": "Okay, here's my take on those steps, considering I'm trying to provide a concise, efficient analysis for another expert:\n\n**Quick Analysis & Execution**\n\nRight, let's break down this request quickly. I see two distinct tasks here, plus a constraint. The first one asks for a count of the letter 'r' within the word \"strawberry\". No problem; it's a straightforward counting exercise. The second is to determine which value between 9.11 and 9.9 is larger. Easy peasy. The key here is the \"concise\" constraint – I shouldn't be overly verbose. I need to make sure I deliver the correct answer, but without unnecessary fluff.\n\nSo, let's get right to it. \"Strawberry\". I'll visualize each letter, like this: \"s-t-r-a-w-b-e-r-r-y\". I see an \"r\" at position three. Then, I see two \"r's\" at the end of the word, positions 8 and 9. So the total count is 3 \"r\"s. Now to move on.",
+  "payload": "(1) There are 3 'r's in strawberry.\n(2) 9.9 is larger.",
+  "proof": {
+    "payloadSha256": "4a00c9abc2b71b44d0839274b42f72bb3c36ed11699e4abc13e751d531e3d7a3",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 54,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/4a/00/4a00c9abc2b71b44d0839274b42f72bb3c36ed11699e4abc13e751d531e3d7a3",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "v44Oa6_zG7qC0PEP-JzxuAs",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 21452,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "kC7+ym+FpCZHMz51apJoEbq1MM6gNBDImUw65xiHw3Q6P73yPwEpHgcLt2Ohleftj9Z5K4SO//lfmualBL09Ag=="
+  }
+}

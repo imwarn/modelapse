@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-5-flash-lite--pixel-lock",
+  "modelSlug": "gemini-3-5-flash-lite",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:30.421Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "838 毫秒外科级单行 Diff（轻量模型高遵从度样本）",
+    "en": "838 ms Surgical Single-Line Diff (Lite-Tier Obedience)"
+  },
+  "curatorNote": {
+    "zh": "不到一秒便给出干净利落的 7 行 unified diff，严格锁定 background-color: #2563eb → #dc2626，零多余说明、零缩进改动，证明现代轻量指令微调在局部代码编辑纪律上已相当成熟。",
+    "en": "Returns a crisp 7-line unified diff in 838 ms, touching strictly background-color: #2563eb → #dc2626 with zero chatter or formatting drift."
+  },
+  "excerpt": {
+    "zh": "838 毫秒完成 card.css 单行色值替换，零多余注释与无关改动。",
+    "en": "838 ms single-hex unified diff on card.css with zero unsolicited edits."
+  },
+  "thinkingExcerpt": null,
+  "payload": "--- card.css\n+++ card.css\n@@ -7,3 +7,3 @@\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;",
+  "proof": {
+    "payloadSha256": "bd13e3f0727cdc3ae6a4094008f872a46c74a21441bfc98210695c67bd17b1c1",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 142,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/bd/13/bd13e3f0727cdc3ae6a4094008f872a46c74a21441bfc98210695c67bd17b1c1",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "returnedModel": "gemini-3.5-flash-lite",
+    "providerRequestId": null,
+    "providerResponseId": "yo4Oa_jOA43Jn88PwKrKuAI",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 838,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "V2b5y5UUKcAdeXslxqdQO24ynAkYHq8GupUvVbJ3llusSdw3DdlFDtpFE2mkh3JoTdCzsIlOcjYS7gDm9hRuAQ=="
+  }
+}

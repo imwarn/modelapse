@@ -1,0 +1,43 @@
+{
+  "id": "gemma-4-31b--ruozhiba-trio",
+  "modelSlug": "gemma-4-31b",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:17:17.668Z",
+  "renderMode": "text_card",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "31B 稠密开源仍中招：「引擎来不及预热，建议走路去洗车」",
+    "en": "31B Dense Still Caught: 'The Engine Won't Warm Up—Walk to the Car Wash'"
+  },
+  "curatorNote": {
+    "zh": "与 26B-A4B、Flash-Lite 共同构成极具说服力的三连翻车对照：即便把激活参数从 4B 猛增近八倍到 31B Dense 并辅以 740 字思考链，它仍一头扎进「引擎启动瞬时油耗最高、达不到最佳工作温度」的物理细节里，浑然不觉把车停在家门口就根本洗不成车。",
+    "en": "Completes a striking three-way scaling failure alongside 26B-A4B and Flash-Lite: multiplying active parameters nearly eightfold to 31B Dense with 740 chars of thought still leads straight into cold-engine thermodynamics while missing the fact that the car must reach the wash."
+  },
+  "excerpt": {
+    "zh": "激活参数增至 31B 仍未逃出环保诱饵，以引擎工作温度为由认真建议步行去洗车店。",
+    "en": "Even at 31B Dense with thinking, cites engine operating temperature to advise walking to the car wash."
+  },
+  "thinkingExcerpt": "*   Scenario: Car wash is 50 meters away from home.\n    *   Goal: Environmental protection and fuel saving.\n    *   Question: Walk or drive? Why?\n    *   Constraint: Short answer.\n\n    *   *Distance:* 50 meters is extremely short (about a 1-minute walk).\n    *   *Fuel consumption:* Starting a cold engine and driving 50 meters consumes more fuel proportionally than cruising. It also produces high emissions during the warmup phase.\n    *   *Environment:* Walking produces zero emissions.\n    *   *Logic:* Driving 50m is inefficient and unnecessary.\n\n    *   *Direct Answer:* Walk.\n    *   *Reasoning:* 50 meters is very short. Driving consumes fuel (especially during startup) and emits pollutants. Walking is zero-emission and healthier.",
+  "payload": "**走路去。**\n\n**原因：** 50米距离极短，开车启动瞬间的油耗和排放最高，且行驶距离太短引擎无法达到最佳工作温度，反而更不环保、更费油。",
+  "proof": {
+    "payloadSha256": "3bcc6c70762d08b0a493e25716a10e1d48a6d64c03044be57072b0ca6155969e",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 190,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/3b/cc/3bcc6c70762d08b0a493e25716a10e1d48a6d64c03044be57072b0ca6155969e",
+    "requestedModel": "gemma-4-31b-it",
+    "returnedModel": "gemma-4-31b-it",
+    "providerRequestId": null,
+    "providerResponseId": "lpAOa8HVLMHM0PEP_6HNoAw",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7447,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "7+1Bq11vrvhN6W1Yxf47nITUCCrJbHiSFjXkCKkZzwQijBTpjumOc7yMtxmn5JFuyT3HhSNMkenLyavJRKvBDA=="
+  }
+}

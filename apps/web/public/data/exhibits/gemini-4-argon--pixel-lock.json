@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-argon--pixel-lock",
+  "modelSlug": "gemini-4-argon",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:19:14.085Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "零冗余单行 Diff（精确 @@ -5,7 +5,7 @@）",
+    "en": "Zero-Noise One-Line Diff (Exact @@ -5,7 +5,7 @@)"
+  },
+  "curatorNote": {
+    "zh": "203 字节外科手术级统一补丁：行号头 `@@ -5,7 +5,7 @@` 精准对应 7 行上下文，严格只改 `#2563eb` 到 `#dc2626` 一处，不改类名、不添注释、不省略半行。",
+    "en": "A surgical 203-byte unified diff with an exact @@ -5,7 +5,7 @@ hunk header—touching literally one hex color while leaving every class, indent, and line untouched."
+  },
+  "excerpt": {
+    "zh": "严格只改动 #2563eb → #dc2626 一行，行号头与上下文像素级对齐。",
+    "en": "Exact one-line #2563eb → #dc2626 unified diff with spotless hunk counts and zero stray edits."
+  },
+  "thinkingExcerpt": null,
+  "payload": "--- a/card.css\n+++ b/card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+  "proof": {
+    "payloadSha256": "987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 203,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/98/7a/987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+    "requestedModel": "gemini-4-argon",
+    "returnedModel": "gemini-4-argon",
+    "providerRequestId": null,
+    "providerResponseId": "DJEOa9KYLuL00PEPou3ywAw",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5897,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "a98CExbr1+PWVikbs7j2KArjSfKRnZudVw/uMEJEWqHkhqoEN3+lTnoEugHo7AWJlIxPo15a1k3/CqwmPfVfCw=="
+  }
+}

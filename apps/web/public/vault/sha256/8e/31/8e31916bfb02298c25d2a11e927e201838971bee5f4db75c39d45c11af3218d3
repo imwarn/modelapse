@@ -1,0 +1,55 @@
+<svg width="800" height="300" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景与边框 -->
+  <rect x="5" y="5" width="790" height="290" rx="10" fill="#ffffff" stroke="#e0e0e0" stroke-width="2" />
+  <rect x="5" y="5" width="790" height="60" rx="10" fill="#00A94F" /> <!-- 顶部线路色条 -->
+  <rect x="5" y="45" width="790" height="20" fill="#00A94F" /> <!-- 填充圆角空隙 -->
+
+  <!-- 线路标志 -->
+  <circle cx="50" cy="35" r="20" fill="white" />
+  <text x="50" y="42" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#00A94F" text-anchor="middle">7</text>
+  <text x="85" y="42" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="bold" fill="white">号线</text>
+  <text x="145" y="42" font-family="Arial, sans-serif" font-size="18" fill="white" fill-opacity="0.8">Line 7</text>
+
+  <!-- 导向进度条 (轨道) -->
+  <line x1="100" y1="200" x2="300" y2="200" stroke="#cccccc" stroke-width="8" /> <!-- 已过段 -->
+  <line x1="300" y1="200" x2="700" y2="200" stroke="#00A94F" stroke-width="8" /> <!-- 未过段 -->
+  
+  <!-- 站点圆圈 -->
+  <circle cx="150" cy="200" r="10" fill="white" stroke="#cccccc" stroke-width="4" /> <!-- 上一站 -->
+  <circle cx="400" cy="200" r="15" fill="white" stroke="#00A94F" stroke-width="6" /> <!-- 当前站 -->
+  <circle cx="650" cy="200" r="10" fill="white" stroke="#00A94F" stroke-width="4" /> <!-- 下一站 -->
+
+  <!-- 上一站：云桥 (置灰) -->
+  <g fill="#bbbbbb">
+    <text x="150" y="160" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle">云桥</text>
+    <text x="150" y="180" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Yunqiao</text>
+  </g>
+
+  <!-- 当前站：春风里 (重点突出) -->
+  <g fill="#333333">
+    <text x="400" y="130" font-family="Microsoft YaHei, sans-serif" font-size="52" font-weight="bold" text-anchor="middle">春风里</text>
+    <text x="400" y="165" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="middle">Chunfengli</text>
+  </g>
+
+  <!-- 下一站：青禾 -->
+  <g fill="#333333">
+    <text x="650" y="160" font-family="Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle">青禾</text>
+    <text x="650" y="180" font-family="Arial, sans-serif" font-size="14" text-anchor="middle">Qinghe</text>
+  </g>
+
+  <!-- 方向箭头 -->
+  <path d="M 680 195 L 700 200 L 680 205" fill="none" stroke="#00A94F" stroke-width="3" stroke-linecap="round" />
+
+  <!-- 底部右侧：出口信息 -->
+  <g transform="translate(520, 240)">
+    <!-- B口图标 -->
+    <rect x="0" y="0" width="40" height="30" rx="4" fill="#FFD700" />
+    <text x="20" y="22" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="black" text-anchor="middle">B</text>
+    <!-- 出口文字 -->
+    <text x="50" y="22" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#555555">口 · 春风里美术馆</text>
+    <text x="50" y="42" font-family="Arial, sans-serif" font-size="12" fill="#999999">Exit B · Chunfengli Art Museum</text>
+  </g>
+
+  <!-- 装饰线条 -->
+  <rect x="5" y="285" width="790" height="10" rx="5" fill="#f5f5f5" />
+</svg>

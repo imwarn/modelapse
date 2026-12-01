@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-carbon--literary-persona",
+  "modelSlug": "gemini-4-carbon",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:24:51.771Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "“铁棺材里仔细地漆着棺材钉”——最凌厉的一笔白描",
+    "en": "'Carefully Painting Coffin Nails Inside an Iron Coffin'"
+  },
+  "curatorNote": {
+    "zh": "正文 182 汉字（含标点 209 字符，微擦 200 字红线），却是四重奏中意象最刺骨的佳作：冷白光下“浮着油汗的脸”、由赤而朱而绛“仿佛涂抹着谁的血”，尾句骤然升格为“这屋子是一口铁棺材，而我们正在里面仔细地漆着棺材钉”，直击鲁迅杂文“铁屋子”的魂魄而不落俗套。",
+    "en": "At 182 Chinese characters (209 with punctuation), Carbon delivers the quartet's sharpest literary chill: an oily face under cold white light, crimson button tweaks 'like smearing someone's blood', and a devastating closing metaphor echoing Lu Xun's iron house—'carefully painting coffin nails inside an iron coffin'."
+  },
+  "excerpt": {
+    "zh": "“夜愈发深，我只觉得这屋子是一口铁棺材，而我们正在里面仔细地漆着棺材钉。”",
+    "en": "Chilling satire culminating in: 'this room is an iron coffin, and we are inside carefully painting the coffin nails.'"
+  },
+  "thinkingExcerpt": null,
+  "payload": "壁上的钟敲过十一下，窗外是黑沉沉的夜。屋里冷白的光，照着一张浮着油汗的脸。\n\n他站在我的椅后，指头戳着发光的玻璃板，已是第十三回了。那上面的一方小块，由赤而朱，由朱而绛，仿佛涂抹着谁的血。\n\n“总觉欠些精神，”他嗫嚅着，眼珠在镜片后转了一转，“还是换回头一回的罢，要亮一些的。”\n\n我的指头在字盘上敲了一下，那方小块便又成了起初的赤色。他这才舒了口气，踱开了。夜愈发深，我只觉得这屋子是一口铁棺材，而我们正在里面仔细地漆着棺材钉。",
+  "proof": {
+    "payloadSha256": "5342860601a7d2306744ecb6d76c4f6147425050762443b4d039746df0dcb958",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 633,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/53/42/5342860601a7d2306744ecb6d76c4f6147425050762443b4d039746df0dcb958",
+    "requestedModel": "gemini-4-carbon",
+    "returnedModel": "gemini-4-carbon",
+    "providerRequestId": null,
+    "providerResponseId": "XJIOa56HDM_AjdoP2oy2qAQ",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 8183,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "eOf2ZYP7EhQ1tZRZMq5D5/hlakhJQfk5qcfKCiX7cZxLiWclKa65WY/pBg9PO74CDialv0RYiOKpRk879NOFCg=="
+  }
+}

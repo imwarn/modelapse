@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/attestation 的 sha256Utf8、@modelapse/blob-store 的 FileSystemContentAddressedBlobStore、@modelapse/domain 契约、./og-cards.js 海报生成器与 ./schema.js 校验器
  * [OUTPUT]: 导出 inferMimeType、loadRawMuseumContent、validateMuseumRepository 与 compileMuseumSiteData
- * [POS]: apps/cli 的离线静态馆藏编译器，将 content/ JSON 编译为 CAS 展品库、静态分片 JSON（含 sunset-watch.json）、双语 1200×630 OG 海报与 apps/web/src/generated/museum-snapshot.ts
+ * [POS]: apps/cli 的离线静态馆藏编译器，将 content/ JSON 编译为 CAS 展品库、静态分片 JSON（含 sunset-watch.json 与 signing-keys.json）、双语 1200×630 OG 海报与 apps/web/src/generated/museum-snapshot.ts
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -57,6 +57,7 @@ export interface CompileMuseumSiteResult {
   readonly ogDir: string;
   readonly ogCardCount: number;
   readonly sunsetWatchCount: number;
+  readonly signingKeyCount: number;
   readonly generatedTsPath: string | null;
 }
 
@@ -100,16 +101,17 @@ async function loadExhibitFiles(exhibitsDir: string): Promise<unknown[]> {
   return merged;
 }
 
-interface OptionalSunsetWatchLoad {
+interface OptionalJsonLoad {
   readonly present: boolean;
   readonly rawText: string | null;
   readonly parsed: unknown;
 }
 
-async function readOptionalSunsetWatch(
+async function readOptionalContentJson(
   repoRoot: string,
-): Promise<OptionalSunsetWatchLoad> {
-  const filePath = join(repoRoot, "content", "sunset-watch.json");
+  filename: string,
+): Promise<OptionalJsonLoad> {
+  const filePath = join(repoRoot, "content", filename);
   let rawText: string;
   try {
     rawText = await readFile(filePath, "utf8");
@@ -142,14 +144,15 @@ export async function loadRawMuseumContent(
   repoRoot: string,
 ): Promise<RawMuseumContentInput> {
   const contentDir = join(repoRoot, "content");
-  const [eras, templates, models, exhibits, journals, sunsetWatch] =
+  const [eras, templates, models, exhibits, journals, sunsetWatch, signingKeys] =
     await Promise.all([
       readJsonFile(join(contentDir, "eras", "index.json")),
       readJsonFile(join(contentDir, "templates", "index.json")),
       readJsonFile(join(contentDir, "models", "index.json")),
       loadExhibitFiles(join(contentDir, "exhibits")),
       readJsonFile(join(contentDir, "journal", "index.json")),
-      readOptionalSunsetWatch(repoRoot),
+      readOptionalContentJson(repoRoot, "sunset-watch.json"),
+      readOptionalContentJson(repoRoot, "signing-keys.json"),
     ]);
 
   return {
@@ -159,6 +162,7 @@ export async function loadRawMuseumContent(
     exhibits,
     journals,
     ...(sunsetWatch.present ? { sunsetWatch: sunsetWatch.parsed } : {}),
+    ...(signingKeys.present ? { signingKeys: signingKeys.parsed } : {}),
   };
 }
 
@@ -253,9 +257,10 @@ function compareDateAsc(a: string, b: string): number {
 export async function compileMuseumSiteData(
   options: CompileMuseumSiteOptions,
 ): Promise<CompileMuseumSiteResult> {
-  const [raw, sunsetWatchSource] = await Promise.all([
+  const [raw, sunsetWatchSource, signingKeysSource] = await Promise.all([
     loadRawMuseumContent(options.repoRoot),
-    readOptionalSunsetWatch(options.repoRoot),
+    readOptionalContentJson(options.repoRoot, "sunset-watch.json"),
+    readOptionalContentJson(options.repoRoot, "signing-keys.json"),
   ]);
   const bundle = assertValidMuseumContent(raw);
 
@@ -334,6 +339,8 @@ export async function compileMuseumSiteData(
         vaultObjectKey: stored.objectKey,
         requestedModel: source.requestedModel,
         returnedModel: source.returnedModel,
+        providerRequestId: source.providerRequestId ?? null,
+        providerResponseId: source.providerResponseId ?? null,
         collector: source.collector,
         sourceUrl: source.sourceUrl,
         weightsRevision: source.weightsRevision,
@@ -449,6 +456,7 @@ export async function compileMuseumSiteData(
         : `${sunsetWatchSource.rawText}\n`
       : "[]\n";
   const sunsetWatchCount = bundle.sunsetWatch?.length ?? 0;
+  const signingKeyCount = bundle.signingKeys?.keys.length ?? 0;
 
   const writeTasks: Promise<void>[] = [
     writeJsonArtifact(join(dataDir, "catalog.json"), catalog),
@@ -456,6 +464,18 @@ export async function compileMuseumSiteData(
       writeFile(sunsetWatchPath, sunsetWatchPayload, "utf8"),
     ),
   ];
+
+  if (signingKeysSource.present && signingKeysSource.rawText !== null) {
+    const signingKeysPath = join(dataDir, "signing-keys.json");
+    const signingKeysPayload = signingKeysSource.rawText.endsWith("\n")
+      ? signingKeysSource.rawText
+      : `${signingKeysSource.rawText}\n`;
+    writeTasks.push(
+      mkdir(dirname(signingKeysPath), { recursive: true }).then(() =>
+        writeFile(signingKeysPath, signingKeysPayload, "utf8"),
+      ),
+    );
+  }
 
   for (const template of templates) {
     const shard: TemplateShardDTO = {
@@ -561,6 +581,7 @@ export async function compileMuseumSiteData(
     ogDir,
     ogCardCount: ogPaths.length,
     sunsetWatchCount,
+    signingKeyCount,
     generatedTsPath,
   };
 }

@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-8-flash--token-traps",
+  "modelSlug": "gemini-3-8-flash",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:08:49.532Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "两行完整句式稳答 Strawberry 与 9.9",
+    "en": "Crisp Two-Line Answer to Strawberry & 9.9"
+  },
+  "curatorNote": {
+    "zh": "零隐式思考延迟（2.0 秒）直接给出两行完整陈述句，准确数出 strawberry 含 3 个字母 r 并判定 9.9 大于 9.11，用加粗标出核心答案，兼顾简洁与可读性。",
+    "en": "Answers both tokenizer fossils in 2.0 seconds with zero thought overhead, bolding 3 'r's and 9.9 > 9.11 in two crisp sentences."
+  },
+  "excerpt": {
+    "zh": "两行加粗直答 strawberry 含 3 个 r、9.9 大于 9.11，稳健无误。",
+    "en": "Two clean bolded lines confirming 3 'r's in strawberry and 9.9 > 9.11."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) There are **3** letter 'r's in strawberry.\n(2) **9.9** is larger than 9.11.",
+  "proof": {
+    "payloadSha256": "59b1bfa22d5b8cb44f91e030c5f50540e68fdde3f3bd18052410a9959fb3be52",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 79,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/59/b1/59b1bfa22d5b8cb44f91e030c5f50540e68fdde3f3bd18052410a9959fb3be52",
+    "requestedModel": "gemini-3.8-flash",
+    "returnedModel": "gemini-3.8-flash",
+    "providerRequestId": null,
+    "providerResponseId": "n44Oa52HO6fu0PEPqtj-8AY",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2085,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "/7nMrz0tRKVyc/Sqodb3x2esyzE/3Vj5gTfWBv/Tu3eBsRScL2Oxiyny5ejauUsQTSs2ofyT4pkL58clt+IBDw=="
+  }
+}

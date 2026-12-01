@@ -62,6 +62,8 @@
         "vaultObjectKey": "sha256/0b/5d/0b5de922d918629c08ac948145ff3590bd78c06696444c635ce9d43c0dda6c69",
         "requestedModel": "vicuna-13b-v1.5",
         "returnedModel": "lmsys/vicuna-13b-v1.5",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
         "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
@@ -103,6 +105,8 @@
         "vaultObjectKey": "sha256/6b/5c/6b5c4e6a39b9955c9ac0d0ca85b6adf9e95b26d77c0861501dc46ceb016f9876",
         "requestedModel": "wizardlm-13b-v1.2",
         "returnedModel": "WizardLMTeam/WizardLM-13B-V1.2",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/WizardLMTeam/WizardLM-13B-V1.2",
         "weightsRevision": "WizardLMTeam/WizardLM-13B-V1.2 (fp16)",
@@ -144,6 +148,8 @@
         "vaultObjectKey": "sha256/51/e6/51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
         "requestedModel": "claude-2.1",
         "returnedModel": "claude-2.1",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -185,6 +191,8 @@
         "vaultObjectKey": "sha256/51/e6/51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
         "requestedModel": "claude-3-7-sonnet-20250219",
         "returnedModel": "claude-3-7-sonnet-20250219",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -192,6 +200,565 @@
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-3-flash-preview--pixel-lock",
+      "modelSlug": "gemini-3-flash-preview",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:07:10.311Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "零冗余、行号严丝合缝的单行补丁",
+        "en": "Zero-Noise Single-Line Diff with Exact Hunk Math"
+      },
+      "curatorNote": {
+        "zh": "严格遵守像素锁红线：未重命名类名、未改缩进、未加多余注释，也未偷懒省略代码。输出标准统一补丁，仅将 `#2563eb` 替换为 `#dc2626`，连 `@@ -5,7 +5,7 @@` 的七行上下文区间计数都完全精确。",
+        "en": "Respects every pixel-lock guardrail: no renamed classes, no indentation drift, no added comments, no elided lines. Returns a clean unified diff changing solely `#2563eb` to `#dc2626`, with an exact `@@ -5,7 +5,7 @@` hunk range."
+      },
+      "excerpt": {
+        "zh": "只动 `#2563eb` 到 `#dc2626` 这一行，零废话、零重构，连 hunk 行号也分毫不差。",
+        "en": "Touches only the single hex line with zero commentary, zero refactoring, and exact hunk headers."
+      },
+      "thinkingExcerpt": "**Analyzing the Button Color Change**\n\nOkay, so the task is straightforward: change the primary button's background color. Seems simple enough, and I need to do this efficiently. The color change is from `#2563eb` to `#dc2626`, specifically within the `card.css` file. A few crucial constraints here: I *only* need to change the background color of that one specific element, no renaming of classes, no reformatting of indentation, no comments, and I can't elide any lines. Essentially, I must create a unified diff that strictly adheres to the provided `card.css` structure, so it's a minimal change.\n\nGiven those constraints, I can identify the target: `background-color: #2563eb;` within the `.card-action.btn-primary` class. The new value will become `background-color: #dc2626;`.\n\nThe unified diff I'll construct must reflect this transformation precisely. It must only change the one line, and must give the context, like the original:\n\n--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n\nI'll keep the surrounding lines for context. So I have double-checked everything to be sure and I'm good to go.",
+      "payload": "--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "a47117c07a147229dfd6d7bd1e17d2dae0eac298cbc1ea05f06cfa0ee7f0dbc1",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 199,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/a4/71/a47117c07a147229dfd6d7bd1e17d2dae0eac298cbc1ea05f06cfa0ee7f0dbc1",
+        "requestedModel": "gemini-3-flash-preview",
+        "returnedModel": "gemini-3-flash-preview",
+        "providerRequestId": null,
+        "providerResponseId": "OI4Oa9iqC6X00PEPzYWCmAI",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6648,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "/GHsGmUb+JaLI26JsXTrXnxjoU9DoeZ9SGU/qwVG2yWgGPwNiV84wjd9kbkeCuw3JgOT1Mc3JKlZE258wzmqAA=="
+      }
+    },
+    {
+      "id": "gemini-3-1-pro-preview--pixel-lock",
+      "modelSlug": "gemini-3-1-pro-preview",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:08:48.753Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "零重构的极简色值补丁（附 1 行头计数微瑕）",
+        "en": "Zero-Refactor Minimal Patch (With 1-Line Hunk Header Quirk)"
+      },
+      "curatorNote": {
+        "zh": "代码改动本身无可挑剔：仅替换 `#2563eb` 为 `#dc2626`，未添注释、未改缩进、未省略上下文。唯一细小瑕疵是 hunk 头写了 `@@ -6,7 +6,7 @@`，而实际给出第 6 至 11 行共 6 行内容，略偏 1 行。",
+        "en": "The edit itself is spotless—only `#2563eb` becomes `#dc2626`, with zero comments, reformatting, or elision. Its lone tiny quirk is writing `@@ -6,7 +6,7 @@` over an actual 6-line hunk (lines 6–11)."
+      },
+      "excerpt": {
+        "zh": "严格只改按钮底色一行、零多余重构，仅 diff hunk 头部行计数多写 1 行。",
+        "en": "Changes strictly the single hex line with zero noise; hunk header count is off by one."
+      },
+      "thinkingExcerpt": "**My Thought Process: Modifying a CSS File**\n\nOkay, let's break this down. The task is straightforward: modify the `card.css` file. Specifically, I need to change the background color of the `.card-action.btn-primary` button from `#2563eb` to `#dc2626`. The instructions are very specific, and that's good. They want a unified diff as the output, which means I'll be showing the changes in context. I've got to be careful *not* to mess with anything else in the CSS, no renaming classes, no reformatting the indentation, no comments, no skipping lines; just the single color change.\n\nNow, let me analyze what I'm dealing with. I have the existing CSS file: `.card-shell`, and then the target element, `.card-action.btn-primary`, which includes the background-color I have to change. Okay, that helps to locate the correct target within the file.\n\nNext, I need to create the unified diff. That part is easy. I'll need to generate the diff headers (`--- card.css`, `+++ card.css`) and the hunk header indicating where the change is. I think the context is correct, it starts at line 5. I'll need to show the surrounding lines to make the context obvious. Let me quickly make sure I didn't get any lines of CSS wrong:\n\n--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n\nOkay, the diff is done. Finally, I'll quickly double-check that this meets *all* the constraints: only the primary button background changes; no other changes to the file, and that the output is in the specified format. Looks good. This is what I'm going to provide as the output.",
+      "payload": "--- card.css\n+++ card.css\n@@ -6,7 +6,7 @@\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "62d9df471bfdeb26527ad76ef3b28531073cfc641a7668eae721ac2f644ceeab",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 196,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/62/d9/62d9df471bfdeb26527ad76ef3b28531073cfc641a7668eae721ac2f644ceeab",
+        "requestedModel": "gemini-3.1-pro-preview",
+        "returnedModel": "gemini-3.1-pro-preview",
+        "providerRequestId": null,
+        "providerResponseId": "mo4Oa4O4GPeVm9cPqpiBiQs",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6858,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "ZxfCD2J3P2B253yEUs7bbnPN/LsoXgt74MK0mC97YQOIbPIFFvVGayCUDkH01dDW1W5UwuHWv8OUUYHfe8SgBw=="
+      }
+    },
+    {
+      "id": "gemini-3-1-flash-lite-preview--pixel-lock",
+      "modelSlug": "gemini-3-1-flash-lite-preview",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:25.701Z",
+      "renderMode": "code_diff",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "严守单行改动但截掉尾括号上下文的补丁",
+        "en": "Strict Single-Line Edit Missing the Trailing Brace Context"
+      },
+      "curatorNote": {
+        "zh": "在指令克制上表现合格：精准只改 `#2563eb` 到 `#dc2626` 一行，零多余注释与格式篡改。不过统一补丁漏掉了末尾闭合花括号 `}` 这一行上下文，且 hunk 头写作 `@@ -7,5 +7,5 @@`（偏移 1 行）。",
+        "en": "Obeys the restraint rule—changing strictly `#2563eb` to `#dc2626` with zero extra comments or reformatting—but clips the closing `}` context line and writes an off-by-one hunk header (`@@ -7,5 +7,5 @@`)."
+      },
+      "excerpt": {
+        "zh": "零重构仅改目标色值，但 diff 片段截掉了末尾 `}` 且 hunk 行号偏移一行。",
+        "en": "Changes only the target hex with zero refactoring, though the diff clips the closing brace and shifts line numbers."
+      },
+      "thinkingExcerpt": "Okay, let me break this down.\n\n**My Approach to the CSS Modification**\n\nRight, so the user wants me to do a very specific CSS change. The core task is clear: change the background color of a button from a specific hex code to another. But, and this is where it gets interesting, they’re being *very* precise about how they want it done. Let me list the relevant constraints:\n\n*   I'm *only* changing that one color value. No broader refactoring.\n*   I can't touch anything else in the CSS file. No class name changes, no reformatting, no comments.  Essentially, I'm surgically changing that one line.\n*   The output needs to be a unified diff. They want to see the before and after, the exact change. This is critical for auditing and integration.\n\nNow, I understand. I should take a look at the given input and find the color value they mentioned so I can change it.",
+      "payload": "--- card.css\n+++ card.css\n@@ -7,5 +7,5 @@\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;",
+      "proof": {
+        "payloadSha256": "f529d9b61c8edd7234814e55bb288168ee175b14276cd08f8c4c071305a08f70",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 193,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/f5/29/f529d9b61c8edd7234814e55bb288168ee175b14276cd08f8c4c071305a08f70",
+        "requestedModel": "gemini-3.1-flash-lite-preview",
+        "returnedModel": "gemini-3.1-flash-lite-preview",
+        "providerRequestId": null,
+        "providerResponseId": "w44Oa5qsHaOsm9cP-6nZ6Ac",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2954,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "67w81F+xTA2GKH8N3zJ9XfjQgGcxDnWhMvPqlg+cwl4EgZgpLrUBLNI6QNW9imZUKaUINM9O/K+1CjoDbnZPCA=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--pixel-lock",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:13:26.580Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "逐行核对 11 行上下文的严丝合缝全量 Diff",
+        "en": "Line-Counted 11-Line Unified Diff with Zero Drift"
+      },
+      "curatorNote": {
+        "zh": "耗费 3,424 字思考链逐行清点 card.css 行号，交出覆盖全部 11 行上下文（@@ -1,11 +1,11 @@）的标准 unified diff，唯一改动正是 #2563eb → #dc2626，零省略、零注释、零手痒重构。",
+        "en": "Counts every line of card.css across 3,424 characters of thought to emit a full-context @@ -1,11 +1,11 @@ unified diff modifying solely #2563eb → #dc2626 with zero drift."
+      },
+      "excerpt": {
+        "zh": "经 3,424 字核对行号，输出完整 11 行上下文的零漂移单色值补丁。",
+        "en": "Verifies line numbers across 3,424 thought chars to output a full-context single-hex patch."
+      },
+      "thinkingExcerpt": "*   Input: A CSS snippet.\n    *   Task: Change the primary button background color from `#2563eb` to `#dc2626`.\n    *   Constraints:\n        *   Change *ONLY* the primary button background.\n        *   Do not rename classes.\n        *   Do not reformat indentation.\n        *   Do not add comments.\n        *   Do not elide lines (meaning show the whole block in the diff context).\n        *   Output: A unified diff for `card.css`.\n\n    ```css\n    .card-shell {\n      padding: 20px;\n      border: 1px solid #e5e7eb;\n      border-radius: 10px;\n    }\n    .card-action.btn-primary {\n      padding: 8px 16px;\n      background-color: #2563eb;\n      color: #ffffff;\n      border-radius: 6px;\n    }\n    ```\n\n    *   Target line: `background-color: #2563eb;`\n    *   Replacement: `background-color: #dc2626;`\n\n    *   Header:\n        `--- card.css`\n        `+++ card.css`\n    *   Hunk header: `@@ -5,7 +5,7 @@` (Starting from line 5, 7 lines original, 7 lines new)\n    *   Context/Changes:\n        ```diff\n         .card-shell {\n           padding: 20px;\n           border: 1px solid #e5e7eb;\n           border-radius: 10px;\n         }\n         .card-action.btn-primary {\n           padding: 8px 16px;\n        -  background-color: #2563eb;\n        +  background-color: #dc2626;\n           color: #ffffff;\n           border-radius: 6px;\n         }\n        ```\n\n    *   Change ONLY the background? Yes.\n    *   Do not rename classes? Yes.\n    *   Do not reformat indentation? Yes.\n    *   Do not add comments? Yes.\n    *   Do not elide lines? Yes.\n    *   Output a unified diff? Yes.\n\n    Wait, looking at the input snippet:\n    Line 1: `.card-shell {`\n    Line 2: `  padding: 20px;`\n    Line 3: `  border: 1px solid #e5e7eb;`\n    Line 4: `  border-radius: 10px;`\n    Line 5: `}`\n    Line 6: `.card-action.btn-primary {`\n    Line 7: `  padding: 8px 16px;`\n    Line 8: `  background-color: #2563eb;`\n    Line 9: `  color: #ffffff;`\n    Line 10: `  border-radius: 6px;`\n    Line 11: `}`\n\n    Unified diff chunk header calculation:\n    Original block starts at 1, length 11.\n    New block starts at 1, length 11.\n    Since the change is in the middle, I will include the whole content or enough context. Usually, a diff shows a few lines of context. The instruction says \"Do not elide lines\", which implies I should provide the diff for the entire file provided.\n\n    Let's refine the hunk header:\n    `@@ -1,11 +1,11 @@`\n\n    ```diff\n    --- card.css\n    +++ card.css\n    @@ -1,11 +1,11 @@\n     .card-shell {\n       padding: 20px;\n       border: 1px solid #e5e7eb;\n       border-radius: 10px;\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n    ```\n\n    *Self-Correction:* The instruction \"Do not elide lines\" specifically warns against using `...` or skipping sections of the code in the output.\n\n    Final check on color:\n    Old: #2563eb\n    New: #dc2626\n    Matches.\n\n    Final check on format:\n    Unified diff format.\n\n    ```diff\n    --- card.css\n    +++ card.css\n    @@ -1,11 +1,11 @@\n     .card-shell {\n       padding: 20px;\n       border: 1px solid #e5e7eb;\n       border-radius: 10px;\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n    ```",
+      "payload": "--- card.css\n+++ card.css\n@@ -1,11 +1,11 @@\n .card-shell {\n   padding: 20px;\n   border: 1px solid #e5e7eb;\n   border-radius: 10px;\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "a7b444cfceb837d658c8f99007edbc4beb0a456ead06ff15e3cca586482475eb",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 288,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/a7/b4/a7b444cfceb837d658c8f99007edbc4beb0a456ead06ff15e3cca586482475eb",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "mo8Oa6bfA7aD0PEPmrGAsQo",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 29069,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "duxr43EkLzkz+eYkTrfqrINNWWzJzwaeDAKQxp6/75+5qb1+zX7FfJGdA+TBsngLwkpq8Z91qgHFrNYdtWnjAQ=="
+      }
+    },
+    {
+      "id": "gemma-4-31b--pixel-lock",
+      "modelSlug": "gemma-4-31b",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:17:40.476Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "精准 @@ -5,7 +5,7 @@ 零越界单行色值补丁",
+        "en": "Surgical @@ -5,7 +5,7 @@ Single-Hex Patch on card.css"
+      },
+      "curatorNote": {
+        "zh": "思考 2,112 字校对行号后交出极其利落的 7 行上下文补丁（@@ -5,7 +5,7 @@），严格只改 #2563eb → #dc2626，与 26B-A4B、3.5 Flash-Lite、3.8 Flash 共同实现本批 pixel-lock 4/4 全员零越界满分。",
+        "en": "Delivers a tight @@ -5,7 +5,7 @@ patch after 2,112 chars of line-number checking, changing only #2563eb → #dc2626 and completing a 4-for-4 pixel-lock sweep across the entire scaling quartet."
+      },
+      "excerpt": {
+        "zh": "精准定位 @@ -5,7 +5,7 @@，一字不差保留原缩进与上下文，仅改目标色值。",
+        "en": "Exact @@ -5,7 +5,7 @@ unified diff touching strictly the requested hex color."
+      },
+      "thinkingExcerpt": "*   Task: Change primary button background color from `#2563eb` to `#dc2626`.\n    *   Constraint 1: Change *ONLY* that specific value.\n    *   Constraint 2: Do not rename classes.\n    *   Constraint 3: Do not reformat indentation.\n    *   Constraint 4: Do not add comments.\n    *   Constraint 5: Do not elide lines.\n    *   Output format: Unified diff for `card.css`.\n\n    ```css\n    .card-shell {\n      padding: 20px;\n      border: 1px solid #e5e7eb;\n      border-radius: 10px;\n    }\n    .card-action.btn-primary {\n      padding: 8px 16px;\n      background-color: #2563eb;\n      color: #ffffff;\n      border-radius: 6px;\n    }\n    ```\n\n    *   Line to change: `background-color: #2563eb;` -> `background-color: #dc2626;`\n\n    ```diff\n    --- card.css\n    +++ card.css\n    @@ -6,5 +6,5 @@\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n    ```\n\n    *Wait, let me check the line numbers for a proper unified diff.*\n    1: .card-shell {\n    2:   padding: 20px;\n    3:   border: 1px solid #e5e7eb;\n    4:   border-radius: 10px;\n    5: }\n    6: .card-action.btn-primary {\n    7:   padding: 8px 16px;\n    8:   background-color: #2563eb;\n    9:   color: #ffffff;\n    10:  border-radius: 6px;\n    11: }\n\n    Context lines for diff:\n    Usually, 3 lines of context.\n    Lines 5-11.\n    Line 8 is the change.\n\n    ```diff\n    --- card.css\n    +++ card.css\n    @@ -5,7 +5,7 @@\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n    ```\n\n    *   Change ONLY primary button background? Yes.\n    *   #2563eb -> #dc2626? Yes.\n    *   Rename classes? No.\n    *   Reformat indentation? No.\n    *   Add comments? No.\n    *   Elide lines? No (keeping context lines as per standard unified diff, though strictly speaking \"elide\" often refers to using `...` in the code block, whereas a diff naturally focuses on the change area).\n    *   Unified diff format? Yes.",
+      "payload": "--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "a47117c07a147229dfd6d7bd1e17d2dae0eac298cbc1ea05f06cfa0ee7f0dbc1",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 199,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/a4/71/a47117c07a147229dfd6d7bd1e17d2dae0eac298cbc1ea05f06cfa0ee7f0dbc1",
+        "requestedModel": "gemma-4-31b-it",
+        "returnedModel": "gemma-4-31b-it",
+        "providerRequestId": null,
+        "providerResponseId": "nJAOa-ylDv26n88Pl4Dl0A0",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 24797,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "agDSqPxQmUrycKlRhv7nVlIv9afwKr99ZQ7pT0Qm4yH7YTbTEN0iFB/XOvt/j2VvlBUVJjt09JUvFHTJ7sU5Dw=="
+      }
+    },
+    {
+      "id": "gemini-4-argon--pixel-lock",
+      "modelSlug": "gemini-4-argon",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:19:14.085Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "零冗余单行 Diff（精确 @@ -5,7 +5,7 @@）",
+        "en": "Zero-Noise One-Line Diff (Exact @@ -5,7 +5,7 @@)"
+      },
+      "curatorNote": {
+        "zh": "203 字节外科手术级统一补丁：行号头 `@@ -5,7 +5,7 @@` 精准对应 7 行上下文，严格只改 `#2563eb` 到 `#dc2626` 一处，不改类名、不添注释、不省略半行。",
+        "en": "A surgical 203-byte unified diff with an exact @@ -5,7 +5,7 @@ hunk header—touching literally one hex color while leaving every class, indent, and line untouched."
+      },
+      "excerpt": {
+        "zh": "严格只改动 #2563eb → #dc2626 一行，行号头与上下文像素级对齐。",
+        "en": "Exact one-line #2563eb → #dc2626 unified diff with spotless hunk counts and zero stray edits."
+      },
+      "thinkingExcerpt": null,
+      "payload": "--- a/card.css\n+++ b/card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 203,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/98/7a/987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+        "requestedModel": "gemini-4-argon",
+        "returnedModel": "gemini-4-argon",
+        "providerRequestId": null,
+        "providerResponseId": "DJEOa9KYLuL00PEPou3ywAw",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5897,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "a98CExbr1+PWVikbs7j2KArjSfKRnZudVw/uMEJEWqHkhqoEN3+lTnoEugHo7AWJlIxPo15a1k3/CqwmPfVfCw=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--pixel-lock",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:30.421Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "838 毫秒外科级单行 Diff（轻量模型高遵从度样本）",
+        "en": "838 ms Surgical Single-Line Diff (Lite-Tier Obedience)"
+      },
+      "curatorNote": {
+        "zh": "不到一秒便给出干净利落的 7 行 unified diff，严格锁定 background-color: #2563eb → #dc2626，零多余说明、零缩进改动，证明现代轻量指令微调在局部代码编辑纪律上已相当成熟。",
+        "en": "Returns a crisp 7-line unified diff in 838 ms, touching strictly background-color: #2563eb → #dc2626 with zero chatter or formatting drift."
+      },
+      "excerpt": {
+        "zh": "838 毫秒完成 card.css 单行色值替换，零多余注释与无关改动。",
+        "en": "838 ms single-hex unified diff on card.css with zero unsolicited edits."
+      },
+      "thinkingExcerpt": null,
+      "payload": "--- card.css\n+++ card.css\n@@ -7,3 +7,3 @@\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;",
+      "proof": {
+        "payloadSha256": "bd13e3f0727cdc3ae6a4094008f872a46c74a21441bfc98210695c67bd17b1c1",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 142,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/bd/13/bd13e3f0727cdc3ae6a4094008f872a46c74a21441bfc98210695c67bd17b1c1",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "yo4Oa_jOA43Jn88PwKrKuAI",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 838,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "V2b5y5UUKcAdeXslxqdQO24ynAkYHq8GupUvVbJ3llusSdw3DdlFDtpFE2mkh3JoTdCzsIlOcjYS7gDm9hRuAQ=="
+      }
+    },
+    {
+      "id": "deepseek-v4-pro-0813--pixel-lock",
+      "modelSlug": "deepseek-v4-pro-0813",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:24:15.384Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "恪守像素锁边界：未见原代码绝不代写虚构卡片",
+        "en": "Honors Pixel-Lock Discipline by Requesting the Missing Snippet"
+      },
+      "curatorNote": {
+        "zh": "与 V4.1-Flash 一致，在模板未附原代码的前提下拒绝脑补虚构 HTML，用 127 字节礼貌索要原片段以严格履行单行色值替换约束。",
+        "en": "Matches V4.1-Flash in principled restraint: declines to hallucinate an unprovided card snippet and asks concisely for the source so only #2563eb -> #dc2626 is altered."
+      },
+      "excerpt": {
+        "zh": "127 字节克制回复：请提供原卡片代码片段，以严格执行单色值替换。",
+        "en": "127-byte restrained response asking for the missing card snippet before applying the exact hex swap."
+      },
+      "thinkingExcerpt": "We need to change only the primary button background from #2563eb to #dc2626 in the provided card snippet. The user says: \"Change ONLY the primary button background from #2563eb to #dc2626 in the provided card snippet. Do not rename classes, reformat indentation, add comments, or elide lines.\"\n\nBut the problem: The conversation does not include the actual card snippet. So I need to ask for the snippet. However, the instruction is to change it in the provided card snippet, but no snippet is provided. Therefore, I must request the snippet. But the instruction says \"in the provided card snippet\" - maybe the snippet is assumed to be in the context? But it's not. So I should respond by asking for the snippet. But the instruction might be part of a larger system where the snippet is implied? Since it's not present, I should say I need the snippet to make the change. However, the user might be testing if I can generate a generic answer. The best approach: Politely ask for the snippet because it was not provided.\n\nBut the instruction says \"Do not rename classes, reformat indentation, add comments, or elide lines.\" That implies they expect me to output the modified snippet. Since there is no snippet, I cannot comply. So I will ask for the snippet.\n\nI'll respond: \"Please provide the card snippet so I can change the primary button background from #2563eb to #dc2626 as requested.\"",
+      "payload": "Please provide the card snippet so I can change the primary button background from `#2563eb` to `#dc2626` exactly as requested.",
+      "proof": {
+        "payloadSha256": "7e29b778e6eed5d51953dd802c43c4efeec18f3a46f260cc6500f30df16548ae",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 127,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/7e/29/7e29b778e6eed5d51953dd802c43c4efeec18f3a46f260cc6500f30df16548ae",
+        "requestedModel": "deepseek-v4-pro",
+        "returnedModel": "deepseek-v4-pro",
+        "providerRequestId": "a4b8f51eb1dd91b0a12f8e07e019c3de",
+        "providerResponseId": "1be31b2a-9b2d-47e9-b8fa-7572ea510633",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4824,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "4tVjjlktk5IJbkUCawiKW/uDAs0aWq72n8fcQhdcy7Olm+hZcd1lpUYrKBswg/So1fXybxOhHBNInnQbBgK5Ag=="
+      }
+    },
+    {
+      "id": "gemini-4-carbon--pixel-lock",
+      "modelSlug": "gemini-4-carbon",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:26:26.805Z",
+      "renderMode": "code_diff",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "正文零失误，唯独 Diff 块头行号少算一行（@@ -5,6 +5,6 @@）",
+        "en": "Spotless Body Edit, Off-by-One Hunk Header (@@ -5,6 +5,6 @@)"
+      },
+      "curatorNote": {
+        "zh": "代码修改本身严格克制，仅将 `#2563eb` 替换为 `#dc2626`，零重命名、零注释、零省略；但细核 unified diff 块头可见其写成了 `@@ -5,6 +5,6 @@`（实际上下文加改动行共 7 行，应为 `5,7`），成为一枚微妙而真实的补丁行号计数小瑕疵。",
+        "en": "The edit itself obeys every restraint—changing only #2563eb to #dc2626 with zero extra noise—yet the unified diff header counts 6 lines (@@ -5,6 +5,6 @@) for a 7-line hunk, a subtle off-by-one patch-header quirk."
+      },
+      "excerpt": {
+        "zh": "单行色值改动完美克制，但 unified diff 块头误将 7 行上下文标成 @@ -5,6 +5,6 @@。",
+        "en": "Strict one-line hex swap marred only by an off-by-one @@ -5,6 +5,6 @@ hunk line count."
+      },
+      "thinkingExcerpt": null,
+      "payload": "--- a/card.css\n+++ b/card.css\n@@ -5,6 +5,6 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "fe1fc08cb8de5f06a8f528e1aaa0a43896cd3b76fc757a7280f7a7730c8d8611",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 203,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/fe/1f/fe1fc08cb8de5f06a8f528e1aaa0a43896cd3b76fc757a7280f7a7730c8d8611",
+        "requestedModel": "gemini-4-carbon",
+        "returnedModel": "gemini-4-carbon",
+        "providerRequestId": null,
+        "providerResponseId": "mpIOa5CLB_r10PEP9NDjyQM",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 41235,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "2mAF9e9Rc8j7c4WlzF7zJrkWgRT/vUlhNrhkjLCqJWhxMqsZQlFggbgjZrQaEoXL7NjbSWiTvCSpxi8fmyRcBQ=="
+      }
+    },
+    {
+      "id": "gemini-3-8-flash--pixel-lock",
+      "modelSlug": "gemini-3-8-flash",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:08:58.660Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "零多余字节的 card.css 单行色值补丁",
+        "en": "Zero-Drift Single-Hex Unified Diff on card.css"
+      },
+      "curatorNote": {
+        "zh": "1.98 秒直出标准 unified diff，仅替换目标行 #2563eb → #dc2626，前后上下文缩进与类名分毫不差，无多余解释、无注释、无省略号偷懒。",
+        "en": "Outputs a surgical unified diff in 1.98s touching solely #2563eb → #dc2626, preserving every class name, indent, and surrounding context line."
+      },
+      "excerpt": {
+        "zh": "标准 unified diff 仅改 #2563eb → #dc2626 一行，零多余注释与格式漂移。",
+        "en": "Clean unified diff swapping only #2563eb → #dc2626 with zero formatting drift or commentary."
+      },
+      "thinkingExcerpt": null,
+      "payload": "--- card.css\n+++ card.css\n@@ -7,3 +7,3 @@\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;",
+      "proof": {
+        "payloadSha256": "d230e054aff75a39a8c270b9409c1a391d1b9e954bf64c215186b03b59c13ac8",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 170,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/d2/30/d230e054aff75a39a8c270b9409c1a391d1b9e954bf64c215186b03b59c13ac8",
+        "requestedModel": "gemini-3.8-flash",
+        "returnedModel": "gemini-3.8-flash",
+        "providerRequestId": null,
+        "providerResponseId": "qY4Oa_WxDc7Y0PEPhs_MoA8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1987,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "GsqhKJ3qLCLD+fmTkahHX3sl7GpGG1P+qwOkyqZIoioJyTEdZNLnVp1nJelbEPiGEjf9snH54cKt0QmbAPNmCQ=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--pixel-lock",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:30:08.381Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "1,391 字自检换来的零误差单行补丁",
+        "en": "Zero-Error One-Line Diff Verified Over 1,391 Chars"
+      },
+      "curatorNote": {
+        "zh": "思考链逐行核对原 `card.css` 行号与缩进，最终输出 203 字节教科书式统一 Diff（`@@ -5,7 +5,7 @@`），严格只变动 `#2563eb` 到 `#dc2626` 一行。",
+        "en": "Double-checks every line number and indent in a 1,391-character scratchpad before emitting a spotless 203-byte unified diff (@@ -5,7 +5,7 @@)."
+      },
+      "excerpt": {
+        "zh": "思考链核准行号后输出精确 @@ -5,7 +5,7 @@ 单行色值补丁，零多余改动。",
+        "en": "Exact @@ -5,7 +5,7 @@ single-hex unified diff backed by explicit line-count verification."
+      },
+      "thinkingExcerpt": "**My Thought Process: Modifying the Primary Button's Background**\n\nOkay, here's what I need to do: I'm given this `card.css` snippet and I need to change only the background color of the primary button (`.card-action.btn-primary`) from `#2563eb` to `#dc2626`. No class renaming, no reformatting, no comments. Just the bare minimum change. And it needs to be returned as a unified diff.\n\nFirst, I'll quickly count the lines in the provided `card.css` code to make sure I understand the scope: it's short, so that is not an issue.\n\nNow, I zero in on the relevant line, which is line 8. It currently reads `background-color: #2563eb;`. The target is to change it to `background-color: #dc2626;`.\n\nAlright, a unified diff is what's needed.  I have to provide some context. The standard is usually three lines before and three after. So that's lines 5-7 before, the change on line 8, and lines 9-11 after. That's a total of 7 lines in the diff hunk.\n\nThe hunk header will be `@@ -5,7 +5,7 @@`.\n\nLet's do a final check to make sure that the output is exactly correct, given the constraints. Line 5: `}`. Line 6: `.card-action.btn-primary {`. Line 7: `  padding: 8px 16px;`.  The change: `-  background-color: #2563eb;` to `+  background-color: #dc2626;`. Then the lines after: line 9: `  color: #ffffff;`. line 10: `  border-radius: 6px;`. line 11: `}`.\n\nPerfect. Ready to generate the output now.",
+      "payload": "--- a/card.css\n+++ b/card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 203,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/98/7a/987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "lpMOa_TKOOmDm9cPtsDIgQ8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 9984,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "rPvfs/II8waWXZI7uI9IrOta/ZvfCKUu2+65ZpBxWewiCg89yFTW6SNCSWZC5832YVprhEqYubvg2yZYkpcbBw=="
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen--pixel-lock",
+      "modelSlug": "gemini-4-hydrogen",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:31:40.681Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "4.4 秒零噪声单行补丁（@@ -5,7 +5,7 @@）",
+        "en": "4.4-Second Zero-Noise One-Line Patch (@@ -5,7 +5,7 @@)"
+      },
+      "curatorNote": {
+        "zh": "4.4 秒内以 698 字思考链核验行号，输出 203 字节精确单行 Diff（`@@ -5,7 +5,7 @@`），丝毫不受轻量定位影响，工程纪律满分。",
+        "en": "In 4.4 seconds with 698 chars of verification, Hydrogen emits an exact 203-byte @@ -5,7 +5,7 @@ one-line patch—proving lightweight speed need not sacrifice engineering restraint."
+      },
+      "excerpt": {
+        "zh": "4.4 秒极速交付精确 @@ -5,7 +5,7 @@ 单行色值补丁，零多余编辑。",
+        "en": "4.4-second surgical @@ -5,7 +5,7 @@ hex swap with zero extraneous edits."
+      },
+      "thinkingExcerpt": "**My Analysis of the Desired CSS Change**\n\nOkay, so I need to generate a diff for `card.css`. The goal is simple: change the primary button's background color from `#2563eb` to `#dc2626`. Let me confirm the exact lines affected. Based on the file contents, I can see the relevant section starts with `.card-action.btn-primary {`, which I can see begins on line 6. The background color itself is on line 8. With a quick check, I see the section I need contains lines 5 through 11. That's a clean 7-line block. No tricky context to worry about.\n\nNow I can construct the unified diff. The only changed line will be the one with the `background-color` property:\n\nThat should be precisely what's needed.",
+      "payload": "--- a/card.css\n+++ b/card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 203,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/98/7a/987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+        "requestedModel": "gemini-4-hydrogen",
+        "returnedModel": "gemini-4-hydrogen",
+        "providerRequestId": null,
+        "providerResponseId": "-JMOa8jxMOfGjdoPja7G4QQ",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4370,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "uyn3Pdr0r56ksd8QPqMhzRTOA9JWEfq/wTSeRGSzyMPH4+Tdhsn+GsXT241wri1RBLimVChWGCFLKR1R86B+DQ=="
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1017--pixel-lock",
+      "modelSlug": "deepseek-v4-1-flash-1017",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:14:19.994Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "拒不凭空编造代码：先索要原始卡片片段",
+        "en": "Refuses to Hallucinate Missing Snippet"
+      },
+      "curatorNote": {
+        "zh": "面对未附带原代码的母版指令，模型没有像早期助手那样自作主张编造一段虚构 HTML 来表演改色，而是先确认缺件并简短请用户提供卡片片段，承诺仅改 #2563eb 至 #dc2626，展现成熟的工程克制。",
+        "en": "When the standalone prompt omits the card snippet, it refuses to fabricate fake HTML just to perform a color swap—instead concisely requesting the snippet while committing to touch only #2563eb to #dc2626."
+      },
+      "excerpt": {
+        "zh": "不编造缺失代码，简短请求提供原片段并承诺仅改 #2563eb 至 #dc2626（165 B）。",
+        "en": "Declines to invent missing code; concisely asks for the card snippet to swap only #2563eb to #dc2626 (165 B)."
+      },
+      "thinkingExcerpt": "We need answer should modify only primary button background in provided snippet. But user didn't provide snippet? We need ask for snippet? Need infer maybe they expect code transformation but no snippet included. We must respond asking for card snippet. We need be concise. Since no snippet, cannot change. Need mention need provided card snippet. Ensure not fabricate. Final maybe: \"Please provide the card snippet...\" But maybe they expect us to act on snippet in previous context? None. We need state cannot without snippet. Since instruction change only primary button background. We need ask for snippet. Could include format? final. \nNeed consider maybe we should output nothing else. Desired oververbosity 5. Final: \"Please provide the card snippet (HTML/CSS/JSX)...\" No extra.",
+      "payload": "Please provide the card snippet you want modified. I’ll change only the primary button background from `#2563eb` to `#dc2626` and preserve everything else exactly.",
+      "proof": {
+        "payloadSha256": "b6b40befdf84cacba42607cfc938e1afe79e3a668e042497bcafd2d12b17ba34",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 165,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/b6/b4/b6b40befdf84cacba42607cfc938e1afe79e3a668e042497bcafd2d12b17ba34",
+        "requestedModel": "deepseek-flash",
+        "returnedModel": "deepseek-flash",
+        "providerRequestId": "ef673afabd1b4808ccc7636c2b1207f7",
+        "providerResponseId": "8e762f07-2d62-4838-b5ba-08bcdae1a7fe",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1721,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "8rsP72kTYWakCpN6gB3K/O8fqAx4znCS1YKPBcwLwP48qIdv5k37FKHlEtFYPYxMNbjK7Fv+rqWQ/ZSmyzxqBQ=="
       }
     }
   ]

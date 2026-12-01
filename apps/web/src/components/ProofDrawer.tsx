@@ -24,6 +24,16 @@ export function ProofDrawer({
 }>) {
   const { proof } = exhibit;
   const tierMeta = PROVENANCE_TIER_META[exhibit.provenanceTier];
+  const isCryptographicallySealed = Boolean(
+    proof.signatureAlgorithm && proof.signatureBase64,
+  );
+  const sealBadgeText = isCryptographicallySealed
+    ? `${t(UI_COPY.proof.sealedBadgePrefix, locale)} (key: ${proof.keyId ?? "key"})`
+    : null;
+  const traceParts = [
+    proof.providerRequestId ? `req:${proof.providerRequestId}` : null,
+    proof.providerResponseId ? `res:${proof.providerResponseId}` : null,
+  ].filter((part): part is string => part !== null);
 
   return (
     <section
@@ -62,8 +72,11 @@ export function ProofDrawer({
       </details>
 
       <details className="archival-details">
-        <summary>
+        <summary className="proof-summary">
           <span>{t(UI_COPY.proof.drawerTitle, locale)}</span>
+          {sealBadgeText ? (
+            <span className="badge badge--sealed">{sealBadgeText}</span>
+          ) : null}
         </summary>
         <div className="archival-details__body">
           <dl className="proof-grid">
@@ -86,6 +99,22 @@ export function ProofDrawer({
               <dd>{formatDateDot(exhibit.capturedAt)}</dd>
             </div>
             <div className="proof-item">
+              <dt>{t(UI_COPY.proof.requestedAlias, locale)}</dt>
+              <dd>{proof.requestedModel}</dd>
+            </div>
+            <div className="proof-item">
+              <dt>{t(UI_COPY.proof.observedCheckpoint, locale)}</dt>
+              <dd>{proof.returnedModel ?? "—"}</dd>
+            </div>
+            <div className="proof-item">
+              <dt>{t(UI_COPY.proof.providerTrace, locale)}</dt>
+              <dd>{traceParts.length > 0 ? traceParts.join(" · ") : "—"}</dd>
+            </div>
+            <div className="proof-item">
+              <dt>{t(UI_COPY.proof.collector, locale)}</dt>
+              <dd>{proof.collector}</dd>
+            </div>
+            <div className="proof-item">
               <dt>{t(UI_COPY.proof.payloadSha256, locale)}</dt>
               <dd>{proof.payloadSha256}</dd>
             </div>
@@ -100,16 +129,6 @@ export function ProofDrawer({
               </dd>
             </div>
             <div className="proof-item">
-              <dt>{t(UI_COPY.proof.requestedReturned, locale)}</dt>
-              <dd>
-                {proof.requestedModel} / {proof.returnedModel ?? "—"}
-              </dd>
-            </div>
-            <div className="proof-item">
-              <dt>{t(UI_COPY.proof.collector, locale)}</dt>
-              <dd>{proof.collector}</dd>
-            </div>
-            <div className="proof-item">
               <dt>{t(UI_COPY.proof.weightsRevision, locale)}</dt>
               <dd>{proof.weightsRevision ?? "—"}</dd>
             </div>
@@ -122,9 +141,16 @@ export function ProofDrawer({
             <div className="proof-item">
               <dt>{t(UI_COPY.proof.signature, locale)}</dt>
               <dd>
-                {proof.signatureAlgorithm && proof.signatureBase64
-                  ? `${proof.signatureAlgorithm} · ${proof.keyId ?? "key"} · ${proof.signatureBase64}`
-                  : t(UI_COPY.proof.unsigned, locale)}
+                {isCryptographicallySealed ? (
+                  <div className="proof-seal-stack">
+                    <span className="badge badge--sealed">{sealBadgeText}</span>
+                    <span>
+                      {proof.signatureAlgorithm} · {proof.signatureBase64}
+                    </span>
+                  </div>
+                ) : (
+                  t(UI_COPY.proof.unsigned, locale)
+                )}
               </dd>
             </div>
           </dl>

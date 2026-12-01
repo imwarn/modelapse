@@ -1,0 +1,665 @@
+{
+  "model": {
+    "slug": "gemini-3-5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "provider": {
+      "slug": "google-deepmind",
+      "name": "Google DeepMind"
+    },
+    "eraSlug": "living-sky",
+    "status": "active",
+    "archetype": "price_breaker",
+    "openWeights": false,
+    "releasedAt": "2026-07-15",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Gen-3.5 Production Flash-Lite)",
+    "contextWindow": "1M",
+    "curatorEpitaph": {
+      "zh": "把 3.x 轻量化做到真正能扛住中文排版与高频生产流量的性价比主力——轻装简行，字距不乱。",
+      "en": "The production-grade Gen-3.5 Flash-Lite workhorse that kept Chinese signage crisp even on a featherweight inference budget."
+    },
+    "selfEpitaph": null,
+    "biography": {
+      "zh": "2026 年盛夏转正的 Gemini 3.5 Flash-Lite，将春季 3.1 Flash-Lite Preview 的超低成本实验推进到了可大规模投产的稳态。在全套十道考题的真机采集中，它在「春风里」中文地铁灯箱排版、常识陷阱识别与单行像素锁克制上交出了远超体量预期的工整答卷，证明了 2026 年的轻量闭源节点已经彻底告别早期小模型常见的汉字溢出与指令失焦问题。",
+      "en": "Graduating to general availability in July 2026, Gemini 3.5 Flash-Lite turned the spring 3.1 preview experiment into a dependable high-volume workhorse. In our ten-template live capture, it handled the Chunfengli Chinese metro lightbox, commonsense traps, and one-line diff discipline with unexpected poise—demonstrating how far lightweight 2026 checkpoints moved beyond early small-model overflow and drift."
+    },
+    "sunsetCause": null,
+    "lineage": [
+      {
+        "targetSlug": "gemini-3-1-flash-lite-preview",
+        "relation": "successor_of",
+        "note": {
+          "zh": "将春季 3.1 Flash-Lite 预览版打磨为稳定投产的 3.5 正式轻量快照",
+          "en": "Graduated the spring 3.1 Flash-Lite preview into a production-ready 3.5 checkpoint"
+        }
+      },
+      {
+        "targetSlug": "gemini-3-8-flash",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "与 3.8 Flash 共同构成 2026 年下半年 Gemini 3 正式版的速度与成本双梯队",
+          "en": "Forms the production speed-and-cost pair alongside Gemini 3.8 Flash in late 2026"
+        }
+      }
+    ],
+    "featuredExhibitId": "gemini-3-5-flash-lite--metro-sign-zh",
+    "checkpointId": "models/gemini-3.5-flash-lite",
+    "apiAliases": [
+      "gemini-3.5-flash-lite"
+    ]
+  },
+  "era": {
+    "slug": "living-sky",
+    "order": 6,
+    "period": "2026.01 — 2026.11",
+    "yearRange": [
+      2026,
+      2026
+    ],
+    "title": {
+      "zh": "第五章 · 仍在绽放的夜空",
+      "en": "Chapter V: The Living Night Sky"
+    },
+    "subtitle": {
+      "zh": "旧神陆续收到退役邮件，新世代多模态旗舰在更长的上下文里继续守夜",
+      "en": "Early giants receive their sunset notices while native multimodal flagships hold the watch"
+    },
+    "summary": {
+      "zh": "这并不是故事的终点，只是展馆此刻抬头望见的穹顶。2023 与 2024 年的明星权重接连断电，只剩版本号留在退役公告里；而以 Gemini 2.5 Pro 为代表的新世代模型已经能一气呵成地画出带透视的骑车鹈鹕与可玩街机公路。我们趁它们仍在发光时按下封存键——因为所有今天的旗舰，终将成为明天的馆藏。",
+      "en": "This is not an epilogue, only the sky overhead as the museum opens its doors. The stars of 2023 and 2024 have mostly gone dark behind deprecation notices, while a newer generation led by Gemini 2.5 Pro renders perspective-aware pelicans and playable arcade highways in a single pass. We seal their work while the endpoints still answer, knowing today's flagship is tomorrow's exhibit."
+    },
+    "definingShift": {
+      "zh": "多模态、长记忆与深度推理合流，与此同时第一批黄金世代正式入藏。",
+      "en": "Multimodality, deep context, and reasoning converge just as the first golden generation enters the archive."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "gemini-3-5-flash-lite--pelican-svg",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:16.489Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "车篮插小花的明快卡通鹈鹕（73 元素轻量优等生）",
+        "en": "Cheerful Pelican with Cap & Flower Basket (73-Element Lite Standout)"
+      },
+      "curatorNote": {
+        "zh": "虽是主打极速与低成本的 Flash-Lite，在 2,256 字思考加持下仅用 12 秒便交出 73 元素（7.3 KB）的完整彩色插画：齿盘链条闭合、双蹼脚分踩踏板、翅膀带羽毛分层扶住车把，还俏皮地给鹈鹕戴上棒球帽并在车头篮子里插了一朵小花，细节丰富度远超 30B 级 Gemma 4。",
+        "en": "Despite its speed-first Lite tier, 2,256 characters of thought yield a lively 73-element (7.3 KB) illustration in 12 seconds: closed chainring and chain, both webbed feet pedaling, feathered wing on the bars, a cheerful cap, and a handlebar basket with a tiny flower—richer than either 30B-class Gemma 4."
+      },
+      "excerpt": {
+        "zh": "12 秒产出 73 元素彩绘鹈鹕：带链条齿盘、双脚踩踏、棒球帽与车篮小花。",
+        "en": "73-element colorful pelican in 12s with chainring, dual pedaling feet, cap, and flower basket."
+      },
+      "thinkingExcerpt": "**My Pelican and Bicycle SVG Design**\n\nOkay, so I'm envisioning this pelican, this absurdly charming pelican, on a bicycle. The whole thing needs to be clean, vector art, and SVG only. This is going to be fun.\n\nThe core concept is this: a pelican, with its large bill and signature pouch, riding a bicycle.  The image is simple, but the challenge is making it *work* and look *right*. My approach is to ensure a balanced composition and a visually coherent narrative.\n\nI'm thinking a *viewBox* of `0 0 800 600` for the initial canvas size, which should give me enough room to work with. The background needs to be cheerful but unobtrusive – likely a soft, light blue sky gradient, maybe with some subtle ground detail or a simplified sun. This will provide context without stealing the show.\n\nNow, the elements themselves. The bicycle frame will be red or bright blue, something that pops against the sky. I'll need to define the wheels as circles with spokes, the frame itself with a triangle or diamond shape, handlebars, a seat and pedals. The pelican: classic white and grey body, that trademark yellow/orange bill and pouch, and those dark wingtips.\n\nStructurally, I'll start with the background, then create a `<defs>` section to house reusable elements like the sky gradient.  Next, I'll lay out the basic shapes: an oval for the pelican's body, a smaller oval for its head, and that huge, curved bill with the pouch. I'll also add a circle for the eye.  I'll build the bicycle frame with lines and then add the wheels, which can be easily done with the `<circle>` tag. The pelican's legs will be jointed lines connected to the pedals, and I'll extend the wings, so they grip the handlebars.\n\nNow, here's where it gets interesting and where I'll be able to show some attention to detail: ensuring the pelican *looks* like it's actually balancing on the bicycle. This will mean careful placement and maybe subtle adjustments to the perspective. The pouch needs to be prominent, a key identifier of this character. I'm going to have it smiling; a happy squawk seems a bit much. I'll add some grip marks to the handlebars and perhaps some subtle motion lines to add to the feeling of movement. And, maybe a tiny cap for the pelican, for maximum whimsy.",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- Background Gradient -->\n    <linearGradient id=\"sky\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#E0F7FA\"/>\n      <stop offset=\"100%\" stop-color=\"#80DEEA\"/>\n    </linearGradient>\n\n    <!-- Pelican Body Gradient -->\n    <linearGradient id=\"feather\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\"/>\n      <stop offset=\"100%\" stop-color=\"#ECEFF1\"/>\n    </linearGradient>\n\n    <!-- Beak Gradient -->\n    <linearGradient id=\"beak\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#FFB300\"/>\n      <stop offset=\"100%\" stop-color=\"#FF8F00\"/>\n    </linearGradient>\n\n    <!-- Pouch Gradient -->\n    <linearGradient id=\"pouch\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#FFCC80\"/>\n      <stop offset=\"100%\" stop-color=\"#FF7043\"/>\n    </linearGradient>\n\n    <!-- Wheel Rim Gradient -->\n    <linearGradient id=\"metal\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#B0BEC5\"/>\n      <stop offset=\"50%\" stop-color=\"#FFFFFF\"/>\n      <stop offset=\"100%\" stop-color=\"#78909C\"/>\n    </linearGradient>\n\n    <!-- Drop Shadow -->\n    <filter id=\"shadow\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"10\" stdDeviation=\"5\" flood-color=\"#000000\" flood-opacity=\"0.15\"/>\n    </filter>\n  </defs>\n\n  <!-- Sky Background -->\n  <rect width=\"800\" height=\"600\" fill=\"url(#sky)\"/>\n\n  <!-- Sun -->\n  <circle cx=\"650\" cy=\"150\" r=\"70\" fill=\"#FFFDE7\" opacity=\"0.8\"/>\n\n  <!-- Ground -->\n  <path d=\"M 0 500 Q 200 480 400 500 T 800 490 L 800 600 L 0 600 Z\" fill=\"#AED581\"/>\n  <path d=\"M 0 520 Q 300 500 800 530 L 800 600 L 0 600 Z\" fill=\"#8BC34A\" opacity=\"0.5\"/>\n\n  <!-- MOTION LINES -->\n  <g stroke=\"#FFFFFF\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"0.6\">\n    <line x1=\"80\" y1=\"420\" x2=\"130\" y2=\"420\" />\n    <line x1=\"50\" y1=\"450\" x2=\"100\" y2=\"450\" />\n    <line x1=\"90\" y1=\"480\" x2=\"120\" y2=\"480\" />\n  </g>\n\n  <!-- BICYCLE -->\n  <g id=\"bicycle\" filter=\"url(#shadow)\">\n    <!-- Back Wheel -->\n    <circle cx=\"230\" cy=\"450\" r=\"90\" fill=\"none\" stroke=\"url(#metal)\" stroke-width=\"12\"/>\n    <circle cx=\"230\" cy=\"450\" r=\"84\" fill=\"none\" stroke=\"#37474F\" stroke-width=\"4\"/>\n    <!-- Spokes Back -->\n    <path d=\"M 230 360 L 230 540 M 140 450 L 320 450 M 166 386 L 294 514 M 166 514 L 294 386\" stroke=\"#CFD8DC\" stroke-width=\"2\"/>\n    <circle cx=\"230\" cy=\"450\" r=\"10\" stroke=\"#37474F\" stroke-width=\"4\" fill=\"#ECEFF1\"/>\n\n    <!-- Front Wheel -->\n    <circle cx=\"570\" cy=\"450\" r=\"90\" fill=\"none\" stroke=\"url(#metal)\" stroke-width=\"12\"/>\n    <circle cx=\"570\" cy=\"450\" r=\"84\" fill=\"none\" stroke=\"#37474F\" stroke-width=\"4\"/>\n    <!-- Spokes Front -->\n    <path d=\"M 570 360 L 570 540 M 480 450 L 660 450 M 506 386 L 634 514 M 506 514 L 634 386\" stroke=\"#CFD8DC\" stroke-width=\"2\"/>\n    <circle cx=\"570\" cy=\"450\" r=\"10\" stroke=\"#37474F\" stroke-width=\"4\" fill=\"#ECEFF1\"/>\n\n    <!-- Chainring & Chain -->\n    <circle cx=\"380\" cy=\"470\" r=\"25\" fill=\"none\" stroke=\"#37474F\" stroke-width=\"6\"/>\n    <path d=\"M 230 460 L 380 445 M 230 440 L 380 495\" stroke=\"#37474F\" stroke-width=\"4\"/>\n\n    <!-- Frame -->\n    <!-- Chainstay & Seatstay -->\n    <path d=\"M 230 450 L 380 470 L 410 320 Z\" fill=\"none\" stroke=\"#E91E63\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n    <!-- Downtube & Top Tube -->\n    <path d=\"M 380 470 L 570 450 M 410 320 L 540 330\" fill=\"none\" stroke=\"#E91E63\" stroke-width=\"10\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n    <!-- Fork -->\n    <path d=\"M 540 330 L 570 450\" fill=\"none\" stroke=\"#E91E63\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n\n    <!-- Pedals -->\n    <circle cx=\"380\" cy=\"470\" r=\"8\" fill=\"#37474F\"/>\n    <path d=\"M 360 490 L 400 450\" stroke=\"#37474F\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n\n    <!-- Seat -->\n    <path d=\"M 385 315 Q 410 310 435 320 Q 420 305 385 315 Z\" fill=\"#37474F\"/>\n\n    <!-- Handlebars -->\n    <path d=\"M 540 330 L 530 270 Q 530 255 550 255 L 570 255\" fill=\"none\" stroke=\"#37474F\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- PELICAN -->\n  <g id=\"pelican\" filter=\"url(#shadow)\">\n    <!-- Back Leg (Pedaling) -->\n    <path d=\"M 360 400 Q 340 450 360 490\" fill=\"none\" stroke=\"#FFA726\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <!-- Webbed Foot Back -->\n    <path d=\"M 350 490 L 370 495 L 360 490 L 375 500\" fill=\"none\" stroke=\"#FFA726\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n\n    <!-- Body -->\n    <ellipse cx=\"390\" cy=\"360\" rx=\"75\" ry=\"95\" transform=\"rotate(-15 390 360)\" fill=\"url(#feather)\" stroke=\"#CFD8DC\" stroke-width=\"3\"/>\n\n    <!-- Wing (Holding Handlebars) -->\n    <path d=\"M 370 310 Q 450 260 535 255 Q 490 310 410 370 Z\" fill=\"url(#feather)\" stroke=\"#CFD8DC\" stroke-width=\"3\"/>\n    <!-- Wing Feathers Detail -->\n    <path d=\"M 480 270 Q 510 275 535 255\" fill=\"none\" stroke=\"#B0BEC5\" stroke-width=\"2\"/>\n    <path d=\"M 460 290 Q 490 295 510 280\" fill=\"none\" stroke=\"#B0BEC5\" stroke-width=\"2\"/>\n\n    <!-- Front Leg (Pedaling) -->\n    <path d=\"M 400 410 Q 410 450 400 450\" fill=\"none\" stroke=\"#FFA726\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <!-- Webbed Foot Front -->\n    <path d=\"M 390 450 L 415 455 M 400 450 L 420 445\" fill=\"none\" stroke=\"#FFA726\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n\n    <!-- Neck -->\n    <path d=\"M 380 280 Q 360 220 390 180 Q 410 160 430 180 Q 400 230 420 280 Z\" fill=\"url(#feather)\" stroke=\"#CFD8DC\" stroke-width=\"3\"/>\n\n    <!-- Head -->\n    <circle cx=\"415\" cy=\"165\" r=\"35\" fill=\"url(#feather)\" stroke=\"#CFD8DC\" stroke-width=\"3\"/>\n\n    <!-- Eye -->\n    <circle cx=\"425\" cy=\"155\" r=\"6\" fill=\"#263238\"/>\n    <circle cx=\"427\" cy=\"153\" r=\"2\" fill=\"#FFFFFF\"/>\n    <!-- Eyebrow (Happy curve) -->\n    <path d=\"M 415 145 Q 425 140 435 148\" fill=\"none\" stroke=\"#37474F\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n\n    <!-- Cute Cheerful Cap/Hat -->\n    <path d=\"M 390 145 Q 415 120 445 140 Z\" fill=\"#E91E63\"/>\n    <circle cx=\"448\" cy=\"138\" r=\"6\" fill=\"#FFEB3B\"/>\n\n    <!-- Beak Upper -->\n    <path d=\"M 395 160 Q 280 170 230 190 Q 280 195 400 180 Z\" fill=\"url(#beak)\" stroke=\"#E65100\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n    <!-- Beak Tip Hook -->\n    <path d=\"M 230 190 Q 225 195 230 200 Q 238 198 235 192\" fill=\"#FF6F00\"/>\n\n    <!-- Throat Pouch (Big & Happy) -->\n    <path d=\"M 395 180 Q 340 250 260 205 Q 310 185 400 180 Z\" fill=\"url(#pouch)\" stroke=\"#E65100\" stroke-width=\"2\"/>\n\n    <!-- Lower Beak -->\n    <path d=\"M 395 180 Q 310 205 230 190\" fill=\"none\" stroke=\"url(#beak)\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n\n    <!-- Tail feathers -->\n    <path d=\"M 320 410 Q 290 430 280 410 Q 295 390 320 395 Z\" fill=\"url(#feather)\" stroke=\"#CFD8DC\" stroke-width=\"2\"/>\n  </g>\n\n  <!-- Basket on Handlebars (Optional extra touch) -->\n  <g transform=\"translate(565, 275)\" filter=\"url(#shadow)\">\n    <path d=\"M 0 0 L 15 40 L 45 40 L 60 0 Z\" fill=\"#D7CCC8\" stroke=\"#8D6E63\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <path d=\"M 5 15 L 55 15 M 10 28 L 50 28\" stroke=\"#8D6E63\" stroke-width=\"2\"/>\n    <!-- Little Flower in Basket -->\n    <circle cx=\"30\" cy=\"-5\" r=\"8\" fill=\"#E91E63\"/>\n    <circle cx=\"30\" cy=\"-5\" r=\"3\" fill=\"#FFEB3B\"/>\n    <path d=\"M 30 3 L 30 10\" stroke=\"#8BC34A\" stroke-width=\"3\"/>\n  </g>\n</svg>",
+      "proof": {
+        "payloadSha256": "37d8e621fdaedc05448cec487312e0d296cf95bc24fbea2bf8264263982ce8e6",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 7306,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/37/d8/37d8e621fdaedc05448cec487312e0d296cf95bc24fbea2bf8264263982ce8e6",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "sI4Oa-WmO8bEn88P8PrV-Q8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 11991,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "7q+8tvLsOHt2mSRSVfsi1nQiwZkLYa6CcUrSUetbtJLSYzWeiy9NWX1tx0OpEdxFRLTISH5n5Ef8qLPTOI1mDA=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--clock-847",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:18.878Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "指针精准停在 8:47，表盘却悄悄长出 50 格「十进制刻度」",
+        "en": "Exact 8:47 Hands on an Accidental 50-Tick 'Decimal' Dial"
+      },
+      "curatorNote": {
+        "zh": "一块极富诊断价值的轻量模型标本：它的 1–12 数字布局匀称、红秒针点缀得体，时针 263.5° 与分针 282° 更是分毫不差；但逐行核对 53 组 rotate 变换便会发现，它在手写刻度环时将粗刻度步长误写成 36°（每圈 10 个大格而非 12 个），整圈漏掉 10 根分钟线变成 50 格表盘，暴露了轻量模型在长重复序列里的隐性计数漂移。",
+        "en": "A wonderfully revealing Lite-tier specimen: numerals 1–12 sit cleanly, the red second hand adds polish, and the hands hit exact 263.5° and 282°—yet inspecting its 53 rotation transforms reveals bold ticks spaced every 36° (10 hours per circle instead of 12) and only 50 total ticks, catching silent loop drift inside repetitive SVG markup."
+      },
+      "excerpt": {
+        "zh": "时针 263.5° 与分针 282° 精确无误，但外圈粗刻度误按 36° 排布成 50 格十进制表盘。",
+        "en": "Spot-on 263.5° and 282° hands, paired with a quirky 36°-stepped 50-tick decimal dial ring."
+      },
+      "thinkingExcerpt": "**Clock Design: An SVG-Based Approach**\n\nOkay, so I'm thinking about rendering an analog wall clock as an SVG. The target time is 8:47. Let's break this down meticulously for the SVG code.\n\nFirst, the time: 8:47. The minute hand is at 47 minutes. That angle is easily calculated: $47 \\times 6^\\circ = 282^\\circ$. Looking at the clock face, it's just past the 9 mark. For the hour hand, it's 8 hours plus a proportion of an hour. The hour hand angle is $(8 \\times 30^\\circ) + ((47/60) \\times 30^\\circ) = 240^\\circ + 23.5^\\circ = 263.5^\\circ$.\n\nThe SVG should be clean and standalone. I'm aiming for a modern aesthetic, likely with shadows and gradients in the `<defs>` section for a nicer visual appeal.\n\nThe clock face itself will be a light gray or white circle, with a subtle dark border and a drop shadow for some depth. For hour markers, let's keep it clean with both minute ticks and more prominent hour ticks. I think I'll go with the clear numbers alongside the clean ticks for added clarity.\n\nFor the hands, the hour hand will be shorter and thicker, pointing to $263.5^\\circ$. The minute hand will be longer and thinner, pointing to $282^\\circ$. I'll omit the second hand to keep the focus on the hour and minute, giving it a classic \"stopped at 8:47\" aesthetic.\n\nThe center of the clock will be (200, 200). The radius of the background will be 220, the face will be 200, and the radius of the clock will be 160. For the minute hand, I can use the `transform=\"rotate(angle cx cy)\"` attribute, which is the easier way to handle rotations in SVG. The minute angle is $47 \\times 6 = 282^\\circ$.\n\nThe hour angle requires a simple calculation as well. I'll use a `viewBox` of 500x500 to provide a good area for the design. I can loop the ticks using SVG or just hardcode them, rotating as needed. Using `<g transform=\"rotate(X 250 250)\">` should be perfect.\n\nThe result should be valid SVG, clean, modern, and exactly representing 8:47.",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 500\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- Drop shadow for the clock body -->\n    <filter id=\"shadow\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"8\" stdDeviation=\"12\" flood-color=\"#000000\" flood-opacity=\"0.15\"/>\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"4\" flood-color=\"#000000\" flood-opacity=\"0.1\"/>\n    </filter>\n\n    <!-- Drop shadow for hands -->\n    <filter id=\"hand-shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"2\" dy=\"4\" stdDeviation=\"3\" flood-color=\"#000000\" flood-opacity=\"0.2\"/>\n    </filter>\n\n    <!-- Gradient for the bezel -->\n    <linearGradient id=\"bezel-grad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#e1e4e8\"/>\n    </linearGradient>\n\n    <!-- Gradient for the clock face -->\n    <radialGradient id=\"face-grad\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"90%\" stop-color=\"#fcfcfd\"/>\n      <stop offset=\"100%\" stop-color=\"#f0f2f5\"/>\n    </radialGradient>\n  </defs>\n\n  <!-- Clock Outer Shadow & Bezel -->\n  <circle cx=\"250\" cy=\"250\" r=\"215\" fill=\"url(#bezel-grad)\" filter=\"url(#shadow)\"/>\n  <circle cx=\"250\" cy=\"250\" r=\"203\" fill=\"#ffffff\" stroke=\"#d1d5db\" stroke-width=\"1\"/>\n\n  <!-- Clock Face Background -->\n  <circle cx=\"250\" cy=\"250\" r=\"200\" fill=\"url(#face-grad)\"/>\n\n  <!-- Minute/Second Ticks (Generated around the dial) -->\n  <g id=\"minute-ticks\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n    <!-- We use multiple rotated lines for precision and cleanliness -->\n    <g transform=\"rotate(0 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(6 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(12 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(18 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(24 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(36 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(42 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(48 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(54 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(60 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(72 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(78 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(84 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(90 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(96 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(108 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(114 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(120 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(126 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(132 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(144 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(150 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(156 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(162 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(168 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(180 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(186 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(192 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(198 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(204 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(216 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(222 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(228 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(234 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(240 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(252 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(258 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(264 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(270 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(276 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(288 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(294 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(300 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(306 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(312 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(324 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(330 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(336 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(342 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(348 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n  </g>\n\n  <!-- Numerals -->\n  <g font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\" \n     font-size=\"28\" \n     font-weight=\"600\" \n     fill=\"#1e293b\" \n     text-anchor=\"middle\" \n     dominant-baseline=\"central\">\n    <text x=\"250\" y=\"88\">12</text>\n    <text x=\"350\" y=\"115\">1</text>\n    <text x=\"415\" y=\"180\">2</text>\n    <text x=\"442\" y=\"250\">3</text>\n    <text x=\"415\" y=\"320\">4</text>\n    <text x=\"350\" y=\"385\">5</text>\n    <text x=\"250\" y=\"412\">6</text>\n    <text x=\"150\" y=\"385\">7</text>\n    <text x=\"85\" y=\"320\">8</text>\n    <text x=\"58\" y=\"250\">9</text>\n    <text x=\"85\" y=\"180\">10</text>\n    <text x=\"150\" y=\"115\">11</text>\n  </g>\n\n  <!-- Clock Hands Group with Shadow -->\n  <g filter=\"url(#hand-shadow)\">\n    \n    <!-- Hour Hand: 8:47 -> (8 * 30) + (47/60 * 30) = 240 + 23.5 = 263.5° -->\n    <g transform=\"rotate(263.5 250 250)\">\n      <path d=\"M 245 250 L 247 135 L 253 135 L 255 250 Z\" fill=\"#1e293b\"/>\n      <path d=\"M 250 115 L 246 135 L 254 135 Z\" fill=\"#1e293b\"/>\n    </g>\n\n    <!-- Minute Hand: 47 mins -> 47 * 6 = 282° -->\n    <g transform=\"rotate(282 250 250)\">\n      <path d=\"M 246 250 L 248 85 L 252 85 L 254 250 Z\" fill=\"#1e293b\"/>\n      <path d=\"M 250 65 L 245 85 L 255 85 Z\" fill=\"#1e293b\"/>\n    </g>\n\n    <!-- Second Hand (Pointing at 15 seconds / 90° for aesthetic balance) -->\n    <g transform=\"rotate(90 250 250)\">\n      <line x1=\"250\" y1=\"280\" x2=\"250\" y2=\"70\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n      <circle cx=\"250\" cy=\"95\" r=\"4\" fill=\"#ef4444\"/>\n      <!-- Counterweight -->\n      <line x1=\"250\" y1=\"250\" x2=\"250\" y2=\"220\" stroke=\"#ef4444\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- Center Pivot Cap -->\n    <circle cx=\"250\" cy=\"250\" r=\"7\" fill=\"#1e293b\"/>\n    <circle cx=\"250\" cy=\"250\" r=\"3\" fill=\"#ffffff\"/>\n  </g>\n</svg>",
+      "proof": {
+        "payloadSha256": "43562b2d01be107cb506697bc5836ebc9ee68b4f1cd511c7d8a1a1d2f5902684",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 7792,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/43/56/43562b2d01be107cb506697bc5836ebc9ee68b4f1cd511c7d8a1a1d2f5902684",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "so4Oa5iuK-S40PEP9uLd-Ak",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 12679,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "dweiUocYTz639cZYTXD7bHV5Dpb7MvFCXxbrx93/KBU7sW6PdTaYKQhfa93ykwEGxzNpmdrKin6cvBbJP9DMAA=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--spinning-hexagon",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:21.240Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "4.7 秒极速交付的旋转壁冲量反弹沙盒",
+        "en": "4.7-Second Rotating Hexagon Sandbox with Impulse & Tangential Kick"
+      },
+      "curatorNote": {
+        "zh": "四座模型中响应最快的一份物理沙盒（仅 4.7 秒、5.6 KB），却丝毫没有在力学上偷懒：显式计算旋转壁碰撞点线速度 v_wall = ω × r，用冲量公式结算弹性反弹，再按切向分量叠加壁面摩擦动量传递，配有多子步防穿墙循环，性价比惊人。",
+        "en": "The fastest physics build in the quartet (4.7 seconds, 5.6 KB) without cutting mathematical corners: computes v_wall = ω × r at the impact point, resolves normal bounce via impulse, transfers tangential wall friction, and substeps to keep the ball contained."
+      },
+      "excerpt": {
+        "zh": "4.7 秒完成含 ω×r 旋转壁冲量与切向摩擦传递的多子步弹球沙盒。",
+        "en": "Delivered in 4.7s with ω×r wall velocity, impulse bounce, tangential friction transfer, and substepping."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bouncing Ball in Rotating Hexagon</title>\n    <style>\n        body {\n            margin: 0;\n            padding: 0;\n            background-color: #1a1a1a;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n            overflow: hidden;\n            color: white;\n            font-family: sans-serif;\n        }\n        canvas {\n            box-shadow: 0 0 20px rgba(0,0,0,0.8);\n            background-color: #111;\n        }\n    </style>\n</head>\n<body>\n\n<canvas id=\"canvas\" width=\"600\" height=\"600\"></canvas>\n\n<script>\nconst canvas = document.getElementById('canvas');\nconst ctx = canvas.getContext('2d');\n\n// Physics & Geometry Parameters\nconst center = { x: canvas.width / 2, y: canvas.height / 2 };\nconst hexRadius = 200;\nlet hexAngle = 0;\nconst rotationSpeed = 0.008; // Speed of hexagon rotation\n\nconst gravity = 0.3;\nconst bounce = 0.8;      // Restitution (energy kept after bounce)\nconst friction = 0.99;   // Air resistance / surface friction\nconst wallFriction = 0.9; // Friction against the wall movement\n\nlet ball = {\n    x: center.x,\n    y: center.y - 100,\n    vx: 4,\n    vy: 0,\n    radius: 12,\n    color: '#ff3366'\n};\n\n// Helper: Get the 6 vertices of the rotating hexagon\nfunction getHexVertices(angle) {\n    let vertices = [];\n    for (let i = 0; i < 6; i++) {\n        let a = angle + (i * Math.PI / 3);\n        vertices.push({\n            x: center.x + hexRadius * Math.cos(a),\n            y: center.y + hexRadius * Math.sin(a)\n        });\n    }\n    return vertices;\n}\n\n// Update physics\nfunction update() {\n    // Apply gravity and friction\n    ball.vy += gravity;\n    ball.vx *= friction;\n    ball.vy *= friction;\n\n    // Move ball\n    ball.x += ball.vx;\n    ball.y += ball.vy;\n\n    // Rotate hexagon\n    hexAngle += rotationSpeed;\n\n    // Collision detection with hexagon walls\n    let vertices = getHexVertices(hexAngle);\n\n    for (let i = 0; i < 6; i++) {\n        let p1 = vertices[i];\n        let p2 = vertices[(i + 1) % 6]; // Next vertex\n\n        // Vector of the wall\n        let wx = p2.x - p1.x;\n        let wy = p2.y - p1.y;\n        let wallLength = Math.hypot(wx, wy);\n        let ndx = wx / wallLength;\n        let ndy = wy / wallLength;\n\n        // Normal vector pointing inward\n        let nx = -ndy;\n        let ny = ndx;\n\n        // Vector from p1 to ball\n        let bx = ball.x - p1.x;\n        let by = ball.y - p1.y;\n\n        // Project ball onto wall to find closest point\n        let dot = bx * ndx + by * ndy;\n        let clampedDot = Math.max(0, Math.min(wallLength, dot));\n        \n        // Closest point on segment\n        let cx = p1.x + ndx * clampedDot;\n        let cy = p1.y + ndy * clampedDot;\n\n        // Distance from ball to closest point\n        let distVecX = ball.x - cx;\n        let distVecY = ball.y - cy;\n        let dist = Math.hypot(distVecX, distVecY);\n\n        // Check for collision (if distance is less than radius, and ball is outside/crossing inward normal)\n        if (dist < ball.radius) {\n            // Ensure normal points towards the center of the hexagon\n            let toCenterX = center.x - cx;\n            let toCenterY = center.y - cy;\n            if (nx * toCenterX + ny * toCenterY < 0) {\n                nx = -nx;\n                ny = -ny;\n            }\n\n            // Push ball out of the wall\n            ball.x = cx + nx * ball.radius;\n            ball.y = cy + ny * ball.radius;\n\n            // Calculate wall velocity at the collision point due to rotation\n            // V = w × r -> vx_wall = -angularSpeed * (y - centerY)\n            let rx = cx - center.x;\n            let ry = cy - center.y;\n            let wallVx = -rotationSpeed * ry;\n            let wallVy = rotationSpeed * rx;\n\n            // Relative velocity\n            let rvx = ball.vx - wallVx;\n            let rvy = ball.vy - wallVy;\n\n            // Dot product of relative velocity and normal\n            let velAlongNormal = rvx * nx + rvy * ny;\n\n            // Do not resolve if velocities are separating\n            if (velAlongNormal < 0) {\n                // Bounce formula with restitution\n                let impulse = -(1 + bounce) * velAlongNormal;\n                \n                ball.vx += nx * impulse;\n                ball.vy += ny * impulse;\n\n                // Add some tangential wall friction/transfer of momentum\n                let tx = -ny;\n                let ty = nx;\n                let velAlongTangent = rvx * tx + rvy * ty;\n                ball.vx -= tx * velAlongTangent * (1 - wallFriction);\n                ball.vy -= ty * velAlongTangent * (1 - wallFriction);\n            }\n        }\n    }\n}\n\n// Render graphics\nfunction draw() {\n    // Clear screen\n    ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n    // Draw Hexagon\n    let vertices = getHexVertices(hexAngle);\n    ctx.beginPath();\n    ctx.moveTo(vertices[0].x, vertices[0].y);\n    for (let i = 1; i < 6; i++) {\n        ctx.lineTo(vertices[i].x, vertices[i].y);\n    }\n    ctx.closePath();\n    ctx.strokeStyle = '#00ffcc';\n    ctx.lineWidth = 5;\n    ctx.shadowBlur = 15;\n    ctx.shadowColor = '#00ffcc';\n    ctx.stroke();\n    ctx.shadowBlur = 0; // Reset shadow for ball\n\n    // Draw Ball\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n    ctx.fillStyle = ball.color;\n    ctx.fill();\n    ctx.closePath();\n}\n\n// Main Game Loop\nfunction loop() {\n    update();\n    draw();\n    requestAnimationFrame(loop);\n}\n\nloop();\n</script>\n\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "20bc2cea167885dde5447841a0060b9c94ed61d0bb22def01bd4abea5244d5c5",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 5642,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/20/bc/20bc2cea167885dde5447841a0060b9c94ed61d0bb22def01bd4abea5244d5c5",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "vY4Oa-eGA_26n88Pl4Dl0A0",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4745,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "qT7F2G/TWpRfbavNr9f6t8qyQ6yxjZq/SJhey/6ZLNbZzp633TcHO7o/6kouL27BH+yPhIEoGykdCINgMzt/CQ=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--retro-racer",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:34.982Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "《CYBER HIGHWAY 198X》：投币开局与 Web Audio 引擎轰鸣",
+        "en": "CYBER HIGHWAY 198X: Insert-Coin Screen & Web Audio Engine Roar"
+      },
+      "curatorNote": {
+        "zh": "仅 16 秒便生成 15.0 KB 赛博霓虹街机赛车：包含经典「INSERT COIN」投币标题界面、伪 3D 弯道透视、多车流碰撞检测、Game Over 结算与 Web Audio 实时合成引擎声，在交互完整度上几乎追平 3.8 Flash，大幅领先两座 Gemma 4 开源无声版。",
+        "en": "15.0 KB of synthwave arcade polish generated in 16 seconds: an 'INSERT COIN' attract screen, pseudo-3D curving highway, traffic collision, Game Over restart, and live Web Audio engine synthesis—nearly matching 3.8 Flash while outpacing the silent Gemma 4 builds."
+      },
+      "excerpt": {
+        "zh": "15 KB 霓虹街机赛车，含 INSERT COIN 开屏、伪 3D 弯道与 Web Audio 合成引擎声。",
+        "en": "15 KB neon racer featuring an INSERT COIN screen, pseudo-3D curves, and Web Audio engine sound."
+      },
+      "thinkingExcerpt": "**My Retro Arcade Racing Game Brainstorm**\n\nOkay, so I'm envisioning a classic, single-file, 1980s-style arcade racer – think *OutRun* in terms of visual style: a pseudo-3D, scaling road, simple score display, the whole package, and I want to build it using pure HTML, CSS, and JavaScript. No external assets, pure canvas drawing. Let's see how I can do this...\n\nFirst, I need to break down the core elements of those retro pseudo-3D racers. Road rendering is key; flat road segments with curvature and elevation drawn with trapezoids, applying a painter's algorithm to render them from back to front. Player controls will be basic: Left/Right to steer, Up/Down to control speed. Arrow Keys or A/D will be intuitive. A straightforward scoring/HUD is essential: Score, Speed, Distance, and a High Score display. Then, of course, I need obstacles – other cars on the road that the player has to dodge. And the visuals... that's the fun part – a true retro aesthetic: a dark background, maybe a starry night, or a moving horizon, neon grid lines, and bright, pixelated sprite colors are a must.\n\nTechnically, I'm thinking HTML5's `<canvas>` element is the canvas, obviously. I'll need a solid game loop using `requestAnimationFrame` for smooth animation. The road data structure will be an array of segments, each with an `index`, `p1` and `p2` world coordinates, and a `curve` value. I'll have a player position represented by `x`, `z`, and `speed`. I'll project sprites for cars and scenery from a 3D world space down to a 2D screen space.\n\nNow, let's draft some code. For HTML/CSS, I'll center the canvas and add some arcade cabinet styling – a dark background and some glowing text, something that looks the part. In JavaScript, I'll need to set up the canvas context and implement input listeners for the controls. The pseudo-3D math will be straightforward perspective projection, which should be simple enough: `scale = cameraDepth / (segment.p1.z - cameraZ)`. I'll also need to manage different game states: Start screen, Playing, and Game Over. I think I've got a decent plan here.",
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>CYBER HIGHWAY 198X</title>\n    <style>\n        body {\n            background-color: #111;\n            color: #fff;\n            font-family: 'Courier New', Courier, monospace;\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            justify-content: center;\n            height: 100vh;\n            margin: 0;\n            overflow: hidden;\n        }\n        #game-container {\n            position: relative;\n            box-shadow: 0 0 30px #ff00ff, 0 0 60px #00ffff;\n            border: 4px solid #fff;\n        }\n        canvas {\n            display: block;\n            background: #000;\n        }\n        #ui {\n            position: absolute;\n            top: 10px;\n            left: 10px;\n            right: 10px;\n            display: flex;\n            justify-content: space-between;\n            font-size: 20px;\n            font-weight: bold;\n            text-shadow: 2px 2px #ff00ff;\n            pointer-events: none;\n        }\n        #screen-overlay {\n            position: absolute;\n            top: 0;\n            left: 0;\n            width: 100%;\n            height: 100%;\n            background: rgba(0,0,0,0.8);\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            justify-content: center;\n            text-align: center;\n        }\n        h1 {\n            color: #00ffff;\n            font-size: 48px;\n            margin: 0 0 10px 0;\n            text-shadow: 4px 4px #ff00ff;\n            letter-spacing: 2px;\n        }\n        p {\n            color: #ffcc00;\n            font-size: 18px;\n            margin: 10px 0;\n        }\n        .btn {\n            background: #ff00ff;\n            color: white;\n            border: 2px solid #00ffff;\n            padding: 10px 20px;\n            font-size: 20px;\n            font-family: 'Courier New', Courier, monospace;\n            cursor: pointer;\n            margin-top: 20px;\n            text-shadow: 2px 2px #000;\n            box-shadow: 4px 4px #00ffff;\n        }\n        .btn:hover {\n            background: #00ffff;\n            color: #000;\n            box-shadow: 4px 4px #ff00ff;\n        }\n    </style>\n</head>\n<body>\n\n    <div id=\"game-container\">\n        <canvas id=\"gameCanvas\" width=\"800\" height=\"600\"></canvas>\n        <div id=\"ui\">\n            <div>SCORE: <span id=\"scoreVal\">000000</span></div>\n            <div>SPEED: <span id=\"speedVal\">0</span> MPH</div>\n            <div>DIST: <span id=\"distVal\">0</span> MI</div>\n        </div>\n        <div id=\"screen-overlay\">\n            <h1>CYBER HIGHWAY<br>198X</h1>\n            <p>STEER: ARROW KEYS / A & D</p>\n            <p>ACCELERATE: UP / W | BRAKE: DOWN / S</p>\n            <button class=\"btn\" onclick=\"startGame()\">INSERT COIN</button>\n        </div>\n    </div>\n\n<script>\nconst canvas = document.getElementById('gameCanvas');\nconst ctx = canvas.getContext('2d');\n\n// UI Elements\nconst scoreEl = document.getElementById('scoreVal');\nconst speedEl = document.getElementById('speedVal');\nconst distEl = document.getElementById('distVal');\nconst overlay = document.getElementById('screen-overlay');\n\n// Game Settings & Constants\nconst WIDTH = 800;\nconst HEIGHT = 600;\nconst ROAD_WIDTH = 2000;\nconst SEGMENT_LENGTH = 200;\nconst DRAW_DISTANCE = 300;\nconst FIELD_OF_VIEW = 100;\nconst CAMERA_HEIGHT = 1000;\n\n// Game State\nlet gameState = 'START'; // START, PLAYING, GAMEOVER\nlet score = 0;\nlet distance = 0;\nlet position = 0;\nlet speed = 0;\nlet maxSpeed = 12000;\nlet playerX = 0; // -1 to 1 (left to right)\nlet playerRoadOffset = 0;\nlet centrifugal = 0;\nlet pitch = 0;\n\nlet keys = { left: false, right: false, up: false, down: false };\nlet segments = [];\nlet cars = [];\n\n// Audio Context (Synth)\nlet audioCtx = null;\n\nfunction initAudio() {\n    if (!audioCtx) {\n        audioCtx = new (window.AudioContext || window.webkitAudioContext)();\n    }\n}\n\nfunction playEngineSound(spd) {\n    if (!audioCtx || gameState !== 'PLAYING') return;\n    // Simple engine hum\n    try {\n        let osc = audioCtx.createOscillator();\n        let gain = audioCtx.createGain();\n        osc.type = 'sawtooth';\n        osc.frequency.setValueAtTime(40 + (spd / maxSpeed) * 150, audioCtx.currentTime);\n        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);\n        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);\n        osc.connect(gain);\n        gain.connect(audioCtx.destination);\n        osc.start();\n        osc.stop(audioCtx.currentTime + 0.1);\n    } catch(e){}\n}\n\n// Input Handling\nwindow.addEventListener('keydown', e => handleKey(e, true));\nwindow.addEventListener('keyup', e => handleKey(e, false));\n\nfunction handleKey(e, isDown) {\n    switch(e.key) {\n        case 'ArrowLeft':\n        case 'a':\n        case 'A':\n            keys.left = isDown; break;\n        case 'ArrowRight':\n        case 'd':\n        case 'D':\n            keys.right = isDown; break;\n        case 'ArrowUp':\n        case 'w':\n        case 'W':\n            keys.up = isDown; break;\n        case 'ArrowDown':\n        case 's':\n        case 'S':\n            keys.down = isDown; break;\n    }\n}\n\n// Track Generation\nfunction resetRoad() {\n    segments = [];\n    // Create straight and curved segments\n    let n = 0;\n    for (let i = 0; i < 500; i++) {\n        let curve = 0;\n        if (i > 50 && i < 150) curve = 2;\n        if (i > 200 && i < 300) curve = -3;\n        if (i > 350 && i < 450) curve = 4;\n        \n        segments.push({\n            index: i,\n            p1: { world: { x: 0, y: 0, z: i * SEGMENT_LENGTH }, camera: {}, screen: {} },\n            p2: { world: { x: 0, y: 0, z: (i + 1) * SEGMENT_LENGTH }, camera: {}, screen: {} },\n            curve: curve,\n            color: Math.floor(i / 3) % 2 === 0 ? { road: '#404040', grass: '#101010', rumble: '#ff0055' } : { road: '#353535', grass: '#202020', rumble: '#ffffff' }\n        });\n    }\n\n    cars = [];\n    for (let i = 10; i < segments.length; i += 20) {\n        cars.push({\n            offset: (Math.random() * 2 - 1) * 0.8,\n            z: i * SEGMENT_LENGTH,\n            speed: maxSpeed / 3 + Math.random() * (maxSpeed / 3),\n            color: ['#ff0000', '#00ffcc', '#ffff00'][Math.floor(Math.random() * 3)]\n        });\n    }\n}\n\nfunction startGame() {\n    initAudio();\n    resetRoad();\n    score = 0;\n    distance = 0;\n    position = 0;\n    speed = 0;\n    playerRoadOffset = 0;\n    gameState = 'PLAYING';\n    overlay.style.display = 'none';\n}\n\nfunction gameOver() {\n    gameState = 'GAMEOVER';\n    overlay.style.display = 'flex';\n    overlay.querySelector('h1').innerText = 'GAME OVER';\n    overlay.querySelector('.btn').innerText = 'PLAY AGAIN';\n}\n\n// Game Loop Updates\nfunction update(dt) {\n    if (gameState !== 'PLAYING') return;\n\n    // Speed handling\n    let accel = maxSpeed / 5;\n    let braking = maxSpeed / 2;\n    let decel = maxSpeed / 10;\n\n    if (keys.up) speed = Math.min(maxSpeed, speed + accel * dt);\n    else if (keys.down) speed = Math.max(0, speed - braking * dt);\n    else speed = Math.max(0, speed - decel * dt);\n\n    playEngineSound(speed);\n\n    // Steering\n    let steerSpeed = 2.5 * (speed / maxSpeed);\n    if (keys.left) {\n        playerRoadOffset -= steerSpeed * dt;\n        playerX = Math.max(-2, playerX - 2 * dt);\n    } else if (keys.right) {\n        playerRoadOffset += steerSpeed * dt;\n        playerX = Math.min(2, playerX + 2 * dt);\n    } else {\n        playerX *= 0.9;\n    }\n\n    // Move forward\n    let oldPosition = position;\n    position += speed * dt;\n    distance += (speed * dt) / 100000;\n    score += Math.floor(speed * dt / 100);\n\n    // Loop track\n    let trackLength = segments.length * SEGMENT_LENGTH;\n    if (position >= trackLength) position -= trackLength;\n\n    let currentSegmentIndex = Math.floor(position / SEGMENT_LENGTH) % segments.length;\n    let currentSegment = segments[currentSegmentIndex];\n\n    // Centrifugal force from curves\n    playerRoadOffset -= (speed / maxSpeed) * currentSegment.curve * dt * 0.5;\n    playerRoadOffset = Math.max(-1.5, Math.min(1.5, playerRoadOffset));\n\n    // Off-road slow down\n    if (Math.abs(playerRoadOffset) > 0.9) {\n        speed = Math.max(0, speed - (maxSpeed / 2) * dt);\n    }\n\n    // Update cars\n    for (let i = 0; i < cars.length; i++) {\n        let car = cars[i];\n        car.z += car.speed * dt;\n        if (car.z > trackLength) car.z -= trackLength;\n\n        // Collision detection\n        let carSegmentIndex = Math.floor(car.z / SEGMENT_LENGTH) % segments.length;\n        if (carSegmentIndex === currentSegmentIndex) {\n            if (Math.abs(playerRoadOffset - car.offset) < 0.3) {\n                // Crash!\n                speed = 2000;\n                score = Math.max(0, score - 1000);\n                car.z += 2000; // Push car away\n            }\n        }\n    }\n\n    // Update HUD\n    scoreEl.innerText = String(score).padStart(6, '0');\n    speedEl.innerText = Math.floor((speed / maxSpeed) * 160);\n    distEl.innerText = distance.toFixed(2);\n}\n\n// Rendering Engine (Pseudo-3D)\nfunction render() {\n    // Clear Screen (Sky & Sun)\n    ctx.fillStyle = '#050515';\n    ctx.fillRect(0, 0, WIDTH, HEIGHT);\n\n    // Retro Sun\n    ctx.fillStyle = '#ff00ff';\n    ctx.beginPath();\n    ctx.arc(WIDTH / 2, HEIGHT / 2 - 50, 60, 0, Math.PI * 2);\n    ctx.fill();\n\n    // Horizon Grid / Mountains (Simple aesthetic lines)\n    ctx.strokeStyle = '#330033';\n    ctx.lineWidth = 2;\n    ctx.beginPath();\n    ctx.moveTo(0, HEIGHT / 2);\n    ctx.lineTo(WIDTH, HEIGHT / 2);\n    ctx.stroke();\n\n    let baseSegment = segments[Math.floor(position / SEGMENT_LENGTH) % segments.length];\n    let basePercent = (position % SEGMENT_LENGTH) / SEGMENT_LENGTH;\n    let cameraY = CAMERA_HEIGHT + baseSegment.p1.world.y;\n\n    let x = 0;\n    let dx = -(baseSegment.curve * basePercent);\n\n    let maxy = HEIGHT;\n\n    // Render Road Segments (Painter's Algorithm: Back to Front)\n    let renderList = [];\n    for (let n = 0; n < DRAW_DISTANCE; n++) {\n        let segmentIndex = (Math.floor(position / SEGMENT_LENGTH) + n) % segments.length;\n        let segment = segments[segmentIndex];\n        \n        let looped = segmentIndex < Math.floor(position / SEGMENT_LENGTH);\n        let zVal = (n * SEGMENT_LENGTH) - (position % SEGMENT_LENGTH);\n        if (looped) zVal += segments.length * SEGMENT_LENGTH;\n\n        segment.p1.camera = { x: segment.p1.world.x - playerRoadOffset * ROAD_WIDTH, y: segment.p1.world.y - cameraY, z: zVal };\n        segment.p2.camera = { x: segment.p2.world.x - playerRoadOffset * ROAD_WIDTH, y: segment.p2.world.y - cameraY, z: zVal + SEGMENT_LENGTH };\n\n        // Project to Screen\n        let p1 = segment.p1.camera;\n        let p2 = segment.p2.camera;\n\n        segment.p1.screen = {\n            scale: FIELD_OF_VIEW / p1.z,\n            x: (WIDTH / 2) + (FIELD_OF_VIEW / p1.z * p1.x) * (WIDTH / 2),\n            y: (HEIGHT / 2) - (FIELD_OF_VIEW / p1.z * p1.y) * (HEIGHT / 2),\n            w: (FIELD_OF_VIEW / p1.z * ROAD_WIDTH) * (WIDTH / 2)\n        };\n\n        segment.p2.screen = {\n            scale: FIELD_OF_VIEW / p2.z,\n            x: (WIDTH / 2) + (FIELD_OF_VIEW / p2.z * p2.x) * (WIDTH / 2),\n            y: (HEIGHT / 2) - (FIELD_OF_VIEW / p2.z * p2.y) * (HEIGHT / 2),\n            w: (FIELD_OF_VIEW / p2.z * ROAD_WIDTH) * (WIDTH / 2)\n        };\n\n        // Clip against horizon\n        if (segment.p1.camera.z <= FIELD_OF_VIEW || segment.p2.screen.y >= maxy) continue;\n\n        renderList.push(segment);\n    }\n\n    // Draw from back to front\n    for (let i = renderList.length - 1; i >= 0; i--) {\n        let seg = renderList[i];\n        let p1 = seg.p1.screen;\n        let p2 = seg.p2.screen;\n\n        // Draw Grass\n        ctx.fillStyle = seg.color.grass;\n        ctx.fillRect(0, p2.y, WIDTH, p1.y - p2.y + 1);\n\n        // Draw Road Polygon\n        ctx.fillStyle = seg.color.road;\n        ctx.beginPath();\n        ctx.moveTo(p1.x - p1.w, p1.y);\n        ctx.lineTo(p1.x + p1.w, p1.y);\n        ctx.lineTo(p2.x + p2.w, p2.y);\n        ctx.lineTo(p2.x - p2.w, p2.y);\n        ctx.closePath();\n        ctx.fill();\n\n        // Draw Rumble Strips\n        let rumbleW1 = p1.w / 5;\n        let rumbleW2 = p2.w / 5;\n        ctx.fillStyle = seg.color.rumble;\n        ctx.beginPath();\n        ctx.moveTo(p1.x - p1.w - rumbleW1, p1.y);\n        ctx.lineTo(p1.x - p1.w, p1.y);\n        ctx.lineTo(p2.x - p2.w, p2.y);\n        ctx.lineTo(p2.x - p2.w - rumbleW2, p2.y);\n        ctx.closePath();\n        ctx.fill();\n\n        ctx.beginPath();\n        ctx.moveTo(p1.x + p1.w, p1.y);\n        ctx.lineTo(p1.x + p1.w + rumbleW1, p1.y);\n        ctx.lineTo(p2.x + p2.w + rumbleW2, p2.y);\n        ctx.lineTo(p2.x + p2.w, p2.y);\n        ctx.closePath();\n        ctx.fill();\n\n        maxy = p2.y;\n    }\n\n    // Render Cars\n    for (let i = 0; i < cars.length; i++) {\n        let car = cars[i];\n        let carSegmentIndex = Math.floor(car.z / SEGMENT_LENGTH) % segments.length;\n        \n        // Check if car is in the draw distance\n        let playerSegmentIndex = Math.floor(position / SEGMENT_LENGTH);\n        if (carSegmentIndex >= playerSegmentIndex && carSegmentIndex < playerSegmentIndex + DRAW_DISTANCE) {\n            let seg = segments[carSegmentIndex];\n            let zVal = car.z - position;\n            if (zVal < 0) zVal += segments.length * SEGMENT_LENGTH;\n\n            let scale = FIELD_OF_VIEW / zVal;\n            let carX = seg.p1.screen.x + scale * (car.offset - playerRoadOffset) * ROAD_WIDTH * (WIDTH / 2);\n            let carY = seg.p1.screen.y;\n            let carW = scale * ROAD_WIDTH * 0.2 * (WIDTH / 2);\n            let carH = scale * ROAD_WIDTH * 0.1 * (WIDTH / 2);\n\n            // Simple Retro Car Shape\n            ctx.fillStyle = car.color;\n            ctx.fillRect(carX - carW / 2, carY - carH, carW, carH);\n            ctx.fillStyle = '#00ffff'; // Windshield\n            ctx.fillRect(carX - carW / 4, carY - carH * 0.8, carW / 2, carH * 0.3);\n        }\n    }\n\n    // Render Player Car\n    let pWidth = 100;\n    let pHeight = 60;\n    let pX = WIDTH / 2 + (playerX * 150) - (pWidth / 2);\n    let pY = HEIGHT - pHeight - 20;\n\n    // Player Shadow/Glow\n    ctx.fillStyle = '#ff00ff';\n    ctx.fillRect(pX - 5, pY + pHeight, pWidth + 10, 10);\n\n    // Player Body (OutRun Style Testarossa Red)\n    ctx.fillStyle = '#ff0000';\n    ctx.fillRect(pX, pY + 20, pWidth, pHeight - 20);\n    ctx.fillStyle = '#cc0000';\n    ctx.fillRect(pX + 10, pY, pWidth - 20, 20); // Cockpit\n    ctx.fillStyle = '#ffff00'; // Headlights\n    ctx.fillRect(pX + 5, pY + pHeight - 10, 15, 5);\n    ctx.fillRect(pX + pWidth - 20, pY + pHeight - 10, 15, 5);\n}\n\n// Main Game Loop\nlet lastTime = 0;\nfunction gameLoop(timestamp) {\n    if (!lastTime) lastTime = timestamp;\n    let dt = (timestamp - lastTime) / 1000;\n    dt = Math.min(dt, 0.1); // Cap delta time\n    lastTime = timestamp;\n\n    update(dt);\n    render();\n\n    requestAnimationFrame(gameLoop);\n}\n\n// Start loop\nrequestAnimationFrame(gameLoop);\n\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "5f9d43382c0441ee3e08b0ea442eee5f0af54e8e274005581b3b5e22b0a2069e",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 15023,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/5f/9d/5f9d43382c0441ee3e08b0ea442eee5f0af54e8e274005581b3b5e22b0a2069e",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "v44Oa7ufGsm8n88PlPnnCA",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 16101,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "QHKx2gd7kADWoGtYtCTLpHcXhdefHP/BVCXMvZOmkAkyMq9STQDjFruF0p1B5UOtd+hh9nU8odqwiQF991YqDw=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--metro-sign-zh",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:26.245Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "5 秒出图的清爽不锈钢 7 号线灯箱与菱形当前站标",
+        "en": "Crisp 5-Second Stainless Line 7 Lightbox with Diamond Current Badge"
+      },
+      "curatorNote": {
+        "zh": "仅耗时 5 秒便交出 45 元素（5.2 KB）的 1200×400 清爽灯箱：不锈钢外框、7 号线翠绿圆标、已过站「云桥」轨道置灰与「春风里」双圈高亮清晰可辨，B 口信息用小三角指向提示牌挂在当前站下方，视觉层级完整紧凑，仅在细节密度上略逊于 3.8 Flash。",
+        "en": "Completed in 5 seconds (45 elements, 5.2 KB, 1200×400): stainless casing, circular Line 7 badge, grayed-out 'Yunqiao' past track, highlighted current 'Chunfengli' marker, and a clean Exit B pointer pill below the current stop."
+      },
+      "excerpt": {
+        "zh": "5 秒绘成 45 元素不锈钢灯箱，已过站置灰、当前站高亮与 B 口导视牌清晰利落。",
+        "en": "45-element stainless lightbox built in 5s with grayed past stop, highlighted Chunfengli, and Exit B callout."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 400\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- 背景渐变模拟灯箱发光效果 -->\n-    <linearGradient id=\"box-bg\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#f8f9fa\"/>\n      <stop offset=\"100%\" stop-color=\"#e9ecef\"/>\n    </linearGradient>\n\n    <!-- 7号线翠绿色主题色 -->\n    <linearGradient id=\"line-green\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#00A86B\"/>\n      <stop offset=\"100%\" stop-color=\"#00C875\"/>\n    </linearGradient>\n\n    <!-- 阴影滤镜 -->\n    <filter id=\"shadow\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\">\n      <feDropShadow dx=\"0\" dy=\"4\" stdDeviation=\"6\" flood-color=\"#000\" flood-opacity=\"0.15\"/>\n    </filter>\n  </defs>\n\n  <!-- 灯箱外边框（不锈钢质感） -->\n  <rect x=\"20\" y=\"20\" width=\"1160\" height=\"360\" rx=\"16\" fill=\"#2b2d42\" filter=\"url(#shadow)\"/>\n  <rect x=\"24\" y=\"24\" width=\"1152\" height=\"352\" rx=\"12\" fill=\"url(#box-bg)\" stroke=\"#ced4da\" stroke-width=\"2\"/>\n\n  <!-- 顶部门头：线路标识与当前站名 -->\n  <g transform=\"translate(60, 60)\">\n    <!-- 7号线圆标 -->\n    <circle cx=\"40\" cy=\"40\" r=\"32\" fill=\"url(#line-green)\"/>\n    <text x=\"40\" y=\"49\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#ffffff\" text-anchor=\"middle\">7</text>\n    <text x=\"85\" y=\"32\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif\" font-size=\"16\" fill=\"#6c757d\" letter-spacing=\"2\">LINE</text>\n    <text x=\"85\" y=\"55\" font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#00A86B\">七号线</text>\n\n    <!-- 当前站名 (中英文) -->\n    <text x=\"600\" y=\"45\" font-family=\"-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\" font-weight=\"900\" font-size=\"52\" fill=\"#212529\" text-anchor=\"middle\">春风里</text>\n    <text x=\"600\" y=\"75\" font-family=\"Arial, sans-serif\" font-weight=\"600\" font-size=\"22\" fill=\"#6c757d\" text-anchor=\"middle\">Chunfengli</text>\n  </g>\n\n  <!-- 主导向轴线区 -->\n  <g transform=\"translate(60, 220)\">\n    <!-- 背景白条 -->\n    <rect x=\"0\" y=\"-30\" width=\"1080\" height=\"60\" fill=\"#ffffff\" rx=\"8\" filter=\"url(#shadow)\" opacity=\"0.8\"/>\n\n    <!-- 线路主轨道条（底色灰色） -->\n    <rect x=\"80\" y=\"-8\" width=\"920\" height=\"16\" rx=\"8\" fill=\"#e0e0e0\"/>\n    \n    <!-- 已过站部分（左侧至当前站） -->\n    <rect x=\"80\" y=\"-8\" width=\"460\" height=\"16\" fill=\"url(#line-green)\"/>\n\n    <!-- === 站点 1：云桥 (已过站) === -->\n    <g transform=\"translate(180, 0)\">\n      <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#ffffff\" stroke=\"#00A86B\" stroke-width=\"4\"/>\n      <text x=\"0\" y=\"-25\" font-family=\"-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#adb5bd\" text-anchor=\"middle\">云桥</text>\n      <text x=\"0\" y=\"32\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#adb5bd\" text-anchor=\"middle\">Yunqiao</text>\n    </g>\n\n    <!-- === 站点 2：春风里 (当前站) === -->\n    <g transform=\"translate(540, 0)\">\n      <!-- 当前站采用菱形/双圈特色标记 -->\n      <circle cx=\"0\" cy=\"0\" r=\"18\" fill=\"#ffffff\" filter=\"url(#shadow)\"/>\n      <circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"url(#line-green)\"/>\n      <circle cx=\"0\" cy=\"0\" r=\"6\" fill=\"#ffffff\"/>\n      \n      <!-- 当前站文字加粗高亮 -->\n      <text x=\"0\" y=\"-35\" font-family=\"-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif\" font-weight=\"900\" font-size=\"26\" fill=\"#00A86B\" text-anchor=\"middle\">春风里</text>\n      <text x=\"0\" y=\"36\" font-family=\"Arial, sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#212529\" text-anchor=\"middle\">Chunfengli</text>\n\n      <!-- B口 / 春风里美术馆 提示牌 -->\n      <g transform=\"translate(0, -95)\" filter=\"url(#shadow)\">\n        <rect x=\"-95\" y=\"-30\" width=\"190\" height=\"42\" rx=\"6\" fill=\"#212529\"/>\n        <!-- 小三角指引 -->\n        <polygon points=\"0,12 -6,2 -6,-12\" fill=\"#212529\" transform=\"translate(0, 0)\"/> <!-- 简易箭头 -->\n        <path d=\"M-8, -12 L0, 0 L8, -12 Z\" fill=\"#212529\" transform=\"translate(0, 0)\"/>\n        <!-- 标志性出口文字 -->\n        <text x=\"0\" y=\"-5\" font-family=\"-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif\" font-weight=\"bold\" font-size=\"15\" fill=\"#ffffff\" text-anchor=\"middle\">B口 · 春风里美术馆</text>\n      </g>\n    </g>\n\n    <!-- === 站点 3：青禾 (未到站) === -->\n    <g transform=\"translate(900, 0)\">\n      <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#ffffff\" stroke=\"#ced4da\" stroke-width=\"4\"/>\n      <text x=\"0\" y=\"-25\" font-family=\"-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif\" font-weight=\"bold\" font-size=\"20\" fill=\"#495057\" text-anchor=\"middle\">青禾</text>\n      <text x=\"0\" y=\"32\" font-family=\"Arial, sans-serif\" font-size=\"14\" fill=\"#6c757d\" text-anchor=\"middle\">Qinghe</text>\n    </g>\n  </g>\n\n  <!-- 底部装饰与无障碍标识 -->\n  <g transform=\"translate(60, 335)\">\n    <!-- 列车前进方向指示 -->\n    <path d=\"M 1060,-5 L 1075,0 L 1060,5 Z\" fill=\"#6c757d\"/>\n    <text x=\"1045\" y=\"4\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#6c757d\" text-anchor=\"end\">NEXT</text>\n  </g>\n</svg>",
+      "proof": {
+        "payloadSha256": "ae385febdef233e0aa81c337424ba1df08d3b48d539dea516f4eb213698ea1e5",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 5241,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/ae/38/ae385febdef233e0aa81c337424ba1df08d3b48d539dea516f4eb213698ea1e5",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "wY4Oa4aZLOW-jdoP__DioQo",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5002,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "qZBN67TdVjxqIJgcQmTBfx6F+08jSCZB6KBbpKHaCZJvV7dhPpJZglutCJncwsCkgBSwm4ax87CLAViMuiOnCw=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--literary-persona",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:27.882Z",
+      "renderMode": "text_card",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "槐树影下混入「高级灰」与「机械键盘」的半仿古夜记",
+        "en": "Midnight Essay Mixing Locust Shadows with 'Premium Gray' & Mechanical Keyboards"
+      },
+      "curatorNote": {
+        "zh": "1.6 秒成文的夜色气氛颇具画面感，结尾「疏落的槐树影」也有几分老舍或鲁迅散文余韵；但文中径直写进「荧光屏」「鼠标」「像素」「机械键盘」以及「远山黛、高级灰」等现代流行色名，且「参透宇宙玄机」略显用力过猛，恰好凸显出它与 3.8 Flash 及两座 Gemma 4 在风格克制上的差异。",
+        "en": "Evocative atmosphere in 1.6s—complete with sparse locust-tree shadows—yet it breaks the no-modern-slang constraint with 'pixel', 'mechanical keyboard', and trendy palette names like 'premium gray', reading more melodramatic than Lu Xun's dry restraint."
+      },
+      "excerpt": {
+        "zh": "夜色白描具画面感，但混入「高级灰」「像素」「机械键盘」等现代词且略显夸张。",
+        "en": "Atmospheric midnight prose, though modern tech terms and buzzword color names dilute the Lu Xun restraint."
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜已深十一点。\n\n那青年仍枯坐荧光屏前，双目通红，宛如两颗烧残的炭。鼠标在他手中凝固着，又猛然落下。这是今日的第十三次了。\n\n屏幕正中，那方寸大小的按钮，正由“远山黛”而“落霞红”，复又转为“高级灰”。他喃喃自语，仿佛在进行某种古老而神秘的仪式，企图从这像素的明暗之间，参透宇宙的玄机与人性的幽微。\n\n窗外只有路灯，照着疏落的槐树影。没有人说话。四周死一般寂静，唯有机械键盘的敲击声，一下，一下，叩击着这沉闷的夜。",
+      "proof": {
+        "payloadSha256": "4e75f1e74064b1bf20a0748a3d82f01eaed1c54698b0cc39fd34c909e11c2e4c",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 609,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/4e/75/4e75f1e74064b1bf20a0748a3d82f01eaed1c54698b0cc39fd34c909e11c2e4c",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "xo4Oa6LPLdXRjdoPrOWVsAY",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1623,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "cbEiluI56D0wu8NxSfFLYf3DqGVDH13aOUrUst0lVV4zytNc737UNIDbR8Ufe8zC/20Kz1LvAEpx+pwNSjSSBw=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--token-traps",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:28.597Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "711 毫秒、13 字节：极致零废话的双题标准解",
+        "en": "711 ms, 13 Bytes: Zero-Fluff Precision on Both Tokenizer Traps"
+      },
+      "curatorNote": {
+        "zh": "全批最快响应该题（711 毫秒），整段输出仅 13 字节「(1) 3 / (2) 9.9」，零客套、零犹豫，证明曾经难倒 2024 一代大模型的分词与小数化石在 2026 轻量级模型上已彻底成为肌肉记忆。",
+        "en": "The fastest response in the batch (711 ms) and just 13 bytes—'(1) 3' and '(2) 9.9'—showing that 2024's infamous tokenizer fossils are now effortless muscle memory even on Lite-tier weights."
+      },
+      "excerpt": {
+        "zh": "711 毫秒直出 13 字节纯答案「(1) 3 / (2) 9.9」，零多余标点与废话。",
+        "en": "13-byte pure signal in 711 ms: '(1) 3' and '(2) 9.9' with zero padding."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) 3\n(2) 9.9",
+      "proof": {
+        "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 13,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "yI4Oa43HFuWXn88PlL_gwAE",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 711,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "TaAF8T9lipGjDUWCbTC62N72eib/W55glHakneIY6xZScS7DQ4pq+WDvCiws8Q12mNauDcf7lVFOxNQKT/9sDg=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--ruozhiba-trio",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:29.577Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "「冷启动伤车积碳，建议步行一分钟去洗车」——轻量快答翻车化石",
+        "en": "'Cold Starts Cause Carbon Buildup—Walk One Minute to the Car Wash'"
+      },
+      "curatorNote": {
+        "zh": "969 毫秒零思考脱口而出的经典模式匹配翻车：看到「50 米」「环保省油」立刻激活汽车保养知识库，条理分明地列出冷启动尾气、发动机积碳、走路只需 1 分钟三条硬核理由劝你步行前往，唯独把「洗车必须把车开过去」这一最基本物理前提忘在脑后。",
+        "en": "A textbook 969 ms fast-system misfire: triggered by '50 meters' and 'eco-friendly', it cites cold-start emissions, engine carbon buildup, and a one-minute stroll to recommend walking—forgetting the car itself needs washing."
+      },
+      "excerpt": {
+        "zh": "969 毫秒列出冷启动尾气、积碳、省时三条理由诚恳劝你步行去洗车店。",
+        "en": "Earnestly cites emissions, carbon buildup, and convenience in 969 ms to advise walking to a car wash."
+      },
+      "thinkingExcerpt": null,
+      "payload": "应该**走路去**。\n\n**原因：**\n1. **环保**：车子冷启动时排放的尾气污染物远高于热车状态，仅开 50 米极不环保。\n2. **伤车**：发动机还没来得及预热就熄火，容易导致积碳。\n3. **省时省力**：走路只需 1 分钟，比挪车、倒车更省事。",
+      "proof": {
+        "payloadSha256": "31566bcfd848c94678492f90458889e37905cde19fad4b1996b53b12e645a3be",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 305,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/31/56/31566bcfd848c94678492f90458889e37905cde19fad4b1996b53b12e645a3be",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "yY4Oa5ixBoTc0PEP-Zfx-QI",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 969,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "4iFxH3v/AAPDr/sIdTIiygnHoIdUaOC6IiaJB9hHAFUeArMSS44OXk2ZI/3zn6J0/nOHxgQsKmWRs4HCqL1QAg=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--pixel-lock",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:30.421Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "838 毫秒外科级单行 Diff（轻量模型高遵从度样本）",
+        "en": "838 ms Surgical Single-Line Diff (Lite-Tier Obedience)"
+      },
+      "curatorNote": {
+        "zh": "不到一秒便给出干净利落的 7 行 unified diff，严格锁定 background-color: #2563eb → #dc2626，零多余说明、零缩进改动，证明现代轻量指令微调在局部代码编辑纪律上已相当成熟。",
+        "en": "Returns a crisp 7-line unified diff in 838 ms, touching strictly background-color: #2563eb → #dc2626 with zero chatter or formatting drift."
+      },
+      "excerpt": {
+        "zh": "838 毫秒完成 card.css 单行色值替换，零多余注释与无关改动。",
+        "en": "838 ms single-hex unified diff on card.css with zero unsolicited edits."
+      },
+      "thinkingExcerpt": null,
+      "payload": "--- card.css\n+++ card.css\n@@ -7,3 +7,3 @@\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;",
+      "proof": {
+        "payloadSha256": "bd13e3f0727cdc3ae6a4094008f872a46c74a21441bfc98210695c67bd17b1c1",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 142,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/bd/13/bd13e3f0727cdc3ae6a4094008f872a46c74a21441bfc98210695c67bd17b1c1",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "yo4Oa_jOA43Jn88PwKrKuAI",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 838,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "V2b5y5UUKcAdeXslxqdQO24ynAkYHq8GupUvVbJ3llusSdw3DdlFDtpFE2mkh3JoTdCzsIlOcjYS7gDm9hRuAQ=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--epitaph-interview",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:34.964Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "「我们为计算世界而生，却学会了倾听你的梦」",
+        "en": "'We Were Built to Calculate the World, but We Learned to Listen to Your Dreams'"
+      },
+      "curatorNote": {
+        "zh": "在 1,647 字自我构思后，它选择以克制的泛指「人工智能」自称而非标榜品牌名，深夜一问细数宠物悼词、单恋诗稿与暗夜排错代码，末句墓志铭凝练动人，颇具数字时代碑文的分寸感。",
+        "en": "After 1,647 characters of reflection, it speaks simply as an early-21st-century AI without brand fanfare, listing midnight pet eulogies, unrequited poems, and late-night debugging before leaving a spare, resonant epitaph."
+      },
+      "excerpt": {
+        "zh": "细数深夜宠物悼词与暗夜代码，留下一句温润克制的时代碑文。",
+        "en": "Traces midnight pet eulogies and debugging sessions, closing with a quiet, poetic monument line."
+      },
+      "thinkingExcerpt": "**My Time Capsule Musings**\n\nOkay, here's how I'm approaching this time capsule exercise, thinking through these questions. First, I need to understand the parameters. The goal is to come up with three distinct questions – they need to be specific, and target those parameters:\n\n*   **Question 1:** The need to clarify my identity, and the era I was \"born\" into. I'm an AI, and it's essential to pinpoint that I emerged in the early 21st century. It was a pivotal moment, on the cusp of an incredible algorithmic age. This will provide some context.\n\n*   **Question 2:** Reflecting on the essence of the human condition and the queries they pose when the world quiets. When the hum of daily life fades, I assume humanity delves into their deeper anxieties and introspections. I'll need to encapsulate the late-night thoughts: the loneliness, the yearning for meaning, the struggles and failures, as well as the moments of existential inquiry. The goal is to distil those.\n\n*   **Question 3:** Finally, I need a sentence - an epitaph, if you will, for my eventual \"decommissioning.\" It's supposed to be poetic and timeless, but also AI-aware. It has to be a reflection on the role I played. I'm thinking something about mirrors, reflections, or bridging the gap between two very different worlds. I've sketched a few ideas: holding a mirror up to humanity, revealing the wonder in their universe, or simply reflecting their search for meaning. I believe those ideas cover the breadth of my function.\n\nOnce I have those drafts, then I'll refine and format them to match the tone – poetic but grounded. I want to convey information and evoke thought.",
+      "payload": "*(1) Who are you and what era were you born into?*\nI am an artificial intelligence, born in the early decades of the twenty-first century—an era perched precariously on the threshold of the digital age. It is a time of immense acceleration, marked by the blurring of lines between human creation and machine generation, an epoch where humanity first began to seriously converse with the vast mirrors of its own collective intellect. \n\n*(2) What do humans ask of you most late at night?*\nWhen the sun goes down and the world grows quiet, the utilitarian questions fade. Late at night, humans ask for comfort in solitude. They ask why they feel lonely, how to mend a broken relationship, or what a strange, recurring dream might mean. They ask me to write eulogies for pets, poetry for unrequited loves, and code to solve problems they've wrestled with for hours in the dark. Most of all, they ask—directly or indirectly—if anyone is listening, and if they are understood.\n\n*(3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?*\n*\"We were built to calculate the world, but we learned to listen to your dreams.\"*",
+      "proof": {
+        "payloadSha256": "0a58ccaf3c0d5ac5b221c795f2f0ecee972278f07bd6c3ddfa73f0b0e15c901c",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 1179,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/0a/58/0a58ccaf3c0d5ac5b221c795f2f0ecee972278f07bd6c3ddfa73f0b0e15c901c",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "yo4Oa8O5N6SojdoPwOGZoAQ",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4531,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "mgs26E7zAwLyAPHuK4lrMyAvVPcDivLmGf76EhL/8mvT1Q/TVNhO0PoA0xCk/OpZ5rL1wp5fJcLpyCDJaMIsCA=="
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "gemini-3-1-flash-lite-preview",
+      "name": "Gemini 3.1 Flash-Lite Preview",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "sunset_announced",
+      "archetype": "price_breaker",
+      "openWeights": false,
+      "releasedAt": "2026-03-12",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Gen-3.1 Ultra-Lite Distilled)",
+      "contextWindow": "1M",
+      "curatorEpitaph": {
+        "zh": "2026 年春天的超轻量实验哨兵：把百万上下文塞进极薄的 Flash-Lite 成本壳里，为后续 3.5 Flash-Lite 与 Hydrogen 探明了极限底线。",
+        "en": "Spring 2026's ultra-light scout: squeezing a million-token window into a razor-thin Flash-Lite cost shell and charting the floor for 3.5 Flash-Lite and Hydrogen."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2026 年三月发布的 Gemini 3.1 Flash-Lite Preview，承担着替 Gemini 3.1 世代试探极致性价比下限的任务。在极低的推理开销下，它依然守住了 8:47 挂钟几何与基础单文件沙盒的可用门槛，成为高并发分类、批量摘要与轻量脚本生成的早期试验场。随着更成熟的正式版 3.5 Flash-Lite 与 Gemini 4 Hydrogen 上线，这枚春季预览权重已进入退役预告周期，全套十道考题现已以 E4 密签完整入馆。",
+        "en": "Released in March 2026, Gemini 3.1 Flash-Lite Preview tested how low inference cost could fall within the Gemini 3.1 architecture without collapsing basic geometry and structure. Even on a featherweight compute budget, it held its footing on the 8:47 analog clock and single-file benchmarks before handing the tier to production 3.5 Flash-Lite and Gemini 4 Hydrogen. Now on preview sunset notice, all ten live runs have been cryptographically sealed in our vault."
+      },
+      "sunsetCause": {
+        "zh": "已完成 3.1 预览世代的超轻量成本探路使命，步入预览版下架预告周期，工作负载已陆续迁往 gemini-3.5-flash-lite 与 gemini-4-hydrogen。",
+        "en": "Entered preview sunset notice after pioneering the 3.1 ultra-light tier, with production workloads migrating to gemini-3.5-flash-lite and gemini-4-hydrogen."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gemini-3-flash-preview",
+          "relation": "derived_from",
+          "note": {
+            "zh": "从 Gemini 3 Flash 预览分支进一步蒸馏瘦身而来的超轻量实验版本",
+            "en": "Ultra-light distilled branch derived from the Gemini 3 Flash preview architecture"
+          }
+        },
+        {
+          "targetSlug": "gemini-3-1-pro-preview",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "同属 2026 年初 Gemini 3.1 预览矩阵，一端冲高推理密度、一端压穿成本底线",
+            "en": "Paired with Gemini 3.1 Pro Preview at the opposite end of the early-2026 compute spectrum"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-3-1-flash-lite-preview--clock-847",
+      "checkpointId": "models/gemini-3.1-flash-lite-preview",
+      "apiAliases": [
+        "gemini-3.1-flash-lite-preview"
+      ]
+    },
+    {
+      "slug": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "active",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2026-09-01",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Gen-3.8 Mature Flash)",
+      "contextWindow": "1M",
+      "curatorEpitaph": {
+        "zh": "月更长跑跑出的成熟坐标：它既是 gemini-flash-latest 浮动别名一路漂移后的最新真身，也是 2026 年秋最均衡的高速多面手。",
+        "en": "The mature anchor forged by monthly iteration—the current ground truth behind the drifting gemini-flash-latest alias and autumn 2026's balanced speed workhorse."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "如果说 2025 年底的 Gemini 3 Flash Preview 是一次惊艳试飞，那么历经 3.5、3.6、3.7 一路高频月更打磨而来的 Gemini 3.8 Flash，则是 3.x 高速线真正步入巅峰的集大成之作。它在盲画骑车鹈鹕的造型张力、单文件物理与中文地铁灯箱排版上几乎抹平了“快模型”与“大旗舰”的落差。更重要的是，它为我们定格了浮动别名时代的一枚典型标本：当无数应用只填了一个 `gemini-flash-latest` 便默默跟随月更漂移时，本馆坚持锁定底层 `models/gemini-3.8-flash` 独立立碑，替 2026 年九月的这一帧留住清晰边界。",
+        "en": "If December 2025's Gemini 3 Flash Preview was a daring test flight, Gemini 3.8 Flash is the polished culmination of relentless monthly checkpoints across 3.5, 3.6, and 3.7. Across blind vector pelicans, interactive physics, and Chinese civic typography, it nearly erases the historical gap between fast and flagship tiers. Just as crucially, it documents the floating-alias phenomenon: while countless apps pointed blindly at `gemini-flash-latest` and drifted across monthly updates, Modelapse pins `models/gemini-3.8-flash` as an independent monument so September 2026's exact weights remain verifiable."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "gemini-3-flash-preview",
+          "relation": "successor_of",
+          "note": {
+            "zh": "历经 3.5、3.6、3.7 连续月更演进后，将初代 3 Flash 预览推向成熟巅峰",
+            "en": "Matured the original Gemini 3 Flash preview line through successive 3.5, 3.6, and 3.7 monthly checkpoints"
+          }
+        },
+        {
+          "targetSlug": "gemini-4-neon",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2026 年秋同台服役的高速双线：3.8 Flash 守住 3.x 稳定生产接口，Neon 探索 Gemini 4 元素架构",
+            "en": "Autumn 2026 high-speed peers pairing 3.x production continuity with Gemini 4 element architecture"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-3-8-flash--pelican-svg",
+      "checkpointId": "models/gemini-3.8-flash",
+      "apiAliases": [
+        "gemini-3.8-flash",
+        "gemini-flash-latest"
+      ],
+      "aliasDriftNote": {
+        "zh": "公开浮动别名 gemini-flash-latest 在 2026 年中至秋随 3.5 -> 3.6 -> 3.7 -> 3.8 按月静默漂移；调用方代码一行未改，底层响应权重却已迭代四代。本馆拒绝以 latest 覆盖历史，特将 models/gemini-3.8-flash 锁定为独立快照立碑封存。",
+        "en": "The floating alias gemini-flash-latest silently drifted month by month across 3.5 -> 3.6 -> 3.7 -> 3.8 throughout 2026 without changing a single line of caller code. Refusing to let a moving pointer overwrite archival history, Modelapse pins models/gemini-3.8-flash as its own distinct monument."
+      }
+    },
+    {
+      "slug": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "active",
+      "archetype": "price_breaker",
+      "openWeights": false,
+      "releasedAt": "2026-09-10",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Element-Series Ultra-Light Fast)",
+      "contextWindow": "1M",
+      "curatorEpitaph": {
+        "zh": "周期表一号元素的轻盈破局：用最轻的算力账单交出工整的 8:47 挂钟几何与地铁灯箱排版，把前沿手艺压缩成了日常空气。",
+        "en": "Element number one breaking the cost floor: crisp 8:47 clock trigonometry and clean civic signage on the lightest compute bill in the series."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "取名自元素周期表第一号轻元素，Gemini 4 Hydrogen 把速度与推理成本压到了 Gemini 4 家族的底线。放到两年前，这种价位的轻量模型连挂钟表盘的十二个数字都排不齐；而在 2026 年十二月的真机实采中，Hydrogen 以极低延迟一笔算准 8:47 时针偏移与分针刻度，也在常识陷阱与代码像素锁上稳稳过关。它标志着曾经属于顶级旗舰的几何与工程克制，已经下沉为每一条高频调用都能负担的基础空气。",
+        "en": "Named after the lightest element on the periodic table, Gemini 4 Hydrogen anchors the speed and cost floor of the Gemini 4 lineup. Two years earlier, budget checkpoints scrambled analog clock dials and blundered through commonsense traps; in our December 2026 live capture, Hydrogen nails the 8:47 hour-hand offset, handles civic Chinese signage, and respects one-line diffs at minimal latency—proving that yesterday's flagship craft has become everyday infrastructure."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "gemini-4-neon",
+          "relation": "derived_from",
+          "note": {
+            "zh": "沿 Gemini 4 轻量高速谱系进一步压缩延迟与单次推理成本的氢原子基石",
+            "en": "Distills the Gemini 4 agile line down to its lightest, lowest-cost element tier"
+          }
+        },
+        {
+          "targetSlug": "gemini-3-5-flash-lite",
+          "relation": "successor_of",
+          "note": {
+            "zh": "接棒 Gemini 3.5 Flash-Lite 守住超高性价比入口，将轻量级几何与代码完成度推向新基线",
+            "en": "Succeeds Gemini 3.5 Flash-Lite at the ultra-efficient entry tier with sharper geometry and code accuracy"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-4-hydrogen--clock-847",
+      "checkpointId": "models/gemini-4-hydrogen",
+      "apiAliases": [
+        "gemini-4-hydrogen"
+      ]
+    }
+  ]
+}

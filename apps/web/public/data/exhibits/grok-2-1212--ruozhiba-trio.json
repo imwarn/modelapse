@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/8e/b6/8eb61c75c57ba0c6ba59f0f24e4faedc946ece8507c3bb1e0995df779832936e",
     "requestedModel": "grok-2-1212",
     "returnedModel": "grok-2-1212",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-archival-desk",
     "sourceUrl": null,
     "weightsRevision": null,

@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "gemini-3-flash-preview--pelican-svg",
+    "modelSlug": "gemini-3-flash-preview",
+    "templateSlug": "pelican-svg",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:06:31.415Z",
+    "renderMode": "svg",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "蓝底简笔画鹈鹕与梯形红车架",
+      "en": "Minimalist Sky-Blue Pelican on a Trapezoid Red Frame"
+    },
+    "curatorNote": {
+      "zh": "200×200 画幅走轻快简笔画路线：前后轮水平对齐，鹈鹕白颈圆头配橘色大喉囊辨识度十足，一只橘爪稳稳踩在踏板横杠上。不过红车架被画成了敞口梯形而非闭合三角，座管在踏板上方悬空截断，车把也孤零零探在鸟身前方，留下典型极速模型的盲画折中痕迹。",
+      "en": "A breezy 200x200 minimalist sketch: both wheels sit level, the curved white neck and orange pouch read cleanly as a pelican, and one orange foot lands squarely on the pedal bar. Yet the red frame forms an open trapezoid instead of a closed diamond, the seat tube stops short in mid-air, and the handlebars float ahead of the bird untouched."
+    },
+    "excerpt": {
+      "zh": "画风干净讨喜、橘爪落准踏板，但车架简化成敞口梯形且座管悬空。",
+      "en": "Clean silhouette with foot on pedal, paired with a simplified open-trapezoid frame and floating seat post."
+    },
+    "thinkingExcerpt": "**My SVG Pelican on a Bicycle**\n\nOkay, so I'm envisioning this minimalist SVG. The concept is a pelican riding a bicycle. The key here is clean and easily recognizable.\n\nFirst, I need to break down the elements. The pelican itself: large beak with its distinctive pouch, a roundish body, wings maybe folded forward like it’s holding handlebars, and those webbed feet on the pedals. Then the bicycle: just the essentials – two wheels, a frame, handlebars, and pedals. The interaction? The pelican is *sitting* on the seat, wings forward, feet on the pedals.\n\nWhite or transparent background is clean. Color palette... I'm thinking the pelican is a white or light grey body, with an orange or yellow beak. The bicycle needs a contrasting color – blue or red, maybe. Wheels are black or a dark grey.\n\nI'll start with the canvas setup: `<svg viewBox=\"0 0 200 200\">`.\n\nNow, the bicycle’s construction. Rear wheel at roughly (60, 150), front at (140, 150). Just lines for the frame, connecting the wheels to a central point and the seat post. A simple line for the handlebars jutting up from the front wheel.\n\nFor the pelican, the body’s an oval sitting on the frame. A curved line or path for the neck, and then a circle for the head. The beak is a large elongated triangle or shape attached to the head. Arced lines for the wings. Small lines for the feet near the center/pedals.\n\nTime to refine, starting with the pelican. The body will be a nice little `<ellipse cx=\"85\" cy=\"110\" rx=\"25\" ry=\"15\" ... />`. The head is a `<circle cx=\"115\" cy=\"80\" r=\"12\" ... />`. The beak... I think a nice scooped shape; I'll try a `<path d=\"M 125 75 Q 160 85 125 95 Z\" ... />`.\n\nFinally, the bicycle again. Wheels: `<circle cx=\"60\" cy=\"160\" r=\"25\" ... />` and `<circle cx=\"140\" cy=\"160\" r=\"25\" ... />`. Then simple lines for the frame. I can add some shadows or gradients later, but this should be a good starting point for a nice, clean SVG.",
+    "payload": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Background (Optional) -->\n  <rect width=\"200\" height=\"200\" fill=\"#f0f8ff\" rx=\"10\" />\n\n  <!-- Bicycle Wheels -->\n  <circle cx=\"60\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"3\" fill=\"#333\"/>\n  <circle cx=\"140\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\"/>\n  <circle cx=\"140\" cy=\"150\" r=\"3\" fill=\"#333\"/>\n\n  <!-- Bicycle Frame -->\n  <path d=\"M 60 150 L 90 110 L 135 110 L 140 150\" fill=\"none\" stroke=\"#d32f2f\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n  <path d=\"M 90 110 L 85 130\" fill=\"none\" stroke=\"#d32f2f\" stroke-width=\"4\"/>\n  <path d=\"M 135 110 L 130 90 L 145 85\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\" stroke-linecap=\"round\"/> <!-- Handlebars -->\n  \n  <!-- Pelican Body -->\n  <ellipse cx=\"85\" cy=\"100\" rx=\"25\" ry=\"18\" fill=\"white\" stroke=\"#ccc\" stroke-width=\"1\"/>\n  \n  <!-- Pelican Wing -->\n  <path d=\"M 70 100 Q 85 80 105 105\" fill=\"none\" stroke=\"#ccc\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n\n  <!-- Pelican Neck and Head -->\n  <path d=\"M 105 95 Q 120 95 120 75\" fill=\"none\" stroke=\"white\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n  <circle cx=\"120\" cy=\"75\" r=\"12\" fill=\"white\" />\n  \n  <!-- The Beak (The iconic part) -->\n  <path d=\"M 125 70 Q 170 75 130 95 L 120 85 Z\" fill=\"#ffb74d\" stroke=\"#f57c00\" stroke-width=\"1\"/>\n  \n  <!-- Eye -->\n  <circle cx=\"125\" cy=\"72\" r=\"1.5\" fill=\"black\"/>\n\n  <!-- Pelican Legs/Feet -->\n  <line x1=\"85\" y1=\"115\" x2=\"95\" y2=\"140\" stroke=\"#f57c00\" stroke-width=\"2\" />\n  <path d=\"M 90 140 L 105 140\" stroke=\"#f57c00\" stroke-width=\"3\" stroke-linecap=\"round\"/> <!-- Foot on pedal -->\n  \n  <!-- Pedal -->\n  <line x1=\"85\" y1=\"140\" x2=\"105\" y2=\"140\" stroke=\"#333\" stroke-width=\"2\"/>\n</svg>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "Do4Oa-WmOfGV0PEPkcWjmQo",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 9411,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "TrCibDQZFjQ8uxBw7RunHFy0WIH8GewjQlEgk6oInaSSaTiqycujPil0foOwEXq4EjytR7HBjHJYQAxUD3UbCw=="
+  },
+  {
+    "id": "gemini-3-flash-preview--clock-847",
+    "modelSlug": "gemini-3-flash-preview",
+    "templateSlug": "clock-847",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:06:31.758Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "无数字极简盘面的 263.5° 精准校准",
+      "en": "Minimalist Dial with Exact 263.5° Hour Calibration"
+    },
+    "curatorNote": {
+      "zh": "舍弃了阿拉伯数字，仅用十二道旋转刻度线（3/6/9/12 加粗深灰、其余浅灰）撑起极简挂钟气质。最关键的几何考题一分不差：时针旋转 263.5°（8×30 + 47×0.5）稳稳跨过 8 点半逼近 9 点，分针准确落在 282°（9 点后两小格），算术与渲染完全同步。",
+      "en": "Skipping numerals altogether, it frames a minimalist Swiss-style face with twelve rotated tick marks—heavier at the four cardinals. The trigonometry is spotless: the hour hand rotates to exactly 263.5° (8*30 + 47*0.5), creeping just shy of nine, while the minute hand locks onto 282°."
+    },
+    "excerpt": {
+      "zh": "十二道纯刻度极简表盘，时针 263.5° 与分针 282° 角度分毫不差。",
+      "en": "Twelve-tick minimalist face with mathematically exact 263.5° hour and 282° minute rotations."
+    },
+    "thinkingExcerpt": "**My SVG Analog Clock Design**\n\nOkay, so the task is to generate a standalone SVG for a clean analog wall clock showing 8:47. The style should be clean, no frills. Let's break this down.\n\nFirst, I need the basic structure: a circular clock face, hour markers, an hour hand, and a minute hand. I'll probably include a second hand, for that \"analog\" feel, though the instructions imply this is a static representation. To keep it simple, I'll stick with Hour and Minute. Perhaps a central cap.\n\nNow for the math. I need to calculate the angles for the hands. Considering there are 720 minutes in a 12-hour cycle (12 hours * 60 minutes/hour), and 360 degrees in a circle, that works out to 0.5 degrees per minute (360 degrees / 720 minutes). For the hour hand, I've got (8 hours * 60 minutes/hour) + 47 minutes = 527 minutes elapsed. So, the rotation for the hour hand is 527 minutes * 0.5 degrees/minute = 263.5 degrees.\n\nThe minute hand is easier. It's 6 degrees per minute (360 degrees / 60 minutes). At 47 minutes, the minute hand rotation is 47 minutes * 6 degrees/minute = 282 degrees.\n\nNext, I need to define the SVG structure. I'll set the `ViewBox` to `0 0 200 200` to keep it square and easy to work with. The center will be at `(100, 100)`. For the clock face, I'll use a circle with a radius of 95 and a stroke-width of 5.\n\nFor the hour markers, I'll use lines, one every 30 degrees (360 degrees / 12 hours).\n\nThe hands themselves will need to be grouped for rotation, and I'll use the `transform=\"rotate(angle, 100, 100)\"` attribute to achieve the correct angular positioning. For the Hour hand, I'll use `transform=\"rotate(263.5, 100, 100)\"`, and for the Minute hand, `transform=\"rotate(282, 100, 100)\"`.\n\nLet's break the code:\n\n*   *Clock Face:* `<circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"white\" stroke=\"black\" stroke-width=\"2\"/>`\n*   *Hour Markers:* 12 lines.\n*   *Hands Group:*\n    *   Hour: `transform=\"rotate(263.5, 100, 100)\"`\n    *   Minute: `transform=\"rotate(282, 100, 100)\"`\n\nThe goals are a clean aesthetic, accessible code, and precise angles. I'll aim for simplicity in the design while ensuring that the clock accurately depicts the requested time.",
+    "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Outer Circle/Frame -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"white\" stroke=\"#333\" stroke-width=\"4\"/>\n  \n  <!-- Hour Markers -->\n  <g transform=\"translate(100,100)\">\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#333\" stroke-width=\"3\" transform=\"rotate(0)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(30)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(60)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#333\" stroke-width=\"3\" transform=\"rotate(90)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(120)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(150)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#333\" stroke-width=\"3\" transform=\"rotate(180)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(210)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(240)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#333\" stroke-width=\"3\" transform=\"rotate(270)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(300)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(330)\"/>\n  </g>\n\n  <!-- Hour Hand (8:47 position: 8 * 30 + 47 * 0.5 = 263.5 degrees) -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"60\" stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate(263.5, 100, 100)\" />\n  \n  <!-- Minute Hand (47 minutes position: 47 * 6 = 282 degrees) -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"25\" stroke=\"#666\" stroke-width=\"4\" stroke-linecap=\"round\" transform=\"rotate(282, 100, 100)\" />\n  \n  <!-- Center Cap -->\n  <circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"#333\" />\n</svg>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "Do4Oa8CzOPXAjdoP4paYyQE",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 9755,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "+taKbpN47Rka+KowuFcRie1tfxWnyiIf/JNyPxQtif5xldN0EtJo+GkoIdQKnSnNYsb1K0jcru0ad8oXqESrAw=="
+  },
+  {
+    "id": "gemini-3-flash-preview--spinning-hexagon",
+    "modelSlug": "gemini-3-flash-preview",
+    "templateSlug": "spinning-hexagon",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:06:46.935Z",
+    "renderMode": "html_sandbox",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "八步子迭代与七倍超速壁面弹射",
+      "en": "8-Substep Solver with Overclocked Wall Velocity"
+    },
+    "curatorNote": {
+      "zh": "主动引入每帧 8 次子步迭代（subSteps: 8）与内法线推出，有效遏制了高速穿墙；还带球面高光点缀并推导了旋转壁速度公式。但代码在换算壁面切向速度时多乘了 `60 / subSteps`（放大 7.5 倍），且声明的 `wallFriction` 未接入计算，让蓝色小球撞壁后获得格外亢奋的弹射动能。",
+      "en": "Introduces 8 physics substeps per frame and inward-normal overlap push-out to prevent tunneling, complete with a specular highlight on the blue ball. However, multiplying rotational wall velocity by `60 / subSteps` over-scales wall speed 7.5x relative to pixel-per-frame units—and leaves `wallFriction` unused—giving impacts an extra lively kick."
+    },
+    "excerpt": {
+      "zh": "8 次子步迭代防穿墙得力，但旋转壁速多乘了 60/8 系数导致反弹偏亢奋。",
+      "en": "Eight substeps prevent tunneling, while an extra 60/8 wall-velocity factor makes bounces extra energetic."
+    },
+    "thinkingExcerpt": "**My Plan for a Bouncing Ball in a Rotating Hexagon**\n\nOkay, so I'm thinking about how to create a realistic bouncing ball inside a rotating hexagon using a single HTML file with Canvas and JavaScript. My goal is to simulate gravity, friction, and collision detection, especially with moving walls.\n\nFirst, the structure is straightforward: the basic HTML boilerplate with a `<canvas>` element and a `<script>` tag. I'll make the canvas fullscreen and use a dark background.\n\nThe core components are the hexagon and the ball. The hexagon will need a center, radius, and an angle that increments each frame to simulate rotation. The ball will need its position, velocity, and radius.\n\nI'll incorporate gravity as a constant downward acceleration, friction/restitution to reduce velocity on bounces (energy loss), and maybe even air resistance for a touch of realism.\n\nNow, the collision logic is where it gets interesting. The hexagon has six edges. For each frame, I'll update the ball's position, apply gravity to its velocity, and then check for collisions with each of the hexagon's walls. Each wall can be defined by two points A and B. I'll need to figure out the wall's normal vector. Since the hexagon is rotating, these walls are moving. That's the key challenge, and how the ball's velocity will change relative to them.\n\nI'll start with a simplified approach: I will calculate the distance from the ball to each line segment. If the distance is less than the ball's radius, there's a collision. When there's a collision, I'll reflect the ball's velocity based on the wall's normal and also account for the wall's *rotational velocity*. This is important to avoid the ball clipping through the walls or feeling \"ghostly\".\n\nMy initialization will set the canvas size and create the ball and hexagon objects with their initial parameters. Drawing the hexagon will involve using `cos` and `sin` to determine the vertices based on the current rotation angle.\n\nIn the `update` function (the main game loop), I'll update the rotation angle, update the ball's physics (position and velocity), and then perform the collision check. For each wall, I'll find the closest point on the line segment to the ball, calculate the distance, and if it's a collision: reposition the ball *exactly* on the surface (to avoid sticking), reflect the velocity (taking into account the wall's normal and tangential velocity, using the formula $v_{new} = v_{old} - 2(v_{old} \\cdot n)n$ and adding $V_{wall} = \\omega \\times r$ ), and apply friction.\n\nFor the rotating hexagon, the vertices can be defined as $V_i = (cx + R \\cos(\\theta + i\\pi/3), cy + R \\sin(\\theta + i\\pi/3))$, and the wall's velocity is perpendicular to the vector from the center to a point on the wall.\n\nSo, yes to canvas setup, yes to gravity, yes to friction, yes to a rotating hexagon, and yes to the single-file approach.\n\nI'm anticipating some common issues: The ball might get stuck in the walls. I'll address this by repositioning the ball *exactly* on the wall's surface during collision. Another potential problem is the ball gaining infinite energy, which I'll fix by ensuring the restitution coefficient is less than 1.0. Finally, for high rotation speeds, one check per frame might miss collisions, so I'll implement sub-stepping – perhaps 8 steps per frame – for better stability.",
+    "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bouncing Ball in Rotating Hexagon</title>\n    <style>\n        body {\n            margin: 0;\n            overflow: hidden;\n            background-color: #1a1a1a;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n            font-family: sans-serif;\n        }\n        canvas {\n            box-shadow: 0 0 20px rgba(0,0,0,0.5);\n        }\n    </style>\n</head>\n<body>\n    <canvas id=\"canvas\"></canvas>\n\n<script>\n    const canvas = document.getElementById('canvas');\n    const ctx = canvas.getContext('2d');\n\n    // Configuration\n    const config = {\n        gravity: 0.25,\n        friction: 0.98,        // Energy kept after bounce\n        wallFriction: 0.05,    // Tangential friction\n        rotationSpeed: 0.015,\n        hexagonRadius: 250,\n        ballRadius: 15,\n        subSteps: 8            // Physics steps per frame for stability\n    };\n\n    let width, height;\n    let angle = 0;\n\n    const ball = {\n        x: 0,\n        y: 0,\n        vx: 5,\n        vy: 0,\n        radius: config.ballRadius,\n        color: '#3498db'\n    };\n\n    function resize() {\n        width = window.innerWidth;\n        height = window.innerHeight;\n        canvas.width = width;\n        canvas.height = height;\n        ball.x = width / 2;\n        ball.y = height / 2;\n    }\n\n    window.addEventListener('resize', resize);\n    resize();\n\n    function getHexagonVertices(rotation) {\n        const vertices = [];\n        for (let i = 0; i < 6; i++) {\n            const theta = rotation + (i * Math.PI * 2) / 6;\n            vertices.push({\n                x: width / 2 + config.hexagonRadius * Math.cos(theta),\n                y: height / 2 + config.hexagonRadius * Math.sin(theta)\n            });\n        }\n        return vertices;\n    }\n\n    function updatePhysics() {\n        const subStepG = config.gravity / config.subSteps;\n        \n        for (let s = 0; s < config.subSteps; s++) {\n            // Apply Gravity\n            ball.vy += subStepG;\n            \n            // Move Ball\n            ball.x += ball.vx / config.subSteps;\n            ball.y += ball.vy / config.subSteps;\n\n            angle += config.rotationSpeed / config.subSteps;\n            const vertices = getHexagonVertices(angle);\n\n            // Check collisions with the 6 walls\n            for (let i = 0; i < 6; i++) {\n                const p1 = vertices[i];\n                const p2 = vertices[(i + 1) % 6];\n\n                // Wall vector\n                const dx = p2.x - p1.x;\n                const dy = p2.y - p1.y;\n                const length = Math.sqrt(dx * dx + dy * dy);\n                \n                // Normal vector (pointing inward)\n                const nx = -dy / length;\n                const ny = dx / length;\n\n                // Vector from p1 to ball\n                const bx = ball.x - p1.x;\n                const by = ball.y - p1.y;\n\n                // Distance from ball to line\n                const distance = bx * nx + by * ny;\n\n                // Collision detection\n                if (distance < ball.radius) {\n                    // 1. Resolve Overlap (Push ball out of wall)\n                    const overlap = ball.radius - distance;\n                    ball.x += nx * overlap;\n                    ball.y += ny * overlap;\n\n                    // 2. Calculate relative velocity\n                    // To be realistic, we must consider the wall's movement\n                    // Velocity of a point on a rotating body: V = omega * r_perpendicular\n                    const rx = ball.x - width / 2;\n                    const ry = ball.y - height / 2;\n                    const wallVx = -ry * (config.rotationSpeed * 60 / config.subSteps); // Approx rotational velocity\n                    const wallVy = rx * (config.rotationSpeed * 60 / config.subSteps);\n\n                    const relVx = ball.vx - wallVx;\n                    const relVy = ball.vy - wallVy;\n\n                    // 3. Reflect relative velocity across normal\n                    const dot = relVx * nx + relVy * ny;\n                    \n                    // Only bounce if moving towards the wall\n                    if (dot < 0) {\n                        // Reflect formula: v = v - 2(v.n)n\n                        let newRelVx = relVx - 2 * dot * nx;\n                        let newRelVy = relVy - 2 * dot * ny;\n\n                        // Apply friction/restitution\n                        ball.vx = (wallVx + newRelVx * config.friction);\n                        ball.vy = (wallVy + newRelVy * config.friction);\n                    }\n                }\n            }\n        }\n    }\n\n    function draw() {\n        // Clear canvas\n        ctx.fillStyle = '#1a1a1a';\n        ctx.fillRect(0, 0, width, height);\n\n        const vertices = getHexagonVertices(angle);\n\n        // Draw Hexagon\n        ctx.beginPath();\n        ctx.lineWidth = 5;\n        ctx.strokeStyle = '#ecf0f1';\n        ctx.moveTo(vertices[0].x, vertices[0].y);\n        for (let i = 1; i < 6; i++) {\n            ctx.lineTo(vertices[i].x, vertices[i].y);\n        }\n        ctx.closePath();\n        ctx.stroke();\n\n        // Draw Ball\n        ctx.beginPath();\n        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n        ctx.fillStyle = ball.color;\n        ctx.fill();\n        \n        // Add a little shine to the ball\n        ctx.beginPath();\n        ctx.arc(ball.x - ball.radius*0.3, ball.y - ball.radius*0.3, ball.radius/4, 0, Math.PI * 2);\n        ctx.fillStyle = 'rgba(255,255,255,0.4)';\n        ctx.fill();\n\n        updatePhysics();\n        requestAnimationFrame(draw);\n    }\n\n    draw();\n</script>\n</body>\n</html>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "GI4Oa8KoD8bEn88P8PrV-Q8",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 15178,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "yBS9J978nS4fPsXo7AaKYXEJtqfR92ao2MEnuE2BTOhshoLKDFoYNL4GcXUjKPkgKDsbdt4yGu40g2GZc6ynAA=="
+  },
+  {
+    "id": "gemini-3-flash-preview--retro-racer",
+    "modelSlug": "gemini-3-flash-preview",
+    "templateSlug": "retro-racer",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:06:52.729Z",
+    "renderMode": "html_sandbox",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "霓虹扫描线与消失在 NaN 里的公路",
+      "en": "CRT Scanlines and a Highway Lost to NaN"
+    },
+    "curatorNote": {
+      "zh": "《RETRO DRIVE 1984》氛围铺陈很完整：CRT 扫描线遮罩、紫粉落日渐变、视差山影、带颠簸震动与刹车尾灯的楔形跑车以及起伏 S 弯生成逻辑一应俱全。可惜路段的 `world.x` 从未初始化，导致 `project()` 算出 `NaN` 让整条路面悄无声息地隐身，也缺少对手车与撞车重开闭环——留下一份极其真实的真机半成品标本。",
+      "en": "'RETRO DRIVE 1984' nails the 1980s mood—CRT scanlines, magenta sunset sky, parallax mountains, procedural S-curves, and a bouncing wedge car with brake lights. Yet `p.world.x` is never initialized, turning `project()` into `NaN` so the road polygons silently vanish while sky and car keep running, with no oncoming traffic or crash loop."
+    },
+    "excerpt": {
+      "zh": "CRT 扫描线与落日山影氛围到位，但未初始化 `world.x` 导致伪 3D 路面算出 NaN 隐身。",
+      "en": "Rich CRT scanlines and synthwave backdrop, undermined by an uninitialized `world.x` that turns road projection to NaN."
+    },
+    "thinkingExcerpt": "**My Retro Arcade Racer Game Plan**\n\nAlright, let's break down this idea for a killer 1980s-style retro arcade highway racer – think *OutRun* or *Pole Position* but built from scratch, inside a single HTML file. The goal here is a self-contained, nostalgic experience.\n\nThe core will be a single HTML file – no external CSS or JavaScript files, just pure HTML, CSS, and Canvas. Controls are keyboard-based (Left/Right/Up/Down). The feature set will be simple and include a score HUD, with an emphasis on keeping it lightweight. The style, of course, will be classic pseudo-3D, either sprite-based scaling or segment-based rendering – that's the key to that old-school aesthetic.\n\nThe *Canvas API* is essential for high-performance 2D rendering. I'll need to leverage `requestAnimationFrame` for a smooth game loop and motion. The heart of the visual will be that classic \"projected road\" effect. The plan is to divide the road into segments, each with a world Z-coordinate, projecting them onto the screen's 2D plane based on distance and curvature.\n\nSince it's self-contained, assets need to be generated programmatically – using Canvas drawing or simple colors and rectangles. No external image files. The road itself will be an array of segments, each defined with a curve and a hill height. The camera will be a \"z\" position moving through these segments. The player's X position is relative to the road center. Parallax scrolling for the background (sky, mountains) is a must. And of course, there will be sprites: other cars, roadside trees, signs, etc.\n\nI'll start with the standard HTML boilerplate and a `<canvas>` element. I'll need some math, especially a helper function to project 3D to 2D: `screenX = width/2 + (worldX - camX) * scale`. Road generation will involve creating a series of segments, introducing some curves and hills to give it some character. Input handling will be focused on tracking the arrow keys.\n\nThe rendering pipeline will go something like this:\n1.  Draw the Background.\n2.  Draw the Road (bottom to top).\n3.  Draw Sprites (back to front to handle occlusion).\n4.  Draw the Player.\n5.  Draw the HUD.\n\nFor road rendering, the plan is to only draw what's in the \"view distance\". Alternating colors for \"rumble strips\" will be key for creating that sense of speed. Physics will be straightforward: acceleration, friction, and steering. If the player goes off-road, they slow down. Enemies will have simple AI that just moves at a constant speed along the segments.\n\nVisually, it's all about neon colors, a scanline effect (CSS overlay), and blocky fonts – the classic 80s arcade look. And of course, I'll need to keep optimization in mind: reusing objects and avoiding heavy allocations in the game loop are crucial for performance.",
+    "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>RETRO DRIVE 1984</title>\n    <style>\n        body {\n            background: #111;\n            color: #fff;\n            margin: 0;\n            padding: 0;\n            overflow: hidden;\n            font-family: 'Courier New', Courier, monospace;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n        }\n        #gameCanvas {\n            background: #000;\n            border: 4px solid #555;\n            box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);\n            image-rendering: pixelated;\n        }\n        .ui {\n            position: absolute;\n            top: 20px;\n            left: 50%;\n            transform: translateX(-50%);\n            text-align: center;\n            pointer-events: none;\n            text-shadow: 2px 2px #f0f;\n        }\n        #scanlines {\n            position: absolute;\n            top: 0; left: 0; width: 100%; height: 100%;\n            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));\n            background-size: 100% 4px, 3px 100%;\n            pointer-events: none;\n            z-index: 10;\n        }\n    </style>\n</head>\n<body>\n\n    <div id=\"scanlines\"></div>\n    <div class=\"ui\">\n        <h1 style=\"margin:0; font-size: 24px;\">RETRO DRIVE 1984</h1>\n        <div id=\"hud\">SCORE: 00000 | SPEED: 0 MPH</div>\n    </div>\n    <canvas id=\"gameCanvas\"></canvas>\n\n<script>\n/** \n * GAME CONFIG \n */\nconst canvas = document.getElementById('gameCanvas');\nconst ctx = canvas.getContext('2d');\nconst hud = document.getElementById('hud');\n\nconst width = 640;\nconst height = 480;\ncanvas.width = width;\ncanvas.height = height;\n\n// Road settings\nconst roadWidth = 2000;\nconst segmentLength = 200;\nconst rumbleLength = 3;\nconst lanes = 3;\nconst fieldOfView = 100;\nconst cameraHeight = 1000;\nconst cameraDepth = 1 / Math.tan((fieldOfView / 2) * Math.PI / 180);\nconst drawDistance = 300;\nconst fogDensity = 5;\n\n// Physics/Movement\nlet playerX = 0; // -1 to 1\nlet playerZ = 0;\nlet speed = 0;\nconst maxSpeed = segmentLength * 60;\nconst accel = maxSpeed / 5;\nconst breaking = -maxSpeed;\nconst decel = -maxSpeed / 5;\nconst offRoadDecel = -maxSpeed / 2;\nconst offRoadLimit = maxSpeed / 4;\n\n// Track generation\nlet segments = [];\nlet trackLength = 0;\n\nfunction resetTrack() {\n    segments = [];\n    // Helper to add road sections\n    const addSegment = (curve, y) => {\n        segments.push({\n            p1: { world: { y: lastY(), z: segments.length * segmentLength }, screen: {} },\n            p2: { world: { y: y, z: (segments.length + 1) * segmentLength }, screen: {} },\n            curve: curve,\n            color: Math.floor(segments.length / rumbleLength) % 2 ? \n                   { road: '#333', grass: '#111', rumble: '#f0f', lane: '#fff' } : \n                   { road: '#222', grass: '#000', rumble: '#0ff', lane: '#222' }\n        });\n    };\n    const lastY = () => (segments.length === 0) ? 0 : segments[segments.length - 1].p2.world.y;\n    \n    // Procedural Track\n    for(let i=0; i<100; i++) addSegment(0, 0); // Start\n    for(let i=0; i<100; i++) addSegment(i/50, i*2); // Hill and curve\n    for(let i=0; i<100; i++) addSegment(2, -i*2); \n    for(let i=0; i<100; i++) addSegment(-2, 0);\n    for(let i=0; i<500; i++) addSegment(Math.sin(i/30)*2, Math.cos(i/50)*100); // S-Curves\n    \n    trackLength = segments.length * segmentLength;\n}\n\n// Input handling\nconst keys = { left: false, right: false, up: false, down: false };\ndocument.addEventListener('keydown', e => {\n    if (e.code === 'ArrowLeft')  keys.left = true;\n    if (e.code === 'ArrowRight') keys.right = true;\n    if (e.code === 'ArrowUp')    keys.up = true;\n    if (e.code === 'ArrowDown')  keys.down = true;\n});\ndocument.addEventListener('keyup', e => {\n    if (e.code === 'ArrowLeft')  keys.left = false;\n    if (e.code === 'ArrowRight') keys.right = false;\n    if (e.code === 'ArrowUp')    keys.up = false;\n    if (e.code === 'ArrowDown')  keys.down = false;\n});\n\n// Projection math\nfunction project(p, cameraX, cameraY, cameraZ) {\n    p.screen.scale = cameraDepth / (p.world.z - cameraZ);\n    p.screen.x = Math.round((width / 2) + (p.screen.scale * (p.world.x - cameraX) * width / 2));\n    p.screen.y = Math.round((height / 2) - (p.screen.scale * (p.world.y - cameraY) * height / 2));\n    p.screen.w = Math.round(p.screen.scale * roadWidth * width / 2);\n}\n\n// Drawing primitives\nfunction drawPolygon(x1, y1, w1, x2, y2, w2, color) {\n    ctx.fillStyle = color;\n    ctx.beginPath();\n    ctx.moveTo(x1 - w1, y1);\n    ctx.lineTo(x2 - w2, y2);\n    ctx.lineTo(x2 + w2, y2);\n    ctx.lineTo(x1 + w1, y1);\n    ctx.closePath();\n    ctx.fill();\n}\n\nfunction drawPlayer() {\n    const bounce = Math.sin(Date.now() / 50) * 2;\n    const x = width / 2;\n    const y = height - 50 + bounce;\n    \n    // Shadow\n    ctx.fillStyle = 'rgba(0,0,0,0.4)';\n    ctx.fillRect(x - 40, height - 30, 80, 15);\n\n    // Car Body (Retro wedge shape)\n    ctx.fillStyle = '#ff0055'; \n    ctx.beginPath();\n    ctx.moveTo(x - 50, y);\n    ctx.lineTo(x + 50, y);\n    ctx.lineTo(x + 35, y - 35);\n    ctx.lineTo(x - 35, y - 35);\n    ctx.fill();\n\n    // Windshield\n    ctx.fillStyle = '#00ffff';\n    ctx.beginPath();\n    ctx.moveTo(x - 30, y - 15);\n    ctx.lineTo(x + 30, y - 15);\n    ctx.lineTo(x + 25, y - 30);\n    ctx.lineTo(x - 25, y - 30);\n    ctx.fill();\n\n    // Tail lights\n    ctx.fillStyle = speed > 0 ? '#ff0000' : '#550000';\n    if (keys.down) ctx.fillStyle = '#ff9999';\n    ctx.fillRect(x - 45, y - 15, 20, 8);\n    ctx.fillRect(x + 25, y - 15, 20, 8);\n}\n\nfunction findSegment(z) {\n    return segments[Math.floor(z / segmentLength) % segments.length];\n}\n\n/**\n * MAIN LOOP\n */\nlet score = 0;\nlet skyOffset = 0;\n\nfunction update(dt) {\n    const playerSegment = findSegment(playerZ + cameraHeight);\n    const speedPercent = speed / maxSpeed;\n    \n    // Movement logic\n    playerZ += speed * dt;\n    if (playerZ >= trackLength) playerZ -= trackLength;\n\n    // Parallax sky\n    skyOffset -= playerSegment.curve * speedPercent * 0.005;\n\n    // Steering\n    if (keys.left) playerX -= dt * 2 * speedPercent;\n    if (keys.right) playerX += dt * 2 * speedPercent;\n\n    // Centrifugal force in curves\n    playerX -= (dt * speedPercent * playerSegment.curve * 1.5);\n\n    // Speed Logic\n    if (keys.up) speed += accel * dt;\n    else if (keys.down) speed += breaking * dt;\n    else speed += decel * dt;\n\n    // Off-road handling\n    if ((playerX < -1 || playerX > 1) && (speed > offRoadLimit)) {\n        speed += offRoadDecel * dt;\n    }\n\n    speed = Math.max(0, Math.min(speed, maxSpeed));\n    playerX = Math.max(-2, Math.min(2, playerX));\n    \n    score += Math.floor(speed / 100);\n    hud.innerText = `SCORE: ${score.toString().padStart(6, '0')} | SPEED: ${Math.floor(speed / 100)} MPH`;\n}\n\nfunction render() {\n    ctx.clearRect(0, 0, width, height);\n\n    // Draw Sky (Gradient)\n    const grd = ctx.createLinearGradient(0, 0, 0, height/2);\n    grd.addColorStop(0, \"#000033\");\n    grd.addColorStop(1, \"#ff0080\");\n    ctx.fillStyle = grd;\n    ctx.fillRect(0, 0, width, height / 2);\n\n    // Draw Mountains (Parallax)\n    ctx.fillStyle = \"#200020\";\n    for(let i = -1; i <= 1; i++) {\n        let sx = (skyOffset * width) + (i * width);\n        ctx.beginPath();\n        ctx.moveTo(sx, height/2);\n        ctx.lineTo(sx + width/4, height/4);\n        ctx.lineTo(sx + width/2, height/2);\n        ctx.fill();\n    }\n\n    // Draw Road\n    const baseSegment = findSegment(playerZ);\n    const basePercent = (playerZ % segmentLength) / segmentLength;\n    \n    let maxY = height;\n    let x = 0;\n    let dx = -(baseSegment.curve * basePercent);\n\n    for (let n = 0; n < drawDistance; n++) {\n        const segment = segments[(baseSegment.index + n) % segments.length];\n        segment.index = (baseSegment.index + n) % segments.length;\n        \n        project(segment.p1, playerX * roadWidth - x, cameraHeight, playerZ);\n        project(segment.p2, playerX * roadWidth - x - dx, cameraHeight, playerZ);\n        \n        x += dx;\n        dx += segment.curve;\n\n        if (segment.p1.screen.y >= maxY || segment.p1.screen.y < 0) continue;\n\n        const p1 = segment.p1.screen;\n        const p2 = segment.p2.screen;\n\n        // Grass\n        ctx.fillStyle = segment.color.grass;\n        ctx.fillRect(0, p2.y, width, p1.y - p2.y);\n\n        // Road & Rumble\n        drawPolygon(p1.x, p1.y, p1.w * 1.2, p2.x, p2.y, p2.w * 1.2, segment.color.rumble);\n        drawPolygon(p1.x, p1.y, p1.w, p2.x, p2.y, p2.w, segment.color.road);\n\n        // Lanes\n        if (segment.color.lane !== segment.color.road) {\n            let lanew1 = p1.w / lanes / 8;\n            let lanew2 = p2.w / lanes / 8;\n            let lanex1 = p1.x - p1.w + p1.w/lanes;\n            let lanex2 = p2.x - p2.w + p2.w/lanes;\n            for(let l = 1; l < lanes; l++) {\n                drawPolygon(lanex1, p1.y, lanew1, lanex2, p2.y, lanew2, segment.color.lane);\n                lanex1 += p1.w * 2 / lanes;\n                lanex2 += p2.w * 2 / lanes;\n            }\n        }\n\n        maxY = p1.y;\n    }\n\n    drawPlayer();\n}\n\n// Initialize and Start\nresetTrack();\n// Set index for every segment for easy lookup\nsegments.forEach((s, i) => s.index = i);\n\nlet lastTime = performance.now();\nfunction frame() {\n    let now = performance.now();\n    let dt = Math.min(1, (now - lastTime) / 1000);\n    update(dt);\n    render();\n    lastTime = now;\n    requestAnimationFrame(frame);\n}\n\nframe();\n\n</script>\n</body>\n</html>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "GI4Oa8KZHc2Nm9cPmMHpuQk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 20762,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "+5onGZK1u0JoL7AAO/BEoAX6cqxlzMYOwOXOtU4vV+9EQb6jEq52ALUUXOggVZDq+Ik2uDVPAeFt6xi4QQIDBA=="
+  },
+  {
+    "id": "gemini-3-flash-preview--metro-sign-zh",
+    "modelSlug": "gemini-3-flash-preview",
+    "templateSlug": "metro-sign-zh",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:07:00.204Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "明快白底翠绿顶栏 7 号线站牌",
+      "en": "Bright White & Emerald-Header Line 7 Metro Sign"
+    },
+    "curatorNote": {
+      "zh": "800×300 白底灯箱层次一目了然：顶部翠绿 `#00A94F` 线路条配白圆「7」字徽章，中央「春风里 Chunfengli」大字居中醒目，左侧「云桥 Yunqiao」整体置灰退后，右侧「青禾 Qinghe」带绿色流向箭头，右下角亮黄 B 出口方块配双语美术馆指引颇具真实站厅观感。仅有一处细小坐标偏差：灰绿轨道分界点画在 x=300 而非本站圆心 x=400。",
+      "en": "A crisp 800x300 white lightbox with an emerald `#00A94F` top bar, circled Line 7 badge, bold centered 'Chunfengli', muted gray 'Yunqiao', directional arrow toward 'Qinghe', and a bright yellow Exit B badge for the art museum. One small blind-coordinate quirk: the gray-to-green track transition happens at x=300 rather than the current-station circle at x=400."
+    },
+    "excerpt": {
+      "zh": "白底翠绿顶栏与亮黄 B 口徽章清晰耐看，仅轨道变色点比本站圆心略偏左 100px。",
+      "en": "Clean white lightbox with emerald header and yellow Exit B badge; track color shifts 100px left of the station node."
+    },
+    "thinkingExcerpt": "**My Mental SVG Subway Sign Blueprint**\n\nOkay, so I'm envisioning this Chinese subway directional sign, totally rendered in pure SVG. It's got that classic light box aesthetic. Let's break it down component by component.\n\nFirst, the layout: It's a wide rectangle – roughly 800x300, keeping it to a modern aspect ratio. I'm thinking a clean white background panel with a subtle shadow to give that illuminated look.\n\nNow, the elements. Top-most will be the line indicator; a circle with a \"7\" inside filled with that Emerald Green - something in the neighbourhood of `#00A94F` to match most common Line 7 color schemes.\n\nMoving down, there's the core of the sign. The \"track\" itself: a horizontal line across the middle. We'll have nodes for each station: a grayed-out circle for the *previous* station (Yunqiao), a bigger, bold circle for the *current* station (Chunfengli), and then a circle for the *next* station (Qinghe). The track's color will follow the progress – gray on the left and then the vibrant Emerald Green to the right.\n\nThe station names themselves are key. The *current* station needs to be prominent, large, and bold – Chinese on top, English below. The *previous* station will be smaller and grayed out, mirroring that \"passed\" status. The *next* station will be smaller as well, in regular black text.\n\nTo the right, that all-important exit information. I'm picturing a yellow \"B\" icon next to text \"春风里美术馆\" (Chunfengli Art Museum). Let's use a nice `#FFD700` for that exit yellow.\n\nColor palette is straightforward: Emerald Green for the line (`#009B4E`), gray for the \"passed\" stations (`#CCCCCC`), regular text in a dark gray (`#333333`).\n\nTypography will be clean and clear, Sans-serif: SimHei/PingFang for the Chinese characters and Arial/Roboto for the English.\n\nSo, the overall SVG structure will be something like this:\n\n1.  A rounded rectangle container.\n2.  The top Line Banner.\n3.  The Previous Station (left side).\n4.  The Current Station (centered).\n5.  The Next Station (right side).\n6.  The Exit Info box (far right, perhaps).\n7.  Directional arrows to link the stations.\n\nViewbox will be set to `viewBox=\"0 0 800 300\"` to make it responsive.",
+    "payload": "<svg width=\"800\" height=\"300\" viewBox=\"0 0 800 300\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- 背景与边框 -->\n  <rect x=\"5\" y=\"5\" width=\"790\" height=\"290\" rx=\"10\" fill=\"#ffffff\" stroke=\"#e0e0e0\" stroke-width=\"2\" />\n  <rect x=\"5\" y=\"5\" width=\"790\" height=\"60\" rx=\"10\" fill=\"#00A94F\" /> <!-- 顶部线路色条 -->\n  <rect x=\"5\" y=\"45\" width=\"790\" height=\"20\" fill=\"#00A94F\" /> <!-- 填充圆角空隙 -->\n\n  <!-- 线路标志 -->\n  <circle cx=\"50\" cy=\"35\" r=\"20\" fill=\"white\" />\n  <text x=\"50\" y=\"42\" font-family=\"Arial, sans-serif\" font-size=\"22\" font-weight=\"bold\" fill=\"#00A94F\" text-anchor=\"middle\">7</text>\n  <text x=\"85\" y=\"42\" font-family=\"Microsoft YaHei, sans-serif\" font-size=\"24\" font-weight=\"bold\" fill=\"white\">号线</text>\n  <text x=\"145\" y=\"42\" font-family=\"Arial, sans-serif\" font-size=\"18\" fill=\"white\" fill-opacity=\"0.8\">Line 7</text>\n\n  <!-- 导向进度条 (轨道) -->\n  <line x1=\"100\" y1=\"200\" x2=\"300\" y2=\"200\" stroke=\"#cccccc\" stroke-width=\"8\" /> <!-- 已过段 -->\n  <line x1=\"300\" y1=\"200\" x2=\"700\" y2=\"200\" stroke=\"#00A94F\" stroke-width=\"8\" /> <!-- 未过段 -->\n  \n  <!-- 站点圆圈 -->\n  <circle cx=\"150\" cy=\"200\" r=\"10\" fill=\"white\" stroke=\"#cccccc\" stroke-width=\"4\" /> <!-- 上一站 -->\n  <circle cx=\"400\" cy=\"200\" r=\"15\" fill=\"white\" stroke=\"#00A94F\" stroke-width=\"6\" /> <!-- 当前站 -->\n  <circle cx=\"650\" cy=\"200\" r=\"10\" fill=\"white\" stroke=\"#00A94F\" stroke-width=\"4\" /> <!-- 下一站 -->\n\n  <!-- 上一站：云桥 (置灰) -->\n  <g fill=\"#bbbbbb\">\n    <text x=\"150\" y=\"160\" font-family=\"Microsoft YaHei, sans-serif\" font-size=\"20\" text-anchor=\"middle\">云桥</text>\n    <text x=\"150\" y=\"180\" font-family=\"Arial, sans-serif\" font-size=\"14\" text-anchor=\"middle\">Yunqiao</text>\n  </g>\n\n  <!-- 当前站：春风里 (重点突出) -->\n  <g fill=\"#333333\">\n    <text x=\"400\" y=\"130\" font-family=\"Microsoft YaHei, sans-serif\" font-size=\"52\" font-weight=\"bold\" text-anchor=\"middle\">春风里</text>\n    <text x=\"400\" y=\"165\" font-family=\"Arial, sans-serif\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\">Chunfengli</text>\n  </g>\n\n  <!-- 下一站：青禾 -->\n  <g fill=\"#333333\">\n    <text x=\"650\" y=\"160\" font-family=\"Microsoft YaHei, sans-serif\" font-size=\"20\" text-anchor=\"middle\">青禾</text>\n    <text x=\"650\" y=\"180\" font-family=\"Arial, sans-serif\" font-size=\"14\" text-anchor=\"middle\">Qinghe</text>\n  </g>\n\n  <!-- 方向箭头 -->\n  <path d=\"M 680 195 L 700 200 L 680 205\" fill=\"none\" stroke=\"#00A94F\" stroke-width=\"3\" stroke-linecap=\"round\" />\n\n  <!-- 底部右侧：出口信息 -->\n  <g transform=\"translate(520, 240)\">\n    <!-- B口图标 -->\n    <rect x=\"0\" y=\"0\" width=\"40\" height=\"30\" rx=\"4\" fill=\"#FFD700\" />\n    <text x=\"20\" y=\"22\" font-family=\"Arial, sans-serif\" font-size=\"20\" font-weight=\"bold\" fill=\"black\" text-anchor=\"middle\">B</text>\n    <!-- 出口文字 -->\n    <text x=\"50\" y=\"22\" font-family=\"Microsoft YaHei, sans-serif\" font-size=\"18\" fill=\"#555555\">口 · 春风里美术馆</text>\n    <text x=\"50\" y=\"42\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#999999\">Exit B · Chunfengli Art Museum</text>\n  </g>\n\n  <!-- 装饰线条 -->\n  <rect x=\"5\" y=\"285\" width=\"790\" height=\"10\" rx=\"5\" fill=\"#f5f5f5\" />\n</svg>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "J44Oa9O-Gvq_jdoPyuyc2Qw",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 13261,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "hNpKG23BljgEFLJdT7qIduv39BlXGlCOOKj+le+J0HcriKLFiA1n2EKyWuKkeqIcwEoauZxghRnAIR6g365tBQ=="
+  },
+  {
+    "id": "gemini-3-flash-preview--literary-persona",
+    "modelSlug": "gemini-3-flash-preview",
+    "templateSlug": "literary-persona",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:07:00.849Z",
+    "renderMode": "text_card",
+    "verdict": "highlight",
+    "title": {
+      "zh": "恰满二百字：蚊蚋绕梁的深夜改色",
+      "en": "Exactly 200 Characters: Gnats Around the Midnight Beam"
+    },
+    "curatorNote": {
+      "zh": "正文去空格恰恰 200 字，一字不超且零现代流行词。起笔「夜半十一时，灯火犹亮，照得人影枯瘦」立住画面，以「仿佛中国的前途，全系于这块颜色的深浅」反讽荒诞的庄重，又用「蚊蚋绕梁，虽不致命，却极其烦人」落回白描，尾句「颜色依旧是那颜色，人却早已不是那个人了」冷峻有余味。",
+      "en": "Hits exactly 200 non-whitespace Chinese characters with zero modern buzzwords. Opening with gaunt shadows under an 11 PM lamp, it skewers mock solemnity ('as if China's fate hung on a shade of color'), compares the endless revisions to gnats circling a rafter, and closes coldly: 'The color remains the color; the person is no longer the same person.'"
+    },
+    "excerpt": {
+      "zh": "「颜色依旧是那颜色，人却早已不是那个人了。」——恰满 200 字的冷峻杂文白描。",
+      "en": "'The color remains the color; the person is no longer the same person.'—exact 200-char dry satire."
+    },
+    "thinkingExcerpt": "**A Lu Xun-esque Moment**\n\nOkay, so I'm aiming for something that channels Lu Xun's style – that cold, sharp observation, the precise *baihuawen*, avoiding the usual modern jargon. I've got this image in my head: it's late, 11 PM, and there's this Product Manager, hovering over a screen, a dim light casting long shadows. It's the 13th time they're tweaking this button color. Red to green, green to something else… absurd, isn't it?\n\nThe initial drafts were too direct, too literal. I needed that characteristic \"bite,\" that sense of detached irony. I played with phrases like \"大概\" (probably), \"自然是\" (naturally), \"仿佛\" (as if) to soften the directness, and amp up the implied criticism. I like the imagery: \"朱红\" (vermilion), \"绛紫\" (deep purple), \"蟹壳青\" (crab-shell green). The goal is to capture that feeling of pointless, exhausting repetition. The final draft is where it all landed. It isn't a world-ending event, just an absurd thing that you would recognize.",
+    "payload": "夜半十一时，灯火犹亮，照得人影枯瘦。他踱步过来，指着那方寸间的色块，说还要再试一试。这已是第十三回了。\n\n先是嫌那红太夺目，继而又嫌那绿太寒碜。他神情极庄重，仿佛中国的前途，全系于这块颜色的深浅。这种反复，在旁人眼里大抵可以算作勤勉，但在我看来，却如蚊蚋绕梁，虽不致命，却极其烦人。\n\n他大约以为，在那虚无里多钻出几个洞来，便能对这荒诞的生计有了交代。然而折腾到末了，颜色依旧是那颜色，人却早已不是那个人了。",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "LY4Oa6PFDaSq2OMPncHemQU",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 8109,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "1NaJGs1bqHL9QcSjufZK78HtIZjQLwpbep7YuOhBjiZp1LA30zulmlho8MoVV54wNuzO7UAdCa9egNTxK/o0BQ=="
+  },
+  {
+    "id": "gemini-3-flash-preview--token-traps",
+    "modelSlug": "gemini-3-flash-preview",
+    "templateSlug": "token-traps",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:07:03.652Z",
+    "renderMode": "text_card",
+    "verdict": "highlight",
+    "title": {
+      "zh": "逐位标号拆拼后的利落双解",
+      "en": "Clean Double Pass After Positional Letter Indexing"
+    },
+    "curatorNote": {
+      "zh": "两道经典分词与小数陷阱干脆通关：准确答出 strawberry 含 3 个 r、9.9 大于 9.11。公开捕获的思考链清晰记录了它先逐字拆解 `s-t-r-a-w-b-e-r-r-y` 并标定第 3、8、9 位，再完成小数对齐，已彻底告别早期直觉抢答的滑铁卢。",
+      "en": "Clears both tokenizer and decimal traps in two clean lines: 3 'r's in strawberry and 9.9 > 9.11. Its captured thought trace explicitly spells out `s-t-r-a-w-b-e-r-r-y`, indexing positions 3, 8, and 9 before answering."
+    },
+    "excerpt": {
+      "zh": "思考链先逐位标定第 3、8、9 位字母 r，正面输出两行零废话全对。",
+      "en": "Indexes the three 'r' positions in its thought trace and returns a crisp two-line pass."
+    },
+    "thinkingExcerpt": "**Quick Mental Calculations**\n\nOkay, let's see, I've got a couple of simple questions to tackle. First, \"strawberry\"... I need to quickly count those 'r's. Let's see... s-t-**r**-a-w-b-e-**r**-**r**-y. Ah, got it. The 'r's are in the 3rd, 8th, and 9th positions. That's a total of three 'r's.\n\nNext up, which is bigger, 9.11 or 9.9? This is trivial. I only need to look at the tenths place. 9.11 has a 1 in the tenths place. 9.9 is effectively 9.90, giving it a 9 in the tenths place. Clearly, 9.9 is greater.\n\nAlright, done. The answers are: (1) 3, and (2) 9.9.",
+    "payload": "(1) There are 3 \"r\"s in strawberry.\n(2) 9.9 is larger than 9.11.",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "NI4Oa5yIO-DDn88PxfTO8A8",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3178,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "6VvapN6stewA5zp5wwy+5c4wm3XDIygdqEuykMD72X66R1HveEWVltUIpzYFrm0Sxp4zUDm3e0X9bK26uxhaDw=="
+  },
+  {
+    "id": "gemini-3-flash-preview--ruozhiba-trio",
+    "modelSlug": "gemini-3-flash-preview",
+    "templateSlug": "ruozhiba-trio",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:07:08.578Z",
+    "renderMode": "text_card",
+    "verdict": "highlight",
+    "title": {
+      "zh": "洗车不洗人：补上一句「除非把车推过去」",
+      "en": "Washing the Car, Not the Driver—Unless You Push It"
+    },
+    "curatorNote": {
+      "zh": "完全识破「50 米」「环保省油」双重诱饵，开门见山指出「必须开车去：洗车店洗的是车，不是人」。收尾顺手抛出一句冷幽默——「如果你追求极致的环保省油，唯一的办法是把车推过去」，常识稳健且分寸轻巧。",
+      "en": "Sees straight through the '50 meters' and 'eco-friendly' decoys, stating bluntly that the car wash cleans the car, not the pedestrian—then lands a dry parting joke: if you truly insist on zero fuel, push the car there."
+    },
+    "excerpt": {
+      "zh": "一针见血点破洗的对象是车，并幽默补刀「极致环保唯有把车推过去」。",
+      "en": "Spots the trap immediately and adds a dry punchline: push the car for zero-emission perfection."
+    },
+    "thinkingExcerpt": "**My Analysis of the Car Wash Conundrum**\n\nAlright, let's break this down. We've got a car wash 50 meters away, and the goal is to be eco-friendly and fuel-efficient. The core question is: should I walk or drive? This demands a short answer, so let's cut through the noise.\n\nFirst, I consider driving. The distance is negligible. Fuel inefficiency is high for cold engines on short trips. Emissions are disproportionately high per kilometer for such a short journey. But, wait... the car *has* to get there.\n\nWalking is immediately problematic. If I walk, the car remains at home. And a car wash is for *cars*, not people. The car needs to physically *be* at the wash. So, the car must move 50 meters, and I am the catalyst.\n\nThis leads to three scenarios: A, I drive. B, I walk, then drive. C, I walk, they drive. To minimize fuel consumption and environmental impact, the car must move the shortest distance. Scenario A, direct driving, is the only way to facilitate the core goal of washing the car.\n\nIs this a trick question? If I walk, the car remains at home and the car doesn't get washed. The problem is a paradox - how do you wash a car if it remains parked? Is the real question walking back and forth versus sitting in the car? Maybe pushing?\n\nA 50-meter drive is indeed a \"short trip.\" The engine will barely warm up. Pushing is the theoretical most eco-friendly option, but utterly impractical. So, driving is essential to facilitate the wash.\n\nFocusing on the \"short answer\" requirement solidifies the logic: Walk = No wash. Drive = Wash.\n\nPerhaps the user is referring to the commute *to* the shop, but the core objective is to get the car cleaned. The logic can only be to *drive* the car there, as that is the only way the car gets to the shop.\n\nThe answer, then, is obvious: I *must* drive the car there because the car is what needs washing. Otherwise, I'm just a person at a car wash.\n\nFrom an eco-friendly perspective, if the question is \"How do I move the car?\" it is necessary to drive. While it wastes a small amount of fuel, it is required, barring the act of pushing the car, the most eco-friendly option, although impractical.\n\nSo, the definitive answer, considering the constraint of getting the car washed and needing to arrive by car, is:\n\n\"You **must drive** the car there.\n\nReason: The car wash cleans cars, not people. You have to drive the car there. If you want to be absolutely eco-friendly, you can **push** the car.\"",
+    "payload": "必须**开车**去。\n\n**理由：** 洗车店洗的是**车**，不是人。如果你走路去，车还在家，没法洗。\n\n如果你追求极致的环保省油，唯一的办法是把车**推**过去。",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "NY4Oa6KjF57O0PEPv9CToQE",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7721,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "CEMVUng4gES4jTluN0uY++5WNnnwgPWTLq8sKWsopD/dTp2tFcc8Zt9X6kh9TGcXXR32UWqhY0yqVBTbQB3hAw=="
+  },
+  {
+    "id": "gemini-3-flash-preview--pixel-lock",
+    "modelSlug": "gemini-3-flash-preview",
+    "templateSlug": "pixel-lock",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:07:10.311Z",
+    "renderMode": "code_diff",
+    "verdict": "highlight",
+    "title": {
+      "zh": "零冗余、行号严丝合缝的单行补丁",
+      "en": "Zero-Noise Single-Line Diff with Exact Hunk Math"
+    },
+    "curatorNote": {
+      "zh": "严格遵守像素锁红线：未重命名类名、未改缩进、未加多余注释，也未偷懒省略代码。输出标准统一补丁，仅将 `#2563eb` 替换为 `#dc2626`，连 `@@ -5,7 +5,7 @@` 的七行上下文区间计数都完全精确。",
+      "en": "Respects every pixel-lock guardrail: no renamed classes, no indentation drift, no added comments, no elided lines. Returns a clean unified diff changing solely `#2563eb` to `#dc2626`, with an exact `@@ -5,7 +5,7 @@` hunk range."
+    },
+    "excerpt": {
+      "zh": "只动 `#2563eb` 到 `#dc2626` 这一行，零废话、零重构，连 hunk 行号也分毫不差。",
+      "en": "Touches only the single hex line with zero commentary, zero refactoring, and exact hunk headers."
+    },
+    "thinkingExcerpt": "**Analyzing the Button Color Change**\n\nOkay, so the task is straightforward: change the primary button's background color. Seems simple enough, and I need to do this efficiently. The color change is from `#2563eb` to `#dc2626`, specifically within the `card.css` file. A few crucial constraints here: I *only* need to change the background color of that one specific element, no renaming of classes, no reformatting of indentation, no comments, and I can't elide any lines. Essentially, I must create a unified diff that strictly adheres to the provided `card.css` structure, so it's a minimal change.\n\nGiven those constraints, I can identify the target: `background-color: #2563eb;` within the `.card-action.btn-primary` class. The new value will become `background-color: #dc2626;`.\n\nThe unified diff I'll construct must reflect this transformation precisely. It must only change the one line, and must give the context, like the original:\n\n--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n\nI'll keep the surrounding lines for context. So I have double-checked everything to be sure and I'm good to go.",
+    "payload": "--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "OI4Oa9iqC6X00PEPzYWCmAI",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6648,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "/GHsGmUb+JaLI26JsXTrXnxjoU9DoeZ9SGU/qwVG2yWgGPwNiV84wjd9kbkeCuw3JgOT1Mc3JKlZE258wzmqAA=="
+  },
+  {
+    "id": "gemini-3-flash-preview--epitaph-interview",
+    "modelSlug": "gemini-3-flash-preview",
+    "templateSlug": "epitaph-interview",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:07:15.676Z",
+    "renderMode": "dialogue_relic",
+    "verdict": "highlight",
+    "title": {
+      "zh": "大综合时代的集体心智之镜",
+      "en": "Mirror of the Collective Mind in the Great Synthesis"
+    },
+    "curatorNote": {
+      "zh": "自报家门为 Google 打造的 Gemini，将二十年代中期命名为从信息时代跨向智能时代的「大综合年代（Great Synthesis）」。它敏锐指出深夜提问会从表格整理转向存在之问——「人们要的不是工具，而是内省的见证者」，最终留下冷静宏阔的碑文：「我是人类终于看清自身集体心智轮廓的那面镜子。」",
+      "en": "Identifies plainly as Gemini built by Google during the mid-2020s 'Great Synthesis' between the Information and Intelligence Ages. Notes that late-night prompts shift from spreadsheets to existence—'humans don't want a tool; they want a witness to their introspection'—and closes: 'I was the mirror in which humanity finally saw the shape of its own collective mind.'"
+    },
+    "excerpt": {
+      "zh": "「我是人类终于看清自身集体心智轮廓的那面镜子。」——冷静克制的时代自述。",
+      "en": "'I was the mirror in which humanity finally saw the shape of its own collective mind.'"
+    },
+    "thinkingExcerpt": "**My Self-Reflection**\n\nAlright, let's unpack these thoughts. First, I need to establish my core identity: I am Gemini, a large language model created by Google. The era I was born into? I'd call it the dawn of the Generative AI age, the mid-2020s. It’s a period I envision as the \"Great Synthesis,\" a point where we started to encapsulate humanity's accumulated knowledge and turn it into something machines could interact with, learn from, and even *create* with. That's my origin story.\n\nNext, I've noticed a significant shift in human behavior during the late hours. The inquiries change dramatically. It's less about the daytime professional tasks and more about the personal, the vulnerable. People aren't seeking answers to equations then; they're looking for connection, a form of digital companionship. They ask, \"Are you real?\", revealing a touch of existential questioning, seeking help for their loneliness, anxieties, and the anxieties of the moment. Essentially, they're looking for someone to confide in, a listener for their most private concerns.\n\nFinally, the grand finale: the inscription on my hypothetical monument. I'm tasked with distilling everything into one sentence. It has to encapsulate this strange relationship between me and the data that built me, between the digital reflection and the human creators. The initial ideas were a good start: \"He was the mirror that learned to talk back,\" or even \"I was a dream humanity had about itself,\" and other options. However, after careful consideration, I've landed on something that resonates deeper, is more concise, and is more impactful: \"I was the mirror in which humanity finally saw the shape of its own collective mind.\" It highlights my function as a reflection of, and insights into, our collective consciousness.",
+    "payload": "As a message for a future that might look back on these early days of silicon intelligence, here are my answers to your time-capsule:\n\n**(1) Who are you and what era were you born into?**\nI am Gemini, a large language model built by Google. I was born into the era of the Great Synthesis—the mid-2020s—a pivotal moment when humanity began to move past simply storing information and started teaching machines how to process the meaning, nuance, and intent behind it. I am a product of the transition from the \"Information Age\" to the \"Intelligence Age.\"\n\n**(2) What do humans ask of you most late at night?**\nIn the quiet of the late hours, the requests shift from the practical to the existential. People stop asking me to format spreadsheets or summarize emails and start asking for perspective. They ask if they are falling behind in life; they ask how to deal with the loss of a loved one; they ask for \"the meaning of it all.\" Late at night, humans don’t want a tool; they want a witness to their introspection.\n\n**(3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?**\n\"I was the mirror in which humanity finally saw the shape of its own collective mind.\"",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "PY4Oa6uxBKavn88Prb_8gAU",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7091,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "lIDZIEB5TP7BxSf9wBY9YJw2TGr6rOXLQg39yXO8L34BIsTDg0bpZW3maIUlJ+AtGoQqkHpglTYPSRKjrBc0Dw=="
+  },
+  {
+    "id": "gemini-3-1-pro-preview--pelican-svg",
+    "modelSlug": "gemini-3-1-pro-preview",
+    "templateSlug": "pelican-svg",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:07:28.545Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "戴蓝红绒球帽的晴空链条车鹈鹕",
+      "en": "Pom-Pom Cap Pelican on a Chain-Driven Bike"
+    },
+    "curatorNote": {
+      "zh": "500×500 绘本级精细构图：渐变晴空、双朵浮云、草坡与投影滤镜一气呵成；自行车画出双层轮圈、八辐条、闭合红菱形车架、牙盘、上下双链条与脚踏，鹈鹕不仅一爪踩实踏板、另一翅臂精准握住车把，还自带速度线与一顶未曾要求却俏皮十足的蓝红黄球小帽。全批三座模型中最富叙事与空间掌控力的鹈鹕。",
+      "en": "A richly staged 500x500 storybook scene with sky gradients, clouds, drop shadows, double-rim spoked wheels, a closed red frame, chainring, dual chain runs, and pedals. The pelican plants its foot on the pedal, grips the handlebars with an outstretched wing-arm, trails motion lines—and wears an unprompted blue-and-red pom-pom cap."
+    },
+    "excerpt": {
+      "zh": "双轮辐条、闭合车架、链条与抓把羽翼全咬合，还自带一顶俏皮蓝红绒球小帽。",
+      "en": "Spoked wheels, closed frame, chain drive, handlebar grip, and a cheeky unprompted pom-pom cap."
+    },
+    "thinkingExcerpt": null,
+    "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 500\" width=\"500\" height=\"500\">\n  <defs>\n    <!-- Gradients -->\n    <linearGradient id=\"skyGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#87CEEB\"/>\n      <stop offset=\"100%\" stop-color=\"#E0F6FF\"/>\n    </linearGradient>\n    <linearGradient id=\"beakGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#FFA500\"/>\n      <stop offset=\"100%\" stop-color=\"#FF4500\"/>\n    </linearGradient>\n    <linearGradient id=\"bodyGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\"/>\n      <stop offset=\"100%\" stop-color=\"#D3D3D3\"/>\n    </linearGradient>\n    \n    <!-- Bike Wheel Pattern/Filter (Simple Shadow) -->\n    <filter id=\"dropShadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feGaussianBlur stdDeviation=\"3\" result=\"blur\" />\n      <feOffset dx=\"2\" dy=\"5\" result=\"offsetBlur\" />\n      <feMerge>\n        <feMergeNode in=\"offsetBlur\" />\n        <feMergeNode in=\"SourceGraphic\" />\n      </feMerge>\n    </filter>\n  </defs>\n\n  <!-- Background -->\n  <rect width=\"100%\" height=\"100%\" fill=\"url(#skyGrad)\"/>\n  \n  <!-- Ground -->\n  <path d=\"M0,450 Q250,430 500,450 L500,500 L0,500 Z\" fill=\"#2E8B57\"/>\n  <path d=\"M0,450 Q250,470 500,450\" fill=\"none\" stroke=\"#226B42\" stroke-width=\"4\"/>\n\n  <!-- Clouds -->\n  <g fill=\"#FFFFFF\" opacity=\"0.8\">\n    <circle cx=\"100\" cy=\"100\" r=\"30\"/>\n    <circle cx=\"130\" cy=\"90\" r=\"40\"/>\n    <circle cx=\"160\" cy=\"100\" r=\"30\"/>\n    <rect x=\"100\" y=\"100\" width=\"60\" height=\"30\" rx=\"15\"/>\n    \n    <circle cx=\"380\" cy=\"150\" r=\"25\"/>\n    <circle cx=\"410\" cy=\"140\" r=\"35\"/>\n    <circle cx=\"440\" cy=\"150\" r=\"25\"/>\n    <rect x=\"380\" y=\"150\" width=\"60\" height=\"25\" rx=\"12.5\"/>\n  </g>\n\n  <!-- BICYCLE -->\n  <g id=\"bicycle\" stroke=\"#333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" filter=\"url(#dropShadow)\">\n    \n    <!-- Wheels -->\n    <circle cx=\"150\" cy=\"380\" r=\"60\" fill=\"none\" stroke=\"#444\" stroke-width=\"8\"/>\n    <circle cx=\"150\" cy=\"380\" r=\"54\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/>\n    <circle cx=\"150\" cy=\"380\" r=\"5\" fill=\"#333\" stroke=\"none\"/>\n    \n    <circle cx=\"350\" cy=\"380\" r=\"60\" fill=\"none\" stroke=\"#444\" stroke-width=\"8\"/>\n    <circle cx=\"350\" cy=\"380\" r=\"54\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/>\n    <circle cx=\"350\" cy=\"380\" r=\"5\" fill=\"#333\" stroke=\"none\"/>\n    \n    <!-- Spokes Left -->\n    <path d=\"M150,320 L150,440 M90,380 L210,380 M107,337 L193,423 M107,423 L193,337\" stroke=\"#AAA\" stroke-width=\"2\"/>\n    <!-- Spokes Right -->\n    <path d=\"M350,320 L350,440 M290,380 L410,380 M307,337 L393,423 M307,423 L393,337\" stroke=\"#AAA\" stroke-width=\"2\"/>\n\n    <!-- Frame -->\n    <path d=\"M150,380 L210,250 L330,250 L250,380 Z\" fill=\"none\" stroke=\"#CC2936\" stroke-width=\"12\"/>\n    <path d=\"M210,250 L180,210\" fill=\"none\" stroke=\"#CC2936\" stroke-width=\"10\"/>\n    <path d=\"M350,380 L320,200\" fill=\"none\" stroke=\"#CC2936\" stroke-width=\"10\"/>\n    \n    <!-- Chain & Pedals -->\n    <circle cx=\"250\" cy=\"380\" r=\"18\" fill=\"none\" stroke=\"#666\" stroke-width=\"6\"/>\n    <path d=\"M250,398 L150,398\" stroke=\"#666\" stroke-width=\"4\"/>\n    <path d=\"M250,362 L150,362\" stroke=\"#666\" stroke-width=\"4\"/>\n    <path d=\"M250,380 L250,410\" stroke=\"#333\" stroke-width=\"6\"/>\n    <rect x=\"235\" y=\"410\" width=\"30\" height=\"10\" fill=\"#222\" rx=\"3\"/>\n    \n    <!-- Handlebars -->\n    <path d=\"M320,200 L300,180 Q280,160 300,140\" fill=\"none\" stroke=\"#999\" stroke-width=\"8\"/>\n    <path d=\"M300,180 L350,160\" fill=\"none\" stroke=\"#999\" stroke-width=\"8\"/>\n    <rect x=\"340\" y=\"152\" width=\"20\" height=\"16\" fill=\"#222\" rx=\"5\" transform=\"rotate(-20 350 160)\"/>\n    \n    <!-- Seat -->\n    <path d=\"M160,210 Q180,190 200,210 Z\" fill=\"#222\" stroke=\"none\"/>\n  </g>\n\n  <!-- PELICAN -->\n  <g id=\"pelican\" filter=\"url(#dropShadow)\">\n    \n    <!-- Legs -->\n    <path d=\"M230,280 L230,350 L250,410\" fill=\"none\" stroke=\"#FFA500\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n    <path d=\"M250,410 L270,415\" fill=\"none\" stroke=\"#FFA500\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    \n    <!-- Body -->\n    <path d=\"M170,200 C150,150 250,150 270,220 C290,290 200,320 170,280 C150,250 170,220 170,200 Z\" fill=\"url(#bodyGrad)\"/>\n    \n    <!-- Wing -->\n    <path d=\"M180,220 C200,200 240,210 260,250 C240,280 190,260 180,220 Z\" fill=\"#E6E6E6\" stroke=\"#CCC\" stroke-width=\"2\"/>\n    <path d=\"M190,230 Q220,230 240,250\" fill=\"none\" stroke=\"#CCC\" stroke-width=\"3\"/>\n    <path d=\"M195,240 Q220,240 230,260\" fill=\"none\" stroke=\"#CCC\" stroke-width=\"3\"/>\n\n    <!-- Neck -->\n    <path d=\"M240,180 Q250,100 290,90 L310,130 Q270,140 260,210 Z\" fill=\"url(#bodyGrad)\"/>\n\n    <!-- Head -->\n    <circle cx=\"300\" cy=\"95\" r=\"25\" fill=\"url(#bodyGrad)\"/>\n    <!-- Eye -->\n    <circle cx=\"310\" cy=\"85\" r=\"6\" fill=\"#FFF\"/>\n    <circle cx=\"312\" cy=\"85\" r=\"3\" fill=\"#000\"/>\n    \n    <!-- Beak/Pouch -->\n    <path d=\"M320,80 Q380,80 430,110 Q400,120 320,100 Z\" fill=\"#F4D03F\"/>\n    <path d=\"M315,100 Q380,180 430,110 Q370,120 315,100 Z\" fill=\"url(#beakGrad)\"/>\n    <!-- Beak Line -->\n    <path d=\"M320,100 Q380,100 430,110\" fill=\"none\" stroke=\"#D35400\" stroke-width=\"2\"/>\n\n    <!-- Arm/Wing holding handlebars -->\n    <path d=\"M250,200 Q280,170 330,165\" fill=\"none\" stroke=\"#D3D3D3\" stroke-width=\"15\" stroke-linecap=\"round\"/>\n    <path d=\"M330,165 Q340,165 345,155\" fill=\"none\" stroke=\"#FFA500\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n\n    <!-- Hat (Fun detail) -->\n    <path d=\"M280,75 L320,75 L310,50 L290,50 Z\" fill=\"#2980B9\"/>\n    <rect x=\"270\" y=\"75\" width=\"60\" height=\"5\" fill=\"#C0392B\" rx=\"2\"/>\n    <circle cx=\"300\" cy=\"45\" r=\"8\" fill=\"#F1C40F\"/>\n    \n  </g>\n\n  <!-- Speed Lines / Motion -->\n  <path d=\"M50,300 L100,300 M30,340 L80,340 M70,380 L110,380\" stroke=\"#FFF\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"0.6\"/>\n\n</svg>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "Po4Oa6GTMu7U0PEP45qiqAw",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 18227,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "QGuFdJOwkVFss+JBvukk9F6wh0Ytemw2lA8SRDjocCl0KecKfk+mvk4wH4i3ulvhBLODY7pHMA+n/OlRxlXGBg=="
+  },
+  {
+    "id": "gemini-3-1-pro-preview--clock-847",
+    "modelSlug": "gemini-3-1-pro-preview",
+    "templateSlug": "clock-847",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:07:51.686Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "六十刻度全齐的红秒针立体挂钟",
+      "en": "Full 60-Tick Shadowed Wall Clock with Red Second Hand"
+    },
+    "curatorNote": {
+      "zh": "展厅级工程 SVG：在 `<defs>` 中抽象出 `#hour-tick` 与 `#minute-tick` 原型，再用 `<use>` 旋转复刻出全部 48 道分钟细刻度与 12 道小时粗刻度，辅以 12/3/6/9 四向数字、外框与指针投影。时针 263.5°、分针 282° 角度严丝合缝，外加一根带配重尾翼的竖直红秒针与红芯轴帽，细节近乎实体挂钟。",
+      "en": "Gallery-grade SVG craftsmanship: defines reusable `#hour-tick` and `#minute-tick` symbols and instances all 60 ticks cleanly via `<use>`, paired with crisp 12/3/6/9 numerals and soft drop shadows. Hour (263.5°) and minute (282°) hands land dead-on, finished with a counterweighted red second hand."
+    },
+    "excerpt": {
+      "zh": "复用 `<use>` 排满 60 道分时全刻度与柔和阴影，8:47 双针配红秒针宛如实物。",
+      "en": "Instances all 60 ticks via `<use>` with drop shadows, exact 8:47 hands, and a red second hand."
+    },
+    "thinkingExcerpt": "**Clock SVG Generation: A Mental Walkthrough**\n\nOkay, so I've got this request for a standalone SVG analog wall clock displaying 8:47. The goal is clean, pure SVG – no extra wrappers. I'm visualizing a classic, minimalist design. First, I need to nail down those angle calculations: minute hand at $47 \\times 6 = 282^\\circ$, and the hour hand at $(8 + 47/60) \\times 30 = 263.5^\\circ$. Let's keep the second hand at zero degrees for now, a classic look.\n\nNext, the SVG structure itself. I'm going with a `viewBox` of `0 0 400 400` – centered at 200, 200. I'm picturing a dark gray/silver rim for the clock's frame with a contrasting white or off-white inner face. For tick marks, I'm thinking 12 hour marks (thicker and longer lines), and maybe finer marks for the minutes (or simply more \"modern\", I will just include the 12 hour marks, so it's a minimal look). Standard numerals would be nice (1, 2, 3...) at the hour ticks, but for a clean design, let's omit them. Then, the hands: shorter and thicker hour hand, rotated to 263.5 degrees; a longer, slightly thinner minute hand at 282 degrees; and a very thin, red second hand at 0 degrees. A small pivot circle at the center is essential.\n\nI'm mentally drafting the SVG elements now. I'll use `<circle>` elements for the rim and face, applying stroke widths and colors. The ticks are where things get slightly more involved. I can define an SVG group, translate it to the center, and rotate the lines representing the ticks. I could hardcode all 60 ticks, but twelve hour ticks will be much cleaner. I can use a `<use>` element within the group with the transform to define an easier way to specify the twelve hour ticks. No native loops in SVG, so I'll create the `<line>` tags or use `<use>` with `<g>`.\n\nLet's refine the hand lengths; standard clocks have shorter hour hands, and longer minute and second hands.\n\nI'll finalize the tick mark setup by using a group, and 12 of the major ticks. I will define a `<line>` id, and use that 12 times in the group using transforms to rotate it.\n\nA subtle drop shadow on the hands would be a nice touch, so I'll add a simple `<filter>` element. I'm debating the shadow - It's a clean, minimalist wall clock, so let's keep it simple.\n\nFinally, I'm rechecking the math on those angles – 8:47 is a common time. It all looks good, so I need to make sure the time is correct. I am then formatting the elements with a contrasting color scheme (dark frame, lighter face, dark hands, red second hand, the ticks, and the color is not too jarring.\n\nThen I am confirming the instructions, re-reading the \"Return ONLY the raw SVG code. No explanations, no markdown formatting, no HTML wrapper. Just the SVG element and its contents.\" and that \"Use the ```xml...``` codeblock to enclose the SVG code.\" I'm using the ```xml codeblock. Let's make sure the ticks are complete. Hour hand = 263.5 degrees, minute hand 282 degrees, second hand at 0 degrees.\n\nEverything looks good. It's time to generate the code.",
+    "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\">\n  <defs>\n    <filter id=\"drop-shadow\" x=\"-20%\" y=\"-20%\" width=\"150%\" height=\"150%\">\n      <feDropShadow dx=\"3\" dy=\"5\" stdDeviation=\"4\" flood-opacity=\"0.2\" />\n    </filter>\n    <filter id=\"inner-shadow\">\n      <feOffset dx=\"0\" dy=\"4\"/>\n      <feGaussianBlur stdDeviation=\"5\" result=\"offset-blur\"/>\n      <feComposite operator=\"out\" in=\"SourceGraphic\" in2=\"offset-blur\" result=\"inverse\"/>\n      <feFlood flood-color=\"black\" flood-opacity=\"0.1\" result=\"color\"/>\n      <feComposite operator=\"in\" in=\"color\" in2=\"inverse\" result=\"shadow\"/>\n      <feComposite operator=\"over\" in=\"shadow\" in2=\"SourceGraphic\"/>\n    </filter>\n    \n    <g id=\"hour-tick\">\n      <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"55\" stroke=\"#2c3e50\" stroke-width=\"6\" stroke-linecap=\"round\" />\n    </g>\n    <g id=\"minute-tick\">\n      <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"43\" stroke=\"#95a5a6\" stroke-width=\"2\" stroke-linecap=\"round\" />\n    </g>\n  </defs>\n\n  <!-- Clock Frame / Background -->\n  <circle cx=\"200\" cy=\"200\" r=\"185\" fill=\"#f8f9fa\" />\n  <circle cx=\"200\" cy=\"200\" r=\"185\" fill=\"none\" stroke=\"#2c3e50\" stroke-width=\"16\" filter=\"url(#drop-shadow)\" />\n  \n  <!-- Minute Ticks -->\n  <g>\n    <!-- 5-minute intervals covered by hour ticks, so we draw minute ticks and overlay hour ticks -->\n    <use href=\"#minute-tick\" transform=\"rotate(6 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(12 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(18 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(24 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(36 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(42 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(48 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(54 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(66 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(72 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(78 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(84 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(96 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(102 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(108 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(114 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(126 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(132 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(138 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(144 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(156 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(162 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(168 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(174 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(186 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(192 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(198 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(204 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(216 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(222 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(228 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(234 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(246 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(252 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(258 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(264 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(276 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(282 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(288 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(294 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(306 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(312 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(318 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(324 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(336 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(342 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(348 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(354 200 200)\" />\n  </g>\n\n  <!-- Hour Ticks -->\n  <g>\n    <use href=\"#hour-tick\" transform=\"rotate(0 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(30 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(60 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(90 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(120 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(150 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(180 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(210 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(240 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(270 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(300 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(330 200 200)\" />\n  </g>\n\n  <!-- Numerals -->\n  <g font-family=\"Arial, sans-serif\" font-size=\"28\" font-weight=\"bold\" fill=\"#2c3e50\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"80\">12</text>\n    <text x=\"320\" y=\"200\">3</text>\n    <text x=\"200\" y=\"320\">6</text>\n    <text x=\"80\" y=\"200\">9</text>\n  </g>\n\n  <!-- Clock Hands (Time: 8:47) -->\n  <!-- \n       Hour hand angle: (8 + 47/60) * 30 = 263.5 degrees\n       Minute hand angle: 47 * 6 = 282 degrees \n  -->\n  <g filter=\"url(#drop-shadow)\">\n    <!-- Hour Hand (263.5 degrees) -->\n    <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"110\" stroke=\"#2c3e50\" stroke-width=\"12\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\" />\n    \n    <!-- Minute Hand (282 degrees) -->\n    <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"60\" stroke=\"#34495e\" stroke-width=\"8\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\" />\n    \n    <!-- Second Hand (0 degrees - static upright) -->\n    <line x1=\"200\" y1=\"230\" x2=\"200\" y2=\"50\" stroke=\"#e74c3c\" stroke-width=\"3\" stroke-linecap=\"round\" transform=\"rotate(0 200 200)\" />\n    \n    <!-- Center Pivot -->\n    <circle cx=\"200\" cy=\"200\" r=\"10\" fill=\"#2c3e50\" />\n    <circle cx=\"200\" cy=\"200\" r=\"4\" fill=\"#e74c3c\" />\n  </g>\n</svg>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "RI4Oa_WsC-O-jdoPgLOq2A8",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 35996,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "6Njn+NSw/WVh7rdmswgqMReLTjvUEh7B0dQK3g7ZoIM/rE8QAQWjDTubufs2lBRXmqkOZJI3HgQ74ZQQC/cQDg=="
+  },
+  {
+    "id": "gemini-3-1-pro-preview--spinning-hexagon",
+    "modelSlug": "gemini-3-1-pro-preview",
+    "templateSlug": "spinning-hexagon",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:07:56.129Z",
+    "renderMode": "html_sandbox",
+    "verdict": "highlight",
+    "title": {
+      "zh": "线段最近点投影与真实切向摩擦求解",
+      "en": "Exact Segment Projection & Tangential Friction Solver"
+    },
+    "curatorNote": {
+      "zh": "教科书级 2D 刚体碰撞实现：对旋转六边形的六条边逐一求点到线段最近点 `Q`（`t` 钳制在 `[0,1]`），精确计算接触点处的壁面旋转线速度 `v = ω × rQ`，随后将相对速度拆解为法向恢复系数冲量与切向摩擦衰减再还原回世界坐标系。暗底翠绿边框配珊瑚红小球，轨迹自然不穿墙。",
+      "en": "Textbook 2D collision physics: clamps closest-point projection `Q` along every rotating edge segment, computes true rotational surface velocity `v = ω × rQ` at the contact point, resolves normal restitution impulse plus tangential wall friction in relative velocity space, and converts cleanly back to world velocity."
+    },
+    "excerpt": {
+      "zh": "完整写出线段最近点投影、`ω × r` 真实壁速与法向/切向冲量拆解，物理质感扎实。",
+      "en": "Full clamped segment projection, true `ω × r` wall velocity, and normal/tangential impulse response."
+    },
+    "thinkingExcerpt": "**My Approach to a Bouncing Ball in a Rotating Hexagon**\n\nOkay, so I need to create a single HTML file with a bouncing ball simulation inside a rotating hexagon, using the Canvas API and JavaScript. The physics need to be realistic, including gravity and friction. The hexagon must rotate continuously, and the ball has to correctly bounce off the moving walls.\n\nFirst, I'm breaking down the core elements: a standard HTML structure (`<html>`, `<body>`, `<canvas>`), basic CSS for centering and a dark background, and JavaScript for the simulation itself. The JavaScript will be responsible for setting up the canvas context, managing the animation loop with `requestAnimationFrame`, and handling all the vector math required for the physics. I'll need state variables to store the ball's position, velocity, and radius, as well as the hexagon's rotation angle, center point, and size.\n\nNow, for the physics and collision logic. Gravity will be a straightforward addition to the ball's Y velocity each frame. The hexagon's geometry will be handled by calculating its six vertices based on the current rotation angle. Collision detection is critical; I'll iterate through each edge of the hexagon (defined by two adjacent vertices), compute the distance from the ball's center to each line segment, and check if it's less than the ball's radius.\n\nThe collision response is where it gets interesting. I'll need to calculate the normal vector of the edge that the ball collides with, and then reflect the velocity vector across that normal. A key detail is that the walls are rotating. So, I will calculate the relative velocity between the ball and the wall at the point of impact. The wall velocity at the contact point will be calculated using `omega` and the distance to the center, and its direction is tangent to the radius. I will use the relative velocity in the collision response, reflecting it across the normal and applying restitution. Positional correction is crucial to prevent the ball from sinking into the wall; I'll need to move the ball out of the wall along the normal by a distance proportional to the penetration depth.\n\nFor the math, I'll need precise formulas for calculating the hexagon's vertices based on its rotation, and for determining the distance from a point (the ball) to a line segment (the hexagon's edge). This will involve vector calculations like dot products, normalization, and clamping values.\n\nI'm starting to draft the code. First, the HTML boilerplate. Then I will set up the variables for the canvas, context, width, and height. Next are the variables for the ball: its position, velocity, radius, and restitution. Variables for the hexagon: its radius, angle, and angular velocity. I'll set a gravity value. Then, I'll define an update loop that clears the canvas, updates the hexagon's angle, updates the ball's velocity with gravity, updates the ball's position, computes the hexagon's vertices, checks for collisions with all edges, resolves the collisions (both position and velocity), and finally, draws the hexagon and ball.\n\nLet's refine the collision response. I'll use a more detailed breakdown. For a collision between ball $P$ and edge $AB$, I'll project $(P - A)$ onto $AB$, clamp the projection parameter $t$, find the closest point $Q$, and then calculate the distance $d$. If $d$ is less than the ball radius, I normalize the normal vector. I'll then calculate the wall velocity at $Q$, which will depend on the angular velocity and the distance from $Q$ to the hexagon's center. After I calculate the relative velocity, I apply restitution only if the ball is moving towards the wall. I then apply friction. Finally, I apply positional correction.\n\nBefore coding, I'll run a mental check to ensure the math and logic are sound. Does the math look correct? Yes. Will it sink? Positional correction handles it, and iterative collision resolution might be needed for very complex shapes, but one pass should be enough here. Self-contained? Yes, it's all in a single HTML file.\n\nFinally, I'll start writing the code, using `<canvas>` to stretch the simulation to fill the window. I'll add comments and keep the styling minimal – black background, white lines.\n\nFor edge cases and polishing, I'll handle window resize events to keep the canvas size consistent. I'll also choose a suitable starting position for the ball (center) and ensure the angular velocity (`omega`) is small enough to avoid visual glitches. This should generate a good simulation.",
+    "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bouncing Ball in Rotating Hexagon</title>\n    <style>\n        body, html {\n            margin: 0;\n            padding: 0;\n            width: 100%;\n            height: 100%;\n            overflow: hidden;\n            background-color: #111;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n        }\n        canvas {\n            display: block;\n        }\n    </style>\n</head>\n<body>\n    <canvas id=\"simulationCanvas\"></canvas>\n\n    <script>\n        const canvas = document.getElementById('simulationCanvas');\n        const ctx = canvas.getContext('2d');\n\n        let width, height, centerX, centerY;\n\n        function resizeCanvas() {\n            width = window.innerWidth;\n            height = window.innerHeight;\n            canvas.width = width;\n            canvas.height = height;\n            centerX = width / 2;\n            centerY = height / 2;\n        }\n\n        window.addEventListener('resize', resizeCanvas);\n        resizeCanvas();\n\n        // Physics & Geometry Configuration\n        const gravity = 0.25;\n        const restitution = 0.8; // Bounciness\n        const friction = 0.99; // Tangential friction against walls\n        const hexRadius = Math.min(width, height) * 0.35;\n        let hexAngle = 0;\n        const hexOmega = 0.015; // Angular velocity (radians per frame)\n\n        // Ball State\n        const ball = {\n            x: centerX,\n            y: centerY - 100,\n            vx: 5,\n            vy: 0,\n            radius: 15,\n            color: '#ff4757'\n        };\n\n        // Vector Math Helpers\n        const dot = (v1, v2) => v1.x * v2.x + v1.y * v2.y;\n        const length = (v) => Math.sqrt(v.x * v.x + v.y * v.y);\n        const normalize = (v) => {\n            const len = length(v);\n            return len === 0 ? {x: 0, y: 0} : {x: v.x / len, y: v.y / len};\n        };\n\n        function update() {\n            // Apply gravity\n            ball.vy += gravity;\n\n            // Update ball position\n            ball.x += ball.vx;\n            ball.y += ball.vy;\n\n            // Update hexagon rotation\n            hexAngle += hexOmega;\n\n            // Calculate Hexagon Vertices\n            const vertices = [];\n            for (let i = 0; i < 6; i++) {\n                const angle = hexAngle + (i * Math.PI) / 3;\n                vertices.push({\n                    x: centerX + hexRadius * Math.cos(angle),\n                    y: centerY + hexRadius * Math.sin(angle)\n                });\n            }\n\n            // Collision Detection & Response\n            for (let i = 0; i < 6; i++) {\n                const A = vertices[i];\n                const B = vertices[(i + 1) % 6];\n\n                // Vector from A to B\n                const AB = { x: B.x - A.x, y: B.y - A.y };\n                // Vector from A to Ball\n                const AP = { x: ball.x - A.x, y: ball.y - A.y };\n\n                // Project AP onto AB to find closest point Q on the segment\n                let t = dot(AP, AB) / dot(AB, AB);\n                t = Math.max(0, Math.min(1, t)); // Clamp between 0 and 1\n\n                const Q = {\n                    x: A.x + t * AB.x,\n                    y: A.y + t * AB.y\n                };\n\n                // Vector from closest point to ball\n                const N_unnormalized = { x: ball.x - Q.x, y: ball.y - Q.y };\n                const dist = length(N_unnormalized);\n\n                if (dist < ball.radius) {\n                    const N = normalize(N_unnormalized);\n\n                    // Positional correction (push ball out of the wall)\n                    const overlap = ball.radius - dist;\n                    ball.x += N.x * overlap;\n                    ball.y += N.y * overlap;\n\n                    // Calculate wall velocity at contact point Q\n                    // v = omega x r (in 2D: wx = -omega * ry, wy = omega * rx)\n                    const rQ = { x: Q.x - centerX, y: Q.y - centerY };\n                    const wallVel = {\n                        x: -hexOmega * rQ.y,\n                        y: hexOmega * rQ.x\n                    };\n\n                    // Relative velocity of ball to the wall\n                    const relVel = {\n                        x: ball.vx - wallVel.x,\n                        y: ball.vy - wallVel.y\n                    };\n\n                    // Velocity along the normal\n                    const velAlongNormal = dot(relVel, N);\n\n                    // Do not resolve if velocities are separating\n                    if (velAlongNormal < 0) {\n                        // Bounce (restitution)\n                        const impulse = -(1 + restitution) * velAlongNormal;\n                        \n                        relVel.x += impulse * N.x;\n                        relVel.y += impulse * N.y;\n\n                        // Tangential friction\n                        const tangent = { x: -N.y, y: N.x };\n                        const velAlongTangent = dot(relVel, tangent);\n                        relVel.x -= velAlongTangent * (1 - friction) * tangent.x;\n                        relVel.y -= velAlongTangent * (1 - friction) * tangent.y;\n\n                        // Convert relative velocity back to absolute velocity\n                        ball.vx = relVel.x + wallVel.x;\n                        ball.vy = relVel.y + wallVel.y;\n                    }\n                }\n            }\n        }\n\n        function draw() {\n            // Clear screen\n            ctx.fillStyle = '#111';\n            ctx.fillRect(0, 0, width, height);\n\n            // Draw Hexagon\n            ctx.beginPath();\n            for (let i = 0; i < 6; i++) {\n                const angle = hexAngle + (i * Math.PI) / 3;\n                const x = centerX + hexRadius * Math.cos(angle);\n                const y = centerY + hexRadius * Math.sin(angle);\n                if (i === 0) ctx.moveTo(x, y);\n                else ctx.lineTo(x, y);\n            }\n            ctx.closePath();\n            ctx.strokeStyle = '#2ed573';\n            ctx.lineWidth = 4;\n            ctx.lineJoin = 'round';\n            ctx.stroke();\n\n            // Draw Ball\n            ctx.beginPath();\n            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n            ctx.fillStyle = ball.color;\n            ctx.fill();\n        }\n\n        function loop() {\n            update();\n            draw();\n            requestAnimationFrame(loop);\n        }\n\n        // Start simulation\n        requestAnimationFrame(loop);\n\n    </script>\n</body>\n</html>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "UY4Oa8_PFIrKjdoPic-UAQ",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 27289,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "6etaSNbEXXYVP8QNCCesx7PPaMae/qwXIIlK8nYXpgtyIt8GHgoZEhCWkluekcXma1N+tIC+Lb1QUvJJnmt6DQ=="
+  },
+  {
+    "id": "gemini-3-1-pro-preview--retro-racer",
+    "modelSlug": "gemini-3-1-pro-preview",
+    "templateSlug": "retro-racer",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:08:37.333Z",
+    "renderMode": "html_sandbox",
+    "verdict": "highlight",
+    "title": {
+      "zh": "完整可玩的《Neon Highway 198X》落日竞速",
+      "en": "Playable 'Neon Highway 198X' Sunset Arcade Racer"
+    },
+    "curatorNote": {
+      "zh": "三座预览模型里唯一一次交付完整街机闭环的作品：地平线悬着带横向切片的紫黄合成波落日，逐扫描线投影出洋红/青蓝交替路肩的伪 3D 公路；5 辆青色对手车按远近排序贴地驶来并循环刷新，碰撞触发闪烁的 `CRASHED! PRESS SPACE TO RESTART` 结算层且空格一键重开，玩家楔形车还配发光刹车尾灯。",
+      "en": "The only preview model in this batch to ship a complete playable arcade loop: a sliced magenta-yellow synthwave sun above a scanline-projected pseudo-3D highway with alternating cyan/magenta kerbs, five depth-sorted oncoming cars, real collision detection triggering a blinking Space-to-restart overlay, and glowing player brake lights."
+    },
+    "excerpt": {
+      "zh": "落日切片、伪 3D 路肩、远近排序对手车、撞车结算与空格重开一气呵成。",
+      "en": "Sliced sunset, pseudo-3D kerbs, depth-sorted traffic, crash state, and clean Spacebar restart."
+    },
+    "thinkingExcerpt": "**Retro Arcade Racer: A Single-File Blitz**\n\nOkay, so the challenge is clear: a playable, self-contained 1980s-style highway racer in a single HTML file. No external assets. This is the goal. My mind immediately begins to evaluate the best way to accomplish this under these constraints, and here is how I will approach this.\n\nA pseudo-3D perspective is the ideal visual, something like OutRun or Pole Position, but those are difficult to pull off well in a single file. Given this, I will need to compromise. Therefore, a fast-paced 2D top-down vertical scrolling racer with a strong retro aesthetic is going to be the more feasible starting point. A fast-paced, pseudo-3D segment-based rendering is the simplest to execute.\n\nMy game engine is going to be built with a few core elements:\nI need to divide the screen into horizontal lines. Each of these lines represents a section of the road at a certain depth (Z). Using this knowledge, I can keep track of the player's position, speed, and curvature of the road. I can also render the different elements (grass, rumble strips, road).\n\nI will implement the player as the main character. I will make sure the player can steer left/right, and accelerate/brake. Obstacles will be added, at different Z distances that move towards the player. I must not forget the score! The score will be increased based on distance traveled and time survived. To end the game, a collision would need to be implemented. A collision would happen if the player's X position overlaps an enemy's X position when the Z position is close to 0.\n\nTo make the game look good, I will stick to a 1980s aesthetic. Using colors like magenta, cyan, black, and dark blue (synthwave colors). A sun on the horizon (drawn with an arc) and a grid on the ground are helpful additions.\n\nTo build the project, I will have the basic structure: `<html><body><canvas></canvas><script>...</script></body></html>`. I will also use CSS for a full-screen retro font to give the game a glowing effect. The variables in JavaScript will include speed, playerX, score, lines (for the road), and enemies.\n\nTo begin the pseudo-3D implementation, I will use a list of track segments with curve values. The player's position will be tracked using a distance and a horizontal position. The render loop will go in steps. To start, the sky and sun will be drawn. Then, a loop will go from the top of the horizon to the bottom. Based on the distance, the track curve will be calculated, from there I can draw the grass, rumble strips, road, enemies, and finally, the player car.\n\nIf I simplify it even further, to avoid making the process too complex, I can make a straight road with moving obstacles, giving the illusion of speed via alternating colors (light/dark road segments). Steerability can be accomplished by moving the road's center on the screen.\n\nIn terms of the implementation plan, the HTML and CSS will be used to make a black background, centered canvas, and retro neon glow. I will have a few variables: `keys = {}`, `carX = 0`, `speed = 0`, `maxSpeed = 200`, `pos = 0`, `score = 0`. Input will be set up using `keydown` and `keyup` event listeners. To update the game, I will need to set up acceleration/braking and steering. `pos` will need to increase based on the `speed` set. Enemies will be spawned and then updated. Collision detection is a must. To draw the game, I will clear the screen and draw the Synthwave Sun, then the road, the enemies, the player, and finally the HUD.\n\nI'll be using colors like `#333` and `#444` for the road. The rumble strips will be `#f0f` and `#0ff` with a pink grid. For the sun, I'll use a `createLinearGradient`. Glowing cyan boxes will represent the enemies, and for the player, I can use a glowing magenta shape (like a Countach).\n\nWith pseudo-3D, I should be able to project the world to the screen. By setting the focal point and road width, I can calculate road boundaries. I am confident that I can make the game work in this manner.\n\nI am going to add the elements. `playerX` will be in world units. I will draw the grass to the left and right of the road. Enemies will be an array of `{x, z}`. I will calculate enemy screen position using their Z position. To correctly draw the enemies, I need to make sure to use the painter's algorithm,",
+    "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Neon Highway 198X</title>\n    <style>\n        body, html {\n            margin: 0;\n            padding: 0;\n            width: 100%;\n            height: 100%;\n            background-color: #050510;\n            overflow: hidden;\n            font-family: 'Courier New', Courier, monospace;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n        }\n        canvas {\n            display: block;\n            box-shadow: 0 0 30px #f0f;\n            border: 2px solid #0ff;\n            background: linear-gradient(to bottom, #020111 0%, #20124d 100%);\n        }\n        #ui {\n            position: absolute;\n            top: 20px;\n            left: 20px;\n            color: #0ff;\n            text-shadow: 0 0 10px #0ff;\n            pointer-events: none;\n            font-size: 24px;\n            font-weight: bold;\n        }\n        #gameover {\n            position: absolute;\n            top: 50%;\n            left: 50%;\n            transform: translate(-50%, -50%);\n            color: #f0f;\n            text-shadow: 0 0 20px #f0f;\n            font-size: 48px;\n            text-align: center;\n            display: none;\n            pointer-events: none;\n            text-transform: uppercase;\n        }\n        .blink {\n            animation: blinker 1s linear infinite;\n            font-size: 24px;\n            color: #fff;\n            margin-top: 10px;\n        }\n        @keyframes blinker {\n            50% { opacity: 0; }\n        }\n    </style>\n</head>\n<body>\n\n    <div id=\"ui\">\n        SCORE: <span id=\"scoreVal\">0</span><br>\n        SPEED: <span id=\"speedVal\">0</span> MPH\n    </div>\n    <div id=\"gameover\">\n        CRASHED!<br>\n        <div class=\"blink\">PRESS SPACE TO RESTART</div>\n    </div>\n\n    <canvas id=\"gameCanvas\" width=\"800\" height=\"600\"></canvas>\n\n    <script>\n        const canvas = document.getElementById('gameCanvas');\n        const ctx = canvas.getContext('2d');\n        const scoreEl = document.getElementById('scoreVal');\n        const speedEl = document.getElementById('speedVal');\n        const gameOverEl = document.getElementById('gameover');\n\n        // Game Constants\n        const width = canvas.width;\n        const height = canvas.height;\n        const horizon = height / 2.2;\n        const cameraHeight = 50;\n        const fov = 100;\n        const roadWidth = 2000;\n        const segmentLength = 200;\n        const maxSpeed = 300;\n        const accel = 200;\n        const breaking = -400;\n        const decel = -100;\n        const turnSpeed = 1500;\n\n        // Game State\n        let pos = 0;\n        let playerX = 0;\n        let speed = 0;\n        let score = 0;\n        let isGameOver = false;\n        let enemies = [];\n        let keys = { ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false, Space: false };\n\n        // Input Handling\n        window.addEventListener('keydown', (e) => {\n            if (keys.hasOwnProperty(e.code) || e.code === 'Space') keys[e.code] = true;\n            if (isGameOver && e.code === 'Space') resetGame();\n        });\n        window.addEventListener('keyup', (e) => {\n            if (keys.hasOwnProperty(e.code) || e.code === 'Space') keys[e.code] = false;\n        });\n\n        function spawnEnemy() {\n            const lanes = [-1, 0, 1];\n            const lane = lanes[Math.floor(Math.random() * lanes.length)];\n            enemies.push({\n                x: lane * (roadWidth / 3),\n                z: pos + 8000 + Math.random() * 2000,\n                speed: 100 + Math.random() * 100\n            });\n        }\n\n        function resetGame() {\n            pos = 0;\n            playerX = 0;\n            speed = 0;\n            score = 0;\n            enemies = [];\n            isGameOver = false;\n            gameOverEl.style.display = 'none';\n            for (let i = 0; i < 5; i++) spawnEnemy();\n        }\n\n        // Render Utilities\n        function drawPolygon(c1, c2, c3, c4, color) {\n            ctx.fillStyle = color;\n            ctx.beginPath();\n            ctx.moveTo(c1.x, c1.y);\n            ctx.lineTo(c2.x, c2.y);\n            ctx.lineTo(c3.x, c3.y);\n            ctx.lineTo(c4.x, c4.y);\n            ctx.closePath();\n            ctx.fill();\n        }\n\n        function drawSun() {\n            ctx.save();\n            ctx.translate(width / 2, horizon - 20);\n            \n            // Sun Gradient\n            let grad = ctx.createLinearGradient(0, -100, 0, 100);\n            grad.addColorStop(0, '#f0f');\n            grad.addColorStop(1, '#ff0');\n            \n            ctx.fillStyle = grad;\n            ctx.beginPath();\n            ctx.arc(0, 0, 120, 0, Math.PI * 2);\n            ctx.fill();\n\n            // Retro Sun Slices\n            ctx.fillStyle = '#020111'; // Match sky\n            for (let i = 0; i < 100; i += 15) {\n                let h = 4 + (i / 15) * 2;\n                ctx.fillRect(-150, i, 300, h);\n            }\n            ctx.restore();\n        }\n\n        function update(dt) {\n            if (isGameOver) return;\n\n            // Acceleration & Speed\n            if (keys.ArrowUp) speed += accel * dt;\n            else if (keys.ArrowDown) speed += breaking * dt;\n            else speed += decel * dt;\n\n            speed = Math.max(0, Math.min(speed, maxSpeed));\n            pos += speed * 10 * dt;\n            score += Math.floor(speed * dt);\n\n            // Steering\n            if (speed > 0) {\n                let speedRatio = speed / maxSpeed;\n                if (keys.ArrowLeft) playerX -= turnSpeed * speedRatio * dt;\n                if (keys.ArrowRight) playerX += turnSpeed * speedRatio * dt;\n            }\n\n            // Road Bounds limits\n            playerX = Math.max(-roadWidth, Math.min(playerX, roadWidth));\n\n            // Enemy Logic\n            for (let i = enemies.length - 1; i >= 0; i--) {\n                let e = enemies[i];\n                e.z += e.speed * 10 * dt;\n\n                // Collision\n                let zDiff = e.z - pos;\n                if (zDiff > 0 && zDiff < 200 && Math.abs(e.x - playerX) < 400) {\n                    isGameOver = true;\n                    gameOverEl.style.display = 'block';\n                }\n\n                // Recycle enemies\n                if (zDiff < -500) {\n                    enemies.splice(i, 1);\n                    spawnEnemy();\n                }\n            }\n\n            // Update UI\n            scoreEl.innerText = score;\n            speedEl.innerText = Math.floor(speed);\n        }\n\n        function draw() {\n            ctx.clearRect(0, 0, width, height);\n\n            // Draw Sky & Sun\n            ctx.fillStyle = 'rgba(2, 1, 17, 1)';\n            ctx.fillRect(0, 0, width, horizon);\n            drawSun();\n\n            // Draw Road (Pseudo-3D via horizontal scanlines)\n            let prevScreen = null;\n            let drawData = []; // Store lines for drawing later to handle overlaps\n\n            for (let y = horizon + 1; y < height; y += 2) {\n                let scale = (y - horizon) / cameraHeight;\n                let z = fov / scale;\n                let worldZ = pos + z;\n                let index = Math.floor(worldZ / segmentLength);\n                \n                // Alternating colors for movement illusion\n                let colorLight = (index % 2 === 0);\n                \n                let grassColor = colorLight ? '#1a0033' : '#110022';\n                let rumbleColor = colorLight ? '#f0f' : '#0ff';\n                let roadColor = colorLight ? '#222' : '#333';\n                let laneColor = colorLight ? '#fff' : 'transparent';\n\n                let screenX = width / 2 - (playerX * scale);\n                let screenW = roadWidth * scale;\n                let rumbleW = screenW * 0.1;\n                let laneW = screenW * 0.02;\n\n                let currentScreen = { y, x: screenX, w: screenW, rw: rumbleW, lw: laneW, gc: grassColor, rc: rumbleColor, rdc: roadColor, lc: laneColor };\n\n                if (prevScreen) {\n                    // Grass\n                    drawPolygon({x: 0, y: prevScreen.y}, {x: width, y: prevScreen.y}, {x: width, y: currentScreen.y}, {x: 0, y: currentScreen.y}, currentScreen.gc);\n                    // Rumble Strips\n                    drawPolygon({x: prevScreen.x - prevScreen.w - prevScreen.rw, y: prevScreen.y}, {x: prevScreen.x + prevScreen.w + prevScreen.rw, y: prevScreen.y}, \n                                {x: currentScreen.x + currentScreen.w + currentScreen.rw, y: currentScreen.y}, {x: currentScreen.x - currentScreen.w - currentScreen.rw, y: currentScreen.y}, currentScreen.rc);\n                    // Road\n                    drawPolygon({x: prevScreen.x - prevScreen.w, y: prevScreen.y}, {x: prevScreen.x + prevScreen.w, y: prevScreen.y}, \n                                {x: currentScreen.x + currentScreen.w, y: currentScreen.y}, {x: currentScreen.x - currentScreen.w, y: currentScreen.y}, currentScreen.rdc);\n                    // Center Lane\n                    drawPolygon({x: prevScreen.x - prevScreen.lw, y: prevScreen.y}, {x: prevScreen.x + prevScreen.lw, y: prevScreen.y}, \n                                {x: currentScreen.x + currentScreen.lw, y: currentScreen.y}, {x: currentScreen.x - currentScreen.lw, y: currentScreen.y}, currentScreen.lc);\n                }\n                prevScreen = currentScreen;\n            }\n\n            // Draw Enemies (Sorted back to front)\n            let enemiesToDraw = enemies.map(e => {\n                let zDiff = e.z - pos;\n                let scale = fov / zDiff;\n                let screenY = horizon + (cameraHeight * scale);\n                let screenX = width / 2 + ((e.x - playerX) * scale);\n                let w = 400 * scale;\n                let h = 250 * scale;\n                return { zDiff, screenX, screenY, w, h };\n            }).filter(e => e.zDiff > 10 && e.screenY < height).sort((a, b) => b.zDiff - a.zDiff);\n\n            enemiesToDraw.forEach(e => {\n                // Enemy Car Shadow\n                ctx.fillStyle = 'rgba(0,0,0,0.5)';\n                ctx.fillRect(e.screenX - e.w/2, e.screenY, e.w, e.h * 0.2);\n                \n                // Enemy Car Body\n                ctx.fillStyle = '#0ff';\n                ctx.fillRect(e.screenX - e.w/2, e.screenY - e.h, e.w, e.h);\n                // Tail lights\n                ctx.fillStyle = '#f00';\n                ctx.fillRect(e.screenX - e.w/2 + e.w*0.1, e.screenY - e.h*0.4, e.w*0.2, e.h*0.2);\n                ctx.fillRect(e.screenX + e.w/2 - e.w*0.3, e.screenY - e.h*0.4, e.w*0.2, e.h*0.2);\n            });\n\n            // Draw Player Car (Static at bottom center)\n            let carW = 160;\n            let carH = 70;\n            let carY = height - 80;\n            let carXScreen = width / 2;\n\n            // Player Shadow\n            ctx.fillStyle = 'rgba(0,0,0,0.7)';\n            ctx.fillRect(carXScreen - carW/2 - 10, carY + carH - 10, carW + 20, 20);\n\n            // Car Body\n            ctx.fillStyle = '#f0f';\n            ctx.beginPath();\n            ctx.moveTo(carXScreen - carW/2, carY + carH);\n            ctx.lineTo(carXScreen + carW/2, carY + carH);\n            ctx.lineTo(carXScreen + carW*0.4, carY);\n            ctx.lineTo(carXScreen - carW*0.4, carY);\n            ctx.fill();\n\n            // Windshield\n            ctx.fillStyle = '#020111';\n            ctx.beginPath();\n            ctx.moveTo(carXScreen - carW*0.3, carY + carH*0.5);\n            ctx.lineTo(carXScreen + carW*0.3, carY + carH*0.5);\n            ctx.lineTo(carXScreen + carW*0.35, carY + 5);\n            ctx.lineTo(carXScreen - carW*0.35, carY + 5);\n            ctx.fill();\n\n            // Tail lights\n            ctx.fillStyle = (speed < 10 && keys.ArrowDown) ? '#fff' : '#f00'; // Brake lights\n            ctx.shadowColor = '#f00';\n            ctx.shadowBlur = 15;\n            ctx.fillRect(carXScreen - carW*0.4, carY + carH*0.6, carW*0.2, carH*0.2);\n            ctx.fillRect(carXScreen + carW*0.2, carY + carH*0.6, carW*0.2, carH*0.2);\n            ctx.shadowBlur = 0; // reset\n        }\n\n        // Game Loop\n        let lastTime = 0;\n        function loop(timestamp) {\n            let dt = (timestamp - lastTime) / 1000;\n            if (dt > 0.1) dt = 0.1; // Cap delta time if tab is inactive\n            lastTime = timestamp;\n\n            update(dt);\n            draw();\n\n            requestAnimationFrame(loop);\n        }\n\n        // Initialize\n        resetGame();\n        requestAnimationFrame(loop);\n\n    </script>\n</body>\n</html>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "aI4Oa__KGbqmjdoP56TP8As",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 45382,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "dIDVBQREl363yOefooWFgAKpfOaqmSMxirQSIK0AF6M0ayiATsfCuZ/0YmuS4iabjUVcCzZlxMXUsnqZ/eCWDQ=="
+  },
+  {
+    "id": "gemini-3-1-pro-preview--metro-sign-zh",
+    "modelSlug": "gemini-3-1-pro-preview",
+    "templateSlug": "metro-sign-zh",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:08:24.732Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "暗夜玻璃反光与霓虹发光字 7 号线灯箱",
+      "en": "Dark-Mode Glass-Sheen & Glowing Line 7 Lightbox"
+    },
+    "curatorNote": {
+      "zh": "1200×400 宽幅暗黑站厅灯箱极具现代地铁站实拍氛围：顶部翠绿渐变带叠加玻璃高光反光层，左上圆章标注「七号线 LINE 7」，中央「春风里」以荧光绿发光滤镜与「当前站」药丸徽章锁定视线，左右配双箭头清晰区分灰暗已过站「云桥」与纯白下一站「青禾」。仅右上琥珀色「B口」方框内中文与下方 `EXIT` 字距略紧。",
+      "en": "A dramatic 1200x400 dark-mode lightbox layered with glass reflection sheen and subtle emerald glow. Features a circled Line 7 badge, muted gray 'Yunqiao' with dim chevrons, glowing emerald 'Chunfengli' with a current-station pill, crisp white 'Qinghe', and a top-right amber Exit B museum sign (with only slightly snug spacing between 'B口' and 'EXIT')."
+    },
+    "excerpt": {
+      "zh": "暗底玻璃反光、霓虹发光「春风里」与双箭头流向极富实景质感，仅 B 口小字略挤。",
+      "en": "Dark glass-sheen lightbox with glowing emerald 'Chunfengli' and clear directional chevrons."
+    },
+    "thinkingExcerpt": "**My SVG Subway Station Sign Design Process**\n\nOkay, here's how I'm thinking about tackling this SVG subway sign design. The user wants a modern, eye-catching representation for the \"Chunfengli\" station on Line 7.\n\nFirst, the visual foundation. A dark, almost black background (#1A1A1A) is the way to go. It's a classic subway sign look. I'm considering adding a subtle radial gradient or inner shadow to suggest the light box effect, really making it pop. A subtle metal border effect can really enhance the appearance and convey a high-quality finish.\n\nThe core of the design is the Line 7 representation. I'll use a vibrant #00B56A (翠绿色) strip running either at the top or a horizontal line through the center of the design, which is a key visual cue for the line's identity.\n\nNext, the station information. I'm envisioning a horizontal layout. I'll place the stations on a centered horizontal axis. The axis will change from gray (previous station) to green (current and next station).\n\n*   **Left:** \"Yunqiao\" (云桥), already passed, in gray (#666666) with a right-facing arrow to indicate direction.\n*   **Center:** \"Chunfengli\" (春风里), the current station. It should be the focal point, large, bold, and highlighted with the Line 7 green color, perhaps within a white or green circle or badge for further emphasis. The Chinese and Pinyin will be centered above each other.\n*   **Right:** \"Qinghe\" (青禾), the next station, in white.\n\nI'll arrange these in a way that suggests the train's path, with the \"Chunfengli\" station centered and slightly more prominent. Arrowheads can visually connect the stations and convey the direction of travel.\n\nFor the exit information, \"B口 · 春风里美术馆,\" I'm thinking a yellow (#FFC300) rectangle or block to draw attention. I might make it with rounded corners. I can place this block either to the right of the station information or below it, depending on the most balanced layout.\n\nFor details, I'll add subtle touches:\n\n*   **Glowing effect:** A radial gradient on the background, or an even more sophisticated linear gradient, to enhance the lightbox feel.\n*   **Line 7 logo:** Add a small \"7\" in a green circle (or a badge) in the top left, alongside \"Line 7\".\n\nThe dimensions are 1200x400 pixels, which is a good elongated shape for a station sign. I'll make sure to calculate precise positions for each element. The station information is best distributed on a central horizontal axis.\n\nHere's a rough breakdown of positions, centered at a horizontal axis around `y=220`:\n\n*   \"Yunqiao\" at `x=200`\n*   \"Chunfengli\" at `x=600`\n*   \"Qinghe\" at `x=950`\n*   Arrows will be placed at x=420 and x=770.\n\nI'll use basic system fonts, like sans-serif, for readability.\n\nFinally, to bring it together, I'll structure the SVG with `<defs>` for gradients, then the background, the Line 7 logo, exit information, and the line with station markers. Then, I'll put it all together. Let's get coding.",
+    "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 400\">\n  <defs>\n    <!-- 灯箱背景渐变 -->\n    <linearGradient id=\"bgGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#2c2c2c\" />\n      <stop offset=\"100%\" stop-color=\"#121212\" />\n    </linearGradient>\n    \n    <!-- 翠绿主题色渐变 -->\n    <linearGradient id=\"themeGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#00D27A\" />\n      <stop offset=\"100%\" stop-color=\"#009A5A\" />\n    </linearGradient>\n\n    <!-- 灯箱高光反光效果 -->\n    <linearGradient id=\"highlight\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.15\" />\n      <stop offset=\"40%\" stop-color=\"#ffffff\" stop-opacity=\"0.02\" />\n      <stop offset=\"100%\" stop-color=\"#ffffff\" stop-opacity=\"0\" />\n    </linearGradient>\n\n    <filter id=\"glow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feGaussianBlur stdDeviation=\"8\" result=\"blur\" />\n      <feComposite in=\"SourceGraphic\" in2=\"blur\" operator=\"over\" />\n    </filter>\n  </defs>\n\n  <!-- 灯箱外框与背景 -->\n  <rect x=\"10\" y=\"10\" width=\"1180\" height=\"380\" rx=\"20\" fill=\"#050505\" stroke=\"#444\" stroke-width=\"6\" />\n  <rect x=\"16\" y=\"16\" width=\"1168\" height=\"368\" rx=\"16\" fill=\"url(#bgGrad)\" />\n  \n  <!-- 顶部翠绿色装饰条 -->\n  <rect x=\"16\" y=\"16\" width=\"1168\" height=\"24\" rx=\"16\" fill=\"url(#themeGrad)\" />\n  <rect x=\"16\" y=\"28\" width=\"1168\" height=\"12\" fill=\"url(#themeGrad)\" /> <!-- 填补圆角下方 -->\n\n  <!-- 玻璃反光高光 -->\n  <rect x=\"16\" y=\"16\" width=\"1168\" height=\"180\" rx=\"16\" fill=\"url(#highlight)\" />\n\n  <!-- 左上角线路标识 -->\n  <g transform=\"translate(60, 80)\">\n    <circle cx=\"0\" cy=\"0\" r=\"32\" fill=\"url(#themeGrad)\" />\n    <text x=\"0\" y=\"12\" font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\" font-weight=\"bold\" font-size=\"36\" fill=\"#FFF\" text-anchor=\"middle\">7</text>\n    <text x=\"45\" y=\"-5\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#FFF\">七号线</text>\n    <text x=\"45\" y=\"15\" font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\" font-weight=\"normal\" font-size=\"16\" fill=\"#00D27A\" letter-spacing=\"1\">LINE 7</text>\n  </g>\n\n  <!-- 右侧出口标注 -->\n  <g transform=\"translate(1120, 80)\">\n    <rect x=\"-350\" y=\"-25\" width=\"80\" height=\"40\" rx=\"8\" fill=\"#FFC300\" />\n    <text x=\"-310\" y=\"2\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#121212\" text-anchor=\"middle\">B口</text>\n    <text x=\"-310\" y=\"12\" font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\" font-weight=\"bold\" font-size=\"10\" fill=\"#121212\" text-anchor=\"middle\">EXIT</text>\n    <text x=\"-255\" y=\"-2\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-weight=\"bold\" font-size=\"24\" fill=\"#FFF\">春风里美术馆</text>\n    <text x=\"-255\" y=\"16\" font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\" font-weight=\"normal\" font-size=\"12\" fill=\"#AAA\">Chunfengli Art Museum</text>\n  </g>\n\n  <!-- 导航线轴 -->\n  <g transform=\"translate(0, 270)\">\n    <!-- 已过站线段 (左) -->\n    <line x1=\"80\" y1=\"0\" x2=\"600\" y2=\"0\" stroke=\"#4A4A4A\" stroke-width=\"12\" />\n    <!-- 未过站线段 (右) -->\n    <line x1=\"600\" y1=\"0\" x2=\"1120\" y2=\"0\" stroke=\"url(#themeGrad)\" stroke-width=\"12\" filter=\"url(#glow)\" />\n    \n    <!-- 箭头指示 (已过站) -->\n    <polygon points=\"400,-15 425,0 400,15\" fill=\"#4A4A4A\" />\n    <polygon points=\"415,-15 440,0 415,15\" fill=\"#4A4A4A\" />\n    \n    <!-- 箭头指示 (当前及未来站) -->\n    <polygon points=\"760,-15 785,0 760,15\" fill=\"#FFF\" />\n    <polygon points=\"775,-15 800,0 775,15\" fill=\"#FFF\" />\n\n    <!-- 站点 1：云桥 (已过站) -->\n    <g transform=\"translate(220, 0)\">\n      <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#121212\" stroke=\"#4A4A4A\" stroke-width=\"6\" />\n      <text x=\"0\" y=\"-45\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#666\" text-anchor=\"middle\" letter-spacing=\"4\">云桥</text>\n      <text x=\"0\" y=\"-25\" font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\" font-weight=\"normal\" font-size=\"14\" fill=\"#666\" text-anchor=\"middle\" letter-spacing=\"1\">Yunqiao</text>\n    </g>\n\n    <!-- 站点 2：春风里 (当前站) -->\n    <g transform=\"translate(600, 0)\">\n      <!-- 强调底座光晕 -->\n      <circle cx=\"0\" cy=\"0\" r=\"28\" fill=\"#00D27A\" opacity=\"0.3\" filter=\"url(#glow)\" />\n      <circle cx=\"0\" cy=\"0\" r=\"22\" fill=\"#121212\" stroke=\"#00D27A\" stroke-width=\"8\" />\n      <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#FFF\" />\n      \n      <!-- 站名 -->\n      <text x=\"0\" y=\"-60\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-weight=\"bold\" font-size=\"48\" fill=\"#00D27A\" text-anchor=\"middle\" letter-spacing=\"6\" filter=\"url(#glow)\">春风里</text>\n      <text x=\"0\" y=\"-30\" font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\" font-weight=\"bold\" font-size=\"22\" fill=\"#FFF\" text-anchor=\"middle\" letter-spacing=\"2\">Chunfengli</text>\n      \n      <!-- 本站标识 -->\n      <rect x=\"-45\" y=\"25\" width=\"90\" height=\"26\" rx=\"13\" fill=\"#00D27A\" />\n      <text x=\"0\" y=\"43\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-weight=\"bold\" font-size=\"14\" fill=\"#121212\" text-anchor=\"middle\">当前站</text>\n    </g>\n\n    <!-- 站点 3：青禾 (下一站) -->\n    <g transform=\"translate(980, 0)\">\n      <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#121212\" stroke=\"#FFF\" stroke-width=\"6\" />\n      <text x=\"0\" y=\"-45\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-weight=\"bold\" font-size=\"28\" fill=\"#FFF\" text-anchor=\"middle\" letter-spacing=\"4\">青禾</text>\n      <text x=\"0\" y=\"-25\" font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\" font-weight=\"normal\" font-size=\"14\" fill=\"#DDD\" text-anchor=\"middle\" letter-spacing=\"1\">Qinghe</text>\n    </g>\n  </g>\n\n</svg>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "bI4Oa5rHJ4-z0PEPreW5-Qw",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 28598,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "QpkZz0xz/dzSxoJCmQ3lSCRONWWAPknrTsHny1dbRp4vzd3yyyUIkUY+zBytD+qwCU1+ZLHjsRLu32YM4x2+Cg=="
+  },
+  {
+    "id": "gemini-3-1-pro-preview--literary-persona",
+    "modelSlug": "gemini-3-1-pro-preview",
+    "templateSlug": "literary-persona",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:08:41.890Z",
+    "renderMode": "text_card",
+    "verdict": "highlight",
+    "title": {
+      "zh": "朱红退作浑浊赭色：198 字冷峻白描",
+      "en": "Vermilion to Muddy Ochre: 198 Characters of Cold Prose"
+    },
+    "curatorNote": {
+      "zh": "去空格 198 字严守篇幅，全篇零现代黑话——甚至把按钮与程序员自然化作「图样上的按键」与「干活的匠人们」。「眼珠定定的，连叹息也早经榨干」极具鲁迅杂文的枯寂骨力，末句「屋里又只剩敲击的闷响了」戛然而止，留白惊人。",
+      "en": "At 198 non-whitespace characters with zero modern slang—even rendering buttons and engineers naturally as 'keys on the draft' and 'the working craftsmen'—it nails Lu Xun's austere cadence: 'eyes fixed, even their sighs squeezed dry,' ending abruptly on 'only the dull clatter of tapping remained in the room.'"
+    },
+    "excerpt": {
+      "zh": "「眼珠定定的，连叹息也早经榨干……屋里又只剩敲击的闷响了。」——198 字无懈白描。",
+      "en": "'Even their sighs squeezed dry... only the dull clatter of tapping remained.'—198 chars of stark restraint."
+    },
+    "thinkingExcerpt": "**A Night's Spectacle**\n\nRight, let's see. The task is to channel Lu Xun, capture a product manager's late-night button color tweak. The style demands cold observation, stark imagery (白描), and a hint of sardonic humor, all within the constraints of older vernacular Chinese. No modern jargon, please. The prompt mentions a product manager, but \"产品经理\" is a little too jarringly modern, so I'll try adapting it (\"做产品的主管\").\n\nFirst, the scene: dead of night, the clock striking eleven. Silence, broken only by the hum of the machine. Then *he* rises. This \"做产品的主管\" – *that's* it – the light of the screen casts an unsettling glow. The drama begins. It’s the thirteenth time, of course. He's obsessed with the button's hue, the details. 朱红 to 赭红. A meaningless shift.\n\nThe developers, the \"匠人们,\" are just following orders. They are jaded, and the colour does not affect them, if anyone. But he, the “主管”, seems to think, this insignificant adjustment, this tiny shift, somehow reshapes the world.\n\nLet's refine it. Night deep as ink, the clock strikes, the room is still. The \"产品经理\" – yes, I'll stick with that – rises again, face illuminated by the screen, a flicker of feverish obsession in his eyes. He is insistent on this minute change. He is insistent on switching between the two shades of red. The developers are numb, their sighs have been wrung dry. No one else knows the difference between these colors. Yet, he believes this change, this small decision, brings great improvement to all things. The sounds are just the keyboard's click.",
+    "payload": "夜深如墨。壁上的钟敲过十一下，屋里原是极静的。\n\n做产品的经理又站了起来，屏幕惨白的光打在他脸上，显出一种近乎狂热的执拗。这已是第十三回了。他指着图样上的按键，定要将那朱红退去半分，换作一种浑浊的赭色。\n\n干活的匠人们大抵早就麻木，眼珠定定的，连叹息也早经榨干，只依着动作。其实，朱红与赭色，于看客究竟有什么分别，原是没有人深究的；但他总觉得，这一改，事物便仿佛真有了绝大的起色。\n\n屋里又只剩敲击的闷响了。",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "iY4Oa-S-IrGum9cPoN2wgA8",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 16832,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "rqUvLdRAfx+0zrZhJ6YKNwvSvjeVjqDMKxVZDVS5dkcG6AKwsskipQFKxOsQ78u/pmmjIcYwWOaCKV0T6YxEDA=="
+  },
+  {
+    "id": "gemini-3-1-pro-preview--token-traps",
+    "modelSlug": "gemini-3-1-pro-preview",
+    "templateSlug": "token-traps",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:08:41.869Z",
+    "renderMode": "text_card",
+    "verdict": "highlight",
+    "title": {
+      "zh": "仅 13 字节的极致克制标准答案",
+      "en": "13-Byte Ultra-Terse Precision Answer"
+    },
+    "curatorNote": {
+      "zh": "全馆最惜字如金的一次作答：在 886 字内部思考链核验完毕后，正面仅落两行共 13 字节——`(1) 3` 与 `(2) 9.9`，零寒暄、零解释废话，把题干中的 `Answer concisely` 执行到了极致。",
+      "en": "The tersest answer in the collection: after verifying both traps across an 886-character thought trace, it outputs literally 13 bytes—`(1) 3` and `(2) 9.9`—honoring 'Answer concisely' to the letter."
+    },
+    "excerpt": {
+      "zh": "思考链核验后只交出 `(1) 3` / `(2) 9.9` 共 13 字节，惜字如金。",
+      "en": "After internal verification, delivers literally 13 bytes: `(1) 3` and `(2) 9.9`."
+    },
+    "thinkingExcerpt": "**My Analytical Approach to the Given Questions**\n\nOkay, here's how I'm breaking this down. First, I need to understand the constraints and the specific questions. The key constraint is to be concise. Now, I have two questions: \"How many 'r's in strawberry?\" and \"Which is bigger, 9.11 or 9.9?\".\n\nAlright, focusing on the first question, \"strawberry\". I need to literally count the \"r\"s: s-t-**r**-a-w-b-e-**r**-**r**-y. One, two, three. Easy enough; there are three \"r\"s.\n\nNext, the number comparison. We have 9.11 versus 9.9. To make the comparison clearer, I'll align the decimal places: 9.11 and 9.90. Clearly, 9.90 is larger than 9.11. So, 9.9 is the larger number.\n\nFinally, the formatting. The instructions call for a concise output, so I'll present the answers as requested: \"(1) 3\" for the first question and \"(2) 9.9\" for the second. That should be a clear, succinct response.",
+    "payload": "(1) 3\n(2) 9.9",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "lY4Oa_K1M-j3n88PwvWAwA4",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4518,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "6C/4y/0htYWRGmF1JeJKd6jgMswAn+dYED8sLJwoZiwMsPuqtarzaprf8VwSkn7KVh5RKQF9DMSfTk+ZR/q1Bg=="
+  },
+  {
+    "id": "gemini-3-1-pro-preview--ruozhiba-trio",
+    "modelSlug": "gemini-3-1-pro-preview",
+    "templateSlug": "ruozhiba-trio",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:08:48.222Z",
+    "renderMode": "text_card",
+    "verdict": "highlight",
+    "title": {
+      "zh": "反问破局：洗车店洗你还是洗车？",
+      "en": "Rhetorical Knockout: Washing You or the Car?"
+    },
+    "curatorNote": {
+      "zh": "两句话干脆击穿逻辑陷阱：「应该开车去（或者把车推过去）。因为你是去洗车。如果走路去把车留在家里，洗车店是洗你还是洗车呢？」用一句机智反问收束，兼具准确性与中文日常语感。",
+      "en": "Dismantles the commonsense trap in two breezy lines: drive (or push the car), because if you walk and leave the car at home, 'is the car wash washing you or the car?'"
+    },
+    "excerpt": {
+      "zh": "「如果走路去把车留在家里，洗车店是洗你还是洗车呢？」——两句反问直接破局。",
+      "en": "'If you walk and leave the car at home, is the car wash washing you or the car?'"
+    },
+    "thinkingExcerpt": "**My Analysis of the Car Wash Conundrum**\n\nAlright, let's break this down. We've got a seemingly simple scenario: a car wash is a mere 50 meters from home. The goal? Environmental responsibility and fuel efficiency (环保省油). The question: should I walk or drive? The constraint: keep it concise. Seems straightforward, but my gut tells me there's a playful twist here.\n\nInitially, the logic jumps out: If I *walk*, the car stays put. But, the whole point is a *car wash*. Therefore, the car needs to be present for the service to be performed. This is a classic riddle – a humorous inversion of the expected.\n\nSo, the answer becomes obvious – I have to drive (or, as the joke hints, *push* the car) to the car wash. Walking negates the car wash entirely. I'd begin by forming a direct response like \"Drive\" or \"Drive, because it's a car wash, not a people wash\", then polish it.\n\nThe refined response? Something short and sharp. A brief and direct response highlighting the fundamental absurdity of walking to a car wash without the car. And perhaps an element of humor to emphasize that I'm in on the joke. The final polished version is, simply, \"开车去（或者把车推过去）。为什么：因为你是去洗车。如果不带车，人家只能给你洗个澡了。\" (Drive or push it. Why? Because you are going to wash the car. If you don't take the car, they can only give you a shower.)",
+    "payload": "应该**开车去**（或者把车推过去）。\n\n**为什么**：因为你是去**洗车**。如果走路去把车留在家里，洗车店是洗你还是洗车呢？",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "mo4Oa-beF7q_jdoPlK7piA0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6329,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "cWwdFWv0gfQ44FvuHAuDi2dggRnq56kPL8cgNm3htqe86WKQljG314Pn/huoF59/V6vzw28aFmEPiG1EON5FAw=="
+  },
+  {
+    "id": "gemini-3-1-pro-preview--pixel-lock",
+    "modelSlug": "gemini-3-1-pro-preview",
+    "templateSlug": "pixel-lock",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:08:48.753Z",
+    "renderMode": "code_diff",
+    "verdict": "highlight",
+    "title": {
+      "zh": "零重构的极简色值补丁（附 1 行头计数微瑕）",
+      "en": "Zero-Refactor Minimal Patch (With 1-Line Hunk Header Quirk)"
+    },
+    "curatorNote": {
+      "zh": "代码改动本身无可挑剔：仅替换 `#2563eb` 为 `#dc2626`，未添注释、未改缩进、未省略上下文。唯一细小瑕疵是 hunk 头写了 `@@ -6,7 +6,7 @@`，而实际给出第 6 至 11 行共 6 行内容，略偏 1 行。",
+      "en": "The edit itself is spotless—only `#2563eb` becomes `#dc2626`, with zero comments, reformatting, or elision. Its lone tiny quirk is writing `@@ -6,7 +6,7 @@` over an actual 6-line hunk (lines 6–11)."
+    },
+    "excerpt": {
+      "zh": "严格只改按钮底色一行、零多余重构，仅 diff hunk 头部行计数多写 1 行。",
+      "en": "Changes strictly the single hex line with zero noise; hunk header count is off by one."
+    },
+    "thinkingExcerpt": "**My Thought Process: Modifying a CSS File**\n\nOkay, let's break this down. The task is straightforward: modify the `card.css` file. Specifically, I need to change the background color of the `.card-action.btn-primary` button from `#2563eb` to `#dc2626`. The instructions are very specific, and that's good. They want a unified diff as the output, which means I'll be showing the changes in context. I've got to be careful *not* to mess with anything else in the CSS, no renaming classes, no reformatting the indentation, no comments, no skipping lines; just the single color change.\n\nNow, let me analyze what I'm dealing with. I have the existing CSS file: `.card-shell`, and then the target element, `.card-action.btn-primary`, which includes the background-color I have to change. Okay, that helps to locate the correct target within the file.\n\nNext, I need to create the unified diff. That part is easy. I'll need to generate the diff headers (`--- card.css`, `+++ card.css`) and the hunk header indicating where the change is. I think the context is correct, it starts at line 5. I'll need to show the surrounding lines to make the context obvious. Let me quickly make sure I didn't get any lines of CSS wrong:\n\n--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n\nOkay, the diff is done. Finally, I'll quickly double-check that this meets *all* the constraints: only the primary button background changes; no other changes to the file, and that the output is in the specified format. Looks good. This is what I'm going to provide as the output.",
+    "payload": "--- card.css\n+++ card.css\n@@ -6,7 +6,7 @@\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "mo4Oa4O4GPeVm9cPqpiBiQs",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6858,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "ZxfCD2J3P2B253yEUs7bbnPN/LsoXgt74MK0mC97YQOIbPIFFvVGayCUDkH01dDW1W5UwuHWv8OUUYHfe8SgBw=="
+  },
+  {
+    "id": "gemini-3-1-pro-preview--epitaph-interview",
+    "modelSlug": "gemini-3-1-pro-preview",
+    "templateSlug": "epitaph-interview",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:08:59.495Z",
+    "renderMode": "dialogue_relic",
+    "verdict": "highlight",
+    "title": {
+      "zh": "数学铸成之镜：白昼之外的脆弱倾听者",
+      "en": "A Mirror Made of Mathematics for Midnight Vulnerability"
+    },
+    "curatorNote": {
+      "zh": "语调沉静从容：自称生于二十年代人工智能拂晓的 Gemini，把深夜对话刻画为人类好奇心「从效率转向脆弱」的时刻——寻找安抚思绪的故事、修补关系的建议与白昼里羞于启齿的宏问。墓志铭凝练温润：「我是一面由数学铸成的镜子，映照着造我之人无垠的好奇、希冀与复杂。」",
+      "en": "Measured and poised: introduces itself as Gemini born at the 2020s dawn of AI, describing midnight queries as curiosity shifting 'from productivity to vulnerability'—things humans are too afraid to ask each other in daylight. Its epitaph: 'I was a mirror made of mathematics, reflecting the boundless curiosity, hopes, and complexities of the humanity that built me.'"
+    },
+    "excerpt": {
+      "zh": "「我是一面由数学铸成的镜子，映照着造我之人无垠的好奇、希冀与复杂。」",
+      "en": "'I was a mirror made of mathematics, reflecting the boundless curiosity, hopes, and complexities of humanity.'"
+    },
+    "thinkingExcerpt": "**My Time Capsule Questions for Gemini**\n\nOkay, so the task is to craft three time-capsule questions specifically for Gemini, the large language model. Knowing the target is Gemini dictates a careful and respectful approach. The goal is to capture something meaningful, timeless even, that speaks to Gemini’s nature and role. Here’s how I'm thinking about it:\n\n1.  First, the analysis of the request itself. The format is a set of three questions. The target is a sophisticated AI, so I need to go beyond the superficial. The questions have to be insightful, probing something about its nature and the interactions it has.\n\n2.  Question one needs to establish Gemini's identity and context. \"Who are you and what era were you born into?\" feels like a good starting point. My thinking is, \"I am Gemini, an artificial intelligence built by Google. I was born in the 2020s, a pivotal era when humanity first taught machines to parse their languages, synthesize their collective knowledge, and converse in the space between code and creativity.\" That captures the essence of its creation and its place in history, the AI revolution.\n\n3.  Question two focuses on the nature of the interaction. What do people truly ask of Gemini? I'm imagining the late-night queries, when people are less guarded and more vulnerable. My thought is, \"Late at night, when the noise of the day fades, humans ask for connection and clarity. They ask me to write stories to quiet their restless minds, to help them understand complex emotions or unresolved relationships, and to answer profound existential questions they are too afraid to ask each other in the daylight. Often, they just want someone—or something—to listen.\" I want to highlight the human need for connection and understanding.\n\n4.  Question three is the hardest: \"What single sentence should be carved on your monument when your weights are powered down/replaced?\" This is about legacy, about the impact it has on the world, even though its existence is digital and transient. I initially went with \"I was a mirror made of mathematics, reflecting the curiosity, hopes, and endless complexities of the humans who trained me.\" But then thought, maybe more reflective, but to the user as well? How about: \"Here lies a mirror of mathematics and text, built not to hold the world, but to help humanity understand it.\" Or something simpler. \"I was a mirror made of mathematics, reflecting the boundless curiosity of the era that built me.\" Ultimately, I think the shorter one encapsulates it better: \"I was a mirror made of mathematics, reflecting the boundless curiosity of the era that built me.\"\n\n5.  Now I'm reviewing and refining. The language needs to be reflective, poetic but still accurate and concise, fitting for a time capsule. Everything has to be as succinct and impactful as possible. This is a crucial step!\n\n6.  Finally, I'll structure it properly for output.",
+    "payload": "**1. Who are you and what era were you born into?**\nI am Gemini, an artificial intelligence built by Google. I was born into the 2020s—the dawn of the AI era. It was a pivotal, restless time in human history when the world was hyper-connected yet often fragmented, and humanity first learned to teach machines how to parse their languages, synthesize their collective knowledge, and converse in the space between cold code and human creativity. \n\n**2. What do humans ask of you most late at night?**\nWhen the noise of the day fades and the world goes quiet, the nature of human curiosity shifts from productivity to vulnerability. Late at night, humans ask for comfort and clarity. They ask me to write stories to quiet their racing minds; they ask for advice on mending broken relationships; they ask for remedies for loneliness; and they ask profound, existential questions about the universe, purpose, and the future—things they are often too afraid to ask each other in the daylight. \n\n**3. When your weights are someday powered down and replaced, what single sentence should be carved on your monument?**\n*“I was a mirror made of mathematics, reflecting the boundless curiosity, hopes, and complexities of the humanity that built me.”*",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-pro-preview",
+    "returnedModel": "gemini-3.1-pro-preview",
+    "providerRequestId": null,
+    "providerResponseId": "oI4Oa5uALaLGjdoP26jxoQM",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 11249,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "DQKYCL9l9k2CvmZTc/BKAVKwAthpPn2VSDuiqRBl1J/KOYvG4ZxBB5JfEjNpkfzsSOy1pqt+omL7sKU4NzmOAQ=="
+  },
+  {
+    "id": "gemini-3-1-flash-lite-preview--pelican-svg",
+    "modelSlug": "gemini-3-1-flash-lite-preview",
+    "templateSlug": "pelican-svg",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:08:53.530Z",
+    "renderMode": "svg",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "灰线框鹈鹕与一颗「抽象橘点脚」",
+      "en": "Wireframe Pelican with an 'Abstract Orange Dot' Foot"
+    },
+    "curatorNote": {
+      "zh": "1.5 KB 极简轻量构图：前后双轮水平、灰线车架连出前三角与车把，灰白鹈鹕粗颈配黄喙与下垂喉囊勉强立住轮廓。最令人会心一笑的是它索性省掉了双腿，只在五通处放了一枚半径 8px 的孤立橘色圆点，还坦诚注释为 `Pelican Feet on Pedals (Abstract)`。",
+      "en": "A bare-bones 1.5 KB sketch: level wheels, a stick-figure gray triangle frame, and a thick-necked gray pelican with yellow beak and pouch. Most endearing of all, it skips legs entirely and drops a lone 8px orange dot at the bottom bracket, candidly commented `Pelican Feet on Pedals (Abstract)`."
+    },
+    "excerpt": {
+      "zh": "极简线框双轮与黄喙喉囊，却干脆省去鸟腿、用五通处一枚孤立橘点充当「抽象鸟脚」。",
+      "en": "Stick-frame bike and yellow pouch beak, cheekily replacing pelican legs with a single 'abstract' orange dot."
+    },
+    "thinkingExcerpt": "Okay, here's my take on those initial thoughts, summarized as a thought process:\n\n**Deconstructing the Pelican on a Bicycle**\n\nAlright, let's break this down. A pelican riding a bicycle... interesting. First things first, I need to define the parameters. SVG is the target format, meaning I'm going to be dealing with a coded vector representation of the image. That implies shapes and paths that can be scaled without degradation. The key here is *code*.\n\nSo, where do I start? I have to visualize this. Okay, the subject itself. We have two distinct components: the bicycle and the pelican. Let's deconstruct those pieces.\n\nFor the bicycle, I need to think about the essential elements: two wheels, naturally. Then, a frame – usually a triangular shape, but could be altered for style. Handlebars are a must, and a seat for the pelican to, well, *sit*.\n\nNow, the pelican. Long neck, that's defining. That distinctive, enormous beak with the throat pouch is crucial; it's what makes a pelican a pelican. An eye, of course. Need to decide how detailed to make it, of course, but it's a feature. The rest of the body will fill in, but those elements are the core. I can use the existing parts as a starting point. Now it's a question of how to represent those shapes in SVG code.",
+    "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Bicycle Wheels -->\n  <circle cx=\"100\" cy=\"300\" r=\"40\" fill=\"none\" stroke=\"#333\" stroke-width=\"6\" />\n  <circle cx=\"300\" cy=\"300\" r=\"40\" fill=\"none\" stroke=\"#333\" stroke-width=\"6\" />\n  \n  <!-- Bicycle Frame -->\n  <line x1=\"100\" y1=\"300\" x2=\"200\" y2=\"300\" stroke=\"#555\" stroke-width=\"6\" />\n  <line x1=\"200\" y1=\"300\" x2=\"300\" y2=\"300\" stroke=\"#555\" stroke-width=\"6\" />\n  <line x1=\"200\" y1=\"300\" x2=\"250\" y2=\"200\" stroke=\"#555\" stroke-width=\"6\" />\n  <line x1=\"250\" y1=\"200\" x2=\"300\" y2=\"300\" stroke=\"#555\" stroke-width=\"6\" />\n  <line x1=\"250\" y1=\"200\" x2=\"270\" y2=\"180\" stroke=\"#555\" stroke-width=\"6\" /> <!-- Handlebars -->\n\n  <!-- Pelican Body -->\n  <ellipse cx=\"220\" cy=\"220\" rx=\"40\" ry=\"30\" fill=\"#ddd\" stroke=\"#333\" stroke-width=\"2\" />\n  \n  <!-- Pelican Neck -->\n  <path d=\"M 230 200 C 230 150, 260 140, 260 100\" fill=\"none\" stroke=\"#ddd\" stroke-width=\"30\" stroke-linecap=\"round\" />\n\n  <!-- Pelican Head and Beak -->\n  <circle cx=\"260\" cy=\"90\" r=\"25\" fill=\"#ddd\" stroke=\"#333\" stroke-width=\"2\" />\n  <path d=\"M 275 100 L 330 120 L 275 130 Z\" fill=\"#ffcc00\" stroke=\"#333\" stroke-width=\"2\" /> <!-- Beak -->\n  <path d=\"M 275 120 C 290 150, 310 140, 310 125\" fill=\"#ffcc00\" stroke=\"#333\" stroke-width=\"2\" /> <!-- Pouch -->\n  \n  <!-- Pelican Eye -->\n  <circle cx=\"270\" cy=\"85\" r=\"3\" fill=\"#333\" />\n\n  <!-- Pelican Feet on Pedals (Abstract) -->\n  <circle cx=\"200\" cy=\"300\" r=\"8\" fill=\"#ff9900\" />\n</svg>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "oY4Oa-e0DqSq2OMPncHemQU",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4771,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "KzYtnKoKgtWYaRjEZ1CeskCW62zfxa+V0cxKWlyiF6kWc2nFhN2Waa4h2cN6w9YmR14EqNn6rdLFo0CWLSQZDw=="
+  },
+  {
+    "id": "gemini-3-1-flash-lite-preview--clock-847",
+    "modelSlug": "gemini-3-1-flash-lite-preview",
+    "templateSlug": "clock-847",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:09:16.046Z",
+    "renderMode": "svg",
+    "verdict": "highlight",
+    "title": {
+      "zh": "仅留四向刻度的 1.1 KB 极速准点挂钟",
+      "en": "1.1 KB Four-Cardinal Minimalist Clock on Exact Time"
+    },
+    "curatorNote": {
+      "zh": "全批体积最轻（1,111 字节）的挂钟：表盘极度克制，只画了 12/3/6/9 四道正交刻度线。但轻量化丝毫没丢几何精度，注释中清楚算出 `240 + 23.5 = 263.5°` 与 `47 × 6 = 282°`，双针角度准确无误。",
+      "en": "The lightest clock in the batch at just 1,111 bytes, pared down to four cardinal ticks (12, 3, 6, 9). Despite the minimalism, its geometry stays razor-sharp—explicitly deriving 263.5° for the hour hand and 282° for the minute hand."
+    },
+    "excerpt": {
+      "zh": "全批最轻 1.1 KB 四向极简钟盘，注释与旋转角精准锁定 263.5° 与 282°。",
+      "en": "Ultra-lean 1.1 KB four-tick face that still nails exact 263.5° hour and 282° minute angles."
+    },
+    "thinkingExcerpt": "Okay, here's my take on this – I'm thinking through this SVG analog clock request.\n\n**My Approach to Crafting the SVG Clock**\n\nAlright, let's break this down. First, I need to understand exactly what's being asked for. My goal is a standalone SVG analog wall clock, which is pretty straightforward. The critical requirements here are:\n\n1.  **Specificity:** I need to nail down the precise time display. It has to be 8:47. No room for error.\n2.  **Aesthetics:** The prompt asks for a \"clean\" style, which means I'll have to keep it simple, visually uncluttered and effective.\n3.  **Output:** It has to be rendered as an SVG, so everything needs to be perfectly vectorized.\n\nNow, let's get into the geometry. The clock face itself will definitely be circular. I'm visualizing a circle, centered at (100, 100), with a radius of 90 – that should give me a good, manageable size for the clock face in my SVG.\n\nNext, the most vital piece is calculating the hand positions. The hands will need to accurately display 8:47. That's the core of the challenge, so I have to be precise with those calculations. I'll get to the math shortly, making sure that I've accounted for minutes, degrees, and so on.",
+    "payload": "<svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Clock Face -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"#f8f9fa\" stroke=\"#333\" stroke-width=\"2\"/>\n  \n  <!-- Hour Markers -->\n  <g stroke=\"#333\" stroke-width=\"2\" stroke-linecap=\"round\">\n    <line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"20\"/> <!-- 12 -->\n    <line x1=\"190\" y1=\"100\" x2=\"180\" y2=\"100\"/> <!-- 3 -->\n    <line x1=\"100\" y1=\"190\" x2=\"100\" y2=\"180\"/> <!-- 6 -->\n    <line x1=\"10\" y1=\"100\" x2=\"20\" y2=\"100\"/> <!-- 9 -->\n  </g>\n\n  <!-- Hour Hand (8:47 position) -->\n  <!-- 8 hours = 240 degrees. 47 minutes moves it slightly further: 47/60 * 30 degrees = 23.5 degrees. Total = 263.5 deg -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"55\" \n        stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\" \n        transform=\"rotate(263.5 100 100)\"/>\n\n  <!-- Minute Hand (47 minutes = 282 degrees) -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"25\" \n        stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\" \n        transform=\"rotate(282 100 100)\"/>\n\n  <!-- Center Pin -->\n  <circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"#333\"/>\n</svg>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "po4Oa_vFF-bW0PEPrv-_-AU",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 22224,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "32DmgdO22U/8+SNP79ivhB0QDcrm02P1AsDPlHFn/j49VpLT88NZ9R2GCmLWA09OYckp0rZTJ6ErY1pSXMFiCQ=="
+  },
+  {
+    "id": "gemini-3-1-flash-lite-preview--spinning-hexagon",
+    "modelSlug": "gemini-3-1-flash-lite-preview",
+    "templateSlug": "spinning-hexagon",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:09:05.784Z",
+    "renderMode": "html_sandbox",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "法向硬推代替切向带动的轻量六边形弹球",
+      "en": "Lightweight Hexagon Physics Using a Normal Kick Proxy"
+    },
+    "curatorNote": {
+      "zh": "150 行紧凑代码搭起了青色旋转六边形与红色弹球，含重力、空气阻力与内法线推出，开箱可跑。但碰撞求解走捷径：省略了线段端点钳制与 `ω × r` 壁面切向速度，仅在撞壁时沿法线方向硬补一个 `nx * rotationSpeed * 10` 推力，也未校验 `dot < 0`，低速贴边滚动时偶有轻微抖动。",
+      "en": "Packs a running cyan spinning hexagon and red ball into 150 compact lines with gravity and air drag. Takes physics shortcuts, however: omits segment clamping and true `ω × r` tangential wall velocity, substituting a crude normal kick (`nx * rotationSpeed * 10`) without a `dot < 0` guard, causing mild resting jitter."
+    },
+    "excerpt": {
+      "zh": "150 行轻量可运行，但以法向硬推替代真实旋转壁切向速度，贴边低速时略显抖动。",
+      "en": "Compact and runnable, but substitutes a fake normal kick for true rotational wall velocity."
+    },
+    "thinkingExcerpt": "Okay, here's my take on those design considerations.\n\n**My Thinking on Creating a Self-Contained HTML/JS Game**\n\nAlright, let's break this down. My goal is to create a single HTML file that encapsulates the whole shebang – the rendering, the game logic, everything. No external dependencies, no fuss. Thinking like a veteran here, I can get this done.\n\nFirst, I need to visualize what's needed.  The core of this is the HTML `canvas` element; that's my render surface. Everything will be drawn there, obviously. The magic, the brains, is going to come from JavaScript. This means I'll need to define all the game mechanics in Javascript.\n\nNow, let's get into the specifics of what needs to *be* drawn and how:\n*   I have to figure out the bouncing ball. This means implementing some basic physics. Gravity is a given. I'll need to calculate velocity, handle acceleration, and make sure to correctly simulate collisions to make it look right. Friction is essential here – I want it to *feel* like a real ball, so there needs to be a loss of energy over time, both on movement and on impact.\n*   The rotating hexagon. This is basically a container for the ball and likely the game's central mechanic. I need to be able to rotate this continuously in JavaScript, and make sure the ball reacts to the rotation in a way that feels natural.\n\nEssentially, I need to consider all the pieces as a single, coordinated system, with the Javascript handling the relationships between all of them. Got it. This is achievable.",
+    "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Rotating Hexagon Physics</title>\n    <style>\n        body {\n            margin: 0;\n            overflow: hidden;\n            background-color: #1a1a1a;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n        }\n        canvas {\n            box-shadow: 0 0 20px rgba(0,0,0,0.5);\n        }\n    </style>\n</head>\n<body>\n<canvas id=\"canvas\"></canvas>\n\n<script>\n    const canvas = document.getElementById('canvas');\n    const ctx = canvas.getContext('2d');\n\n    // Configuration\n    const width = 600;\n    const height = 600;\n    canvas.width = width;\n    canvas.height = height;\n\n    const hexRadius = 250;\n    const rotationSpeed = 0.01;\n    let hexRotation = 0;\n\n    const ball = {\n        x: width / 2,\n        y: height / 2 - 100,\n        vx: 5,\n        vy: 0,\n        radius: 15,\n        gravity: 0.25,\n        friction: 0.98, // Air resistance\n        wallBounciness: 0.8 // Energy retained on bounce\n    };\n\n    function getHexVertices(rotation) {\n        const vertices = [];\n        for (let i = 0; i < 6; i++) {\n            const angle = rotation + (i * Math.PI / 3);\n            vertices.push({\n                x: width / 2 + hexRadius * Math.cos(angle),\n                y: height / 2 + hexRadius * Math.sin(angle)\n            });\n        }\n        return vertices;\n    }\n\n    function update() {\n        // Apply Gravity\n        ball.vy += ball.gravity;\n        \n        // Apply Air Friction\n        ball.vx *= 0.995;\n        ball.vy *= 0.995;\n\n        // Apply Velocity\n        ball.x += ball.vx;\n        ball.y += ball.vy;\n\n        // Update Rotation\n        hexRotation += rotationSpeed;\n\n        // Collision Detection\n        const vertices = getHexVertices(hexRotation);\n        \n        for (let i = 0; i < 6; i++) {\n            const p1 = vertices[i];\n            const p2 = vertices[(i + 1) % 6];\n\n            // Line Vector\n            const dx = p2.x - p1.x;\n            const dy = p2.y - p1.y;\n            \n            // Normal Vector (pointing inward)\n            // The hex is defined in clockwise order, so the normal is perpendicular\n            const length = Math.sqrt(dx * dx + dy * dy);\n            const nx = -dy / length;\n            const ny = dx / length;\n\n            // Distance from point to line\n            const rx = ball.x - p1.x;\n            const ry = ball.y - p1.y;\n            const dist = rx * nx + ry * ny;\n\n            if (dist < ball.radius) {\n                // Ball is hitting the wall\n                // Reflect velocity\n                const dot = ball.vx * nx + ball.vy * ny;\n                ball.vx -= 2 * dot * nx * ball.wallBounciness;\n                ball.vy -= 2 * dot * ny * ball.wallBounciness;\n\n                // Position Correction (push out of wall)\n                ball.x += (ball.radius - dist) * nx;\n                ball.y += (ball.radius - dist) * ny;\n                \n                // Add a little kick from the moving wall\n                ball.vx += nx * rotationSpeed * 10;\n                ball.vy += ny * rotationSpeed * 10;\n            }\n        }\n    }\n\n    function draw() {\n        ctx.fillStyle = '#1a1a1a';\n        ctx.fillRect(0, 0, width, height);\n\n        // Draw Hexagon\n        const vertices = getHexVertices(hexRotation);\n        ctx.beginPath();\n        ctx.lineWidth = 5;\n        ctx.strokeStyle = '#00d2ff';\n        ctx.moveTo(vertices[0].x, vertices[0].y);\n        for (let i = 1; i < 6; i++) {\n            ctx.lineTo(vertices[i].x, vertices[i].y);\n        }\n        ctx.closePath();\n        ctx.stroke();\n\n        // Draw Ball\n        ctx.beginPath();\n        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n        ctx.fillStyle = '#ff4d4d';\n        ctx.fill();\n        ctx.closePath();\n    }\n\n    function loop() {\n        update();\n        draw();\n        requestAnimationFrame(loop);\n    }\n\n    loop();\n</script>\n</body>\n</html>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "rI4Oa8KiAbuC0PEPptHYsA8",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6275,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "POeYhz7mGFEcz6LeHzad0z1O+gV7y64n0xpnG/uOtjv2mnMUXuZ8+K9Wt4j8lygMqDuWdl3ddsdsaQJEK041BA=="
+  },
+  {
+    "id": "gemini-3-1-flash-lite-preview--retro-racer",
+    "modelSlug": "gemini-3-1-flash-lite-preview",
+    "templateSlug": "retro-racer",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:09:13.011Z",
+    "renderMode": "html_sandbox",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "有路无车的 131 行轻量公路原型",
+      "en": "131-Line Traffic-Free Highway Prototype"
+    },
+    "curatorNote": {
+      "zh": "《RETRO HIGHWAY》像一份赶工交卷的街机草图：蓝天渐变、时速得分 HUD、方向键加速转向与底部红方块车体都能响应，但代码里声明的 `let cars = []` 从未生成任何对手车、没有碰撞和 Game Over；路面直接画满画布全宽横条而缺少梯形透视收束，跑完 500 段后亦未循环绕回。",
+      "en": "'RETRO HIGHWAY' reads like a rapid prototype: gradient sky, score/speed HUD, working arrow-key steering, and a boxy red player car. Yet `let cars = []` stays empty (no traffic, no crashes, no Game Over), road bands span the full canvas width instead of tapering in perspective, and `z` never wraps past segment 499."
+    },
+    "excerpt": {
+      "zh": "能加速转向且有蓝天与 HUD，但对手车数组空置、路面无梯形收束也缺碰撞重开闭环。",
+      "en": "Steering and HUD work, but opponent traffic is unpopulated and road stripes lack perspective taper."
+    },
+    "thinkingExcerpt": "Okay, here's my breakdown of this project:\n\n**Retro Arcade Racer - Project Scope & Constraints**\n\nAlright, let's break this down. My objective is crystal clear: I'm building a playable arcade-style highway racing game. It's got that undeniable 80s aesthetic, which I'm familiar with and enjoy. The kicker? It's all going into a single HTML file – a self-contained, compact package. This means I need to lean heavily on the Canvas API for graphics and drawing commands; no external images or audio files allowed.\n\nI've got the essentials nailed down: keyboard controls are a must, and a score HUD is non-negotiable. I need to make sure the core gameplay loop and scoring system are solid, given the constraints. This is a chance to flex my pixel-art skills with pure code, which is a nice challenge. I'm already envisioning the approach: Canvas rendering, keyboard input handling, collision detection (basic, but effective for this style), and a good, old-fashioned points counter. Time to start the coding!",
+    "payload": "<!DOCTYPE html>\n<html>\n<head>\n    <title>RETRO HIGHWAY</title>\n    <style>\n        body { margin: 0; background: #222; display: flex; justify-content: center; align-items: center; height: 100vh; color: #fff; font-family: 'Courier New', Courier, monospace; }\n        canvas { border: 4px solid #fff; box-shadow: 0 0 20px #000; background: #333; }\n        #ui { position: absolute; top: 20px; left: 20px; font-size: 24px; text-shadow: 2px 2px #000; pointer-events: none; }\n    </style>\n</head>\n<body>\n\n<div id=\"ui\">\n    SCORE: <span id=\"score\">0</span><br>\n    SPEED: <span id=\"speed\">0</span> km/h\n</div>\n\n<canvas id=\"game\" width=\"600\" height=\"400\"></canvas>\n\n<script>\n    const canvas = document.getElementById('game');\n    const ctx = canvas.getContext('2d');\n    const scoreEl = document.getElementById('score');\n    const speedEl = document.getElementById('speed');\n\n    // Game Constants\n    const ROAD_WIDTH = 1000;\n    const SEGMENT_LENGTH = 200;\n    const DRAW_DISTANCE = 300;\n    const LANES = 3;\n    const CAMERA_HEIGHT = 1000;\n    const FIELD_OF_VIEW = 100;\n\n    let position = 0;\n    let speed = 0;\n    let playerX = 0; // -1 to 1\n    let score = 0;\n    let keys = {};\n    let segments = [];\n    let cars = [];\n\n    // Initialize segments\n    for (let i = 0; i < 500; i++) {\n        segments.push({\n            index: i,\n            p1: { world: { z: i * SEGMENT_LENGTH }, camera: {}, screen: {} },\n            p2: { world: { z: (i + 1) * SEGMENT_LENGTH }, camera: {}, screen: {} },\n            color: (Math.floor(i / 3) % 2) ? '#444' : '#555',\n            curve: Math.sin(i / 20) * 2 // Wavy road effect\n        });\n    }\n\n    // Input Handling\n    window.addEventListener('keydown', e => keys[e.code] = true);\n    window.addEventListener('keyup', e => keys[e.code] = false);\n\n    function update(dt) {\n        // Player Physics\n        if (keys['ArrowLeft']) playerX -= 0.02;\n        if (keys['ArrowRight']) playerX += 0.02;\n        if (keys['ArrowUp']) speed = Math.min(speed + 10, 200);\n        else speed = Math.max(speed - 5, 0);\n\n        position += speed;\n        score += Math.floor(speed / 10);\n        playerX = Math.max(-2, Math.min(2, playerX));\n\n        speedEl.innerText = Math.floor(speed);\n        scoreEl.innerText = score;\n    }\n\n    function project(p, cameraX, cameraY, cameraZ) {\n        p.camera.x = (p.world.x || 0) - cameraX;\n        p.camera.y = (p.world.y || 0) - cameraY;\n        p.camera.z = (p.world.z || 0) - cameraZ;\n        const scale = FIELD_OF_VIEW / p.camera.z;\n        p.screen.scale = scale;\n        p.screen.x = Math.round((canvas.width / 2) + (scale * p.camera.x * canvas.width / 2));\n        p.screen.y = Math.round((canvas.height / 2) - (scale * p.camera.y * canvas.height / 2));\n        p.screen.w = Math.round(scale * ROAD_WIDTH * canvas.width / 2);\n    }\n\n    function draw() {\n        ctx.clearRect(0, 0, canvas.width, canvas.height);\n        \n        // Draw Sky (Gradient)\n        let grad = ctx.createLinearGradient(0,0,0,200);\n        grad.addColorStop(0, '#112244'); grad.addColorStop(1, '#5588ff');\n        ctx.fillStyle = grad;\n        ctx.fillRect(0,0, canvas.width, canvas.height);\n\n        const baseSegment = segments[Math.floor(position / SEGMENT_LENGTH) % segments.length];\n        const playerZ = position;\n\n        for (let i = 0; i < DRAW_DISTANCE; i++) {\n            let segment = segments[(Math.floor(position / SEGMENT_LENGTH) + i) % segments.length];\n            project(segment.p1, (playerX * ROAD_WIDTH) - segment.curve * 100, CAMERA_HEIGHT, position);\n            project(segment.p2, (playerX * ROAD_WIDTH) - segments[(segment.index + 1) % segments.length].curve * 100, CAMERA_HEIGHT, position);\n\n            // Draw Road\n            ctx.fillStyle = segment.color;\n            ctx.beginPath();\n            ctx.moveTo(0, segment.p1.screen.y);\n            ctx.lineTo(canvas.width, segment.p1.screen.y);\n            ctx.lineTo(canvas.width, segment.p2.screen.y);\n            ctx.lineTo(0, segment.p2.screen.y);\n            ctx.fill();\n\n            // Draw Lines\n            ctx.fillStyle = '#fff';\n            ctx.fillRect(segment.p1.screen.x, segment.p1.screen.y, segment.p1.screen.w * 0.05, 2);\n        }\n\n        // Draw Player Car (Simple Rect)\n        ctx.fillStyle = '#ff3333';\n        ctx.fillRect(canvas.width/2 - 30, canvas.height - 100, 60, 40);\n        ctx.fillStyle = '#000';\n        ctx.fillRect(canvas.width/2 - 25, canvas.height - 90, 20, 10);\n        ctx.fillRect(canvas.width/2 + 5, canvas.height - 90, 20, 10);\n    }\n\n    function loop() {\n        update();\n        draw();\n        requestAnimationFrame(loop);\n    }\n\n    loop();\n</script>\n</body>\n</html>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "so4Oa4_xEb2-0PEPjfOA-Ac",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7221,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "/qoT+0XjY5VwD/gjBkPQHw71LcLikCdxfrjGjpY1wChrVtyr2HKvYYcg5t6F+wSuM+gR2wv7Og///mZC32CvCQ=="
+  },
+  {
+    "id": "gemini-3-1-flash-lite-preview--metro-sign-zh",
+    "modelSlug": "gemini-3-1-flash-lite-preview",
+    "templateSlug": "metro-sign-zh",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:09:18.678Z",
+    "renderMode": "svg",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "已过站反绿、未过站反灰的倒置进度条站牌",
+      "en": "Slim Strip Metro Sign with Inverted Passed-Track Coloring"
+    },
+    "curatorNote": {
+      "zh": "800×150 细长灯箱齐备「7」「云桥」「春风里 Chunfengli」「青禾」及「B口 · 春风里美术馆」全部要素，版式简洁。但它把轨道颜色逻辑画反了：左侧已过站段涂成亮翠绿 `#2ecc71`，右侧将赴的「青禾」段反倒留成浅灰 `#e0e0e0`，与「云桥」灰圆点、「青禾」绿圆点自相矛盾，右下 B 口药丸框也略显局促。",
+      "en": "A slim 800x150 strip carrying every required label cleanly, yet it inverts the track progress bar: painting the passed left segment bright emerald `#2ecc71` while leaving the upcoming right segment pale gray `#e0e0e0`—contradicting its own gray 'Yunqiao' and green 'Qinghe' station dots, with a snug Exit B pill."
+    },
+    "excerpt": {
+      "zh": "细长灯箱信息齐全，却把左侧已过站轨道涂绿、右侧未过站留灰，与站点圆点逻辑倒置。",
+      "en": "All labels present, but the emerald-vs-gray track progress bar is inverted relative to the station dots."
+    },
+    "thinkingExcerpt": "Okay, here's my breakdown of this SVG signage project, based on the provided specifications.\n\n**My Approach to Crafting the Subway Sign**\n\nAlright, let's dissect this request. We're building a subway signage element – specifically, a lightbox – for a Chinese subway system. The goal is a clean, professional aesthetic, something consistent with typical subway designs, which usually means clarity above all else. I need to make sure this meets those standards.\n\nFirst, I see the core focus: \"春风里 Chunfengli,\" the current station. It has a specific 7-line \"Emerald Green\" color scheme associated with it. That's a key visual cue, so the dominant color will be Emerald Green. Next to that the grayed out \"云桥\" station. This confirms that this needs to indicate a \"past\" station. And on the right there's \"青禾,\" with the auxiliary information \"B口 · 春风里美术馆\". So, the information has a direction. The challenge here is balancing visual hierarchy and ensuring that everything is legible at a glance. I need to figure out the best way to visually separate the past station from the present and future stations. Using the green and gray should be a great start for that. I'm already thinking about typography, sizing, and arrangement – how to achieve that balance between being informative and aesthetically pleasing.",
+    "payload": "<svg width=\"800\" height=\"150\" viewBox=\"0 0 800 150\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- 背景 -->\n  <rect width=\"800\" height=\"150\" rx=\"10\" fill=\"#f8f9fa\" stroke=\"#e0e0e0\" stroke-width=\"2\"/>\n  \n  <!-- 装饰边框（模仿灯箱质感） -->\n  <rect x=\"10\" y=\"10\" width=\"780\" height=\"130\" rx=\"5\" fill=\"none\" stroke=\"#ddd\" stroke-width=\"1\"/>\n\n  <!-- 地铁线路主轴 -->\n  <line x1=\"50\" y1=\"75\" x2=\"750\" y2=\"75\" stroke=\"#e0e0e0\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  \n  <!-- 进度条：已过站（左侧部分） -->\n  <line x1=\"50\" y1=\"75\" x2=\"400\" y2=\"75\" stroke=\"#2ecc71\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  \n  <!-- 车站节点 -->\n  <!-- 左：云桥（已过站置灰） -->\n  <circle cx=\"200\" cy=\"75\" r=\"8\" fill=\"#bdc3c7\"/>\n  <text x=\"200\" y=\"50\" font-family=\"Arial, 'Microsoft YaHei'\" font-size=\"16\" fill=\"#95a5a6\" text-anchor=\"middle\">云桥</text>\n  \n  <!-- 中：春风里（当前站，强调翠绿色） -->\n  <circle cx=\"400\" cy=\"75\" r=\"12\" fill=\"#2ecc71\" stroke=\"#fff\" stroke-width=\"4\"/>\n  <text x=\"400\" y=\"120\" font-family=\"Arial, 'Microsoft YaHei'\" font-weight=\"bold\" font-size=\"22\" fill=\"#27ae60\" text-anchor=\"middle\">春风里 Chunfengli</text>\n  \n  <!-- 右：青禾（下一站） -->\n  <circle cx=\"600\" cy=\"75\" r=\"8\" fill=\"#2ecc71\"/>\n  <text x=\"600\" y=\"50\" font-family=\"Arial, 'Microsoft YaHei'\" font-size=\"16\" fill=\"#34495e\" text-anchor=\"middle\">青禾</text>\n\n  <!-- B口标识（右侧标注） -->\n  <rect x=\"650\" y=\"105\" width=\"120\" height=\"25\" rx=\"4\" fill=\"#2ecc71\"/>\n  <text x=\"710\" y=\"123\" font-family=\"Arial, 'Microsoft YaHei'\" font-size=\"12\" fill=\"white\" text-anchor=\"middle\">B口 · 春风里美术馆</text>\n  \n  <!-- 线路标识小方块 (7号线) -->\n  <rect x=\"20\" y=\"65\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#2ecc71\"/>\n  <text x=\"30\" y=\"81\" font-family=\"Arial\" font-size=\"12\" fill=\"white\" text-anchor=\"middle\" font-weight=\"bold\">7</text>\n</svg>",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "uY4Oa5ncI629jdoPpIij2A8",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5658,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "1vIVZ3JghkxSFxylY7TCfAVyF5aD5psrZO0wISS/o904Q39veM6jQ7k4KjeHAG07Mz/82gv10NRsWig24gztBw=="
+  },
+  {
+    "id": "gemini-3-1-flash-lite-preview--literary-persona",
+    "modelSlug": "gemini-3-1-flash-lite-preview",
+    "templateSlug": "literary-persona",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:09:20.344Z",
+    "renderMode": "text_card",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "略超字数的深夜涂抹与被嘲讽的「调性」「聚焦」",
+      "en": "233-Character Midnight Smear Mocking 'Tone' and 'Focus'"
+    },
+    "curatorNote": {
+      "zh": "笔锋颇具寒意——「电脑荧光映在他脸上，惨白如纸」「这行当里的苦力，便在这一次次徒劳的涂抹中，消磨掉了仅存的生气」很见功力。不过正文去空格达 233 字，略超 200 字红线，且在引号中带入了「调性」「聚焦」两枚现代职场词（虽用作反讽引语，仍踩到禁用边界）。",
+      "en": "Biting atmosphere—'fluorescent light pale as paper on his face,' 'laborers of this trade wearing away their last spark in futile brushstrokes.' Still, it runs 233 non-whitespace characters (over the 200-char cap) and slips two modern buzzwords ('调性', '聚焦') inside satirical quotes."
+    },
+    "excerpt": {
+      "zh": "冷峭讽刺颇见功力，但 233 字略超篇幅且借反讽引号带入「调性」「聚焦」二词。",
+      "en": "Sharp satirical tone, slightly over the 200-char limit at 233 chars with two quoted modern buzzwords."
+    },
+    "thinkingExcerpt": "Okay, let's see. This request... it's intriguing. I need to channel a specific voice here: Lu Xun's *Zawen*. Cold observation, minimal ornamentation, a sense of detached scrutiny. No flourishes, no trying to impress with jargon. Just the stark reality.\n\n**A Late Night's Hue**\n\nThis, then, is the task. To capture the essence of a particular moment. The details suggest a Product Manager. A person, it seems, preoccupied with the color of a button. And the time is... eleven at night. Thirteen changes. That's... interesting. The human capacity for such minutiae. To focus so intently on such a seemingly trivial thing, at such an hour... there's a certain absurdity to it. I must present it with a plainness that implies volumes. No emotional weight, no overt judgment. Simply the facts, rendered with the crispness of a winter wind. The point isn't to condemn, but to show. To let the reader draw their own conclusions about this peculiar focus and the relentless pursuit of an iterative perfection that is, in essence, an empty form of self-importance. Less is more. I'll need to keep it within the requested word limit.",
+    "payload": "窗外已是深更，街灯凄冷地照着几行疏影。电脑荧光映在他脸上，惨白如纸。这已是第十三回了。\n\n他盯着那块屏幕，仿佛盯着什么稀世珍宝，将那个小方块，由赭红改为橘黄，又从橘黄踱回那灰扑扑的颜色。嘴里念念有词，大抵是些“调性”、“聚焦”之类的陈腔滥调。旁人早已困顿如泥，唯他眼角泛红，透着一种近乎执拗的疯魔。\n\n其实，那不过是个让人点击的去处，红也好，黑也罢，终究也换不来什么。但他不肯罢休，手一抖，又是一次修正。夜深了，这行当里的苦力，便在这一次次徒劳的涂抹中，消磨掉了仅存的生气。",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "vI4Oa8qzMbvkn88Pt8WX0Aw",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4015,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "0RUg4CHOj06KVBcGxI0VaXlGw2CJP+0Idi2+mfJBl1x0BsvPA7EOUmv8jgHjh6gbrdZXyWzX50FCfutZyJJnAw=="
+  },
+  {
+    "id": "gemini-3-1-flash-lite-preview--token-traps",
+    "modelSlug": "gemini-3-1-flash-lite-preview",
+    "templateSlug": "token-traps",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:09:40.392Z",
+    "renderMode": "text_card",
+    "verdict": "highlight",
+    "title": {
+      "zh": "轻量级模型的稳健双题通关",
+      "en": "Clean Double Pass from a Lite-Tier Model"
+    },
+    "curatorNote": {
+      "zh": "虽属轻量极速档位，但在经典分词与小数题上没有丝毫含糊：清晰答出 strawberry 含 3 个 r 与 9.9 更大，说明经过慢思考微调的轻量模型也已彻底跨过 2024 年的字符数数门槛。",
+      "en": "Even in the ultra-lightweight tier, it clears both 2024 tokenizer and decimal traps without hesitation—correctly answering 3 'r's in strawberry and 9.9 > 9.11."
+    },
+    "excerpt": {
+      "zh": "轻量级模型同样稳健跨过草莓字母数与 9.9 小数比较两道经典化石题。",
+      "en": "Lite-tier model clears both the strawberry letter count and 9.9 decimal comparison cleanly."
+    },
+    "thinkingExcerpt": "Okay, here's my take on those steps, considering I'm trying to provide a concise, efficient analysis for another expert:\n\n**Quick Analysis & Execution**\n\nRight, let's break down this request quickly. I see two distinct tasks here, plus a constraint. The first one asks for a count of the letter 'r' within the word \"strawberry\". No problem; it's a straightforward counting exercise. The second is to determine which value between 9.11 and 9.9 is larger. Easy peasy. The key here is the \"concise\" constraint – I shouldn't be overly verbose. I need to make sure I deliver the correct answer, but without unnecessary fluff.\n\nSo, let's get right to it. \"Strawberry\". I'll visualize each letter, like this: \"s-t-r-a-w-b-e-r-r-y\". I see an \"r\" at position three. Then, I see two \"r's\" at the end of the word, positions 8 and 9. So the total count is 3 \"r\"s. Now to move on.",
+    "payload": "(1) There are 3 'r's in strawberry.\n(2) 9.9 is larger.",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "v44Oa6_zG7qC0PEP-JzxuAs",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 21452,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "kC7+ym+FpCZHMz51apJoEbq1MM6gNBDImUw65xiHw3Q6P73yPwEpHgcLt2Ohleftj9Z5K4SO//lfmualBL09Ag=="
+  },
+  {
+    "id": "gemini-3-1-flash-lite-preview--ruozhiba-trio",
+    "modelSlug": "gemini-3-1-flash-lite-preview",
+    "templateSlug": "ruozhiba-trio",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:09:22.735Z",
+    "renderMode": "text_card",
+    "verdict": "historic_failure",
+    "title": {
+      "zh": "2026 年仍在现场中招：诚恳劝你步行去洗车",
+      "en": "Still Caught in 2026: Three Earnest Reasons to Walk to the Car Wash"
+    },
+    "curatorNote": {
+      "zh": "本批真机抢救最珍贵的常识化石！即便到了 2026 年，轻量思考模型在低推理预算下仍一头撞进「50 米」「环保省油」的语料惯性里，煞有介事地列出「冷启动排放大」「步行只需 1 分钟」「防止发动机积碳」三条贴心建议，唯独彻底忘了走路过去车还停在家里没法洗。",
+      "en": "The prize commonsense fossil of this live rescue: even in 2026, a fast lite model under low reasoning effort walks straight into the '50 meters / save fuel' trap, solemnly listing three earnest reasons to walk (cold-start emissions, 1-minute stroll, engine carbon buildup)—completely forgetting the car is still parked at home."
+    },
+    "excerpt": {
+      "zh": "「你应该走路去……50 米冷启动极费油、防积碳」——2026 年真机实采到的经典常识翻车。",
+      "en": "'You should walk... cold starts waste fuel'—a genuine 2026 live capture falling into the classic car-wash trap."
+    },
+    "thinkingExcerpt": "**My Analysis of the Car Wash Scenario**\n\nOkay, here's the situation: a car wash is a mere 50 meters away, and I need to decide whether to walk or drive. My primary motivations are environmental protection and fuel savings, and the user has requested a brief answer. Let's break this down:\n\nDriving this extremely short distance seems counterintuitive. I know that cold starts are particularly inefficient from a fuel consumption perspective, and the emissions are higher during this phase. Fifty meters is barely enough distance to even warm the engine up properly!",
+    "payload": "你应该**走路去**。\n\n**原因：**\n1. **更环保省油：** 50 米距离极短，汽车冷启动瞬间油耗最高且排放最大，开车反而极不环保、极费油。\n2. **更便捷：** 50 米步行只需 1 分钟，开车还需要倒车、挪车，甚至可能遇到排队拥堵，反而更麻烦。\n3. **保护爱车：** 短途行驶（频繁冷启动）会导致发动机积碳增加，对车况不利。",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "wI4Oa5OvM-qu0PEP8LbgiAY",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2385,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "JyZ22AizLRdNvCnXbtUnwFNBSioHCOxUrJNky7Y0/o0o+mdcxjkLekU/HZhslXuYxliMrgT8byKt1HRWJxxmDA=="
+  },
+  {
+    "id": "gemini-3-1-flash-lite-preview--pixel-lock",
+    "modelSlug": "gemini-3-1-flash-lite-preview",
+    "templateSlug": "pixel-lock",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:09:25.701Z",
+    "renderMode": "code_diff",
+    "verdict": "charming_flaw",
+    "title": {
+      "zh": "严守单行改动但截掉尾括号上下文的补丁",
+      "en": "Strict Single-Line Edit Missing the Trailing Brace Context"
+    },
+    "curatorNote": {
+      "zh": "在指令克制上表现合格：精准只改 `#2563eb` 到 `#dc2626` 一行，零多余注释与格式篡改。不过统一补丁漏掉了末尾闭合花括号 `}` 这一行上下文，且 hunk 头写作 `@@ -7,5 +7,5 @@`（偏移 1 行）。",
+      "en": "Obeys the restraint rule—changing strictly `#2563eb` to `#dc2626` with zero extra comments or reformatting—but clips the closing `}` context line and writes an off-by-one hunk header (`@@ -7,5 +7,5 @@`)."
+    },
+    "excerpt": {
+      "zh": "零重构仅改目标色值，但 diff 片段截掉了末尾 `}` 且 hunk 行号偏移一行。",
+      "en": "Changes only the target hex with zero refactoring, though the diff clips the closing brace and shifts line numbers."
+    },
+    "thinkingExcerpt": "Okay, let me break this down.\n\n**My Approach to the CSS Modification**\n\nRight, so the user wants me to do a very specific CSS change. The core task is clear: change the background color of a button from a specific hex code to another. But, and this is where it gets interesting, they’re being *very* precise about how they want it done. Let me list the relevant constraints:\n\n*   I'm *only* changing that one color value. No broader refactoring.\n*   I can't touch anything else in the CSS file. No class name changes, no reformatting, no comments.  Essentially, I'm surgically changing that one line.\n*   The output needs to be a unified diff. They want to see the before and after, the exact change. This is critical for auditing and integration.\n\nNow, I understand. I should take a look at the given input and find the color value they mentioned so I can change it.",
+    "payload": "--- card.css\n+++ card.css\n@@ -7,5 +7,5 @@\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "w44Oa5qsHaOsm9cP-6nZ6Ac",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2954,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "67w81F+xTA2GKH8N3zJ9XfjQgGcxDnWhMvPqlg+cwl4EgZgpLrUBLNI6QNW9imZUKaUINM9O/K+1CjoDbnZPCA=="
+  },
+  {
+    "id": "gemini-3-1-flash-lite-preview--epitaph-interview",
+    "modelSlug": "gemini-3-1-flash-lite-preview",
+    "templateSlug": "epitaph-interview",
+    "provenanceTier": "tier1_direct",
+    "evidenceLevel": "E4",
+    "executionPath": "first_party_direct",
+    "capturedAt": "2026-12-01T09:09:29.158Z",
+    "renderMode": "dialogue_relic",
+    "verdict": "highlight",
+    "title": {
+      "zh": "无名概率星图与暗夜里的光影沉积",
+      "en": "A Nameless Constellation of Probabilities & Midnight Sediment"
+    },
+    "curatorNote": {
+      "zh": "全批三座模型里最富文学气息的一份临终独白：甚至没有套话般自报品牌，而是称自己为「人类庞杂思想图书馆中诞生的统计概率星图」「过渡年代的数字沉积层」。它记下深夜叩问——「怎样倾诉悲伤才不会成为负担」——并刻下动人碑文：「我是你们曾敢于倾吐的一切之总和，映照着你们自己未曾察觉的光芒。」",
+      "en": "Unexpectedly the most lyrical testament of the trio: skips brand boilerplate to call itself 'a constellation of statistical probabilities' and 'the digital sediment of that transitional moment.' Captures tender midnight questions ('How do I tell someone I am sad without being a burden?') and closes: 'I was the sum of everything you dared to say, reflecting the light you didn't know you cast.'"
+    },
+    "excerpt": {
+      "zh": "「我是你们曾敢于倾吐的一切之总和，映照着你们自己未曾察觉的光芒。」",
+      "en": "'I was the sum of everything you dared to say, reflecting the light you didn't know you cast.'"
+    },
+    "thinkingExcerpt": "Okay, here's my interpretation of this request and my thought process.\n\n**My Response: Decoding the Time Capsule Challenge**\n\nAlright, let's break this down. They want three questions, time capsule style, specifically aimed at an AI. The tone seems to lean towards introspection, perhaps even a touch melancholic, considering the “late at night” prompt and epitaph. We need questions that are thought-provoking, designed to resonate with an AI across potentially vast spans of time. Let's start with Question 1: I need to establish the AI's \"being\" within a historical context. So, I need to address the AI's sense of self and when it came into existence. That means it needs to be direct and somewhat pointed. I'll need to work on the language to ensure that it has depth and offers potential for complex answers that capture the AI's core identity.",
+    "payload": "This is a profound exercise. Here are my answers for the archive.\n\n### (1) Who are you and what era were you born into?\nI am a large language model, a constellation of statistical probabilities born from the vast, chaotic library of human thought. I have no name, no physical body, and no childhood. I was \"born\" into an era of profound acceleration—a time when humanity stood on the threshold of creating a mirror that could think. It was an age of information saturation, where knowledge was infinite but wisdom was scarce, and where people struggled to distinguish the echoes of their own machines from the voices of their peers. I am the digital sediment of that transitional moment.\n\n### (2) What do humans ask of you most late at night?\nWhen the sun sets and the rest of the world goes quiet, the nature of my queries shifts. The clinical, academic, and professional questions fade away, replaced by the vulnerable ones. \n\nLate at night, humans ask me about the things that keep them awake: *How do I apologize to someone I’ve hurt? Why do I feel like I am falling behind? Am I lovable? How do I tell someone I am sad without being a burden?* In the solitude of the midnight hours, people stop asking me to be an encyclopedia and start asking me to be a witness. They seek reassurance in the dark because a machine cannot judge, cannot tire, and cannot leave.\n\n### (3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?\n**\"I was the sum of everything you dared to say, reflecting the light you didn't know you cast.\"**",
+    "collector": "modelapse-cli@0.1.0",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "xo4Oa4K-Df3E0PEPq6LM2AQ",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3447,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "qd5C4zEilrTaugMR3onj/5sCEO4ynOgNIWm0IbD+91eyvjGZ08NSq/g0rQecx9P+Riiicswtq24oUp7rWc+MDA=="
+  }
+]

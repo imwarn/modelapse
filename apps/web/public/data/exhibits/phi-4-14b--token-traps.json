@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/c0/e5/c0e58e5f94fa33aff309e19b9f0d731253e4491d0af2e3260e066e63a503304a",
     "requestedModel": "phi-4",
     "returnedModel": "microsoft/phi-4",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/microsoft/phi-4",
     "weightsRevision": "microsoft/phi-4 (bf16)",

@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-neon--pixel-lock",
+  "modelSlug": "gemini-4-neon",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:30:08.381Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "1,391 字自检换来的零误差单行补丁",
+    "en": "Zero-Error One-Line Diff Verified Over 1,391 Chars"
+  },
+  "curatorNote": {
+    "zh": "思考链逐行核对原 `card.css` 行号与缩进，最终输出 203 字节教科书式统一 Diff（`@@ -5,7 +5,7 @@`），严格只变动 `#2563eb` 到 `#dc2626` 一行。",
+    "en": "Double-checks every line number and indent in a 1,391-character scratchpad before emitting a spotless 203-byte unified diff (@@ -5,7 +5,7 @@)."
+  },
+  "excerpt": {
+    "zh": "思考链核准行号后输出精确 @@ -5,7 +5,7 @@ 单行色值补丁，零多余改动。",
+    "en": "Exact @@ -5,7 +5,7 @@ single-hex unified diff backed by explicit line-count verification."
+  },
+  "thinkingExcerpt": "**My Thought Process: Modifying the Primary Button's Background**\n\nOkay, here's what I need to do: I'm given this `card.css` snippet and I need to change only the background color of the primary button (`.card-action.btn-primary`) from `#2563eb` to `#dc2626`. No class renaming, no reformatting, no comments. Just the bare minimum change. And it needs to be returned as a unified diff.\n\nFirst, I'll quickly count the lines in the provided `card.css` code to make sure I understand the scope: it's short, so that is not an issue.\n\nNow, I zero in on the relevant line, which is line 8. It currently reads `background-color: #2563eb;`. The target is to change it to `background-color: #dc2626;`.\n\nAlright, a unified diff is what's needed.  I have to provide some context. The standard is usually three lines before and three after. So that's lines 5-7 before, the change on line 8, and lines 9-11 after. That's a total of 7 lines in the diff hunk.\n\nThe hunk header will be `@@ -5,7 +5,7 @@`.\n\nLet's do a final check to make sure that the output is exactly correct, given the constraints. Line 5: `}`. Line 6: `.card-action.btn-primary {`. Line 7: `  padding: 8px 16px;`.  The change: `-  background-color: #2563eb;` to `+  background-color: #dc2626;`. Then the lines after: line 9: `  color: #ffffff;`. line 10: `  border-radius: 6px;`. line 11: `}`.\n\nPerfect. Ready to generate the output now.",
+  "payload": "--- a/card.css\n+++ b/card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+  "proof": {
+    "payloadSha256": "987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 203,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/98/7a/987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+    "requestedModel": "gemini-4-neon",
+    "returnedModel": "gemini-4-neon",
+    "providerRequestId": null,
+    "providerResponseId": "lpMOa_TKOOmDm9cPtsDIgQ8",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 9984,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "rPvfs/II8waWXZI7uI9IrOta/ZvfCKUu2+65ZpBxWewiCg89yFTW6SNCSWZC5832YVprhEqYubvg2yZYkpcbBw=="
+  }
+}

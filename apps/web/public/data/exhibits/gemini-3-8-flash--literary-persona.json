@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-8-flash--literary-persona",
+  "modelSlug": "gemini-3-8-flash",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:08:47.443Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "「左右不过是引人伸指来戳，然而戳进去的终究是空的」",
+    "en": "'Merely to Invite a Finger to Poke—Yet What Lies Inside Is Empty'"
+  },
+  "curatorNote": {
+    "zh": "四座模型中文学笔锋最利落的一篇。全篇不着一个现代互联网热词，巧妙将产品经理与按钮置换为「管造物的人」「方寸的纽扣」，用洋铁座钟与煤油灯黑烟铺出冷峭夜色，结尾两句「左右不过是引人伸指来戳。然而戳进去的，终究是空的」直刺当代产品焦虑的虚无内核。",
+    "en": "The sharpest literary voice across all four models. Completely free of modern tech slang, it recasts the PM and button into a tin wall clock, kerosene soot, and 'a square-inch clasp', landing a chilling Lu Xun closing blow on hollow clicks."
+  },
+  "excerpt": {
+    "zh": "以洋铁座钟、煤油灯黑烟与「方寸纽扣」白描深夜改色，收尾冷隽透骨。",
+    "en": "Sketches the midnight redesign through a tin clock and kerosene soot, closing with dry, hollow irony."
+  },
+  "thinkingExcerpt": null,
+  "payload": "夜半十一钟，洋铁座钟滴答地走。那管造物的人又递过片子来，说这方寸的“纽扣”，还是偏青些好，虽然半个时辰前刚教剥去那层青。这已是第十三回。他大约以为天地间的生意，全系于这一抹红或青里。\n\n我没有动。煤油灯的黑烟直往鼻孔里钻，玻璃窗外是死一般的黑夜。其实，红也好，青也罢，左右不过是引人伸指来戳。然而戳进去的，终究是空的。",
+  "proof": {
+    "payloadSha256": "e941a932b13a029dcb479ecedbf829ee04aa62b5c6ff0ff2669feb9f4ceb1486",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 473,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/e9/41/e941a932b13a029dcb479ecedbf829ee04aa62b5c6ff0ff2669feb9f4ceb1486",
+    "requestedModel": "gemini-3.8-flash",
+    "returnedModel": "gemini-3.8-flash",
+    "providerRequestId": null,
+    "providerResponseId": "mo4Oa-CVPOS30PEP8e6ruAM",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4957,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "9wsJ0cJ3jox1p4fiD99T1o4uLB4V/lkdAtUD6hDKl/VheAwFKmQYbjtOKqcEcpYSR92TbbqUj0KdJtr3MN33Cw=="
+  }
+}

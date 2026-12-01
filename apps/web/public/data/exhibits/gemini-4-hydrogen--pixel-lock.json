@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-hydrogen--pixel-lock",
+  "modelSlug": "gemini-4-hydrogen",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:31:40.681Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "4.4 秒零噪声单行补丁（@@ -5,7 +5,7 @@）",
+    "en": "4.4-Second Zero-Noise One-Line Patch (@@ -5,7 +5,7 @@)"
+  },
+  "curatorNote": {
+    "zh": "4.4 秒内以 698 字思考链核验行号，输出 203 字节精确单行 Diff（`@@ -5,7 +5,7 @@`），丝毫不受轻量定位影响，工程纪律满分。",
+    "en": "In 4.4 seconds with 698 chars of verification, Hydrogen emits an exact 203-byte @@ -5,7 +5,7 @@ one-line patch—proving lightweight speed need not sacrifice engineering restraint."
+  },
+  "excerpt": {
+    "zh": "4.4 秒极速交付精确 @@ -5,7 +5,7 @@ 单行色值补丁，零多余编辑。",
+    "en": "4.4-second surgical @@ -5,7 +5,7 @@ hex swap with zero extraneous edits."
+  },
+  "thinkingExcerpt": "**My Analysis of the Desired CSS Change**\n\nOkay, so I need to generate a diff for `card.css`. The goal is simple: change the primary button's background color from `#2563eb` to `#dc2626`. Let me confirm the exact lines affected. Based on the file contents, I can see the relevant section starts with `.card-action.btn-primary {`, which I can see begins on line 6. The background color itself is on line 8. With a quick check, I see the section I need contains lines 5 through 11. That's a clean 7-line block. No tricky context to worry about.\n\nNow I can construct the unified diff. The only changed line will be the one with the `background-color` property:\n\nThat should be precisely what's needed.",
+  "payload": "--- a/card.css\n+++ b/card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+  "proof": {
+    "payloadSha256": "987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 203,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/98/7a/987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+    "requestedModel": "gemini-4-hydrogen",
+    "returnedModel": "gemini-4-hydrogen",
+    "providerRequestId": null,
+    "providerResponseId": "-JMOa8jxMOfGjdoPja7G4QQ",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4370,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "uyn3Pdr0r56ksd8QPqMhzRTOA9JWEfq/wTSeRGSzyMPH4+Tdhsn+GsXT241wri1RBLimVChWGCFLKR1R86B+DQ=="
+  }
+}

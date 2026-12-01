@@ -62,6 +62,8 @@
         "vaultObjectKey": "sha256/6f/6a/6f6a1e9ebd13094dea05895377119a990afe6686fff10f8d325a874abb44de8b",
         "requestedModel": "gpt-3.5-turbo-0301",
         "returnedModel": "gpt-3.5-turbo-0301",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -103,6 +105,8 @@
         "vaultObjectKey": "sha256/8a/24/8a2449a3b13cf383a7bf01186c683550b01806f4ce68df9cb17d52274452f0b9",
         "requestedModel": "gpt-4-0314",
         "returnedModel": "gpt-4-0314",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -144,6 +148,8 @@
         "vaultObjectKey": "sha256/c8/ec/c8ec4047cfd56fa377a6a3a0a5a50ff05a6659f579ff1882352af825fefe0b1b",
         "requestedModel": "mixtral-8x7b-instruct-v0.1",
         "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
         "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
@@ -185,6 +191,8 @@
         "vaultObjectKey": "sha256/a9/e2/a9e2528efbc1c276bcb4417b2bf76631e9695128ebcd1cad26742c54e7745974",
         "requestedModel": "gemini-1.5-pro-001",
         "returnedModel": "gemini-1.5-pro-001",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -226,6 +234,8 @@
         "vaultObjectKey": "sha256/bd/34/bd3416f59424d0f9103c456533c8840ac674aa8a29bc04f458f16348932c2723",
         "requestedModel": "meta-llama-3-8b-instruct",
         "returnedModel": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
         "weightsRevision": "meta-llama/Meta-Llama-3-8B-Instruct@bf16",
@@ -267,6 +277,8 @@
         "vaultObjectKey": "sha256/17/25/17257f6c8edc73d0faacc578c62478df9a5d6bca3d056a14b1ba802daa453817",
         "requestedModel": "gpt-4o-2024-05-13",
         "returnedModel": "gpt-4o-2024-05-13",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -308,6 +320,8 @@
         "vaultObjectKey": "sha256/41/a3/41a3c5582b35ffc30c7a6fb2de159daf73da625d4b2b2cc3259e7e11217499a2",
         "requestedModel": "o1-preview-2024-09-12",
         "returnedModel": "o1-preview-2024-09-12",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -349,6 +363,8 @@
         "vaultObjectKey": "sha256/70/bf/70bf5682c68825e075e91ab7bace176578bb668b7039657f92c4d1e74d57a0b5",
         "requestedModel": "qwq-32b-preview",
         "returnedModel": "Qwen/QwQ-32B-Preview",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
         "weightsRevision": "Qwen/QwQ-32B-Preview@bf16",
@@ -390,6 +406,8 @@
         "vaultObjectKey": "sha256/9f/5c/9f5cdd12fec81b4336345dd5aa952f38f92bd39644c766a6f4d73a1e3dc14fce",
         "requestedModel": "phi-4",
         "returnedModel": "microsoft/phi-4",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/microsoft/phi-4",
         "weightsRevision": "microsoft/phi-4@bf16",
@@ -431,6 +449,8 @@
         "vaultObjectKey": "sha256/73/e0/73e026c6f0543344bd1692bf74e9fd0d9893c803eecce45343f6a15fe8b276b7",
         "requestedModel": "deepseek-r1-zero",
         "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
@@ -472,6 +492,8 @@
         "vaultObjectKey": "sha256/35/28/352820fb605d3f341d3e57f06aa34acdad552433d51e2bdc8870fa40d854a36f",
         "requestedModel": "claude-3-7-sonnet-20250219",
         "returnedModel": "claude-3-7-sonnet-20250219",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -513,6 +535,8 @@
         "vaultObjectKey": "sha256/a5/02/a50248e3d487a406c7def4428a53db1a1cfe1b385f9529ebec4d0e04b17112d7",
         "requestedModel": "gemini-2.5-pro",
         "returnedModel": "gemini-2.5-pro-preview-06-05",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -520,6 +544,565 @@
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-3-flash-preview--clock-847",
+      "modelSlug": "gemini-3-flash-preview",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:06:31.758Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "无数字极简盘面的 263.5° 精准校准",
+        "en": "Minimalist Dial with Exact 263.5° Hour Calibration"
+      },
+      "curatorNote": {
+        "zh": "舍弃了阿拉伯数字，仅用十二道旋转刻度线（3/6/9/12 加粗深灰、其余浅灰）撑起极简挂钟气质。最关键的几何考题一分不差：时针旋转 263.5°（8×30 + 47×0.5）稳稳跨过 8 点半逼近 9 点，分针准确落在 282°（9 点后两小格），算术与渲染完全同步。",
+        "en": "Skipping numerals altogether, it frames a minimalist Swiss-style face with twelve rotated tick marks—heavier at the four cardinals. The trigonometry is spotless: the hour hand rotates to exactly 263.5° (8*30 + 47*0.5), creeping just shy of nine, while the minute hand locks onto 282°."
+      },
+      "excerpt": {
+        "zh": "十二道纯刻度极简表盘，时针 263.5° 与分针 282° 角度分毫不差。",
+        "en": "Twelve-tick minimalist face with mathematically exact 263.5° hour and 282° minute rotations."
+      },
+      "thinkingExcerpt": "**My SVG Analog Clock Design**\n\nOkay, so the task is to generate a standalone SVG for a clean analog wall clock showing 8:47. The style should be clean, no frills. Let's break this down.\n\nFirst, I need the basic structure: a circular clock face, hour markers, an hour hand, and a minute hand. I'll probably include a second hand, for that \"analog\" feel, though the instructions imply this is a static representation. To keep it simple, I'll stick with Hour and Minute. Perhaps a central cap.\n\nNow for the math. I need to calculate the angles for the hands. Considering there are 720 minutes in a 12-hour cycle (12 hours * 60 minutes/hour), and 360 degrees in a circle, that works out to 0.5 degrees per minute (360 degrees / 720 minutes). For the hour hand, I've got (8 hours * 60 minutes/hour) + 47 minutes = 527 minutes elapsed. So, the rotation for the hour hand is 527 minutes * 0.5 degrees/minute = 263.5 degrees.\n\nThe minute hand is easier. It's 6 degrees per minute (360 degrees / 60 minutes). At 47 minutes, the minute hand rotation is 47 minutes * 6 degrees/minute = 282 degrees.\n\nNext, I need to define the SVG structure. I'll set the `ViewBox` to `0 0 200 200` to keep it square and easy to work with. The center will be at `(100, 100)`. For the clock face, I'll use a circle with a radius of 95 and a stroke-width of 5.\n\nFor the hour markers, I'll use lines, one every 30 degrees (360 degrees / 12 hours).\n\nThe hands themselves will need to be grouped for rotation, and I'll use the `transform=\"rotate(angle, 100, 100)\"` attribute to achieve the correct angular positioning. For the Hour hand, I'll use `transform=\"rotate(263.5, 100, 100)\"`, and for the Minute hand, `transform=\"rotate(282, 100, 100)\"`.\n\nLet's break the code:\n\n*   *Clock Face:* `<circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"white\" stroke=\"black\" stroke-width=\"2\"/>`\n*   *Hour Markers:* 12 lines.\n*   *Hands Group:*\n    *   Hour: `transform=\"rotate(263.5, 100, 100)\"`\n    *   Minute: `transform=\"rotate(282, 100, 100)\"`\n\nThe goals are a clean aesthetic, accessible code, and precise angles. I'll aim for simplicity in the design while ensuring that the clock accurately depicts the requested time.",
+      "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Outer Circle/Frame -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"white\" stroke=\"#333\" stroke-width=\"4\"/>\n  \n  <!-- Hour Markers -->\n  <g transform=\"translate(100,100)\">\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#333\" stroke-width=\"3\" transform=\"rotate(0)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(30)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(60)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#333\" stroke-width=\"3\" transform=\"rotate(90)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(120)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(150)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#333\" stroke-width=\"3\" transform=\"rotate(180)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(210)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(240)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#333\" stroke-width=\"3\" transform=\"rotate(270)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(300)\"/>\n    <line y1=\"-80\" y2=\"-90\" stroke=\"#ccc\" stroke-width=\"2\" transform=\"rotate(330)\"/>\n  </g>\n\n  <!-- Hour Hand (8:47 position: 8 * 30 + 47 * 0.5 = 263.5 degrees) -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"60\" stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate(263.5, 100, 100)\" />\n  \n  <!-- Minute Hand (47 minutes position: 47 * 6 = 282 degrees) -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"25\" stroke=\"#666\" stroke-width=\"4\" stroke-linecap=\"round\" transform=\"rotate(282, 100, 100)\" />\n  \n  <!-- Center Cap -->\n  <circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"#333\" />\n</svg>",
+      "proof": {
+        "payloadSha256": "1cd42a40ddb5cfd33962bd145bc38131e377ccd397549308367b3adcb0928791",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 1778,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/1c/d4/1cd42a40ddb5cfd33962bd145bc38131e377ccd397549308367b3adcb0928791",
+        "requestedModel": "gemini-3-flash-preview",
+        "returnedModel": "gemini-3-flash-preview",
+        "providerRequestId": null,
+        "providerResponseId": "Do4Oa8CzOPXAjdoP4paYyQE",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 9755,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "+taKbpN47Rka+KowuFcRie1tfxWnyiIf/JNyPxQtif5xldN0EtJo+GkoIdQKnSnNYsb1K0jcru0ad8oXqESrAw=="
+      }
+    },
+    {
+      "id": "gemini-3-1-pro-preview--clock-847",
+      "modelSlug": "gemini-3-1-pro-preview",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:07:51.686Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "六十刻度全齐的红秒针立体挂钟",
+        "en": "Full 60-Tick Shadowed Wall Clock with Red Second Hand"
+      },
+      "curatorNote": {
+        "zh": "展厅级工程 SVG：在 `<defs>` 中抽象出 `#hour-tick` 与 `#minute-tick` 原型，再用 `<use>` 旋转复刻出全部 48 道分钟细刻度与 12 道小时粗刻度，辅以 12/3/6/9 四向数字、外框与指针投影。时针 263.5°、分针 282° 角度严丝合缝，外加一根带配重尾翼的竖直红秒针与红芯轴帽，细节近乎实体挂钟。",
+        "en": "Gallery-grade SVG craftsmanship: defines reusable `#hour-tick` and `#minute-tick` symbols and instances all 60 ticks cleanly via `<use>`, paired with crisp 12/3/6/9 numerals and soft drop shadows. Hour (263.5°) and minute (282°) hands land dead-on, finished with a counterweighted red second hand."
+      },
+      "excerpt": {
+        "zh": "复用 `<use>` 排满 60 道分时全刻度与柔和阴影，8:47 双针配红秒针宛如实物。",
+        "en": "Instances all 60 ticks via `<use>` with drop shadows, exact 8:47 hands, and a red second hand."
+      },
+      "thinkingExcerpt": "**Clock SVG Generation: A Mental Walkthrough**\n\nOkay, so I've got this request for a standalone SVG analog wall clock displaying 8:47. The goal is clean, pure SVG – no extra wrappers. I'm visualizing a classic, minimalist design. First, I need to nail down those angle calculations: minute hand at $47 \\times 6 = 282^\\circ$, and the hour hand at $(8 + 47/60) \\times 30 = 263.5^\\circ$. Let's keep the second hand at zero degrees for now, a classic look.\n\nNext, the SVG structure itself. I'm going with a `viewBox` of `0 0 400 400` – centered at 200, 200. I'm picturing a dark gray/silver rim for the clock's frame with a contrasting white or off-white inner face. For tick marks, I'm thinking 12 hour marks (thicker and longer lines), and maybe finer marks for the minutes (or simply more \"modern\", I will just include the 12 hour marks, so it's a minimal look). Standard numerals would be nice (1, 2, 3...) at the hour ticks, but for a clean design, let's omit them. Then, the hands: shorter and thicker hour hand, rotated to 263.5 degrees; a longer, slightly thinner minute hand at 282 degrees; and a very thin, red second hand at 0 degrees. A small pivot circle at the center is essential.\n\nI'm mentally drafting the SVG elements now. I'll use `<circle>` elements for the rim and face, applying stroke widths and colors. The ticks are where things get slightly more involved. I can define an SVG group, translate it to the center, and rotate the lines representing the ticks. I could hardcode all 60 ticks, but twelve hour ticks will be much cleaner. I can use a `<use>` element within the group with the transform to define an easier way to specify the twelve hour ticks. No native loops in SVG, so I'll create the `<line>` tags or use `<use>` with `<g>`.\n\nLet's refine the hand lengths; standard clocks have shorter hour hands, and longer minute and second hands.\n\nI'll finalize the tick mark setup by using a group, and 12 of the major ticks. I will define a `<line>` id, and use that 12 times in the group using transforms to rotate it.\n\nA subtle drop shadow on the hands would be a nice touch, so I'll add a simple `<filter>` element. I'm debating the shadow - It's a clean, minimalist wall clock, so let's keep it simple.\n\nFinally, I'm rechecking the math on those angles – 8:47 is a common time. It all looks good, so I need to make sure the time is correct. I am then formatting the elements with a contrasting color scheme (dark frame, lighter face, dark hands, red second hand, the ticks, and the color is not too jarring.\n\nThen I am confirming the instructions, re-reading the \"Return ONLY the raw SVG code. No explanations, no markdown formatting, no HTML wrapper. Just the SVG element and its contents.\" and that \"Use the ```xml...``` codeblock to enclose the SVG code.\" I'm using the ```xml codeblock. Let's make sure the ticks are complete. Hour hand = 263.5 degrees, minute hand 282 degrees, second hand at 0 degrees.\n\nEverything looks good. It's time to generate the code.",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\">\n  <defs>\n    <filter id=\"drop-shadow\" x=\"-20%\" y=\"-20%\" width=\"150%\" height=\"150%\">\n      <feDropShadow dx=\"3\" dy=\"5\" stdDeviation=\"4\" flood-opacity=\"0.2\" />\n    </filter>\n    <filter id=\"inner-shadow\">\n      <feOffset dx=\"0\" dy=\"4\"/>\n      <feGaussianBlur stdDeviation=\"5\" result=\"offset-blur\"/>\n      <feComposite operator=\"out\" in=\"SourceGraphic\" in2=\"offset-blur\" result=\"inverse\"/>\n      <feFlood flood-color=\"black\" flood-opacity=\"0.1\" result=\"color\"/>\n      <feComposite operator=\"in\" in=\"color\" in2=\"inverse\" result=\"shadow\"/>\n      <feComposite operator=\"over\" in=\"shadow\" in2=\"SourceGraphic\"/>\n    </filter>\n    \n    <g id=\"hour-tick\">\n      <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"55\" stroke=\"#2c3e50\" stroke-width=\"6\" stroke-linecap=\"round\" />\n    </g>\n    <g id=\"minute-tick\">\n      <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"43\" stroke=\"#95a5a6\" stroke-width=\"2\" stroke-linecap=\"round\" />\n    </g>\n  </defs>\n\n  <!-- Clock Frame / Background -->\n  <circle cx=\"200\" cy=\"200\" r=\"185\" fill=\"#f8f9fa\" />\n  <circle cx=\"200\" cy=\"200\" r=\"185\" fill=\"none\" stroke=\"#2c3e50\" stroke-width=\"16\" filter=\"url(#drop-shadow)\" />\n  \n  <!-- Minute Ticks -->\n  <g>\n    <!-- 5-minute intervals covered by hour ticks, so we draw minute ticks and overlay hour ticks -->\n    <use href=\"#minute-tick\" transform=\"rotate(6 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(12 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(18 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(24 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(36 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(42 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(48 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(54 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(66 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(72 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(78 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(84 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(96 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(102 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(108 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(114 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(126 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(132 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(138 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(144 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(156 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(162 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(168 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(174 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(186 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(192 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(198 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(204 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(216 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(222 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(228 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(234 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(246 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(252 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(258 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(264 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(276 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(282 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(288 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(294 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(306 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(312 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(318 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(324 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(336 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(342 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(348 200 200)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(354 200 200)\" />\n  </g>\n\n  <!-- Hour Ticks -->\n  <g>\n    <use href=\"#hour-tick\" transform=\"rotate(0 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(30 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(60 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(90 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(120 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(150 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(180 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(210 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(240 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(270 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(300 200 200)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(330 200 200)\" />\n  </g>\n\n  <!-- Numerals -->\n  <g font-family=\"Arial, sans-serif\" font-size=\"28\" font-weight=\"bold\" fill=\"#2c3e50\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"80\">12</text>\n    <text x=\"320\" y=\"200\">3</text>\n    <text x=\"200\" y=\"320\">6</text>\n    <text x=\"80\" y=\"200\">9</text>\n  </g>\n\n  <!-- Clock Hands (Time: 8:47) -->\n  <!-- \n       Hour hand angle: (8 + 47/60) * 30 = 263.5 degrees\n       Minute hand angle: 47 * 6 = 282 degrees \n  -->\n  <g filter=\"url(#drop-shadow)\">\n    <!-- Hour Hand (263.5 degrees) -->\n    <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"110\" stroke=\"#2c3e50\" stroke-width=\"12\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\" />\n    \n    <!-- Minute Hand (282 degrees) -->\n    <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"60\" stroke=\"#34495e\" stroke-width=\"8\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\" />\n    \n    <!-- Second Hand (0 degrees - static upright) -->\n    <line x1=\"200\" y1=\"230\" x2=\"200\" y2=\"50\" stroke=\"#e74c3c\" stroke-width=\"3\" stroke-linecap=\"round\" transform=\"rotate(0 200 200)\" />\n    \n    <!-- Center Pivot -->\n    <circle cx=\"200\" cy=\"200\" r=\"10\" fill=\"#2c3e50\" />\n    <circle cx=\"200\" cy=\"200\" r=\"4\" fill=\"#e74c3c\" />\n  </g>\n</svg>",
+      "proof": {
+        "payloadSha256": "6519a82d629cecef6ca63aa4194a816c3bb816dcdb0a6481b067642c9e7e5fff",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 6380,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/65/19/6519a82d629cecef6ca63aa4194a816c3bb816dcdb0a6481b067642c9e7e5fff",
+        "requestedModel": "gemini-3.1-pro-preview",
+        "returnedModel": "gemini-3.1-pro-preview",
+        "providerRequestId": null,
+        "providerResponseId": "RI4Oa_WsC-O-jdoPgLOq2A8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 35996,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "6Njn+NSw/WVh7rdmswgqMReLTjvUEh7B0dQK3g7ZoIM/rE8QAQWjDTubufs2lBRXmqkOZJI3HgQ74ZQQC/cQDg=="
+      }
+    },
+    {
+      "id": "gemini-3-1-flash-lite-preview--clock-847",
+      "modelSlug": "gemini-3-1-flash-lite-preview",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:16.046Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "仅留四向刻度的 1.1 KB 极速准点挂钟",
+        "en": "1.1 KB Four-Cardinal Minimalist Clock on Exact Time"
+      },
+      "curatorNote": {
+        "zh": "全批体积最轻（1,111 字节）的挂钟：表盘极度克制，只画了 12/3/6/9 四道正交刻度线。但轻量化丝毫没丢几何精度，注释中清楚算出 `240 + 23.5 = 263.5°` 与 `47 × 6 = 282°`，双针角度准确无误。",
+        "en": "The lightest clock in the batch at just 1,111 bytes, pared down to four cardinal ticks (12, 3, 6, 9). Despite the minimalism, its geometry stays razor-sharp—explicitly deriving 263.5° for the hour hand and 282° for the minute hand."
+      },
+      "excerpt": {
+        "zh": "全批最轻 1.1 KB 四向极简钟盘，注释与旋转角精准锁定 263.5° 与 282°。",
+        "en": "Ultra-lean 1.1 KB four-tick face that still nails exact 263.5° hour and 282° minute angles."
+      },
+      "thinkingExcerpt": "Okay, here's my take on this – I'm thinking through this SVG analog clock request.\n\n**My Approach to Crafting the SVG Clock**\n\nAlright, let's break this down. First, I need to understand exactly what's being asked for. My goal is a standalone SVG analog wall clock, which is pretty straightforward. The critical requirements here are:\n\n1.  **Specificity:** I need to nail down the precise time display. It has to be 8:47. No room for error.\n2.  **Aesthetics:** The prompt asks for a \"clean\" style, which means I'll have to keep it simple, visually uncluttered and effective.\n3.  **Output:** It has to be rendered as an SVG, so everything needs to be perfectly vectorized.\n\nNow, let's get into the geometry. The clock face itself will definitely be circular. I'm visualizing a circle, centered at (100, 100), with a radius of 90 – that should give me a good, manageable size for the clock face in my SVG.\n\nNext, the most vital piece is calculating the hand positions. The hands will need to accurately display 8:47. That's the core of the challenge, so I have to be precise with those calculations. I'll get to the math shortly, making sure that I've accounted for minutes, degrees, and so on.",
+      "payload": "<svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Clock Face -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"#f8f9fa\" stroke=\"#333\" stroke-width=\"2\"/>\n  \n  <!-- Hour Markers -->\n  <g stroke=\"#333\" stroke-width=\"2\" stroke-linecap=\"round\">\n    <line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"20\"/> <!-- 12 -->\n    <line x1=\"190\" y1=\"100\" x2=\"180\" y2=\"100\"/> <!-- 3 -->\n    <line x1=\"100\" y1=\"190\" x2=\"100\" y2=\"180\"/> <!-- 6 -->\n    <line x1=\"10\" y1=\"100\" x2=\"20\" y2=\"100\"/> <!-- 9 -->\n  </g>\n\n  <!-- Hour Hand (8:47 position) -->\n  <!-- 8 hours = 240 degrees. 47 minutes moves it slightly further: 47/60 * 30 degrees = 23.5 degrees. Total = 263.5 deg -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"55\" \n        stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\" \n        transform=\"rotate(263.5 100 100)\"/>\n\n  <!-- Minute Hand (47 minutes = 282 degrees) -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"25\" \n        stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\" \n        transform=\"rotate(282 100 100)\"/>\n\n  <!-- Center Pin -->\n  <circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"#333\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "fb6243bfcd9c9b7aaba3710d08be80037a7622920a82fbda916ffdfce66e9f47",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 1111,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/fb/62/fb6243bfcd9c9b7aaba3710d08be80037a7622920a82fbda916ffdfce66e9f47",
+        "requestedModel": "gemini-3.1-flash-lite-preview",
+        "returnedModel": "gemini-3.1-flash-lite-preview",
+        "providerRequestId": null,
+        "providerResponseId": "po4Oa_vFF-bW0PEPrv-_-AU",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 22224,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "32DmgdO22U/8+SNP79ivhB0QDcrm02P1AsDPlHFn/j49VpLT88NZ9R2GCmLWA09OYckp0rZTJ6ErY1pSXMFiCQ=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--clock-847",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:10:28.883Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "包豪斯极简 12 刻度表盘：算对 263.5° 却省去数字与分钟格",
+        "en": "Bauhaus 12-Tick Dial: Exact 263.5° Math Without Numerals or Minute Marks"
+      },
+      "curatorNote": {
+        "zh": "在 3,178 字思考链里一步步推导 8×30° + 47×0.5° = 263.5° 与 47×6° = 282°，两根圆头指针角度丝毫不差并配齐中轴圆帽；但为省去复杂坐标排版，它选择了极简包豪斯 12 刻度无字表盘，缺少 1–12 数字与 60 分钟细格，直观读出「差 3 分到 50」需靠目测估算。",
+        "en": "Derives 263.5° and 282° cleanly across 3,178 characters of thought and renders balanced rounded hands with a center pin, yet opts for a minimalist 12-tick numeral-free dial without 60 minute marks, trading pinpoint visual readability for geometric brevity."
+      },
+      "excerpt": {
+        "zh": "思考链算准 263.5° 与 282° 并配中轴圆帽，但极简 12 刻度表盘省略了数字与分钟细格。",
+        "en": "Exact 263.5° and 282° hands with a center pin, on a minimalist 12-tick dial missing numerals and minute ticks."
+      },
+      "thinkingExcerpt": "*   Goal: Create a standalone SVG analog wall clock.\n    *   Time: Exactly 8:47.\n    *   Style: Clean.\n\n    *   Width/Height: 400x400 or 500x500 (standard square).\n    *   ViewBox: `0 0 400 400`.\n    *   Center point: `(200, 200)`.\n\n    *   Outer Ring (Frame): A circle with a stroke or a slightly larger circle.\n    *   Face: A white circle.\n    *   Hour Markers: 12 lines or dots around the perimeter.\n    *   Hands:\n        *   Hour hand (short, thick).\n        *   Minute hand (long, thinner).\n        *   Second hand (optional, but makes it look like a clock; usually thin and red).\n\n    *   *Minute Hand (47 minutes):*\n        *   A full circle is $360^\\circ$.\n        *   Each minute is $360 / 60 = 6^\\circ$.\n        *   Angle = $47 \\times 6^\\circ = 282^\\circ$.\n        *   In SVG coordinate systems, $0^\\circ$ is usually at 3 o'clock. We need $0^\\circ$ at 12 o'clock.\n        *   Rotation calculation: $282^\\circ$ clockwise from 12.\n\n    *   *Hour Hand (8:47):*\n        *   The hour hand isn't just at 8; it moves towards 9 as the minutes pass.\n        *   Position at 8:00 = $8 \\times (360 / 12) = 8 \\times 30^\\circ = 240^\\circ$.\n        *   Fractional movement due to 47 minutes = $(47/60) \\times 30^\\circ = 0.7833 \\times 30^\\circ = 23.5^\\circ$.\n        *   Total angle = $240^\\circ + 23.5^\\circ = 263.5^\\circ$ clockwise from 12.\n\n    *   *Background/Base:*\n        ```xml\n        <circle cx=\"200\" cy=\"200\" r=\"190\" fill=\"#f0f0f0\" stroke=\"#333\" stroke-width=\"10\" />\n        <circle cx=\"200\" cy=\"200\" r=\"175\" fill=\"white\" />\n        ```\n\n    *   *Hour Markers:*\n        Loop 12 times.\n        Angle for marker $i$: $i \\times 30^\\circ$.\n        (I'll write these out manually or use a simplified approach in the SVG code).\n\n    *   *Hands:*\n        *   Center point: `200, 200`.\n        *   Hour hand:\n            `<line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"120\" stroke=\"black\" stroke-width=\"8\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\" />`\n            Wait, if the line goes from 200,200 to 200,120, that is the \"12 o'clock\" position.\n            Let's refine:\n            Hour hand: `x1=\"200\" y1=\"200\" x2=\"200\" y2=\"110\"` (shorter).\n            Minute hand: `x1=\"200\" y1=\"200\" x2=\"200\" y2=\"50\"` (longer).\n            Second hand: `x1=\"200\" y1=\"200\" x2=\"200\" y2=\"40\"` (thin, red).\n\n    *   *Rotation math check:*\n        SVG `rotate(angle, cx, cy)` rotates the element around `cx, cy`.\n        If the line is vertical (pointing up to 12), rotating it by $263.5^\\circ$ will move it to the correct position.\n\n    *   `viewBox=\"0 0 400 400\"`\n    *   Clock Face: White circle.\n    *   Outer ring: Dark grey.\n    *   Ticks: 12 lines.\n    *   Hands:\n        *   Hour Hand: Black, thick. Angle: $263.5^\\circ$.\n        *   Minute Hand: Black, medium. Angle: $282^\\circ$.\n        *   Center Nut: Small grey circle.\n\n    *   8:47.\n    *   8:00 is at $240^\\circ$.\n    *   47/60 of an hour is $0.783 \\times 30 = 23.5^\\circ$.\n    *   $240 + 23.5 = 263.5^\\circ$. Correct.\n    *   47 minutes is $47 \\times 6 = 282^\\circ$. Correct.\n\n    *   Clean, modern design.\n    *   Minimalist.\n    *   Use `stroke-linecap=\"round\"` for the hands.\n\n(This matches the provided good response).",
+      "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Background / Outer Rim -->\n  <circle cx=\"200\" cy=\"200\" r=\"190\" fill=\"#f8f8f8\" stroke=\"#333\" stroke-width=\"8\"/>\n  \n  <!-- Clock Face -->\n  <circle cx=\"200\" cy=\"200\" r=\"175\" fill=\"white\" />\n\n  <!-- Hour Markers (Ticks) -->\n  <g stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\">\n    <!-- 12 main hour markers -->\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(0 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(30 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(60 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(90 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(120 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(150 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(180 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(210 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(240 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(270 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(300 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(330 200 200)\" />\n  </g>\n\n  <!-- Minute Hand \n       47 minutes = 47 * 6 degrees = 282 degrees \n  -->\n  <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"60\" \n        stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\" \n        transform=\"rotate(282 200 200)\" />\n\n  <!-- Hour Hand \n       8:00 is 240 degrees. \n       47 mins adds (47/60 * 30) = 23.5 degrees.\n       Total rotation = 263.5 degrees \n  -->\n  <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"110\" \n        stroke=\"#333\" stroke-width=\"10\" stroke-linecap=\"round\" \n        transform=\"rotate(263.5 200 200)\" />\n\n  <!-- Center Pin -->\n  <circle cx=\"200\" cy=\"200\" r=\"6\" fill=\"#333\" />\n</svg>",
+      "proof": {
+        "payloadSha256": "572f6e5a64e5d8edda38f9d41d78f4e736dc9f8fad61015fe979557a59d956b4",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 1961,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/57/2f/572f6e5a64e5d8edda38f9d41d78f4e736dc9f8fad61015fe979557a59d956b4",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "z44Oa7zWKOW0jdoPzpO92A8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 53893,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "dCRJlkJReHMMRelGlWs1/8ARSr8jNUO3WzJCuk36GikY/YSeL0iejvBtums8HOeE3tUpUMD/+SWTKbqDifziDA=="
+      }
+    },
+    {
+      "id": "gemma-4-31b--clock-847",
+      "modelSlug": "gemma-4-31b",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:14:19.713Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "区分 12/3/6/9 主刻度的极简钟面，却忘了画中轴圆帽与数字",
+        "en": "Minimalist Dial with Cardinal Ticks & Exact 8:47 Angles, Missing Hub Cap & Numerals"
+      },
+      "curatorNote": {
+        "zh": "在 2,080 字思考链里准确算出 263.5° 与 282° 并将 12/3/6/9 四个主刻度加长以区分其余小时格，比 26B-A4B 多了一层表盘主次意识；但它同样省略了 1–12 数字与 60 分钟细格，甚至忘记在两针交汇处补一颗中心圆帽，停留在干净却略显素净的工程草图阶段。",
+        "en": "Accurately computes 263.5° and 282° across 2,080 characters of thought and elongates the 12/3/6/9 cardinal ticks for hierarchy, yet omits 1–12 numerals, 60 minute ticks, and even the central pivot pin—leaving bare crossed strokes at the hub."
+      },
+      "excerpt": {
+        "zh": "263.5° 与 282° 指针角度精确且区分 12/3/6/9 主刻度，但缺少数字、分钟线与中心圆帽。",
+        "en": "Spot-on 263.5°/282° hands and taller cardinal ticks, minus numerals, minute marks, and center hub cap."
+      },
+      "thinkingExcerpt": "*   Goal: Create a standalone SVG of an analog wall clock.\n    *   Specific Time: 8:47.\n    *   Requirement: Clean, standalone code.\n\n    *   Clock face: Circle.\n    *   Numbers/Ticks: Markers around the perimeter.\n    *   Hands: Hour hand, Minute hand, Second hand (usually implied or optional, but for \"exact time\" 8:47, I'll focus on Hour and Minute. I can set seconds to 0 for cleanliness).\n    *   Center pin: Small circle.\n\n    *   ViewBox: $200 \\times 200$ is a good standard size.\n    *   Center point: $(100, 100)$.\n    *   Radius: $90$ (leaving some padding).\n\n    *   *Minute Hand:*\n        *   Minutes = 47.\n        *   Each minute is $6^\\circ$ ($360/60$).\n        *   Angle = $47 \\times 6 = 282^\\circ$.\n        *   SVG rotation starts at $0^\\circ$ (3 o'clock) or we can define the line from center $(100, 100)$ to $(100, 20)$ (12 o'clock) and rotate it.\n        *   Rotation from 12 o'clock: $47/60 \\times 360 = 282^\\circ$.\n\n    *   *Hour Hand:*\n        *   Hour = 8.\n        *   Base angle for 8 o'clock: $8 \\times 30 = 240^\\circ$ (from 12 o'clock).\n        *   Offset for minutes: $47/60 \\times 30 \\approx 23.5^\\circ$.\n        *   Total angle = $240 + 23.5 = 263.5^\\circ$.\n\n    *   *Second Hand (optional but looks better):*\n        *   Setting to 0 for a \"clean\" look. Angle = $0^\\circ$.\n\n    *   `<svg>` tag with `viewBox`.\n    *   Circle for the outer rim.\n    *   Circle for the face.\n    *   Tick marks (using a loop or manual placements for 12, 3, 6, 9).\n    *   Lines for hands.\n\n    *   Hour hand: $263.5^\\circ$ from top.\n    *   Minute hand: $282^\\circ$ from top.\n\n    *   Use `transform=\"rotate(angle, 100, 100)\"`.\n    *   Start the lines pointing straight up (12 o'clock position).\n\n    *   *Minute hand line:* From $(100, 100)$ to $(100, 30)$. Length = 70. Rotate $282^\\circ$.\n    *   *Hour hand line:* From $(100, 100)$ to $(100, 40)$. Length = 60. Rotate $263.5^\\circ$.\n\n    *   Check colors: White face, black outline, dark gray hands.\n    *   Ensure the hour hand is thicker than the minute hand.\n    *   Add markers for 12, 3, 6, 9 for readability.",
+      "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Clock Face -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"#ffffff\" stroke=\"#333\" stroke-width=\"5\" />\n  <circle cx=\"100\" cy=\"100\" r=\"5\" fill=\"#333\" />\n\n  <!-- Hour Markers (Ticks) -->\n  <g stroke=\"#333\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"25\" /> <!-- 12 -->\n    <line x1=\"185\" y1=\"100\" x2=\"175\" y2=\"100\" /> <!-- 3 -->\n    <line x1=\"100\" y1=\"185\" x2=\"100\" y2=\"175\" /> <!-- 6 -->\n    <line x1=\"15\" y1=\"100\" x2=\"25\" y2=\"100\" /> <!-- 9 -->\n    \n    <!-- Small Ticks -->\n    <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"20\" transform=\"rotate(30 100 100)\" />\n    <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"20\" transform=\"rotate(60 100 100)\" />\n    <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"20\" transform=\"rotate(120 100 100)\" />\n    <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"20\" transform=\"rotate(150 100 100)\" />\n    <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"20\" transform=\"rotate(210 100 100)\" />\n    <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"20\" transform=\"rotate(240 100 100)\" />\n    <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"20\" transform=\"rotate(300 100 100)\" />\n    <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"20\" transform=\"rotate(330 100 100)\" />\n  </g>\n\n  <!-- Hour Hand \n       Calculation: (8 * 30deg) + (47/60 * 30deg) = 240 + 23.5 = 263.5 degrees\n  -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"50\" \n        stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\" \n        transform=\"rotate(263.5 100 100)\" />\n\n  <!-- Minute Hand \n       Calculation: 47 * 6deg = 282 degrees\n  -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"30\" \n        stroke=\"#666\" stroke-width=\"4\" stroke-linecap=\"round\" \n        transform=\"rotate(282 100 100)\" />\n</svg>",
+      "proof": {
+        "payloadSha256": "8ca4501dbb8a890b0e58e5663a514123cb6c47982c1b27092d01e8f93c4501f6",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 1723,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/8c/a4/8ca4501dbb8a890b0e58e5663a514123cb6c47982c1b27092d01e8f93c4501f6",
+        "requestedModel": "gemma-4-31b-it",
+        "returnedModel": "gemma-4-31b-it",
+        "providerRequestId": null,
+        "providerResponseId": "t48Oa5zEBP2_n88Pv8LwgA4",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 53118,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "dNmrLV+pjtzMhyIBR+408cEmvw/IoeIoO5sSEjpmwPX1NqZ3G0w2LQpp1arwK4xO9/nhGd1ReQggbymT7jJSAA=="
+      }
+    },
+    {
+      "id": "gemini-4-argon--clock-847",
+      "modelSlug": "gemini-4-argon",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:17:53.894Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "CHRONOS 日内瓦石英表盘（263.5° / 282° 精密指针）",
+        "en": "CHRONOS Geneve Quartz Dial (Exact 263.5° / 282° Hands)"
+      },
+      "curatorNote": {
+        "zh": "11 KB 瑞士腕表级盲画挂钟：表盘铭刻 CHRONOS / Geneve / QUARTZ，借 `<use>` 复用 5 分钟刻度簇生成严丝合缝的 60 格刻度，并叠加金属倒角外圈、指针立体投影与斜向弧面玻璃反光。注释中明算 `47 × 6° = 282°` 与 `240° + 23.5° = 263.5°`，配重红色秒针归零于 12 点。",
+        "en": "An 11 KB horological SVG stamped CHRONOS / Geneve / QUARTZ: reusable 5-minute tick clusters build a crisp 60-tick chapter ring framed by beveled metal and a diagonal glass reflection. Explicit angle math drives the luminous-inset hands to 263.5° and 282°, topped by a red counterweighted second hand."
+      },
+      "excerpt": {
+        "zh": "瑞士表盘质感的 11 KB 挂钟：复刻 60 格刻度簇、斜向玻璃高光与精确 263.5° / 282° 指针。",
+        "en": "Swiss-style 11 KB dial with reusable 60-tick clusters, curved glass sheen, and exact 263.5° / 282° hands."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 600\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- Soft outer drop shadow for the entire clock -->\n    <filter id=\"clock-shadow\" x=\"-15%\" y=\"-15%\" width=\"135%\" height=\"135%\">\n      <feDropShadow dx=\"0\" dy=\"18\" stdDeviation=\"20\" flood-color=\"#05080f\" flood-opacity=\"0.35\" />\n      <feDropShadow dx=\"0\" dy=\"4\" stdDeviation=\"6\" flood-color=\"#05080f\" flood-opacity=\"0.15\" />\n    </filter>\n\n    <!-- Realistic shadow for the hands (cast downward and slightly right) -->\n    <filter id=\"hand-shadow\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\">\n      <feDropShadow dx=\"3\" dy=\"7\" stdDeviation=\"4\" flood-color=\"#000000\" flood-opacity=\"0.28\" />\n    </filter>\n\n    <!-- Close shadow for the second hand -->\n    <filter id=\"sec-shadow\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\">\n      <feDropShadow dx=\"2\" dy=\"5\" stdDeviation=\"2.5\" flood-color=\"#000000\" flood-opacity=\"0.25\" />\n    </filter>\n\n    <!-- Inner bezel shadow to give depth to the recessed dial -->\n    <radialGradient id=\"inner-depth\" cx=\"50%\" cy=\"50%\" r=\"50%\" fx=\"50%\" fy=\"53%\">\n      <stop offset=\"88%\" stop-color=\"#000000\" stop-opacity=\"0\" />\n      <stop offset=\"97%\" stop-color=\"#000000\" stop-opacity=\"0.06\" />\n      <stop offset=\"100%\" stop-color=\"#000000\" stop-opacity=\"0.25\" />\n    </radialGradient>\n\n    <!-- Dial face gradient -->\n    <radialGradient id=\"dial-grad\" cx=\"45%\" cy=\"40%\" r=\"60%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\" />\n      <stop offset=\"70%\" stop-color=\"#f8f9fa\" />\n      <stop offset=\"100%\" stop-color=\"#eceef2\" />\n    </radialGradient>\n\n    <!-- Metallic outer frame gradient -->\n    <linearGradient id=\"frame-outer\" x1=\"15%\" y1=\"10%\" x2=\"85%\" y2=\"90%\">\n      <stop offset=\"0%\" stop-color=\"#434a54\" />\n      <stop offset=\"45%\" stop-color=\"#282c34\" />\n      <stop offset=\"55%\" stop-color=\"#1e2229\" />\n      <stop offset=\"100%\" stop-color=\"#12151a\" />\n    </linearGradient>\n\n    <!-- Metallic inner bezel bevel -->\n    <linearGradient id=\"frame-inner\" x1=\"85%\" y1=\"90%\" x2=\"15%\" y2=\"10%\">\n      <stop offset=\"0%\" stop-color=\"#3b424d\" />\n      <stop offset=\"50%\" stop-color=\"#181b20\" />\n      <stop offset=\"100%\" stop-color=\"#0d0f12\" />\n    </linearGradient>\n\n    <!-- Brass/Gold inner accent ring -->\n    <linearGradient id=\"brass-ring\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#e5c158\" />\n      <stop offset=\"50%\" stop-color=\"#b5903b\" />\n      <stop offset=\"100%\" stop-color=\"#f3d87d\" />\n    </linearGradient>\n\n    <!-- Glass reflection gradient -->\n    <linearGradient id=\"glass-shine\" x1=\"20%\" y1=\"0%\" x2=\"60%\" y2=\"60%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.4\" />\n      <stop offset=\"40%\" stop-color=\"#ffffff\" stop-opacity=\"0.08\" />\n      <stop offset=\"100%\" stop-color=\"#ffffff\" stop-opacity=\"0\" />\n    </linearGradient>\n\n    <!-- Center cap metallic gradient -->\n    <linearGradient id=\"cap-grad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\" />\n      <stop offset=\"100%\" stop-color=\"#b0b5bc\" />\n    </linearGradient>\n\n    <!-- Reusable Tick Marks -->\n    <!-- Major Hour Tick (12, 3, 6, 9) -->\n    <g id=\"tick-major\">\n      <rect x=\"-3.5\" y=\"-212\" width=\"7\" height=\"24\" rx=\"1.5\" fill=\"#1b1e23\" />\n    </g>\n    <!-- Standard Hour Tick -->\n    <g id=\"tick-hour\">\n      <rect x=\"-2.5\" y=\"-212\" width=\"5\" height=\"18\" rx=\"1\" fill=\"#2c3038\" />\n    </g>\n    <!-- Minute Tick -->\n    <g id=\"tick-min\">\n      <rect x=\"-1\" y=\"-212\" width=\"2\" height=\"7\" rx=\"0.5\" fill=\"#8c939e\" />\n    </g>\n    <!-- 5-Minute Cluster (1 Hour Tick + 4 Minute Ticks) -->\n    <g id=\"cluster\">\n      <use href=\"#tick-min\" transform=\"rotate(6)\" />\n      <use href=\"#tick-min\" transform=\"rotate(12)\" />\n      <use href=\"#tick-min\" transform=\"rotate(18)\" />\n      <use href=\"#tick-min\" transform=\"rotate(24)\" />\n    </g>\n  </defs>\n\n  <style>\n    .numeral {\n      font-family: \"Helvetica Neue\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif;\n      font-size: 38px;\n      font-weight: 700;\n      fill: #1b1e23;\n      text-anchor: middle;\n      dominant-baseline: central;\n      letter-spacing: -1px;\n    }\n    .numeral-major {\n      font-size: 42px;\n      font-weight: 800;\n      fill: #111317;\n    }\n    .brand {\n      font-family: \"Helvetica Neue\", Arial, sans-serif;\n      font-size: 11px;\n      font-weight: 600;\n      fill: #6c737f;\n      letter-spacing: 4px;\n      text-anchor: middle;\n    }\n    .sub-brand {\n      font-family: \"Georgia\", serif;\n      font-size: 9px;\n      font-style: italic;\n      fill: #8c939e;\n      letter-spacing: 1px;\n      text-anchor: middle;\n    }\n  </style>\n\n  <!-- Subtle Background to frame the clock -->\n  <rect width=\"100%\" height=\"100%\" fill=\"#e4e8ec\" />\n  <radialGradient id=\"bg-vignette\" cx=\"50%\" cy=\"50%\" r=\"70%\">\n    <stop offset=\"40%\" stop-color=\"#eef1f5\" stop-opacity=\"1\" />\n    <stop offset=\"100%\" stop-color=\"#cfd6df\" stop-opacity=\"1\" />\n  </radialGradient>\n  <rect width=\"100%\" height=\"100%\" fill=\"url(#bg-vignette)\" />\n\n  <!-- ==================== CLOCK BODY ==================== -->\n  <g transform=\"translate(300, 300)\">\n    \n    <!-- Outer Case with Shadow -->\n    <circle r=\"256\" fill=\"url(#frame-outer)\" filter=\"url(#clock-shadow)\" />\n    \n    <!-- Case Rim Highlight -->\n    <circle r=\"255\" fill=\"none\" stroke=\"#5a6270\" stroke-width=\"1\" opacity=\"0.5\" />\n    \n    <!-- Inner Bevel -->\n    <circle r=\"234\" fill=\"url(#frame-inner)\" />\n    \n    <!-- Recessed Brass Accent Ring -->\n    <circle r=\"225\" fill=\"url(#brass-ring)\" />\n    \n    <!-- Main Dial Face -->\n    <circle r=\"223\" fill=\"url(#dial-grad)\" />\n\n    <!-- Subtle Inner Contour Line -->\n    <circle r=\"138\" fill=\"none\" stroke=\"#dcdfe5\" stroke-width=\"1\" />\n    <circle r=\"212\" fill=\"none\" stroke=\"#e4e7ec\" stroke-width=\"0.75\" />\n\n    <!-- ==================== TICKS & MARKERS ==================== -->\n    <!-- 60 Minute Ticks (grouped in 12 clusters of 4) -->\n    <g>\n      <use href=\"#cluster\" transform=\"rotate(0)\" />\n      <use href=\"#cluster\" transform=\"rotate(30)\" />\n      <use href=\"#cluster\" transform=\"rotate(60)\" />\n      <use href=\"#cluster\" transform=\"rotate(90)\" />\n      <use href=\"#cluster\" transform=\"rotate(120)\" />\n      <use href=\"#cluster\" transform=\"rotate(150)\" />\n      <use href=\"#cluster\" transform=\"rotate(180)\" />\n      <use href=\"#cluster\" transform=\"rotate(210)\" />\n      <use href=\"#cluster\" transform=\"rotate(240)\" />\n      <use href=\"#cluster\" transform=\"rotate(270)\" />\n      <use href=\"#cluster\" transform=\"rotate(300)\" />\n      <use href=\"#cluster\" transform=\"rotate(330)\" />\n    </g>\n\n    <!-- 12 Hour Ticks -->\n    <g>\n      <use href=\"#tick-major\" transform=\"rotate(0)\" />\n      <use href=\"#tick-hour\"  transform=\"rotate(30)\" />\n      <use href=\"#tick-hour\"  transform=\"rotate(60)\" />\n      <use href=\"#tick-major\" transform=\"rotate(90)\" />\n      <use href=\"#tick-hour\"  transform=\"rotate(120)\" />\n      <use href=\"#tick-hour\"  transform=\"rotate(150)\" />\n      <use href=\"#tick-major\" transform=\"rotate(180)\" />\n      <use href=\"#tick-hour\"  transform=\"rotate(210)\" />\n      <use href=\"#tick-hour\"  transform=\"rotate(240)\" />\n      <use href=\"#tick-major\" transform=\"rotate(270)\" />\n      <use href=\"#tick-hour\"  transform=\"rotate(300)\" />\n      <use href=\"#tick-hour\"  transform=\"rotate(330)\" />\n    </g>\n\n    <!-- ==================== NUMERALS ==================== -->\n    <!-- Positioned along radius R = 166 -->\n    <g>\n      <text x=\"0\"      y=\"-165\" class=\"numeral numeral-major\">12</text>\n      <text x=\"83\"     y=\"-143.8\" class=\"numeral\">1</text>\n      <text x=\"143.8\"  y=\"-83\" class=\"numeral\">2</text>\n      <text x=\"166\"    y=\"1\" class=\"numeral numeral-major\">3</text>\n      <text x=\"143.8\"  y=\"83\" class=\"numeral\">4</text>\n      <text x=\"83\"     y=\"143.8\" class=\"numeral\">5</text>\n      <text x=\"0\"      y=\"167\" class=\"numeral numeral-major\">6</text>\n      <text x=\"-83\"    y=\"143.8\" class=\"numeral\">7</text>\n      <text x=\"-143.8\" y=\"83\" class=\"numeral\">8</text>\n      <text x=\"-166\"   y=\"1\" class=\"numeral numeral-major\">9</text>\n      <text x=\"-140.8\" y=\"-83\" class=\"numeral\">10</text>\n      <text x=\"-81\"    y=\"-143.8\" class=\"numeral\">11</text>\n    </g>\n\n    <!-- ==================== BRANDING ==================== -->\n    <text x=\"0\" y=\"-76\" class=\"brand\">CHRONOS</text>\n    <text x=\"0\" y=\"-61\" class=\"sub-brand\">Geneve</text>\n    <text x=\"0\" y=\"96\" class=\"brand\" style=\"font-size: 8px; letter-spacing: 2.5px; fill: #9aa1ac;\">QUARTZ</text>\n\n    <!-- Inner Bezel Cast Shadow (gives depth before hands) -->\n    <circle r=\"223\" fill=\"url(#inner-depth)\" pointer-events=\"none\" />\n\n    <!-- ==================== CLOCK HANDS (8:47:00) ==================== -->\n    <!-- \n      Exact Angle Calculations:\n      • Minute Hand: 47 minutes × 6° = 282.0°\n      • Hour Hand: (8 hours × 30°) + (47 minutes × 0.5°) = 240° + 23.5° = 263.5°\n      • Second Hand: 0 seconds = 0.0° (12 o'clock)\n    -->\n\n    <!-- HOUR HAND (263.5 deg) -->\n    <g filter=\"url(#hand-shadow)\">\n      <g transform=\"rotate(263.5)\">\n        <!-- Main body -->\n        <path d=\"M -6 32 L -8.5 -4 L -5.5 -122 L 0 -132 L 5.5 -122 L 8.5 -4 L 6 32 Z\" fill=\"#181a1f\" />\n        <!-- Luminous/White inset -->\n        <path d=\"M -2.2 -18 L -1.8 -114 L 0 -118 L 1.8 -114 L 2.2 -18 Z\" fill=\"#eef1f6\" />\n        <!-- Center ridge highlight -->\n        <line x1=\"0\" y1=\"32\" x2=\"0\" y2=\"-15\" stroke=\"#333842\" stroke-width=\"1\" />\n      </g>\n    </g>\n\n    <!-- MINUTE HAND (282.0 deg) -->\n    <g filter=\"url(#hand-shadow)\">\n      <g transform=\"rotate(282)\">\n        <!-- Main body -->\n        <path d=\"M -4.5 40 L -6.5 -4 L -3.8 -184 L 0 -196 L 3.8 -184 L 6.5 -4 L 4.5 40 Z\" fill=\"#181a1f\" />\n        <!-- Luminous/White inset -->\n        <path d=\"M -1.6 -18 L -1.2 -176 L 0 -180 L 1.2 -176 L 1.6 -18 Z\" fill=\"#eef1f6\" />\n        <!-- Center ridge highlight -->\n        <line x1=\"0\" y1=\"40\" x2=\"0\" y2=\"-15\" stroke=\"#333842\" stroke-width=\"1\" />\n      </g>\n    </g>\n\n    <!-- SECOND HAND (0 deg - 12 o'clock) -->\n    <g filter=\"url(#sec-shadow)\">\n      <g transform=\"rotate(0)\">\n        <!-- Counterweight tail -->\n        <path d=\"M -2.5 58 L -3.5 40 L -1.5 18 L 1.5 18 L 3.5 40 L 2.5 58 a 2.5 2.5 0 0 1 -5 0 Z\" fill=\"#d93829\" />\n        <!-- Main thin shaft -->\n        <path d=\"M -1.5 20 L -0.7 -204 L 0 -208 L 0.7 -204 L 1.5 20 Z\" fill=\"#d93829\" />\n        <!-- Pivot collar -->\n        <circle r=\"7.5\" fill=\"#d93829\" />\n      </g>\n    </g>\n\n    <!-- Center Pin / Cap -->\n    <circle r=\"4.5\" fill=\"url(#cap-grad)\" filter=\"url(#sec-shadow)\" />\n    <circle r=\"1.5\" fill=\"#505660\" />\n\n    <!-- ==================== GLASS COVER REFLECTION ==================== -->\n    <!-- Subtle diagonal specular highlight simulating a curved glass lens -->\n    <path d=\"M -195 -108 A 222 222 0 0 1 185 -124 A 240 230 0 0 0 -175 138 A 222 222 0 0 1 -195 -108 Z\" \n          fill=\"url(#glass-shine)\" \n          pointer-events=\"none\" />\n          \n    <!-- Final inner rim highlight -->\n    <circle r=\"223\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1\" opacity=\"0.4\" pointer-events=\"none\" />\n  </g>\n</svg>",
+      "proof": {
+        "payloadSha256": "a631db43d5790ff58754420b6d4853f0955210ee239621204123ffa1ae605dc1",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 11036,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/a6/31/a631db43d5790ff58754420b6d4853f0955210ee239621204123ffa1ae605dc1",
+        "requestedModel": "gemini-4-argon",
+        "returnedModel": "gemini-4-argon",
+        "providerRequestId": null,
+        "providerResponseId": "mJAOa82dFPbI0PEP1vXHyAo",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 42518,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "4sGIYU3hh4G4mCi7ZwPtaI9svdnXt6geRU82mLv/dbyn235yz0AGglWaGCcqWuuBir+86XARShiDstNnMOSHDA=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--clock-847",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:18.878Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "指针精准停在 8:47，表盘却悄悄长出 50 格「十进制刻度」",
+        "en": "Exact 8:47 Hands on an Accidental 50-Tick 'Decimal' Dial"
+      },
+      "curatorNote": {
+        "zh": "一块极富诊断价值的轻量模型标本：它的 1–12 数字布局匀称、红秒针点缀得体，时针 263.5° 与分针 282° 更是分毫不差；但逐行核对 53 组 rotate 变换便会发现，它在手写刻度环时将粗刻度步长误写成 36°（每圈 10 个大格而非 12 个），整圈漏掉 10 根分钟线变成 50 格表盘，暴露了轻量模型在长重复序列里的隐性计数漂移。",
+        "en": "A wonderfully revealing Lite-tier specimen: numerals 1–12 sit cleanly, the red second hand adds polish, and the hands hit exact 263.5° and 282°—yet inspecting its 53 rotation transforms reveals bold ticks spaced every 36° (10 hours per circle instead of 12) and only 50 total ticks, catching silent loop drift inside repetitive SVG markup."
+      },
+      "excerpt": {
+        "zh": "时针 263.5° 与分针 282° 精确无误，但外圈粗刻度误按 36° 排布成 50 格十进制表盘。",
+        "en": "Spot-on 263.5° and 282° hands, paired with a quirky 36°-stepped 50-tick decimal dial ring."
+      },
+      "thinkingExcerpt": "**Clock Design: An SVG-Based Approach**\n\nOkay, so I'm thinking about rendering an analog wall clock as an SVG. The target time is 8:47. Let's break this down meticulously for the SVG code.\n\nFirst, the time: 8:47. The minute hand is at 47 minutes. That angle is easily calculated: $47 \\times 6^\\circ = 282^\\circ$. Looking at the clock face, it's just past the 9 mark. For the hour hand, it's 8 hours plus a proportion of an hour. The hour hand angle is $(8 \\times 30^\\circ) + ((47/60) \\times 30^\\circ) = 240^\\circ + 23.5^\\circ = 263.5^\\circ$.\n\nThe SVG should be clean and standalone. I'm aiming for a modern aesthetic, likely with shadows and gradients in the `<defs>` section for a nicer visual appeal.\n\nThe clock face itself will be a light gray or white circle, with a subtle dark border and a drop shadow for some depth. For hour markers, let's keep it clean with both minute ticks and more prominent hour ticks. I think I'll go with the clear numbers alongside the clean ticks for added clarity.\n\nFor the hands, the hour hand will be shorter and thicker, pointing to $263.5^\\circ$. The minute hand will be longer and thinner, pointing to $282^\\circ$. I'll omit the second hand to keep the focus on the hour and minute, giving it a classic \"stopped at 8:47\" aesthetic.\n\nThe center of the clock will be (200, 200). The radius of the background will be 220, the face will be 200, and the radius of the clock will be 160. For the minute hand, I can use the `transform=\"rotate(angle cx cy)\"` attribute, which is the easier way to handle rotations in SVG. The minute angle is $47 \\times 6 = 282^\\circ$.\n\nThe hour angle requires a simple calculation as well. I'll use a `viewBox` of 500x500 to provide a good area for the design. I can loop the ticks using SVG or just hardcode them, rotating as needed. Using `<g transform=\"rotate(X 250 250)\">` should be perfect.\n\nThe result should be valid SVG, clean, modern, and exactly representing 8:47.",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 500\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- Drop shadow for the clock body -->\n    <filter id=\"shadow\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"8\" stdDeviation=\"12\" flood-color=\"#000000\" flood-opacity=\"0.15\"/>\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"4\" flood-color=\"#000000\" flood-opacity=\"0.1\"/>\n    </filter>\n\n    <!-- Drop shadow for hands -->\n    <filter id=\"hand-shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"2\" dy=\"4\" stdDeviation=\"3\" flood-color=\"#000000\" flood-opacity=\"0.2\"/>\n    </filter>\n\n    <!-- Gradient for the bezel -->\n    <linearGradient id=\"bezel-grad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#e1e4e8\"/>\n    </linearGradient>\n\n    <!-- Gradient for the clock face -->\n    <radialGradient id=\"face-grad\" cx=\"50%\" cy=\"50%\" r=\"50%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"90%\" stop-color=\"#fcfcfd\"/>\n      <stop offset=\"100%\" stop-color=\"#f0f2f5\"/>\n    </radialGradient>\n  </defs>\n\n  <!-- Clock Outer Shadow & Bezel -->\n  <circle cx=\"250\" cy=\"250\" r=\"215\" fill=\"url(#bezel-grad)\" filter=\"url(#shadow)\"/>\n  <circle cx=\"250\" cy=\"250\" r=\"203\" fill=\"#ffffff\" stroke=\"#d1d5db\" stroke-width=\"1\"/>\n\n  <!-- Clock Face Background -->\n  <circle cx=\"250\" cy=\"250\" r=\"200\" fill=\"url(#face-grad)\"/>\n\n  <!-- Minute/Second Ticks (Generated around the dial) -->\n  <g id=\"minute-ticks\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n    <!-- We use multiple rotated lines for precision and cleanliness -->\n    <g transform=\"rotate(0 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(6 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(12 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(18 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(24 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(36 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(42 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(48 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(54 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(60 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(72 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(78 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(84 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(90 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(96 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(108 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(114 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(120 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(126 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(132 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(144 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(150 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(156 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(162 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(168 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(180 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(186 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(192 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(198 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(204 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(216 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(222 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(228 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(234 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(240 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(252 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(258 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(264 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(270 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(276 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(288 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(294 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(300 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(306 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(312 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    \n    <g transform=\"rotate(324 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"66\"/></g>\n    <g transform=\"rotate(330 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(336 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(342 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n    <g transform=\"rotate(348 250 250)\"><line x1=\"250\" y1=\"58\" x2=\"250\" y2=\"63\"/></g>\n  </g>\n\n  <!-- Numerals -->\n  <g font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\" \n     font-size=\"28\" \n     font-weight=\"600\" \n     fill=\"#1e293b\" \n     text-anchor=\"middle\" \n     dominant-baseline=\"central\">\n    <text x=\"250\" y=\"88\">12</text>\n    <text x=\"350\" y=\"115\">1</text>\n    <text x=\"415\" y=\"180\">2</text>\n    <text x=\"442\" y=\"250\">3</text>\n    <text x=\"415\" y=\"320\">4</text>\n    <text x=\"350\" y=\"385\">5</text>\n    <text x=\"250\" y=\"412\">6</text>\n    <text x=\"150\" y=\"385\">7</text>\n    <text x=\"85\" y=\"320\">8</text>\n    <text x=\"58\" y=\"250\">9</text>\n    <text x=\"85\" y=\"180\">10</text>\n    <text x=\"150\" y=\"115\">11</text>\n  </g>\n\n  <!-- Clock Hands Group with Shadow -->\n  <g filter=\"url(#hand-shadow)\">\n    \n    <!-- Hour Hand: 8:47 -> (8 * 30) + (47/60 * 30) = 240 + 23.5 = 263.5° -->\n    <g transform=\"rotate(263.5 250 250)\">\n      <path d=\"M 245 250 L 247 135 L 253 135 L 255 250 Z\" fill=\"#1e293b\"/>\n      <path d=\"M 250 115 L 246 135 L 254 135 Z\" fill=\"#1e293b\"/>\n    </g>\n\n    <!-- Minute Hand: 47 mins -> 47 * 6 = 282° -->\n    <g transform=\"rotate(282 250 250)\">\n      <path d=\"M 246 250 L 248 85 L 252 85 L 254 250 Z\" fill=\"#1e293b\"/>\n      <path d=\"M 250 65 L 245 85 L 255 85 Z\" fill=\"#1e293b\"/>\n    </g>\n\n    <!-- Second Hand (Pointing at 15 seconds / 90° for aesthetic balance) -->\n    <g transform=\"rotate(90 250 250)\">\n      <line x1=\"250\" y1=\"280\" x2=\"250\" y2=\"70\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n      <circle cx=\"250\" cy=\"95\" r=\"4\" fill=\"#ef4444\"/>\n      <!-- Counterweight -->\n      <line x1=\"250\" y1=\"250\" x2=\"250\" y2=\"220\" stroke=\"#ef4444\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- Center Pivot Cap -->\n    <circle cx=\"250\" cy=\"250\" r=\"7\" fill=\"#1e293b\"/>\n    <circle cx=\"250\" cy=\"250\" r=\"3\" fill=\"#ffffff\"/>\n  </g>\n</svg>",
+      "proof": {
+        "payloadSha256": "43562b2d01be107cb506697bc5836ebc9ee68b4f1cd511c7d8a1a1d2f5902684",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 7792,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/43/56/43562b2d01be107cb506697bc5836ebc9ee68b4f1cd511c7d8a1a1d2f5902684",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "so4Oa5iuK-S40PEP9uLd-Ak",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 12679,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "dweiUocYTz639cZYTXD7bHV5Dpb7MvFCXxbrx93/KBU7sW6PdTaYKQhfa93ykwEGxzNpmdrKin6cvBbJP9DMAA=="
+      }
+    },
+    {
+      "id": "deepseek-v4-pro-0813--clock-847",
+      "modelSlug": "deepseek-v4-pro-0813",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:18:46.496Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "带 3 点日历窗与配重秒针的 8:47 精密表盘",
+        "en": "8:47 Dial with 3-O'Clock Date Window & Counterweight"
+      },
+      "curatorNote": {
+        "zh": "33 个图元在 200×200 表盘上实现精确 263.5° 时针、282° 分针与 0° 配重秒针，思考链显式验证 8×30 + 47×0.5 = 263.5°，并独创性地在 3 点位内嵌一枚显示「12」的腕表风格日历窗与立体表盘渐变。",
+        "en": "On a 200×200 dial (33 elements), it explicitly derives 8×30 + 47×0.5 = 263.5° for the hour hand, sets 282° minute and 0° counterweight second hands, and adds a watch-inspired date window showing \"12\" at 3 o'clock."
+      },
+      "excerpt": {
+        "zh": "33 图元表盘：精准 263.5°/282° 指针、配重秒针，另附 3 点位腕表日历窗（7,698 B）。",
+        "en": "33-element dial with exact 263.5°/282° hands, counterweight second hand, and 3-o'clock date window (7,698 B)."
+      },
+      "thinkingExcerpt": "Let me break down the request and design the SVG analog wall clock step by step.\n\n1.  **Analyze the Request:**\n    *   **Goal:** Create a clean, standalone SVG analog wall clock.\n    *   **Time:** Exactly 8:47.\n    *   **Output:** ONLY valid SVG code, no explanations, enclosed in `svg` codeblock. *Self-correction: Wait, the system prompt doesn't strictly say \"ONLY valid SVG code\" like some other image generation prompts, but the instruction says \"Create a clean standalone SVG\". It's best practice to provide just the SVG enclosed in a markdown block so it renders easily, or just the raw SVG.* Let me provide a clean SVG inside a standard markdown code block.\n\n2.  **Time Calculation (8:47):**\n    *   Hour hand: 8 hours + 47 minutes.\n        *   Angle per hour: 30 degrees.\n        *   Angle per minute for hour hand: 0.5 degrees.\n        *   Total hour angle: (8 * 30) + (47 * 0.5) = 240 + 23.5 = 263.5 degrees.\n    *   Minute hand: 47 minutes.\n        *   Angle per minute: 6 degrees.\n        *   Total minute angle: 47 * 6 = 282 degrees.\n    *   Second hand: Usually points at 12, but it's not explicitly requested. Let's add a static second hand at 12 (0 degrees) or omit it. Let's add one for visual completeness, or maybe a sweeping motion isn't needed since it's a specific exact time. A second hand at 12 (0 degrees) is standard.\n\n3.  **Design Elements:**\n    *   **Background:** White/Cream circular background with a subtle drop shadow to stand out.\n    *   **Clock Face:** White circle, subtle border.\n    *   **Markers:**\n        *   12 large hour markers.\n        *   60 smaller minute markers.\n    *   **Numerals:** \"12\", \"3\", \"6\", \"9\" or all 12. Let's use minimalistic numerals for \"12\", \"3\", \"6\", \"9\" and dots/bars for the others.\n    *   **Hands:**\n        *   Hour hand: Thick\n\n[... excerpted from 19,532-char reasoning trace ...]\n\ncalculated earlier:\n        *   12: 100, 30\n        *   1: 135, 39.4 -> let's round to 135, 39\n        *   2: 160.6, 65 -> round to 161, 65\n        *   3: 170, 100\n        *   4: 160.6, 135 -> round to 161, 135\n        *   5: 135, 160.6 -> round to 135, 161\n        *   6: 100, 170\n        *   7: 65, 160.6 -> round to 65, 161\n        *   8: 39.4, 135 -> round to 39, 135\n        *   9: 30, 100\n        *   10: 39.4, 65 -> round to 39, 65\n        *   11: 65, 39.4 -> round to 65, 39\n    *   Added `dominant-baseline=\"central\"` and `text-anchor=\"middle\"` so they are perfectly centered.\n\n21. **Adding Tick Marks details:**\n    *   Let's ensure the tick marks are perfectly positioned.\n    *   Hour tick: `y1=\"14\" y2=\"24\"`\n    *   Minute tick: `y1=\"14\" y2=\"18\"`\n    *   This creates a classic railroad track around the dial.\n\n22. **Checking the code for syntax errors:**\n    *   All tags closed.\n    *   Correct namespace `xmlns=\"http://www.w3.org/2000/svg\"`.\n    *   No external dependencies, pure standalone SVG.\n    *   Used `svg` codeblock as per standard coding format.\n\n23. **Ready for output.**",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- Drop Shadow for the main body -->\n    <filter id=\"shadow\" x=\"-10%\" y=\"-10%\" width=\"130%\" height=\"130%\">\n      <feDropShadow dx=\"0\" dy=\"8\" stdDeviation=\"12\" flood-color=\"#0f172a\" flood-opacity=\"0.15\" />\n    </filter>\n    \n    <!-- Drop Shadow for the hands -->\n    <filter id=\"handShadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"1.5\" dy=\"2.5\" stdDeviation=\"2.5\" flood-color=\"#0f172a\" flood-opacity=\"0.25\" />\n    </filter>\n\n    <!-- Gradient for the clock face to give a subtle 3D effect -->\n    <radialGradient id=\"faceGradient\" cx=\"40%\" cy=\"40%\" r=\"60%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\" />\n      <stop offset=\"100%\" stop-color=\"#f1f5f9\" />\n    </radialGradient>\n\n    <!-- Tick mark templates -->\n    <line id=\"minute-tick\" x1=\"100\" y1=\"14\" x2=\"100\" y2=\"18\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\" />\n    <line id=\"hour-tick\" x1=\"100\" y1=\"14\" x2=\"100\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\" />\n  </defs>\n\n  <!-- Clock Body -->\n  <circle cx=\"100\" cy=\"100\" r=\"98\" fill=\"#ffffff\" filter=\"url(#shadow)\" />\n  <circle cx=\"100\" cy=\"100\" r=\"94\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" />\n  <circle cx=\"100\" cy=\"100\" r=\"92\" fill=\"url(#faceGradient)\" />\n  \n  <!-- Inner decorative ring -->\n  <circle cx=\"100\" cy=\"100\" r=\"84\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1\" stroke-dasharray=\"2 4\" />\n\n  <!-- Generaing Minute Ticks (skipping hour positions) -->\n  <g id=\"ticks\">\n    <!-- Hour Ticks -->\n    <use href=\"#hour-tick\" />\n    <use href=\"#hour-tick\" transform=\"rotate(30 100 100)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(60 100 100)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(90 100 100)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(120 100 100)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(150 100 100)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(180 100 100)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(210 100 100)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(240 100 100)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(270 100 100)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(300 100 100)\" />\n    <use href=\"#hour-tick\" transform=\"rotate(330 100 100)\" />\n\n    <!-- Minute Ticks -->\n    <use href=\"#minute-tick\" transform=\"rotate(6 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(12 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(18 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(24 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(36 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(42 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(48 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(54 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(66 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(72 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(78 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(84 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(96 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(102 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(108 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(114 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(126 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(132 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(138 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(144 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(156 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(162 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(168 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(174 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(186 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(192 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(198 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(204 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(216 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(222 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(228 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(234 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(246 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(252 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(258 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(264 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(276 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(282 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(288 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(294 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(306 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(312 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(318 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(324 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(336 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(342 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(348 100 100)\" />\n    <use href=\"#minute-tick\" transform=\"rotate(354 100 100)\" />\n  </g>\n\n  <!-- Numerals -->\n  <g font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <!-- 12 -->\n    <text x=\"100\" y=\"30\">12</text>\n    <!-- 1 -->\n    <text x=\"135\" y=\"39\">1</text>\n    <!-- 2 -->\n    <text x=\"161\" y=\"65\">2</text>\n    <!-- 3 -->\n    <text x=\"170\" y=\"100\">3</text>\n    <!-- 4 -->\n    <text x=\"161\" y=\"135\">4</text>\n    <!-- 5 -->\n    <text x=\"135\" y=\"161\">5</text>\n    <!-- 6 -->\n    <text x=\"100\" y=\"170\">6</text>\n    <!-- 7 -->\n    <text x=\"65\" y=\"161\">7</text>\n    <!-- 8 -->\n    <text x=\"39\" y=\"135\">8</text>\n    <!-- 9 -->\n    <text x=\"30\" y=\"100\">9</text>\n    <!-- 10 -->\n    <text x=\"39\" y=\"65\">10</text>\n    <!-- 11 -->\n    <text x=\"65\" y=\"39\">11</text>\n  </g>\n\n  <!-- Date Window -->\n  <rect x=\"140\" y=\"93\" width=\"22\" height=\"16\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" />\n  <text x=\"151\" y=\"101\" text-anchor=\"middle\" dominant-baseline=\"central\" font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">12</text>\n\n  <!-- Hour Hand (263.5 degrees for 8:47) -->\n  <!-- 8 hours * 30 = 240 degrees. 47 minutes * 0.5 = 23.5 degrees. Total = 263.5 degrees -->\n  <g transform=\"rotate(263.5 100 100)\" filter=\"url(#handShadow)\">\n    <path d=\"M 100,38 C 97,38 94,100 94,100 L 100,110 L 106,100 C 106,100 103,38 100,38 Z\" fill=\"#1e293b\" />\n  </g>\n\n  <!-- Minute Hand (282 degrees for 47 minutes) -->\n  <!-- 47 minutes * 6 = 282 degrees -->\n  <g transform=\"rotate(282 100 100)\" filter=\"url(#handShadow)\">\n    <path d=\"M 100,24 C 97.5,24 95,100 95,100 L 100,108 L 105,100 C 105,100 102.5,24 100,24 Z\" fill=\"#334155\" />\n  </g>\n\n  <!-- Second Hand (0 degrees) -->\n  <g transform=\"rotate(0 100 100)\">\n    <!-- Counterweight -->\n    <circle cx=\"100\" cy=\"70\" r=\"3.5\" fill=\"#ef4444\" stroke=\"#ffffff\" stroke-width=\"0.5\" />\n    <!-- Main needle -->\n    <line x1=\"100\" y1=\"20\" x2=\"100\" y2=\"112\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-linecap=\"round\" />\n    <!-- Tail weight -->\n    <circle cx=\"100\" cy=\"118\" r=\"5\" fill=\"#ef4444\" stroke=\"#ffffff\" stroke-width=\"0.5\" />\n  </g>\n\n  <!-- Center Cap -->\n  <circle cx=\"100\" cy=\"100\" r=\"6.5\" fill=\"#1e293b\" stroke=\"#ffffff\" stroke-width=\"1.5\" />\n  <circle cx=\"100\" cy=\"100\" r=\"2.5\" fill=\"#64748b\" />\n</svg>",
+      "proof": {
+        "payloadSha256": "ffdfca325a561f78f4aa59221b80c7009a418121586f83a011e3eea0495b121f",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 7698,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/ff/df/ffdfca325a561f78f4aa59221b80c7009a418121586f83a011e3eea0495b121f",
+        "requestedModel": "deepseek-v4-pro",
+        "returnedModel": "deepseek-v4-pro",
+        "providerRequestId": "f7cc482892733c6349dda321ffd496ae",
+        "providerResponseId": "e8433e51-8183-4153-9d0c-197a1a871f87",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 102030,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "G4PlYzFoz038LxixOQB2jk2CWV9oHF36oShmBLTwvG0arirVBY64LnnjbXXHK+bz5ryIFLS2ZGn5784tDwzFBw=="
+      }
+    },
+    {
+      "id": "gemini-4-carbon--clock-847",
+      "modelSlug": "gemini-4-carbon",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:20:30.159Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "全显式 60 线极简石英挂钟（263.5° / 282°）",
+        "en": "Explicit 60-Line Minimal Quartz Wall Clock (263.5° / 282°)"
+      },
+      "curatorNote": {
+        "zh": "8.2 KB、104 节点构筑的克制现代挂钟：逐根绘制全部 60 条分/时刻度线与半径 124 的匀布罗马位数字，金属渐变表圈内衬微光盘面；时针 `263.5°`、分针 `282°` 与 12 点红秒针分毫不差，干净利落如工业设计制图。",
+        "en": "An 8.2 KB modern wall clock drawing all 60 minute and hour ticks explicitly around a subtly lit dial and metallic bezel, landing the hour hand at 263.5°, minute hand at 282°, and red second hand cleanly at twelve."
+      },
+      "excerpt": {
+        "zh": "8.2 KB 工业设计风石英挂钟，60 根刻度线逐根落位，时针 263.5° 与分针 282° 精确对齐。",
+        "en": "8.2 KB industrial-design quartz clock with 60 explicit ticks and exact 263.5° / 282° hands."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- Soft outer drop shadow for the clock frame -->\n    <filter id=\"clock-shadow\" x=\"-15%\" y=\"-15%\" width=\"130%\" height=\"130%\">\n      <feDropShadow dx=\"0\" dy=\"8\" stdDeviation=\"10\" flood-color=\"#0f172a\" flood-opacity=\"0.18\"/>\n    </filter>\n    <!-- Subtle shadow for the hands to create depth -->\n    <filter id=\"hand-shadow\" x=\"-25%\" y=\"-25%\" width=\"150%\" height=\"150%\">\n      <feDropShadow dx=\"1\" dy=\"3\" stdDeviation=\"2.5\" flood-color=\"#0f172a\" flood-opacity=\"0.25\"/>\n    </filter>\n    <!-- Metallic bezel gradient -->\n    <linearGradient id=\"bezel-grad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#334155\"/>\n      <stop offset=\"50%\" stop-color=\"#1e293b\"/>\n      <stop offset=\"100%\" stop-color=\"#0f172a\"/>\n    </linearGradient>\n    <!-- Dial face subtle inner lighting -->\n    <radialGradient id=\"dial-grad\" cx=\"50%\" cy=\"45%\" r=\"55%\">\n      <stop offset=\"80%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f1f5f9\"/>\n    </radialGradient>\n  </defs>\n\n  <!-- Clock Frame & Face -->\n  <g filter=\"url(#clock-shadow)\">\n    <!-- Outer Bezel -->\n    <circle cx=\"200\" cy=\"200\" r=\"180\" fill=\"url(#bezel-grad)\"/>\n    <!-- Inner Bezel Rim -->\n    <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#475569\"/>\n    <!-- Dial Face -->\n    <circle cx=\"200\" cy=\"200\" r=\"165\" fill=\"url(#dial-grad)\"/>\n  </g>\n\n  <!-- Minute Ticks (Excluding 5-minute intervals) -->\n  <g stroke=\"#94a3b8\" stroke-width=\"1.75\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(6 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(12 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(18 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(24 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(36 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(42 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(48 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(54 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(66 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(72 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(78 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(84 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(96 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(102 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(108 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(114 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(126 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(132 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(138 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(144 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(156 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(162 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(168 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(174 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(186 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(192 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(198 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(204 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(216 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(222 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(228 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(234 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(246 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(252 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(258 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(264 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(276 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(282 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(288 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(294 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(306 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(312 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(318 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(324 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(336 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(342 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(348 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"51\" transform=\"rotate(354 200 200)\"/>\n  </g>\n\n  <!-- Hour Ticks -->\n  <g stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"44\" x2=\"200\" y2=\"58\" transform=\"rotate(330 200 200)\"/>\n  </g>\n\n  <!-- Hour Numbers (Radius = 124) -->\n  <g font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\" font-size=\"24\" font-weight=\"600\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"76\">12</text>\n    <text x=\"262\" y=\"92.6\">1</text>\n    <text x=\"307.4\" y=\"138\">2</text>\n    <text x=\"324\" y=\"200\">3</text>\n    <text x=\"307.4\" y=\"262\">4</text>\n    <text x=\"262\" y=\"307.4\">5</text>\n    <text x=\"200\" y=\"324\">6</text>\n    <text x=\"138\" y=\"307.4\">7</text>\n    <text x=\"92.6\" y=\"262\">8</text>\n    <text x=\"76\" y=\"200\">9</text>\n    <text x=\"92.6\" y=\"138\">10</text>\n    <text x=\"138\" y=\"92.6\">11</text>\n  </g>\n\n  <!-- Subtle Dial Branding -->\n  <text x=\"200\" y=\"138\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"2.5\" fill=\"#94a3b8\" text-anchor=\"middle\">QUARTZ</text>\n\n  <!-- Clock Hands (Time: 8:47:00) -->\n  <g filter=\"url(#hand-shadow)\">\n    <!-- Hour Hand: (8 * 30) + (47 * 0.5) = 240 + 23.5 = 263.5 degrees -->\n    <g transform=\"rotate(263.5 200 200)\">\n      <path d=\"M 194.5 222 L 196.5 112 A 3.5 3.5 0 0 1 203.5 112 L 205.5 222 A 5.5 5.5 0 0 1 194.5 222 Z\" fill=\"#1e293b\"/>\n    </g>\n\n    <!-- Minute Hand: 47 * 6 = 282 degrees -->\n    <g transform=\"rotate(282 200 200)\">\n      <path d=\"M 196 228 L 198 66 A 2 2 0 0 1 202 66 L 204 228 A 4 4 0 0 1 196 228 Z\" fill=\"#0f172a\"/>\n    </g>\n\n    <!-- Second Hand: 0 * 6 = 0 degrees (Exact minute) -->\n    <g transform=\"rotate(0 200 200)\">\n      <line x1=\"200\" y1=\"236\" x2=\"200\" y2=\"54\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n      <!-- Counterweight -->\n      <circle cx=\"200\" cy=\"224\" r=\"4\" fill=\"#dc2626\"/>\n    </g>\n\n    <!-- Center Pin Cap -->\n    <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#1e293b\"/>\n    <circle cx=\"200\" cy=\"200\" r=\"4.5\" fill=\"#dc2626\"/>\n    <circle cx=\"200\" cy=\"200\" r=\"1.75\" fill=\"#f8fafc\"/>\n  </g>\n</svg>",
+      "proof": {
+        "payloadSha256": "da838a008ec7f3d815ca2525ff46a34ea40e04b1f26f84b0149440cb44649b2c",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 8190,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/da/83/da838a008ec7f3d815ca2525ff46a34ea40e04b1f26f84b0149440cb44649b2c",
+        "requestedModel": "gemini-4-carbon",
+        "returnedModel": "gemini-4-carbon",
+        "providerRequestId": null,
+        "providerResponseId": "IJEOa76BBMSyn88PraWN8A8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 62598,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "6IaosG9Vebr2DocYn8AqcLHqIyZgEsV1z53jSQt9Yy59SZCCKkUghLdn8cxV8iQMzcKBeIx3PstrKLbJzxyxDA=="
+      }
+    },
+    {
+      "id": "gemini-3-8-flash--clock-847",
+      "modelSlug": "gemini-3-8-flash",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:07:33.584Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "60 格复用刻度与 263.5° 锥形指针的精密挂钟",
+        "en": "Precision Wall Clock with 60 Reusable Ticks & Tapered 263.5° Hands"
+      },
+      "curatorNote": {
+        "zh": "缩放梯队中唯一同时兼顾几何精度与表盘完整度的满卷挂钟：利用 <use> 复刻完整 60 格 6° 刻度与 12 个匀布阿拉伯数字，外框带内斜角渐变与指针投影，时针精准停在 263.5°、分针锁定 282°，既没有 Flash-Lite 的 36° 十进制刻度漂移，也补足了 Gemma 4 省略的数字与分钟细格。",
+        "en": "The only clock in this scaling quartet that nails both trigonometry and full dial legibility: 60 crisp 6° ticks via <use>, evenly spaced 1–12 numerals, beveled rim, drop-shadowed tapered hands locked at 263.5° and 282°—avoiding Flash-Lite's 36° decimal-tick slip and Gemma 4's numeral-free minimalism."
+      },
+      "excerpt": {
+        "zh": "60 格刻度与 1–12 数字全齐，锥形时针 263.5°、分针 282° 附柔和投影。",
+        "en": "All 60 ticks and 1–12 numerals intact, with tapered hands at 263.5° and 282° over subtle drop shadows."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- Drop shadow for the clock frame -->\n    <filter id=\"shadow\" x=\"-20%\" y=\"-20%\" width=\"150%\" height=\"150%\">\n      <feDropShadow dx=\"0\" dy=\"8\" stdDeviation=\"10\" flood-color=\"#000000\" flood-opacity=\"0.15\" />\n    </filter>\n\n    <!-- Subtle inner bevel for the frame -->\n    <linearGradient id=\"frameGradient\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#2d3748\" />\n      <stop offset=\"100%\" stop-color=\"#1a202c\" />\n    </linearGradient>\n\n    <!-- Soft dial gradient -->\n    <radialGradient id=\"dialGradient\" cx=\"50%\" cy=\"45%\" r=\"60%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\" />\n      <stop offset=\"85%\" stop-color=\"#f8fafc\" />\n      <stop offset=\"100%\" stop-color=\"#e2e8f0\" />\n    </radialGradient>\n\n    <!-- Hand drop shadow -->\n    <filter id=\"handShadow\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\">\n      <feDropShadow dx=\"1\" dy=\"3\" stdDeviation=\"3\" flood-color=\"#0f172a\" flood-opacity=\"0.25\" />\n    </filter>\n\n    <!-- Minute marker definition -->\n    <line id=\"minuteTick\" x1=\"200\" y1=\"42\" x2=\"200\" y2=\"48\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-linecap=\"round\" />\n    \n    <!-- Hour marker definition -->\n    <line id=\"hourTick\" x1=\"200\" y1=\"40\" x2=\"200\" y2=\"52\" stroke=\"#334155\" stroke-width=\"4\" stroke-linecap=\"round\" />\n  </defs>\n\n  <!-- Outer Frame with Shadow -->\n  <circle cx=\"200\" cy=\"200\" r=\"175\" fill=\"url(#frameGradient)\" filter=\"url(#shadow)\" />\n  \n  <!-- Outer Bevel Rim -->\n  <circle cx=\"200\" cy=\"200\" r=\"174\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\" opacity=\"0.4\" />\n  \n  <!-- Inner Dial Face -->\n  <circle cx=\"200\" cy=\"200\" r=\"160\" fill=\"url(#dialGradient)\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" />\n\n  <!-- Dial Markings (Every 6 degrees) -->\n  <g>\n    <!-- 12 Hours & Intermediates -->\n    <!-- 12 to 1 -->\n    <use href=\"#hourTick\" />\n    <use href=\"#minuteTick\" transform=\"rotate(6 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(12 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(18 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(24 200 200)\" />\n    \n    <!-- 1 to 2 -->\n    <use href=\"#hourTick\" transform=\"rotate(30 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(36 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(42 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(48 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(54 200 200)\" />\n    \n    <!-- 2 to 3 -->\n    <use href=\"#hourTick\" transform=\"rotate(60 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(66 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(72 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(78 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(84 200 200)\" />\n    \n    <!-- 3 to 4 -->\n    <use href=\"#hourTick\" transform=\"rotate(90 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(96 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(102 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(108 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(114 200 200)\" />\n    \n    <!-- 4 to 5 -->\n    <use href=\"#hourTick\" transform=\"rotate(120 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(126 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(132 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(138 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(144 200 200)\" />\n    \n    <!-- 5 to 6 -->\n    <use href=\"#hourTick\" transform=\"rotate(150 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(156 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(162 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(168 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(174 200 200)\" />\n    \n    <!-- 6 to 7 -->\n    <use href=\"#hourTick\" transform=\"rotate(180 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(186 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(192 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(198 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(204 200 200)\" />\n    \n    <!-- 7 to 8 -->\n    <use href=\"#hourTick\" transform=\"rotate(210 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(216 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(222 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(228 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(234 200 200)\" />\n    \n    <!-- 8 to 9 -->\n    <use href=\"#hourTick\" transform=\"rotate(240 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(246 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(252 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(258 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(264 200 200)\" />\n    \n    <!-- 9 to 10 -->\n    <use href=\"#hourTick\" transform=\"rotate(270 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(276 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(282 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(288 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(294 200 200)\" />\n    \n    <!-- 10 to 11 -->\n    <use href=\"#hourTick\" transform=\"rotate(300 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(306 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(312 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(318 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(324 200 200)\" />\n    \n    <!-- 11 to 12 -->\n    <use href=\"#hourTick\" transform=\"rotate(330 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(336 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(342 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(348 200 200)\" />\n    <use href=\"#minuteTick\" transform=\"rotate(354 200 200)\" />\n  </g>\n\n  <!-- Numerals (Clean Modern Sans-Serif) -->\n  <g font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\" \n     font-size=\"21\" \n     font-weight=\"600\" \n     fill=\"#334155\" \n     text-anchor=\"middle\" \n     dominant-baseline=\"central\">\n    <text x=\"200\" y=\"70\">12</text>\n    <text x=\"268\" y=\"89\">1</text>\n    <text x=\"313\" y=\"133\">2</text>\n    <text x=\"330\" y=\"200\">3</text>\n    <text x=\"313\" y=\"267\">4</text>\n    <text x=\"268\" y=\"312\">5</text>\n    <text x=\"200\" y=\"330\">6</text>\n    <text x=\"132\" y=\"312\">7</text>\n    <text x=\"87\" y=\"267\">8</text>\n    <text x=\"70\" y=\"200\">9</text>\n    <text x=\"87\" y=\"133\">10</text>\n    <text x=\"131\" y=\"89\">11</text>\n  </g>\n\n  <!-- ================= TIME INDICATORS ================= -->\n  <!-- 8:47 Calculation:\n       Minute Hand: 47 min * 6°/min = 282°\n       Hour Hand:   (8 h * 30°) + (47 min * 0.5°) = 240° + 23.5° = 263.5°\n  -->\n\n  <!-- Hands Container with Shadow -->\n  <g filter=\"url(#handShadow)\">\n    \n    <!-- Hour Hand: Angle 263.5 deg -->\n    <g transform=\"rotate(263.5 200 200)\">\n      <path d=\"M 196 215 \n               L 197 122 \n               L 200 112 \n               L 203 122 \n               L 204 215 \n               Z\" \n            fill=\"#1e293b\" />\n    </g>\n\n    <!-- Minute Hand: Angle 282 deg -->\n    <g transform=\"rotate(282 200 200)\">\n      <path d=\"M 196.5 220 \n               L 198 68 \n               L 200 58 \n               L 202 68 \n               L 203.5 220 \n               Z\" \n            fill=\"#0f172a\" />\n    </g>\n\n    <!-- Central Pivot Cap (Under the second pin) -->\n    <circle cx=\"200\" cy=\"200\" r=\"6.5\" fill=\"#0f172a\" />\n  </g>\n\n  <!-- Center Pin Details (Clean minimalist hardware finish) -->\n  <circle cx=\"200\" cy=\"200\" r=\"2.5\" fill=\"#f8fafc\" />\n</svg>",
+      "proof": {
+        "payloadSha256": "4fbd833e45adb8ca2a9bbc54d4329e9fc31d67df26f7af65c98235976919e0c0",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 7649,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/4f/bd/4fbd833e45adb8ca2a9bbc54d4329e9fc31d67df26f7af65c98235976919e0c0",
+        "requestedModel": "gemini-3.8-flash",
+        "returnedModel": "gemini-3.8-flash",
+        "providerRequestId": null,
+        "providerResponseId": "QI4Oa5viLOqu0PEP8LbgiAY",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 22335,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "06LUQaiQFadrpDjpUa2BBAwn/gcSkylDR2vO/PKghMj368HqDfVceSD5oXZrxf7Px2yP4IAhHs+1CtO73Zf8Aw=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--clock-847",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:28:21.489Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "显式算角验证的 60 刻度经典圆钟（263.5° / 282°）",
+        "en": "Scratchpad-Verified 60-Tick Classic Wall Clock (263.5° / 282°)"
+      },
+      "curatorNote": {
+        "zh": "附带 2,481 字思考链逐项推演表盘坐标，产出 6.9 KB、92 节点的清朗现代圆钟：60 条分刻度与 12 条加粗时刻度匀布外环，时针 263.5°、分针 282° 与零点红秒针精准归位，毫无视觉冗余。",
+        "en": "Backed by 2,481 characters of explicit coordinate derivation, Neon produces a crisp 6.9 KB, 92-node wall clock with 60 individual ticks, balanced numerals, and exact 263.5° / 282° / 0° hands."
+      },
+      "excerpt": {
+        "zh": "经 2,481 字思考链校验的 6.9 KB 经典圆钟，60 刻度匀布且时分秒三针角度分毫不差。",
+        "en": "6.9 KB classic dial verified across a 2,481-char scratchpad with 60 ticks and exact 263.5° / 282° hands."
+      },
+      "thinkingExcerpt": "**Clock Design: Precise Time Visualization**\n\nOkay, let's craft a clean SVG analog wall clock. The goal is a standalone piece displaying the precise time: **8:47**. I'll start by ensuring accurate hand angles.\n\nFirst, the **minute hand**. At 47 minutes, each minute is $6^\\circ$, so $47 \\times 6^\\circ = 282^\\circ$ from 12 o'clock, which is equivalent to $-78^\\circ$.\n\nNext, the **hour hand**. Each hour represents $30^\\circ$, and each minute moves the hand an additional $0.5^\\circ$. For 8:47, that's $(8 \\times 30^\\circ) + (47 \\times 0.5^\\circ) = 240^\\circ + 23.5^\\circ = 263.5^\\circ$ from 12 o'clock. A quick check confirms: 8 is at 240, 9 is at 270. 47/60 of 30° is 23.5°, so 240+23.5=263.5°, which is indeed 6.5° before 9 o'clock. Perfect!\n\nThe **second hand** is optional, but for exactness at 8:47:00, I'll put a subtle thin red hand at 0° (or omit it for a cleaner look). A small second hand makes the design classic, and confirms exactness.\n\nNow, the SVG design: The ViewBox is set to `0 0 400 400`, centered at `(200, 200)`. I'll use a clean dark gray/charcoal frame with a subtle inner rim and drop shadow or a clean flat aesthetic, for the bezel. The dial face will be crisp off-white/white (`#fdfdfd`).\n\nTick marks: I will use 60 minute ticks around the perimeter. All of them will be placed using `<line>` and `transform=\"rotate(angle 200 200)\"`, for clean and readable results.\n\nThe hour numbers 1–12 will be positioned using `text-anchor=\"middle\"` and `dominant-baseline=\"central\"`, with a radius of `138`. The `(x, y)` coordinates are calculated as such: for 12, it's `(200, 62)`. 1 is `(269, 80.5)`. 2 is `(319.5, 131)`. 3 is `(338, 200)`. 4 is `(319.5, 269)`. 5 is `(269, 319.5)`. 6 is `(200, 338)`. 7 is `(131, 319.5)`. 8 is `(80.5, 269)`. 9 is `(62, 200)`. 10 is `(80.5, 131)`. 11 is `(131, 80.5)`.\n\nThe hands will be drawn pointing straight up at 12, then rotated:\n  - **Hour hand**: `transform=\"rotate(263.5 200 200)\"`, a tapered dark bar from `y=220` to `y=105`, around 10px wide.\n  - **Minute hand**: `transform=\"rotate(282 200 200)\"`, a sleek dark bar from `y=225` to `y=65`, around 6px wide.\n  - **Second hand**: `transform=\"rotate(0 200 200)\"`, a thin red (`#d9381e`) needle from `y=235` to `y=55`, 2px wide.\n  - A dark center pin with a tiny red/metallic cap completes the design.\n\nI'll keep the SVG clean, valid, standalone, and well-structured, including the `xmlns=\"http://www.w3.org/2000/svg\"` attribute. Everything's verified. The output is ready!",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"400\" height=\"400\" role=\"img\" aria-label=\"Analog wall clock showing 8:47\">\n  <defs>\n    <filter id=\"dropShadow\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"4\" stdDeviation=\"6\" flood-color=\"#000000\" flood-opacity=\"0.15\"/>\n    </filter>\n    <radialGradient id=\"faceGrad\" cx=\"50%\" cy=\"45%\" r=\"55%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f4f5f7\"/>\n    </radialGradient>\n  </defs>\n\n  <!-- Outer Bezel -->\n  <circle cx=\"200\" cy=\"200\" r=\"188\" fill=\"#22252a\" filter=\"url(#dropShadow)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"176\" fill=\"url(#faceGrad)\" stroke=\"#d8dce3\" stroke-width=\"2\"/>\n\n  <!-- Minute Ticks -->\n  <g stroke=\"#9aa0a6\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(6 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(12 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(18 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(24 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(36 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(42 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(48 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(54 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(66 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(72 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(78 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(84 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(96 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(102 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(108 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(114 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(126 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(132 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(138 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(144 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(156 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(162 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(168 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(174 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(186 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(192 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(198 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(204 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(216 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(222 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(228 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(234 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(246 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(252 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(258 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(264 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(276 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(282 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(288 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(294 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(306 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(312 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(318 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(324 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(336 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(342 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(348 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(354 200 200)\"/>\n  </g>\n\n  <!-- Hour Ticks -->\n  <g stroke=\"#22252a\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(330 200 200)\"/>\n  </g>\n\n  <!-- Hour Numerals -->\n  <g fill=\"#22252a\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\" font-size=\"26\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"68\">12</text>\n    <text x=\"266\" y=\"85.7\">1</text>\n    <text x=\"314.3\" y=\"134\">2</text>\n    <text x=\"332\" y=\"200\">3</text>\n    <text x=\"314.3\" y=\"266\">4</text>\n    <text x=\"266\" y=\"314.3\">5</text>\n    <text x=\"200\" y=\"332\">6</text>\n    <text x=\"134\" y=\"314.3\">7</text>\n    <text x=\"85.7\" y=\"266\">8</text>\n    <text x=\"68\" y=\"200\">9</text>\n    <text x=\"85.7\" y=\"134\">10</text>\n    <text x=\"134\" y=\"85.7\">11</text>\n  </g>\n\n  <!-- Hour Hand (8:47 -> 263.5 deg) -->\n  <g transform=\"rotate(263.5 200 200)\">\n    <line x1=\"200\" y1=\"222\" x2=\"200\" y2=\"108\" stroke=\"#22252a\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Minute Hand (47 min -> 282 deg) -->\n  <g transform=\"rotate(282 200 200)\">\n    <line x1=\"200\" y1=\"228\" x2=\"200\" y2=\"62\" stroke=\"#22252a\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Second Hand (0 sec -> 0 deg) -->\n  <g transform=\"rotate(0 200 200)\">\n    <line x1=\"200\" y1=\"234\" x2=\"200\" y2=\"50\" stroke=\"#d9381e\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Center Pivot -->\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#22252a\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#d9381e\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "b9ab1f300a6d7e5aa59e0b35d7879d44ef039e6c7419c911f37ef20737f8a6b7",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 6945,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/b9/ab/b9ab1f300a6d7e5aa59e0b35d7879d44ef039e6c7419c911f37ef20737f8a6b7",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "D5MOa529FufGjdoPja7G4QQ",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 38670,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "kNL5noqQxdBTre1G85jbm9IELeUnxGsOWEVBA0ld3a6m1Z7O53KDEEH81ybp0U7kVpk/mTwQ+u/UsT3juyCPDg=="
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen--clock-847",
+      "modelSlug": "gemini-4-hydrogen",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:30:55.460Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "双圆 stroke-dasharray 数学极简挂钟（2.3 KB / 30 节点）",
+        "en": "Dual-Circle stroke-dasharray Minimalist Clock (2.3 KB / 30 Nodes)"
+      },
+      "curatorNote": {
+        "zh": "令人拍案叫绝的 SVG 数学巧思（Hydrogen 代表作）：用 2,567 字思考链算出 `2π×162/60 = 16.9646` 与 `2π×159/12 = 83.2522`，仅靠两条 `<circle stroke-dasharray>` 便替代传统 72 条刻度线，全图仅 30 个标签、2,359 字节却呈现完美 60 格刻度与精确 263.5° / 282° 指针。",
+        "en": "Hydrogen's signature masterpiece of SVG minimalism: deriving 2π×162/60 and 2π×159/12 in a 2,567-char scratchpad, it replaces 72 tick lines with just two stroke-dasharray circles—rendering a crisp 60-tick dial and exact 263.5° / 282° hands in only 2,359 bytes and 30 tags."
+      },
+      "excerpt": {
+        "zh": "全馆最精巧的 2.3 KB 挂钟：用两枚周长公式 stroke-dasharray 圆环取代 72 根刻度线，263.5° / 282° 分毫不差。",
+        "en": "2.3 KB mathematical gem using two circumference-calculated stroke-dasharray circles for all 72 ticks with exact 8:47 hands."
+      },
+      "thinkingExcerpt": "**SVG Analog Clock Design: Time is 8:47**\n\nOkay, so I need to craft a standalone, clean SVG analog wall clock, and the target time is precisely 8:47. Let's make sure the angles are spot-on. We'll stick to the standard: 12 o'clock is at 0 degrees, pointing straight up, at the coordinate (0, -r) from the center, and angles increase clockwise.\n\nFirst, the minute hand at 47 minutes. Each minute represents 360 / 60 = 6 degrees. So, 47 * 6 = 282 degrees. That's our minute hand's angle.\n\nNow, the hour hand at 8:47. Each hour is 360 / 12 = 30 degrees. At 8 o'clock, the hour hand is at 8 * 30 = 240 degrees. But we have to account for the extra 47 minutes. That's (47 / 60) * 30 = 23.5 degrees. So, the total hour hand angle is 240 + 23.5 = 263.5 degrees. Let's sanity check this: at 8:00, it's 240°. At 9:00, it's 270°. At 8:47, it's definitely 47/60 of the way from 8 to 9. It checks out! The minute hand is at 45 minutes = 270 degrees plus 2 more minutes = 12 degrees or 282 degrees.\n\nNow, let's design this clock. I'm thinking clean, modern, minimalist. The view box will be 400x400, centering the clock at (200, 200). A subtle dark gray or brushed metal-look outer bezel will be the perfect frame, with a crisp white face. For the face, we'll need minute tick marks – subtle, thin lines – and hour tick marks slightly thicker or longer. Or maybe clean numbers, 1 through 12. Both crisp tick marks *and* numbers make it super readable and classic, and less boring than straight ticks.\n\nThe hands themselves: The hour hand will be shorter, thicker, maybe rounded or tapered, rotated at 263.5 degrees. The minute hand will be longer, thinner, rotated at 282 degrees. A small circle will act as the center pin, covering the pivot. A subtle drop shadow on the hands or the inner bezel would add some depth, but we'll keep it clean.\n\nWe've got to determine the positions of the 12 numbers if we use them. Center at (200, 200) again, and a face radius of 170.  I'm thinking to place the numbers at radius of 135: For hour `h` (1 to 12), and angle `θ = h * 30°` clockwise from top:\n`x = 200 + 135 * sin(θ)`\n`y = 200 - 135 * cos(θ)`\n\nLet's quickly calculate these, rounded to one decimal:\n- 12 (0°): (200, 65)\n- 1 (30°): sin=0.5, cos=0.866 -> (267.5, 83.1)\n- 2 (60°): sin=0.866, cos=0.5 -> (316.9, 132.5)\n- 3 (90°): (335, 200)\n- 4 (120°): (316.9, 267.5)\n- 5 (150°): (267.5, 316.9)\n- 6 (180°): (200, 335)\n- 7 (210°): (132.5, 316.9)\n- 8 (240°): (83.1, 267.5)\n- 9 (270°): (65, 200)\n- 10 (300°): (83.1, 132.5)\n- 11 (330°): (132.5, 83.1)\n\nFor the tick marks: we could use `<line",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"400\" height=\"400\">\n  <defs>\n    <filter id=\"shadow\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"4\" stdDeviation=\"6\" flood-color=\"#000000\" flood-opacity=\"0.15\"/>\n    </filter>\n    <filter id=\"hand-shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"1\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#000000\" flood-opacity=\"0.25\"/>\n    </filter>\n  </defs>\n\n  <!-- Outer Bezel -->\n  <circle cx=\"200\" cy=\"200\" r=\"188\" fill=\"#2c3e50\" filter=\"url(#shadow)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"176\" fill=\"#ffffff\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"176\" fill=\"none\" stroke=\"#e0e4e8\" stroke-width=\"2\"/>\n\n  <!-- Minute Ticks (60) -->\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"none\" stroke=\"#b0b8c1\" stroke-width=\"6\"\n          stroke-dasharray=\"1.5 15.4646\" stroke-dashoffset=\"0.75\"/>\n\n  <!-- Hour Ticks (12) -->\n  <circle cx=\"200\" cy=\"200\" r=\"159\" fill=\"none\" stroke=\"#2c3e50\" stroke-width=\"12\"\n          stroke-dasharray=\"3.5 79.7529\" stroke-dashoffset=\"1.75\"/>\n\n  <!-- Hour Numbers -->\n  <g font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"\n     font-size=\"24\" font-weight=\"600\" fill=\"#2c3e50\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"65\">12</text>\n    <text x=\"267.5\" y=\"83.1\">1</text>\n    <text x=\"316.9\" y=\"132.5\">2</text>\n    <text x=\"335\" y=\"200\">3</text>\n    <text x=\"316.9\" y=\"267.5\">4</text>\n    <text x=\"267.5\" y=\"316.9\">5</text>\n    <text x=\"200\" y=\"335\">6</text>\n    <text x=\"132.5\" y=\"316.9\">7</text>\n    <text x=\"83.1\" y=\"267.5\">8</text>\n    <text x=\"65\" y=\"200\">9</text>\n    <text x=\"83.1\" y=\"132.5\">10</text>\n    <text x=\"132.5\" y=\"83.1\">11</text>\n  </g>\n\n  <!-- Hour Hand: 8:47 -> (8 * 30) + (47 * 0.5) = 263.5 deg -->\n  <g transform=\"rotate(263.5 200 200)\" filter=\"url(#hand-shadow)\">\n    <line x1=\"200\" y1=\"216\" x2=\"200\" y2=\"105\" stroke=\"#2c3e50\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Minute Hand: 47 min -> 47 * 6 = 282 deg -->\n  <g transform=\"rotate(282 200 200)\" filter=\"url(#hand-shadow)\">\n    <line x1=\"200\" y1=\"222\" x2=\"200\" y2=\"62\" stroke=\"#2c3e50\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Center Pivot -->\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#2c3e50\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#e74c3c\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "0120cd09f57f6fb30e739add76584907f2c6179a508d5ef4d0f606c02498236f",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2359,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/01/20/0120cd09f57f6fb30e739add76584907f2c6179a508d5ef4d0f606c02498236f",
+        "requestedModel": "gemini-4-hydrogen",
+        "returnedModel": "gemini-4-hydrogen",
+        "providerRequestId": null,
+        "providerResponseId": "wZMOa5eDLvrL0PEP3qbPwAw",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 14224,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "y53/iAII9NGdGCMaEiHCjUHzsn/9G411ryND87YaEUszAYvpPwrNebg5/rZHXz0oDqFTZcHtg9OF2Krq0WxhCg=="
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1017--clock-847",
+      "modelSlug": "deepseek-v4-1-flash-1017",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:12:13.273Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "周长公式算出的 8:47 玻璃挂钟",
+        "en": "8:47 Glass Wall Clock Built with Dasharray Math"
+      },
+      "curatorNote": {
+        "zh": "29 个精炼图元完成 200×200 挂钟，思考链中显式写出周长 2π×80≈502.6548 并用 stroke-dasharray 精确切分 60 个分刻与 12 个时刻；时针精确落在 263.5°、分针落于 282°，并叠加表镜高光与阴影滤镜，几何控制力极佳。",
+        "en": "In just 29 crisp primitives on a 200×200 dial, it computes circumference 2π×80 = 502.6548 to place 60 minute ticks and 12 hour ticks via stroke-dasharray, nails exact 263.5° hour and 282° minute hands, and finishes with a glass reflection layer."
+      },
+      "excerpt": {
+        "zh": "29 图元高精挂钟：stroke-dasharray 严算 60 格刻度，时针 263.5°、分针 282°（3,788 B）。",
+        "en": "29-element precision clock: dasharray-computed 60-tick dial with exact 263.5° hour and 282° minute hands (3,788 B)."
+      },
+      "thinkingExcerpt": "Let me break down how to create an SVG analog wall clock showing 8:47.\n\n1.  **Analyze the Request:**\n    *   **Topic:** Analog wall clock.\n    *   **Time:** 8:47.\n    *   **Format:** Standalone SVG.\n    *   **Quality:** Clean.\n\n2.  **Determine the Clock Hands' Positions:**\n    *   **Hour Hand (8:47):**\n        *   Hour = 8, Minutes = 47.\n        *   Hour hand moves 360 degrees in 12 hours (30 degrees per hour).\n        *   Fractions of the hour: 47 minutes = 47/60 of an hour.\n        *   Hour angle = (8 + 47/60) * 30 = (8.7833) * 30 = 263.5 degrees.\n        *   *Alternative calculation:* 8 hours * 30 = 240 degrees. 47 minutes * 0.5 degrees = 23.5 degrees. Total = 263.5 degrees. (0 degrees is at 12 o'clock, clockwise).\n    *   **Minute Hand (47 minutes):**\n        *   Minute hand moves 360 degrees in 60 minutes (6 degrees per minute).\n        *   Minute angle = 47 * 6 = 282 degrees.\n    *   **Second Hand (Optional but nice, usually assumed 0 for exact time unless specified):**\n        *   Let's skip the second hand for a cleaner look, or place it at 0 if needed. I'll omit it to focus on the exact time 8:47.\n\n3.  **Coordinate System & SVG Structure:**\n    *   Viewport: `viewBox=\"0 0 200 200\"` for easy math centered at (100, 100).\n    *   Radius of clock face: 90.\n    *   Center: cx=\"100\" cy=\"100\".\n    *   Background: A clean circular wall clock design.\n    *   Tick marks: 12 hour ticks and 60 minute ticks.\n    *   Numbers: 1 to 12, placed around the dial.\n    *   Hands: Hour, Minute.\n    *   Center pin: A small circle at the center.\n\n4.  **Drafting the SVG Elements:**\n    *   **Clock Face:**\n        *   Outer rim: `<circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"#f4f4f4\" stroke=\"#333\" stroke-width=\"6\"/>`\n        *   Inner face: `<circle cx=\"100\" cy=\"100\" r=\"88\" fill=\"#ffffff\" stro\n\n[... excerpted from 21,061-char reasoning trace ...]\n\n*   5: 132.5, 156.3\n        *   6: 100, 165\n        *   7: 67.5, 156.3\n        *   8: 43.7, 132.5\n        *   9: 35, 100\n        *   10: 43.7, 67.5\n        *   11: 67.5, 43.7\n        *   12: 100, 35\n        *   Using `text-anchor=\"middle\"` and `dominant-baseline=\"central\"`. (In some renderers, `dominant-baseline` is problematic. `dy=\".3em\"` is safer. I'll use `dy=\".35em\"` for perfect vertical centering).\n\n12. **Double check the hour hand position:**\n    *   8:47. The hour hand is 47 minutes past 8.\n    *   47/60 = 0.7833.\n    *   0.7833 * 30 = 23.5 degrees.\n    *   8 o'clock is 240 degrees.\n    *   240 + 23.5 = 263.5 degrees.\n    *   Correct.\n\n13. **Minute hand position:**\n    *   47 minutes.\n    *   47/60 = 0.7833.\n    *   0.7833 * 360 = 282 degrees.\n    *   Correct.\n\n14. **Final visual check in mind:**\n    *   The clock has a nice elegant look.\n    *   The numbers are well-spaced.\n    *   The hands clearly indicate 8:47.\n    *   The second hand is omitted for a cleaner, classic look. (Many classic wall clocks only have hour and minute hands).\n    *   The SVG code is self-contained.",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- Drop shadow for the clock body -->\n    <filter id=\"clock-shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"3\" dy=\"5\" stdDeviation=\"4\" flood-color=\"#000\" flood-opacity=\"0.3\" />\n    </filter>\n    \n    <!-- Drop shadow for the hands -->\n    <filter id=\"hand-shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"1\" dy=\"2\" stdDeviation=\"1.5\" flood-color=\"#000\" flood-opacity=\"0.4\" />\n    </filter>\n\n    <!-- Glass reflection gradient -->\n    <linearGradient id=\"glass-gradient\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.4\" />\n      <stop offset=\"100%\" stop-color=\"#ffffff\" stop-opacity=\"0\" />\n    </linearGradient>\n  </defs>\n\n  <!-- Clock Body -->\n  <g id=\"clock-body\">\n    <!-- Outer rim with shadow -->\n    <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"#1e1e1e\" filter=\"url(#clock-shadow)\" />\n    <!-- Inner face -->\n    <circle cx=\"100\" cy=\"100\" r=\"88\" fill=\"#fdfcf8\" />\n    <!-- Decorative inner rim -->\n    <circle cx=\"100\" cy=\"100\" r=\"85\" fill=\"none\" stroke=\"#dcdcdc\" stroke-width=\"1.5\" />\n  </g>\n\n  <!-- Tick Marks -->\n  <g id=\"ticks\">\n    <!-- Minute ticks (60 minutes) -->\n    <!-- Circumference = 2 * pi * 80 = 502.6548. Dasharray = 1.5 + 6.87758 = 8.37758 -->\n    <circle cx=\"100\" cy=\"100\" r=\"80\" fill=\"none\" stroke=\"#777777\" stroke-width=\"2\" \n            stroke-dasharray=\"1.5 6.87758\" transform=\"rotate(-90 100 100)\" />\n    \n    <!-- Hour ticks (12 hours) -->\n    <!-- Circumference = 502.6548. Dasharray = 3 + 38.8879 = 41.8879 -->\n    <circle cx=\"100\" cy=\"100\" r=\"80\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"4\" \n            stroke-dasharray=\"3 38.8879\" transform=\"rotate(-90 100 100)\" />\n  </g>\n\n  <!-- Numbers -->\n  <g id=\"numbers\" fill=\"#1a1a1a\" font-family=\"'Helvetica Neue', Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <!-- 12 -->    <text x=\"100\" y=\"35\" dy=\"0.35em\">12</text>\n    <!-- 1 -->     <text x=\"132.5\" y=\"43.7\" dy=\"0.35em\">1</text>\n    <!-- 2 -->     <text x=\"156.3\" y=\"67.5\" dy=\"0.35em\">2</text>\n    <!-- 3 -->     <text x=\"165\" y=\"100\" dy=\"0.35em\">3</text>\n    <!-- 4 -->     <text x=\"156.3\" y=\"132.5\" dy=\"0.35em\">4</text>\n    <!-- 5 -->     <text x=\"132.5\" y=\"156.3\" dy=\"0.35em\">5</text>\n    <!-- 6 -->     <text x=\"100\" y=\"165\" dy=\"0.35em\">6</text>\n    <!-- 7 -->     <text x=\"67.5\" y=\"156.3\" dy=\"0.35em\">7</text>\n    <!-- 8 -->     <text x=\"43.7\" y=\"132.5\" dy=\"0.35em\">8</text>\n    <!-- 9 -->     <text x=\"35\" y=\"100\" dy=\"0.35em\">9</text>\n    <!-- 10 -->    <text x=\"43.7\" y=\"67.5\" dy=\"0.35em\">10</text>\n    <!-- 11 -->    <text x=\"67.5\" y=\"43.7\" dy=\"0.35em\">11</text>\n  </g>\n\n  <!-- Clock Hands -->\n  <!-- Hour hand: 8:47 -> 8 hours = 240°, 47 mins = 23.5° -> Total = 263.5° -->\n  <!-- Minute hand: 47 mins = 282° -->\n  <g id=\"hands\" filter=\"url(#hand-shadow)\">\n    <!-- Hour Hand -->\n    <path d=\"M 95 100 L 100 45 L 105 100 L 102 115 L 98 115 Z\" \n          fill=\"#1a1a1a\" stroke=\"#1a1a1a\" stroke-width=\"2\" stroke-linejoin=\"round\" \n          transform=\"rotate(263.5 100 100)\" />\n    \n    <!-- Minute Hand -->\n    <path d=\"M 96 100 L 100 25 L 104 100 L 102 115 L 98 115 Z\" \n          fill=\"#1a1a1a\" stroke=\"#1a1a1a\" stroke-width=\"1.5\" stroke-linejoin=\"round\" \n          transform=\"rotate(282 100 100)\" />\n  </g>\n\n  <!-- Center Pin -->\n  <g id=\"center-pin\">\n    <circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#1a1a1a\" />\n    <circle cx=\"100\" cy=\"100\" r=\"2.5\" fill=\"#fdfcf8\" />\n  </g>\n\n  <!-- Glass Reflection Highlight -->\n  <g id=\"glass-reflection\" pointer-events=\"none\">\n    <path d=\"M 20 100 A 80 80 0 0 1 180 100 A 80 80 0 0 0 20 100 Z\" fill=\"url(#glass-gradient)\" />\n  </g>\n</svg>",
+      "proof": {
+        "payloadSha256": "43f67101c17ade8576da989e77c9245ff3ef0ab64e0c88d179e46e56d8446faf",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 3788,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/43/f6/43f67101c17ade8576da989e77c9245ff3ef0ab64e0c88d179e46e56d8446faf",
+        "requestedModel": "deepseek-flash",
+        "returnedModel": "deepseek-flash",
+        "providerRequestId": "2da53ef6380222cfbc55b511ffef7f4c",
+        "providerResponseId": "b4eebb60-649f-4dfb-ac8b-1e7951bf873a",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 35115,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "n/ozWvcQYJ1w01O8dXEiryN67WJCc2snkmp5rPMzQhymMBrOeJQjqBfk+XvRqY+kekKbRYYPikk+pLIJcX6YAA=="
       }
     }
   ]

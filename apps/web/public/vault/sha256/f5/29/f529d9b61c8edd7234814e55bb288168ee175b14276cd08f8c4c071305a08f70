@@ -1,0 +1,9 @@
+--- card.css
++++ card.css
+@@ -7,5 +7,5 @@
+ .card-action.btn-primary {
+   padding: 8px 16px;
+-  background-color: #2563eb;
++  background-color: #dc2626;
+   color: #ffffff;
+   border-radius: 6px;

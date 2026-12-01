@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/51/e6/51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
     "requestedModel": "claude-3-7-sonnet-20250219",
     "returnedModel": "claude-3-7-sonnet-20250219",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-cli-direct",
     "sourceUrl": null,
     "weightsRevision": null,

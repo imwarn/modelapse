@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ball Bouncing Inside a Rotating Hexagon</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #070a0f; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  let W = 0, H = 0, cx = 0, cy = 0, R = 200;
+
+  // ---------------- physics parameters ----------------
+  const GRAVITY     = 2200;   // px / s^2
+  const RESTITUTION = 0.72;   // bounciness of the walls
+  const FRICTION    = 0.28;   // Coulomb friction coefficient between ball and wall
+  const AIR_DRAG    = 0.06;   // mild velocity damping per second
+  const MAX_SPEED   = 3500;   // safety cap (prevents tunnelling)
+  const OMEGA       = 1.15;   // hexagon angular velocity, rad / s
+
+  const hex  = { angle: 0, omega: OMEGA };
+  const ball = { x: 0, y: 0, vx: 0, vy: 0, r: 14 };
+
+  const trail = [];
+  const TRAIL_MAX = 26;
+
+  // ---------------- helpers ----------------
+  function hexVertices(angle, radius) {
+    const v = [];
+    for (let i = 0; i < 6; i++) {
+      const a = angle + i * Math.PI / 3;
+      v.push({ x: cx + Math.cos(a) * radius, y: cy + Math.sin(a) * radius });
+    }
+    return v;
+  }
+
+  function resetBall() {
+    ball.x  = cx;
+    ball.y  = cy - R * 0.30;
+    ball.vx = (Math.random() * 2 - 1) * 260;
+    ball.vy = 0;
+    trail.length = 0;
+  }
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    cx = W * 0.5;
+    cy = H * 0.5;
+    R  = Math.min(W, H) * 0.38;
+    ball.r = Math.max(9, R * 0.045);
+
+    // if the viewport changed a lot, put the ball somewhere safe
+    if (Math.hypot(ball.x - cx, ball.y - cy) > R * 0.85) resetBall();
+  }
+
+  // ---------------- collision with one wall ----------------
+  // a, b : the two vertices of the edge
+  function resolveEdge(a, b) {
+    const ex = b.x - a.x;
+    const ey = b.y - a.y;
+    const L  = Math.hypot(ex, ey);
+    if (L === 0) return;
+
+    // Build the inward normal (pointing towards the hexagon centre).
+    let nx = ey / L;
+    let ny = -ex / L;
+    const mx = (a.x + b.x) * 0.5;
+    const my = (a.y + b.y) * 0.5;
+    if (nx * (cx - mx) + ny * (cy - my) < 0) { nx = -nx; ny = -ny; }
+
+    // Signed distance from ball centre to the wall, measured inward.
+    const d = (ball.x - a.x) * nx + (ball.y - a.y) * ny;
+    if (d >= ball.r) return;              // no contact
+
+    // ---- positional correction: push the ball back inside ----
+    const pen = ball.r - d;
+    ball.x += nx * pen;
+    ball.y += ny * pen;
+
+    // ---- contact point on the wall ----
+    const px = ball.x - nx * ball.r;
+    const py = ball.y - ny * ball.r;
+
+    // ---- velocity of the (rotating) wall at the contact point ----
+    // v = omega x r
+    const wvx = -hex.omega * (py - cy);
+    const wvy =  hex.omega * (px - cx);
+
+    // ---- relative velocity of ball with respect to the wall ----
+    let rvx = ball.vx - wvx;
+    let rvy = ball.vy - wvy;
+
+    const vn = rvx * nx + rvy * ny;       // inward component
+    if (vn >= 0) return;                  // already separating
+
+    // ---- normal impulse (bounce) ----
+    const jn = -(1 + RESTITUTION) * vn;   // positive magnitude
+    rvx += jn * nx;
+    rvy += jn * ny;
+
+    // ---- tangential (Coulomb) friction ----
+    const vnAfter = rvx * nx + rvy * ny;
+    let tvx = rvx - vnAfter * nx;
+    let tvy = rvy - vnAfter * ny;
+    const tmag = Math.hypot(tvx, tvy);
+
+    if (tmag > 1e-6) {
+      const jt = Math.min(tmag, FRICTION * jn);
+      rvx -= (tvx / tmag) * jt;
+      rvy -= (tvy / tmag) * jt;
+    }
+
+    // ---- back to world frame ----
+    ball.vx = rvx + wvx;
+    ball.vy = rvy + wvy;
+  }
+
+  // ---------------- one physics substep ----------------
+  function step(h) {
+    // rotate the hexagon
+    hex.angle += hex.omega * h;
+
+    // integrate ball
+    ball.vy += GRAVITY * h;
+
+    const drag = 1 - AIR_DRAG * h;
+    ball.vx *= drag;
+    ball.vy *= drag;
+
+    ball.x += ball.vx * h;
+    ball.y += ball.vy * h;
+
+    // speed cap
+    const sp = Math.hypot(ball.vx, ball.vy);
+    if (sp > MAX_SPEED) {
+      const k = MAX_SPEED / sp;
+      ball.vx *= k;
+      ball.vy *= k;
+    }
+
+    // collide with all six walls (two passes settles corners nicely)
+    const verts = hexVertices(hex.angle, R);
+    for (let pass = 0; pass < 2; pass++) {
+      for (let i = 0; i < 6; i++) {
+        resolveEdge(verts[i], verts[(i + 1) % 6]);
+      }
+    }
+
+    // failsafe: if something goes wrong, reset
+    const dx = ball.x - cx, dy = ball.y - cy;
+    if (dx * dx + dy * dy > R * R * 2.5) resetBall();
+  }
+
+  // ---------------- rendering ----------------
+  function draw() {
+    // background
+    ctx.fillStyle = '#070a0f';
+    ctx.fillRect(0, 0, W, H);
+
+    const bgGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.7);
+    bgGrad.addColorStop(0, 'rgba(40, 95, 155, 0.22)');
+    bgGrad.addColorStop(1, 'rgba(7, 10, 15, 0)');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const verts = hexVertices(hex.angle, R);
+
+    // hexagon interior
+    ctx.beginPath();
+    ctx.moveTo(verts[0].x, verts[0].y);
+    for (let i = 1; i < 6; i++) ctx.lineTo(verts[i].x, verts[i].y);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(70, 140, 220, 0.07)';
+    ctx.fill();
+
+    // glowing outline
+    ctx.save();
+    ctx.shadowColor = 'rgba(90, 200, 255, 0.9)';
+    ctx.shadowBlur = 22;
+    ctx.strokeStyle = 'rgba(120, 220, 255, 0.9)';
+    ctx.lineWidth = 3.5;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+    ctx.restore();
+
+    // corner rivets
+    for (const v of verts) {
+      ctx.beginPath();
+      ctx.arc(v.x, v.y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(170, 240, 255, 0.95)';
+      ctx.fill();
+    }
+
+    // motion trail
+    for (let i = 0; i < trail.length; i++) {
+      const t = (i + 1) / trail.length;   // older -> 0, newer -> 1
+      const p = trail[i];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, ball.r * (0.2 + 0.75 * t), 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 150, 70, ${0.16 * t})`;
+      ctx.fill();
+    }
+
+    // the ball
+    const ballGrad = ctx.createRadialGradient(
+      ball.x - ball.r * 0.35, ball.y - ball.r * 0.40, ball.r * 0.15,
+      ball.x, ball.y, ball.r
+    );
+    ballGrad.addColorStop(0.00, '#fff2cf');
+    ballGrad.addColorStop(0.45, '#ffb14a');
+    ballGrad.addColorStop(1.00, '#e04f16');
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(255, 150, 60, 0.9)';
+    ctx.shadowBlur = 26;
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fillStyle = ballGrad;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // ---------------- main loop ----------------
+  const PHYS_STEP = 1 / 240;   // small fixed step for stability
+  let accumulator = 0;
+  let lastTime = performance.now();
+
+  function frame(now) {
+    let dt = (now - lastTime) / 1000;
+    lastTime = now;
+    if (dt > 0.1) dt = 0.1;          // tab-switch guard
+    accumulator += dt;
+
+    let guard = 0;
+    while (accumulator >= PHYS_STEP && guard++ < 80) {
+      step(PHYS_STEP);
+      accumulator -= PHYS_STEP;
+    }
+    if (guard >= 80) accumulator = 0;
+
+    // record trail once per rendered frame
+    trail.push({ x: ball.x, y: ball.y });
+    if (trail.length > TRAIL_MAX) trail.shift();
+
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  // ---------------- go ----------------
+  window.addEventListener('resize', resize);
+  resize();
+  resetBall();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

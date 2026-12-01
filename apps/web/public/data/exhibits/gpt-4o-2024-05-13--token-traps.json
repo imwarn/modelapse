@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/30/20/302081416a6ae647d92903982f15ea45b23dc126396f5df0686a6648a1df22e0",
     "requestedModel": "gpt-4o-2024-05-13",
     "returnedModel": "gpt-4o-2024-05-13",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-cli-direct",
     "sourceUrl": null,
     "weightsRevision": null,

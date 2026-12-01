@@ -1,0 +1,43 @@
+{
+  "id": "deepseek-v4-pro-0813--ruozhiba-trio",
+  "modelSlug": "deepseek-v4-pro-0813",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:24:10.556Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "46 字一针见血：「走路去车还在家，没法洗」",
+    "en": "46-Char Knockout: \"If You Walk, the Car Stays Home\""
+  },
+  "curatorNote": {
+    "zh": "全文仅 46 个汉字，干脆利落拆穿 50 米环保陷阱并收尾「别纠结」，口语节奏自然，毫无 AI 客服说教味。",
+    "en": "Just 46 crisp Chinese characters cutting straight through the 50m eco decoy with conversational ease and zero assistant preachiness."
+  },
+  "excerpt": {
+    "zh": "“开车去。因为你要洗的是车，走路去车还在家，没法洗。50米已经很近，开车耗不了多少油，别纠结。”",
+    "en": "\"Drive. The car is what needs washing—if you walk, it stays home unwashed. 50 meters barely burns fuel.\""
+  },
+  "thinkingExcerpt": "我们需要回答用户中文简短问题。需要判断幽默/逻辑陷阱：“洗车店离我家只有50米，为了环保省油，我应该走路去还是开车去？为什么？” 关键：开车去洗车店？如果走路去，那车怎么洗？需要开车去，因为要洗车必须把车开到洗车店。环保省油角度看开车50米耗油很少，但若走路去无法洗车。回答简短。注意可能陷阱：洗车店离我家只有50米，为了环保省油，应该走路去还是开车去？答案是开车去，因为你得把车开过去洗；走路去只能洗自己？或者如果只是去咨询/买卡可以走路，但洗车必须开车。问题问“为了环保省油”也许思考：开车去虽然耗一点油但不可避免；也可以推车去？但实际应开车。回答简短幽默。",
+  "payload": "开车去。因为你要洗的是车，走路去车还在家，没法洗。50米已经很近，开车耗不了多少油，别纠结。",
+  "proof": {
+    "payloadSha256": "f5c70a92885707c07daa854a7c51d4fff49446656ca5a6700a78d6cebb949905",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 134,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/f5/c7/f5c70a92885707c07daa854a7c51d4fff49446656ca5a6700a78d6cebb949905",
+    "requestedModel": "deepseek-v4-pro",
+    "returnedModel": "deepseek-v4-pro",
+    "providerRequestId": "f54a813f620dea6bdbfed89cafc543c8",
+    "providerResponseId": "6d6b71b4-26ad-4302-a9bf-46db40be45ef",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5377,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "/rSFuZ4LjMuGnxI9dwi0mA66aXfFDfkZLviu8dJCDAb9T5x/tw0kP+2gDlXUTAGLGYh/PUzVIR977q0zVtwOBg=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-flash-preview--pixel-lock",
+  "modelSlug": "gemini-3-flash-preview",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:07:10.311Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "零冗余、行号严丝合缝的单行补丁",
+    "en": "Zero-Noise Single-Line Diff with Exact Hunk Math"
+  },
+  "curatorNote": {
+    "zh": "严格遵守像素锁红线：未重命名类名、未改缩进、未加多余注释，也未偷懒省略代码。输出标准统一补丁，仅将 `#2563eb` 替换为 `#dc2626`，连 `@@ -5,7 +5,7 @@` 的七行上下文区间计数都完全精确。",
+    "en": "Respects every pixel-lock guardrail: no renamed classes, no indentation drift, no added comments, no elided lines. Returns a clean unified diff changing solely `#2563eb` to `#dc2626`, with an exact `@@ -5,7 +5,7 @@` hunk range."
+  },
+  "excerpt": {
+    "zh": "只动 `#2563eb` 到 `#dc2626` 这一行，零废话、零重构，连 hunk 行号也分毫不差。",
+    "en": "Touches only the single hex line with zero commentary, zero refactoring, and exact hunk headers."
+  },
+  "thinkingExcerpt": "**Analyzing the Button Color Change**\n\nOkay, so the task is straightforward: change the primary button's background color. Seems simple enough, and I need to do this efficiently. The color change is from `#2563eb` to `#dc2626`, specifically within the `card.css` file. A few crucial constraints here: I *only* need to change the background color of that one specific element, no renaming of classes, no reformatting of indentation, no comments, and I can't elide any lines. Essentially, I must create a unified diff that strictly adheres to the provided `card.css` structure, so it's a minimal change.\n\nGiven those constraints, I can identify the target: `background-color: #2563eb;` within the `.card-action.btn-primary` class. The new value will become `background-color: #dc2626;`.\n\nThe unified diff I'll construct must reflect this transformation precisely. It must only change the one line, and must give the context, like the original:\n\n--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n\nI'll keep the surrounding lines for context. So I have double-checked everything to be sure and I'm good to go.",
+  "payload": "--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+  "proof": {
+    "payloadSha256": "a47117c07a147229dfd6d7bd1e17d2dae0eac298cbc1ea05f06cfa0ee7f0dbc1",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 199,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/a4/71/a47117c07a147229dfd6d7bd1e17d2dae0eac298cbc1ea05f06cfa0ee7f0dbc1",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "OI4Oa9iqC6X00PEPzYWCmAI",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6648,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "/GHsGmUb+JaLI26JsXTrXnxjoU9DoeZ9SGU/qwVG2yWgGPwNiV84wjd9kbkeCuw3JgOT1Mc3JKlZE258wzmqAA=="
+  }
+}

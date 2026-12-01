@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/bd/34/bd3416f59424d0f9103c456533c8840ac674aa8a29bc04f458f16348932c2723",
     "requestedModel": "meta-llama-3-8b-instruct",
     "returnedModel": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
     "weightsRevision": "meta-llama/Meta-Llama-3-8B-Instruct@bf16",

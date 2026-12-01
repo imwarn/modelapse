@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/a8/89/a889a3f7c3e985539ff05528fd2fc526f4992f0a3275eec28a61dc6ab70e107b",
     "requestedModel": "text-davinci-003",
     "returnedModel": "text-davinci-003",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-archival-desk",
     "sourceUrl": null,
     "weightsRevision": null,

@@ -29,6 +29,7 @@ export interface OpenAiCompatibleAdapterOptions {
   readonly extraHeaders?: Readonly<Record<string, string>>;
   readonly chatCompletionsPath?: string;
   readonly apiVersion?: string;
+  readonly geminiIncludeThoughts?: boolean;
 }
 
 export interface OpenAiCompatibleAdapter extends ProviderAdapter {
@@ -77,6 +78,7 @@ export const OPENAI_COMPATIBLE_PRESETS = {
     baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
     executionPath: "first_party_direct",
     credentialName: "GEMINI_API_KEY",
+    geminiIncludeThoughts: true,
   },
   ollama: {
     slug: "ollama",
@@ -157,6 +159,17 @@ function extractReasoningText(message: Record<string, unknown>): string | undefi
   if (typeof message.reasoning === "string" && message.reasoning.trim()) {
     return message.reasoning;
   }
+  const extraContent =
+    message.extra_content && typeof message.extra_content === "object"
+      ? (message.extra_content as Record<string, unknown>)
+      : undefined;
+  const googleExtra =
+    extraContent?.google && typeof extraContent.google === "object"
+      ? (extraContent.google as Record<string, unknown>)
+      : undefined;
+  if (typeof googleExtra?.thought === "string" && googleExtra.thought.trim()) {
+    return googleExtra.thought;
+  }
   return undefined;
 }
 
@@ -230,7 +243,30 @@ export function createOpenAiCompatibleAdapter(
       if (request.config?.topP !== undefined) {
         body.top_p = request.config.topP;
       }
-      if (request.config?.reasoningEffort !== undefined) {
+
+      const useGeminiThinkingConfig =
+        options.slug === "gemini" && options.geminiIncludeThoughts !== false;
+      if (useGeminiThinkingConfig) {
+        // Gemini OpenAI-compat rejects sending both reasoning_effort and extra_body.google.thinking_config;
+        // Gemma 4 accepts include_thoughts=true but rejects thinking_level.
+        const thinkingConfig: Record<string, unknown> = {
+          include_thoughts: true,
+        };
+        const supportsThinkingLevel = !request.model
+          .toLowerCase()
+          .startsWith("gemma-");
+        if (
+          supportsThinkingLevel &&
+          request.config?.reasoningEffort !== undefined
+        ) {
+          thinkingConfig.thinking_level = request.config.reasoningEffort;
+        }
+        body.extra_body = {
+          google: {
+            thinking_config: thinkingConfig,
+          },
+        };
+      } else if (request.config?.reasoningEffort !== undefined) {
         body.reasoning_effort = request.config.reasoningEffort;
       }
 
@@ -256,6 +292,9 @@ export function createOpenAiCompatibleAdapter(
           responseHeaderAllowlist: [
             "content-type",
             "x-request-id",
+            "x-ds-trace-id",
+            "eo-log-uuid",
+            "server-timing",
             "openai-processing-ms",
             "openai-version",
             "x-openrouter-provider",
@@ -305,13 +344,16 @@ export function createOpenAiCompatibleAdapter(
           ? body.provider
           : capture.responseHeaders["x-openrouter-provider"];
 
+      const providerRequestId =
+        capture.responseHeaders["x-request-id"] ??
+        capture.responseHeaders["x-ds-trace-id"] ??
+        capture.responseHeaders["eo-log-uuid"];
+
       return {
         requestedModel: request.model,
         ...(typeof body.model === "string" ? { returnedModel: body.model } : {}),
         ...(typeof body.id === "string" ? { providerResponseId: body.id } : {}),
-        ...(capture.responseHeaders["x-request-id"]
-          ? { providerRequestId: capture.responseHeaders["x-request-id"] }
-          : {}),
+        ...(providerRequestId ? { providerRequestId } : {}),
         ...(routedProvider ? { routedProviderName: routedProvider } : {}),
         content: [{ type: "text", text }],
         ...(usage

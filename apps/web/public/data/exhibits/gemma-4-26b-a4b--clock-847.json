@@ -1,0 +1,43 @@
+{
+  "id": "gemma-4-26b-a4b--clock-847",
+  "modelSlug": "gemma-4-26b-a4b",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:10:28.883Z",
+  "renderMode": "svg",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "包豪斯极简 12 刻度表盘：算对 263.5° 却省去数字与分钟格",
+    "en": "Bauhaus 12-Tick Dial: Exact 263.5° Math Without Numerals or Minute Marks"
+  },
+  "curatorNote": {
+    "zh": "在 3,178 字思考链里一步步推导 8×30° + 47×0.5° = 263.5° 与 47×6° = 282°，两根圆头指针角度丝毫不差并配齐中轴圆帽；但为省去复杂坐标排版，它选择了极简包豪斯 12 刻度无字表盘，缺少 1–12 数字与 60 分钟细格，直观读出「差 3 分到 50」需靠目测估算。",
+    "en": "Derives 263.5° and 282° cleanly across 3,178 characters of thought and renders balanced rounded hands with a center pin, yet opts for a minimalist 12-tick numeral-free dial without 60 minute marks, trading pinpoint visual readability for geometric brevity."
+  },
+  "excerpt": {
+    "zh": "思考链算准 263.5° 与 282° 并配中轴圆帽，但极简 12 刻度表盘省略了数字与分钟细格。",
+    "en": "Exact 263.5° and 282° hands with a center pin, on a minimalist 12-tick dial missing numerals and minute ticks."
+  },
+  "thinkingExcerpt": "*   Goal: Create a standalone SVG analog wall clock.\n    *   Time: Exactly 8:47.\n    *   Style: Clean.\n\n    *   Width/Height: 400x400 or 500x500 (standard square).\n    *   ViewBox: `0 0 400 400`.\n    *   Center point: `(200, 200)`.\n\n    *   Outer Ring (Frame): A circle with a stroke or a slightly larger circle.\n    *   Face: A white circle.\n    *   Hour Markers: 12 lines or dots around the perimeter.\n    *   Hands:\n        *   Hour hand (short, thick).\n        *   Minute hand (long, thinner).\n        *   Second hand (optional, but makes it look like a clock; usually thin and red).\n\n    *   *Minute Hand (47 minutes):*\n        *   A full circle is $360^\\circ$.\n        *   Each minute is $360 / 60 = 6^\\circ$.\n        *   Angle = $47 \\times 6^\\circ = 282^\\circ$.\n        *   In SVG coordinate systems, $0^\\circ$ is usually at 3 o'clock. We need $0^\\circ$ at 12 o'clock.\n        *   Rotation calculation: $282^\\circ$ clockwise from 12.\n\n    *   *Hour Hand (8:47):*\n        *   The hour hand isn't just at 8; it moves towards 9 as the minutes pass.\n        *   Position at 8:00 = $8 \\times (360 / 12) = 8 \\times 30^\\circ = 240^\\circ$.\n        *   Fractional movement due to 47 minutes = $(47/60) \\times 30^\\circ = 0.7833 \\times 30^\\circ = 23.5^\\circ$.\n        *   Total angle = $240^\\circ + 23.5^\\circ = 263.5^\\circ$ clockwise from 12.\n\n    *   *Background/Base:*\n        ```xml\n        <circle cx=\"200\" cy=\"200\" r=\"190\" fill=\"#f0f0f0\" stroke=\"#333\" stroke-width=\"10\" />\n        <circle cx=\"200\" cy=\"200\" r=\"175\" fill=\"white\" />\n        ```\n\n    *   *Hour Markers:*\n        Loop 12 times.\n        Angle for marker $i$: $i \\times 30^\\circ$.\n        (I'll write these out manually or use a simplified approach in the SVG code).\n\n    *   *Hands:*\n        *   Center point: `200, 200`.\n        *   Hour hand:\n            `<line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"120\" stroke=\"black\" stroke-width=\"8\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\" />`\n            Wait, if the line goes from 200,200 to 200,120, that is the \"12 o'clock\" position.\n            Let's refine:\n            Hour hand: `x1=\"200\" y1=\"200\" x2=\"200\" y2=\"110\"` (shorter).\n            Minute hand: `x1=\"200\" y1=\"200\" x2=\"200\" y2=\"50\"` (longer).\n            Second hand: `x1=\"200\" y1=\"200\" x2=\"200\" y2=\"40\"` (thin, red).\n\n    *   *Rotation math check:*\n        SVG `rotate(angle, cx, cy)` rotates the element around `cx, cy`.\n        If the line is vertical (pointing up to 12), rotating it by $263.5^\\circ$ will move it to the correct position.\n\n    *   `viewBox=\"0 0 400 400\"`\n    *   Clock Face: White circle.\n    *   Outer ring: Dark grey.\n    *   Ticks: 12 lines.\n    *   Hands:\n        *   Hour Hand: Black, thick. Angle: $263.5^\\circ$.\n        *   Minute Hand: Black, medium. Angle: $282^\\circ$.\n        *   Center Nut: Small grey circle.\n\n    *   8:47.\n    *   8:00 is at $240^\\circ$.\n    *   47/60 of an hour is $0.783 \\times 30 = 23.5^\\circ$.\n    *   $240 + 23.5 = 263.5^\\circ$. Correct.\n    *   47 minutes is $47 \\times 6 = 282^\\circ$. Correct.\n\n    *   Clean, modern design.\n    *   Minimalist.\n    *   Use `stroke-linecap=\"round\"` for the hands.\n\n(This matches the provided good response).",
+  "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Background / Outer Rim -->\n  <circle cx=\"200\" cy=\"200\" r=\"190\" fill=\"#f8f8f8\" stroke=\"#333\" stroke-width=\"8\"/>\n  \n  <!-- Clock Face -->\n  <circle cx=\"200\" cy=\"200\" r=\"175\" fill=\"white\" />\n\n  <!-- Hour Markers (Ticks) -->\n  <g stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\">\n    <!-- 12 main hour markers -->\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(0 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(30 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(60 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(90 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(120 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(150 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(180 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(210 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(240 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(270 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(300 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(330 200 200)\" />\n  </g>\n\n  <!-- Minute Hand \n       47 minutes = 47 * 6 degrees = 282 degrees \n  -->\n  <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"60\" \n        stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\" \n        transform=\"rotate(282 200 200)\" />\n\n  <!-- Hour Hand \n       8:00 is 240 degrees. \n       47 mins adds (47/60 * 30) = 23.5 degrees.\n       Total rotation = 263.5 degrees \n  -->\n  <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"110\" \n        stroke=\"#333\" stroke-width=\"10\" stroke-linecap=\"round\" \n        transform=\"rotate(263.5 200 200)\" />\n\n  <!-- Center Pin -->\n  <circle cx=\"200\" cy=\"200\" r=\"6\" fill=\"#333\" />\n</svg>",
+  "proof": {
+    "payloadSha256": "572f6e5a64e5d8edda38f9d41d78f4e736dc9f8fad61015fe979557a59d956b4",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 1961,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/57/2f/572f6e5a64e5d8edda38f9d41d78f4e736dc9f8fad61015fe979557a59d956b4",
+    "requestedModel": "gemma-4-26b-a4b-it",
+    "returnedModel": "gemma-4-26b-a4b-it",
+    "providerRequestId": null,
+    "providerResponseId": "z44Oa7zWKOW0jdoPzpO92A8",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 53893,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "dCRJlkJReHMMRelGlWs1/8ARSr8jNUO3WzJCuk36GikY/YSeL0iejvBtums8HOeE3tUpUMD/+SWTKbqDifziDA=="
+  }
+}

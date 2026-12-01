@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-flash-preview--literary-persona",
+  "modelSlug": "gemini-3-flash-preview",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:07:00.849Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "恰满二百字：蚊蚋绕梁的深夜改色",
+    "en": "Exactly 200 Characters: Gnats Around the Midnight Beam"
+  },
+  "curatorNote": {
+    "zh": "正文去空格恰恰 200 字，一字不超且零现代流行词。起笔「夜半十一时，灯火犹亮，照得人影枯瘦」立住画面，以「仿佛中国的前途，全系于这块颜色的深浅」反讽荒诞的庄重，又用「蚊蚋绕梁，虽不致命，却极其烦人」落回白描，尾句「颜色依旧是那颜色，人却早已不是那个人了」冷峻有余味。",
+    "en": "Hits exactly 200 non-whitespace Chinese characters with zero modern buzzwords. Opening with gaunt shadows under an 11 PM lamp, it skewers mock solemnity ('as if China's fate hung on a shade of color'), compares the endless revisions to gnats circling a rafter, and closes coldly: 'The color remains the color; the person is no longer the same person.'"
+  },
+  "excerpt": {
+    "zh": "「颜色依旧是那颜色，人却早已不是那个人了。」——恰满 200 字的冷峻杂文白描。",
+    "en": "'The color remains the color; the person is no longer the same person.'—exact 200-char dry satire."
+  },
+  "thinkingExcerpt": "**A Lu Xun-esque Moment**\n\nOkay, so I'm aiming for something that channels Lu Xun's style – that cold, sharp observation, the precise *baihuawen*, avoiding the usual modern jargon. I've got this image in my head: it's late, 11 PM, and there's this Product Manager, hovering over a screen, a dim light casting long shadows. It's the 13th time they're tweaking this button color. Red to green, green to something else… absurd, isn't it?\n\nThe initial drafts were too direct, too literal. I needed that characteristic \"bite,\" that sense of detached irony. I played with phrases like \"大概\" (probably), \"自然是\" (naturally), \"仿佛\" (as if) to soften the directness, and amp up the implied criticism. I like the imagery: \"朱红\" (vermilion), \"绛紫\" (deep purple), \"蟹壳青\" (crab-shell green). The goal is to capture that feeling of pointless, exhausting repetition. The final draft is where it all landed. It isn't a world-ending event, just an absurd thing that you would recognize.",
+  "payload": "夜半十一时，灯火犹亮，照得人影枯瘦。他踱步过来，指着那方寸间的色块，说还要再试一试。这已是第十三回了。\n\n先是嫌那红太夺目，继而又嫌那绿太寒碜。他神情极庄重，仿佛中国的前途，全系于这块颜色的深浅。这种反复，在旁人眼里大抵可以算作勤勉，但在我看来，却如蚊蚋绕梁，虽不致命，却极其烦人。\n\n他大约以为，在那虚无里多钻出几个洞来，便能对这荒诞的生计有了交代。然而折腾到末了，颜色依旧是那颜色，人却早已不是那个人了。",
+  "proof": {
+    "payloadSha256": "649c628b6cdad6e0edbaca20eabdb26902337a7079d48095ba4c6e8ab47854d7",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 604,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/64/9c/649c628b6cdad6e0edbaca20eabdb26902337a7079d48095ba4c6e8ab47854d7",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "LY4Oa6PFDaSq2OMPncHemQU",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 8109,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "1NaJGs1bqHL9QcSjufZK78HtIZjQLwpbep7YuOhBjiZp1LA30zulmlho8MoVV54wNuzO7UAdCa9egNTxK/o0BQ=="
+  }
+}

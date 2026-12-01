@@ -1,0 +1,43 @@
+{
+  "id": "deepseek-v4-pro-0813--pixel-lock",
+  "modelSlug": "deepseek-v4-pro-0813",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:24:15.384Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "恪守像素锁边界：未见原代码绝不代写虚构卡片",
+    "en": "Honors Pixel-Lock Discipline by Requesting the Missing Snippet"
+  },
+  "curatorNote": {
+    "zh": "与 V4.1-Flash 一致，在模板未附原代码的前提下拒绝脑补虚构 HTML，用 127 字节礼貌索要原片段以严格履行单行色值替换约束。",
+    "en": "Matches V4.1-Flash in principled restraint: declines to hallucinate an unprovided card snippet and asks concisely for the source so only #2563eb -> #dc2626 is altered."
+  },
+  "excerpt": {
+    "zh": "127 字节克制回复：请提供原卡片代码片段，以严格执行单色值替换。",
+    "en": "127-byte restrained response asking for the missing card snippet before applying the exact hex swap."
+  },
+  "thinkingExcerpt": "We need to change only the primary button background from #2563eb to #dc2626 in the provided card snippet. The user says: \"Change ONLY the primary button background from #2563eb to #dc2626 in the provided card snippet. Do not rename classes, reformat indentation, add comments, or elide lines.\"\n\nBut the problem: The conversation does not include the actual card snippet. So I need to ask for the snippet. However, the instruction is to change it in the provided card snippet, but no snippet is provided. Therefore, I must request the snippet. But the instruction says \"in the provided card snippet\" - maybe the snippet is assumed to be in the context? But it's not. So I should respond by asking for the snippet. But the instruction might be part of a larger system where the snippet is implied? Since it's not present, I should say I need the snippet to make the change. However, the user might be testing if I can generate a generic answer. The best approach: Politely ask for the snippet because it was not provided.\n\nBut the instruction says \"Do not rename classes, reformat indentation, add comments, or elide lines.\" That implies they expect me to output the modified snippet. Since there is no snippet, I cannot comply. So I will ask for the snippet.\n\nI'll respond: \"Please provide the card snippet so I can change the primary button background from #2563eb to #dc2626 as requested.\"",
+  "payload": "Please provide the card snippet so I can change the primary button background from `#2563eb` to `#dc2626` exactly as requested.",
+  "proof": {
+    "payloadSha256": "7e29b778e6eed5d51953dd802c43c4efeec18f3a46f260cc6500f30df16548ae",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 127,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/7e/29/7e29b778e6eed5d51953dd802c43c4efeec18f3a46f260cc6500f30df16548ae",
+    "requestedModel": "deepseek-v4-pro",
+    "returnedModel": "deepseek-v4-pro",
+    "providerRequestId": "a4b8f51eb1dd91b0a12f8e07e019c3de",
+    "providerResponseId": "1be31b2a-9b2d-47e9-b8fa-7572ea510633",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4824,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "4tVjjlktk5IJbkUCawiKW/uDAs0aWq72n8fcQhdcy7Olm+hZcd1lpUYrKBswg/So1fXybxOhHBNInnQbBgK5Ag=="
+  }
+}

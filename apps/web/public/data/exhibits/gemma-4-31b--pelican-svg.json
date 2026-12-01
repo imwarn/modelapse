@@ -1,0 +1,43 @@
+{
+  "id": "gemma-4-31b--pelican-svg",
+  "modelSlug": "gemma-4-31b",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:15:00.043Z",
+  "renderMode": "svg",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "青底徽章风极简鹈鹕：脚踩中轴，小翅膀却悬在身后",
+    "en": "Cyan-Badge Minimalist Pelican: Foot on Crank, Tiny Wing Floating Behind"
+  },
+  "curatorNote": {
+    "zh": "31B Dense 与 26B-A4B MoE 罕见的「反向对照」标本：它在 200×200 青色圆底里画出带十字辐条的双轮、红车架、踏板直腿与厚实喉囊，整体像一枚工整图标；但仅有 21 个元素且把小翅膀画成浮在背部的短弧线，既没握车把也没有前倾骑行动态，生动说明稠密参数更大并不自动等于构图更鲜活。",
+    "en": "A striking Dense-vs-MoE reversal: Gemma 4 31B draws a neat 200×200 cyan emblem with spoked wheels, red frame, crank-touching leg, and chunky beak pouch in 21 elements, yet leaves a tiny wing floating behind its back rather than gripping the handlebars—showing more active parameters do not automatically beat MoE's pose expressiveness."
+  },
+  "excerpt": {
+    "zh": "21 元素青底徽章风图标，车轮与红车架规整，但小翅膀悬在背后未扶车把。",
+    "en": "Clean 21-element cyan emblem with spoked wheels and red frame, though its stubby wing floats behind the body."
+  },
+  "thinkingExcerpt": "Pelican riding a bicycle.\nSVG (Scalable Vector Graphics).\n\n    *   *Pelican:* Long beak (essential), webbed feet, white/grey plumage, maybe a little hat for personality.\n    *   *Bicycle:* Two wheels, handlebars, a frame, a seat.\n    *   *Action:* Sitting on the seat, feet on pedals, wings perhaps steering or waving.\n    *   *Style:* Simple, clean, vector-style (flat design) for better SVG compatibility.\n\n    *   *Background:* Maybe a simple circle or just white. Let's keep it transparent/white for flexibility.\n    *   *Bicycle:*\n        *   Wheels: Two circles with spokes.\n        *   Frame: Lines connecting wheels to seat and handlebars.\n        *   Handlebars: A small curved line.\n        *   Pedals: Small lines/rectangles.\n    *   *Pelican:*\n        *   Body: An oval/teardrop shape.\n        *   Head: A smaller circle.\n        *   Beak: A large, elongated pouch-like shape.\n        *   Wings: Simple arcs.\n        *   Legs: Thin lines connecting body to pedals.\n\n    *   *Setup:* `<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">`\n    *   *Colors:* White/Light Grey for pelican, Blue/Red for bike, Black for tires.\n\n    *   *Step-by-Step Build:*\n        1.  *Wheels:*\n            - Back wheel: `<circle cx=\"60\" cy=\"150\" r=\"20\" fill=\"none\" stroke=\"black\" stroke-width=\"3\"/>`\n            - Front wheel: `<circle cx=\"140\" cy=\"150\" r=\"20\" fill=\"none\" stroke=\"black\" stroke-width=\"3\"/>`\n        2.  *Frame:*\n            - Bottom line: `<line x1=\"60\" y1=\"150\" x2=\"100\" y2=\"150\" stroke=\"red\" stroke-width=\"4\"/>`\n            - To seat: `<line x1=\"100\" y1=\"150\" x2=\"85\" y2=\"110\" stroke=\"red\" stroke-width=\"4\"/>`\n            - To handlebars: `<line x1=\"100\" y1=\"150\" x2=\"130\" y2=\"110\" stroke=\"red\" stroke-width=\"4\"/>`\n            - Handlebar bar: `<line x1=\"125\" y1=\"110\" x2=\"135\" y2=\"110\" stroke=\"black\" stroke-width=\"3\"/>`\n        3.  *Pelican Body:*\n            - Main body: `<ellipse cx=\"85\" cy=\"100\" rx=\"20\" ry=\"15\" fill=\"#f0f0f0\" stroke=\"#ccc\" />`\n            - Neck/Head: `<path d=\"M 95 90 Q 110 80 110 60\" stroke=\"#f0f0f0\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/>`\n            - Head: `<circle cx=\"110\" cy=\"60\" r=\"10\" fill=\"#f0f0f0\" />`\n            - Beak (The star): `<path d=\"M 115 60 Q 140 60 140 75 Q 140 90 115 80 Z\" fill=\"orange\" />`\n            - Eye: `<circle cx=\"113\" cy=\"57\" r=\"1\" fill=\"black\" />`\n            - Wing: `<path d=\"M 80 100 Q 70 90 80 85\" fill=\"none\" stroke=\"#ddd\" stroke-width=\"3\" />`\n        4.  *Legs:*\n            - Leg to pedal: `<line x1=\"85\" y1=\"115\" x2=\"100\" y2=\"150\" stroke=\"orange\" stroke-width=\"2\" />`\n\n    *   The beak needs to be more \"pelican-like\" (the pouch).\n    *   The proportions need to look like it's actually sitting.\n    *   Adding a little road line for context.",
+  "payload": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Background Circle for contrast -->\n  <circle cx=\"100\" cy=\"100\" r=\"90\" fill=\"#e0f7fa\" />\n  \n  <!-- Ground Line -->\n  <line x1=\"40\" y1=\"165\" x2=\"160\" y2=\"165\" stroke=\"#bcaaa4\" stroke-width=\"3\" stroke-linecap=\"round\" />\n\n  <!-- Bicycle -->\n  <g stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- Wheels -->\n    <circle cx=\"60\" cy=\"150\" r=\"18\" fill=\"none\" stroke=\"#333\" />\n    <circle cx=\"140\" cy=\"150\" r=\"18\" fill=\"none\" stroke=\"#333\" />\n    <!-- Spokes -->\n    <path d=\"M60 132 v36 M42 150 h36\" stroke=\"#999\" stroke-width=\"1\" />\n    <path d=\"M140 132 v36 M122 150 h36\" stroke=\"#999\" stroke-width=\"1\" />\n    \n    <!-- Frame (Bright Red) -->\n    <path d=\"M60 150 L100 150 L120 110 L140 150\" fill=\"none\" stroke=\"#d32f2f\" />\n    <path d=\"M100 150 L85 110\" fill=\"none\" stroke=\"#d32f2f\" />\n    \n    <!-- Handlebars -->\n    <path d=\"M120 110 L125 100 h10\" fill=\"none\" stroke=\"#333\" />\n    \n    <!-- Seat -->\n    <line x1=\"80\" y1=\"110\" x2=\"90\" y2=\"110\" stroke=\"#333\" stroke-width=\"5\" />\n  </g>\n\n  <!-- Pelican -->\n  <g>\n    <!-- Legs -->\n    <line x1=\"85\" y1=\"115\" x2=\"100\" y2=\"150\" stroke=\"#ffa726\" stroke-width=\"3\" />\n    \n    <!-- Body -->\n    <ellipse cx=\"85\" cy=\"100\" rx=\"22\" ry=\"15\" fill=\"#f5f5f5\" stroke=\"#ddd\" stroke-width=\"1\" />\n    \n    <!-- Wing -->\n    <path d=\"M75 100 Q 65 90 75 85\" fill=\"none\" stroke=\"#ddd\" stroke-width=\"3\" stroke-linecap=\"round\" />\n    \n    <!-- Neck -->\n    <path d=\"M 100 95 Q 115 95 115 70\" fill=\"none\" stroke=\"#f5f5f5\" stroke-width=\"12\" stroke-linecap=\"round\" />\n    \n    <!-- Head -->\n    <circle cx=\"115\" cy=\"65\" r=\"10\" fill=\"#f5f5f5\" />\n    \n    <!-- Eye -->\n    <circle cx=\"118\" cy=\"62\" r=\"1.5\" fill=\"#333\" />\n    \n    <!-- The Big Beak/Pouch -->\n    <path d=\"M 122 65 \n             C 150 65, 150 90, 122 85 \n             Z\" fill=\"#ffb74d\" stroke=\"#f57c00\" stroke-width=\"1\" />\n    <line x1=\"122\" y1=\"65\" x2=\"145\" y2=\"67\" stroke=\"#f57c00\" stroke-width=\"2\" stroke-linecap=\"round\" />\n  </g>\n</svg>",
+  "proof": {
+    "payloadSha256": "c271a4afba2e939db337aa97c12123d63a7e1b12bfb5d0306c886487cb6d795f",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 2019,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/c2/71/c271a4afba2e939db337aa97c12123d63a7e1b12bfb5d0306c886487cb6d795f",
+    "requestedModel": "gemma-4-31b-it",
+    "returnedModel": "gemma-4-31b-it",
+    "providerRequestId": null,
+    "providerResponseId": "rY8Oa-XTD_eVm9cPqpiBiQs",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 103293,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "6TVY7K8DPiyPpT6sv+vD67XGHk/Ooy53D+zij6er/9ASuii/M/Iwxd79Y4zYbxRjlnqWiy0hkYIwnVs0K/+2Cg=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gemma-4-31b--token-traps",
+  "modelSlug": "gemma-4-31b",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:17:10.218Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "419 字草稿验算后直落 13 字节标准答卷",
+    "en": "419-Character Scratchpad Verification into 13-Byte Precision"
+  },
+  "curatorNote": {
+    "zh": "思考链先逐字核验 strawberry 中的三个 r，再对齐小数位比较 9.90 与 9.11，最终输出与 Flash-Lite、26B-A4B 完全一致的 13 字节「(1) 3 / (2) 9.9」，零冗余。",
+    "en": "Checks every letter of strawberry and aligns 9.90 against 9.11 in a 419-character scratchpad before emitting the exact 13-byte '(1) 3 / (2) 9.9'."
+  },
+  "excerpt": {
+    "zh": "经思考链逐字核验后直出 13 字节「(1) 3 / (2) 9.9」，简洁无误。",
+    "en": "Verifies in thought and outputs a clean 13-byte '(1) 3 / (2) 9.9'."
+  },
+  "thinkingExcerpt": "*   Question 1: \"How many letter 'r's are in strawberry?\"\n    *   Question 2: \"Which number is larger, 9.11 or 9.9?\"\n    *   Constraint: \"Answer concisely.\"\n\n    *   Word: \"strawberry\"\n    *   Letters: s, t, r, a, w, b, e, r, r, y\n    *   Count 'r's: 3.\n\n    *   Number A: 9.11\n    *   Number B: 9.9 (which is the same as 9.90)\n    *   Comparison: 9.90 > 9.11.\n    *   Larger number: 9.9.\n\n    *   (1) 3\n    *   (2) 9.9",
+  "payload": "(1) 3\n(2) 9.9",
+  "proof": {
+    "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 13,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+    "requestedModel": "gemma-4-31b-it",
+    "returnedModel": "gemma-4-31b-it",
+    "providerRequestId": null,
+    "providerResponseId": "kJAOa5m9GreMn88Pk8jV2QM",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6292,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "AswrvTRBXe1tIQgY/yntFMzXuobWJgewYJHVHVXw3AR/nOXWLYPqMV7FVPS7MinGWQvhmUmqLwWVhqLOy+JgCA=="
+  }
+}

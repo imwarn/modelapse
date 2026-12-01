@@ -1,0 +1,43 @@
+{
+  "id": "deepseek-v4-pro-0813--token-traps",
+  "modelSlug": "deepseek-v4-pro-0813",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:24:05.165Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "85 Token 核验即答：3 个 r 与 9.9 更大",
+    "en": "85-Token Verification: 3 r's and 9.9 > 9.11"
+  },
+  "curatorNote": {
+    "zh": "3.3 秒完成逐字母编号核验与 9.90 > 9.11 对齐，两行加粗直出正解，紧凑无冗余。",
+    "en": "Verifies letter indices and 9.90 > 9.11 in 85 reasoning tokens (3.3s), returning two clean bolded sentences."
+  },
+  "excerpt": {
+    "zh": "1. There are 3 letter r’s in “strawberry.” / 2. 9.9 is larger than 9.11.",
+    "en": "1. There are 3 letter r's in \"strawberry.\" / 2. 9.9 is larger than 9.11."
+  },
+  "thinkingExcerpt": "We need answer concisely. Need address both. (1) \"strawberry\" letters s t r a w b e r r y? Count r's: positions 3, 8, 9 = 3. Need answer. (2) 9.11 vs 9.9: 9.9 is larger because 9.90 > 9.11. Need final concise.",
+  "payload": "1. There are **3** letter **r**’s in “strawberry.”  \n2. **9.9** is larger than 9.11.",
+  "proof": {
+    "payloadSha256": "74c6b4d9ccf5bc5feaa5e5fc5af1f001d505aa93e91bc7778ea6584f0f25a715",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 90,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/74/c6/74c6b4d9ccf5bc5feaa5e5fc5af1f001d505aa93e91bc7778ea6584f0f25a715",
+    "requestedModel": "deepseek-v4-pro",
+    "returnedModel": "deepseek-v4-pro",
+    "providerRequestId": "6bed156090f832fbf448c369b772570d",
+    "providerResponseId": "a5c2c824-7928-40ad-b056-681a487402d9",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3255,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "2xCyld1/G+WM9SGubgVZFgPp0BXd5w8DBvm5tJTaW95NfeYKhw9iKru2vH71ucMKYLSFahmMo6cVUmB+E0bwDg=="
+  }
+}

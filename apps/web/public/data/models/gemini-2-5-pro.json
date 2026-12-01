@@ -7,11 +7,11 @@
       "name": "Google DeepMind"
     },
     "eraSlug": "living-sky",
-    "status": "active",
+    "status": "retired",
     "archetype": "frontier_anchor",
     "openWeights": false,
     "releasedAt": "2025-03-25",
-    "retiredAt": null,
+    "retiredAt": "2026-10-01",
     "parameterScale": "Undisclosed (Native Multimodal Thinking)",
     "contextWindow": "1M",
     "curatorEpitaph": {
@@ -20,10 +20,13 @@
     },
     "selfEpitaph": null,
     "biography": {
-      "zh": "作为博物馆当下夜空的坐标之一，Gemini 2.5 Pro 把百万级上下文、原生多模态理解与深度思考链融进了同一套权重。在我们的经典考题走廊里，它既能用纯 SVG 画出比例舒展、羽毛与车轮严丝合缝的骑车鹈鹕，也能在单文件 HTML 里搭起带晚霞山脉、动态弯道与氮气条的街机公路。趁它仍在高空稳定作答，我们按下封存键，为下一个四年留下一道清晰刻痕。",
-      "en": "Serving as a contemporary anchor under the museum's living sky, Gemini 2.5 Pro unites a million-token window, native multimodality, and built-in thinking inside one flagship. Across our gallery prompts, it draws crisp, balanced pelicans in pure SVG and builds sunset-lit arcade highways with dynamic road curves in a single HTML file. We seal its output now—while it still answers—to mark the waterline for the next four years."
+      "zh": "作为 2025 年多模态推理浪潮的标志性旗舰，Gemini 2.5 Pro 把百万级上下文、原生多模态理解与深度思考链融进了同一套权重。在我们的经典考题走廊里，它既能用纯 SVG 画出比例舒展、羽毛与车轮严丝合缝的骑车鹈鹕，也能在单文件 HTML 里搭起带晚霞山脉、动态弯道与氮气条的街机公路。2026 年秋，Google AI Studio 已对新调用正式关闭 gemini-2.5-pro 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列；所幸本馆早已在端口熄灯前抢先封存了它的核心切片。",
+      "en": "A defining flagship of the 2025 multimodal reasoning wave, Gemini 2.5 Pro united a million-token window, native multimodality, and built-in thinking inside one checkpoint. Across our gallery prompts, it drew crisp, balanced pelicans in pure SVG and built sunset-lit arcade highways with dynamic road curves in a single HTML file. By autumn 2026, Google AI Studio closed gemini-2.5-pro to new callers with HTTP 404 notices pointing toward Gemini 3.1 Pro and the Gemini 4 series—making our earlier captures permanent archival records."
     },
-    "sunsetCause": null,
+    "sunsetCause": {
+      "zh": "2026 年 10 月起 Google AI Studio 已对新调用关停 gemini-2.5-pro 端点（实测返回 HTTP 404 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列），本馆已将停服前采集的 5 件核心展品永久封存。",
+      "en": "Closed to new API callers on Google AI Studio from October 2026 (live probes return HTTP 404 directing migration to Gemini 3.1 Pro and the Gemini 4 series); five core exhibits captured prior to shutdown are permanently sealed."
+    },
     "lineage": [
       {
         "targetSlug": "deepseek-r1-zero",
@@ -42,7 +45,11 @@
         }
       }
     ],
-    "featuredExhibitId": "gemini-2-5-pro--pelican-svg"
+    "featuredExhibitId": "gemini-2-5-pro--pelican-svg",
+    "checkpointId": "models/gemini-2.5-pro",
+    "apiAliases": [
+      "gemini-2.5-pro"
+    ]
   },
   "era": {
     "slug": "living-sky",
@@ -102,6 +109,8 @@
         "vaultObjectKey": "sha256/b5/df/b5df263de9771059300868728bba286b277595fc6a7fea98fd294df4aa4a7ed1",
         "requestedModel": "gemini-2.5-pro",
         "returnedModel": "gemini-2.5-pro-preview-06-05",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -143,6 +152,8 @@
         "vaultObjectKey": "sha256/a5/02/a50248e3d487a406c7def4428a53db1a1cfe1b385f9529ebec4d0e04b17112d7",
         "requestedModel": "gemini-2.5-pro",
         "returnedModel": "gemini-2.5-pro-preview-06-05",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -184,6 +195,8 @@
         "vaultObjectKey": "sha256/e4/f2/e4f2f399d92c6bdd8f1b14cfb383e56f99aa028f700b7de79c65c69dbe331847",
         "requestedModel": "gemini-2.5-pro",
         "returnedModel": "gemini-2.5-pro-preview-06-05",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -225,6 +238,8 @@
         "vaultObjectKey": "sha256/c4/a9/c4a965a6754706d69f9f3b0f2ddacf7819d4c5ab4a6539d648a9e301080fadf5",
         "requestedModel": "gemini-2.5-pro",
         "returnedModel": "gemini-2.5-pro-preview-06-05",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -266,6 +281,8 @@
         "vaultObjectKey": "sha256/d7/e1/d7e1d5010c32aa7f1bfde341688da7c17e4208860c9ad01e65bda5d246964074",
         "requestedModel": "gemini-2.5-pro",
         "returnedModel": "gemini-2.5-pro",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -318,7 +335,11 @@
           }
         }
       ],
-      "featuredExhibitId": "claude-3-5-sonnet--retro-racer"
+      "featuredExhibitId": "claude-3-5-sonnet--retro-racer",
+      "checkpointId": "claude-3-5-sonnet-20240620",
+      "apiAliases": [
+        "claude-3-5-sonnet-latest"
+      ]
     },
     {
       "slug": "deepseek-r1-zero",
@@ -417,7 +438,115 @@
           }
         }
       ],
-      "featuredExhibitId": "claude-3-7-sonnet--retro-racer"
+      "featuredExhibitId": "claude-3-7-sonnet--retro-racer",
+      "checkpointId": "claude-3-7-sonnet-20250219",
+      "apiAliases": [
+        "claude-3-7-sonnet-latest"
+      ]
+    },
+    {
+      "slug": "gemini-3-flash-preview",
+      "name": "Gemini 3 Flash Preview",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "sunset_announced",
+      "archetype": "meteor",
+      "openWeights": false,
+      "releasedAt": "2025-12-18",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Gen-3 High-Velocity Flash)",
+      "contextWindow": "1M",
+      "curatorEpitaph": {
+        "zh": "2025 年岁末划破夜空的初代 3 Flash 预览流星：第一次把近似 Pro 级的空间想象力装进了毫秒级 Flash 引擎，也埋下了后续月更演进的种子。",
+        "en": "The December 2025 meteor that first packed near-Pro spatial craft into a rapid Flash frame and kicked off a year of rapid Gen-3 iteration."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2025 年十二月下旬落地的 Gemini 3 Flash Preview，是 Gemini 3 世代最早与全球开发者见面的公开预览哨兵。它在岁末的代理与工具调用热潮中以极快首字延迟和令人意外的盲画 SVG 表现一鸣惊人，随后衍生出 3.1 Flash-Lite 与一路月更至 3.8 Flash 的庞大高速谱系。历经近一年服役，这枚初代预览快照已进入 2026 年底退役倒计时；本馆将其列入抢救雷达，并抢在端点拔电前以 E4 直连完成了全部十道母版的密码学封存。",
+        "en": "Landing in late December 2025, Gemini 3 Flash Preview was the first public preview of the Gemini 3 generation to reach developers. Amid the late-2025 agent wave, it turned heads by pairing brisk time-to-first-token with sharp blind SVG composition, seeding a fast-moving lineage from 3.1 Flash-Lite through the monthly updates up to 3.8 Flash. Approaching preview retirement after a year of service, all ten of its template runs are now rescued and sealed under E4 signatures."
+      },
+      "sunsetCause": {
+        "zh": "初代 2025.12 预览快照已步入退役清理窗口，流量全面迁往 gemini-3.8-flash 与 Gemini 4 系列；本馆已抢救并封存其全部 10 道母版展品。",
+        "en": "The inaugural December 2025 preview snapshot is scheduled for preview retirement as workloads move to gemini-3.8-flash and Gemini 4; all ten exhibits are rescued and sealed."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gemini-2-5-pro",
+          "relation": "derived_from",
+          "note": {
+            "zh": "将 2.5 世代的多模态与思考直觉下放进高吞吐 Gemini 3 初代 Flash 预览架构",
+            "en": "Distilled 2.5-era multimodal thinking intuition into the inaugural high-speed Gemini 3 Flash preview"
+          }
+        },
+        {
+          "targetSlug": "gemini-3-1-pro-preview",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "Gemini 3 预览代际的速度先锋，与 3.1 Pro Preview 共同定义 2025 末至 2026 初的代际过渡",
+            "en": "High-velocity counterpart to Gemini 3.1 Pro Preview across the late-2025 to early-2026 transition"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-3-flash-preview--pelican-svg",
+      "checkpointId": "models/gemini-3-flash-preview",
+      "apiAliases": [
+        "gemini-3-flash-preview"
+      ]
+    },
+    {
+      "slug": "gemini-3-1-pro-preview",
+      "name": "Gemini 3.1 Pro Preview",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "sunset_announced",
+      "archetype": "pioneer",
+      "openWeights": false,
+      "releasedAt": "2026-01-22",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Gen-3.1 Deep Reasoning Pro)",
+      "contextWindow": "2M",
+      "curatorEpitaph": {
+        "zh": "推开 2026 年大门的 3.1 Pro 预览先锋：当 2.5 Pro 走向 404 谢幕，正是它把百万多模态深度推理的接力棒稳稳递进了元素纪元。",
+        "en": "The January 2026 preview pioneer that caught the baton from a retiring 2.5 Pro and carried deep multimodal reasoning into the element era."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2026 年一月亮相的 Gemini 3.1 Pro Preview，是 Google DeepMind 在 2.5 世代收官之后率先推向开发者的旗舰桥梁——当 gemini-2.5-pro 对新调用关停返回 404 时，官方报错页指引开发者迁往的第一站正是它。在旋转六边形重力弹球、盲画 SVG 与长文本隐喻等十道母版实测里，3.1 Pro Preview 展现出比前代更利落的物理法线建模与指令遵从度。如今随 Gemini 4 系列成熟，这枚带有 preview 后缀的过渡里程碑已步入退役预警，本馆趁其仍在线时完成了全 10 道母版 E4 密签抢救。",
+        "en": "Introduced in January 2026, Gemini 3.1 Pro Preview served as Google DeepMind's flagship bridge out of the 2.5 generation—the very endpoint referenced when gemini-2.5-pro began returning HTTP 404 to new callers. Across our ten live-captured exhibits, 3.1 Pro Preview tightened rotating-wall collision math, spatial vector balance, and instruction discipline alike. Now facing preview deprecation as Gemini 4 matures, all ten of its runs have been sealed under E4 signatures while the endpoint remains alive."
+      },
+      "sunsetCause": {
+        "zh": "作为衔接 2.5 Pro 与 Gemini 4 元素世代的预览版旗舰，已进入预览端点退役预警周期，本馆已完成全 10 道母版 E4 真机封存。",
+        "en": "As the transitional preview flagship bridging Gemini 2.5 Pro and the Gemini 4 element series, it has entered its preview deprecation window with all ten templates sealed live."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gemini-2-5-pro",
+          "relation": "successor_of",
+          "note": {
+            "zh": "在 gemini-2.5-pro 对新接入关停后接过官方 Pro 路线主旗",
+            "en": "Inherited the flagship Pro track as gemini-2.5-pro closed to new callers"
+          }
+        },
+        {
+          "targetSlug": "gemini-3-flash-preview",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "与早一个月登场的 3 Flash Preview 共同构成 Gemini 3 预览时代的双引擎",
+            "en": "Paired with the month-earlier Gemini 3 Flash Preview as the dual engine of the Gen-3 preview era"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-3-1-pro-preview--spinning-hexagon",
+      "checkpointId": "models/gemini-3.1-pro-preview",
+      "apiAliases": [
+        "gemini-3.1-pro-preview"
+      ]
     }
   ]
 }

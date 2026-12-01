@@ -33,15 +33,45 @@
     "id": "gemini-2-5-pro",
     "modelName": "Gemini 2.5 Pro",
     "providerName": "Google DeepMind",
-    "status": "counting_down",
-    "sunsetDate": "2027-03-25",
+    "status": "rescued",
+    "sunsetDate": "2026-10-01",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
     "targetTemplatesCount": 10,
     "capturedTemplatesCount": 5,
     "linkedModelSlug": "gemini-2-5-pro",
     "note": {
-      "zh": "已完成视觉空间、单文件沙盒与春风里中文地铁灯箱共 5 道母版实时采样，其余 5 道文学、逻辑化石与灵魂厅母版列入本轮抢救队列，赶在 2.5 世代停服前补齐。",
-      "en": "Five visual, interactive-sandbox, and Chinese metro-sign templates sealed live; the remaining five literary, logic-fossil, and craft-soul prompts are queued ahead of the 2.5 deprecation window."
+      "zh": "2026 年 10 月起 Google AI Studio 已对新调用关闭 gemini-2.5-pro（实测返回 HTTP 404 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列）；停服前已抢先封存视觉空间、交互沙盒与春风里灯箱共 5 件核心展品。",
+      "en": "Google AI Studio now returns HTTP 404 for new callers of gemini-2.5-pro (directing migration to Gemini 3.1 Pro and Gemini 4); five core visual, sandbox, and metro-sign exhibits captured ahead of shutdown are permanently sealed."
+    }
+  },
+  {
+    "id": "gemini-4-argon",
+    "modelName": "Gemini 4 Argon",
+    "providerName": "Google DeepMind",
+    "status": "rescued",
+    "sunsetDate": "2027-01-15",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gemini-4-argon",
+    "note": {
+      "zh": "Gemini 4 元素周期表早期重惰性气体高推理旗舰已步入下架预警窗口；本馆已在第三辑抢先通过官方接口 E4 真机直连完成全 10 道经典母版抢救与 Ed25519 密签封存。",
+      "en": "Early heavyweight reasoning flagship of the Gemini 4 element series entered its sunset warning window; all 10 signature templates were rescued live via E4 direct capture and sealed with Ed25519 signatures in Wave 3."
+    }
+  },
+  {
+    "id": "gemini-3-flash-preview",
+    "modelName": "Gemini 3 Flash Preview",
+    "providerName": "Google DeepMind",
+    "status": "rescued",
+    "sunsetDate": "2026-12-31",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gemini-3-flash-preview",
+    "note": {
+      "zh": "2025 年末登场的初代 Gemini 3 Flash 预览快照已步入 2026 年底退役清理窗口；本馆已通过 E4 真机直连完成全 10 道经典母版抢救与 Ed25519 密签归档。",
+      "en": "Inaugural December 2025 Gemini 3 Flash preview snapshot is entering late-2026 preview cleanup; all 10 signature templates are rescued via E4 live capture with Ed25519 signatures."
     }
   },
   {

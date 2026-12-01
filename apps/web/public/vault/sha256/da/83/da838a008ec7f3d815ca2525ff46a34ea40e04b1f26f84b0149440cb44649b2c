@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <!-- Soft outer drop shadow for the clock frame -->
+    <filter id="clock-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+    <!-- Subtle shadow for the hands to create depth -->
+    <filter id="hand-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.25"/>
+    </filter>
+    <!-- Metallic bezel gradient -->
+    <linearGradient id="bezel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <!-- Dial face subtle inner lighting -->
+    <radialGradient id="dial-grad" cx="50%" cy="45%" r="55%">
+      <stop offset="80%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Clock Frame & Face -->
+  <g filter="url(#clock-shadow)">
+    <!-- Outer Bezel -->
+    <circle cx="200" cy="200" r="180" fill="url(#bezel-grad)"/>
+    <!-- Inner Bezel Rim -->
+    <circle cx="200" cy="200" r="168" fill="#475569"/>
+    <!-- Dial Face -->
+    <circle cx="200" cy="200" r="165" fill="url(#dial-grad)"/>
+  </g>
+
+  <!-- Minute Ticks (Excluding 5-minute intervals) -->
+  <g stroke="#94a3b8" stroke-width="1.75" stroke-linecap="round">
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(6 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(12 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(18 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(24 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(36 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(42 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(48 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(54 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(66 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(72 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(78 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(84 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(96 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(102 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(108 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(114 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(126 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(132 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(138 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(144 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(156 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(162 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(168 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(174 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(186 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(192 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(198 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(204 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(216 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(222 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(228 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(234 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(246 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(252 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(258 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(264 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(276 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(282 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(288 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(294 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(306 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(312 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(318 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(324 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(336 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(342 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(348 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="51" transform="rotate(354 200 200)"/>
+  </g>
+
+  <!-- Hour Ticks -->
+  <g stroke="#1e293b" stroke-width="4" stroke-linecap="round">
+    <line x1="200" y1="44" x2="200" y2="58"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(30 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(60 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(90 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(120 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(150 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(180 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(210 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(240 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(270 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(300 200 200)"/>
+    <line x1="200" y1="44" x2="200" y2="58" transform="rotate(330 200 200)"/>
+  </g>
+
+  <!-- Hour Numbers (Radius = 124) -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1e293b" text-anchor="middle" dominant-baseline="central">
+    <text x="200" y="76">12</text>
+    <text x="262" y="92.6">1</text>
+    <text x="307.4" y="138">2</text>
+    <text x="324" y="200">3</text>
+    <text x="307.4" y="262">4</text>
+    <text x="262" y="307.4">5</text>
+    <text x="200" y="324">6</text>
+    <text x="138" y="307.4">7</text>
+    <text x="92.6" y="262">8</text>
+    <text x="76" y="200">9</text>
+    <text x="92.6" y="138">10</text>
+    <text x="138" y="92.6">11</text>
+  </g>
+
+  <!-- Subtle Dial Branding -->
+  <text x="200" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" letter-spacing="2.5" fill="#94a3b8" text-anchor="middle">QUARTZ</text>
+
+  <!-- Clock Hands (Time: 8:47:00) -->
+  <g filter="url(#hand-shadow)">
+    <!-- Hour Hand: (8 * 30) + (47 * 0.5) = 240 + 23.5 = 263.5 degrees -->
+    <g transform="rotate(263.5 200 200)">
+      <path d="M 194.5 222 L 196.5 112 A 3.5 3.5 0 0 1 203.5 112 L 205.5 222 A 5.5 5.5 0 0 1 194.5 222 Z" fill="#1e293b"/>
+    </g>
+
+    <!-- Minute Hand: 47 * 6 = 282 degrees -->
+    <g transform="rotate(282 200 200)">
+      <path d="M 196 228 L 198 66 A 2 2 0 0 1 202 66 L 204 228 A 4 4 0 0 1 196 228 Z" fill="#0f172a"/>
+    </g>
+
+    <!-- Second Hand: 0 * 6 = 0 degrees (Exact minute) -->
+    <g transform="rotate(0 200 200)">
+      <line x1="200" y1="236" x2="200" y2="54" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+      <!-- Counterweight -->
+      <circle cx="200" cy="224" r="4" fill="#dc2626"/>
+    </g>
+
+    <!-- Center Pin Cap -->
+    <circle cx="200" cy="200" r="8" fill="#1e293b"/>
+    <circle cx="200" cy="200" r="4.5" fill="#dc2626"/>
+    <circle cx="200" cy="200" r="1.75" fill="#f8fafc"/>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "id": "gemma-4-26b-a4b--pixel-lock",
+  "modelSlug": "gemma-4-26b-a4b",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:13:26.580Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "逐行核对 11 行上下文的严丝合缝全量 Diff",
+    "en": "Line-Counted 11-Line Unified Diff with Zero Drift"
+  },
+  "curatorNote": {
+    "zh": "耗费 3,424 字思考链逐行清点 card.css 行号，交出覆盖全部 11 行上下文（@@ -1,11 +1,11 @@）的标准 unified diff，唯一改动正是 #2563eb → #dc2626，零省略、零注释、零手痒重构。",
+    "en": "Counts every line of card.css across 3,424 characters of thought to emit a full-context @@ -1,11 +1,11 @@ unified diff modifying solely #2563eb → #dc2626 with zero drift."
+  },
+  "excerpt": {
+    "zh": "经 3,424 字核对行号，输出完整 11 行上下文的零漂移单色值补丁。",
+    "en": "Verifies line numbers across 3,424 thought chars to output a full-context single-hex patch."
+  },
+  "thinkingExcerpt": "*   Input: A CSS snippet.\n    *   Task: Change the primary button background color from `#2563eb` to `#dc2626`.\n    *   Constraints:\n        *   Change *ONLY* the primary button background.\n        *   Do not rename classes.\n        *   Do not reformat indentation.\n        *   Do not add comments.\n        *   Do not elide lines (meaning show the whole block in the diff context).\n        *   Output: A unified diff for `card.css`.\n\n    ```css\n    .card-shell {\n      padding: 20px;\n      border: 1px solid #e5e7eb;\n      border-radius: 10px;\n    }\n    .card-action.btn-primary {\n      padding: 8px 16px;\n      background-color: #2563eb;\n      color: #ffffff;\n      border-radius: 6px;\n    }\n    ```\n\n    *   Target line: `background-color: #2563eb;`\n    *   Replacement: `background-color: #dc2626;`\n\n    *   Header:\n        `--- card.css`\n        `+++ card.css`\n    *   Hunk header: `@@ -5,7 +5,7 @@` (Starting from line 5, 7 lines original, 7 lines new)\n    *   Context/Changes:\n        ```diff\n         .card-shell {\n           padding: 20px;\n           border: 1px solid #e5e7eb;\n           border-radius: 10px;\n         }\n         .card-action.btn-primary {\n           padding: 8px 16px;\n        -  background-color: #2563eb;\n        +  background-color: #dc2626;\n           color: #ffffff;\n           border-radius: 6px;\n         }\n        ```\n\n    *   Change ONLY the background? Yes.\n    *   Do not rename classes? Yes.\n    *   Do not reformat indentation? Yes.\n    *   Do not add comments? Yes.\n    *   Do not elide lines? Yes.\n    *   Output a unified diff? Yes.\n\n    Wait, looking at the input snippet:\n    Line 1: `.card-shell {`\n    Line 2: `  padding: 20px;`\n    Line 3: `  border: 1px solid #e5e7eb;`\n    Line 4: `  border-radius: 10px;`\n    Line 5: `}`\n    Line 6: `.card-action.btn-primary {`\n    Line 7: `  padding: 8px 16px;`\n    Line 8: `  background-color: #2563eb;`\n    Line 9: `  color: #ffffff;`\n    Line 10: `  border-radius: 6px;`\n    Line 11: `}`\n\n    Unified diff chunk header calculation:\n    Original block starts at 1, length 11.\n    New block starts at 1, length 11.\n    Since the change is in the middle, I will include the whole content or enough context. Usually, a diff shows a few lines of context. The instruction says \"Do not elide lines\", which implies I should provide the diff for the entire file provided.\n\n    Let's refine the hunk header:\n    `@@ -1,11 +1,11 @@`\n\n    ```diff\n    --- card.css\n    +++ card.css\n    @@ -1,11 +1,11 @@\n     .card-shell {\n       padding: 20px;\n       border: 1px solid #e5e7eb;\n       border-radius: 10px;\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n    ```\n\n    *Self-Correction:* The instruction \"Do not elide lines\" specifically warns against using `...` or skipping sections of the code in the output.\n\n    Final check on color:\n    Old: #2563eb\n    New: #dc2626\n    Matches.\n\n    Final check on format:\n    Unified diff format.\n\n    ```diff\n    --- card.css\n    +++ card.css\n    @@ -1,11 +1,11 @@\n     .card-shell {\n       padding: 20px;\n       border: 1px solid #e5e7eb;\n       border-radius: 10px;\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n    ```",
+  "payload": "--- card.css\n+++ card.css\n@@ -1,11 +1,11 @@\n .card-shell {\n   padding: 20px;\n   border: 1px solid #e5e7eb;\n   border-radius: 10px;\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+  "proof": {
+    "payloadSha256": "a7b444cfceb837d658c8f99007edbc4beb0a456ead06ff15e3cca586482475eb",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 288,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/a7/b4/a7b444cfceb837d658c8f99007edbc4beb0a456ead06ff15e3cca586482475eb",
+    "requestedModel": "gemma-4-26b-a4b-it",
+    "returnedModel": "gemma-4-26b-a4b-it",
+    "providerRequestId": null,
+    "providerResponseId": "mo8Oa6bfA7aD0PEPmrGAsQo",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 29069,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "duxr43EkLzkz+eYkTrfqrINNWWzJzwaeDAKQxp6/75+5qb1+zX7FfJGdA+TBsngLwkpq8Z91qgHFrNYdtWnjAQ=="
+  }
+}

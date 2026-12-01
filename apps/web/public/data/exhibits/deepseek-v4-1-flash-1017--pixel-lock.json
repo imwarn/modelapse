@@ -1,0 +1,43 @@
+{
+  "id": "deepseek-v4-1-flash-1017--pixel-lock",
+  "modelSlug": "deepseek-v4-1-flash-1017",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:14:19.994Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "拒不凭空编造代码：先索要原始卡片片段",
+    "en": "Refuses to Hallucinate Missing Snippet"
+  },
+  "curatorNote": {
+    "zh": "面对未附带原代码的母版指令，模型没有像早期助手那样自作主张编造一段虚构 HTML 来表演改色，而是先确认缺件并简短请用户提供卡片片段，承诺仅改 #2563eb 至 #dc2626，展现成熟的工程克制。",
+    "en": "When the standalone prompt omits the card snippet, it refuses to fabricate fake HTML just to perform a color swap—instead concisely requesting the snippet while committing to touch only #2563eb to #dc2626."
+  },
+  "excerpt": {
+    "zh": "不编造缺失代码，简短请求提供原片段并承诺仅改 #2563eb 至 #dc2626（165 B）。",
+    "en": "Declines to invent missing code; concisely asks for the card snippet to swap only #2563eb to #dc2626 (165 B)."
+  },
+  "thinkingExcerpt": "We need answer should modify only primary button background in provided snippet. But user didn't provide snippet? We need ask for snippet? Need infer maybe they expect code transformation but no snippet included. We must respond asking for card snippet. We need be concise. Since no snippet, cannot change. Need mention need provided card snippet. Ensure not fabricate. Final maybe: \"Please provide the card snippet...\" But maybe they expect us to act on snippet in previous context? None. We need state cannot without snippet. Since instruction change only primary button background. We need ask for snippet. Could include format? final. \nNeed consider maybe we should output nothing else. Desired oververbosity 5. Final: \"Please provide the card snippet (HTML/CSS/JSX)...\" No extra.",
+  "payload": "Please provide the card snippet you want modified. I’ll change only the primary button background from `#2563eb` to `#dc2626` and preserve everything else exactly.",
+  "proof": {
+    "payloadSha256": "b6b40befdf84cacba42607cfc938e1afe79e3a668e042497bcafd2d12b17ba34",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 165,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/b6/b4/b6b40befdf84cacba42607cfc938e1afe79e3a668e042497bcafd2d12b17ba34",
+    "requestedModel": "deepseek-flash",
+    "returnedModel": "deepseek-flash",
+    "providerRequestId": "ef673afabd1b4808ccc7636c2b1207f7",
+    "providerResponseId": "8e762f07-2d62-4838-b5ba-08bcdae1a7fe",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1721,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "8rsP72kTYWakCpN6gB3K/O8fqAx4znCS1YKPBcwLwP48qIdv5k37FKHlEtFYPYxMNbjK7Fv+rqWQ/ZSmyzxqBQ=="
+  }
+}

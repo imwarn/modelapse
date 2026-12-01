@@ -28,7 +28,11 @@
       "en": "Retired on January 4, 2024 alongside OpenAI's legacy Completions API, succeeded by gpt-3.5-turbo-instruct."
     },
     "lineage": [],
-    "featuredExhibitId": "text-davinci-003--pelican-svg"
+    "featuredExhibitId": "text-davinci-003--pelican-svg",
+    "checkpointId": "text-davinci-003",
+    "apiAliases": [
+      "text-davinci-003"
+    ]
   },
   "era": {
     "slug": "dawn-sparks",
@@ -88,6 +92,8 @@
         "vaultObjectKey": "sha256/39/a4/39a4242d87b122dd283939d88aaff2b927f62b1832974ea9dedf8506d41177c8",
         "requestedModel": "text-davinci-003",
         "returnedModel": "text-davinci-003",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -129,6 +135,8 @@
         "vaultObjectKey": "sha256/a8/89/a889a3f7c3e985539ff05528fd2fc526f4992f0a3275eec28a61dc6ab70e107b",
         "requestedModel": "text-davinci-003",
         "returnedModel": "text-davinci-003",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -181,7 +189,11 @@
           }
         }
       ],
-      "featuredExhibitId": "gpt-3-5-turbo-0301--pelican-svg"
+      "featuredExhibitId": "gpt-3-5-turbo-0301--pelican-svg",
+      "checkpointId": "gpt-3.5-turbo-0301",
+      "apiAliases": [
+        "gpt-3.5-turbo"
+      ]
     },
     {
       "slug": "alpaca-7b",
@@ -275,7 +287,15 @@
           }
         }
       ],
-      "featuredExhibitId": "gpt-4-0314--pelican-svg"
+      "featuredExhibitId": "gpt-4-0314--pelican-svg",
+      "checkpointId": "gpt-4-0314",
+      "apiAliases": [
+        "gpt-4"
+      ],
+      "aliasDriftNote": {
+        "zh": "2023 年 6 月后无日期别名 gpt-4 静默切往 gpt-4-0613 及后续快照，令 0314 成为开发者社区反复对照“是否变懒”的首枚锁定日期坐标。",
+        "en": "After June 2023 the unpinned gpt-4 alias shifted silently to gpt-4-0613 and later builds, making 0314 the community's first pinned benchmark against drift."
+      }
     }
   ]
 }

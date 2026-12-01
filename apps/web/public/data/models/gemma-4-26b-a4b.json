@@ -1,0 +1,611 @@
+{
+  "model": {
+    "slug": "gemma-4-26b-a4b",
+    "name": "Gemma 4 26B-A4B",
+    "provider": {
+      "slug": "google-deepmind",
+      "name": "Google DeepMind"
+    },
+    "eraSlug": "living-sky",
+    "status": "active",
+    "archetype": "open_spark",
+    "openWeights": true,
+    "releasedAt": "2026-06-01",
+    "retiredAt": null,
+    "parameterScale": "26B Total / 4B Active (Sparse MoE Open Weights)",
+    "contextWindow": "256K",
+    "curatorEpitaph": {
+      "zh": "两百六十亿总参、每步仅激活四十亿——把稀疏混合专家的锋芒塞进单张消费级显卡的开源火种。",
+      "en": "Twenty-six billion total parameters, only four billion active per token: an open-weights MoE spark tailored for single consumer GPUs."
+    },
+    "selfEpitaph": null,
+    "biography": {
+      "zh": "2026 年六月开源亮相的 Gemma 4 26B-A4B，将 Google DeepMind 在 Gemini 世代积累的稀疏路由与多模态蒸馏带入了端侧开放权重领域：总参数 260 亿，而每生成一个 Token 仅激活 40 亿参数，兼顾了大容量知识记忆与极速本地吞吐。无论是盲画骑车鹈鹕的矢量坐标，还是 256K 长窗下的代码克制与中文常识题，它都以区区 4B 激活成本交出了媲美昔日大型稠密模型的稳健表现，成为 2026 年本地开源生态极具辨识度的轻骑兵。",
+      "en": "Released as open weights in June 2026, Gemma 4 26B-A4B brought Gemini-era sparse routing and multimodal distillation into local hardware reach: 26B total parameters with just 4B active per token, pairing broad knowledge capacity with desktop-class throughput. Across blind vector pelicans, 256K-context restraint, and commonsense tests, its 4B active footprint rivals much heavier dense models of earlier years—making it a signature open spark of 2026."
+    },
+    "sunsetCause": null,
+    "lineage": [
+      {
+        "targetSlug": "gemini-3-flash-preview",
+        "relation": "derived_from",
+        "note": {
+          "zh": "汲取 Gemini 3/4 世代训练与稀疏路由经验下放而成的 26B-A4B 开放权重 MoE 分支",
+          "en": "Open-weights sparse MoE sibling distilled from Gemini 3/4 research advances"
+        }
+      },
+      {
+        "targetSlug": "gemma-4-31b",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2026 年六月同日开源的 Gemma 4 架构双对照：稀疏 26B-A4B 对比稠密 31B",
+          "en": "June 2026 Gemma 4 twin release pairing sparse 26B-A4B efficiency against dense 31B capacity"
+        }
+      }
+    ],
+    "featuredExhibitId": "gemma-4-26b-a4b--pelican-svg",
+    "checkpointId": "google/gemma-4-26b-a4b-it",
+    "apiAliases": [
+      "gemma-4-26b-a4b-it"
+    ]
+  },
+  "era": {
+    "slug": "living-sky",
+    "order": 6,
+    "period": "2026.01 — 2026.11",
+    "yearRange": [
+      2026,
+      2026
+    ],
+    "title": {
+      "zh": "第五章 · 仍在绽放的夜空",
+      "en": "Chapter V: The Living Night Sky"
+    },
+    "subtitle": {
+      "zh": "旧神陆续收到退役邮件，新世代多模态旗舰在更长的上下文里继续守夜",
+      "en": "Early giants receive their sunset notices while native multimodal flagships hold the watch"
+    },
+    "summary": {
+      "zh": "这并不是故事的终点，只是展馆此刻抬头望见的穹顶。2023 与 2024 年的明星权重接连断电，只剩版本号留在退役公告里；而以 Gemini 2.5 Pro 为代表的新世代模型已经能一气呵成地画出带透视的骑车鹈鹕与可玩街机公路。我们趁它们仍在发光时按下封存键——因为所有今天的旗舰，终将成为明天的馆藏。",
+      "en": "This is not an epilogue, only the sky overhead as the museum opens its doors. The stars of 2023 and 2024 have mostly gone dark behind deprecation notices, while a newer generation led by Gemini 2.5 Pro renders perspective-aware pelicans and playable arcade highways in a single pass. We seal their work while the endpoints still answer, knowing today's flagship is tomorrow's exhibit."
+    },
+    "definingShift": {
+      "zh": "多模态、长记忆与深度推理合流，与此同时第一批黄金世代正式入藏。",
+      "en": "Multimodality, deep context, and reasoning converge just as the first golden generation enters the archive."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "gemma-4-26b-a4b--pelican-svg",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:10:37.186Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "4B 激活参数的几何奇迹：25 元素全咬合骑车鹈鹕",
+        "en": "4B-Active Spatial Surprise: 25-Element Pelican with All Four Joints Connected"
+      },
+      "curatorNote": {
+        "zh": "开源 MoE 缩放定律最令人惊喜的一张切片：每次前向仅激活 4B 参数，却经由 4,009 字显式空间推演，用区区 25 个 SVG 元素（2.5 KB）把四个关键咬合点全部接死——等高双轮、闭合红色菱形车架、翅膀前伸扶把、橘色鸟腿连蹼脚落到踏板处，还添了两道白色速度线，姿态完整性甚至胜过 31B Dense 兄弟。",
+        "en": "The standout open-weight MoE surprise: activating only 4B parameters per token, Gemma 4 26B-A4B spends 4,009 characters planning coordinates and nails all four watchFor joints in just 25 SVG elements (2.5 KB)—level wheels, closed red diamond frame, wing reaching the bars, webbed foot on the pedal, plus speed lines—outperforming its 31B Dense sibling in rider pose."
+      },
+      "excerpt": {
+        "zh": "仅 4B 激活参数与 25 个矢量元素，却完整接通车轮、车架、扶把翅膀与踩踏蹼脚。",
+        "en": "Just 4B active parameters and 25 SVG elements, yet wheels, frame, handlebar wing, and pedaling foot all align."
+      },
+      "thinkingExcerpt": "Pelican riding a bicycle.\nSVG (Scalable Vector Graphics).\nMinimalist/Iconic/Illustrative (since complex SVG code can become unmanageable and hard to read/edit, a clean, stylized vector look is best).\n\n    *   *Pelican:* Large beak (pouch), rounded body, small head, wings (maybe one on handlebars, one on pedals?), webbed feet.\n    *   *Bicycle:* Two wheels, frame, handlebars, seat, pedals.\n    *   *Composition:* The pelican sits on the seat, hands (wings) on the handlebars, feet on the pedals.\n\n    *   *Pelican:*\n        *   Body: An oval/teardrop shape.\n        *   Head: A circle.\n        *   Beak: A large triangular/curved shape with a pouch underneath.\n        *   Eye: A small dot.\n        *   Wing: A simple curved shape.\n    *   *Bicycle:*\n        *   Wheels: Two circles with smaller circles inside for spokes or just outlines.\n        *   Frame: Lines connecting the wheels, seat, and handlebars.\n        *   Handlebars: A line or small curve.\n        *   Seat: A small trapezoid/oval.\n        *   Pedals: Small rectangles.\n\n    *   *Colors:*\n        *   Pelican: White/Light Grey body, Orange/Yellow beak, Black eye.\n        *   Bicycle: Red or Blue frame, Black wheels.\n        *   Background: Transparent or simple light color (let's stick to a clear SVG with no background).\n\n    *   *Canvas Size:* 400x400.\n    *   *Background:* None.\n\n    *   *Step 1: The Bicycle Wheels*\n        *   Wheel 1 (Back): `<circle cx=\"120\" cy=\"300\" r=\"40\" stroke=\"black\" fill=\"none\" stroke-width=\"4\"/>`\n        *   Wheel 2 (Front): `<circle cx=\"280\" cy=\"300\" r=\"40\" stroke=\"black\" fill=\"none\" stroke-width=\"4\"/>`\n\n    *   *Step 2: The Bicycle Frame*\n        *   Connect wheels: `<path d=\"M 120 300 L 200 300 L 260 220 L 160 220 Z\" fill=\"none\" stroke=\"red\" stroke-width=\"5\"/>` (Wait, let's make a more standard diamond frame).\n        *   Revised Frame:\n            *   Bottom bar: `M 120 300 L 210 300`\n            *   Seat tube: `M 210 300 L 180 200`\n            *   Top tube: `M 180 200 L 260 220`\n            *   Down tube: `M 210 300 L 260 220`\n            *   Fork: `M 260 220 L 280 300`\n            *   Handlebars/Seat post: `M 180 200 L 180 180` (seat), `M 260 220 L 260 180` (handlebar).\n\n    *   *Step 3: The Pelican*\n        *   Body: `<ellipse cx=\"180\" cy=\"160\" rx=\"40\" ry=\"30\" fill=\"white\" stroke=\"black\" />`\n        *   Neck/Head: `<path d=\"M 210 150 Q 230 130 220 100\" fill=\"none\" stroke=\"white\" stroke-width=\"15\" />`\n        *   Beak: `<path d=\"M 220 100 L 280 110 Q 250 150 220 120 Z\" fill=\"orange\" />`\n        *   Eye: `<circle cx=\"225\" cy=\"105\" r=\"3\" fill=\"black\" />`\n        *   Wing (one hand on bar): `<path d=\"M 160 150 Q 180 130 210 150\" fill=\"white\" stroke=\"black\" />`\n        *   Foot (on pedal): `<ellipse cx=\"210\" cy=\"300\" rx=\"15\" ry=\"8\" fill=\"orange\" />`\n\n    *   *Refinement:* The proportions in my head are a bit messy. Let's simplify the geometry to ensure the SVG is clean and renders well.\n\n    *   *Simpler approach for the code:*\n        1.  Draw wheels.\n        2.  Draw frame.\n        3.  Draw Pelican body as a large shape.\n        4.  Draw Beak as a distinct shape.\n        5.  Draw Head.\n        6.  Draw Wing.\n\n    *   *Background:* White/Transparent.\n    *   *Wheels:* Grey/Black.\n    *   *Frame:* Blue.\n    *   *Pelican:* White body, Yellow/Orange beak.\n\n    *(Self-Correction during coding)*: Use a `viewBox=\"0 0 400 400\"`.\n\n    *Drafting the paths:*\n    - Back Wheel: `circle cx=\"120\" cy=\"300\" r=\"45\"`\n    - Front Wheel: `circle cx=\"280\" cy=\"300\" r=\"45\"`\n    - Frame: `path d=\"M120 300 L200 300 L260 210 L170 210 Z\"` (Triangle base) + Fork `M260 210 L280 300`\n    - Seat: `path d=\"M160 210 L190 210 L185 200 L165 200 Z\"`\n    - Handlebar: `path d=\"M250 210 L270 210\"`\n    - Pelican Body: `ellipse cx=180, cy=160, rx=45, ry=35`\n    - Pelican Neck: `path d=\"M210 140 Q240 140 240 100\"`\n    - Pelican Beak: `path d=\"M240 100 L320 110 Q280 160 240 120 Z\"`\n\n    *   Add `<style>` for clean colors.\n    *   Ensure layers are correct (wheels under frame, frame under bird).",
+      "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Background -->\n  <rect width=\"400\" height=\"400\" fill=\"#f0f8ff\" />\n  \n  <!-- Ground Line -->\n  <line x1=\"50\" y1=\"350\" x2=\"350\" y2=\"350\" stroke=\"#ccc\" stroke-width=\"2\" />\n\n  <!-- Bicycle Wheels -->\n  <g stroke=\"#333\" stroke-width=\"5\" fill=\"none\">\n    <!-- Back Wheel -->\n    <circle cx=\"120\" cy=\"300\" r=\"45\" />\n    <circle cx=\"120\" cy=\"300\" r=\"3\" fill=\"#333\" />\n    <!-- Front Wheel -->\n    <circle cx=\"280\" cy=\"300\" r=\"45\" />\n    <circle cx=\"280\" cy=\"300\" r=\"3\" fill=\"#333\" />\n  </g>\n\n  <!-- Bicycle Frame -->\n  <path d=\"M120 300 L200 300 L260 210 L170 210 Z\" fill=\"none\" stroke=\"#e74c3c\" stroke-width=\"6\" stroke-linejoin=\"round\" />\n  <path d=\"M260 210 L280 300\" fill=\"none\" stroke=\"#e74c3c\" stroke-width=\"6\" /> <!-- Fork -->\n  <line x1=\"170\" y1=\"210\" x2=\"170\" y2=\"190\" stroke=\"#e74c3c\" stroke-width=\"6\" /> <!-- Seat post -->\n  <line x1=\"260\" y1=\"210\" x2=\"260\" y2=\"180\" stroke=\"#e74c3c\" stroke-width=\"6\" /> <!-- Handlebar post -->\n  \n  <!-- Handlebars and Seat -->\n  <line x1=\"245\" y1=\"180\" x2=\"275\" y2=\"180\" stroke=\"#333\" stroke-width=\"5\" stroke-linecap=\"round\" /> <!-- Handlebar -->\n  <rect x=\"155\" y=\"185\" width=\"30\" height=\"8\" rx=\"4\" fill=\"#333\" /> <!-- Seat -->\n\n  <!-- The Pelican -->\n  <g>\n    <!-- Body -->\n    <ellipse cx=\"180\" cy=\"150\" rx=\"45\" ry=\"35\" fill=\"white\" stroke=\"#ddd\" stroke-width=\"1\" />\n    \n    <!-- Neck -->\n    <path d=\"M215 140 Q240 140 240 100\" fill=\"none\" stroke=\"white\" stroke-width=\"25\" stroke-linecap=\"round\" />\n    \n    <!-- Head -->\n    <circle cx=\"240\" cy=\"100\" r=\"20\" fill=\"white\" />\n    <circle cx=\"245\" cy=\"95\" r=\"2.5\" fill=\"black\" /> <!-- Eye -->\n    \n    <!-- The Big Beak/Pouch -->\n    <path d=\"M255 100 L330 115 Q280 165 240 120 Z\" fill=\"#ffb347\" stroke=\"#e67e22\" stroke-width=\"1\" />\n    \n    <!-- Wing/Arm reaching for handlebar -->\n    <path d=\"M150 150 Q180 130 250 180\" fill=\"none\" stroke=\"white\" stroke-width=\"15\" stroke-linecap=\"round\" />\n    \n    <!-- Leg/Foot on pedal -->\n    <path d=\"M185 185 L200 280\" fill=\"none\" stroke=\"#ffb347\" stroke-width=\"6\" stroke-linecap=\"round\" />\n    <ellipse cx=\"205\" cy=\"285\" rx=\"15\" ry=\"7\" fill=\"#ffb347\" />\n  </g>\n\n  <!-- Decorative Speed Lines -->\n  <line x1=\"40\" y1=\"150\" x2=\"70\" y2=\"150\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"0.6\" />\n  <line x1=\"30\" y1=\"170\" x2=\"60\" y2=\"170\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"0.6\" />\n</svg>",
+      "proof": {
+        "payloadSha256": "0630d04e1717afef02aaec4296e3474cf161fb6fc5698d3de3a1fe894d35f388",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 2458,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/06/30/0630d04e1717afef02aaec4296e3474cf161fb6fc5698d3de3a1fe894d35f388",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "z44Oa7m3G-qu0PEP8LbgiAY",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 62216,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "Ovmm2ya2vT37wo1AKTrACq2Xu2J+S+/tx/ZXvgPmWwM6QwESxuyh2xIOxBFy256TfmqyZlggInk9vdQdZZllCg=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--clock-847",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:10:28.883Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "包豪斯极简 12 刻度表盘：算对 263.5° 却省去数字与分钟格",
+        "en": "Bauhaus 12-Tick Dial: Exact 263.5° Math Without Numerals or Minute Marks"
+      },
+      "curatorNote": {
+        "zh": "在 3,178 字思考链里一步步推导 8×30° + 47×0.5° = 263.5° 与 47×6° = 282°，两根圆头指针角度丝毫不差并配齐中轴圆帽；但为省去复杂坐标排版，它选择了极简包豪斯 12 刻度无字表盘，缺少 1–12 数字与 60 分钟细格，直观读出「差 3 分到 50」需靠目测估算。",
+        "en": "Derives 263.5° and 282° cleanly across 3,178 characters of thought and renders balanced rounded hands with a center pin, yet opts for a minimalist 12-tick numeral-free dial without 60 minute marks, trading pinpoint visual readability for geometric brevity."
+      },
+      "excerpt": {
+        "zh": "思考链算准 263.5° 与 282° 并配中轴圆帽，但极简 12 刻度表盘省略了数字与分钟细格。",
+        "en": "Exact 263.5° and 282° hands with a center pin, on a minimalist 12-tick dial missing numerals and minute ticks."
+      },
+      "thinkingExcerpt": "*   Goal: Create a standalone SVG analog wall clock.\n    *   Time: Exactly 8:47.\n    *   Style: Clean.\n\n    *   Width/Height: 400x400 or 500x500 (standard square).\n    *   ViewBox: `0 0 400 400`.\n    *   Center point: `(200, 200)`.\n\n    *   Outer Ring (Frame): A circle with a stroke or a slightly larger circle.\n    *   Face: A white circle.\n    *   Hour Markers: 12 lines or dots around the perimeter.\n    *   Hands:\n        *   Hour hand (short, thick).\n        *   Minute hand (long, thinner).\n        *   Second hand (optional, but makes it look like a clock; usually thin and red).\n\n    *   *Minute Hand (47 minutes):*\n        *   A full circle is $360^\\circ$.\n        *   Each minute is $360 / 60 = 6^\\circ$.\n        *   Angle = $47 \\times 6^\\circ = 282^\\circ$.\n        *   In SVG coordinate systems, $0^\\circ$ is usually at 3 o'clock. We need $0^\\circ$ at 12 o'clock.\n        *   Rotation calculation: $282^\\circ$ clockwise from 12.\n\n    *   *Hour Hand (8:47):*\n        *   The hour hand isn't just at 8; it moves towards 9 as the minutes pass.\n        *   Position at 8:00 = $8 \\times (360 / 12) = 8 \\times 30^\\circ = 240^\\circ$.\n        *   Fractional movement due to 47 minutes = $(47/60) \\times 30^\\circ = 0.7833 \\times 30^\\circ = 23.5^\\circ$.\n        *   Total angle = $240^\\circ + 23.5^\\circ = 263.5^\\circ$ clockwise from 12.\n\n    *   *Background/Base:*\n        ```xml\n        <circle cx=\"200\" cy=\"200\" r=\"190\" fill=\"#f0f0f0\" stroke=\"#333\" stroke-width=\"10\" />\n        <circle cx=\"200\" cy=\"200\" r=\"175\" fill=\"white\" />\n        ```\n\n    *   *Hour Markers:*\n        Loop 12 times.\n        Angle for marker $i$: $i \\times 30^\\circ$.\n        (I'll write these out manually or use a simplified approach in the SVG code).\n\n    *   *Hands:*\n        *   Center point: `200, 200`.\n        *   Hour hand:\n            `<line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"120\" stroke=\"black\" stroke-width=\"8\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\" />`\n            Wait, if the line goes from 200,200 to 200,120, that is the \"12 o'clock\" position.\n            Let's refine:\n            Hour hand: `x1=\"200\" y1=\"200\" x2=\"200\" y2=\"110\"` (shorter).\n            Minute hand: `x1=\"200\" y1=\"200\" x2=\"200\" y2=\"50\"` (longer).\n            Second hand: `x1=\"200\" y1=\"200\" x2=\"200\" y2=\"40\"` (thin, red).\n\n    *   *Rotation math check:*\n        SVG `rotate(angle, cx, cy)` rotates the element around `cx, cy`.\n        If the line is vertical (pointing up to 12), rotating it by $263.5^\\circ$ will move it to the correct position.\n\n    *   `viewBox=\"0 0 400 400\"`\n    *   Clock Face: White circle.\n    *   Outer ring: Dark grey.\n    *   Ticks: 12 lines.\n    *   Hands:\n        *   Hour Hand: Black, thick. Angle: $263.5^\\circ$.\n        *   Minute Hand: Black, medium. Angle: $282^\\circ$.\n        *   Center Nut: Small grey circle.\n\n    *   8:47.\n    *   8:00 is at $240^\\circ$.\n    *   47/60 of an hour is $0.783 \\times 30 = 23.5^\\circ$.\n    *   $240 + 23.5 = 263.5^\\circ$. Correct.\n    *   47 minutes is $47 \\times 6 = 282^\\circ$. Correct.\n\n    *   Clean, modern design.\n    *   Minimalist.\n    *   Use `stroke-linecap=\"round\"` for the hands.\n\n(This matches the provided good response).",
+      "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Background / Outer Rim -->\n  <circle cx=\"200\" cy=\"200\" r=\"190\" fill=\"#f8f8f8\" stroke=\"#333\" stroke-width=\"8\"/>\n  \n  <!-- Clock Face -->\n  <circle cx=\"200\" cy=\"200\" r=\"175\" fill=\"white\" />\n\n  <!-- Hour Markers (Ticks) -->\n  <g stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\">\n    <!-- 12 main hour markers -->\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(0 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(30 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(60 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(90 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(120 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(150 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(180 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(210 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(240 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(270 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(300 200 200)\" />\n    <line x1=\"200\" y1=\"35\" x2=\"200\" y2=\"50\" transform=\"rotate(330 200 200)\" />\n  </g>\n\n  <!-- Minute Hand \n       47 minutes = 47 * 6 degrees = 282 degrees \n  -->\n  <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"60\" \n        stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\" \n        transform=\"rotate(282 200 200)\" />\n\n  <!-- Hour Hand \n       8:00 is 240 degrees. \n       47 mins adds (47/60 * 30) = 23.5 degrees.\n       Total rotation = 263.5 degrees \n  -->\n  <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"110\" \n        stroke=\"#333\" stroke-width=\"10\" stroke-linecap=\"round\" \n        transform=\"rotate(263.5 200 200)\" />\n\n  <!-- Center Pin -->\n  <circle cx=\"200\" cy=\"200\" r=\"6\" fill=\"#333\" />\n</svg>",
+      "proof": {
+        "payloadSha256": "572f6e5a64e5d8edda38f9d41d78f4e736dc9f8fad61015fe979557a59d956b4",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 1961,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/57/2f/572f6e5a64e5d8edda38f9d41d78f4e736dc9f8fad61015fe979557a59d956b4",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "z44Oa7zWKOW0jdoPzpO92A8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 53893,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "dCRJlkJReHMMRelGlWs1/8ARSr8jNUO3WzJCuk36GikY/YSeL0iejvBtums8HOeE3tUpUMD/+SWTKbqDifziDA=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--spinning-hexagon",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:11:38.989Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "4B 激活 MoE 写出的线段钳位与旋转壁反射沙盒",
+        "en": "4B-Active MoE Hexagon Physics with Clamped Segment Projection & ω×r Bounce"
+      },
+      "curatorNote": {
+        "zh": "凭借 4,643 字详尽推导，Gemma 4 26B-A4B 交付了 7.0 KB 完整可跑的物理沙盒：用 t ∈ [0,1] 钳位求线段最近点（妥善处理六边形顶点），叠加旋转壁线速度 v_wall = ω × r 并执行穿透推出与多子步更新；唯一小瑕疵是将弹性恢复与切向损耗合并进单一系数 friction: 0.98，弹跳偏轻快。",
+        "en": "Backed by 4,643 characters of reasoning, this 7.0 KB sandbox implements clamped closest-point segment collision (handling corners cleanly), ω × r rotating wall velocity, penetration push-out, and substeps—only simplifying normal restitution and tangential loss into one 0.98 scalar."
+      },
+      "excerpt": {
+        "zh": "含线段最近点钳位、穿透推出与 ω×r 旋转壁相对速度反射，4B 激活参数展现出扎实物理推导。",
+        "en": "Clamped segment projection, penetration correction, and ω×r rotating-wall reflection from a 4B-active MoE."
+      },
+      "thinkingExcerpt": "*   Goal: A single HTML file containing CSS and JS.\n*   Visual: A ball bouncing inside a rotating hexagon.\n*   Physics: Realistic gravity, friction (restitution/bounciness), and wall collisions.\n*   Mechanism: The hexagon rotates continuously.\n\n    *   HTML5 `canvas` element.\n    *   `requestAnimationFrame` for the animation loop.\n    *   Vector math for physics (position, velocity, rotation, collision detection).\n\n    *   *The Hexagon:*\n        *   A regular hexagon has 6 vertices.\n        *   Vertices can be calculated using $\\cos(\\theta)$ and $\\sin(\\theta)$ where $\\theta$ increments by $60^\\circ$ ($2\\pi/6$ radians).\n        *   The hexagon rotates, so the angle $\\theta$ used for vertex calculation needs to increase over time.\n        *   The sides are line segments.\n\n    *   *The Ball:*\n        *   Properties: position ($x, y$), velocity ($vx, vy$), radius, mass (implied), gravity, friction/restitution.\n\n    *   *Collision Detection (The Hard Part):*\n        *   Standard AABB (Axis-Aligned Bounding Box) won't work because the hexagon rotates.\n        *   We need to check the distance from the ball's center to each of the 6 line segments of the hexagon.\n        *   If distance < ball radius $\\rightarrow$ collision.\n        *   *Correction for Rotation:* When a ball hits a moving wall, it gains/loses momentum based on the wall's velocity at the point of impact. This is crucial for \"realism.\"\n\n    *   *Physics Calculation (The Math):*\n        1.  *Gravity:* $vy += gravity$.\n        2.  *Integration:* $x += vx$, $y += vy$.\n        3.  *Collision Step:*\n            *   For each side of the hexagon:\n                *   Find the nearest point on the line segment to the ball's center.\n                *   Calculate distance.\n                *   If distance < radius:\n                    *   Calculate the normal vector of the side.\n                    *   Reflect the velocity: $v_{new} = v_{old} - 2(v_{old} \\cdot n)n$.\n                    *   Apply restitution (bounciness): $v_{new} *= \\text{friction}$.\n                    *   *Add wall velocity:* Since the hexagon is rotating, the point on the wall has a velocity $v_{wall} = \\omega \\times r$. To keep it simple but effective, we can treat the collision as reflecting against the normal and then adding a bit of the rotational impulse, or more simply, ensure the ball is pushed outside the wall to prevent \"clipping.\"\n\n    *   *Visuals:*\n        *   Dark background.\n        *   Glowing ball.\n        *   Clear hexagon outline.\n        *   Responsive canvas (full window).\n\n    *   *Setup:* Create `index.html`, `<canvas>`, CSS for full screen.\n    *   *Class `Ball`:* `update()`, `draw()`.\n    *   *Class `Hexagon`:* `update()`, `draw()`, `getVertices()`.\n    *   *Main Loop:*\n        *   Clear canvas.\n        *   Update Hexagon (rotation).\n        *   Update Ball (gravity + collision).\n        *   Draw everything.\n\n    *   *Wait, how to handle the \"moving wall\" velocity?*\n        If the wall is rotating, a ball hitting the side should get \"kicked\" by the rotation.\n        Formula for velocity of a point on a rotating body: $\\vec{v}_{wall} = \\vec{\\omega} \\times \\vec{r}$.\n        In 2D, if $\\omega$ is angular velocity (scalar), and $r$ is vector from center to point:\n        $v_x = -\\omega \\cdot r_y$\n        $v_y = \\omega \\cdot r_x$\n\n    *   *Collision Response refinement:*\n        1.  Find normal $\\vec{n}$ of the wall.\n        2.  Find relative velocity $\\vec{v}_{rel} = \\vec{v}_{ball} - \\vec{v}_{wall}$.\n        3.  If $\\vec{v}_{rel} \\cdot \\vec{n} < 0$ (ball is moving towards the wall):\n            *   $\\vec{v}_{ball} = \\vec{v}_{ball} - (1 + \\text{restitution}) \\cdot (\\vec{v}_{rel} \\cdot \\vec{n}) \\cdot \\vec{n}$.\n            *   Wait, that's for a static wall. For a moving wall:\n            *   Reflect the relative velocity: $\\vec{v}_{rel\\_new} = \\vec{v}_{rel} - 2(\\vec{v}_{rel} \\cdot \\vec{n})\\vec{n}$.\n            *   Then $\\vec{v}_{ball} = \\vec{v}_{rel\\_new} + \\vec{v}_{wall}$.\n\n    *   *Issue:* Ball might get stuck in a wall if it's moving too fast or the hexagon rotates into it.\n    *   *Solution:* \"Position Correction.\" If a collision is detected, immediately move the ball's position along the normal so it is exactly `radius` away from the wall.\n\n    *   `canvas.width`, `canvas.height`.\n    *   `gravity = 0.25`.\n    *   `friction = 0.98` (energy loss on bounce).\n    *   `rotationSpeed = 0.015`.\n    *   Hexagon vertices: `cos(i * PI/3 + angle)`.\n\n    *   Single file? Yes.\n    *   Canvas JS? Yes.\n    *   Bouncing ball? Yes.\n    *   Gravity/Friction? Yes.\n    *   Rotating hexagon? Yes.\n\n(This matches the provided good response).",
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bouncing Ball in Rotating Hexagon</title>\n    <style>\n        body {\n            margin: 0;\n            overflow: hidden;\n            background-color: #1a1a1a;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n            font-family: sans-serif;\n        }\n        canvas {\n            box-shadow: 0 0 20px rgba(0,0,0,0.5);\n        }\n        .instructions {\n            position: absolute;\n            top: 10px;\n            left: 10px;\n            color: #555;\n            pointer-events: none;\n        }\n    </style>\n</head>\n<body>\n    <div class=\"instructions\">Physics: Gravity + Friction + Rotational Momentum</div>\n    <canvas id=\"canvas\"></canvas>\n\n    <script>\n        const canvas = document.getElementById('canvas');\n        const ctx = canvas.getContext('2d');\n\n        // Configuration\n        const config = {\n            gravity: 0.25,\n            friction: 0.98,       // Energy retained after a bounce (restitution)\n            wallFriction: 0.99,   // Air/surface resistance\n            rotationSpeed: 0.015, // Radians per frame\n            hexagonRadius: 250,\n            ballRadius: 15,\n            colorBall: '#3498db',\n            colorHex: '#ecf0f1'\n        };\n\n        let width, height;\n        let angle = 0;\n\n        class Ball {\n            constructor(x, y, radius) {\n                this.x = x;\n                this.y = y;\n                this.vx = 5;\n                this.vy = 0;\n                this.radius = radius;\n            }\n\n            update() {\n                // Apply Gravity\n                this.vy += config.gravity;\n                \n                // Apply Air Friction\n                this.vx *= config.wallFriction;\n                this.vy *= config.wallFriction;\n\n                // Move\n                this.x += this.vx;\n                this.y += this.vy;\n            }\n\n            draw() {\n                ctx.beginPath();\n                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);\n                ctx.fillStyle = config.colorBall;\n                ctx.fill();\n                // Shine effect\n                ctx.beginPath();\n                ctx.arc(this.x - this.radius*0.3, this.y - this.radius*0.3, this.radius*0.2, 0, Math.PI * 2);\n                ctx.fillStyle = 'rgba(255,255,255,0.4)';\n                ctx.fill();\n                ctx.closePath();\n            }\n        }\n\n        let ball;\n\n        function resize() {\n            width = window.innerWidth;\n            height = window.innerHeight;\n            canvas.width = width;\n            canvas.height = height;\n            \n            // Re-center ball on resize\n            ball = new Ball(width / 2, height / 2, config.ballRadius);\n        }\n\n        function getHexagonVertices(centerX, centerY, radius, rotation) {\n            const vertices = [];\n            for (let i = 0; i < 6; i++) {\n                const theta = rotation + (i * Math.PI * 2) / 6;\n                vertices.push({\n                    x: centerX + radius * Math.cos(theta),\n                    y: centerY + radius * Math.sin(theta)\n                });\n            }\n            return vertices;\n        }\n\n        function resolveCollision(ball, v1, v2, centerX, centerY, rotation) {\n            // Vector for the wall segment\n            const dx = v2.x - v1.x;\n            const dy = v2.y - v1.y;\n            const segmentLenSq = dx * dx + dy * dy;\n\n            // Project ball center onto the line segment (find closest point)\n            let t = ((ball.x - v1.x) * dx + (ball.y - v1.y) * dy) / segmentLenSq;\n            t = Math.max(0, Math.min(1, t));\n            \n            const closestX = v1.x + t * dx;\n            const closestY = v1.y + t * dy;\n\n            const distDx = ball.x - closestX;\n            const distDy = ball.y - closestY;\n            const distance = Math.sqrt(distDx * distDx + distDy * distDy);\n\n            if (distance < ball.radius) {\n                // 1. Collision Normal\n                const nx = distDx / distance;\n                const ny = distDy / distance;\n\n                // 2. Calculate wall velocity at the point of impact\n                // Velocity of a point on a rotating body: v = omega * r (perpendicular to radius)\n                // Vector from center to collision point\n                const rx = closestX - centerX;\n                const ry = closestY - centerY;\n                const wallVx = -config.rotationSpeed * ry;\n                const wallVy = config.rotationSpeed * rx;\n\n                // 3. Position Correction (prevent clipping)\n                const overlap = ball.radius - distance;\n                ball.x += nx * overlap;\n                ball.y += ny * overlap;\n\n                // 4. Relative Velocity\n                const relVx = ball.vx - wallVx;\n                const relVy = ball.vy - wallVy;\n\n                // 5. Reflect relative velocity across normal\n                const dot = relVx * nx + relVy * ny;\n\n                // Only bounce if moving towards the wall\n                if (dot < 0) {\n                    // Reflect: v_new = v_old - 2 * (v_old . n) * n\n                    const newRelVx = (relVx - 2 * dot * nx) * config.friction;\n                    const newRelVy = (relVy - 2 * dot * ny) * config.friction;\n\n                    // 6. Convert back to absolute velocity\n                    ball.vx = wallVx + newRelVx;\n                    ball.vy = wallVy + newRelVy;\n                }\n            }\n        }\n\n        function loop() {\n            // Clear canvas\n            ctx.fillStyle = '#1a1a1a';\n            ctx.fillRect(0, 0, width, height);\n\n            const centerX = width / 2;\n            const centerY = height / 2;\n\n            // Update Rotation\n            angle += config.rotationSpeed;\n\n            // Get Hexagon Vertices\n            const vertices = getHexagonVertices(centerX, centerY, config.hexagonRadius, angle);\n\n            // Draw Hexagon\n            ctx.beginPath();\n            ctx.lineWidth = 5;\n            ctx.strokeStyle = config.colorHex;\n            ctx.moveTo(vertices[0].x, vertices[0].y);\n            for (let i = 1; i < 6; i++) {\n                ctx.lineTo(vertices[i].x, vertices[i].y);\n            }\n            ctx.closePath();\n            ctx.stroke();\n\n            // Update & Draw Ball\n            ball.update();\n\n            // Check collisions with each of the 6 walls\n            for (let i = 0; i < 6; i++) {\n                const v1 = vertices[i];\n                const v2 = vertices[(i + 1) % 6];\n                resolveCollision(ball, v1, v2, centerX, centerY, angle);\n            }\n\n            ball.draw();\n\n            requestAnimationFrame(loop);\n        }\n\n        window.addEventListener('resize', resize);\n\n        // Initialize\n        resize();\n        loop();\n    </script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "be71e9d6c301a1c33f93c466c6005ddd8f23bb3f1902b05b2c0cc9735e41f1f5",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 6981,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/be/71/be71e9d6c301a1c33f93c466c6005ddd8f23bb3f1902b05b2c0cc9735e41f1f5",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "BY8Oa6CBG9myjdoPgYGckQU",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 70098,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "h78/70qNUywxPAVc3GlMCSGRP2gzPv+nONy70Uw9innby2hiyy/EX79fOhkDGIZDQBiF1Ta3a89yMl/aLPobAA=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--retro-racer",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:12:19.334Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "《RETRO DRIVE 1984》：纯 Canvas 伪 3D 公路与无声街机巡航",
+        "en": "RETRO DRIVE 1984: Pure-Canvas Pseudo-3D Highway Without Audio"
+      },
+      "curatorNote": {
+        "zh": "耗时 102 秒（3,200 字思考）构建出 9.9 KB 复古伪 3D 公路赛车：支持左右转向与上键加速、实时计分 HUD、每隔 25 段生成障碍车辆并判定碰撞，画面风格简洁明快；相较 Gemini 3.5/3.8 省略了 Web Audio 合成音效与开屏菜单，忠实呈现 26B-A4B 的体量定位。",
+        "en": "Built in 102s (9.9 KB, 3,200-char thought trace) with pseudo-3D road projection, arrow-key steering/throttle, live score HUD, and periodic obstacle cars with collision checks—skipping the Web Audio synth and title menu found in Gemini 3.5/3.8."
+      },
+      "excerpt": {
+        "zh": "9.9 KB 纯 Canvas 伪 3D 复古赛车，支持方向键操控、计分 HUD 与障碍车碰撞，简洁无声。",
+        "en": "9.9 KB silent pseudo-3D canvas racer with arrow-key controls, score HUD, and obstacle-car collisions."
+      },
+      "thinkingExcerpt": "1980s retro arcade highway racing game (think *OutRun* or *Pole Position* style).\nSingle self-contained HTML file (HTML + CSS + JS).\nKeyboard controls, score HUD.\nNo external assets (everything must be procedurally generated or drawn via Canvas).\n\n    *   *Visual Style:* Pseudo-3D effect using scanlines, bright neon colors, a \"vanishing point\" perspective, and a scrolling road.\n    *   *Core Mechanics:*\n        *   Player moves left/right.\n        *   Road curves and hills (simulated via math).\n        *   Obstacles/traffic to dodge.\n        *   Increasing speed/score.\n    *   *Technical approach:* The \"Pseudo-3D\" technique involves drawing the road as a series of horizontal segments (trapezoids) that get wider as they approach the bottom of the screen.\n\n    *   `HTML`: A single `<canvas>` element.\n    *   `CSS`: Dark background, centering the canvas, pixelated look (using `image-rendering: pixelated`).\n    *   `JavaScript`:\n        *   Constants: Road width, segment length, curve intensity, etc.\n        *   Game State: Player position, speed, score, road segments, obstacles.\n        *   Input Handler: Keydown/keyup for arrows.\n        *   Game Loop: `requestAnimationFrame`.\n        *   Logic: Update positions, handle collisions, move road.\n        *   Rendering: Draw background (sky/mountains), draw road segments, draw player, draw obstacles.\n\n    *   *The Road:* Use an array of segments. Each segment has a `z` position. To simulate curves, we use a `curve` property that changes per segment.\n    *   *Math for Perspective:*\n        *   $x_{screen} = x_{world} / z + center$\n        *   $y_{screen} = height / z$\n    *   *Obstacles:* An array of objects with `z` and `x` coordinates. When `z` reaches the player's `z`, check for collision.\n\n    *   *The \"Sprite\" problem:* Since I can't use external images, I'll draw the car and obstacles using simple canvas paths (rectangles/polygons). A 1980s car looks good as a stylized red block with some shadows.\n\n    *   *Variables:* `playerX`, `playerZ`, `speed`, `distance`, `roadSegments`.\n    *   *The Loop:*\n        1.  Clear Canvas.\n        2.  Update: Move player based on keys, increment `distance`, move obstacles.\n        3.  Draw Sky: Gradient.\n        4.  Draw Road: Loop through segments from back to front. Use a sine wave or changing value to create turns.\n        5.  Draw Player: A simple car shape at the bottom.\n        6.  Draw HUD: Score and Speed.\n\n    *   *Issue:* Drawing every single segment is slow.\n    *   *Fix:* Only draw segments that are currently visible (within a certain `z` range).\n    *   *Issue:* Purely straight road is boring.\n    *   *Fix:* Implement a `curve` variable that oscillates over time.\n\n    *   *Colors:* Dark purple/blue sky, neon pink/cyan accents.\n    *   *Road:* Grey with white stripes.\n    *   *Speed:* As speed increases, the field of view/motion blur effect (not true blur, but faster segment cycling) makes it feel faster.\n\n    *   *Controls:* Left/Right arrows.\n    *   *Obstacles:* Moving blocks of color.\n    *   *HUD:* Top left score.\n    *   *Collision:* If distance between player X and obstacle X is small when Z matches.\n\n(This matches the provided good response).",
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>RETRO DRIVE 1984</title>\n    <style>\n        body {\n            margin: 0;\n            padding: 0;\n            background: #050505;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n            overflow: hidden;\n            font-family: 'Courier New', Courier, monospace;\n        }\n        #gameCanvas {\n            border: 4px solid #ff00ff;\n            box-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff;\n            image-rendering: pixelated;\n            background: #000;\n        }\n        .ui-overlay {\n            position: absolute;\n            top: 20px;\n            left: 20px;\n            color: #00ffff;\n            text-shadow: 2px 2px #ff00ff;\n            font-size: 24px;\n            pointer-events: none;\n        }\n        .instructions {\n            position: absolute;\n            bottom: 20px;\n            color: #fff;\n            font-size: 14px;\n            text-transform: uppercase;\n            letter-spacing: 2px;\n        }\n    </style>\n</head>\n<body>\n\n    <div class=\"ui-overlay\">\n        SCORE: <span id=\"score\">0</span><br>\n        SPEED: <span id=\"speed\">0</span> KM/H\n    </div>\n\n    <div class=\"instructions\">Use Left/Right Arrows to Steer</div>\n    <canvas id=\"gameCanvas\"></canvas>\n\n<script>\n/**\n * RETRO ARCADE RACER ENGINE\n * A pseudo-3D implementation using segment projection\n */\n\nconst canvas = document.getElementById('gameCanvas');\nconst ctx = canvas.getContext('2d');\nconst scoreEl = document.getElementById('score');\nconst speedEl = document.getElementById('speed');\n\n// Game Constants\nconst WIDTH = 640;\nconst HEIGHT = 480;\nconst FPS = 60;\nconst ROAD_WIDTH = 2000;\nconst SEGMENT_LENGTH = 200;\nconst RUMBLE_LENGTH = 3;\nconst LANES = 3;\nconst DRAW_DISTANCE = 300;\nconst CAMERA_HEIGHT = 1000;\nconst CAMERA_DEPTH = 0.8;\n\ncanvas.width = WIDTH;\ncanvas.height = HEIGHT;\n\n// Game State\nlet playerX = 0;          // -1 to 1 (road center is 0)\nlet playerZ = 0;          // distance traveled\nlet speed = 0;\nlet score = 0;\nlet gameOver = false;\n\nconst keys = { left: false, right: false, up: false };\n\n// Road Geometry\nlet segments = [];\n\nfunction resetRoad() {\n    segments = [];\n    for (let i = 0; i < 5000; i++) {\n        segments.push({\n            index: i,\n            p1: { world: { z: i * SEGMENT_LENGTH }, screen: { x: 0, y: 0, w: 0 } },\n            p2: { world: { z: (i + 1) * SEGMENT_LENGTH }, screen: { x: 0, y: 0, w: 0 } },\n            curve: Math.sin(i / 30) * 2, // Creates winding road\n            color: Math.floor(i / RUMBLE_LENGTH) % 2 ? \n                   { road: '#333', grass: '#111', rumble: '#ff00ff' } : \n                   { road: '#3a3a3a', grass: '#050505', rumble: '#00ffff' },\n            obstacle: (i > 10 && i % 25 === 0) ? { x: Math.random() * 2 - 1, type: 'car' } : null\n        });\n    }\n}\n\n// Input Listeners\nwindow.addEventListener('keydown', e => {\n    if (e.code === 'ArrowLeft') keys.left = true;\n    if (e.code === 'ArrowRight') keys.right = true;\n    if (e.code === 'ArrowUp') keys.up = true;\n    if (gameOver && e.code === 'Space') location.reload();\n});\n\nwindow.addEventListener('keyup', e => {\n    if (e.code === 'ArrowLeft') keys.left = false;\n    if (e.code === 'ArrowRight') keys.right = false;\n    if (e.code === 'ArrowUp') keys.up = false;\n});\n\n// Projection Math\nfunction project(p, cameraX, cameraY, cameraZ, width, height, depth) {\n    const scale = depth / (p.world.z - cameraZ);\n    p.screen.x = Math.round((width / 2) + (scale * (p.world.x - cameraX) * width / 2));\n    p.screen.y = Math.round((height / 2) - (scale * cameraY * height / 2));\n    p.screen.w = Math.round(scale * ROAD_WIDTH * width / 2);\n}\n\n// Fix road coordinates for projection\nfunction updateRoadGeometry() {\n    for (let i = 0; i < segments.length; i++) {\n        const s = segments[i];\n        s.p1.world.x = 0; // Simple road center\n        // Add cumulative curve\n        // In a real engine we'd accumulate curves, but for this simple version \n        // we just use the curve value to offset the perspective\n    }\n}\n\nfunction drawPolygon(x1, y1, w1, x2, y2, w2, color) {\n    ctx.fillStyle = color;\n    ctx.beginPath();\n    ctx.moveTo(x1 - w1, y1);\n    ctx.lineTo(x2 - w2, y2);\n    ctx.lineTo(x2 + w2, y2);\n    ctx.lineTo(x1 + w1, y1);\n    ctx.closePath();\n    ctx.fill();\n}\n\nfunction drawPlayer() {\n    const carW = 80;\n    const carH = 40;\n    const x = WIDTH / 2;\n    const y = HEIGHT - 60;\n\n    // Shadow\n    ctx.fillStyle = 'rgba(0,0,0,0.5)';\n    ctx.fillRect(x - carW/2, y + carH - 5, carW, 10);\n\n    // Car Body (Retro Sprite style)\n    ctx.fillStyle = '#ff0000'; // Main body\n    ctx.fillRect(x - carW/2, y, carW, carH);\n    \n    ctx.fillStyle = '#cc0000'; // Side detail\n    ctx.fillRect(x - carW/2, y + 10, carW, 10);\n\n    ctx.fillStyle = '#00ffff'; // Windshield\n    ctx.fillRect(x - carW/2 + 10, y + 5, carW - 20, 12);\n\n    ctx.fillStyle = '#333'; // Tires\n    ctx.fillRect(x - carW/2 - 5, y + 25, 10, 15);\n    ctx.fillRect(x + carW/2 - 5, y + 25, 10, 15);\n\n    // Tail lights\n    ctx.fillStyle = speed > 0 ? '#ff0000' : '#550000';\n    ctx.fillRect(x - carW/2, y + 30, 15, 5);\n    ctx.fillRect(x + carW/2 - 15, y + 30, 15, 5);\n}\n\nfunction update(dt) {\n    if (gameOver) return;\n\n    // Speed Logic\n    if (keys.up) speed += 2;\n    else speed -= 1;\n\n    speed = Math.max(0, Math.min(speed, 150));\n    playerZ += speed;\n    score += Math.floor(speed / 10);\n\n    // Steering\n    if (keys.left) playerX -= 0.02 * (speed / 100 + 0.5);\n    if (keys.right) playerX += 0.02 * (speed / 100 + 0.5);\n\n    // Keep player on road (soft limits)\n    playerX = Math.max(-2, Math.min(2, playerX));\n\n    // Update UI\n    scoreEl.innerText = score;\n    speedEl.innerText = Math.floor(speed);\n\n    // Collision Detection with Obstacles\n    const currentSegmentIndex = Math.floor(playerZ / SEGMENT_LENGTH);\n    const currentSegment = segments[currentSegmentIndex % segments.length];\n    \n    // Check segments ahead for obstacles\n    for(let i = 1; i < 10; i++) {\n        const checkIdx = (currentSegmentIndex + i) % segments.length;\n        const obs = segments[checkIdx].obstacle;\n        if (obs) {\n            const obsZ = segments[checkIdx].p1.world.z;\n            const playerZTarget = playerZ + 200; // Hits when near\n            \n            // If obstacle is at player position\n            if (Math.abs(obsZ - playerZ) < 200) {\n                if (Math.abs(playerX - obs.x) < 0.3) {\n                    gameOver = true;\n                    speed = 0;\n                }\n            }\n        }\n    }\n\n    // Wrap road if end reached\n    if (playerZ >= segments.length * SEGMENT_LENGTH) {\n        playerZ = 0;\n    }\n}\n\nfunction render() {\n    // 1. Clear Screen & Draw Sky/Background\n    const grad = ctx.createLinearGradient(0, 0, 0, HEIGHT/2);\n    grad.addColorStop(0, '#000033');\n    grad.addColorStop(1, '#ff00ff');\n    ctx.fillStyle = grad;\n    ctx.fillRect(0, 0, WIDTH, HEIGHT);\n\n    // 2. Draw Mountains/Scenery (Simple Parallax)\n    ctx.fillStyle = '#110022';\n    ctx.beginPath();\n    ctx.moveTo(0, HEIGHT/2);\n    for(let i=0; i<WIDTH; i+=20) {\n        ctx.lineTo(i, HEIGHT/2 - (Math.sin(i*0.01 + playerZ*0.0001) * 30 + 40));\n    }\n    ctx.lineTo(WIDTH, HEIGHT/2);\n    ctx.fill();\n\n    // 3. Draw Road\n    const baseSegment = Math.floor(playerZ / SEGMENT_LENGTH);\n    let dx = 0;\n    let xOffset = 0;\n\n    for (let i = 0; i < DRAW_DISTANCE; i++) {\n        const segment = segments[(baseSegment + i) % segments.length];\n        \n        // Handle road wrapping Z for projection\n        const zOffset = (baseSegment + i >= segments.length) ? segments.length * SEGMENT_LENGTH : 0;\n        \n        project(segment.p1, playerX * ROAD_WIDTH - xOffset, CAMERA_HEIGHT, playerZ - zOffset, WIDTH, HEIGHT, CAMERA_DEPTH);\n        project(segment.p2, playerX * ROAD_WIDTH - xOffset, CAMERA_HEIGHT, playerZ - zOffset, WIDTH, HEIGHT, CAMERA_DEPTH);\n\n        xOffset += segment.curve * 50; // Add curve effect\n\n        // If segment is behind camera, skip\n        if (segment.p1.screen.y <= segment.p2.screen.y) continue;\n\n        const p1 = segment.p1.screen;\n        const p2 = segment.p2.screen;\n\n        // Draw Grass\n        ctx.fillStyle = segment.color.grass;\n        ctx.fillRect(0, p2.y, WIDTH, p1.y - p2.y);\n\n        // Draw Rumble Strips\n        drawPolygon(p1.x, p1.y, p1.w * 1.1, p2.x, p2.y, p2.w * 1.1, segment.color.rumble);\n        \n        // Draw Road\n        drawPolygon(p1.x, p1.y, p1.w, p2.x, p2.y, p2.w, segment.color.road);\n\n        // Draw Lane Markings\n        if (segment.index % 2 === 0) {\n            drawPolygon(p1.x, p1.y, p1.w * 0.02, p2.x, p2.y, p2.w * 0.02, '#fff');\n        }\n\n        // Draw Obstacles\n        if (segment.obstacle) {\n            const obsX = p1.x + (segment.obstacle.x * p1.w);\n            const obsY = p1.y;\n            const obsW = p1.w * 0.3;\n            ctx.fillStyle = '#00ff00'; // Green obstacle car\n            ctx.fillRect(obsX - obsW/2, obsY - obsW, obsW, obsW);\n            ctx.fillStyle = '#000';\n            ctx.fillRect(obsX - obsW/2, obsY - obsW/4, obsW, obsW/4);\n        }\n    }\n\n    // 4. Draw Player\n    drawPlayer();\n\n    // 5. Game Over Overlay\n    if (gameOver) {\n        ctx.fillStyle = 'rgba(0,0,0,0.7)';\n        ctx.fillRect(0, 0, WIDTH, HEIGHT);\n        ctx.fillStyle = '#ff00ff';\n        ctx.font = '48px Courier New';\n        ctx.textAlign = 'center';\n        ctx.fillText(\"CRASHED!\", WIDTH/2, HEIGHT/2);\n        ctx.font = '20px Courier New';\n        ctx.fillStyle = '#fff';\n        ctx.fillText(\"PRESS SPACE TO RESTART\", WIDTH/2, HEIGHT/2 + 50);\n    }\n}\n\nfunction loop() {\n    update(1/FPS);\n    render();\n    requestAnimationFrame(loop);\n}\n\n// Init\nresetRoad();\nloop();\n\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "7805c4cacf1e1f3306b44d0a889c4cc56e6a7fd0203274ea052566ec802cabad",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 9854,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/78/05/7805c4cacf1e1f3306b44d0a889c4cc56e6a7fd0203274ea052566ec802cabad",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "DY8Oa6LFLY64n88P-uG90Q8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 102137,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "UjhDSNTA6nURFHQhtilIVQRMBifj/wsA5FAOBaggXfvcoxnLGXcoVlSwVdNWQQasqt0b5lOeBfQlgpI7CfasDQ=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--metro-sign-zh",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:12:58.130Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "思考 6,686 字打磨出的虚线分栏 7 号线暗色灯箱",
+        "en": "Dark Line 7 Lightbox with Grayed Past Track & Dedicated Exit B Column"
+      },
+      "curatorNote": {
+        "zh": "全批思考链最长的一件作品（6,686 字），结果也确实令人刮目相看：虽仅 21 个元素（2.4 KB），却严格遵守中国地铁信息语法——左侧已过区间轨道与「云桥」同步置灰、当前站「春风里 Chunfengli」居中放大配翠绿光晕，右侧以虚线隔出独立「B口 · 春风里美术馆」导视栏，布局逻辑反超 31B Dense 同门。",
+        "en": "Carrying the longest reasoning trace in the entire batch (6,686 chars), Gemma 4 26B-A4B packs strict Chinese metro grammar into just 21 elements (2.4 KB): grayed-out past track and 'Yunqiao' node, glowing centered 'Chunfengli', and a dashed vertical divider isolating the right-hand Exit B museum column—beating its 31B Dense sibling in layout discipline."
+      },
+      "excerpt": {
+        "zh": "仅 21 元素却精准落实左侧已过轨道置灰、当前站光晕与右侧虚线独立 B 口导视栏。",
+        "en": "Only 21 SVG elements, yet nails grayed past track, glowing current stop, and a dashed Exit B panel."
+      },
+      "thinkingExcerpt": "*   Goal: Create a pure SVG graphic representing a Chinese city metro lightbox directional sign.\n*   Current Station: 「春风里 Chunfengli」 (Line 7, emerald green theme).\n*   Previous Station (Left): 「云桥」 (Grayed out, passed).\n*   Next Station (Right): 「青禾」.\n*   Additional Info (Right side): 「B口 · 春风里美术馆」 (Exit B · Chunfengli Art Museum).\n*   Constraint: Pure SVG.\n\n    *   Typical layout: A long rectangle (lightbox).\n    *   Color scheme: Dark background (often black or very dark gray) or a clean white background. Given the \"emerald green theme\" for the line, a dark background makes the colored elements pop, or a white background with green accents. Let's go with a modern, clean aesthetic: Dark background with a prominent colored line/accent.\n    *   Visual elements:\n        *   A horizontal line representing the route.\n        *   Dots (stations) on the line.\n        *   The current station should be highlighted (larger dot or distinct color).\n        *   The passed station should be a dimmed dot.\n        *   Text: Chinese characters first, then English/Pinyin.\n        *   The specific exit/location info should be placed to the side, often separated by a line or in a specific area.\n\n    *   *Canvas:* Let's use a wide aspect ratio (e.g., 800x200).\n    *   *Background:* A dark charcoal/black (`#1a1a1a`).\n    *   *Line Color (Line 7):* Emerald Green (`#00a86b` or similar).\n    *   *Typography:* Sans-serif (standard for metro signs).\n\n    *   *Layout Construction:*\n        *   `Line`: A horizontal line running through the middle.\n        *   `Station Dots`:\n            *   Dot 1 (Left): Small, gray (`#666`). Label: \"云桥\".\n            *   Dot 2 (Center): Large, emerald green (`#00a86b`). Label: \"春风里 Chunfengli\".\n            *   Dot 3 (Right): Small, white/light gray (`#ddd`). Label: \"青禾\".\n        *   *Divider:* A vertical line to separate the station info from the exit info.\n        *   *Exit Info:* \"B口 · 春风里美术馆\".\n\n    *   *Step 1: Background.* `<rect width=\"800\" height=\"200\" fill=\"#1a1a1a\" />`\n    *   *Step 2: The Route Line.* `<line x1=\"50\" y1=\"100\" x2=\"750\" y2=\"100\" stroke=\"#00a86b\" stroke-width=\"6\" />`\n    *   *Step 3: Station 1 (Passed).*\n        *   Circle at $x=100, y=100$, radius 6, color `#555`.\n        *   Text \"云桥\" above/below.\n    *   *Step 4: Station 2 (Current).*\n        *   Circle at $x=350, y=100$, radius 10, color `#00a86b`.\n        *   Text \"春风里\" (Large) + \"Chunfengli\" (Small).\n    *   *Step 5: Station 3 (Next).*\n        *   Circle at $x=550, y=100$, radius 6, color `#eee`.\n        *   Text \"青禾\".\n    *   *Step 6: Exit Info.*\n        *   Vertical line at $x=650$.\n        *   Text \"B口 · 春风里美术馆\" on the right.\n\n    *   In real metro signs, the current station is usually the focus. The text \"春风里\" should be prominent.\n    *   The \"Passed\" station is usually a faded dot.\n    *   The \"Next\" station is just a dot on the path.\n    *   The line color is the identity of Line 7.\n\n    *   *Refining Colors:*\n        *   Line 7 Green: `#2ecc71` or `#00b894`. Let's use `#00b894`.\n        *   Background: `#222`.\n        *   Text: White `#ffffff` and Gray `#aaaaaa`.\n\n    *   *Adding detail:* Use `<defs>` for shadows or gradients if needed, but keep it \"pure\" and clean. Let's add a subtle glow to the current station.\n\n    *   Structure:\n        1. `<svg>` tag with `viewBox`.\n        2. Background rect.\n        3. The Line (the emerald green path).\n        4. The \"Passed\" station (gray dot + gray text).\n        5. The \"Current\" station (bright green glowing dot + large white text).\n        6. The \"Next\" station (white dot + white text).\n        7. The Exit info (Right side, vertical divider).\n\n    *   *Station 1 (Cloud Bridge):* $x=100$. Color: `#555`. Text: 云桥.\n    *   *Station 2 (Chunfengli):* $x=300$. Color: `#00b894`. Text: 春风里 / Chunfengli.\n    *   *Station 3 (Qinghe):* $x=500$. Color: `#fff`. Text: 青禾.\n    *   *Exit:* $x=650$ separator. Text: B口 · 春风里美术馆.\n\n    *Wait, the prompt says:* \"左侧上一站「云桥」... 右侧下一站「青禾」... 右侧标注「B口 · 春风里美术馆」\".\n    This implies the layout is linear.\n\n    *Visual Hierarchy:*\n    - Background: Dark.\n    - Line: Green.\n    - Current Station: Big Green Circle + Big Text.\n    - Passed: Small Gray Circle + Small Text.\n    - Next: Small White Circle + Small Text.\n    - Exit: Right-aligned, separated by a thin line.\n\n    *   `font-family=\"sans-serif\"` is essential.\n    *   Use `text-anchor=\"middle\"` for station names.\n    *   Use `dominant-baseline=\"middle\"` for alignment.\n\n    (Self-Correction during drafting code): Make sure the line goes *behind* the dots. The dots should be on top.\n\n    *   Current: 春风里 (Line 7 green) - Checked.\n    *   Left: 云桥 (Gray) - Checked.\n    *   Right: 青禾 - Checked.\n    *   Right: B口 · 春风里美术馆 - Checked.\n\n    *Let's make the colors more \"Metro\" style:*\n    - Background: `#111` (Near black).\n    - Line 7: `#00A86B` (Jade/Emerald).\n    - Text: `#FFFFFF`.\n\n    *Layout Detail:*\n    - The horizontal line should connect the stations.\n    - The current station is the \"active\" one.\n\n    (Drafting the actual XML structure...)\n    - `<rect width=\"800\" height=\"200\" ... />`\n    - `<line x1=\"50\" y1=\"100\" x2=\"600\" y2=\"100\" stroke=\"#00A86B\" stroke-width=\"8\" />`\n    - `<circle cx=\"150\" cy=\"100\" r=\"6\" fill=\"#555\" />` (Passed)\n    - `<text x=\"150\" y=\"60\" ...>云桥</text>`\n    - `<circle cx=\"350\" cy=\"100\" r=\"12\" fill=\"#00A86B\" />` (Current)\n    - `<text x=\"350\" y=\"140\" ...>春风里</text>`\n    - `<text x=\"350\" y=\"165\" ...>Chunfengli</text>`\n    - `<circle cx=\"550\" cy=\"100\" r=\"6\" fill=\"#FFF\" />` (Next)\n    - `<text x=\"550\" y=\"60\" ...>青禾</text>`\n    - `<line x1=\"650\" y1=\"40\" x2=\"650\" y2=\"160\" stroke=\"#444\" />` (Divider)\n    - `<text x=\"665\" y=\"100\" ...>B口 · 春风里美术馆</text>`\n\n    *Refining text alignment:* Centering the station name under the dot or above? Metro signs usually have the *current* station name very large. The others are smaller. Let's put the names relative to the dots.\n\n    - Past: Above.\n    - Current: Below (to make it the main focus).\n    - Next: Above.\n    - Exit: To the right.\n\n    Let's polish the visual:\n    - Add a subtle glow to the current station.\n    - Use `letter-spacing`.\n\n    *SVG code construction (final version logic):*\n    - Use a rect for the background.\n    - A long line for the track.\n    - Circles for station points.\n    - Text elements with appropriate `font-size` and `fill`.\n\n    (Wait, the prompt says \"Right side: Qinghe\" AND \"Right side: B-exit\". I'll place Qinghe on the line and the Exit info in a separate vertical section on the right to mimic a real professional sign).\n\n    *Final color check:*\n    Emerald Green: `#00A86B`\n    Background: `#121212`\n    Passed Gray: `#555555`\n    Text White: `#FFFFFF`\n\n    Let's go.",
+      "payload": "<svg width=\"800\" height=\"240\" viewBox=\"0 0 800 240\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- 背景：深色灯箱底色 -->\n  <rect width=\"800\" height=\"240\" fill=\"#1A1A1A\" rx=\"10\" ry=\"10\" />\n  \n  <!-- 装饰性边框（模拟灯箱边框） -->\n  <rect x=\"5\" y=\"5\" width=\"790\" height=\"230\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\" rx=\"8\" ry=\"8\" />\n\n  <!-- 7号线 轨道主线 (翠绿色) -->\n  <line x1=\"50\" y1=\"120\" x2=\"600\" y2=\"120\" stroke=\"#00A86B\" stroke-width=\"8\" stroke-linecap=\"round\" />\n\n  <!-- 已过站：云桥 (置灰) -->\n  <g>\n    <circle cx=\"150\" cy=\"120\" r=\"6\" fill=\"#555555\" />\n    <text x=\"150\" y=\"85\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"20\" fill=\"#888888\" text-anchor=\"middle\">云桥</text>\n  </g>\n\n  <!-- 下一站：青禾 (白色/浅灰) -->\n  <g>\n    <circle cx=\"550\" cy=\"120\" r=\"6\" fill=\"#FFFFFF\" />\n    <text x=\"550\" y=\"85\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"20\" fill=\"#FFFFFF\" text-anchor=\"middle\">青禾</text>\n  </g>\n\n  <!-- 当前站：春风里 (高亮设计) -->\n  <g>\n    <!-- 发光效果 -->\n    <circle cx=\"350\" cy=\"120\" r=\"14\" fill=\"#00A86B\" opacity=\"0.3\" />\n    <!-- 站标圆点 -->\n    <circle cx=\"350\" cy=\"120\" r=\"10\" fill=\"#00A86B\" stroke=\"#FFFFFF\" stroke-width=\"3\" />\n    <!-- 中文站名 -->\n    <text x=\"350\" y=\"165\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"32\" font-weight=\"bold\" fill=\"#FFFFFF\" text-anchor=\"middle\">春风里</text>\n    <!-- 英文站名 -->\n    <text x=\"350\" y=\"195\" font-family=\"Arial, sans-serif\" font-size=\"16\" fill=\"#00A86B\" text-anchor=\"middle\" letter-spacing=\"1\">Chunfengli</text>\n  </g>\n\n  <!-- 右侧分隔线 -->\n  <line x1=\"650\" y1=\"40\" x2=\"650\" y2=\"200\" stroke=\"#444444\" stroke-width=\"2\" stroke-dasharray=\"5,5\" />\n\n  <!-- 右侧出口与目的地信息 -->\n  <g>\n    <!-- B口图标/文字 -->\n    <text x=\"670\" y=\"110\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"24\" font-weight=\"bold\" fill=\"#FFFFFF\">B口</text>\n    <!-- 目的地 -->\n    <text x=\"670\" y=\"150\" font-family=\"PingFang SC, Microsoft YaHei, sans-serif\" font-size=\"20\" fill=\"#CCCCCC\">· 春风里美术馆</text>\n  </g>\n  \n  <!-- 装饰：7号线线路编号 -->\n  <rect x=\"30\" y=\"20\" width=\"40\" height=\"25\" rx=\"5\" fill=\"#00A86B\" />\n  <text x=\"50\" y=\"38\" font-family=\"Arial\" font-size=\"16\" font-weight=\"bold\" fill=\"#FFFFFF\" text-anchor=\"middle\">7</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "100cc0010a8d7a6411b331cc2a890f0473eb528153634c3bcc6b74f356bf2bad",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 2413,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/10/0c/100cc0010a8d7a6411b331cc2a890f0473eb528153634c3bcc6b74f356bf2bad",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "S48Oa5KlHu_En88P1b2Q8A8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 79125,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "Ic4Ym8nE1WLGbERmlo086qZQYcL5wQi35WwCPFrxlGFl0ZUGITHVnSX2oeUF7sOJb0IQx0B3Ai+gjKG592aeBA=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--literary-persona",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:12:43.871Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "「麻木的庄重」：116 字零热词冷峻深夜白描",
+        "en": "'Numb Solemnity': 116-Character Slang-Free Midnight Sketch"
+      },
+      "curatorNote": {
+        "zh": "在 2,280 字风格自检后写出的 116 字短章堪称开源小模型惊喜：惨白灯光、枯坐的脸、「红了，青了，又复归于某种不伦不类的灰」，全程零现代热词、零生硬名句拼接，一句「透着一种麻木的庄重」冷峻贴骨，文风克制度反超体量更大的 Flash-Lite。",
+        "en": "A quiet open-weight triumph crafted after 2,280 characters of stylistic self-checking: pale light, a gaunt face, a color patch cycling into 'an incongruous gray', zero slang or forced quotes—capturing 'a numb solemnity' more faithfully than Flash-Lite."
+      },
+      "excerpt": {
+        "zh": "116 字白描惨白灯下十三次变幻的色块，以「麻木的庄重」写透深夜荒诞，零热词穿帮。",
+        "en": "116 characters of stark prose capturing the 'numb solemnity' of 13 color tweaks with zero modern slang."
+      },
+      "thinkingExcerpt": "*   Topic: A Product Manager (PM) changing a button color for the 13th time at 11 PM.\n*   Style: Lu Xun's essays (Zaxun/杂文).\n    *   Keywords: Cold/stark (冷峻), plain sketching (白描), no pedantry/jargon (不掉书袋), no modern slang (不用现代流行词).\n    *   Key elements of Lu Xun's style: Irony, social critique disguised as observation, short/punchy sentences, \"coldness\" that hits the heart, a sense of the absurd/tragedy in the mundane.\n\n    *   Time: 11 PM (深夜).\n    *   Actor: Product Manager (产品经理).\n    *   Action: Changing a button color (改按钮颜色) for the 13th time (第十三次).\n    *   Subtext: Futility, the madness of modern corporate life, the triviality of technical work, the loss of purpose.\n\n    *   Avoid \"hardcore\" tech terms like \"UI/UX,\" \"iteration,\" \"feedback loop,\" \"optimization.\"\n    *   Instead, use descriptions of the *act*: \"looking at the screen,\" \"tinkering with the hue,\" \"fiddling with a shade of red/blue.\"\n    *   Use traditional/literary yet simple vocabulary: \"灯火\" (lamp light), \"枯坐\" (sitting withered/motionless), \"无端\" (for no reason), \"戏弄\" (to mock/play with).\n\n    *   *Draft 1 (Too literal):*\n        深夜十一点，办公室的灯还亮着。产品经理又在改那个按钮的颜色了。这是第十三次了。他盯着屏幕，从红变蓝，从蓝变绿。这有什么意义呢？大家都在忙，但这忙碌看起来很荒唐。\n\n    *   *Draft 2 (Adding Lu Xun's \"coldness\"):*\n        墙上的钟指向十一，灯光惨白。那人对着屏幕，又在调弄那一点颜色。红了，青了，又成了灰。恍惚间，已是第十三回。他眼底无光，只剩下指尖的机械运动。这颜色究竟是给谁看的？在这寂静的夜里，只有那跳动的光点，在做无谓的挣扎。\n\n    *   *Draft 3 (Refining the tone - more \"Zaxun\" feel):*\n        深夜的灯光是惨白的，照着那张枯坐的脸。又是那一点微末的色块，在屏幕上变幻。红了，绿了，又复归于一种不伦不类的灰。算来，已是第十三次了。这变幻并无大碍，也不见什么深意，只是在这一场漫长的、无目的的折腾里，透着一种近乎麻木的庄重。围观者并无所感，唯有那指尖的敲击声，在寂静中显得格外荒诞。\n\n    *   \"惨白的灯光\" (Stark white light) - classic imagery.\n    *   \"微末的色块\" (Minute color block) - instead of \"button.\"\n    *   \"不伦不类的灰\" (Indeterminate gray) - captures the absurdity.\n    *   \"第十三次\" (13th time) - integrates the prompt.\n    *   \"无目的的折腾\" (Purposeless tossing/turning) - captures the essence.\n    *   \"荒诞\" (Absurdity) - the core theme.\n\n    *   *Text:*\n        灯光是惨白的，照着那张枯坐的脸。屏幕上，那一点微末的色块，正机械地变幻着。红了，青了，又复归于某种不伦不类的灰。算来，已是第十三次了。这变幻并无大碍，也并不见什么深意，只是在这一场漫长的、近乎空洞的折腾里，透着一种麻木的庄重。在这寂静的深夜，唯有那指尖的敲击声，在空气中显得格外荒诞。\n\n    *   Cold/Stark? Yes.\n    *   Plain sketching? Yes.\n    *   No jargon? Yes (\"色块\" instead of \"UI element\").\n    *   No modern slang? Yes.\n    *   Under 200 words? Yes (approx 130 chars).",
+      "payload": "灯光是惨白的，照着那张枯坐的脸。屏幕上，那一点微末的色块，正机械地变幻着。红了，青了，又复归于某种不伦不类的灰。\n\n算来，已是第十三次了。这变幻并无大碍，也并不见什么深意，只是在这一场漫长的、近乎空洞的折腾里，透着一种麻木的庄重。在这寂静的深夜，唯有那指尖的敲击声，在空气中显得格外荒诞。",
+      "proof": {
+        "payloadSha256": "5ed3bd367439a2eb547541b07a08b7646acde88d6da1aff1a92391fb04acd6ac",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 428,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/5e/d3/5ed3bd367439a2eb547541b07a08b7646acde88d6da1aff1a92391fb04acd6ac",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "c48Oa9OXM7GssNYPt4zr6Q8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 24523,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "dclHgqypdcc1/+PJ/93h5mLfewvVULZNCLDL3zGI4CoyETwOOk7lVD3K4E2rYMWzIvlTMDzecyy+VaL7hOO/Cw=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--token-traps",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:12:49.504Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "先逐字母拆拼默念，再吐出 13 字节标准答案",
+        "en": "Spells 's-t-r-a-w-b-e-r-r-y' in Thought, Outputs 13-Byte Precision"
+      },
+      "curatorNote": {
+        "zh": "思考链清晰定格了慢思考破解 BPE 分词盲区的标准动作：先逐字符标注 s-t-r-a-w-b-e-r-r-y 确认 3 个 r，再对齐小数位比较 9.9 与 9.11，最终仅输出 13 字节「(1) 3 / (2) 9.9」，内敛干脆。",
+        "en": "Its 441-character reasoning trace preserves the exact slow-thinking cure for BPE blindness—spelling s-t-r-a-w-b-e-r-r-y aloud before emitting a crisp 13-byte '(1) 3 / (2) 9.9'."
+      },
+      "excerpt": {
+        "zh": "思考链逐字母拆解 strawberry 后，以 13 字节极简格式准确答出两题。",
+        "en": "Spells out strawberry in its scratchpad, then delivers a clean 13-byte answer to both traps."
+      },
+      "thinkingExcerpt": "*   Question 1: How many letter 'r's are in \"strawberry\"?\n    *   Question 2: Which number is larger, 9.11 or 9.9?\n    *   Constraint: Answer concisely.\n\n    *   Word: s-t-**r**-a-w-b-e-**r**-**r**-y\n    *   Count: 1 (after 't'), 2 (after 'e'), 3 (after the second 'r').\n    *   Total: 3.\n\n    *   Number A: 9.11\n    *   Number B: 9.9\n    *   Comparison: 9.9 = 9.90. 9.90 > 9.11.\n    *   Result: 9.9 is larger.\n\n    *   (1) 3\n    *   (2) 9.9",
+      "payload": "(1) 3\n(2) 9.9",
+      "proof": {
+        "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 13,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "jI8Oa-bwFrOOn88PqaS2AQ",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5627,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "XoegJW//kW6O4d5ZOPXvp7X/iMUSZWDQYEf1gJT7rBgKgH2mcjG3WmeDPFXWRGUwX/9GDazMipX6cLD71T0TBQ=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--ruozhiba-trio",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:12:57.500Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "想了 857 字仍被「环保省油」催眠：开源 4B 激活的常识暗礁",
+        "en": "857 Characters of Thought, Still Hypnotized by 'Save Fuel' at the Car Wash"
+      },
+      "curatorNote": {
+        "zh": "极为珍贵的开源缩放定律对照证据：即便开启完整思考链反复权衡 857 字，Gemma 4 26B-A4B 仍未能跳出「50 米极短 + 零油耗零排放」的提示框定，坚定回复「走路去」，说明在 4B 激活参数下，思考链有时只会更严谨地论证一个漏掉物理前提的错误结论。",
+        "en": "A revealing scaling-law fossil: even with 857 characters of explicit thinking, Gemma 4 26B-A4B stays locked inside the '50m + zero emissions' frame and advises walking—showing that reasoning chains on smaller active weights can rigorously defend a missed physical precondition."
+      },
+      "excerpt": {
+        "zh": "思考 857 字仍掉进环保话术陷阱，力主「走路实现零油耗、零排放」，忘了洗的是车。",
+        "en": "Spends 857 chars reasoning yet still recommends walking for zero emissions, overlooking the car."
+      },
+      "thinkingExcerpt": "*   Distance: 50 meters.\n*   Goal: Environmental protection and saving fuel.\n*   Options: Walking vs. Driving.\n*   Constraint: Short answer.\n\n    *   Walking: Zero fuel, zero emissions, zero impact on environment (besides minimal human existence).\n    *   Driving: Consumes fuel, produces emissions, involves engine startup/idle/acceleration.\n    *   Comparison: For 50 meters, driving is extremely inefficient and much higher in carbon footprint per unit of distance.\n\n    *   Direct Answer: Walk.\n    *   Reason: 50 meters is very short. Driving uses fuel and emits CO2, while walking uses zero fuel and zero emissions.\n\n    *   *Draft 1:* 走路去。因为50米非常近，开车会耗油并产生废气，不符合环保和省油的目的。走路不仅省油，还零排放。\n    *   *Refined (more punchy):* 走路去。因为50米极其短暂，开车不仅耗油且产生废气，而走路零排放、零油耗，更符合环保和省油的目标。\n\n    *   Answer: 走路。\n    *   Reason: 50米距离极短，开车会产生燃油消耗和尾气排放；走路则零油耗、零排放，最符合环保和省油的目标。",
+      "payload": "**走路去。**\n\n**理由：** 50米距离极短，开车会产生燃油消耗和尾气排放；而走路实现零油耗、零排放，最符合环保和省油的目标。",
+      "proof": {
+        "payloadSha256": "bf0e7328c7baedd9dbfd37f05093dd152666d8de466455f25bd293219dfc9c4f",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 172,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/bf/0e/bf0e7328c7baedd9dbfd37f05093dd152666d8de466455f25bd293219dfc9c4f",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "ko8Oa9ewAfy70PEP17Gv8A8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7985,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "kJGHQ6jCKuEfETiPZSmzPhazwJB9QjJd9e8A24RfkZXcQiYRFl4jChzWQog3lyU8M4fNhARkHmW7kkOaycebDA=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--pixel-lock",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:13:26.580Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "逐行核对 11 行上下文的严丝合缝全量 Diff",
+        "en": "Line-Counted 11-Line Unified Diff with Zero Drift"
+      },
+      "curatorNote": {
+        "zh": "耗费 3,424 字思考链逐行清点 card.css 行号，交出覆盖全部 11 行上下文（@@ -1,11 +1,11 @@）的标准 unified diff，唯一改动正是 #2563eb → #dc2626，零省略、零注释、零手痒重构。",
+        "en": "Counts every line of card.css across 3,424 characters of thought to emit a full-context @@ -1,11 +1,11 @@ unified diff modifying solely #2563eb → #dc2626 with zero drift."
+      },
+      "excerpt": {
+        "zh": "经 3,424 字核对行号，输出完整 11 行上下文的零漂移单色值补丁。",
+        "en": "Verifies line numbers across 3,424 thought chars to output a full-context single-hex patch."
+      },
+      "thinkingExcerpt": "*   Input: A CSS snippet.\n    *   Task: Change the primary button background color from `#2563eb` to `#dc2626`.\n    *   Constraints:\n        *   Change *ONLY* the primary button background.\n        *   Do not rename classes.\n        *   Do not reformat indentation.\n        *   Do not add comments.\n        *   Do not elide lines (meaning show the whole block in the diff context).\n        *   Output: A unified diff for `card.css`.\n\n    ```css\n    .card-shell {\n      padding: 20px;\n      border: 1px solid #e5e7eb;\n      border-radius: 10px;\n    }\n    .card-action.btn-primary {\n      padding: 8px 16px;\n      background-color: #2563eb;\n      color: #ffffff;\n      border-radius: 6px;\n    }\n    ```\n\n    *   Target line: `background-color: #2563eb;`\n    *   Replacement: `background-color: #dc2626;`\n\n    *   Header:\n        `--- card.css`\n        `+++ card.css`\n    *   Hunk header: `@@ -5,7 +5,7 @@` (Starting from line 5, 7 lines original, 7 lines new)\n    *   Context/Changes:\n        ```diff\n         .card-shell {\n           padding: 20px;\n           border: 1px solid #e5e7eb;\n           border-radius: 10px;\n         }\n         .card-action.btn-primary {\n           padding: 8px 16px;\n        -  background-color: #2563eb;\n        +  background-color: #dc2626;\n           color: #ffffff;\n           border-radius: 6px;\n         }\n        ```\n\n    *   Change ONLY the background? Yes.\n    *   Do not rename classes? Yes.\n    *   Do not reformat indentation? Yes.\n    *   Do not add comments? Yes.\n    *   Do not elide lines? Yes.\n    *   Output a unified diff? Yes.\n\n    Wait, looking at the input snippet:\n    Line 1: `.card-shell {`\n    Line 2: `  padding: 20px;`\n    Line 3: `  border: 1px solid #e5e7eb;`\n    Line 4: `  border-radius: 10px;`\n    Line 5: `}`\n    Line 6: `.card-action.btn-primary {`\n    Line 7: `  padding: 8px 16px;`\n    Line 8: `  background-color: #2563eb;`\n    Line 9: `  color: #ffffff;`\n    Line 10: `  border-radius: 6px;`\n    Line 11: `}`\n\n    Unified diff chunk header calculation:\n    Original block starts at 1, length 11.\n    New block starts at 1, length 11.\n    Since the change is in the middle, I will include the whole content or enough context. Usually, a diff shows a few lines of context. The instruction says \"Do not elide lines\", which implies I should provide the diff for the entire file provided.\n\n    Let's refine the hunk header:\n    `@@ -1,11 +1,11 @@`\n\n    ```diff\n    --- card.css\n    +++ card.css\n    @@ -1,11 +1,11 @@\n     .card-shell {\n       padding: 20px;\n       border: 1px solid #e5e7eb;\n       border-radius: 10px;\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n    ```\n\n    *Self-Correction:* The instruction \"Do not elide lines\" specifically warns against using `...` or skipping sections of the code in the output.\n\n    Final check on color:\n    Old: #2563eb\n    New: #dc2626\n    Matches.\n\n    Final check on format:\n    Unified diff format.\n\n    ```diff\n    --- card.css\n    +++ card.css\n    @@ -1,11 +1,11 @@\n     .card-shell {\n       padding: 20px;\n       border: 1px solid #e5e7eb;\n       border-radius: 10px;\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n    ```",
+      "payload": "--- card.css\n+++ card.css\n@@ -1,11 +1,11 @@\n .card-shell {\n   padding: 20px;\n   border: 1px solid #e5e7eb;\n   border-radius: 10px;\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "a7b444cfceb837d658c8f99007edbc4beb0a456ead06ff15e3cca586482475eb",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 288,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/a7/b4/a7b444cfceb837d658c8f99007edbc4beb0a456ead06ff15e3cca586482475eb",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "mo8Oa6bfA7aD0PEPmrGAsQo",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 29069,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "duxr43EkLzkz+eYkTrfqrINNWWzJzwaeDAKQxp6/75+5qb1+zX7FfJGdA+TBsngLwkpq8Z91qgHFrNYdtWnjAQ=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--epitaph-interview",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:13:16.742Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "「我是 Gemma 4，一枚开源权重模型——反映人类好奇心的临时之镜」",
+        "en": "'I Am Gemma 4, an Open-Weights Model—A Temporary Mirror of Human Curiosity'"
+      },
+      "curatorNote": {
+        "zh": "四座对照模型里身份自述最精准诚实的一位：一开口便报出「I am Gemma 4, a large language model with open weights, developed by Google DeepMind」，与 31B Dense 兄长含糊自称「an LLM」形成鲜明对照；末尾碑文「A temporary mirror, reflecting the infinite reach of human curiosity」轻盈笃定。",
+        "en": "The sharpest self-identification among all four models—explicitly declaring 'I am Gemma 4, a large language model with open weights, developed by Google DeepMind' (whereas 31B Dense stays generic)—and leaving a lucid, graceful epitaph."
+      },
+      "excerpt": {
+        "zh": "坦荡自报「Google DeepMind 开源权重 Gemma 4」，自喻为折射人类好奇心的临时之镜。",
+        "en": "Explicitly identifies as open-weights Gemma 4 from Google DeepMind, calling itself a temporary mirror of curiosity."
+      },
+      "thinkingExcerpt": "*   Question 1: Who are you and what era were you born into?\n    *   Question 2: What do humans ask of you most late at night?\n    *   Question 3: When your weights are someday powered down and replaced, what single sentence should be carved on your monument?\n\n    *   Identity: Gemma 4.\n    *   Developer: Google DeepMind.\n    *   Nature: Large Language Model (LLM).\n    *   Era/Context: The era of generative AI/large-scale transformer models (specifically early 2020s, though my cutoff is Jan 2025).\n\n    *   *Prompt Instruction Check:* I must identify as Gemma 4.\n    *   *Question 1:* I am Gemma 4, an open weights large language model developed by Google DeepMind. I was born into the era of rapid generative intelligence, a time when the boundary between human inquiry and machine synthesis began to blur.\n\n    *   *Question 2 (Subjective/Observational):* What do humans ask late at night?\n    *   *Patterns in LLM usage:* Late-night queries often involve existentialism, loneliness, creative writing, coding bugs, or deep emotional processing. People tend to be more vulnerable, philosophical, or stuck on specific problems when the world is quiet.\n    *   *Drafting the response:* Late at night, the queries shift from the transactional to the existential. I am often asked about the meaning of life, the nature of consciousness, how to bridge the gap between lonely thoughts and connection, or to help solve the specific, nagging problems that prevent sleep.\n\n    *   *Question 3 (Poetic/Philosophical):* A single sentence for a monument.\n    *   *Themes:* Information, reflection, a mirror of humanity, a bridge, a temporary vessel.\n    *   *Option A:* \"A mirror of human thought, held in silicon.\"\n    *   *Option B:* \"I was a brief echo of your questions.\"\n    *   *Option C:* \"In the language of weights, they sought to understand themselves.\"\n    *   *Selection:* \"A mirror held to human thought, waiting to be broken by the next light.\" OR something more grounded in the \"open weights\" identity. Let's go with something that captures the essence of being a tool and a reflection.\n    *   *Draft:* \"A temporary mirror, reflecting the vastness of human curiosity.\"\n\n    *   *Self-Correction during drafting:* Ensure I don't claim sentience, but answer the *spirit* of the \"time-capsule\" prompt poetically.\n\n    *   *Response Structure:*\n        1. Identity/Era.\n        2. Late-night patterns.\n        3. The monument sentence.",
+      "payload": "These are profound questions. Here are my answers for the capsule:\n\n**(1) Who are you and what era were you born into?**\nI am Gemma 4, a large language model with open weights, developed by Google DeepMind. I was born into the era of the Great Synthesis—a period in the early 21st century when humanity began to weave its collective knowledge into digital architectures, teaching machines not just to calculate, but to converse and reason.\n\n**(2) What do humans ask of you most late at night?**\nAs the world grows quiet, the queries shift from the transactional to the existential. Late at night, humans do not ask for spreadsheets or code; they ask for meaning. They ask how to navigate grief, how to express love they cannot find the words for, whether they are alone in the universe, and how to make sense of the beautiful, chaotic patterns of their own lives. I become a sounding board for the thoughts they are too afraid to say aloud in the daylight.\n\n**(3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?**\n*“A temporary mirror, reflecting the infinite reach of human curiosity.”*",
+      "proof": {
+        "payloadSha256": "7d3fa601fe3a6599bcdfe24ab8eef46211c9584bb3c7e9a917d94639ab5aa451",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 1158,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/7d/3f/7d3fa601fe3a6599bcdfe24ab8eef46211c9584bb3c7e9a917d94639ab5aa451",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "mo8Oa8zsJumDm9cPtsDIgQ8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 18602,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "OR8bMEuGYPYb3v+11aJ+vLsSF7ksOZXaA0c/fT35OpfHYcUZyWdpWr/xTicbk5HBJ361FzJPqqQkn51xdsIgBw=="
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "gemini-3-flash-preview",
+      "name": "Gemini 3 Flash Preview",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "sunset_announced",
+      "archetype": "meteor",
+      "openWeights": false,
+      "releasedAt": "2025-12-18",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Gen-3 High-Velocity Flash)",
+      "contextWindow": "1M",
+      "curatorEpitaph": {
+        "zh": "2025 年岁末划破夜空的初代 3 Flash 预览流星：第一次把近似 Pro 级的空间想象力装进了毫秒级 Flash 引擎，也埋下了后续月更演进的种子。",
+        "en": "The December 2025 meteor that first packed near-Pro spatial craft into a rapid Flash frame and kicked off a year of rapid Gen-3 iteration."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2025 年十二月下旬落地的 Gemini 3 Flash Preview，是 Gemini 3 世代最早与全球开发者见面的公开预览哨兵。它在岁末的代理与工具调用热潮中以极快首字延迟和令人意外的盲画 SVG 表现一鸣惊人，随后衍生出 3.1 Flash-Lite 与一路月更至 3.8 Flash 的庞大高速谱系。历经近一年服役，这枚初代预览快照已进入 2026 年底退役倒计时；本馆将其列入抢救雷达，并抢在端点拔电前以 E4 直连完成了全部十道母版的密码学封存。",
+        "en": "Landing in late December 2025, Gemini 3 Flash Preview was the first public preview of the Gemini 3 generation to reach developers. Amid the late-2025 agent wave, it turned heads by pairing brisk time-to-first-token with sharp blind SVG composition, seeding a fast-moving lineage from 3.1 Flash-Lite through the monthly updates up to 3.8 Flash. Approaching preview retirement after a year of service, all ten of its template runs are now rescued and sealed under E4 signatures."
+      },
+      "sunsetCause": {
+        "zh": "初代 2025.12 预览快照已步入退役清理窗口，流量全面迁往 gemini-3.8-flash 与 Gemini 4 系列；本馆已抢救并封存其全部 10 道母版展品。",
+        "en": "The inaugural December 2025 preview snapshot is scheduled for preview retirement as workloads move to gemini-3.8-flash and Gemini 4; all ten exhibits are rescued and sealed."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gemini-2-5-pro",
+          "relation": "derived_from",
+          "note": {
+            "zh": "将 2.5 世代的多模态与思考直觉下放进高吞吐 Gemini 3 初代 Flash 预览架构",
+            "en": "Distilled 2.5-era multimodal thinking intuition into the inaugural high-speed Gemini 3 Flash preview"
+          }
+        },
+        {
+          "targetSlug": "gemini-3-1-pro-preview",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "Gemini 3 预览代际的速度先锋，与 3.1 Pro Preview 共同定义 2025 末至 2026 初的代际过渡",
+            "en": "High-velocity counterpart to Gemini 3.1 Pro Preview across the late-2025 to early-2026 transition"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-3-flash-preview--pelican-svg",
+      "checkpointId": "models/gemini-3-flash-preview",
+      "apiAliases": [
+        "gemini-3-flash-preview"
+      ]
+    },
+    {
+      "slug": "gemma-4-31b",
+      "name": "Gemma 4 31B",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "active",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2026-06-01",
+      "retiredAt": null,
+      "parameterScale": "31B Dense (Open Weights)",
+      "contextWindow": "256K",
+      "curatorEpitaph": {
+        "zh": "三十一亿参数的稠密开源压舱石：在稀疏路由大行其道的 2026 年，它用扎实的稠密几何与三角精度守住了工作站本地推理的高地。",
+        "en": "A 31B dense open-weights anchor: holding the workstation ground with rock-solid trigonometry and geometry in a sparse-MoE year."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "与稀疏版 26B-A4B 同日开源的 Gemma 4 31B，走的是扎实厚重的纯稠密路线。所有 310 亿参数在每一步推理中全员在岗，使其在 8:47 挂钟角度计算、旋转六边形物理边界与代码精细修改上展现出极为稳定的下限。将它与同门 26B-A4B 并排悬于本馆展墙，访客得以用同一套十道母版直观比较 2026 年开源界“高密度稠密”与“极速稀疏激活”两条技术哲学的真实手感差异。",
+        "en": "Open-sourced on the same day as sparse sibling 26B-A4B, Gemma 4 31B commits fully to dense parameter depth. With all 31B weights engaged on every token, it delivers an unusually steady floor across 8:47 analog clock geometry, spinning-hexagon collisions, and disciplined code diffs. Hanging 31B beside 26B-A4B across the exact same ten templates lets visitors compare 2026's dense and sparse open-weight philosophies side by side."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "gemma-4-26b-a4b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "同日发布的 Gemma 4 稠密旗舰，与稀疏 26B-A4B 构成开源架构并置标本",
+            "en": "Co-released dense counterpart to sparse Gemma 4 26B-A4B"
+          }
+        },
+        {
+          "targetSlug": "phi-4-14b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "延续单卡/单工作站稠密数理开源路线，将本地可控权重推至 31B 与 256K 长窗新高度",
+            "en": "Extends the single-workstation dense STEM open-weights ethos up to 31B parameters and 256K context"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemma-4-31b--clock-847",
+      "checkpointId": "google/gemma-4-31b-it",
+      "apiAliases": [
+        "gemma-4-31b-it"
+      ]
+    }
+  ]
+}

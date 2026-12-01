@@ -108,6 +108,8 @@
         "vaultObjectKey": "sha256/3c/02/3c029068e79e5133e0c6379fa7762e636bb16994f30a9321d880d71f593e3c65",
         "requestedModel": "mixtral-8x7b-instruct-v0.1",
         "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
         "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
@@ -149,6 +151,8 @@
         "vaultObjectKey": "sha256/c8/ec/c8ec4047cfd56fa377a6a3a0a5a50ff05a6659f579ff1882352af825fefe0b1b",
         "requestedModel": "mixtral-8x7b-instruct-v0.1",
         "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
         "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
@@ -190,6 +194,8 @@
         "vaultObjectKey": "sha256/25/27/2527eb31623bb1808133b943ff67a687b105f805bc59494b09556518f42a46ec",
         "requestedModel": "mixtral-8x7b-instruct-v0.1",
         "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
         "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
@@ -231,6 +237,8 @@
         "vaultObjectKey": "sha256/57/fe/57fe0291d6cac2e933bc303b0cc463e43941dd15096e09c40e3975cacc3b7656",
         "requestedModel": "mixtral-8x7b-instruct-v0.1",
         "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
         "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
@@ -272,6 +280,8 @@
         "vaultObjectKey": "sha256/88/82/8882da9002fb167f4dc89814decde4aa20bb4289b6070241beefa489ce087681",
         "requestedModel": "mixtral-8x7b-instruct-v0.1",
         "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
         "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1 (bf16)",
@@ -324,7 +334,11 @@
           }
         }
       ],
-      "featuredExhibitId": "gpt-3-5-turbo-0301--pelican-svg"
+      "featuredExhibitId": "gpt-3-5-turbo-0301--pelican-svg",
+      "checkpointId": "gpt-3.5-turbo-0301",
+      "apiAliases": [
+        "gpt-3.5-turbo"
+      ]
     },
     {
       "slug": "yi-34b-chat",

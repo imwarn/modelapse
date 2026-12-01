@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <!-- Soft outer drop shadow for the entire clock -->
+    <filter id="clock-shadow" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#05080f" flood-opacity="0.35" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#05080f" flood-opacity="0.15" />
+    </filter>
+
+    <!-- Realistic shadow for the hands (cast downward and slightly right) -->
+    <filter id="hand-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="3" dy="7" stdDeviation="4" flood-color="#000000" flood-opacity="0.28" />
+    </filter>
+
+    <!-- Close shadow for the second hand -->
+    <filter id="sec-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="5" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+
+    <!-- Inner bezel shadow to give depth to the recessed dial -->
+    <radialGradient id="inner-depth" cx="50%" cy="50%" r="50%" fx="50%" fy="53%">
+      <stop offset="88%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="97%" stop-color="#000000" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.25" />
+    </radialGradient>
+
+    <!-- Dial face gradient -->
+    <radialGradient id="dial-grad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#f8f9fa" />
+      <stop offset="100%" stop-color="#eceef2" />
+    </radialGradient>
+
+    <!-- Metallic outer frame gradient -->
+    <linearGradient id="frame-outer" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#434a54" />
+      <stop offset="45%" stop-color="#282c34" />
+      <stop offset="55%" stop-color="#1e2229" />
+      <stop offset="100%" stop-color="#12151a" />
+    </linearGradient>
+
+    <!-- Metallic inner bezel bevel -->
+    <linearGradient id="frame-inner" x1="85%" y1="90%" x2="15%" y2="10%">
+      <stop offset="0%" stop-color="#3b424d" />
+      <stop offset="50%" stop-color="#181b20" />
+      <stop offset="100%" stop-color="#0d0f12" />
+    </linearGradient>
+
+    <!-- Brass/Gold inner accent ring -->
+    <linearGradient id="brass-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5c158" />
+      <stop offset="50%" stop-color="#b5903b" />
+      <stop offset="100%" stop-color="#f3d87d" />
+    </linearGradient>
+
+    <!-- Glass reflection gradient -->
+    <linearGradient id="glass-shine" x1="20%" y1="0%" x2="60%" y2="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4" />
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Center cap metallic gradient -->
+    <linearGradient id="cap-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#b0b5bc" />
+    </linearGradient>
+
+    <!-- Reusable Tick Marks -->
+    <!-- Major Hour Tick (12, 3, 6, 9) -->
+    <g id="tick-major">
+      <rect x="-3.5" y="-212" width="7" height="24" rx="1.5" fill="#1b1e23" />
+    </g>
+    <!-- Standard Hour Tick -->
+    <g id="tick-hour">
+      <rect x="-2.5" y="-212" width="5" height="18" rx="1" fill="#2c3038" />
+    </g>
+    <!-- Minute Tick -->
+    <g id="tick-min">
+      <rect x="-1" y="-212" width="2" height="7" rx="0.5" fill="#8c939e" />
+    </g>
+    <!-- 5-Minute Cluster (1 Hour Tick + 4 Minute Ticks) -->
+    <g id="cluster">
+      <use href="#tick-min" transform="rotate(6)" />
+      <use href="#tick-min" transform="rotate(12)" />
+      <use href="#tick-min" transform="rotate(18)" />
+      <use href="#tick-min" transform="rotate(24)" />
+    </g>
+  </defs>
+
+  <style>
+    .numeral {
+      font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      fill: #1b1e23;
+      text-anchor: middle;
+      dominant-baseline: central;
+      letter-spacing: -1px;
+    }
+    .numeral-major {
+      font-size: 42px;
+      font-weight: 800;
+      fill: #111317;
+    }
+    .brand {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #6c737f;
+      letter-spacing: 4px;
+      text-anchor: middle;
+    }
+    .sub-brand {
+      font-family: "Georgia", serif;
+      font-size: 9px;
+      font-style: italic;
+      fill: #8c939e;
+      letter-spacing: 1px;
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Subtle Background to frame the clock -->
+  <rect width="100%" height="100%" fill="#e4e8ec" />
+  <radialGradient id="bg-vignette" cx="50%" cy="50%" r="70%">
+    <stop offset="40%" stop-color="#eef1f5" stop-opacity="1" />
+    <stop offset="100%" stop-color="#cfd6df" stop-opacity="1" />
+  </radialGradient>
+  <rect width="100%" height="100%" fill="url(#bg-vignette)" />
+
+  <!-- ==================== CLOCK BODY ==================== -->
+  <g transform="translate(300, 300)">
+    
+    <!-- Outer Case with Shadow -->
+    <circle r="256" fill="url(#frame-outer)" filter="url(#clock-shadow)" />
+    
+    <!-- Case Rim Highlight -->
+    <circle r="255" fill="none" stroke="#5a6270" stroke-width="1" opacity="0.5" />
+    
+    <!-- Inner Bevel -->
+    <circle r="234" fill="url(#frame-inner)" />
+    
+    <!-- Recessed Brass Accent Ring -->
+    <circle r="225" fill="url(#brass-ring)" />
+    
+    <!-- Main Dial Face -->
+    <circle r="223" fill="url(#dial-grad)" />
+
+    <!-- Subtle Inner Contour Line -->
+    <circle r="138" fill="none" stroke="#dcdfe5" stroke-width="1" />
+    <circle r="212" fill="none" stroke="#e4e7ec" stroke-width="0.75" />
+
+    <!-- ==================== TICKS & MARKERS ==================== -->
+    <!-- 60 Minute Ticks (grouped in 12 clusters of 4) -->
+    <g>
+      <use href="#cluster" transform="rotate(0)" />
+      <use href="#cluster" transform="rotate(30)" />
+      <use href="#cluster" transform="rotate(60)" />
+      <use href="#cluster" transform="rotate(90)" />
+      <use href="#cluster" transform="rotate(120)" />
+      <use href="#cluster" transform="rotate(150)" />
+      <use href="#cluster" transform="rotate(180)" />
+      <use href="#cluster" transform="rotate(210)" />
+      <use href="#cluster" transform="rotate(240)" />
+      <use href="#cluster" transform="rotate(270)" />
+      <use href="#cluster" transform="rotate(300)" />
+      <use href="#cluster" transform="rotate(330)" />
+    </g>
+
+    <!-- 12 Hour Ticks -->
+    <g>
+      <use href="#tick-major" transform="rotate(0)" />
+      <use href="#tick-hour"  transform="rotate(30)" />
+      <use href="#tick-hour"  transform="rotate(60)" />
+      <use href="#tick-major" transform="rotate(90)" />
+      <use href="#tick-hour"  transform="rotate(120)" />
+      <use href="#tick-hour"  transform="rotate(150)" />
+      <use href="#tick-major" transform="rotate(180)" />
+      <use href="#tick-hour"  transform="rotate(210)" />
+      <use href="#tick-hour"  transform="rotate(240)" />
+      <use href="#tick-major" transform="rotate(270)" />
+      <use href="#tick-hour"  transform="rotate(300)" />
+      <use href="#tick-hour"  transform="rotate(330)" />
+    </g>
+
+    <!-- ==================== NUMERALS ==================== -->
+    <!-- Positioned along radius R = 166 -->
+    <g>
+      <text x="0"      y="-165" class="numeral numeral-major">12</text>
+      <text x="83"     y="-143.8" class="numeral">1</text>
+      <text x="143.8"  y="-83" class="numeral">2</text>
+      <text x="166"    y="1" class="numeral numeral-major">3</text>
+      <text x="143.8"  y="83" class="numeral">4</text>
+      <text x="83"     y="143.8" class="numeral">5</text>
+      <text x="0"      y="167" class="numeral numeral-major">6</text>
+      <text x="-83"    y="143.8" class="numeral">7</text>
+      <text x="-143.8" y="83" class="numeral">8</text>
+      <text x="-166"   y="1" class="numeral numeral-major">9</text>
+      <text x="-140.8" y="-83" class="numeral">10</text>
+      <text x="-81"    y="-143.8" class="numeral">11</text>
+    </g>
+
+    <!-- ==================== BRANDING ==================== -->
+    <text x="0" y="-76" class="brand">CHRONOS</text>
+    <text x="0" y="-61" class="sub-brand">Geneve</text>
+    <text x="0" y="96" class="brand" style="font-size: 8px; letter-spacing: 2.5px; fill: #9aa1ac;">QUARTZ</text>
+
+    <!-- Inner Bezel Cast Shadow (gives depth before hands) -->
+    <circle r="223" fill="url(#inner-depth)" pointer-events="none" />
+
+    <!-- ==================== CLOCK HANDS (8:47:00) ==================== -->
+    <!-- 
+      Exact Angle Calculations:
+      • Minute Hand: 47 minutes × 6° = 282.0°
+      • Hour Hand: (8 hours × 30°) + (47 minutes × 0.5°) = 240° + 23.5° = 263.5°
+      • Second Hand: 0 seconds = 0.0° (12 o'clock)
+    -->
+
+    <!-- HOUR HAND (263.5 deg) -->
+    <g filter="url(#hand-shadow)">
+      <g transform="rotate(263.5)">
+        <!-- Main body -->
+        <path d="M -6 32 L -8.5 -4 L -5.5 -122 L 0 -132 L 5.5 -122 L 8.5 -4 L 6 32 Z" fill="#181a1f" />
+        <!-- Luminous/White inset -->
+        <path d="M -2.2 -18 L -1.8 -114 L 0 -118 L 1.8 -114 L 2.2 -18 Z" fill="#eef1f6" />
+        <!-- Center ridge highlight -->
+        <line x1="0" y1="32" x2="0" y2="-15" stroke="#333842" stroke-width="1" />
+      </g>
+    </g>
+
+    <!-- MINUTE HAND (282.0 deg) -->
+    <g filter="url(#hand-shadow)">
+      <g transform="rotate(282)">
+        <!-- Main body -->
+        <path d="M -4.5 40 L -6.5 -4 L -3.8 -184 L 0 -196 L 3.8 -184 L 6.5 -4 L 4.5 40 Z" fill="#181a1f" />
+        <!-- Luminous/White inset -->
+        <path d="M -1.6 -18 L -1.2 -176 L 0 -180 L 1.2 -176 L 1.6 -18 Z" fill="#eef1f6" />
+        <!-- Center ridge highlight -->
+        <line x1="0" y1="40" x2="0" y2="-15" stroke="#333842" stroke-width="1" />
+      </g>
+    </g>
+
+    <!-- SECOND HAND (0 deg - 12 o'clock) -->
+    <g filter="url(#sec-shadow)">
+      <g transform="rotate(0)">
+        <!-- Counterweight tail -->
+        <path d="M -2.5 58 L -3.5 40 L -1.5 18 L 1.5 18 L 3.5 40 L 2.5 58 a 2.5 2.5 0 0 1 -5 0 Z" fill="#d93829" />
+        <!-- Main thin shaft -->
+        <path d="M -1.5 20 L -0.7 -204 L 0 -208 L 0.7 -204 L 1.5 20 Z" fill="#d93829" />
+        <!-- Pivot collar -->
+        <circle r="7.5" fill="#d93829" />
+      </g>
+    </g>
+
+    <!-- Center Pin / Cap -->
+    <circle r="4.5" fill="url(#cap-grad)" filter="url(#sec-shadow)" />
+    <circle r="1.5" fill="#505660" />
+
+    <!-- ==================== GLASS COVER REFLECTION ==================== -->
+    <!-- Subtle diagonal specular highlight simulating a curved glass lens -->
+    <path d="M -195 -108 A 222 222 0 0 1 185 -124 A 240 230 0 0 0 -175 138 A 222 222 0 0 1 -195 -108 Z" 
+          fill="url(#glass-shine)" 
+          pointer-events="none" />
+          
+    <!-- Final inner rim highlight -->
+    <circle r="223" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.4" pointer-events="none" />
+  </g>
+</svg>

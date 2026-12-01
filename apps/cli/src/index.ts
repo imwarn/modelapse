@@ -5,6 +5,7 @@
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
+export * from "./capture-guard.js";
 export * from "./capture.js";
 export * from "./compiler.js";
 export * from "./og-cards.js";

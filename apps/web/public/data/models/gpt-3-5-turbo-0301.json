@@ -40,7 +40,11 @@
         }
       }
     ],
-    "featuredExhibitId": "gpt-3-5-turbo-0301--pelican-svg"
+    "featuredExhibitId": "gpt-3-5-turbo-0301--pelican-svg",
+    "checkpointId": "gpt-3.5-turbo-0301",
+    "apiAliases": [
+      "gpt-3.5-turbo"
+    ]
   },
   "era": {
     "slug": "cambrian-fireworks",
@@ -100,6 +104,8 @@
         "vaultObjectKey": "sha256/df/24/df24c4d8e33a55c7f490ddf127b3227b0ba665f9a7b4684448bfb69bac2d856a",
         "requestedModel": "gpt-3.5-turbo-0301",
         "returnedModel": "gpt-3.5-turbo-0301",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -141,6 +147,8 @@
         "vaultObjectKey": "sha256/6f/6a/6f6a1e9ebd13094dea05895377119a990afe6686fff10f8d325a874abb44de8b",
         "requestedModel": "gpt-3.5-turbo-0301",
         "returnedModel": "gpt-3.5-turbo-0301",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -182,6 +190,8 @@
         "vaultObjectKey": "sha256/14/cf/14cfee4a1127bbf366857f1b11f017ab6709309c7855776cea54c4b56e7c5829",
         "requestedModel": "gpt-3.5-turbo-0301",
         "returnedModel": "gpt-3.5-turbo-0301",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -223,6 +233,8 @@
         "vaultObjectKey": "sha256/00/af/00af429e260f47136ef4063171a472f429e6b75f392b8fe478ec8e939eb507ae",
         "requestedModel": "gpt-3.5-turbo-0301",
         "returnedModel": "gpt-3.5-turbo-0301",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -264,6 +276,8 @@
         "vaultObjectKey": "sha256/4f/48/4f48ad5c50e112b80302b26019d9fd4632db5f9a2b9ecbe0b08c6f2fca2409eb",
         "requestedModel": "gpt-3.5-turbo-0301",
         "returnedModel": "gpt-3.5-turbo-0301",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -304,7 +318,11 @@
         "en": "Retired on January 4, 2024 alongside OpenAI's legacy Completions API, succeeded by gpt-3.5-turbo-instruct."
       },
       "lineage": [],
-      "featuredExhibitId": "text-davinci-003--pelican-svg"
+      "featuredExhibitId": "text-davinci-003--pelican-svg",
+      "checkpointId": "text-davinci-003",
+      "apiAliases": [
+        "text-davinci-003"
+      ]
     },
     {
       "slug": "mixtral-8x7b",

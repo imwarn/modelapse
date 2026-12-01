@@ -1,0 +1,26 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Clock Face -->
+  <circle cx="100" cy="100" r="95" fill="#f8f9fa" stroke="#333" stroke-width="2"/>
+  
+  <!-- Hour Markers -->
+  <g stroke="#333" stroke-width="2" stroke-linecap="round">
+    <line x1="100" y1="10" x2="100" y2="20"/> <!-- 12 -->
+    <line x1="190" y1="100" x2="180" y2="100"/> <!-- 3 -->
+    <line x1="100" y1="190" x2="100" y2="180"/> <!-- 6 -->
+    <line x1="10" y1="100" x2="20" y2="100"/> <!-- 9 -->
+  </g>
+
+  <!-- Hour Hand (8:47 position) -->
+  <!-- 8 hours = 240 degrees. 47 minutes moves it slightly further: 47/60 * 30 degrees = 23.5 degrees. Total = 263.5 deg -->
+  <line x1="100" y1="100" x2="100" y2="55" 
+        stroke="#333" stroke-width="6" stroke-linecap="round" 
+        transform="rotate(263.5 100 100)"/>
+
+  <!-- Minute Hand (47 minutes = 282 degrees) -->
+  <line x1="100" y1="100" x2="100" y2="25" 
+        stroke="#333" stroke-width="4" stroke-linecap="round" 
+        transform="rotate(282 100 100)"/>
+
+  <!-- Center Pin -->
+  <circle cx="100" cy="100" r="4" fill="#333"/>
+</svg>

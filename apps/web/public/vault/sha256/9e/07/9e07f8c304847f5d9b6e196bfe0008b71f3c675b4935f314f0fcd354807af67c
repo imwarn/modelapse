@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RETRO DRIVE 1984</title>
+    <style>
+        body {
+            background: #111;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #gameCanvas {
+            background: #000;
+            border: 4px solid #555;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.2);
+            image-rendering: pixelated;
+        }
+        .ui {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            pointer-events: none;
+            text-shadow: 2px 2px #f0f;
+        }
+        #scanlines {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scanlines"></div>
+    <div class="ui">
+        <h1 style="margin:0; font-size: 24px;">RETRO DRIVE 1984</h1>
+        <div id="hud">SCORE: 00000 | SPEED: 0 MPH</div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+
+<script>
+/** 
+ * GAME CONFIG 
+ */
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const hud = document.getElementById('hud');
+
+const width = 640;
+const height = 480;
+canvas.width = width;
+canvas.height = height;
+
+// Road settings
+const roadWidth = 2000;
+const segmentLength = 200;
+const rumbleLength = 3;
+const lanes = 3;
+const fieldOfView = 100;
+const cameraHeight = 1000;
+const cameraDepth = 1 / Math.tan((fieldOfView / 2) * Math.PI / 180);
+const drawDistance = 300;
+const fogDensity = 5;
+
+// Physics/Movement
+let playerX = 0; // -1 to 1
+let playerZ = 0;
+let speed = 0;
+const maxSpeed = segmentLength * 60;
+const accel = maxSpeed / 5;
+const breaking = -maxSpeed;
+const decel = -maxSpeed / 5;
+const offRoadDecel = -maxSpeed / 2;
+const offRoadLimit = maxSpeed / 4;
+
+// Track generation
+let segments = [];
+let trackLength = 0;
+
+function resetTrack() {
+    segments = [];
+    // Helper to add road sections
+    const addSegment = (curve, y) => {
+        segments.push({
+            p1: { world: { y: lastY(), z: segments.length * segmentLength }, screen: {} },
+            p2: { world: { y: y, z: (segments.length + 1) * segmentLength }, screen: {} },
+            curve: curve,
+            color: Math.floor(segments.length / rumbleLength) % 2 ? 
+                   { road: '#333', grass: '#111', rumble: '#f0f', lane: '#fff' } : 
+                   { road: '#222', grass: '#000', rumble: '#0ff', lane: '#222' }
+        });
+    };
+    const lastY = () => (segments.length === 0) ? 0 : segments[segments.length - 1].p2.world.y;
+    
+    // Procedural Track
+    for(let i=0; i<100; i++) addSegment(0, 0); // Start
+    for(let i=0; i<100; i++) addSegment(i/50, i*2); // Hill and curve
+    for(let i=0; i<100; i++) addSegment(2, -i*2); 
+    for(let i=0; i<100; i++) addSegment(-2, 0);
+    for(let i=0; i<500; i++) addSegment(Math.sin(i/30)*2, Math.cos(i/50)*100); // S-Curves
+    
+    trackLength = segments.length * segmentLength;
+}
+
+// Input handling
+const keys = { left: false, right: false, up: false, down: false };
+document.addEventListener('keydown', e => {
+    if (e.code === 'ArrowLeft')  keys.left = true;
+    if (e.code === 'ArrowRight') keys.right = true;
+    if (e.code === 'ArrowUp')    keys.up = true;
+    if (e.code === 'ArrowDown')  keys.down = true;
+});
+document.addEventListener('keyup', e => {
+    if (e.code === 'ArrowLeft')  keys.left = false;
+    if (e.code === 'ArrowRight') keys.right = false;
+    if (e.code === 'ArrowUp')    keys.up = false;
+    if (e.code === 'ArrowDown')  keys.down = false;
+});
+
+// Projection math
+function project(p, cameraX, cameraY, cameraZ) {
+    p.screen.scale = cameraDepth / (p.world.z - cameraZ);
+    p.screen.x = Math.round((width / 2) + (p.screen.scale * (p.world.x - cameraX) * width / 2));
+    p.screen.y = Math.round((height / 2) - (p.screen.scale * (p.world.y - cameraY) * height / 2));
+    p.screen.w = Math.round(p.screen.scale * roadWidth * width / 2);
+}
+
+// Drawing primitives
+function drawPolygon(x1, y1, w1, x2, y2, w2, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x1 - w1, y1);
+    ctx.lineTo(x2 - w2, y2);
+    ctx.lineTo(x2 + w2, y2);
+    ctx.lineTo(x1 + w1, y1);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawPlayer() {
+    const bounce = Math.sin(Date.now() / 50) * 2;
+    const x = width / 2;
+    const y = height - 50 + bounce;
+    
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    ctx.fillRect(x - 40, height - 30, 80, 15);
+
+    // Car Body (Retro wedge shape)
+    ctx.fillStyle = '#ff0055'; 
+    ctx.beginPath();
+    ctx.moveTo(x - 50, y);
+    ctx.lineTo(x + 50, y);
+    ctx.lineTo(x + 35, y - 35);
+    ctx.lineTo(x - 35, y - 35);
+    ctx.fill();
+
+    // Windshield
+    ctx.fillStyle = '#00ffff';
+    ctx.beginPath();
+    ctx.moveTo(x - 30, y - 15);
+    ctx.lineTo(x + 30, y - 15);
+    ctx.lineTo(x + 25, y - 30);
+    ctx.lineTo(x - 25, y - 30);
+    ctx.fill();
+
+    // Tail lights
+    ctx.fillStyle = speed > 0 ? '#ff0000' : '#550000';
+    if (keys.down) ctx.fillStyle = '#ff9999';
+    ctx.fillRect(x - 45, y - 15, 20, 8);
+    ctx.fillRect(x + 25, y - 15, 20, 8);
+}
+
+function findSegment(z) {
+    return segments[Math.floor(z / segmentLength) % segments.length];
+}
+
+/**
+ * MAIN LOOP
+ */
+let score = 0;
+let skyOffset = 0;
+
+function update(dt) {
+    const playerSegment = findSegment(playerZ + cameraHeight);
+    const speedPercent = speed / maxSpeed;
+    
+    // Movement logic
+    playerZ += speed * dt;
+    if (playerZ >= trackLength) playerZ -= trackLength;
+
+    // Parallax sky
+    skyOffset -= playerSegment.curve * speedPercent * 0.005;
+
+    // Steering
+    if (keys.left) playerX -= dt * 2 * speedPercent;
+    if (keys.right) playerX += dt * 2 * speedPercent;
+
+    // Centrifugal force in curves
+    playerX -= (dt * speedPercent * playerSegment.curve * 1.5);
+
+    // Speed Logic
+    if (keys.up) speed += accel * dt;
+    else if (keys.down) speed += breaking * dt;
+    else speed += decel * dt;
+
+    // Off-road handling
+    if ((playerX < -1 || playerX > 1) && (speed > offRoadLimit)) {
+        speed += offRoadDecel * dt;
+    }
+
+    speed = Math.max(0, Math.min(speed, maxSpeed));
+    playerX = Math.max(-2, Math.min(2, playerX));
+    
+    score += Math.floor(speed / 100);
+    hud.innerText = `SCORE: ${score.toString().padStart(6, '0')} | SPEED: ${Math.floor(speed / 100)} MPH`;
+}
+
+function render() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Draw Sky (Gradient)
+    const grd = ctx.createLinearGradient(0, 0, 0, height/2);
+    grd.addColorStop(0, "#000033");
+    grd.addColorStop(1, "#ff0080");
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, width, height / 2);
+
+    // Draw Mountains (Parallax)
+    ctx.fillStyle = "#200020";
+    for(let i = -1; i <= 1; i++) {
+        let sx = (skyOffset * width) + (i * width);
+        ctx.beginPath();
+        ctx.moveTo(sx, height/2);
+        ctx.lineTo(sx + width/4, height/4);
+        ctx.lineTo(sx + width/2, height/2);
+        ctx.fill();
+    }
+
+    // Draw Road
+    const baseSegment = findSegment(playerZ);
+    const basePercent = (playerZ % segmentLength) / segmentLength;
+    
+    let maxY = height;
+    let x = 0;
+    let dx = -(baseSegment.curve * basePercent);
+
+    for (let n = 0; n < drawDistance; n++) {
+        const segment = segments[(baseSegment.index + n) % segments.length];
+        segment.index = (baseSegment.index + n) % segments.length;
+        
+        project(segment.p1, playerX * roadWidth - x, cameraHeight, playerZ);
+        project(segment.p2, playerX * roadWidth - x - dx, cameraHeight, playerZ);
+        
+        x += dx;
+        dx += segment.curve;
+
+        if (segment.p1.screen.y >= maxY || segment.p1.screen.y < 0) continue;
+
+        const p1 = segment.p1.screen;
+        const p2 = segment.p2.screen;
+
+        // Grass
+        ctx.fillStyle = segment.color.grass;
+        ctx.fillRect(0, p2.y, width, p1.y - p2.y);
+
+        // Road & Rumble
+        drawPolygon(p1.x, p1.y, p1.w * 1.2, p2.x, p2.y, p2.w * 1.2, segment.color.rumble);
+        drawPolygon(p1.x, p1.y, p1.w, p2.x, p2.y, p2.w, segment.color.road);
+
+        // Lanes
+        if (segment.color.lane !== segment.color.road) {
+            let lanew1 = p1.w / lanes / 8;
+            let lanew2 = p2.w / lanes / 8;
+            let lanex1 = p1.x - p1.w + p1.w/lanes;
+            let lanex2 = p2.x - p2.w + p2.w/lanes;
+            for(let l = 1; l < lanes; l++) {
+                drawPolygon(lanex1, p1.y, lanew1, lanex2, p2.y, lanew2, segment.color.lane);
+                lanex1 += p1.w * 2 / lanes;
+                lanex2 += p2.w * 2 / lanes;
+            }
+        }
+
+        maxY = p1.y;
+    }
+
+    drawPlayer();
+}
+
+// Initialize and Start
+resetTrack();
+// Set index for every segment for easy lookup
+segments.forEach((s, i) => s.index = i);
+
+let lastTime = performance.now();
+function frame() {
+    let now = performance.now();
+    let dt = Math.min(1, (now - lastTime) / 1000);
+    update(dt);
+    render();
+    lastTime = now;
+    requestAnimationFrame(frame);
+}
+
+frame();
+
+</script>
+</body>
+</html>

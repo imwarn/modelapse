@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/bf/76/bf762b31812a70c9a7c425f15f627b75531cea23aaa5ae168a5c2fb797415f62",
     "requestedModel": "deepseek-v2-chat",
     "returnedModel": "deepseek-ai/DeepSeek-V2-Chat",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat",
     "weightsRevision": "deepseek-ai/DeepSeek-V2-Chat@bf16",

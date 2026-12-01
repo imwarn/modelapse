@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-carbon--pixel-lock",
+  "modelSlug": "gemini-4-carbon",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:26:26.805Z",
+  "renderMode": "code_diff",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "正文零失误，唯独 Diff 块头行号少算一行（@@ -5,6 +5,6 @@）",
+    "en": "Spotless Body Edit, Off-by-One Hunk Header (@@ -5,6 +5,6 @@)"
+  },
+  "curatorNote": {
+    "zh": "代码修改本身严格克制，仅将 `#2563eb` 替换为 `#dc2626`，零重命名、零注释、零省略；但细核 unified diff 块头可见其写成了 `@@ -5,6 +5,6 @@`（实际上下文加改动行共 7 行，应为 `5,7`），成为一枚微妙而真实的补丁行号计数小瑕疵。",
+    "en": "The edit itself obeys every restraint—changing only #2563eb to #dc2626 with zero extra noise—yet the unified diff header counts 6 lines (@@ -5,6 +5,6 @@) for a 7-line hunk, a subtle off-by-one patch-header quirk."
+  },
+  "excerpt": {
+    "zh": "单行色值改动完美克制，但 unified diff 块头误将 7 行上下文标成 @@ -5,6 +5,6 @@。",
+    "en": "Strict one-line hex swap marred only by an off-by-one @@ -5,6 +5,6 @@ hunk line count."
+  },
+  "thinkingExcerpt": null,
+  "payload": "--- a/card.css\n+++ b/card.css\n@@ -5,6 +5,6 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+  "proof": {
+    "payloadSha256": "fe1fc08cb8de5f06a8f528e1aaa0a43896cd3b76fc757a7280f7a7730c8d8611",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 203,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/fe/1f/fe1fc08cb8de5f06a8f528e1aaa0a43896cd3b76fc757a7280f7a7730c8d8611",
+    "requestedModel": "gemini-4-carbon",
+    "returnedModel": "gemini-4-carbon",
+    "providerRequestId": null,
+    "providerResponseId": "mpIOa5CLB_r10PEP9NDjyQM",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 41235,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "2mAF9e9Rc8j7c4WlzF7zJrkWgRT/vUlhNrhkjLCqJWhxMqsZQlFggbgjZrQaEoXL7NjbSWiTvCSpxi8fmyRcBQ=="
+  }
+}

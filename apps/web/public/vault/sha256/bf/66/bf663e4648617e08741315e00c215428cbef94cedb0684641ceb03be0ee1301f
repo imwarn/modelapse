@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Highway 198X</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #050510;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        canvas {
+            display: block;
+            box-shadow: 0 0 30px #f0f;
+            border: 2px solid #0ff;
+            background: linear-gradient(to bottom, #020111 0%, #20124d 100%);
+        }
+        #ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #0ff;
+            text-shadow: 0 0 10px #0ff;
+            pointer-events: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        #gameover {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #f0f;
+            text-shadow: 0 0 20px #f0f;
+            font-size: 48px;
+            text-align: center;
+            display: none;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+        .blink {
+            animation: blinker 1s linear infinite;
+            font-size: 24px;
+            color: #fff;
+            margin-top: 10px;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ui">
+        SCORE: <span id="scoreVal">0</span><br>
+        SPEED: <span id="speedVal">0</span> MPH
+    </div>
+    <div id="gameover">
+        CRASHED!<br>
+        <div class="blink">PRESS SPACE TO RESTART</div>
+    </div>
+
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreEl = document.getElementById('scoreVal');
+        const speedEl = document.getElementById('speedVal');
+        const gameOverEl = document.getElementById('gameover');
+
+        // Game Constants
+        const width = canvas.width;
+        const height = canvas.height;
+        const horizon = height / 2.2;
+        const cameraHeight = 50;
+        const fov = 100;
+        const roadWidth = 2000;
+        const segmentLength = 200;
+        const maxSpeed = 300;
+        const accel = 200;
+        const breaking = -400;
+        const decel = -100;
+        const turnSpeed = 1500;
+
+        // Game State
+        let pos = 0;
+        let playerX = 0;
+        let speed = 0;
+        let score = 0;
+        let isGameOver = false;
+        let enemies = [];
+        let keys = { ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false, Space: false };
+
+        // Input Handling
+        window.addEventListener('keydown', (e) => {
+            if (keys.hasOwnProperty(e.code) || e.code === 'Space') keys[e.code] = true;
+            if (isGameOver && e.code === 'Space') resetGame();
+        });
+        window.addEventListener('keyup', (e) => {
+            if (keys.hasOwnProperty(e.code) || e.code === 'Space') keys[e.code] = false;
+        });
+
+        function spawnEnemy() {
+            const lanes = [-1, 0, 1];
+            const lane = lanes[Math.floor(Math.random() * lanes.length)];
+            enemies.push({
+                x: lane * (roadWidth / 3),
+                z: pos + 8000 + Math.random() * 2000,
+                speed: 100 + Math.random() * 100
+            });
+        }
+
+        function resetGame() {
+            pos = 0;
+            playerX = 0;
+            speed = 0;
+            score = 0;
+            enemies = [];
+            isGameOver = false;
+            gameOverEl.style.display = 'none';
+            for (let i = 0; i < 5; i++) spawnEnemy();
+        }
+
+        // Render Utilities
+        function drawPolygon(c1, c2, c3, c4, color) {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(c1.x, c1.y);
+            ctx.lineTo(c2.x, c2.y);
+            ctx.lineTo(c3.x, c3.y);
+            ctx.lineTo(c4.x, c4.y);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function drawSun() {
+            ctx.save();
+            ctx.translate(width / 2, horizon - 20);
+            
+            // Sun Gradient
+            let grad = ctx.createLinearGradient(0, -100, 0, 100);
+            grad.addColorStop(0, '#f0f');
+            grad.addColorStop(1, '#ff0');
+            
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(0, 0, 120, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Retro Sun Slices
+            ctx.fillStyle = '#020111'; // Match sky
+            for (let i = 0; i < 100; i += 15) {
+                let h = 4 + (i / 15) * 2;
+                ctx.fillRect(-150, i, 300, h);
+            }
+            ctx.restore();
+        }
+
+        function update(dt) {
+            if (isGameOver) return;
+
+            // Acceleration & Speed
+            if (keys.ArrowUp) speed += accel * dt;
+            else if (keys.ArrowDown) speed += breaking * dt;
+            else speed += decel * dt;
+
+            speed = Math.max(0, Math.min(speed, maxSpeed));
+            pos += speed * 10 * dt;
+            score += Math.floor(speed * dt);
+
+            // Steering
+            if (speed > 0) {
+                let speedRatio = speed / maxSpeed;
+                if (keys.ArrowLeft) playerX -= turnSpeed * speedRatio * dt;
+                if (keys.ArrowRight) playerX += turnSpeed * speedRatio * dt;
+            }
+
+            // Road Bounds limits
+            playerX = Math.max(-roadWidth, Math.min(playerX, roadWidth));
+
+            // Enemy Logic
+            for (let i = enemies.length - 1; i >= 0; i--) {
+                let e = enemies[i];
+                e.z += e.speed * 10 * dt;
+
+                // Collision
+                let zDiff = e.z - pos;
+                if (zDiff > 0 && zDiff < 200 && Math.abs(e.x - playerX) < 400) {
+                    isGameOver = true;
+                    gameOverEl.style.display = 'block';
+                }
+
+                // Recycle enemies
+                if (zDiff < -500) {
+                    enemies.splice(i, 1);
+                    spawnEnemy();
+                }
+            }
+
+            // Update UI
+            scoreEl.innerText = score;
+            speedEl.innerText = Math.floor(speed);
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw Sky & Sun
+            ctx.fillStyle = 'rgba(2, 1, 17, 1)';
+            ctx.fillRect(0, 0, width, horizon);
+            drawSun();
+
+            // Draw Road (Pseudo-3D via horizontal scanlines)
+            let prevScreen = null;
+            let drawData = []; // Store lines for drawing later to handle overlaps
+
+            for (let y = horizon + 1; y < height; y += 2) {
+                let scale = (y - horizon) / cameraHeight;
+                let z = fov / scale;
+                let worldZ = pos + z;
+                let index = Math.floor(worldZ / segmentLength);
+                
+                // Alternating colors for movement illusion
+                let colorLight = (index % 2 === 0);
+                
+                let grassColor = colorLight ? '#1a0033' : '#110022';
+                let rumbleColor = colorLight ? '#f0f' : '#0ff';
+                let roadColor = colorLight ? '#222' : '#333';
+                let laneColor = colorLight ? '#fff' : 'transparent';
+
+                let screenX = width / 2 - (playerX * scale);
+                let screenW = roadWidth * scale;
+                let rumbleW = screenW * 0.1;
+                let laneW = screenW * 0.02;
+
+                let currentScreen = { y, x: screenX, w: screenW, rw: rumbleW, lw: laneW, gc: grassColor, rc: rumbleColor, rdc: roadColor, lc: laneColor };
+
+                if (prevScreen) {
+                    // Grass
+                    drawPolygon({x: 0, y: prevScreen.y}, {x: width, y: prevScreen.y}, {x: width, y: currentScreen.y}, {x: 0, y: currentScreen.y}, currentScreen.gc);
+                    // Rumble Strips
+                    drawPolygon({x: prevScreen.x - prevScreen.w - prevScreen.rw, y: prevScreen.y}, {x: prevScreen.x + prevScreen.w + prevScreen.rw, y: prevScreen.y}, 
+                                {x: currentScreen.x + currentScreen.w + currentScreen.rw, y: currentScreen.y}, {x: currentScreen.x - currentScreen.w - currentScreen.rw, y: currentScreen.y}, currentScreen.rc);
+                    // Road
+                    drawPolygon({x: prevScreen.x - prevScreen.w, y: prevScreen.y}, {x: prevScreen.x + prevScreen.w, y: prevScreen.y}, 
+                                {x: currentScreen.x + currentScreen.w, y: currentScreen.y}, {x: currentScreen.x - currentScreen.w, y: currentScreen.y}, currentScreen.rdc);
+                    // Center Lane
+                    drawPolygon({x: prevScreen.x - prevScreen.lw, y: prevScreen.y}, {x: prevScreen.x + prevScreen.lw, y: prevScreen.y}, 
+                                {x: currentScreen.x + currentScreen.lw, y: currentScreen.y}, {x: currentScreen.x - currentScreen.lw, y: currentScreen.y}, currentScreen.lc);
+                }
+                prevScreen = currentScreen;
+            }
+
+            // Draw Enemies (Sorted back to front)
+            let enemiesToDraw = enemies.map(e => {
+                let zDiff = e.z - pos;
+                let scale = fov / zDiff;
+                let screenY = horizon + (cameraHeight * scale);
+                let screenX = width / 2 + ((e.x - playerX) * scale);
+                let w = 400 * scale;
+                let h = 250 * scale;
+                return { zDiff, screenX, screenY, w, h };
+            }).filter(e => e.zDiff > 10 && e.screenY < height).sort((a, b) => b.zDiff - a.zDiff);
+
+            enemiesToDraw.forEach(e => {
+                // Enemy Car Shadow
+                ctx.fillStyle = 'rgba(0,0,0,0.5)';
+                ctx.fillRect(e.screenX - e.w/2, e.screenY, e.w, e.h * 0.2);
+                
+                // Enemy Car Body
+                ctx.fillStyle = '#0ff';
+                ctx.fillRect(e.screenX - e.w/2, e.screenY - e.h, e.w, e.h);
+                // Tail lights
+                ctx.fillStyle = '#f00';
+                ctx.fillRect(e.screenX - e.w/2 + e.w*0.1, e.screenY - e.h*0.4, e.w*0.2, e.h*0.2);
+                ctx.fillRect(e.screenX + e.w/2 - e.w*0.3, e.screenY - e.h*0.4, e.w*0.2, e.h*0.2);
+            });
+
+            // Draw Player Car (Static at bottom center)
+            let carW = 160;
+            let carH = 70;
+            let carY = height - 80;
+            let carXScreen = width / 2;
+
+            // Player Shadow
+            ctx.fillStyle = 'rgba(0,0,0,0.7)';
+            ctx.fillRect(carXScreen - carW/2 - 10, carY + carH - 10, carW + 20, 20);
+
+            // Car Body
+            ctx.fillStyle = '#f0f';
+            ctx.beginPath();
+            ctx.moveTo(carXScreen - carW/2, carY + carH);
+            ctx.lineTo(carXScreen + carW/2, carY + carH);
+            ctx.lineTo(carXScreen + carW*0.4, carY);
+            ctx.lineTo(carXScreen - carW*0.4, carY);
+            ctx.fill();
+
+            // Windshield
+            ctx.fillStyle = '#020111';
+            ctx.beginPath();
+            ctx.moveTo(carXScreen - carW*0.3, carY + carH*0.5);
+            ctx.lineTo(carXScreen + carW*0.3, carY + carH*0.5);
+            ctx.lineTo(carXScreen + carW*0.35, carY + 5);
+            ctx.lineTo(carXScreen - carW*0.35, carY + 5);
+            ctx.fill();
+
+            // Tail lights
+            ctx.fillStyle = (speed < 10 && keys.ArrowDown) ? '#fff' : '#f00'; // Brake lights
+            ctx.shadowColor = '#f00';
+            ctx.shadowBlur = 15;
+            ctx.fillRect(carXScreen - carW*0.4, carY + carH*0.6, carW*0.2, carH*0.2);
+            ctx.fillRect(carXScreen + carW*0.2, carY + carH*0.6, carW*0.2, carH*0.2);
+            ctx.shadowBlur = 0; // reset
+        }
+
+        // Game Loop
+        let lastTime = 0;
+        function loop(timestamp) {
+            let dt = (timestamp - lastTime) / 1000;
+            if (dt > 0.1) dt = 0.1; // Cap delta time if tab is inactive
+            lastTime = timestamp;
+
+            update(dt);
+            draw();
+
+            requestAnimationFrame(loop);
+        }
+
+        // Initialize
+        resetGame();
+        requestAnimationFrame(loop);
+
+    </script>
+</body>
+</html>

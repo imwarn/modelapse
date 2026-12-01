@@ -40,7 +40,11 @@
         }
       }
     ],
-    "featuredExhibitId": "claude-3-opus--literary-persona"
+    "featuredExhibitId": "claude-3-opus--literary-persona",
+    "checkpointId": "claude-3-opus-20240229",
+    "apiAliases": [
+      "claude-3-opus-latest"
+    ]
   },
   "era": {
     "slug": "context-price-wars",
@@ -100,6 +104,8 @@
         "vaultObjectKey": "sha256/8e/dd/8eddf4f2f9416c0c289f9698381bdc58a74cfe47482eee633e0c8d15322f2c4a",
         "requestedModel": "claude-3-opus-20240229",
         "returnedModel": "claude-3-opus-20240229",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -141,6 +147,8 @@
         "vaultObjectKey": "sha256/4f/b5/4fb5ec5995da4e5a42fd2350348b35b2cb0ad0869c8475db5681785f3cd5d89d",
         "requestedModel": "claude-3-opus-20240229",
         "returnedModel": "claude-3-opus-20240229",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -182,6 +190,8 @@
         "vaultObjectKey": "sha256/fd/bc/fdbcfee4b57026f35eb996ca9992aa8f9bf6ccf1f58c3c5c9099abd4b0210888",
         "requestedModel": "claude-3-opus-20240229",
         "returnedModel": "claude-3-opus-20240229",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -285,7 +295,11 @@
           }
         }
       ],
-      "featuredExhibitId": "gemini-1-5-pro-001--clock-847"
+      "featuredExhibitId": "gemini-1-5-pro-001--clock-847",
+      "checkpointId": "models/gemini-1.5-pro-001",
+      "apiAliases": [
+        "gemini-1.5-pro"
+      ]
     },
     {
       "slug": "deepseek-v2",
@@ -328,7 +342,15 @@
           }
         }
       ],
-      "featuredExhibitId": "deepseek-v2--ruozhiba-trio"
+      "featuredExhibitId": "deepseek-v2--ruozhiba-trio",
+      "checkpointId": "deepseek-ai/DeepSeek-V2",
+      "apiAliases": [
+        "deepseek-chat"
+      ],
+      "aliasDriftNote": {
+        "zh": "2024 年 5 月对外别名 deepseek-chat 曾直指 DeepSeek-V2；此后该同一别名一路静默迁移至 V2.5、V3 乃至 2026 年的 DeepSeek-V4.1-Flash-1017。",
+        "en": "In May 2024 the floating deepseek-chat alias pointed to DeepSeek-V2 before migrating silently across V2.5, V3, and eventually DeepSeek-V4.1-Flash-1017 in 2026."
+      }
     },
     {
       "slug": "claude-3-5-sonnet",
@@ -371,7 +393,11 @@
           }
         }
       ],
-      "featuredExhibitId": "claude-3-5-sonnet--retro-racer"
+      "featuredExhibitId": "claude-3-5-sonnet--retro-racer",
+      "checkpointId": "claude-3-5-sonnet-20240620",
+      "apiAliases": [
+        "claude-3-5-sonnet-latest"
+      ]
     }
   ]
 }

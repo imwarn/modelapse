@@ -40,7 +40,12 @@
         }
       }
     ],
-    "featuredExhibitId": "grok-2-1212--ruozhiba-trio"
+    "featuredExhibitId": "grok-2-1212--ruozhiba-trio",
+    "checkpointId": "grok-2-1212",
+    "apiAliases": [
+      "grok-2",
+      "grok-2-latest"
+    ]
   },
   "era": {
     "slug": "reasoning-awakening",
@@ -100,6 +105,8 @@
         "vaultObjectKey": "sha256/56/d2/56d27b815a0a552bbf574e2c53092e1ce7b375648ffc02b5a4927ebd4d7fd4f3",
         "requestedModel": "grok-2-1212",
         "returnedModel": "grok-2-1212",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -141,6 +148,8 @@
         "vaultObjectKey": "sha256/b2/a2/b2a289ec65f43ae8527037307ac0abfd4bb54b19cce7775e92df4dd6c714b66e",
         "requestedModel": "grok-2-1212",
         "returnedModel": "grok-2-1212",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -182,6 +191,8 @@
         "vaultObjectKey": "sha256/8e/b6/8eb61c75c57ba0c6ba59f0f24e4faedc946ece8507c3bb1e0995df779832936e",
         "requestedModel": "grok-2-1212",
         "returnedModel": "grok-2-1212",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -239,7 +250,11 @@
           }
         }
       ],
-      "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon"
+      "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon",
+      "checkpointId": "gpt-4o-2024-05-13",
+      "apiAliases": [
+        "gpt-4o"
+      ]
     }
   ]
 }

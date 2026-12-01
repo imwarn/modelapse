@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/6b/5c/6b5c4e6a39b9955c9ac0d0ca85b6adf9e95b26d77c0861501dc46ceb016f9876",
     "requestedModel": "wizardlm-13b-v1.2",
     "returnedModel": "WizardLMTeam/WizardLM-13B-V1.2",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/WizardLMTeam/WizardLM-13B-V1.2",
     "weightsRevision": "WizardLMTeam/WizardLM-13B-V1.2 (fp16)",

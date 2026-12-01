@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/8e/44/8e44c556ff69b54f75c55c5d689feb4e7fe263ba92e58c25a31180fd6f2bd0d8",
     "requestedModel": "claude-3-5-sonnet-20240620",
     "returnedModel": "claude-3-5-sonnet-20240620",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-archival-desk",
     "sourceUrl": null,
     "weightsRevision": null,

@@ -100,6 +100,8 @@
         "vaultObjectKey": "sha256/d3/09/d3099de8738ef66fd8ea2257ee0b12efe8bb4b7cad8362241aec4f659279aa01",
         "requestedModel": "bing-chat-sydney-preview-2023-02",
         "returnedModel": null,
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-witness-archive",
         "sourceUrl": "https://en.wikipedia.org/wiki/Microsoft_Copilot#Sydney",
         "weightsRevision": null,
@@ -152,7 +154,15 @@
           }
         }
       ],
-      "featuredExhibitId": "gpt-4-0314--pelican-svg"
+      "featuredExhibitId": "gpt-4-0314--pelican-svg",
+      "checkpointId": "gpt-4-0314",
+      "apiAliases": [
+        "gpt-4"
+      ],
+      "aliasDriftNote": {
+        "zh": "2023 年 6 月后无日期别名 gpt-4 静默切往 gpt-4-0613 及后续快照，令 0314 成为开发者社区反复对照“是否变懒”的首枚锁定日期坐标。",
+        "en": "After June 2023 the unpinned gpt-4 alias shifted silently to gpt-4-0613 and later builds, making 0314 the community's first pinned benchmark against drift."
+      }
     }
   ]
 }

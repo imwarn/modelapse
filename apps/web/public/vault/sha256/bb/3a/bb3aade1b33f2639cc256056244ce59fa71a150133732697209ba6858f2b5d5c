@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RETRO HIGHWAY</title>
+    <style>
+        body { margin: 0; background: #222; display: flex; justify-content: center; align-items: center; height: 100vh; color: #fff; font-family: 'Courier New', Courier, monospace; }
+        canvas { border: 4px solid #fff; box-shadow: 0 0 20px #000; background: #333; }
+        #ui { position: absolute; top: 20px; left: 20px; font-size: 24px; text-shadow: 2px 2px #000; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+<div id="ui">
+    SCORE: <span id="score">0</span><br>
+    SPEED: <span id="speed">0</span> km/h
+</div>
+
+<canvas id="game" width="600" height="400"></canvas>
+
+<script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const speedEl = document.getElementById('speed');
+
+    // Game Constants
+    const ROAD_WIDTH = 1000;
+    const SEGMENT_LENGTH = 200;
+    const DRAW_DISTANCE = 300;
+    const LANES = 3;
+    const CAMERA_HEIGHT = 1000;
+    const FIELD_OF_VIEW = 100;
+
+    let position = 0;
+    let speed = 0;
+    let playerX = 0; // -1 to 1
+    let score = 0;
+    let keys = {};
+    let segments = [];
+    let cars = [];
+
+    // Initialize segments
+    for (let i = 0; i < 500; i++) {
+        segments.push({
+            index: i,
+            p1: { world: { z: i * SEGMENT_LENGTH }, camera: {}, screen: {} },
+            p2: { world: { z: (i + 1) * SEGMENT_LENGTH }, camera: {}, screen: {} },
+            color: (Math.floor(i / 3) % 2) ? '#444' : '#555',
+            curve: Math.sin(i / 20) * 2 // Wavy road effect
+        });
+    }
+
+    // Input Handling
+    window.addEventListener('keydown', e => keys[e.code] = true);
+    window.addEventListener('keyup', e => keys[e.code] = false);
+
+    function update(dt) {
+        // Player Physics
+        if (keys['ArrowLeft']) playerX -= 0.02;
+        if (keys['ArrowRight']) playerX += 0.02;
+        if (keys['ArrowUp']) speed = Math.min(speed + 10, 200);
+        else speed = Math.max(speed - 5, 0);
+
+        position += speed;
+        score += Math.floor(speed / 10);
+        playerX = Math.max(-2, Math.min(2, playerX));
+
+        speedEl.innerText = Math.floor(speed);
+        scoreEl.innerText = score;
+    }
+
+    function project(p, cameraX, cameraY, cameraZ) {
+        p.camera.x = (p.world.x || 0) - cameraX;
+        p.camera.y = (p.world.y || 0) - cameraY;
+        p.camera.z = (p.world.z || 0) - cameraZ;
+        const scale = FIELD_OF_VIEW / p.camera.z;
+        p.screen.scale = scale;
+        p.screen.x = Math.round((canvas.width / 2) + (scale * p.camera.x * canvas.width / 2));
+        p.screen.y = Math.round((canvas.height / 2) - (scale * p.camera.y * canvas.height / 2));
+        p.screen.w = Math.round(scale * ROAD_WIDTH * canvas.width / 2);
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw Sky (Gradient)
+        let grad = ctx.createLinearGradient(0,0,0,200);
+        grad.addColorStop(0, '#112244'); grad.addColorStop(1, '#5588ff');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0,0, canvas.width, canvas.height);
+
+        const baseSegment = segments[Math.floor(position / SEGMENT_LENGTH) % segments.length];
+        const playerZ = position;
+
+        for (let i = 0; i < DRAW_DISTANCE; i++) {
+            let segment = segments[(Math.floor(position / SEGMENT_LENGTH) + i) % segments.length];
+            project(segment.p1, (playerX * ROAD_WIDTH) - segment.curve * 100, CAMERA_HEIGHT, position);
+            project(segment.p2, (playerX * ROAD_WIDTH) - segments[(segment.index + 1) % segments.length].curve * 100, CAMERA_HEIGHT, position);
+
+            // Draw Road
+            ctx.fillStyle = segment.color;
+            ctx.beginPath();
+            ctx.moveTo(0, segment.p1.screen.y);
+            ctx.lineTo(canvas.width, segment.p1.screen.y);
+            ctx.lineTo(canvas.width, segment.p2.screen.y);
+            ctx.lineTo(0, segment.p2.screen.y);
+            ctx.fill();
+
+            // Draw Lines
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(segment.p1.screen.x, segment.p1.screen.y, segment.p1.screen.w * 0.05, 2);
+        }
+
+        // Draw Player Car (Simple Rect)
+        ctx.fillStyle = '#ff3333';
+        ctx.fillRect(canvas.width/2 - 30, canvas.height - 100, 60, 40);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(canvas.width/2 - 25, canvas.height - 90, 20, 10);
+        ctx.fillRect(canvas.width/2 + 5, canvas.height - 90, 20, 10);
+    }
+
+    function loop() {
+        update();
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    loop();
+</script>
+</body>
+</html>

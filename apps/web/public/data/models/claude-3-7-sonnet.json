@@ -45,7 +45,11 @@
         }
       }
     ],
-    "featuredExhibitId": "claude-3-7-sonnet--retro-racer"
+    "featuredExhibitId": "claude-3-7-sonnet--retro-racer",
+    "checkpointId": "claude-3-7-sonnet-20250219",
+    "apiAliases": [
+      "claude-3-7-sonnet-latest"
+    ]
   },
   "era": {
     "slug": "edge-agent-wave",
@@ -105,6 +109,8 @@
         "vaultObjectKey": "sha256/2f/7a/2f7a7d44f4accbbddcc8fcece82cbceacdd8c6e0c2dbee432ce1341ebccf2160",
         "requestedModel": "claude-3-7-sonnet-20250219",
         "returnedModel": "claude-3-7-sonnet-20250219",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -146,6 +152,8 @@
         "vaultObjectKey": "sha256/35/28/352820fb605d3f341d3e57f06aa34acdad552433d51e2bdc8870fa40d854a36f",
         "requestedModel": "claude-3-7-sonnet-20250219",
         "returnedModel": "claude-3-7-sonnet-20250219",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -187,6 +195,8 @@
         "vaultObjectKey": "sha256/c6/56/c6564ec7b20d47b6a8f3f69fe8f45e3f8065fe3bf5f725a2f277fe0b91e02ccb",
         "requestedModel": "claude-3-7-sonnet-20250219",
         "returnedModel": "claude-3-7-sonnet-20250219",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -228,6 +238,8 @@
         "vaultObjectKey": "sha256/60/4d/604dcc3cb26b8a019bd1d7e6155d1f6e0ea2ca9f91dad88b368a7927ab78abc4",
         "requestedModel": "claude-3-7-sonnet-20250219",
         "returnedModel": "claude-3-7-sonnet-20250219",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -269,6 +281,8 @@
         "vaultObjectKey": "sha256/5d/3c/5d3c2167b58eadfda6cd0501457c7b1efbd81d888ad225f5b5b6de3288f75a18",
         "requestedModel": "claude-3-7-sonnet-20250219",
         "returnedModel": "claude-3-7-sonnet-20250219",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -310,6 +324,8 @@
         "vaultObjectKey": "sha256/51/e6/51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
         "requestedModel": "claude-3-7-sonnet-20250219",
         "returnedModel": "claude-3-7-sonnet-20250219",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -362,7 +378,11 @@
           }
         }
       ],
-      "featuredExhibitId": "claude-3-5-sonnet--retro-racer"
+      "featuredExhibitId": "claude-3-5-sonnet--retro-racer",
+      "checkpointId": "claude-3-5-sonnet-20240620",
+      "apiAliases": [
+        "claude-3-5-sonnet-latest"
+      ]
     },
     {
       "slug": "gemini-2-5-pro",
@@ -372,11 +392,11 @@
         "name": "Google DeepMind"
       },
       "eraSlug": "living-sky",
-      "status": "active",
+      "status": "retired",
       "archetype": "frontier_anchor",
       "openWeights": false,
       "releasedAt": "2025-03-25",
-      "retiredAt": null,
+      "retiredAt": "2026-10-01",
       "parameterScale": "Undisclosed (Native Multimodal Thinking)",
       "contextWindow": "1M",
       "curatorEpitaph": {
@@ -385,10 +405,13 @@
       },
       "selfEpitaph": null,
       "biography": {
-        "zh": "作为博物馆当下夜空的坐标之一，Gemini 2.5 Pro 把百万级上下文、原生多模态理解与深度思考链融进了同一套权重。在我们的经典考题走廊里，它既能用纯 SVG 画出比例舒展、羽毛与车轮严丝合缝的骑车鹈鹕，也能在单文件 HTML 里搭起带晚霞山脉、动态弯道与氮气条的街机公路。趁它仍在高空稳定作答，我们按下封存键，为下一个四年留下一道清晰刻痕。",
-        "en": "Serving as a contemporary anchor under the museum's living sky, Gemini 2.5 Pro unites a million-token window, native multimodality, and built-in thinking inside one flagship. Across our gallery prompts, it draws crisp, balanced pelicans in pure SVG and builds sunset-lit arcade highways with dynamic road curves in a single HTML file. We seal its output now—while it still answers—to mark the waterline for the next four years."
+        "zh": "作为 2025 年多模态推理浪潮的标志性旗舰，Gemini 2.5 Pro 把百万级上下文、原生多模态理解与深度思考链融进了同一套权重。在我们的经典考题走廊里，它既能用纯 SVG 画出比例舒展、羽毛与车轮严丝合缝的骑车鹈鹕，也能在单文件 HTML 里搭起带晚霞山脉、动态弯道与氮气条的街机公路。2026 年秋，Google AI Studio 已对新调用正式关闭 gemini-2.5-pro 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列；所幸本馆早已在端口熄灯前抢先封存了它的核心切片。",
+        "en": "A defining flagship of the 2025 multimodal reasoning wave, Gemini 2.5 Pro united a million-token window, native multimodality, and built-in thinking inside one checkpoint. Across our gallery prompts, it drew crisp, balanced pelicans in pure SVG and built sunset-lit arcade highways with dynamic road curves in a single HTML file. By autumn 2026, Google AI Studio closed gemini-2.5-pro to new callers with HTTP 404 notices pointing toward Gemini 3.1 Pro and the Gemini 4 series—making our earlier captures permanent archival records."
       },
-      "sunsetCause": null,
+      "sunsetCause": {
+        "zh": "2026 年 10 月起 Google AI Studio 已对新调用关停 gemini-2.5-pro 端点（实测返回 HTTP 404 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列），本馆已将停服前采集的 5 件核心展品永久封存。",
+        "en": "Closed to new API callers on Google AI Studio from October 2026 (live probes return HTTP 404 directing migration to Gemini 3.1 Pro and the Gemini 4 series); five core exhibits captured prior to shutdown are permanently sealed."
+      },
       "lineage": [
         {
           "targetSlug": "deepseek-r1-zero",
@@ -407,7 +430,11 @@
           }
         }
       ],
-      "featuredExhibitId": "gemini-2-5-pro--pelican-svg"
+      "featuredExhibitId": "gemini-2-5-pro--pelican-svg",
+      "checkpointId": "models/gemini-2.5-pro",
+      "apiAliases": [
+        "gemini-2.5-pro"
+      ]
     }
   ]
 }

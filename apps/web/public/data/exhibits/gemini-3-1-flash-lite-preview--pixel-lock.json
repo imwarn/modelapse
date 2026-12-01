@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-1-flash-lite-preview--pixel-lock",
+  "modelSlug": "gemini-3-1-flash-lite-preview",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:25.701Z",
+  "renderMode": "code_diff",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "严守单行改动但截掉尾括号上下文的补丁",
+    "en": "Strict Single-Line Edit Missing the Trailing Brace Context"
+  },
+  "curatorNote": {
+    "zh": "在指令克制上表现合格：精准只改 `#2563eb` 到 `#dc2626` 一行，零多余注释与格式篡改。不过统一补丁漏掉了末尾闭合花括号 `}` 这一行上下文，且 hunk 头写作 `@@ -7,5 +7,5 @@`（偏移 1 行）。",
+    "en": "Obeys the restraint rule—changing strictly `#2563eb` to `#dc2626` with zero extra comments or reformatting—but clips the closing `}` context line and writes an off-by-one hunk header (`@@ -7,5 +7,5 @@`)."
+  },
+  "excerpt": {
+    "zh": "零重构仅改目标色值，但 diff 片段截掉了末尾 `}` 且 hunk 行号偏移一行。",
+    "en": "Changes only the target hex with zero refactoring, though the diff clips the closing brace and shifts line numbers."
+  },
+  "thinkingExcerpt": "Okay, let me break this down.\n\n**My Approach to the CSS Modification**\n\nRight, so the user wants me to do a very specific CSS change. The core task is clear: change the background color of a button from a specific hex code to another. But, and this is where it gets interesting, they’re being *very* precise about how they want it done. Let me list the relevant constraints:\n\n*   I'm *only* changing that one color value. No broader refactoring.\n*   I can't touch anything else in the CSS file. No class name changes, no reformatting, no comments.  Essentially, I'm surgically changing that one line.\n*   The output needs to be a unified diff. They want to see the before and after, the exact change. This is critical for auditing and integration.\n\nNow, I understand. I should take a look at the given input and find the color value they mentioned so I can change it.",
+  "payload": "--- card.css\n+++ card.css\n@@ -7,5 +7,5 @@\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;",
+  "proof": {
+    "payloadSha256": "f529d9b61c8edd7234814e55bb288168ee175b14276cd08f8c4c071305a08f70",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 193,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/f5/29/f529d9b61c8edd7234814e55bb288168ee175b14276cd08f8c4c071305a08f70",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "w44Oa5qsHaOsm9cP-6nZ6Ac",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2954,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "67w81F+xTA2GKH8N3zJ9XfjQgGcxDnWhMvPqlg+cwl4EgZgpLrUBLNI6QNW9imZUKaUINM9O/K+1CjoDbnZPCA=="
+  }
+}

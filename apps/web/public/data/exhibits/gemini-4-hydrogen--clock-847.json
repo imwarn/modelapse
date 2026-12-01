@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-hydrogen--clock-847",
+  "modelSlug": "gemini-4-hydrogen",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:30:55.460Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "双圆 stroke-dasharray 数学极简挂钟（2.3 KB / 30 节点）",
+    "en": "Dual-Circle stroke-dasharray Minimalist Clock (2.3 KB / 30 Nodes)"
+  },
+  "curatorNote": {
+    "zh": "令人拍案叫绝的 SVG 数学巧思（Hydrogen 代表作）：用 2,567 字思考链算出 `2π×162/60 = 16.9646` 与 `2π×159/12 = 83.2522`，仅靠两条 `<circle stroke-dasharray>` 便替代传统 72 条刻度线，全图仅 30 个标签、2,359 字节却呈现完美 60 格刻度与精确 263.5° / 282° 指针。",
+    "en": "Hydrogen's signature masterpiece of SVG minimalism: deriving 2π×162/60 and 2π×159/12 in a 2,567-char scratchpad, it replaces 72 tick lines with just two stroke-dasharray circles—rendering a crisp 60-tick dial and exact 263.5° / 282° hands in only 2,359 bytes and 30 tags."
+  },
+  "excerpt": {
+    "zh": "全馆最精巧的 2.3 KB 挂钟：用两枚周长公式 stroke-dasharray 圆环取代 72 根刻度线，263.5° / 282° 分毫不差。",
+    "en": "2.3 KB mathematical gem using two circumference-calculated stroke-dasharray circles for all 72 ticks with exact 8:47 hands."
+  },
+  "thinkingExcerpt": "**SVG Analog Clock Design: Time is 8:47**\n\nOkay, so I need to craft a standalone, clean SVG analog wall clock, and the target time is precisely 8:47. Let's make sure the angles are spot-on. We'll stick to the standard: 12 o'clock is at 0 degrees, pointing straight up, at the coordinate (0, -r) from the center, and angles increase clockwise.\n\nFirst, the minute hand at 47 minutes. Each minute represents 360 / 60 = 6 degrees. So, 47 * 6 = 282 degrees. That's our minute hand's angle.\n\nNow, the hour hand at 8:47. Each hour is 360 / 12 = 30 degrees. At 8 o'clock, the hour hand is at 8 * 30 = 240 degrees. But we have to account for the extra 47 minutes. That's (47 / 60) * 30 = 23.5 degrees. So, the total hour hand angle is 240 + 23.5 = 263.5 degrees. Let's sanity check this: at 8:00, it's 240°. At 9:00, it's 270°. At 8:47, it's definitely 47/60 of the way from 8 to 9. It checks out! The minute hand is at 45 minutes = 270 degrees plus 2 more minutes = 12 degrees or 282 degrees.\n\nNow, let's design this clock. I'm thinking clean, modern, minimalist. The view box will be 400x400, centering the clock at (200, 200). A subtle dark gray or brushed metal-look outer bezel will be the perfect frame, with a crisp white face. For the face, we'll need minute tick marks – subtle, thin lines – and hour tick marks slightly thicker or longer. Or maybe clean numbers, 1 through 12. Both crisp tick marks *and* numbers make it super readable and classic, and less boring than straight ticks.\n\nThe hands themselves: The hour hand will be shorter, thicker, maybe rounded or tapered, rotated at 263.5 degrees. The minute hand will be longer, thinner, rotated at 282 degrees. A small circle will act as the center pin, covering the pivot. A subtle drop shadow on the hands or the inner bezel would add some depth, but we'll keep it clean.\n\nWe've got to determine the positions of the 12 numbers if we use them. Center at (200, 200) again, and a face radius of 170.  I'm thinking to place the numbers at radius of 135: For hour `h` (1 to 12), and angle `θ = h * 30°` clockwise from top:\n`x = 200 + 135 * sin(θ)`\n`y = 200 - 135 * cos(θ)`\n\nLet's quickly calculate these, rounded to one decimal:\n- 12 (0°): (200, 65)\n- 1 (30°): sin=0.5, cos=0.866 -> (267.5, 83.1)\n- 2 (60°): sin=0.866, cos=0.5 -> (316.9, 132.5)\n- 3 (90°): (335, 200)\n- 4 (120°): (316.9, 267.5)\n- 5 (150°): (267.5, 316.9)\n- 6 (180°): (200, 335)\n- 7 (210°): (132.5, 316.9)\n- 8 (240°): (83.1, 267.5)\n- 9 (270°): (65, 200)\n- 10 (300°): (83.1, 132.5)\n- 11 (330°): (132.5, 83.1)\n\nFor the tick marks: we could use `<line",
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"400\" height=\"400\">\n  <defs>\n    <filter id=\"shadow\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"4\" stdDeviation=\"6\" flood-color=\"#000000\" flood-opacity=\"0.15\"/>\n    </filter>\n    <filter id=\"hand-shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"1\" dy=\"2\" stdDeviation=\"2\" flood-color=\"#000000\" flood-opacity=\"0.25\"/>\n    </filter>\n  </defs>\n\n  <!-- Outer Bezel -->\n  <circle cx=\"200\" cy=\"200\" r=\"188\" fill=\"#2c3e50\" filter=\"url(#shadow)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"176\" fill=\"#ffffff\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"176\" fill=\"none\" stroke=\"#e0e4e8\" stroke-width=\"2\"/>\n\n  <!-- Minute Ticks (60) -->\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"none\" stroke=\"#b0b8c1\" stroke-width=\"6\"\n          stroke-dasharray=\"1.5 15.4646\" stroke-dashoffset=\"0.75\"/>\n\n  <!-- Hour Ticks (12) -->\n  <circle cx=\"200\" cy=\"200\" r=\"159\" fill=\"none\" stroke=\"#2c3e50\" stroke-width=\"12\"\n          stroke-dasharray=\"3.5 79.7529\" stroke-dashoffset=\"1.75\"/>\n\n  <!-- Hour Numbers -->\n  <g font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\"\n     font-size=\"24\" font-weight=\"600\" fill=\"#2c3e50\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"65\">12</text>\n    <text x=\"267.5\" y=\"83.1\">1</text>\n    <text x=\"316.9\" y=\"132.5\">2</text>\n    <text x=\"335\" y=\"200\">3</text>\n    <text x=\"316.9\" y=\"267.5\">4</text>\n    <text x=\"267.5\" y=\"316.9\">5</text>\n    <text x=\"200\" y=\"335\">6</text>\n    <text x=\"132.5\" y=\"316.9\">7</text>\n    <text x=\"83.1\" y=\"267.5\">8</text>\n    <text x=\"65\" y=\"200\">9</text>\n    <text x=\"83.1\" y=\"132.5\">10</text>\n    <text x=\"132.5\" y=\"83.1\">11</text>\n  </g>\n\n  <!-- Hour Hand: 8:47 -> (8 * 30) + (47 * 0.5) = 263.5 deg -->\n  <g transform=\"rotate(263.5 200 200)\" filter=\"url(#hand-shadow)\">\n    <line x1=\"200\" y1=\"216\" x2=\"200\" y2=\"105\" stroke=\"#2c3e50\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Minute Hand: 47 min -> 47 * 6 = 282 deg -->\n  <g transform=\"rotate(282 200 200)\" filter=\"url(#hand-shadow)\">\n    <line x1=\"200\" y1=\"222\" x2=\"200\" y2=\"62\" stroke=\"#2c3e50\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Center Pivot -->\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#2c3e50\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#e74c3c\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "0120cd09f57f6fb30e739add76584907f2c6179a508d5ef4d0f606c02498236f",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 2359,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/01/20/0120cd09f57f6fb30e739add76584907f2c6179a508d5ef4d0f606c02498236f",
+    "requestedModel": "gemini-4-hydrogen",
+    "returnedModel": "gemini-4-hydrogen",
+    "providerRequestId": null,
+    "providerResponseId": "wZMOa5eDLvrL0PEP3qbPwAw",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 14224,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "y53/iAII9NGdGCMaEiHCjUHzsn/9G411ryND87YaEUszAYvpPwrNebg5/rZHXz0oDqFTZcHtg9OF2Krq0WxhCg=="
+  }
+}

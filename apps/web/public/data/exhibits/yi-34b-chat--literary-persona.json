@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/4b/68/4b688396d661cd4339cc21dfdbd446d6982463e36a127fef25722e02097bf115",
     "requestedModel": "yi-34b-chat",
     "returnedModel": "01-ai/Yi-34B-Chat",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/01-ai/Yi-34B-Chat",
     "weightsRevision": "01-ai/Yi-34B-Chat (bf16)",

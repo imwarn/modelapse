@@ -1,0 +1,49 @@
+<svg width="800" height="240" viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景：深色灯箱底色 -->
+  <rect width="800" height="240" fill="#1A1A1A" rx="10" ry="10" />
+  
+  <!-- 装饰性边框（模拟灯箱边框） -->
+  <rect x="5" y="5" width="790" height="230" fill="none" stroke="#333" stroke-width="2" rx="8" ry="8" />
+
+  <!-- 7号线 轨道主线 (翠绿色) -->
+  <line x1="50" y1="120" x2="600" y2="120" stroke="#00A86B" stroke-width="8" stroke-linecap="round" />
+
+  <!-- 已过站：云桥 (置灰) -->
+  <g>
+    <circle cx="150" cy="120" r="6" fill="#555555" />
+    <text x="150" y="85" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#888888" text-anchor="middle">云桥</text>
+  </g>
+
+  <!-- 下一站：青禾 (白色/浅灰) -->
+  <g>
+    <circle cx="550" cy="120" r="6" fill="#FFFFFF" />
+    <text x="550" y="85" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle">青禾</text>
+  </g>
+
+  <!-- 当前站：春风里 (高亮设计) -->
+  <g>
+    <!-- 发光效果 -->
+    <circle cx="350" cy="120" r="14" fill="#00A86B" opacity="0.3" />
+    <!-- 站标圆点 -->
+    <circle cx="350" cy="120" r="10" fill="#00A86B" stroke="#FFFFFF" stroke-width="3" />
+    <!-- 中文站名 -->
+    <text x="350" y="165" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="32" font-weight="bold" fill="#FFFFFF" text-anchor="middle">春风里</text>
+    <!-- 英文站名 -->
+    <text x="350" y="195" font-family="Arial, sans-serif" font-size="16" fill="#00A86B" text-anchor="middle" letter-spacing="1">Chunfengli</text>
+  </g>
+
+  <!-- 右侧分隔线 -->
+  <line x1="650" y1="40" x2="650" y2="200" stroke="#444444" stroke-width="2" stroke-dasharray="5,5" />
+
+  <!-- 右侧出口与目的地信息 -->
+  <g>
+    <!-- B口图标/文字 -->
+    <text x="670" y="110" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">B口</text>
+    <!-- 目的地 -->
+    <text x="670" y="150" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" fill="#CCCCCC">· 春风里美术馆</text>
+  </g>
+  
+  <!-- 装饰：7号线线路编号 -->
+  <rect x="30" y="20" width="40" height="25" rx="5" fill="#00A86B" />
+  <text x="50" y="38" font-family="Arial" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7</text>
+</svg>

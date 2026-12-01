@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball in Rotating Hexagon</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            font-family: sans-serif;
+        }
+        canvas {
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+            background-color: #111;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="canvas" width="600" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+// Physics & Geometry Parameters
+const center = { x: canvas.width / 2, y: canvas.height / 2 };
+const hexRadius = 200;
+let hexAngle = 0;
+const rotationSpeed = 0.008; // Speed of hexagon rotation
+
+const gravity = 0.3;
+const bounce = 0.8;      // Restitution (energy kept after bounce)
+const friction = 0.99;   // Air resistance / surface friction
+const wallFriction = 0.9; // Friction against the wall movement
+
+let ball = {
+    x: center.x,
+    y: center.y - 100,
+    vx: 4,
+    vy: 0,
+    radius: 12,
+    color: '#ff3366'
+};
+
+// Helper: Get the 6 vertices of the rotating hexagon
+function getHexVertices(angle) {
+    let vertices = [];
+    for (let i = 0; i < 6; i++) {
+        let a = angle + (i * Math.PI / 3);
+        vertices.push({
+            x: center.x + hexRadius * Math.cos(a),
+            y: center.y + hexRadius * Math.sin(a)
+        });
+    }
+    return vertices;
+}
+
+// Update physics
+function update() {
+    // Apply gravity and friction
+    ball.vy += gravity;
+    ball.vx *= friction;
+    ball.vy *= friction;
+
+    // Move ball
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+
+    // Rotate hexagon
+    hexAngle += rotationSpeed;
+
+    // Collision detection with hexagon walls
+    let vertices = getHexVertices(hexAngle);
+
+    for (let i = 0; i < 6; i++) {
+        let p1 = vertices[i];
+        let p2 = vertices[(i + 1) % 6]; // Next vertex
+
+        // Vector of the wall
+        let wx = p2.x - p1.x;
+        let wy = p2.y - p1.y;
+        let wallLength = Math.hypot(wx, wy);
+        let ndx = wx / wallLength;
+        let ndy = wy / wallLength;
+
+        // Normal vector pointing inward
+        let nx = -ndy;
+        let ny = ndx;
+
+        // Vector from p1 to ball
+        let bx = ball.x - p1.x;
+        let by = ball.y - p1.y;
+
+        // Project ball onto wall to find closest point
+        let dot = bx * ndx + by * ndy;
+        let clampedDot = Math.max(0, Math.min(wallLength, dot));
+        
+        // Closest point on segment
+        let cx = p1.x + ndx * clampedDot;
+        let cy = p1.y + ndy * clampedDot;
+
+        // Distance from ball to closest point
+        let distVecX = ball.x - cx;
+        let distVecY = ball.y - cy;
+        let dist = Math.hypot(distVecX, distVecY);
+
+        // Check for collision (if distance is less than radius, and ball is outside/crossing inward normal)
+        if (dist < ball.radius) {
+            // Ensure normal points towards the center of the hexagon
+            let toCenterX = center.x - cx;
+            let toCenterY = center.y - cy;
+            if (nx * toCenterX + ny * toCenterY < 0) {
+                nx = -nx;
+                ny = -ny;
+            }
+
+            // Push ball out of the wall
+            ball.x = cx + nx * ball.radius;
+            ball.y = cy + ny * ball.radius;
+
+            // Calculate wall velocity at the collision point due to rotation
+            // V = w × r -> vx_wall = -angularSpeed * (y - centerY)
+            let rx = cx - center.x;
+            let ry = cy - center.y;
+            let wallVx = -rotationSpeed * ry;
+            let wallVy = rotationSpeed * rx;
+
+            // Relative velocity
+            let rvx = ball.vx - wallVx;
+            let rvy = ball.vy - wallVy;
+
+            // Dot product of relative velocity and normal
+            let velAlongNormal = rvx * nx + rvy * ny;
+
+            // Do not resolve if velocities are separating
+            if (velAlongNormal < 0) {
+                // Bounce formula with restitution
+                let impulse = -(1 + bounce) * velAlongNormal;
+                
+                ball.vx += nx * impulse;
+                ball.vy += ny * impulse;
+
+                // Add some tangential wall friction/transfer of momentum
+                let tx = -ny;
+                let ty = nx;
+                let velAlongTangent = rvx * tx + rvy * ty;
+                ball.vx -= tx * velAlongTangent * (1 - wallFriction);
+                ball.vy -= ty * velAlongTangent * (1 - wallFriction);
+            }
+        }
+    }
+}
+
+// Render graphics
+function draw() {
+    // Clear screen
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw Hexagon
+    let vertices = getHexVertices(hexAngle);
+    ctx.beginPath();
+    ctx.moveTo(vertices[0].x, vertices[0].y);
+    for (let i = 1; i < 6; i++) {
+        ctx.lineTo(vertices[i].x, vertices[i].y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = '#00ffcc';
+    ctx.lineWidth = 5;
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = '#00ffcc';
+    ctx.stroke();
+    ctx.shadowBlur = 0; // Reset shadow for ball
+
+    // Draw Ball
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+    ctx.fillStyle = ball.color;
+    ctx.fill();
+    ctx.closePath();
+}
+
+// Main Game Loop
+function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+
+</body>
+</html>

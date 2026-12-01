@@ -108,6 +108,8 @@
         "vaultObjectKey": "sha256/86/41/8641067d2c64c986e613c3c94502a3ea0ed0072f787d9af653a5ea0d41293ce6",
         "requestedModel": "alpaca-7b",
         "returnedModel": "tatsu-lab/alpaca-7b",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/tatsu-lab/alpaca-7b",
         "weightsRevision": "tatsu-lab/alpaca-7b@fp16",
@@ -149,6 +151,8 @@
         "vaultObjectKey": "sha256/04/c4/04c4a5b28eeee8a0ba664672b5945ec263f60497be9e7e8cfcb2e8f6f762d27c",
         "requestedModel": "stanford-alpaca-7b",
         "returnedModel": "tatsu-lab/stanford_alpaca",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://github.com/tatsu-lab/stanford_alpaca",
         "weightsRevision": "tatsu-lab/stanford_alpaca (fp16-delta)",
@@ -190,6 +194,8 @@
         "vaultObjectKey": "sha256/f0/f1/f0f117d4939576319f3b70852470f330064290fc04a87e13a1453c62795cde5c",
         "requestedModel": "stanford-alpaca-7b",
         "returnedModel": "tatsu-lab/stanford_alpaca",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://github.com/tatsu-lab/stanford_alpaca",
         "weightsRevision": "tatsu-lab/stanford_alpaca (fp16-delta)",
@@ -230,7 +236,11 @@
         "en": "Retired on January 4, 2024 alongside OpenAI's legacy Completions API, succeeded by gpt-3.5-turbo-instruct."
       },
       "lineage": [],
-      "featuredExhibitId": "text-davinci-003--pelican-svg"
+      "featuredExhibitId": "text-davinci-003--pelican-svg",
+      "checkpointId": "text-davinci-003",
+      "apiAliases": [
+        "text-davinci-003"
+      ]
     },
     {
       "slug": "vicuna-13b",

@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/fc/48/fc4838d14e5187d492121d49ce48c69ee307716fe4a0cc3beae257f383bf75bd",
     "requestedModel": "o1-preview-2024-09-12",
     "returnedModel": "o1-preview-2024-09-12",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-archival-desk",
     "sourceUrl": null,
     "weightsRevision": null,

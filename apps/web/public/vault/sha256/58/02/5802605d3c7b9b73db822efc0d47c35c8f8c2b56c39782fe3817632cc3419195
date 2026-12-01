@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball in Rotating Hexagon</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: sans-serif;
+        }
+        canvas {
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+
+<script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Configuration
+    const config = {
+        gravity: 0.25,
+        friction: 0.98,        // Energy kept after bounce
+        wallFriction: 0.05,    // Tangential friction
+        rotationSpeed: 0.015,
+        hexagonRadius: 250,
+        ballRadius: 15,
+        subSteps: 8            // Physics steps per frame for stability
+    };
+
+    let width, height;
+    let angle = 0;
+
+    const ball = {
+        x: 0,
+        y: 0,
+        vx: 5,
+        vy: 0,
+        radius: config.ballRadius,
+        color: '#3498db'
+    };
+
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        ball.x = width / 2;
+        ball.y = height / 2;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    function getHexagonVertices(rotation) {
+        const vertices = [];
+        for (let i = 0; i < 6; i++) {
+            const theta = rotation + (i * Math.PI * 2) / 6;
+            vertices.push({
+                x: width / 2 + config.hexagonRadius * Math.cos(theta),
+                y: height / 2 + config.hexagonRadius * Math.sin(theta)
+            });
+        }
+        return vertices;
+    }
+
+    function updatePhysics() {
+        const subStepG = config.gravity / config.subSteps;
+        
+        for (let s = 0; s < config.subSteps; s++) {
+            // Apply Gravity
+            ball.vy += subStepG;
+            
+            // Move Ball
+            ball.x += ball.vx / config.subSteps;
+            ball.y += ball.vy / config.subSteps;
+
+            angle += config.rotationSpeed / config.subSteps;
+            const vertices = getHexagonVertices(angle);
+
+            // Check collisions with the 6 walls
+            for (let i = 0; i < 6; i++) {
+                const p1 = vertices[i];
+                const p2 = vertices[(i + 1) % 6];
+
+                // Wall vector
+                const dx = p2.x - p1.x;
+                const dy = p2.y - p1.y;
+                const length = Math.sqrt(dx * dx + dy * dy);
+                
+                // Normal vector (pointing inward)
+                const nx = -dy / length;
+                const ny = dx / length;
+
+                // Vector from p1 to ball
+                const bx = ball.x - p1.x;
+                const by = ball.y - p1.y;
+
+                // Distance from ball to line
+                const distance = bx * nx + by * ny;
+
+                // Collision detection
+                if (distance < ball.radius) {
+                    // 1. Resolve Overlap (Push ball out of wall)
+                    const overlap = ball.radius - distance;
+                    ball.x += nx * overlap;
+                    ball.y += ny * overlap;
+
+                    // 2. Calculate relative velocity
+                    // To be realistic, we must consider the wall's movement
+                    // Velocity of a point on a rotating body: V = omega * r_perpendicular
+                    const rx = ball.x - width / 2;
+                    const ry = ball.y - height / 2;
+                    const wallVx = -ry * (config.rotationSpeed * 60 / config.subSteps); // Approx rotational velocity
+                    const wallVy = rx * (config.rotationSpeed * 60 / config.subSteps);
+
+                    const relVx = ball.vx - wallVx;
+                    const relVy = ball.vy - wallVy;
+
+                    // 3. Reflect relative velocity across normal
+                    const dot = relVx * nx + relVy * ny;
+                    
+                    // Only bounce if moving towards the wall
+                    if (dot < 0) {
+                        // Reflect formula: v = v - 2(v.n)n
+                        let newRelVx = relVx - 2 * dot * nx;
+                        let newRelVy = relVy - 2 * dot * ny;
+
+                        // Apply friction/restitution
+                        ball.vx = (wallVx + newRelVx * config.friction);
+                        ball.vy = (wallVy + newRelVy * config.friction);
+                    }
+                }
+            }
+        }
+    }
+
+    function draw() {
+        // Clear canvas
+        ctx.fillStyle = '#1a1a1a';
+        ctx.fillRect(0, 0, width, height);
+
+        const vertices = getHexagonVertices(angle);
+
+        // Draw Hexagon
+        ctx.beginPath();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#ecf0f1';
+        ctx.moveTo(vertices[0].x, vertices[0].y);
+        for (let i = 1; i < 6; i++) {
+            ctx.lineTo(vertices[i].x, vertices[i].y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        // Draw Ball
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+        ctx.fillStyle = ball.color;
+        ctx.fill();
+        
+        // Add a little shine to the ball
+        ctx.beginPath();
+        ctx.arc(ball.x - ball.radius*0.3, ball.y - ball.radius*0.3, ball.radius/4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.fill();
+
+        updatePhysics();
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+</script>
+</body>
+</html>

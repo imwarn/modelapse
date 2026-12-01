@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/8e/dd/8eddf4f2f9416c0c289f9698381bdc58a74cfe47482eee633e0c8d15322f2c4a",
     "requestedModel": "claude-3-opus-20240229",
     "returnedModel": "claude-3-opus-20240229",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-archival-desk",
     "sourceUrl": null,
     "weightsRevision": null,

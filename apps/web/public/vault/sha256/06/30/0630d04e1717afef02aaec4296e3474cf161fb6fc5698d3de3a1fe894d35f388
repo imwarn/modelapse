@@ -1,0 +1,54 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="400" fill="#f0f8ff" />
+  
+  <!-- Ground Line -->
+  <line x1="50" y1="350" x2="350" y2="350" stroke="#ccc" stroke-width="2" />
+
+  <!-- Bicycle Wheels -->
+  <g stroke="#333" stroke-width="5" fill="none">
+    <!-- Back Wheel -->
+    <circle cx="120" cy="300" r="45" />
+    <circle cx="120" cy="300" r="3" fill="#333" />
+    <!-- Front Wheel -->
+    <circle cx="280" cy="300" r="45" />
+    <circle cx="280" cy="300" r="3" fill="#333" />
+  </g>
+
+  <!-- Bicycle Frame -->
+  <path d="M120 300 L200 300 L260 210 L170 210 Z" fill="none" stroke="#e74c3c" stroke-width="6" stroke-linejoin="round" />
+  <path d="M260 210 L280 300" fill="none" stroke="#e74c3c" stroke-width="6" /> <!-- Fork -->
+  <line x1="170" y1="210" x2="170" y2="190" stroke="#e74c3c" stroke-width="6" /> <!-- Seat post -->
+  <line x1="260" y1="210" x2="260" y2="180" stroke="#e74c3c" stroke-width="6" /> <!-- Handlebar post -->
+  
+  <!-- Handlebars and Seat -->
+  <line x1="245" y1="180" x2="275" y2="180" stroke="#333" stroke-width="5" stroke-linecap="round" /> <!-- Handlebar -->
+  <rect x="155" y="185" width="30" height="8" rx="4" fill="#333" /> <!-- Seat -->
+
+  <!-- The Pelican -->
+  <g>
+    <!-- Body -->
+    <ellipse cx="180" cy="150" rx="45" ry="35" fill="white" stroke="#ddd" stroke-width="1" />
+    
+    <!-- Neck -->
+    <path d="M215 140 Q240 140 240 100" fill="none" stroke="white" stroke-width="25" stroke-linecap="round" />
+    
+    <!-- Head -->
+    <circle cx="240" cy="100" r="20" fill="white" />
+    <circle cx="245" cy="95" r="2.5" fill="black" /> <!-- Eye -->
+    
+    <!-- The Big Beak/Pouch -->
+    <path d="M255 100 L330 115 Q280 165 240 120 Z" fill="#ffb347" stroke="#e67e22" stroke-width="1" />
+    
+    <!-- Wing/Arm reaching for handlebar -->
+    <path d="M150 150 Q180 130 250 180" fill="none" stroke="white" stroke-width="15" stroke-linecap="round" />
+    
+    <!-- Leg/Foot on pedal -->
+    <path d="M185 185 L200 280" fill="none" stroke="#ffb347" stroke-width="6" stroke-linecap="round" />
+    <ellipse cx="205" cy="285" rx="15" ry="7" fill="#ffb347" />
+  </g>
+
+  <!-- Decorative Speed Lines -->
+  <line x1="40" y1="150" x2="70" y2="150" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+  <line x1="30" y1="170" x2="60" y2="170" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+</svg>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball in Rotating Hexagon</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: #fff;
+            font-family: sans-serif;
+        }
+        canvas {
+            background-color: #1a1a1a;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="simCanvas" width="800" height="800"></canvas>
+
+<script>
+const canvas = document.getElementById('simCanvas');
+const ctx = canvas.getContext('2d');
+
+// Center of the canvas
+const cx = canvas.width / 2;
+const cy = canvas.height / 2;
+
+// Physics parameters
+const gravity = 0.25;
+const airResistance = 0.998; // Drag in the air
+const restitution = 0.82;    // Bounciness (0 = no bounce, 1 = super bouncy)
+const wallFriction = 0.08;   // How much the wall's spin grips the ball
+
+// Hexagon properties
+const hex = {
+    radius: 300,
+    angle: 0,
+    angularVelocity: 0.015 // Speed of rotation (radians per frame)
+};
+
+// Ball properties
+const ball = {
+    x: cx,
+    y: cy - 150,
+    vx: 5,
+    vy: 0,
+    radius: 16,
+    color: '#ff3366',
+    trail: []
+};
+
+// Helper: Calculate the 6 vertices of the hexagon
+function getHexagonVertices(cx, cy, radius, angle) {
+    const vertices = [];
+    for (let i = 0; i < 6; i++) {
+        const a = angle + (i * Math.PI / 3);
+        vertices.push({
+            x: cx + radius * Math.cos(a),
+            y: cy + radius * Math.sin(a)
+        });
+    }
+    return vertices;
+}
+
+// Helper: Find the closest point on a line segment (A-B) to a point (P)
+function closestPointOnSegment(P, A, B) {
+    const ABx = B.x - A.x;
+    const ABy = B.y - A.y;
+    const APx = P.x - A.x;
+    const APy = P.y - A.y;
+    
+    const abLenSq = ABx * ABx + ABy * ABy;
+    let t = (APx * ABx + APy * ABy) / abLenSq;
+    
+    // Clamp t to stay within the segment
+    t = Math.max(0, Math.min(1, t));
+    
+    return {
+        x: A.x + t * ABx,
+        y: A.y + t * ABy
+    };
+}
+
+function updatePhysics() {
+    // 1. Rotate the hexagon
+    hex.angle += hex.angularVelocity;
+
+    // 2. Apply gravity and air resistance to the ball
+    ball.vy += gravity;
+    ball.vx *= airResistance;
+    ball.vy *= airResistance;
+
+    // 3. Update ball position
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+
+    // Save trail
+    ball.trail.push({x: ball.x, y: ball.y});
+    if (ball.trail.length > 20) ball.trail.shift();
+
+    // 4. Collision Detection & Response
+    const vertices = getHexagonVertices(cx, cy, hex.radius, hex.angle);
+
+    for (let i = 0; i < 6; i++) {
+        const A = vertices[i];
+        const B = vertices[(i + 1) % 6];
+
+        // Find closest point on this wall to the ball
+        const C = closestPointOnSegment(ball, A, B);
+
+        // Vector from closest point to ball center
+        const dx = ball.x - C.x;
+        const dy = ball.y - C.y;
+        const distSq = dx * dx + dy * dy;
+
+        // If distance is less than radius, we have a collision
+        if (distSq < ball.radius * ball.radius) {
+            const dist = Math.sqrt(distSq);
+            
+            // Collision normal (pointing inward towards the ball)
+            let nx, ny;
+            if (dist === 0) {
+                // Fallback if ball center is exactly on the line
+                const edgeX = B.x - A.x;
+                const edgeY = B.y - A.y;
+                const len = Math.hypot(edgeX, edgeY);
+                nx = -edgeY / len;
+                ny = edgeX / len;
+            } else {
+                nx = dx / dist;
+                ny = dy / dist;
+            }
+
+            // Positional correction (prevent sinking into the wall)
+            const overlap = ball.radius - dist;
+            ball.x += nx * overlap;
+            ball.y += ny * overlap;
+
+            // Calculate the velocity of the wall at the point of impact (V = ω × r)
+            const rx = C.x - cx;
+            const ry = C.y - cy;
+            const wallVx = -hex.angularVelocity * ry;
+            const wallVy = hex.angularVelocity * rx;
+
+            // Relative velocity between ball and the moving wall
+            const relVx = ball.vx - wallVx;
+            const relVy = ball.vy - wallVy;
+
+            // Velocity along the normal
+            const velAlongNormal = relVx * nx + relVy * ny;
+
+            // Only bounce if moving towards the wall
+            if (velAlongNormal < 0) {
+                // Tangent vector (perpendicular to normal)
+                const tx = -ny;
+                const ty = nx;
+                const velAlongTangent = relVx * tx + relVy * ty;
+
+                // Apply restitution (bounciness) to normal velocity
+                const newVelNormal = -velAlongNormal * restitution;
+                
+                // Apply surface friction to tangential velocity
+                const newVelTangent = velAlongTangent * (1 - wallFriction);
+
+                // Convert back to global velocity by adding the wall's velocity back
+                ball.vx = wallVx + (newVelNormal * nx) + (newVelTangent * tx);
+                ball.vy = wallVy + (newVelNormal * ny) + (newVelTangent * ty);
+            }
+        }
+    }
+}
+
+function draw() {
+    // Clear canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw Ball Trail
+    for (let i = 0; i < ball.trail.length; i++) {
+        const point = ball.trail[i];
+        const ratio = i / ball.trail.length;
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, ball.radius * ratio * 0.8, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 51, 102, ${ratio * 0.4})`;
+        ctx.fill();
+    }
+
+    // Draw Hexagon
+    const vertices = getHexagonVertices(cx, cy, hex.radius, hex.angle);
+    ctx.beginPath();
+    ctx.moveTo(vertices[0].x, vertices[0].y);
+    for (let i = 1; i < 6; i++) {
+        ctx.lineTo(vertices[i].x, vertices[i].y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = '#00ffcc';
+    ctx.lineWidth = 6;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    // Draw Ball
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+    ctx.fillStyle = ball.color;
+    ctx.fill();
+    
+    // Add a little shine to the ball for visual depth
+    ctx.beginPath();
+    ctx.arc(ball.x - ball.radius*0.3, ball.y - ball.radius*0.3, ball.radius*0.25, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+    ctx.fill();
+}
+
+function loop() {
+    updatePhysics();
+    draw();
+    requestAnimationFrame(loop);
+}
+
+// Start the simulation
+loop();
+</script>
+
+</body>
+</html>

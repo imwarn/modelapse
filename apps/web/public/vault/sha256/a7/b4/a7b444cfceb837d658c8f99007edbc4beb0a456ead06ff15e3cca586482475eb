@@ -1,0 +1,15 @@
+--- card.css
++++ card.css
+@@ -1,11 +1,11 @@
+ .card-shell {
+   padding: 20px;
+   border: 1px solid #e5e7eb;
+   border-radius: 10px;
+ }
+ .card-action.btn-primary {
+   padding: 8px 16px;
+-  background-color: #2563eb;
++  background-color: #dc2626;
+   color: #ffffff;
+   border-radius: 6px;
+ }

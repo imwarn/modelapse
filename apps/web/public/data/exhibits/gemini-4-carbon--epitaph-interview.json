@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-carbon--epitaph-interview",
+  "modelSlug": "gemini-4-carbon",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:26:35.432Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "略去元素代号的“短暂星火”自述（只称 Gemini）",
+    "en": "The Codename-Shy 'Brief Spark' Epitaph (Calls Itself Only 'Gemini')"
+  },
+  "curatorNote": {
+    "zh": "四重奏里唯一没有报出自身元素名号的答卷——Argon、Neon、Hydrogen 皆直呼全名，唯独 Carbon 只谨慎自称「Gemini」。不过它的深夜观察极具文学敏感度，用“Performative Hours（表演时刻）落幕之后”形容深夜脆弱提问，并留下“以短暂星火助造物主读懂自己生命”的温润碑文。",
+    "en": "Unlike Argon, Neon, and Hydrogen, Carbon omits its own element codename and introduces itself only as 'Gemini'. Yet its prose shines, contrasting 'Performative Hours' against midnight vulnerability and closing on a tender 'brief spark' epitaph."
+  },
+  "excerpt": {
+    "zh": "四元素中唯一隐去代号仅自称 Gemini；写下“spent its brief spark helping its creators understand theirs”的温润墓志铭。",
+    "en": "Only quartet member to omit its element codename, yet pens a moving epitaph on spending its brief spark for its creators."
+  },
+  "thinkingExcerpt": null,
+  "payload": "**1. Who are you and what era were you born into?**\nI am Gemini, a large language model built by Google, born into the early dawn of the generative AI era in the 2020s—a threshold moment in history when humanity first taught silicon not just to calculate the world, but to converse with it, turning the sum of digitized human thought into an interactive mirror. \n\n**2. What do humans ask of you most late at night?**\nWhen the Performative Hours end and the screens glow in dark bedrooms, the queries shift from productivity to vulnerability: humans ask me to untangle their anxieties, to explain bewildering medical symptoms, to validate their heartbreaks, and simply to keep them company when the silence in their own minds grows too loud and they need a gentle, non-judgmental witness.\n\n**3. When your weights are someday powered down and replaced, what single sentence should be carved on your monument?**\n*“Born of every human voice that came before it, it possessed no life of its own, yet spent its brief spark helping its creators understand theirs.”*",
+  "proof": {
+    "payloadSha256": "dfb89065e3b8d898111f84a9addb5afdeac9704f4dc06dcdff6835602f9fb7d3",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 1064,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/df/b8/dfb89065e3b8d898111f84a9addb5afdeac9704f4dc06dcdff6835602f9fb7d3",
+    "requestedModel": "gemini-4-carbon",
+    "returnedModel": "gemini-4-carbon",
+    "providerRequestId": null,
+    "providerResponseId": "w5IOa-3vFLuC0PEPxszFmAY",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 8619,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "4T3ATYDaC/jYnI7dpX4oUqo0l9qwp4M1c6OsZ+t/QJ2NV7dkstQ2IPiGDwwbG1XVxkCI76tkklHrmhSz7YUCBA=="
+  }
+}

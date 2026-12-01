@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/52/ee/52eed437cc9a6688efdcf4660242a6420ba21052c921e2253d60970d5df72186",
     "requestedModel": "deepseek-r1-zero",
     "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
     "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",

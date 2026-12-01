@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball in Rotating Hexagon</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #121216;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #888;
+            user-select: none;
+        }
+        canvas {
+            display: block;
+            cursor: pointer;
+        }
+        #instructions {
+            position: absolute;
+            bottom: 20px;
+            text-align: center;
+            pointer-events: none;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="simCanvas"></canvas>
+    <div id="instructions">Click anywhere to launch the ball</div>
+
+    <script>
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height, cx, cy;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            cx = width / 2;
+            cy = height / 2;
+            if (hexagon) {
+                hexagon.radius = Math.min(width, height) * 0.38;
+            }
+        }
+
+        // Physics Parameters
+        const GRAVITY = 1200;           // Pixels per second squared
+        const RESTITUTION = 0.78;       // Bounciness (0 = no bounce, 1 = superouncy)
+        const FRICTION = 0.4;           // Surface friction (induces spin)
+        const AIR_RESISTANCE = 0.999;   // Linear damping
+        const ANGULAR_DAMPING = 0.998;  // Spin damping
+        const SUB_STEPS = 8;            // Physics sub-steps per frame for stability
+
+        const hexagon = {
+            radius: 0,
+            angle: 0,
+            angularVelocity: 0.65, // Radians per second
+            sides: 6
+        };
+
+        const ball = {
+            x: 0,
+            y: 0,
+            vx: 250,
+            vy: -200,
+            radius: 20,
+            angle: 0,
+            angularVelocity: 0,
+            mass: 1,
+            get inertia() { return 0.5 * this.mass * this.radius * this.radius; }
+        };
+
+        // Initialize sizes and positions
+        resize();
+        ball.x = cx;
+        ball.y = cy - hexagon.radius * 0.4;
+        window.addEventListener('resize', resize);
+
+        // Interactive click to kick the ball
+        window.addEventListener('pointerdown', (e) => {
+            const dx = e.clientX - ball.x;
+            const dy = e.clientY - ball.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const force = 900;
+            ball.vx = (dx / dist) * force;
+            ball.vy = (dy / dist) * force;
+        });
+
+        function getHexagonVertices() {
+            const vertices = [];
+            for (let i = 0; i < hexagon.sides; i++) {
+                const theta = hexagon.angle + (i * 2 * Math.PI) / hexagon.sides;
+                vertices.push({
+                    x: cx + hexagon.radius * Math.cos(theta),
+                    y: cy + hexagon.radius * Math.sin(theta)
+                });
+            }
+            return vertices;
+        }
+
+        function updatePhysics(dt) {
+            const subDt = dt / SUB_STEPS;
+
+            for (let step = 0; step < SUB_STEPS; step++) {
+                // 1. Update Hexagon Rotation
+                hexagon.angle += hexagon.angularVelocity * subDt;
+
+                // 2. Apply Gravity & Damping to Ball
+                ball.vy += GRAVITY * subDt;
+                ball.vx *= Math.pow(AIR_RESISTANCE, subDt * 60);
+                ball.vy *= Math.pow(AIR_RESISTANCE, subDt * 60);
+                ball.angularVelocity *= Math.pow(ANGULAR_DAMPING, subDt * 60);
+
+                // 3. Integrate Ball Position & Rotation
+                ball.x += ball.vx * subDt;
+                ball.y += ball.vy * subDt;
+                ball.angle += ball.angularVelocity * subDt;
+
+                // 4. Collision Detection & Resolution
+                const vertices = getHexagonVertices();
+
+                for (let i = 0; i < hexagon.sides; i++) {
+                    const p1 = vertices[i];
+                    const p2 = vertices[(i + 1) % hexagon.sides];
+
+                    // Line segment vector
+                    const edgeX = p2.x - p1.x;
+                    const edgeY = p2.y - p1.y;
+                    const edgeLenSq = edgeX * edgeX + edgeY * edgeY;
+
+                    // Project ball center onto line segment to find closest point
+                    let t = ((ball.x - p1.x) * edgeX + (ball.y - p1.y) * edgeY) / edgeLenSq;
+                    t = Math.max(0, Math.min(1, t));
+
+                    const closestX = p1.x + t * edgeX;
+                    const closestY = p1.y + t * edgeY;
+
+                    const distX = ball.x - closestX;
+                    const distY = ball.y - closestY;
+                    const distSq = distX * distX + distY * distY;
+
+                    // Check penetration
+                    if (distSq < ball.radius * ball.radius) {
+                        const dist = Math.sqrt(distSq);
+                        
+                        // Calculate collision normal (pointing inward toward ball)
+                        let nx, ny;
+                        if (dist > 0.0001) {
+                            nx = distX / dist;
+                            ny = distY / dist;
+                        } else {
+                            // Fallback inward normal if ball center is exactly on the line
+                            const len = Math.sqrt(edgeLenSq);
+                            nx = -edgeY / len;
+                            ny = edgeX / len;
+                        }
+
+                        // Resolve positional penetration
+                        const overlap = ball.radius - dist;
+                        ball.x += nx * overlap;
+                        ball.y += ny * overlap;
+
+                        // Calculate velocity of the hexagon wall at the exact contact point
+                        // v_wall = omega x r_hex
+                        const rHexX = closestX - cx;
+                        const rHexY = closestY - cy;
+                        const wallVx = -hexagon.angularVelocity * rHexY;
+                        const wallVy = hexagon.angularVelocity * rHexX;
+
+                        // Vector from ball center to contact point
+                        const rBallX = -nx * ball.radius;
+                        const rBallY = -ny * ball.radius;
+
+                        // Velocity of the ball's surface at the contact point (translation + spin)
+                        const ballContactVx = ball.vx - ball.angularVelocity * rBallY;
+                        const ballContactVy = ball.vy + ball.angularVelocity * rBallX;
+
+                        // Relative velocity at contact point
+                        const relVx = ballContactVx - wallVx;
+                        const relVy = ballContactVy - wallVy;
+
+                        // Normal relative velocity
+                        const velAlongNormal = relVx * nx + relVy * ny;
+
+                        // Do not resolve if velocities are separating
+                        if (velAlongNormal < 0) {
+                            // Normal impulse (Bounce)
+                            const jn = -(1 + RESTITUTION) * velAlongNormal * ball.mass;
+                            
+                            ball.vx += (jn * nx) / ball.mass;
+                            ball.vy += (jn * ny) / ball.mass;
+
+                            // Tangent vector for friction
+                            const tx = -ny;
+                            const ty = nx;
+                            const velAlongTangent = relVx * tx + relVy * ty;
+
+                            // Effective mass for tangential impulse (accounts for moment of inertia)
+                            // For a solid disk: 1 / (1/m + r^2 / I) = 1 / (1/m + 2/m) = m / 3
+                            const effectiveMassTangent = ball.mass / 3;
+                            
+                            // Calculate tangential impulse needed to stop sliding
+                            let jt = -velAlongTangent * effectiveMassTangent;
+
+                            // Coulomb's Law: clamp friction impulse by normal impulse
+                            const maxJt = jn * FRICTION;
+                            jt = Math.max(-maxJt, Math.min(maxJt, jt));
+
+                            // Apply tangential friction impulse to linear and angular velocities
+                            ball.vx += (jt * tx) / ball.mass;
+                            ball.vy += (jt * ty) / ball.mass;
+                            
+                            // Torque = r x J_t
+                            const torque = rBallX * (jt * ty) - rBallY * (jt * tx);
+                            ball.angularVelocity += torque / ball.inertia;
+                        }
+                    }
+                }
+
+                // Failsafe: keep ball inside if extreme click velocity tunnels it out
+                const distFromCenter = Math.hypot(ball.x - cx, ball.y - cy);
+                if (distFromCenter > hexagon.radius * 1.2) {
+                    ball.x = cx;
+                    ball.y = cy;
+                    ball.vx = 0;
+                    ball.vy = 0;
+                }
+            }
+        }
+
+        function draw() {
+            // Clear background with slight motion trail effect
+            ctx.fillStyle = '#121216';
+            ctx.fillRect(0, 0, width, height);
+
+            const vertices = getHexagonVertices();
+
+            // Draw Hexagon Glow & Fill
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(vertices[0].x, vertices[0].y);
+            for (let i = 1; i < vertices.length; i++) {
+                ctx.lineTo(vertices[i].x, vertices[i].y);
+            }
+            ctx.closePath();
+
+            ctx.fillStyle = '#1a1a22';
+            ctx.fill();
+
+            ctx.lineWidth = 6;
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#00e5ff';
+            ctx.shadowColor = '#00e5ff';
+            ctx.shadowBlur = 15;
+            ctx.stroke();
+            ctx.restore();
+
+            // Draw Ball with rotation indicator
+            ctx.save();
+            ctx.translate(ball.x, ball.y);
+            ctx.rotate(ball.angle);
+
+            // Ball body
+            ctx.beginPath();
+            ctx.arc(0, 0, ball.radius, 0, Math.PI * 2);
+            ctx.fillStyle = '#ff3366';
+            ctx.shadowColor = '#ff3366';
+            ctx.shadowBlur = 12;
+            ctx.fill();
+            ctx.shadowBlur = 0; // Turn off shadow for inner details
+
+            // Inner geometric pattern to clearly visualize ball spin & friction
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ball.radius * 0.45, 0, ball.radius * 0.22, 0, Math.PI * 2);
+            ctx.arc(-ball.radius * 0.45, 0, ball.radius * 0.22, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(0, -ball.radius + 3);
+            ctx.lineTo(0, ball.radius - 3);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        // Main Animation Loop
+        let lastTime = performance.now();
+
+        function loop(currentTime) {
+            // Calculate delta time in seconds (capped at 50ms to prevent spiral of death on tab switch)
+            const dt = Math.min((currentTime - lastTime) / 1000, 0.05);
+            lastTime = currentTime;
+
+            updatePhysics(dt);
+            draw();
+
+            requestAnimationFrame(loop);
+        }
+
+        requestAnimationFrame(loop);
+    </script>
+</body>
+</html>

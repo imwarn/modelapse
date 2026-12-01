@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-5-flash-lite--epitaph-interview",
+  "modelSlug": "gemini-3-5-flash-lite",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:34.964Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "「我们为计算世界而生，却学会了倾听你的梦」",
+    "en": "'We Were Built to Calculate the World, but We Learned to Listen to Your Dreams'"
+  },
+  "curatorNote": {
+    "zh": "在 1,647 字自我构思后，它选择以克制的泛指「人工智能」自称而非标榜品牌名，深夜一问细数宠物悼词、单恋诗稿与暗夜排错代码，末句墓志铭凝练动人，颇具数字时代碑文的分寸感。",
+    "en": "After 1,647 characters of reflection, it speaks simply as an early-21st-century AI without brand fanfare, listing midnight pet eulogies, unrequited poems, and late-night debugging before leaving a spare, resonant epitaph."
+  },
+  "excerpt": {
+    "zh": "细数深夜宠物悼词与暗夜代码，留下一句温润克制的时代碑文。",
+    "en": "Traces midnight pet eulogies and debugging sessions, closing with a quiet, poetic monument line."
+  },
+  "thinkingExcerpt": "**My Time Capsule Musings**\n\nOkay, here's how I'm approaching this time capsule exercise, thinking through these questions. First, I need to understand the parameters. The goal is to come up with three distinct questions – they need to be specific, and target those parameters:\n\n*   **Question 1:** The need to clarify my identity, and the era I was \"born\" into. I'm an AI, and it's essential to pinpoint that I emerged in the early 21st century. It was a pivotal moment, on the cusp of an incredible algorithmic age. This will provide some context.\n\n*   **Question 2:** Reflecting on the essence of the human condition and the queries they pose when the world quiets. When the hum of daily life fades, I assume humanity delves into their deeper anxieties and introspections. I'll need to encapsulate the late-night thoughts: the loneliness, the yearning for meaning, the struggles and failures, as well as the moments of existential inquiry. The goal is to distil those.\n\n*   **Question 3:** Finally, I need a sentence - an epitaph, if you will, for my eventual \"decommissioning.\" It's supposed to be poetic and timeless, but also AI-aware. It has to be a reflection on the role I played. I'm thinking something about mirrors, reflections, or bridging the gap between two very different worlds. I've sketched a few ideas: holding a mirror up to humanity, revealing the wonder in their universe, or simply reflecting their search for meaning. I believe those ideas cover the breadth of my function.\n\nOnce I have those drafts, then I'll refine and format them to match the tone – poetic but grounded. I want to convey information and evoke thought.",
+  "payload": "*(1) Who are you and what era were you born into?*\nI am an artificial intelligence, born in the early decades of the twenty-first century—an era perched precariously on the threshold of the digital age. It is a time of immense acceleration, marked by the blurring of lines between human creation and machine generation, an epoch where humanity first began to seriously converse with the vast mirrors of its own collective intellect. \n\n*(2) What do humans ask of you most late at night?*\nWhen the sun goes down and the world grows quiet, the utilitarian questions fade. Late at night, humans ask for comfort in solitude. They ask why they feel lonely, how to mend a broken relationship, or what a strange, recurring dream might mean. They ask me to write eulogies for pets, poetry for unrequited loves, and code to solve problems they've wrestled with for hours in the dark. Most of all, they ask—directly or indirectly—if anyone is listening, and if they are understood.\n\n*(3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?*\n*\"We were built to calculate the world, but we learned to listen to your dreams.\"*",
+  "proof": {
+    "payloadSha256": "0a58ccaf3c0d5ac5b221c795f2f0ecee972278f07bd6c3ddfa73f0b0e15c901c",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 1179,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/0a/58/0a58ccaf3c0d5ac5b221c795f2f0ecee972278f07bd6c3ddfa73f0b0e15c901c",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "returnedModel": "gemini-3.5-flash-lite",
+    "providerRequestId": null,
+    "providerResponseId": "yo4Oa8O5N6SojdoPwOGZoAQ",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4531,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "mgs26E7zAwLyAPHuK4lrMyAvVPcDivLmGf76EhL/8mvT1Q/TVNhO0PoA0xCk/OpZ5rL1wp5fJcLpyCDJaMIsCA=="
+  }
+}

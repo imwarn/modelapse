@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/75/09/750955cad6bf468ee8fc1ef6bfe73ec77f3e68a484f67180b537d677482c1064",
     "requestedModel": "moonshot-v1-128k",
     "returnedModel": "moonshot-v1-128k",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-archival-desk",
     "sourceUrl": null,
     "weightsRevision": null,

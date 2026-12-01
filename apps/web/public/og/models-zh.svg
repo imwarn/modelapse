@@ -36,21 +36,21 @@
     <text x="116" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="3" fill="#E5A93C">MODELAPSE</text>
     <line x1="258" y1="73" x2="258" y2="94" stroke="#253145" stroke-width="1.5"/>
     <text x="274" y="90" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#A4AEBF">烟花纪念碑</text>
-    <rect x="998" y="66" width="114" height="31" rx="16" fill="#C86D5E" fill-opacity="0.18" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="1055" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">26 座纪念碑</text>
+    <rect x="998" y="66" width="114" height="31" rx="16" fill="#C86D5E" fill-opacity="0.18" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="1055" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">39 座纪念碑</text>
   </g>
   <text x="88" y="170" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#ECE8DF">AI 烟花模型纪念碑馆藏</text>
   <text x="88" y="222" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#A4AEBF">记录每一代标志性模型快照的生卒年份、血脉谱系、策展墓志铭与可验真输出标本。</text>
   <rect x="88" y="286" width="242" height="104" rx="10" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
-  <text x="110" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#ECE8DF">26</text>
+  <text x="110" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#ECE8DF">39</text>
   <text x="110" y="370" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#A4AEBF">收录纪念碑</text>
   <rect x="348" y="286" width="242" height="104" rx="10" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
-  <text x="370" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#C86D5E">20</text>
+  <text x="370" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#C86D5E">21</text>
   <text x="370" y="370" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#A4AEBF">已谢幕烟花</text>
   <rect x="608" y="286" width="242" height="104" rx="10" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
-  <text x="630" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#4F9DDE">4</text>
+  <text x="630" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#4F9DDE">12</text>
   <text x="630" y="370" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#A4AEBF">仍在发光</text>
   <rect x="868" y="286" width="242" height="104" rx="10" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
-  <text x="890" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#E5A93C">12</text>
+  <text x="890" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#E5A93C">16</text>
   <text x="890" y="370" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#A4AEBF">开源权重</text>
   <rect x="88" y="434" width="160" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="168" y="454.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">text-davinci-003</text>
   <rect x="260" y="434" width="118" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="319" y="454.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">Bing Sydney</text>

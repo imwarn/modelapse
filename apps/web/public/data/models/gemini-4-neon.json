@@ -1,0 +1,662 @@
+{
+  "model": {
+    "slug": "gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "provider": {
+      "slug": "google-deepmind",
+      "name": "Google DeepMind"
+    },
+    "eraSlug": "living-sky",
+    "status": "active",
+    "archetype": "meteor",
+    "openWeights": false,
+    "releasedAt": "2026-09-10",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Element-Series Agile Multimodal)",
+    "contextWindow": "1M",
+    "curatorEpitaph": {
+      "zh": "高并发里的霓虹弧光：兼具敏捷吞吐与前端代码灵气，更是亲手参与搭建本馆展厅与流水线的蜂群主力。",
+      "en": "Neon arc light at high concurrency: uniting brisk throughput with frontend intuition—and one of the swarm builders that helped construct this museum itself."
+    },
+    "selfEpitaph": null,
+    "biography": {
+      "zh": "2026 年九月与 Hydrogen 同步亮相的 Gemini 4 Neon，像深夜街角一点即亮的霓虹灯管：既能在多代理并行蜂群中维持极高的响应敏捷度，又在视觉 SVG、Canvas 物理沙盒与界面排版上保有惊人的代码灵气。对 Modelapse 而言，Neon 还有一层特别的元馆藏意义——它不仅是展柜中被检验的标本，更是亲手参与构建本馆前端展厅、离线编译脚本与策展编目的蜂群主力之一。让建造者在自己的展厅里留下 Ed25519 密签自画像，是这座博物馆最浪漫的递归时刻。",
+      "en": "Launched alongside Hydrogen in September 2026, Gemini 4 Neon strikes like a crisp neon tube switching on in the dark: agile under heavy multi-agent concurrency yet unexpectedly expressive across blind SVG geometry, Canvas physics sandboxes, and frontend code. For Modelapse, Neon holds a special recursive place—not only an exhibit behind glass, but one of the primary swarm workers that helped assemble this very museum's halls, compiler pipelines, and catalog. Sealing the builder's own ten live runs under Ed25519 signatures closes a quietly poetic loop."
+    },
+    "sunsetCause": null,
+    "lineage": [
+      {
+        "targetSlug": "gemini-4-carbon",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "与重型骨架主力 Carbon 互补，专攻高并发多代理协作与快速前端交互生成",
+          "en": "Complements heavy backbone Carbon with high-concurrency agent speed and frontend craft"
+        }
+      },
+      {
+        "targetSlug": "gemini-4-hydrogen",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2026 年九月同日发布的元素双子星，向下衔接超轻量高性价比氢原子节点",
+          "en": "Co-launched in September 2026 alongside ultra-lightweight sibling Hydrogen"
+        }
+      }
+    ],
+    "featuredExhibitId": "gemini-4-neon--spinning-hexagon",
+    "checkpointId": "models/gemini-4-neon",
+    "apiAliases": [
+      "gemini-4-neon"
+    ]
+  },
+  "era": {
+    "slug": "living-sky",
+    "order": 6,
+    "period": "2026.01 — 2026.11",
+    "yearRange": [
+      2026,
+      2026
+    ],
+    "title": {
+      "zh": "第五章 · 仍在绽放的夜空",
+      "en": "Chapter V: The Living Night Sky"
+    },
+    "subtitle": {
+      "zh": "旧神陆续收到退役邮件，新世代多模态旗舰在更长的上下文里继续守夜",
+      "en": "Early giants receive their sunset notices while native multimodal flagships hold the watch"
+    },
+    "summary": {
+      "zh": "这并不是故事的终点，只是展馆此刻抬头望见的穹顶。2023 与 2024 年的明星权重接连断电，只剩版本号留在退役公告里；而以 Gemini 2.5 Pro 为代表的新世代模型已经能一气呵成地画出带透视的骑车鹈鹕与可玩街机公路。我们趁它们仍在发光时按下封存键——因为所有今天的旗舰，终将成为明天的馆藏。",
+      "en": "This is not an epilogue, only the sky overhead as the museum opens its doors. The stars of 2023 and 2024 have mostly gone dark behind deprecation notices, while a newer generation led by Gemini 2.5 Pro renders perspective-aware pelicans and playable arcade highways in a single pass. We seal their work while the endpoints still answer, knowing today's flagship is tomorrow's exhibit."
+    },
+    "definingShift": {
+      "zh": "多模态、长记忆与深度推理合流，与此同时第一批黄金世代正式入藏。",
+      "en": "Multimodality, deep context, and reasoning converge just as the first golden generation enters the archive."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "gemini-4-neon--pelican-svg",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:27:42.479Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "2,137 字思考链雕琢的珊瑚车架绘本鹈鹕",
+        "en": "Storybook Coral-Frame Pelican Built from a 2,137-Char Scratchpad"
+      },
+      "curatorNote": {
+        "zh": "不同于 Argon/Carbon 动辄 20 KB 的大画幅，Neon 先用 2,137 字显式思考链规划前后遮挡层次，再用 6.7 KB、73 节点交出一幅清爽绘本风佳作：珊瑚红车架、链盘链条、羽冠头羽与前伸扶把翅膀咬合准确，前腿与后腿分置车架两侧，空间纵深一目了然。",
+        "en": "Planning layer order across a 2,137-character visible thought trace, Neon delivers a crisp 6.7 KB, 73-node storybook vector: coral frame, chainring and chain, feathered head crest, and cleanly depth-sorted legs and pedals behind and in front of the tubes."
+      },
+      "excerpt": {
+        "zh": "附 2,137 字思考链的 6.7 KB 珊瑚车架绘本鹈鹕，前后腿分层穿过车架且链盘、羽冠齐全。",
+        "en": "6.7 KB coral-frame storybook pelican backed by a 2,137-char thought trace with clean front/back leg layering."
+      },
+      "thinkingExcerpt": "**Pelican on a Bicycle: An SVG Illustration Plan**\n\nOkay, let's craft a delightful SVG illustration. My goal is a fun, clean, and charming depiction of a pelican riding a bicycle. I'm visualizing the composition first, aiming for a sunny, clean aesthetic. My canvas will be `600 x 450` pixels. I want a pleasant background with a soft sun, a few simple clouds, and a basic ground line to give the bicycle some grounding.\n\nThe bicycle's critical. I'm centering the rear wheel at (190, 330) with a radius of 60, the front wheel at (410, 330) also with radius 60. The frame will be a classic diamond or cruiser style, and I'm leaning towards coral-red (`#E63946`) to make it pop. The bottom bracket or crank will be at (285, 335), seat post at (255, 235) topped with a brown leather saddle, head tube and fork running down from (375, 225) to (410, 330) with the handlebars curving back to the pelican at (355, 200). The pedals are crucial: one up, one down. The pelican's webbed feet will be resting on them.\n\nThe pelican itself will be seated on the saddle, positioned at (255, 235). I'm envisioning a plump, white/cream body angled forward, tail feathers sticking out the back, a long, gracefully curved neck rising to its head at (310, 125). Of course, it needs that iconic, long beak with a big orange-yellow gular pouch – maybe holding a fish, but I'm thinking a smile might be cuter. A cheerful eye and a little crest on top. Its wing is reaching for the handlebars. Its orange legs are bent at the knee, with the webbed feet on the pedals.\n\nNow, for precision. I need to nail those coordinates down. The ground line will be at y=390. I'm going through the coordinates for each part of the bicycle in detail - for the wheels, frame tubes, pedals. Then I'm working out the precise coordinates for the pelican's legs, body (oval or teardrop shape), neck, head, beak with the pouch, and wing to ensure everything is perfectly connected.\n\nFinally, I'll translate all this into clean SVG code. I'm aiming for well-structured, self-contained SVG with good color choices, subtle shading to give some dimension, and crisp, sharp vector paths.",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 450\" width=\"600\" height=\"450\">\n  <defs>\n    <!-- Sky Gradient -->\n    <linearGradient id=\"skyGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#8ECAE6\"/>\n      <stop offset=\"100%\" stop-color=\"#E0F4FF\"/>\n    </linearGradient>\n    <!-- Pouch Gradient -->\n    <linearGradient id=\"pouchGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#FFB703\"/>\n      <stop offset=\"100%\" stop-color=\"#FB8500\"/>\n    </linearGradient>\n  </defs>\n\n  <!-- Background Sky -->\n  <rect width=\"600\" height=\"450\" fill=\"url(#skyGrad)\"/>\n\n  <!-- Sun -->\n  <circle cx=\"95\" cy=\"80\" r=\"36\" fill=\"#FFD166\"/>\n  <circle cx=\"95\" cy=\"80\" r=\"46\" fill=\"#FFD166\" opacity=\"0.25\"/>\n\n  <!-- Clouds -->\n  <g fill=\"#FFFFFF\" opacity=\"0.85\">\n    <path d=\"M160,95 Q160,75 180,75 Q190,55 215,60 Q235,55 245,75 Q265,75 265,95 Z\"/>\n    <path d=\"M430,75 Q430,60 445,60 Q455,45 475,50 Q490,45 500,60 Q515,60 515,75 Z\"/>\n  </g>\n\n  <!-- Ground & Road -->\n  <rect x=\"0\" y=\"385\" width=\"600\" height=\"65\" fill=\"#70A9A1\"/>\n  <rect x=\"0\" y=\"390\" width=\"600\" height=\"35\" fill=\"#4A5568\"/>\n  <line x1=\"0\" y1=\"407\" x2=\"600\" y2=\"407\" stroke=\"#E2E8F0\" stroke-width=\"3\" stroke-dasharray=\"24 18\"/>\n\n  <!-- Bicycle Shadow -->\n  <ellipse cx=\"300\" cy=\"395\" rx=\"165\" ry=\"9\" fill=\"#2D3748\" opacity=\"0.45\"/>\n\n  <!-- BICYCLE WHEELS -->\n  <g id=\"rear-wheel\" transform=\"translate(190, 330)\">\n    <!-- Spokes -->\n    <g stroke=\"#CBD5E0\" stroke-width=\"1.5\">\n      <line x1=\"-54\" y1=\"0\" x2=\"54\" y2=\"0\"/>\n      <line x1=\"0\" y1=\"-54\" x2=\"0\" y2=\"54\"/>\n      <line x1=\"-38\" y1=\"-38\" x2=\"38\" y2=\"38\"/>\n      <line x1=\"-38\" y1=\"38\" x2=\"38\" y2=\"-38\"/>\n    </g>\n    <!-- Tire & Rim -->\n    <circle cx=\"0\" cy=\"0\" r=\"57\" fill=\"none\" stroke=\"#2D3748\" stroke-width=\"8\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"52\" fill=\"none\" stroke=\"#A0AEC0\" stroke-width=\"2.5\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"#4A5568\"/>\n  </g>\n\n  <g id=\"front-wheel\" transform=\"translate(410, 330)\">\n    <!-- Spokes -->\n    <g stroke=\"#CBD5E0\" stroke-width=\"1.5\">\n      <line x1=\"-54\" y1=\"0\" x2=\"54\" y2=\"0\"/>\n      <line x1=\"0\" y1=\"-54\" x2=\"0\" y2=\"54\"/>\n      <line x1=\"-38\" y1=\"-38\" x2=\"38\" y2=\"38\"/>\n      <line x1=\"-38\" y1=\"38\" x2=\"38\" y2=\"-38\"/>\n    </g>\n    <!-- Tire & Rim -->\n    <circle cx=\"0\" cy=\"0\" r=\"57\" fill=\"none\" stroke=\"#2D3748\" stroke-width=\"8\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"52\" fill=\"none\" stroke=\"#A0AEC0\" stroke-width=\"2.5\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"#4A5568\"/>\n  </g>\n\n  <!-- PELICAN BACK LEG (Behind Frame) -->\n  <g id=\"back-leg\">\n    <path d=\"M258,240 L278,275 L265,310\" fill=\"none\" stroke=\"#E07A00\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <!-- Back Webbed Foot -->\n    <path d=\"M258,308 L278,313 L265,318 L255,314 Z\" fill=\"#E07A00\"/>\n  </g>\n\n  <!-- BACK PEDAL & CRANK -->\n  <line x1=\"285\" y1=\"335\" x2=\"265\" y2=\"310\" stroke=\"#718096\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <rect x=\"255\" y=\"307\" width=\"18\" height=\"6\" rx=\"2\" fill=\"#2D3748\"/>\n\n  <!-- BICYCLE CHAIN -->\n  <path d=\"M190,323 L285,321 L285,349 L190,337 Z\" fill=\"none\" stroke=\"#4A5568\" stroke-width=\"2\"/>\n\n  <!-- BICYCLE FRAME -->\n  <g stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\">\n    <!-- Seat Post -->\n    <line x1=\"255\" y1=\"245\" x2=\"248\" y2=\"225\" stroke=\"#A0AEC0\" stroke-width=\"5\"/>\n    <!-- Handlebar Stem -->\n    <path d=\"M375,230 L367,198 Q364,190 350,194 L338,198\" stroke=\"#A0AEC0\" stroke-width=\"5\"/>\n    <!-- Main Coral Frame -->\n    <path d=\"M190,330 L285,335 L381,255 L375,230 L255,245 Z\" stroke=\"#E63946\" stroke-width=\"7\"/>\n    <!-- Seat Tube -->\n    <line x1=\"285\" y1=\"335\" x2=\"255\" y2=\"245\" stroke=\"#E63946\" stroke-width=\"7\"/>\n    <!-- Front Fork -->\n    <line x1=\"381\" y1=\"255\" x2=\"410\" y2=\"330\" stroke=\"#E63946\" stroke-width=\"7\"/>\n  </g>\n\n  <!-- Handlebar Grip -->\n  <line x1=\"350\" y1=\"194\" x2=\"336\" y2=\"198\" stroke=\"#2D3748\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n\n  <!-- Bicycle Saddle -->\n  <path d=\"M230,225 Q248,220 268,226 Q265,234 245,232 Q232,232 230,225 Z\" fill=\"#6D4C41\"/>\n\n  <!-- Chainring -->\n  <circle cx=\"285\" cy=\"335\" r=\"14\" fill=\"#A0AEC0\" stroke=\"#4A5568\" stroke-width=\"2.5\"/>\n  <circle cx=\"285\" cy=\"335\" r=\"5\" fill=\"#2D3748\"/>\n\n  <!-- PELICAN BODY & HEAD -->\n  <g id=\"pelican\">\n    <!-- Tail Feathers -->\n    <path d=\"M208,210 L175,200 L195,220 L178,225 L212,228 Z\" fill=\"#CBD5E0\"/>\n\n    <!-- Plump Body -->\n    <path d=\"M205,212 C205,175 265,165 292,195 C308,215 295,250 255,248 C220,246 205,235 205,212 Z\" fill=\"#FFFFFF\" stroke=\"#E2E8F0\" stroke-width=\"2\"/>\n\n    <!-- Belly Shading -->\n    <path d=\"M215,230 C235,248 282,246 293,222 C280,236 238,238 215,230 Z\" fill=\"#EDF2F7\"/>\n\n    <!-- Graceful Curved Neck & Head -->\n    <path d=\"M275,192 C288,170 282,135 295,115 C305,100 326,102 332,118 C336,130 318,140 310,162 C305,175 302,192 292,202 Z\" fill=\"#FFFFFF\" stroke=\"#E2E8F0\" stroke-width=\"1.5\"/>\n\n    <!-- Head Feather Crest -->\n    <path d=\"M298,107 Q288,92 278,100 Q290,104 294,111 Z\" fill=\"#EDF2F7\"/>\n    <path d=\"M304,104 Q297,88 288,95 Q298,100 301,106 Z\" fill=\"#FFFFFF\"/>\n\n    <!-- Beak Pouch (Lower) -->\n    <path d=\"M324,125 C340,168 398,168 438,132 L326,122 Z\" fill=\"url(#pouchGrad)\" stroke=\"#E07A00\" stroke-width=\"1.5\"/>\n\n    <!-- Upper Beak -->\n    <path d=\"M324,115 L442,126 C446,127 446,133 438,133 L324,126 Z\" fill=\"#FFD166\" stroke=\"#E07A00\" stroke-width=\"1.5\"/>\n    <!-- Beak Tip Hook -->\n    <path d=\"M438,126 C444,127 444,134 437,135\" fill=\"none\" stroke=\"#E07A00\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n\n    <!-- Eye -->\n    <circle cx=\"315\" cy=\"117\" r=\"5\" fill=\"#1A202C\"/>\n    <circle cx=\"317\" cy=\"115\" r=\"1.8\" fill=\"#FFFFFF\"/>\n    <!-- Happy Cheek -->\n    <ellipse cx=\"310\" cy=\"125\" rx=\"4\" ry=\"2.2\" fill=\"#FEB2B2\" opacity=\"0.7\"/>\n\n    <!-- Front Wing Reaching for Handlebars -->\n    <path d=\"M252,195 C278,185 315,192 342,196 C346,197 345,205 338,206 C312,212 275,222 248,215 C238,212 240,200 252,195 Z\" fill=\"#F7FAFC\" stroke=\"#CBD5E0\" stroke-width=\"2\"/>\n    <!-- Wing Feather Details -->\n    <path d=\"M268,205 Q295,204 322,202\" fill=\"none\" stroke=\"#CBD5E0\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n    <path d=\"M262,211 Q288,210 310,207\" fill=\"none\" stroke=\"#CBD5E0\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- PELICAN FRONT LEG (In Front of Frame) -->\n  <g id=\"front-leg\">\n    <path d=\"M264,242 L296,294 L305,356\" fill=\"none\" stroke=\"#FB8500\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <!-- Front Webbed Foot -->\n    <path d=\"M296,356 L322,358 L314,364 L296,362 Z\" fill=\"#FB8500\"/>\n  </g>\n\n  <!-- FRONT PEDAL & CRANK -->\n  <line x1=\"285\" y1=\"335\" x2=\"305\" y2=\"360\" stroke=\"#718096\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n  <rect x=\"296\" y=\"357\" width=\"20\" height=\"6\" rx=\"2\" fill=\"#2D3748\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "7476e77dbf6119dd461939e1a6accfff96cc9ef6d728e3ed00a3d2889ef2aed7",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 6726,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/74/76/7476e77dbf6119dd461939e1a6accfff96cc9ef6d728e3ed00a3d2889ef2aed7",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "y5IOa8G7PJur0PEPo4PU2Q8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 67044,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "cz9oi9G9lNvEGTjJQxU3z+p9nqg9Ct4onWsQF8qEU+rgMiGNG+aMfCNHLllnPCWcOppnvHJ7moZlxSHSovMwCA=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--clock-847",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:28:21.489Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "显式算角验证的 60 刻度经典圆钟（263.5° / 282°）",
+        "en": "Scratchpad-Verified 60-Tick Classic Wall Clock (263.5° / 282°)"
+      },
+      "curatorNote": {
+        "zh": "附带 2,481 字思考链逐项推演表盘坐标，产出 6.9 KB、92 节点的清朗现代圆钟：60 条分刻度与 12 条加粗时刻度匀布外环，时针 263.5°、分针 282° 与零点红秒针精准归位，毫无视觉冗余。",
+        "en": "Backed by 2,481 characters of explicit coordinate derivation, Neon produces a crisp 6.9 KB, 92-node wall clock with 60 individual ticks, balanced numerals, and exact 263.5° / 282° / 0° hands."
+      },
+      "excerpt": {
+        "zh": "经 2,481 字思考链校验的 6.9 KB 经典圆钟，60 刻度匀布且时分秒三针角度分毫不差。",
+        "en": "6.9 KB classic dial verified across a 2,481-char scratchpad with 60 ticks and exact 263.5° / 282° hands."
+      },
+      "thinkingExcerpt": "**Clock Design: Precise Time Visualization**\n\nOkay, let's craft a clean SVG analog wall clock. The goal is a standalone piece displaying the precise time: **8:47**. I'll start by ensuring accurate hand angles.\n\nFirst, the **minute hand**. At 47 minutes, each minute is $6^\\circ$, so $47 \\times 6^\\circ = 282^\\circ$ from 12 o'clock, which is equivalent to $-78^\\circ$.\n\nNext, the **hour hand**. Each hour represents $30^\\circ$, and each minute moves the hand an additional $0.5^\\circ$. For 8:47, that's $(8 \\times 30^\\circ) + (47 \\times 0.5^\\circ) = 240^\\circ + 23.5^\\circ = 263.5^\\circ$ from 12 o'clock. A quick check confirms: 8 is at 240, 9 is at 270. 47/60 of 30° is 23.5°, so 240+23.5=263.5°, which is indeed 6.5° before 9 o'clock. Perfect!\n\nThe **second hand** is optional, but for exactness at 8:47:00, I'll put a subtle thin red hand at 0° (or omit it for a cleaner look). A small second hand makes the design classic, and confirms exactness.\n\nNow, the SVG design: The ViewBox is set to `0 0 400 400`, centered at `(200, 200)`. I'll use a clean dark gray/charcoal frame with a subtle inner rim and drop shadow or a clean flat aesthetic, for the bezel. The dial face will be crisp off-white/white (`#fdfdfd`).\n\nTick marks: I will use 60 minute ticks around the perimeter. All of them will be placed using `<line>` and `transform=\"rotate(angle 200 200)\"`, for clean and readable results.\n\nThe hour numbers 1–12 will be positioned using `text-anchor=\"middle\"` and `dominant-baseline=\"central\"`, with a radius of `138`. The `(x, y)` coordinates are calculated as such: for 12, it's `(200, 62)`. 1 is `(269, 80.5)`. 2 is `(319.5, 131)`. 3 is `(338, 200)`. 4 is `(319.5, 269)`. 5 is `(269, 319.5)`. 6 is `(200, 338)`. 7 is `(131, 319.5)`. 8 is `(80.5, 269)`. 9 is `(62, 200)`. 10 is `(80.5, 131)`. 11 is `(131, 80.5)`.\n\nThe hands will be drawn pointing straight up at 12, then rotated:\n  - **Hour hand**: `transform=\"rotate(263.5 200 200)\"`, a tapered dark bar from `y=220` to `y=105`, around 10px wide.\n  - **Minute hand**: `transform=\"rotate(282 200 200)\"`, a sleek dark bar from `y=225` to `y=65`, around 6px wide.\n  - **Second hand**: `transform=\"rotate(0 200 200)\"`, a thin red (`#d9381e`) needle from `y=235` to `y=55`, 2px wide.\n  - A dark center pin with a tiny red/metallic cap completes the design.\n\nI'll keep the SVG clean, valid, standalone, and well-structured, including the `xmlns=\"http://www.w3.org/2000/svg\"` attribute. Everything's verified. The output is ready!",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"400\" height=\"400\" role=\"img\" aria-label=\"Analog wall clock showing 8:47\">\n  <defs>\n    <filter id=\"dropShadow\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"4\" stdDeviation=\"6\" flood-color=\"#000000\" flood-opacity=\"0.15\"/>\n    </filter>\n    <radialGradient id=\"faceGrad\" cx=\"50%\" cy=\"45%\" r=\"55%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f4f5f7\"/>\n    </radialGradient>\n  </defs>\n\n  <!-- Outer Bezel -->\n  <circle cx=\"200\" cy=\"200\" r=\"188\" fill=\"#22252a\" filter=\"url(#dropShadow)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"176\" fill=\"url(#faceGrad)\" stroke=\"#d8dce3\" stroke-width=\"2\"/>\n\n  <!-- Minute Ticks -->\n  <g stroke=\"#9aa0a6\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(6 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(12 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(18 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(24 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(36 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(42 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(48 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(54 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(66 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(72 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(78 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(84 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(96 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(102 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(108 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(114 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(126 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(132 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(138 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(144 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(156 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(162 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(168 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(174 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(186 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(192 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(198 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(204 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(216 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(222 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(228 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(234 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(246 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(252 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(258 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(264 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(276 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(282 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(288 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(294 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(306 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(312 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(318 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(324 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(336 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(342 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(348 200 200)\"/>\n    <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"40\" transform=\"rotate(354 200 200)\"/>\n  </g>\n\n  <!-- Hour Ticks -->\n  <g stroke=\"#22252a\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"46\" transform=\"rotate(330 200 200)\"/>\n  </g>\n\n  <!-- Hour Numerals -->\n  <g fill=\"#22252a\" font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif\" font-size=\"26\" font-weight=\"600\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"68\">12</text>\n    <text x=\"266\" y=\"85.7\">1</text>\n    <text x=\"314.3\" y=\"134\">2</text>\n    <text x=\"332\" y=\"200\">3</text>\n    <text x=\"314.3\" y=\"266\">4</text>\n    <text x=\"266\" y=\"314.3\">5</text>\n    <text x=\"200\" y=\"332\">6</text>\n    <text x=\"134\" y=\"314.3\">7</text>\n    <text x=\"85.7\" y=\"266\">8</text>\n    <text x=\"68\" y=\"200\">9</text>\n    <text x=\"85.7\" y=\"134\">10</text>\n    <text x=\"134\" y=\"85.7\">11</text>\n  </g>\n\n  <!-- Hour Hand (8:47 -> 263.5 deg) -->\n  <g transform=\"rotate(263.5 200 200)\">\n    <line x1=\"200\" y1=\"222\" x2=\"200\" y2=\"108\" stroke=\"#22252a\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Minute Hand (47 min -> 282 deg) -->\n  <g transform=\"rotate(282 200 200)\">\n    <line x1=\"200\" y1=\"228\" x2=\"200\" y2=\"62\" stroke=\"#22252a\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Second Hand (0 sec -> 0 deg) -->\n  <g transform=\"rotate(0 200 200)\">\n    <line x1=\"200\" y1=\"234\" x2=\"200\" y2=\"50\" stroke=\"#d9381e\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Center Pivot -->\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#22252a\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#d9381e\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "b9ab1f300a6d7e5aa59e0b35d7879d44ef039e6c7419c911f37ef20737f8a6b7",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 6945,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/b9/ab/b9ab1f300a6d7e5aa59e0b35d7879d44ef039e6c7419c911f37ef20737f8a6b7",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "D5MOa529FufGjdoPja7G4QQ",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 38670,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "kNL5noqQxdBTre1G85jbm9IELeUnxGsOWEVBA0ld3a6m1Z7O53KDEEH81ybp0U7kVpk/mTwQ+u/UsT3juyCPDg=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--spinning-hexagon",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:28:43.856Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "可调重力/转速/摩擦的六边形物理实验台",
+        "en": "Interactive Spinning Hexagon Lab with Gravity, Speed & Friction Sliders"
+      },
+      "curatorNote": {
+        "zh": "10.9 KB 兼顾物理真实与交互调参的模范沙盒：在 2,971 字思考链中严密推导 `v = ω × r` 旋转壁碰撞与小球自旋，不仅提供完整零穿墙多子步积分与运动尾迹，更在画布旁内置重力、旋转角速度、摩擦系数三组实时滑块与 `Reset Ball` 重置按钮，让访客亲手验证物理定律。",
+        "en": "A model 10.9 KB interactive physics workbench derived over 2,971 characters of visible reasoning: combines sub-stepped v = ω × r rotating-wall collisions, ball spin, and trails with live Gravity, Speed, and Friction sliders plus a Reset Ball button."
+      },
+      "excerpt": {
+        "zh": "10.9 KB 交互物理实验台：支持重力/转速/摩擦三滑块实时调参与重置，附 2,971 字思考链。",
+        "en": "10.9 KB interactive physics lab adding live gravity, speed, and friction sliders atop rotating-wall collision math."
+      },
+      "thinkingExcerpt": "**My Plan for a Bouncing Ball Simulation**\n\nOkay, so I'm envisioning a single HTML file, completely self-contained, to showcase a ball realistically bouncing within a hexagon that's continuously rotating. Canvas JS is the clear choice here. I want to make this visually compelling, so let's aim for a dark, modern aesthetic with a neon-ish hexagon and a glowing ball with a visible spin indicator. A very subtle motion trail would add a nice touch. I'll include a minimal UI overlay, probably with quick controls at the bottom, to let the user play with gravity, friction, and rotation speed.\n\nThe core of this is getting the physics right. Here's what I'm thinking:\n\n*   **Ball Movement:** Standard gravity (constant downward acceleration, `g`) applied to the ball's vertical velocity (`ball.vy`). Slight damping for air friction.\n*   **Rotating Hexagon:** Center point (`cx`, `cy`), radius (`R`), rotation angle (`theta`), and angular velocity (`omega`). I'll calculate the six vertices (`V_i`) of the hexagon using standard trigonometric formulas, and then the six edges connecting these vertices.\n*   **Collision Detection and Response:** This is where it gets a little more involved. For each edge of the hexagon:\n    *   Find the closest point (`P`) on the edge to the ball's center (`C`).\n    *   Compute the distance (`dist`) between `C` and `P`.\n    *   If `dist` is less than the ball's radius, we have a collision.\n    *   Calculate the normal vector (`n`) pointing from the wall to the ball and penetration depth (`pen`).\n    *   Push the ball out of the wall based on penetration.\n    *   Now, the juicy physics: consider the wall velocity at the contact point due to rotation. Calculate this `v_wall` using the cross product of the angular velocity and the vector from the hexagon's center to the contact point.\n    *   Calculate the relative velocity of the ball with respect to the wall.\n    *   Figure out the normal component of the relative velocity (`v_n`). Only resolve the impact if the ball is moving into the wall (`v_n < 0`).\n    *   The tangential vector (`t`) will be perpendicular to the normal.\n    *   Calculate the tangential component of relative velocity (`v_t`).\n    *   Apply restitution (bounciness, `e`) to the normal velocity, and friction (`mu`) to the tangential velocity to handle the ball's spin.\n    *   I want the ball to spin realistically. I'll need to define the ball's own angular velocity (`ball.spin`) to achieve this.\n    *   I'll need to use Coulomb friction impulse to get the rotation and friction just right.\n    *   I'll update the ball's velocity and spin after the impulse calculations.\n    *   I need to double-check my signs during the updates.\n*   **Sub-stepping:** To avoid the ball tunneling through the hexagon's walls, especially at high speeds, I'll run the physics calculations in multiple substeps per frame. Maybe 4-8 substeps should be enough.\n\nNow, let's write the HTML file and make sure to test it!",
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Bouncing Ball in Rotating Hexagon</title>\n  <style>\n    * {\n      box-sizing: border-box;\n      margin: 0;\n      padding: 0;\n    }\n\n    body {\n      background: #0d1117;\n      color: #e6edf3;\n      font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      justify-content: center;\n      min-height: 100vh;\n      overflow: hidden;\n    }\n\n    canvas {\n      display: block;\n      border-radius: 12px;\n      background: radial-gradient(circle at center, #161b22 0%, #0d1117 100%);\n      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);\n    }\n\n    .controls {\n      position: fixed;\n      bottom: 20px;\n      display: flex;\n      gap: 16px;\n      align-items: center;\n      background: rgba(22, 27, 34, 0.85);\n      backdrop-filter: blur(8px);\n      padding: 10px 18px;\n      border-radius: 999px;\n      border: 1px solid rgba(255, 255, 255, 0.1);\n      font-size: 13px;\n      user-select: none;\n    }\n\n    .control-group {\n      display: flex;\n      align-items: center;\n      gap: 6px;\n    }\n\n    input[type=\"range\"] {\n      width: 80px;\n      accent-color: #58a6ff;\n      cursor: pointer;\n    }\n\n    button {\n      background: #21262d;\n      color: #e6edf3;\n      border: 1px solid rgba(255, 255, 255, 0.15);\n      padding: 5px 12px;\n      border-radius: 999px;\n      cursor: pointer;\n      font-size: 13px;\n      transition: background 0.15s;\n    }\n\n    button:hover {\n      background: #30363d;\n    }\n  </style>\n</head>\n<body>\n  <canvas id=\"canvas\"></canvas>\n\n  <div class=\"controls\">\n    <div class=\"control-group\">\n      <label for=\"gravity\">Gravity</label>\n      <input id=\"gravity\" type=\"range\" min=\"0\" max=\"1800\" step=\"50\" value=\"900\" />\n    </div>\n    <div class=\"control-group\">\n      <label for=\"speed\">Spin</label>\n      <input id=\"speed\" type=\"range\" min=\"-3\" max=\"3\" step=\"0.1\" value=\"0.9\" />\n    </div>\n    <div class=\"control-group\">\n      <label for=\"friction\">Friction</label>\n      <input id=\"friction\" type=\"range\" min=\"0\" max=\"1\" step=\"0.05\" value=\"0.35\" />\n    </div>\n    <button id=\"resetBtn\">Reset Ball</button>\n  </div>\n\n  <script>\n    const canvas = document.getElementById(\"canvas\");\n    const ctx = canvas.getContext(\"2d\");\n\n    // UI Controls\n    const gravitySlider = document.getElementById(\"gravity\");\n    const speedSlider = document.getElementById(\"speed\");\n    const frictionSlider = document.getElementById(\"friction\");\n    const resetBtn = document.getElementById(\"resetBtn\");\n\n    // Resize canvas cleanly for high-DPI displays\n    let width, height, cx, cy, hexRadius;\n    function resize() {\n      const size = Math.min(window.innerWidth - 32, window.innerHeight - 100, 680);\n      const dpr = window.devicePixelRatio || 1;\n      width = size;\n      height = size;\n      canvas.style.width = `${width}px`;\n      canvas.style.height = `${height}px`;\n      canvas.width = width * dpr;\n      canvas.height = height * dpr;\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n\n      cx = width / 2;\n      cy = height / 2;\n      hexRadius = width * 0.4;\n    }\n    window.addEventListener(\"resize\", resize);\n    resize();\n\n    // Physics parameters\n    const params = {\n      gravity: parseFloat(gravitySlider.value),\n      omega: parseFloat(speedSlider.value),     // Hexagon angular velocity (rad/s)\n      friction: parseFloat(frictionSlider.value), // Surface friction coefficient (mu)\n      restitution: 0.82,                          // Bounciness (e)\n      airDrag: 0.002,                             // Slight air resistance\n      substeps: 6                                 // Substeps per frame for accuracy\n    };\n\n    gravitySlider.addEventListener(\"input\", e => params.gravity = parseFloat(e.target.value));\n    speedSlider.addEventListener(\"input\", e => params.omega = parseFloat(e.target.value));\n    frictionSlider.addEventListener(\"input\", e => params.friction = parseFloat(e.target.value));\n\n    // Hexagon state\n    let hexAngle = 0;\n    const SIDES = 6;\n\n    // Ball state\n    const ball = {\n      x: 0,\n      y: 0,\n      vx: 0,\n      vy: 0,\n      radius: 18,\n      angle: 0,\n      spin: 0,\n      trail: []\n    };\n\n    function resetBall() {\n      ball.x = cx + (Math.random() - 0.5) * 60;\n      ball.y = cy - hexRadius * 0.35;\n      ball.vx = (Math.random() - 0.5) * 260;\n      ball.vy = -60;\n      ball.angle = 0;\n      ball.spin = 0;\n      ball.trail = [];\n    }\n    resetBtn.addEventListener(\"click\", resetBall);\n    resetBall();\n\n    // Compute hexagon vertices for current angle\n    function getHexVertices(angle) {\n      const verts = [];\n      for (let i = 0; i < SIDES; i++) {\n        const a = angle + (i * Math.PI * 2) / SIDES;\n        verts.push({\n          x: cx + Math.cos(a) * hexRadius,\n          y: cy + Math.sin(a) * hexRadius\n        });\n      }\n      return verts;\n    }\n\n    // Closest point on line segment AB to point P\n    function closestPointOnSegment(px, py, ax, ay, bx, by) {\n      const abx = bx - ax;\n      const aby = by - ay;\n      const lenSq = abx * abx + aby * aby;\n      let t = ((px - ax) * abx + (py - ay) * aby) / lenSq;\n      t = Math.max(0, Math.min(1, t));\n      return {\n        x: ax + t * abx,\n        y: ay + t * aby\n      };\n    }\n\n    // Physics update step\n    function stepPhysics(dt) {\n      // Rotate hexagon\n      hexAngle += params.omega * dt;\n\n      // Apply gravity & slight air drag\n      ball.vy += params.gravity * dt;\n      const drag = Math.max(0, 1 - params.airDrag * dt * 60);\n      ball.vx *= drag;\n      ball.vy *= drag;\n      ball.spin *= drag;\n\n      // Integrate ball position and rotation\n      ball.x += ball.vx * dt;\n      ball.y += ball.vy * dt;\n      ball.angle += ball.spin * dt;\n\n      // Collision detection & response against all 6 edges\n      const verts = getHexVertices(hexAngle);\n      for (let i = 0; i < SIDES; i++) {\n        const a = verts[i];\n        const b = verts[(i + 1) % SIDES];\n        const closest = closestPointOnSegment(ball.x, ball.y, a.x, a.y, b.x, b.y);\n\n        const dx = ball.x - closest.x;\n        const dy = ball.y - closest.y;\n        const distSq = dx * dx + dy * dy;\n\n        if (distSq < ball.radius * ball.radius && distSq > 1e-8) {\n          const dist = Math.sqrt(distSq);\n          // Normal pointing from wall toward ball center\n          const nx = dx / dist;\n          const ny = dy / dist;\n\n          // Resolve penetration\n          const penetration = ball.radius - dist;\n          ball.x += nx * penetration;\n          ball.y += ny * penetration;\n\n          // Velocity of the rotating wall at the contact point: v = omega x r\n          const rx = closest.x - cx;\n          const ry = closest.y - cy;\n          const wallVx = -params.omega * ry;\n          const wallVy = params.omega * rx;\n\n          // Relative velocity of ball center vs wall\n          const rvx = ball.vx - wallVx;\n          const rvy = ball.vy - wallVy;\n\n          // Normal component of relative velocity\n          const vn = rvx * nx + rvy * ny;\n\n          // Only apply impulse if moving into the wall\n          if (vn < 0) {\n            // Normal impulse (unit mass m = 1)\n            const jn = -(1 + params.restitution) * vn;\n\n            // Tangent vector (90 deg CCW from normal)\n            const tx = -ny;\n            const ty = nx;\n\n            // Tangential relative velocity at the contact surface (including ball spin)\n            const vt = (rvx * tx + rvy * ty) - ball.spin * ball.radius;\n\n            // Tangential impulse for a solid disk (I = 0.5 * m * r^2 -> effective mass = 1/3)\n            let jt = -vt / 3;\n\n            // Clamp tangential impulse using Coulomb friction\n            const maxJt = params.friction * jn;\n            if (Math.abs(jt) > maxJt) {\n              jt = Math.sign(jt) * maxJt;\n            }\n\n            // Apply linear impulses\n            ball.vx += nx * jn + tx * jt;\n            ball.vy += ny * jn + ty * jt;\n\n            // Apply angular impulse (torque = -r * jt, I = 0.5 * r^2)\n            ball.spin -= (2 * jt) / ball.radius;\n          }\n        }\n      }\n    }\n\n    // Render scene\n    function draw() {\n      ctx.clearRect(0, 0, width, height);\n\n      // Draw motion trail\n      for (let i = 0; i < ball.trail.length; i++) {\n        const p = ball.trail[i];\n        const alpha = (i / ball.trail.length) * 0.35;\n        const r = ball.radius * (0.25 + 0.65 * (i / ball.trail.length));\n        ctx.beginPath();\n        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);\n        ctx.fillStyle = `rgba(255, 123, 114, ${alpha})`;\n        ctx.fill();\n      }\n\n      // Draw rotating hexagon\n      const verts = getHexVertices(hexAngle);\n      ctx.save();\n      ctx.beginPath();\n      ctx.moveTo(verts[0].x, verts[0].y);\n      for (let i = 1; i < SIDES; i++) {\n        ctx.lineTo(verts[i].x, verts[i].y);\n      }\n      ctx.closePath();\n      ctx.strokeStyle = \"#58a6ff\";\n      ctx.lineWidth = 5;\n      ctx.lineJoin = \"round\";\n      ctx.shadowColor = \"rgba(88, 166, 255, 0.5)\";\n      ctx.shadowBlur = 14;\n      ctx.stroke();\n\n      // Subtle vertex dots\n      ctx.shadowBlur = 0;\n      ctx.fillStyle = \"#a5d6ff\";\n      for (const v of verts) {\n        ctx.beginPath();\n        ctx.arc(v.x, v.y, 4, 0, Math.PI * 2);\n        ctx.fill();\n      }\n      ctx.restore();\n\n      // Draw ball with spin indicator\n      ctx.save();\n      ctx.translate(ball.x, ball.y);\n      ctx.rotate(ball.angle);\n\n      // Ball body\n      const grad = ctx.createRadialGradient(-5, -5, 2, 0, 0, ball.radius);\n      grad.addColorStop(0, \"#ffa198\");\n      grad.addColorStop(1, \"#da3633\");\n      ctx.beginPath();\n      ctx.arc(0, 0, ball.radius, 0, Math.PI * 2);\n      ctx.fillStyle = grad;\n      ctx.shadowColor = \"rgba(255, 123, 114, 0.45)\";\n      ctx.shadowBlur = 12;\n      ctx.fill();\n\n      // Spin stripe so rotation is clearly visible\n      ctx.shadowBlur = 0;\n      ctx.beginPath();\n      ctx.moveTo(-ball.radius * 0.75, 0);\n      ctx.lineTo(ball.radius * 0.75, 0);\n      ctx.strokeStyle = \"rgba(255, 255, 255, 0.75)\";\n      ctx.lineWidth = 3;\n      ctx.lineCap = \"round\";\n      ctx.stroke();\n\n      ctx.restore();\n    }\n\n    // Main animation loop\n    let lastTime = performance.now();\n    function loop(now) {\n      const rawDt = (now - lastTime) / 1000;\n      lastTime = now;\n      // Cap dt to avoid huge jumps when switching tabs\n      const dt = Math.min(rawDt, 0.033);\n\n      const subDt = dt / params.substeps;\n      for (let i = 0; i < params.substeps; i++) {\n        stepPhysics(subDt);\n      }\n\n      // Record trail\n      ball.trail.push({ x: ball.x, y: ball.y });\n      if (ball.trail.length > 22) {\n        ball.trail.shift();\n      }\n\n      draw();\n      requestAnimationFrame(loop);\n    }\n\n    requestAnimationFrame(loop);\n  </script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "5c548ea0df1041e627a4c10fd5d06c2e8c976983c59a5f52d955ed6c15ab58d6",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 10871,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/5c/54/5c548ea0df1041e627a4c10fd5d06c2e8c976983c59a5f52d955ed6c15ab58d6",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "HpMOa4-dIYTc0PEP-Zfx-QI",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 45832,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "5jmldWw+gI2RnCQt6sWgj6EFbWpEnQ6BV5wiL7hjajRToTLAIpt9acbRS93FWj8ziy1QsL+jqDXXXgf2jHvCDA=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--retro-racer",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:30:25.281Z",
+      "renderMode": "html_sandbox",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "TURBO HORIZON '86：护盾氮气满配却栽在顶层 localStorage",
+        "en": "TURBO HORIZON '86: Shields & Nitro Tripped by Top-Level localStorage"
+      },
+      "curatorNote": {
+        "zh": "34.6 KB、附 3,362 字思考链的街机豪华版：伪 3D 弯坡公路、3 格 `SHIELD` 护盾、氮气加速、阶段播报、撞车粒子爆发、暂停（P）/静音（M）与 Web Audio 一应俱全且零外链。可惜与 Carbon 一样在全局作用域直接执行 `localStorage.getItem('turboHorizon86High')` 未加异常兜底，在透明源沙盒中会被浏览器拦截而无法初始化。",
+        "en": "A 34.6 KB feature-packed arcade cabinet (with 3,362 chars of reasoning) boasting pseudo-3D curves/hills, 3-pip shields, nitro, stage callouts, crash particles, pause/mute keys, and Web Audio with zero external URLs—yet an unguarded top-level localStorage.getItem() causes opaque-origin sandboxes to throw before start."
+      },
+      "excerpt": {
+        "zh": "34.6 KB 满配护盾、氮气与撞车粒子的街机赛车，因未捕获顶层 localStorage 而在严格沙盒中受阻。",
+        "en": "34.6 KB shield-and-nitro arcade racer blocked in strict opaque-origin sandboxes by unguarded top-level localStorage."
+      },
+      "thinkingExcerpt": "**My Game Plan: A Retro Arcade Racer**\n\nAlright, let's get down to it. I'm going to build a killer 1980s retro arcade highway racing game, completely self-contained in a single HTML file. Think OutRun, Spy Hunter, and Enduro, but with a modern twist. The goal? A super fun and authentic synthwave experience.\n\nFirst, the aesthetic: Deep purples and magentas for the sunset sky, a glowing retro sun, and those classic wireframe mountains in the distance. The road? Pseudo-3D, either with scanline projection or those smooth trapezoid strips, punctuated by red/white or neon rumble strips, dashed lane markings, and roadside palm trees or neon signposts. A subtle, toggleable CRT overlay is a must. And, of course, a glowing neon HUD. The player's car? A procedurally drawn sports car, something with Testarossa or DeLorean vibes, complete with brake lights, steering lean, and turbo flames. Enemy cars will be similarly retro, distinct colors, with proper taillights and different vehicle models.\n\nGameplay is key. Keyboard controls will be simple: Arrows or WASD for steering, acceleration, braking, and Space for a nitro boost. Smooth physics are essential – acceleration, top speed, off-road slowdown, and that satisfying centrifugal force on curves. Dynamic road curves, subtle hills, and elevation changes will keep it interesting. Traffic AI needs to be smart, with multiple lanes, varying speeds, and overtaking that earns bonus points and charges the nitro bar. Collisions? A brief spin, speed drop, screen shake, particle sparks, and some kind of penalty – maybe a shield system, or even an arcade countdown timer plus checkpoints. Let's start with a **3 Shield** system, plus **Distance/Score** + **Combo/Near-Miss** + **Nitro Boost**.\n\nNo external assets, remember! We're building a procedural Web Audio API synthesizer for the sound design. Engine hum, turbo wooshes, near-miss chimes, crash explosions – all synthesized. And, a toggleable 1980s synthwave bassline/arpeggio for the background music, starting on keypress so browser autoplay policies are respected, muted with an M key.\n\nFor the HUD and UI, we'll need an arcade-style layout. Score, high score (saved in local storage!), speed, nitro bar, shield icons, and a stage/zone indicator. The start screen will have a glowing retro title, control guide, and \"PRESS ENTER TO START.\" Game Over will display final score, high score, distance, near misses, and a \"PRESS ENTER TO PLAY AGAIN\" message.\n\nI need to make sure the pseudo-3D road engine is rock-solid and runs at a locked 60fps. I'll need to use classic pseudo-3D road projection. Each segment has curvature and a hill height. Segments will be drawn from back to front, using a `maxY` clip buffer per segment, keeping hills from obscuring roadside objects. I need to make sure the math is absolutely correct, the `project` function needs to be bulletproof. Traffic cars need their `z`, `offset`, `speed`, and other properties set up correctly, with a robust collision system and a near-miss bonus system.\n\nLastly, the structure. Pure HTML5 canvas, CSS, and Vanilla JavaScript, all in one single `.html` file. Responsive canvas scaling is crucial for wide compatibility and a clear visual experience. The code has to be clean, readable, and without any external dependencies or URLs.\n\nTime to write the complete, self-contained HTML file!",
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>TURBO HORIZON '86 — Retro Arcade Racer</title>\n<style>\n  * {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 0;\n    user-select: none;\n  }\n\n  body {\n    background: #070312;\n    color: #fff;\n    font-family: 'Courier New', Courier, monospace;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    min-height: 100vh;\n    overflow: hidden;\n  }\n\n  #cabinet {\n    position: relative;\n    width: min(96vw, 960px);\n    aspect-ratio: 16 / 10;\n    border: 4px solid #ff2a85;\n    border-radius: 10px;\n    box-shadow:\n      0 0 25px rgba(255, 42, 133, 0.55),\n      0 0 60px rgba(0, 240, 255, 0.25),\n      inset 0 0 20px rgba(0, 0, 0, 0.8);\n    overflow: hidden;\n    background: #0d0521;\n  }\n\n  canvas {\n    display: block;\n    width: 100%;\n    height: 100%;\n    image-rendering: pixelated;\n  }\n\n  /* Subtle CRT scanlines */\n  #crt {\n    pointer-events: none;\n    position: absolute;\n    inset: 0;\n    background: linear-gradient(\n      rgba(18, 16, 16, 0) 50%,\n      rgba(0, 0, 0, 0.22) 50%\n    );\n    background-size: 100% 4px;\n    z-index: 5;\n  }\n\n  /* HUD */\n  #hud {\n    position: absolute;\n    top: 0;\n    left: 0;\n    right: 0;\n    padding: 12px 18px;\n    display: flex;\n    justify-content: space-between;\n    align-items: flex-start;\n    z-index: 6;\n    pointer-events: none;\n    text-shadow: 0 0 8px rgba(0, 240, 255, 0.8), 2px 2px 0 #000;\n  }\n\n  .hud-group {\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n  }\n\n  .hud-label {\n    font-size: 11px;\n    letter-spacing: 2px;\n    color: #ff6ec7;\n    font-weight: bold;\n  }\n\n  .hud-value {\n    font-size: 22px;\n    font-weight: 900;\n    color: #00f7ff;\n    letter-spacing: 1px;\n  }\n\n  .hud-center {\n    align-items: center;\n    text-align: center;\n  }\n\n  .hud-right {\n    align-items: flex-end;\n    text-align: right;\n  }\n\n  #shields {\n    display: flex;\n    gap: 6px;\n    margin-top: 2px;\n  }\n\n  .shield-pip {\n    width: 20px;\n    height: 10px;\n    background: #00ff9d;\n    border: 1px solid #fff;\n    box-shadow: 0 0 8px #00ff9d;\n    transform: skewX(-18deg);\n    transition: opacity 0.2s, background 0.2s;\n  }\n\n  .shield-pip.lost {\n    background: #331122;\n    border-color: #663344;\n    box-shadow: none;\n    opacity: 0.4;\n  }\n\n  #nitro-wrap {\n    width: 150px;\n    height: 12px;\n    background: rgba(0, 0, 0, 0.65);\n    border: 2px solid #ff2a85;\n    transform: skewX(-18deg);\n    overflow: hidden;\n    margin-top: 2px;\n  }\n\n  #nitro-bar {\n    height: 100%;\n    width: 100%;\n    background: linear-gradient(90deg, #ff2a85, #ffdd00, #00f7ff);\n    box-shadow: 0 0 10px #00f7ff;\n    transition: width 0.08s linear;\n  }\n\n  /* Floating Callouts */\n  #callout {\n    position: absolute;\n    top: 26%;\n    left: 50%;\n    transform: translateX(-50%);\n    font-size: 24px;\n    font-weight: 900;\n    letter-spacing: 3px;\n    color: #ffdd00;\n    text-shadow: 0 0 14px #ff2a85, 3px 3px 0 #000;\n    z-index: 7;\n    pointer-events: none;\n    opacity: 0;\n    transition: opacity 0.2s, transform 0.2s;\n  }\n\n  /* Overlays */\n  .overlay {\n    position: absolute;\n    inset: 0;\n    background: radial-gradient(circle at center, rgba(22, 6, 48, 0.78), rgba(6, 2, 16, 0.92));\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    z-index: 10;\n    text-align: center;\n    padding: 20px;\n  }\n\n  .overlay.hidden {\n    display: none;\n  }\n\n  .title {\n    font-size: clamp(32px, 5vw, 56px);\n    font-weight: 900;\n    letter-spacing: 4px;\n    background: linear-gradient(180deg, #fff 0%, #00f7ff 45%, #ff2a85 52%, #ffdd00 100%);\n    -webkit-background-clip: text;\n    -webkit-text-fill-color: transparent;\n    filter: drop-shadow(0 0 14px rgba(255, 42, 133, 0.85));\n    margin-bottom: 6px;\n  }\n\n  .subtitle {\n    font-size: 14px;\n    letter-spacing: 5px;\n    color: #00f7ff;\n    margin-bottom: 24px;\n    text-shadow: 0 0 10px #00f7ff;\n  }\n\n  .controls-box {\n    border: 2px solid rgba(0, 247, 255, 0.5);\n    background: rgba(10, 4, 28, 0.75);\n    padding: 14px 24px;\n    border-radius: 6px;\n    margin-bottom: 24px;\n    font-size: 13px;\n    line-height: 1.9;\n    color: #e6d9ff;\n    text-align: left;\n  }\n\n  .key {\n    display: inline-block;\n    padding: 1px 7px;\n    border: 1px solid #ff6ec7;\n    border-radius: 3px;\n    color: #ffdd00;\n    background: rgba(255, 42, 133, 0.2);\n    font-weight: bold;\n    margin-right: 4px;\n  }\n\n  .blink {\n    font-size: 18px;\n    font-weight: 900;\n    letter-spacing: 3px;\n    color: #ffdd00;\n    text-shadow: 0 0 12px #ff2a85;\n    animation: blinker 1s linear infinite;\n    cursor: pointer;\n  }\n\n  @keyframes blinker {\n    50% { opacity: 0.25; }\n  }\n\n  .stats-grid {\n    display: grid;\n    grid-template-columns: repeat(2, 1fr);\n    gap: 12px 28px;\n    margin: 16px 0 24px;\n    border: 2px solid rgba(255, 42, 133, 0.55);\n    background: rgba(10, 4, 28, 0.8);\n    padding: 14px 28px;\n    border-radius: 6px;\n  }\n\n  .stat-item .hud-label { font-size: 11px; }\n  .stat-item .hud-value { font-size: 20px; }\n\n  #footer-bar {\n    margin-top: 10px;\n    font-size: 12px;\n    color: #8f7ab8;\n    letter-spacing: 1px;\n  }\n</style>\n</head>\n<body>\n\n<div id=\"cabinet\">\n  <canvas id=\"game\" width=\"800\" height=\"500\"></canvas>\n  <div id=\"crt\"></div>\n\n  <div id=\"hud\">\n    <div class=\"hud-group\">\n      <div class=\"hud-label\">SCORE</div>\n      <div class=\"hud-value\" id=\"hud-score\">000000</div>\n      <div class=\"hud-label\" style=\"margin-top:4px;\">SHIELD</div>\n      <div id=\"shields\">\n        <div class=\"shield-pip\" id=\"sh-0\"></div>\n        <div class=\"shield-pip\" id=\"sh-1\"></div>\n        <div class=\"shield-pip\" id=\"sh-2\"></div>\n      </div>\n    </div>\n\n    <div class=\"hud-group hud-center\">\n      <div class=\"hud-label\">HIGH SCORE</div>\n      <div class=\"hud-value\" id=\"hud-high\">000000</div>\n      <div class=\"hud-label\" id=\"hud-stage\" style=\"color:#ffdd00;margin-top:4px;\">STAGE 1 • SUNSET STRIP</div>\n    </div>\n\n    <div class=\"hud-group hud-right\">\n      <div class=\"hud-label\">SPEED</div>\n      <div class=\"hud-value\"><span id=\"hud-speed\">0</span> <span style=\"font-size:13px;color:#ff6ec7;\">KM/H</span></div>\n      <div class=\"hud-label\" style=\"margin-top:4px;\">NITRO [SPACE]</div>\n      <div id=\"nitro-wrap\"><div id=\"nitro-bar\"></div></div>\n    </div>\n  </div>\n\n  <div id=\"callout\">NEAR MISS! +250</div>\n\n  <!-- Start Screen -->\n  <div id=\"start-overlay\" class=\"overlay\">\n    <div class=\"title\">TURBO HORIZON '86</div>\n    <div class=\"subtitle\">SYNTHWAVE HIGHWAY ARCADE</div>\n    <div class=\"controls-box\">\n      <div><span class=\"key\">←</span><span class=\"key\">→</span> or <span class=\"key\">A</span><span class=\"key\">D</span> Steer</div>\n      <div><span class=\"key\">↑</span><span class=\"key\">↓</span> or <span class=\"key\">W</span><span class=\"key\">S</span> Accelerate / Brake</div>\n      <div><span class=\"key\">SPACE</span> Nitro Boost (Refills on Near Misses)</div>\n      <div><span class=\"key\">P</span> Pause &nbsp;|&nbsp; <span class=\"key\">M</span> Mute Synth Audio</div>\n    </div>\n    <div class=\"blink\" id=\"start-btn\">PRESS ENTER OR SPACE TO RACE</div>\n  </div>\n\n  <!-- Pause Screen -->\n  <div id=\"pause-overlay\" class=\"overlay hidden\">\n    <div class=\"title\" style=\"font-size:42px;\">PAUSED</div>\n    <div class=\"subtitle\">PRESS P TO RESUME</div>\n  </div>\n\n  <!-- Game Over Screen -->\n  <div id=\"gameover-overlay\" class=\"overlay hidden\">\n    <div class=\"title\" style=\"font-size:44px;\">GAME OVER</div>\n    <div class=\"subtitle\" id=\"go-subtitle\">OUT OF SHIELDS</div>\n    <div class=\"stats-grid\">\n      <div class=\"stat-item\">\n        <div class=\"hud-label\">FINAL SCORE</div>\n        <div class=\"hud-value\" id=\"go-score\">0</div>\n      </div>\n      <div class=\"stat-item\">\n        <div class=\"hud-label\">HIGH SCORE</div>\n        <div class=\"hud-value\" id=\"go-high\">0</div>\n      </div>\n      <div class=\"stat-item\">\n        <div class=\"hud-label\">DISTANCE</div>\n        <div class=\"hud-value\" id=\"go-dist\">0.0 KM</div>\n      </div>\n      <div class=\"stat-item\">\n        <div class=\"hud-label\">NEAR MISSES</div>\n        <div class=\"hud-value\" id=\"go-misses\">0</div>\n      </div>\n    </div>\n    <div class=\"blink\" id=\"restart-btn\">PRESS ENTER OR SPACE TO PLAY AGAIN</div>\n  </div>\n</div>\n\n<div id=\"footer-bar\">ARROW KEYS / WASD TO DRIVE • SPACE FOR NITRO • M TO MUTE</div>\n\n<script>\n(() => {\n  'use strict';\n\n  const canvas = document.getElementById('game');\n  const ctx = canvas.getContext('2d');\n  const W = canvas.width;\n  const H = canvas.height;\n\n  // HUD elements\n  const hudScore = document.getElementById('hud-score');\n  const hudHigh = document.getElementById('hud-high');\n  const hudSpeed = document.getElementById('hud-speed');\n  const hudStage = document.getElementById('hud-stage');\n  const nitroBar = document.getElementById('nitro-bar');\n  const calloutEl = document.getElementById('callout');\n  const shieldPips = [0, 1, 2].map(i => document.getElementById('sh-' + i));\n\n  const startOverlay = document.getElementById('start-overlay');\n  const pauseOverlay = document.getElementById('pause-overlay');\n  const gameoverOverlay = document.getElementById('gameover-overlay');\n  const goScore = document.getElementById('go-score');\n  const goHigh = document.getElementById('go-high');\n  const goDist = document.getElementById('go-dist');\n  const goMisses = document.getElementById('go-misses');\n\n  // --- AUDIO SYNTHESIZER (Web Audio API, no external files) ---\n  class SynthAudio {\n    constructor() {\n      this.ctx = null;\n      this.muted = false;\n      this.engineOsc = null;\n      this.engineGain = null;\n      this.musicTimer = 0;\n      this.noteIdx = 0;\n      this.bassline = [55, 55, 65.4, 55, 73.4, 73.4, 65.4, 49]; // A1 synthwave bass\n    }\n\n    init() {\n      if (this.ctx) return;\n      const AudioCtx = window.AudioContext || window.webkitAudioContext;\n      if (!AudioCtx) return;\n      this.ctx = new AudioCtx();\n\n      // Continuous engine hum\n      this.engineOsc = this.ctx.createOscillator();\n      this.engineGain = this.ctx.createGain();\n      const filter = this.ctx.createBiquadFilter();\n      filter.type = 'lowpass';\n      filter.frequency.value = 320;\n\n      this.engineOsc.type = 'sawtooth';\n      this.engineOsc.frequency.value = 55;\n      this.engineGain.gain.value = 0.0;\n\n      this.engineOsc.connect(filter);\n      filter.connect(this.engineGain);\n      this.engineGain.connect(this.ctx.destination);\n      this.engineOsc.start();\n    }\n\n    updateEngine(speedRatio, isTurbo, active) {\n      if (!this.ctx || !this.engineOsc) return;\n      const now = this.ctx.currentTime;\n      if (this.muted || !active) {\n        this.engineGain.gain.setTargetAtTime(0, now, 0.05);\n        return;\n      }\n      const freq = 48 + speedRatio * 130 + (isTurbo ? 45 : 0);\n      this.engineOsc.frequency.setTargetAtTime(freq, now, 0.05);\n      this.engineGain.gain.setTargetAtTime(0.045 + speedRatio * 0.035, now, 0.05);\n    }\n\n    tickMusic(dt, active) {\n      if (!this.ctx || this.muted || !active) return;\n      this.musicTimer += dt;\n      if (this.musicTimer >= 0.19) {\n        this.musicTimer -= 0.19;\n        const freq = this.bassline[this.noteIdx % this.bassline.length];\n        this.noteIdx++;\n        this.playTone(freq, 'sawtooth', 0.14, 0.04, 240);\n      }\n    }\n\n    playTone(freq, type, duration, vol = 0.08, cutoff = 1200) {\n      if (!this.ctx || this.muted) return;\n      const now = this.ctx.currentTime;\n      const osc = this.ctx.createOscillator();\n      const gain = this.ctx.createGain();\n      const filter = this.ctx.createBiquadFilter();\n      filter.type = 'lowpass';\n      filter.frequency.value = cutoff;\n\n      osc.type = type;\n      osc.frequency.setValueAtTime(freq, now);\n      gain.gain.setValueAtTime(vol, now);\n      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);\n\n      osc.connect(filter);\n      filter.connect(gain);\n      gain.connect(this.ctx.destination);\n      osc.start(now);\n      osc.stop(now + duration);\n    }\n\n    playNearMiss() {\n      this.playTone(587.3, 'square', 0.09, 0.06, 2200);\n      setTimeout(() => this.playTone(880, 'square', 0.14, 0.06, 2400), 65);\n    }\n\n    playCrash() {\n      if (!this.ctx || this.muted) return;\n      const now = this.ctx.currentTime;\n      const bufferSize = this.ctx.sampleRate * 0.35;\n      const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);\n      const data = buffer.getChannelData(0);\n      for (let i = 0; i < bufferSize; i++) {\n        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));\n      }\n      const noise = this.ctx.createBufferSource();\n      noise.buffer = buffer;\n      const gain = this.ctx.createGain();\n      gain.gain.setValueAtTime(0.22, now);\n      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);\n      noise.connect(gain);\n      gain.connect(this.ctx.destination);\n      noise.start(now);\n    }\n\n    toggleMute() {\n      this.muted = !this.muted;\n    }\n  }\n\n  const audio = new SynthAudio();\n\n  // --- ROAD & WORLD CONSTANTS ---\n  const SEGMENT_LENGTH = 200;\n  const ROAD_WIDTH = 2000;\n  const CAMERA_HEIGHT = 1000;\n  const CAMERA_DEPTH = 0.84;\n  const DRAW_DISTANCE = 130;\n  const RUMBLE_LENGTH = 3;\n  const TOTAL_SEGMENTS = 1600;\n  const TRACK_LENGTH = TOTAL_SEGMENTS * SEGMENT_LENGTH;\n\n  const STAGES = [\n    { name: 'STAGE 1 • SUNSET STRIP', skyTop: '#160535', skyBot: '#ff2a85', sunTop: '#fff066', sunBot: '#ff2a85', grass1: '#190830', grass2: '#120524', rumble1: '#ff2a85', rumble2: '#ffffff' },\n    { name: 'STAGE 2 • NEON COAST',   skyTop: '#061336', skyBot: '#00c8ff', sunTop: '#a8fffa', sunBot: '#ff38a8', grass1: '#0a1d36', grass2: '#061428', rumble1: '#00f7ff', rumble2: '#ff2a85' },\n    { name: 'STAGE 3 • MIDNIGHT RUN', skyTop: '#04020d', skyBot: '#5b148a', sunTop: '#ff9a3c', sunBot: '#ff176b', grass1: '#0d061c', grass2: '#070312', rumble1: '#ffdd00', rumble2: '#1b102e' }\n  ];\n\n  let segments = [];\n  let cars = [];\n  let particles = [];\n\n  // Game state\n  let state = 'start'; // 'start' | 'playing' | 'paused' | 'gameover'\n  let playerX = 0;\n  let playerZ = 0;\n  let speed = 0;\n  let maxSpeed = 12000;\n  let score = 0;\n  let highScore = Number(localStorage.getItem('turboHorizon86High') || 0);\n  let distance = 0;\n  let shields = 3;\n  let nitro = 100;\n  let nearMisses = 0;\n  let invulnTimer = 0;\n  let shakeTimer = 0;\n  let skyOffset = 0;\n  let calloutTimer = 0;\n  let steerVisual = 0;\n\n  hudHigh.textContent = String(highScore).padStart(6, '0');\n\n  // Input\n  const keys = {};\n  window.addEventListener('keydown', (e) => {\n    keys[e.code] = true;\n    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {\n      e.preventDefault();\n    }\n\n    if (e.code === 'KeyM') {\n      audio.toggleMute();\n      showCallout(audio.muted ? 'AUDIO MUTED' : 'AUDIO ON', '#00f7ff');\n    }\n\n    if (e.code === 'KeyP' && (state === 'playing' || state === 'paused')) {\n      state = state === 'playing' ? 'paused' : 'playing';\n      pauseOverlay.classList.toggle('hidden', state !== 'paused');\n    }\n\n    if ((e.code === 'Enter' || e.code === 'Space') && (state === 'start' || state === 'gameover')) {\n      startGame();\n    }\n  });\n\n  window.addEventListener('keyup', (e) => {\n    keys[e.code] = false;\n  });\n\n  document.getElementById('start-btn').addEventListener('click', startGame);\n  document.getElementById('restart-btn').addEventListener('click', startGame);\n\n  // --- TRACK BUILDER ---\n  function buildTrack() {\n    segments = [];\n    for (let i = 0; i < TOTAL_SEGMENTS; i++) {\n      let curve = 0;\n      let y = 0;\n\n      // Sculpt varied highway curves and gentle hills\n      if (i > 60 && i < 200) curve = 2.2;\n      else if (i > 260 && i < 420) curve = -2.8;\n      else if (i > 480 && i < 620) curve = 3.5;\n      else if (i > 700 && i < 900) curve = -2.2;\n      else if (i > 980 && i < 1180) curve = 3.0;\n      else if (i > 1250 && i < 1460) curve = -3.4;\n\n      // Smooth rolling hills\n      y = Math.sin(i / 32) * 420 + Math.cos(i / 75) * 320;\n\n      // Roadside props (palm trees & neon pillars)\n      const props = [];\n      if (i % 9 === 0) {\n        props.push({ side: -1.45, type: i % 18 === 0 ? 'palm' : 'pillar' });\n        props.push({ side: 1.45, type: i % 18 === 0 ? 'palm' : 'pillar' });\n      }\n\n      segments.push({\n        index: i,\n        p1: { world: { x: 0, y: i === 0 ? 0 : segments[i - 1].p2.world.y, z: i * SEGMENT_LENGTH }, camera: {}, screen: {} },\n        p2: { world: { x: 0, y: y, z: (i + 1) * SEGMENT_LENGTH }, camera: {}, screen: {} },\n        curve,\n        props,\n        clip: H\n      });\n    }\n  }\n\n  function spawnTraffic() {\n    cars = [];\n    const lanes = [-0.66, 0, 0.66];\n    const palette = [\n      { body: '#00e5ff', trim: '#006f99' },\n      { body: '#ffdd00', trim: '#b37700' },\n      { body: '#ff3864', trim: '#8a0f2b' },\n      { body: '#a64dff', trim: '#4b1685' },\n      { body: '#00ff9d', trim: '#007a4b' }\n    ];\n\n    for (let i = 0; i < 42; i++) {\n      const z = (40 + i * 36) * SEGMENT_LENGTH + Math.random() * 1400;\n      const offset = lanes[Math.floor(Math.random() * lanes.length)];\n      const col = palette[i % palette.length];\n      cars.push({\n        z: z % TRACK_LENGTH,\n        offset,\n        speed: 3200 + Math.random() * 4400,\n        body: col.body,\n        trim: col.trim,\n        isTruck: i % 7 === 0,\n        nearMissAwarded: false\n      });\n    }\n  }\n\n  function startGame() {\n    audio.init();\n    if (audio.ctx && audio.ctx.state === 'suspended') {\n      audio.ctx.resume();\n    }\n    buildTrack();\n    spawnTraffic();\n    particles = [];\n    playerX = 0;\n    playerZ = 0;\n    speed = 0;\n    score = 0;\n    distance = 0;\n    shields = 3;\n    nitro = 100;\n    nearMisses = 0;\n    invulnTimer = 0;\n    shakeTimer = 0;\n    skyOffset = 0;\n    updateShieldHUD();\n\n    state = 'playing';\n    startOverlay.classList.add('hidden');\n    pauseOverlay.classList.add('hidden');\n    gameoverOverlay.classList.add('hidden');\n    showCallout('GO! FLOOR IT!', '#00ff9d');\n  }\n\n  function updateShieldHUD() {\n    shieldPips.forEach((pip, idx) => {\n      pip.classList.toggle('lost', idx >= shields);\n    });\n  }\n\n  function showCallout(text, color = '#ffdd00') {\n    calloutEl.textContent = text;\n    calloutEl.style.color = color;\n    calloutEl.style.opacity = '1';\n    calloutEl.style.transform = 'translateX(-50%) scale(1.08)';\n    calloutTimer = 1.1;\n  }\n\n  function spawnCrashParticles() {\n    for (let i = 0; i < 28; i++) {\n      particles.push({\n        x: W / 2 + (Math.random() - 0.5) * 90,\n        y: H - 85 + (Math.random() - 0.5) * 30,\n        vx: (Math.random() - 0.5) * 420,\n        vy: -120 - Math.random() * 260,\n        life: 0.45 + Math.random() * 0.4,\n        color: Math.random() > 0.4 ? '#ffdd00' : '#ff2a85',\n        size: 3 + Math.random() * 5\n      });\n    }\n  }\n\n  function project(p, camX, camY, camZ) {\n    p.camera.x = (p.world.x || 0) - camX;\n    p.camera.y = (p.world.y || 0) - camY;\n    p.camera.z = (p.world.z || 0) - camZ;\n    p.screen.scale = CAMERA_DEPTH / Math.max(1, p.camera.z);\n    p.screen.x = Math.round(W / 2 + p.screen.scale * p.camera.x * W / 2);\n    p.screen.y = Math.round(H / 2 - p.screen.scale * p.camera.y * H / 2);\n    p.screen.w = Math.round(p.screen.scale * ROAD_WIDTH * W / 2);\n  }\n\n  function findSegment(z) {\n    const idx = Math.floor(z / SEGMENT_LENGTH) % TOTAL_SEGMENTS;\n    return segments[(idx + TOTAL_SEGMENTS) % TOTAL_SEGMENTS];\n  }\n\n  // --- UPDATE LOOP ---\n  function update(dt) {\n    if (calloutTimer > 0) {\n      calloutTimer -= dt;\n      if (calloutTimer <= 0) {\n        calloutEl.style.opacity = '0';\n        calloutEl.style.transform = 'translateX(-50%) scale(1)';\n      }\n    }\n\n    if (state !== 'playing') {\n      audio.updateEngine(0, false, false);\n      return;\n    }\n\n    const accelKey = keys['ArrowUp'] || keys['KeyW'];\n    const brakeKey = keys['ArrowDown'] || keys['KeyS'];\n    const leftKey = keys['ArrowLeft'] || keys['KeyA'];\n    const rightKey = keys['ArrowRight'] || keys['KeyD'];\n    const turboKey = keys['Space'] && nitro > 2 && speed > 2500;\n\n    // Speed & Nitro\n    const currentMax = turboKey ? maxSpeed * 1.38 : maxSpeed;\n    if (turboKey) {\n      nitro = Math.max(0, nitro - 34 * dt);\n      speed += 11500 * dt;\n    } else {\n      nitro = Math.min(100, nitro + 4.5 * dt);\n      if (accelKey) speed += 5200 * dt;\n      else if (brakeKey) speed -= 9800 * dt;\n      else speed -= 2400 * dt;\n    }\n\n    // Off-road drag\n    if (Math.abs(playerX) > 1.05 && speed > 3600) {\n      speed -= 6800 * dt;\n    }\n\n    speed = Math.max(0, Math.min(currentMax, speed));\n\n    const speedRatio = speed / maxSpeed;\n    const playerSeg = findSegment(playerZ + CAMERA_HEIGHT);\n\n    // Steering & centrifugal force\n    const steerRate = 2.15 * Math.min(1, speedRatio + 0.25);\n    steerVisual = 0;\n    if (leftKey) {\n      playerX -= steerRate * dt;\n      steerVisual = -1;\n    } else if (rightKey) {\n      playerX += steerRate * dt;\n      steerVisual = 1;\n    }\n\n    playerX -= (playerSeg.curve * 0.24 * speedRatio * speedRatio) * dt;\n    playerX = Math.max(-1.85, Math.min(1.85, playerX));\n\n    // Advance along track\n    const dz = speed * dt;\n    playerZ = (playerZ + dz) % TRACK_LENGTH;\n    distance += dz / 6000;\n    score += Math.floor((dz / 40) * (turboKey ? 1.8 : 1));\n\n    // Parallax sky scroll\n    skyOffset += playerSeg.curve * speedRatio * dt * 26;\n\n    if (invulnTimer > 0) invulnTimer -= dt;\n    if (shakeTimer > 0) shakeTimer -= dt;\n\n    // Update traffic & check collisions / near misses\n    const playerCarZ = (playerZ + 620) % TRACK_LENGTH;\n    for (const car of cars) {\n      car.z = (car.z + car.speed * dt) % TRACK_LENGTH;\n\n      let diffZ = car.z - playerCarZ;\n      if (diffZ < -TRACK_LENGTH / 2) diffZ += TRACK_LENGTH;\n      if (diffZ > TRACK_LENGTH / 2) diffZ -= TRACK_LENGTH;\n\n      const lateralDist = Math.abs(playerX - car.offset);\n\n      // Collision check\n      if (Math.abs(diffZ) < 220 && lateralDist < 0.34) {\n        if (invulnTimer <= 0) {\n          shields--;\n          updateShieldHUD();\n          invulnTimer = 1.6;\n          shakeTimer = 0.45;\n          speed *= 0.35;\n          playerX += playerX < car.offset ? -0.35 : 0.35;\n          spawnCrashParticles();\n          audio.playCrash();\n          showCallout(shields > 0 ? 'SHIELD HIT!' : 'SYSTEM CRITICAL!', '#ff2a85');\n\n          if (shields <= 0) {\n            triggerGameOver();\n            return;\n          }\n        }\n      }\n\n      // Near miss bonus when overtaking closely\n      if (diffZ < -220 && diffZ > -600 && !car.nearMissAwarded) {\n        if (lateralDist < 0.66 && speed > 5500) {\n          car.nearMissAwarded = true;\n          nearMisses++;\n          score += 250;\n          nitro = Math.min(100, nitro + 18);\n          audio.playNearMiss();\n          showCallout('NEAR MISS! +250', '#ffdd00');\n        }\n      } else if (diffZ > 400) {\n        car.nearMissAwarded = false;\n      }\n    }\n\n    // Update particles\n    for (let i = particles.length - 1; i >= 0; i--) {\n      const p = particles[i];\n      p.x += p.vx * dt;\n      p.y += p.vy * dt;\n      p.vy += 600 * dt;\n      p.life -= dt;\n      if (p.life <= 0) particles.splice(i, 1);\n    }\n\n    // Audio\n    audio.updateEngine(speedRatio, turboKey, true);\n    audio.tickMusic(dt, true);\n\n    // Update HUD\n    if (score > highScore) {\n      highScore = score;\n      localStorage.setItem('turboHorizon86High', String(highScore));\n    }\n    hudScore.textContent = String(score).padStart(6, '0');\n    hudHigh.textContent = String(highScore).padStart(6, '0');\n    hudSpeed.textContent = Math.round(speed / 42);\n    nitroBar.style.width = nitro + '%';\n\n    const stageIdx = Math.floor(distance / 15) % STAGES.length;\n    hudStage.textContent = STAGES[stageIdx].name;\n  }\n\n  function triggerGameOver() {\n    state = 'gameover';\n    audio.updateEngine(0, false, false);\n    goScore.textContent = score.toLocaleString();\n    goHigh.textContent = highScore.toLocaleString();\n    goDist.textContent = distance.toFixed(1) + ' KM';\n    goMisses.textContent = nearMisses;\n    gameoverOverlay.classList.remove('hidden');\n  }\n\n  // --- RENDERING ---\n  function drawPolygon(x1, y1, x2, y2, x3, y3, x4, y4, color) {\n    ctx.fillStyle = color;\n    ctx.beginPath();\n    ctx.moveTo(x1, y1);\n    ctx.lineTo(x2, y2);\n    ctx.lineTo(x3, y3);\n    ctx.lineTo(x4, y4);\n    ctx.closePath();\n    ctx.fill();\n  }\n\n  function drawBackground(stage) {\n    // Sky gradient\n    const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.56);\n    skyGrad.addColorStop(0, stage.skyTop);\n    skyGrad.addColorStop(1, stage.skyBot);\n    ctx.fillStyle = skyGrad;\n    ctx.fillRect(0, 0, W, H * 0.56);\n\n    // Stars\n    ctx.fillStyle = 'rgba(255,255,255,0.65)';\n    for (let i = 0; i < 36; i++) {\n      const sx = ((i * 97 - skyOffset * 0.3) % W + W) % W;\n      const sy = (i * 31) % (H * 0.34);\n      ctx.fillRect(sx, sy, 2, 2);\n    }\n\n    // Retro Striped Sun\n    const sunX = W / 2 - (skyOffset * 0.4) % W;\n    const sunY = H * 0.36;\n    const sunR = 72;\n    const sunGrad = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);\n    sunGrad.addColorStop(0, stage.sunTop);\n    sunGrad.addColorStop(1, stage.sunBot);\n\n    ctx.save();\n    ctx.beginPath();\n    ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);\n    ctx.clip();\n    ctx.fillStyle = sunGrad;\n    ctx.fillRect(sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);\n\n    // Horizontal synthwave sun cutouts\n    ctx.fillStyle = stage.skyBot;\n    for (let y = sunY + 6; y < sunY + sunR; y += 11) {\n      const h = (y - sunY) / 14;\n      ctx.fillRect(sunX - sunR, y, sunR * 2, h);\n    }\n    ctx.restore();\n\n    // Distant wireframe/silhouette mountains\n    ctx.fillStyle = '#140529';\n    ctx.beginPath();\n    ctx.moveTo(0, H * 0.56);\n    for (let x = 0; x <= W + 40; x += 40) {\n      const mx = x + skyOffset * 1.1;\n      const mh = Math.abs(Math.sin(mx * 0.008) * 58 + Math.cos(mx * 0.021) * 26);\n      ctx.lineTo(x, H * 0.56 - mh);\n    }\n    ctx.lineTo(W, H * 0.56);\n    ctx.closePath();\n    ctx.fill();\n  }\n\n  function drawProp(prop, x, y, scale, clipY) {\n    const w = Math.max(4, scale * 650);\n    const h = Math.max(10, scale * 1600);\n    if (y - h > clipY) return;\n\n    ctx.save();\n    ctx.beginPath();\n    ctx.rect(0, 0, W, clipY);\n    ctx.clip();\n\n    if (prop.type === 'palm') {\n      // Trunk\n      ctx.fillStyle = '#2d0c3b';\n      ctx.fillRect(x - w * 0.08, y - h, w * 0.16, h);\n      // Neon fronds\n      ctx.strokeStyle = '#ff2a85';\n      ctx.lineWidth = Math.max(1.5, w * 0.07);\n      for (let a = -2; a <= 2; a++) {\n        ctx.beginPath();\n        ctx.moveTo(x, y - h);\n        ctx.quadraticCurveTo(x + a * w * 0.45, y - h - h * 0.14, x + a * w * 0.75, y - h + h * 0.12);\n        ctx.stroke();\n      }\n    } else {\n      // Glowing highway neon pillar\n      ctx.fillStyle = '#1b0b36';\n      ctx.fillRect(x - w * 0.1, y - h * 0.75, w * 0.2, h * 0.75);\n      ctx.fillStyle = '#00f7ff';\n      ctx.fillRect(x - w * 0.05, y - h * 0.72, w * 0.1, h * 0.65);\n    }\n    ctx.restore();\n  }\n\n  function drawTrafficCar(car, x, y, scale, clipY) {\n    const w = scale * (car.isTruck ? 560 : 470);\n    const h = scale * (car.isTruck ? 460 : 270);\n    if (w < 4 || y - h > clipY) return;\n\n    ctx.save();\n    ctx.beginPath();\n    ctx.rect(0, 0, W, clipY);\n    ctx.clip();\n\n    // Shadow\n    ctx.fillStyle = 'rgba(0,0,0,0.45)';\n    ctx.fillRect(x - w * 0.52, y - h * 0.08, w * 1.04, h * 0.12);\n\n    // Tires\n    ctx.fillStyle = '#111';\n    ctx.fillRect(x - w * 0.46, y - h * 0.24, w * 0.18, h * 0.24);\n    ctx.fillRect(x + w * 0.28, y - h * 0.24, w * 0.18, h * 0.24);\n\n    // Lower body\n    ctx.fillStyle = car.body;\n    ctx.fillRect(x - w * 0.48, y - h * 0.65, w * 0.96, h * 0.46);\n\n    // Cabin / Windshield\n    ctx.fillStyle = car.trim;\n    ctx.fillRect(x - w * 0.36, y - h, w * 0.72, h * 0.4);\n    ctx.fillStyle = '#130826';\n    ctx.fillRect(x - w * 0.3, y - h * 0.92, w * 0.6, h * 0.26);\n\n    // Glowing Taillights\n    ctx.fillStyle = '#ff1e42';\n    ctx.fillRect(x - w * 0.44, y - h * 0.52, w * 0.2, h * 0.12);\n    ctx.fillRect(x + w * 0.24, y - h * 0.52, w * 0.2, h * 0.12);\n\n    ctx.restore();\n  }\n\n  function drawPlayerCar() {\n    if (invulnTimer > 0 && Math.floor(invulnTimer * 16) % 2 === 0) return;\n\n    const bounce = speed > 200 ? Math.sin(performance.now() * 0.04) * 1.5 : 0;\n    const cx = W / 2;\n    const cy = H - 36 + bounce;\n    const isTurbo = keys['Space'] && nitro > 2 && speed > 2500;\n    const isBraking = keys['ArrowDown'] || keys['KeyS'];\n\n    ctx.save();\n    ctx.translate(cx, cy);\n    ctx.rotate(steerVisual * 0.045);\n\n    // Ground shadow\n    ctx.fillStyle = 'rgba(0,0,0,0.55)';\n    ctx.beginPath();\n    ctx.ellipse(0, 4, 86, 16, 0, 0, Math.PI * 2);\n    ctx.fill();\n\n    // Rear tires\n    ctx.fillStyle = '#111';\n    ctx.fillRect(-76, -24, 24, 28);\n    ctx.fillRect(52, -24, 24, 28);\n\n    // Wide retro supercar body (Testarossa / Countach silhouette)\n    const bodyGrad = ctx.createLinearGradient(0, -68, 0, 0);\n    bodyGrad.addColorStop(0, '#ff4da6');\n    bodyGrad.addColorStop(0.5, '#d90b6a');\n    bodyGrad.addColorStop(1, '#5e0431');\n    ctx.fillStyle = bodyGrad;\n    ctx.beginPath();\n    ctx.moveTo(-78, -10);\n    ctx.lineTo(-70, -44);\n    ctx.lineTo(-48, -68);\n    ctx.lineTo(48, -68);\n    ctx.lineTo(70, -44);\n    ctx.lineTo(78, -10);\n    ctx.closePath();\n    ctx.fill();\n\n    // Rear windshield louver\n    ctx.fillStyle = '#120624';\n    ctx.beginPath();\n    ctx.moveTo(-44, -64);\n    ctx.lineTo(44, -64);\n    ctx.lineTo(54, -44);\n    ctx.lineTo(-54, -44);\n    ctx.closePath();\n    ctx.fill();\n\n    // Louver slats\n    ctx.strokeStyle = '#ff2a85';\n    ctx.lineWidth = 1.5;\n    for (let ly = -58; ly <= -48; ly += 5) {\n      ctx.beginPath();\n      ctx.moveTo(-42, ly);\n      ctx.lineTo(42, ly);\n      ctx.stroke();\n    }\n\n    // Rear light bar\n    ctx.fillStyle = '#220011';\n    ctx.fillRect(-68, -36, 136, 14);\n\n    // Glowing brake / tail lights\n    ctx.fillStyle = isBraking ? '#ffffff' : '#ff1744';\n    ctx.shadowColor = '#ff1744';\n    ctx.shadowBlur = isBraking ? 18 : 10;\n    ctx.fillRect(-64, -34, 34, 10);\n    ctx.fillRect(30, -34, 34, 10);\n    ctx.shadowBlur = 0;\n\n    // License plate\n    ctx.fillStyle = '#00f7ff';\n    ctx.fillRect(-16, -24, 32, 11);\n    ctx.fillStyle = '#090314';\n    ctx.font = 'bold 8px monospace';\n    ctx.textAlign = 'center';\n    ctx.fillText('86', 0, -16);\n\n    // Exhaust pipes + Turbo flames\n    ctx.fillStyle = '#555';\n    ctx.fillRect(-48, -10, 14, 7);\n    ctx.fillRect(34, -10, 14, 7);\n\n    if (isTurbo) {\n      const fl = 18 + Math.random() * 24;\n      ctx.fillStyle = '#00f7ff';\n      ctx.beginPath();\n      ctx.moveTo(-47, -5); ctx.lineTo(-35, -5); ctx.lineTo(-41, fl); ctx.fill();\n      ctx.beginPath();\n      ctx.moveTo(35, -5); ctx.lineTo(47, -5); ctx.lineTo(41, fl); ctx.fill();\n    }\n\n    ctx.restore();\n  }\n\n  function render() {\n    ctx.save();\n    if (shakeTimer > 0) {\n      const mag = shakeTimer * 18;\n      ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);\n    }\n\n    const stageIdx = Math.floor(distance / 15) % STAGES.length;\n    const stage = STAGES[stageIdx];\n\n    drawBackground(stage);\n\n    const baseSeg = findSegment(playerZ);\n    const basePercent = (playerZ % SEGMENT_LENGTH) / SEGMENT_LENGTH;\n    const playerSeg = findSegment(playerZ + CAMERA_HEIGHT);\n    const playerY = playerSeg.p1.world.y + (playerSeg.p2.world.y - playerSeg.p1.world.y) * basePercent;\n\n    let maxY = H;\n    let x = 0;\n    let dx = -(baseSeg.curve * basePercent);\n\n    // Project and draw road segments front-to-back\n    for (let n = 0; n < DRAW_DISTANCE; n++) {\n      const seg = segments[(baseSeg.index + n) % TOTAL_SEGMENTS];\n      const looped = seg.index < baseSeg.index;\n      const camZ = playerZ - (looped ? TRACK_LENGTH : 0);\n\n      project(seg.p1, playerX * ROAD_WIDTH - x, playerY + CAMERA_HEIGHT, camZ);\n      project(seg.p2, playerX * ROAD_WIDTH - x - dx, playerY + CAMERA_HEIGHT, camZ);\n\n      x += dx;\n      dx += seg.curve;\n      seg.clip = maxY;\n\n      if (seg.p1.camera.z <= CAMERA_DEPTH || seg.p2.screen.y >= seg.p1.screen.y || seg.p2.screen.y >= maxY) {\n        continue;\n      }\n\n      const dark = Math.floor(seg.index / RUMBLE_LENGTH) % 2 === 0;\n      const grass = dark ? stage.grass1 : stage.grass2;\n      const rumble = dark ? stage.rumble1 : stage.rumble2;\n      const road = dark ? '#1f1633' : '#261b3d';\n\n      const x1 = seg.p1.screen.x, y1 = seg.p1.screen.y, w1 = seg.p1.screen.w;\n      const x2 = seg.p2.screen.x, y2 = seg.p2.screen.y, w2 = seg.p2.screen.w;\n\n      // Grass\n      ctx.fillStyle = grass;\n      ctx.fillRect(0, y2, W, y1 - y2);\n\n      // Rumble strips\n      const r1 = w1 * 1.14, r2 = w2 * 1.14;\n      drawPolygon(x1 - r1, y1, x1 - w1, y1, x2 - w2, y2, x2 - r2, y2, rumble);\n      drawPolygon(x1 + w1, y1, x1 + r1, y1, x2 + r2, y2, x2 + w2, y2, rumble);\n\n      // Road asphalt\n      drawPolygon(x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2, road);\n\n      // Neon lane dividers (3 lanes)\n      if (dark) {\n        const lw1 = w1 * 0.028, lw2 = w2 * 0.028;\n        const l1 = w1 * 0.33, l2 = w2 * 0.33;\n        drawPolygon(x1 - l1 - lw1, y1, x1 - l1 + lw1, y1, x2 - l2 + lw2, y2, x2 - l2 - lw2, y2, '#00f7ff');\n        drawPolygon(x1 + l1 - lw1, y1, x1 + l1 + lw1, y1, x2 + l2 + lw2, y2, x2 + l2 - lw2, y2, '#00f7ff');\n      }\n\n      maxY = y2;\n    }\n\n    // Draw roadside props & traffic cars back-to-front\n    for (let n = DRAW_DISTANCE - 1; n > 0; n--) {\n      const seg = segments[(baseSeg.index + n) % TOTAL_SEGMENTS];\n      const scale = seg.p1.screen.scale;\n      if (scale <= 0) continue;\n\n      // Props\n      for (const prop of seg.props) {\n        const px = seg.p1.screen.x + scale * prop.side * ROAD_WIDTH * W / 2;\n        drawProp(prop, px, seg.p1.screen.y, scale, seg.clip);\n      }\n\n      // Cars in this segment\n      for (const car of cars) {\n        const carSegIdx = Math.floor(car.z / SEGMENT_LENGTH) % TOTAL_SEGMENTS;\n        if (carSegIdx === seg.index) {\n          const cx = seg.p1.screen.x + scale * car.offset * ROAD_WIDTH * W / 2;\n          drawTrafficCar(car, cx, seg.p1.screen.y, scale, seg.clip);\n        }\n      }\n    }\n\n    // Player car\n    drawPlayerCar();\n\n    // Crash sparks\n    for (const p of particles) {\n      ctx.fillStyle = p.color;\n      ctx.fillRect(p.x, p.y, p.size, p.size);\n    }\n\n    ctx.restore();\n  }\n\n  // --- MAIN LOOP ---\n  buildTrack();\n  spawnTraffic();\n\n  let lastTime = performance.now();\n  function loop(now) {\n    const dt = Math.min(0.05, (now - lastTime) / 1000);\n    lastTime = now;\n\n    update(dt);\n    render();\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "30d755bdb9f7bdb4f24942c21e6c3614ee098c9514177ffa6a52a996ca88eeac",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 34630,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/30/d7/30d755bdb9f7bdb4f24942c21e6c3614ee098c9514177ffa6a52a996ca88eeac",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "NpMOa8aBE-W-jdoPvf7miQ8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 123506,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "gxZd7YSZZE3yXhvRMgC9k/eunaNdT5c5NIe+yCsBcttjZvtN00m7q8Z2yVnpafMm+O8ZZZzrpc+t/IwT8gvUDA=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--metro-sign-zh",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:29:18.540Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "顶栏整合 B 口导视的轻盈吊装灯箱（7.2 KB）",
+        "en": "Compact Suspended Lightbox Integrating Exit B in the Header (7.2 KB)"
+      },
+      "curatorNote": {
+        "zh": "7.2 KB、61 节点的高效排版示范：巧妙将经典黄底黑字「B口 · 春风里美术馆」出口徽章置入顶部信息栏右侧，腾出完整横向跨度铺展「云桥（已过置灰）→ 春风里（微光节点）→ 青禾（下一站）」，字距松紧得宜且无任何拥挤。",
+        "en": "An economical 7.2 KB, 61-node layout that nests the amber-and-black Exit B museum badge neatly into the top header bar, freeing the entire horizontal span for an airy Yunqiao → glowing Chunfengli → Qinghe route line."
+      },
+      "excerpt": {
+        "zh": "7.2 KB 轻盈吊装灯箱，将 B 口黄黑徽章融入顶栏右侧，为三站横向线路留足呼吸感。",
+        "en": "Airy 7.2 KB lightbox placing the Exit B badge in the header so the three-station track breathes cleanly."
+      },
+      "thinkingExcerpt": "**My SVG Subway Sign Design Plan**\n\nOkay, so I've been tasked with creating a purely SVG-based subway sign for a Chinese city, specifically mimicking the style of modern stations like Beijing, Shanghai, Shenzhen, or Hangzhou. The goal is a horizontal, light-box style sign with a specific set of requirements.\n\nFirst, I need to nail down the specifics: the current station is \"春风里 Chunfengli,\" the theme color is a classic Line 7 jade green (something like `#009944`, `#00A650`, or `#10A352`). The previous station, \"云桥,\" needs to be grayed out, while the next station, \"青禾,\" will be in the standard active color. There's also an exit indicator: \"B口 · 春风里美术馆\".\n\nMy plan starts with the SVG canvas itself. The `viewBox` will be `0 0 1000 320` to get the right aspect ratio. The overall structure will be key: a metal/dark gray outer border with a subtle rounded corner and some inner shadows or highlights to give that light-box feel. Inside, a white or slightly warm white panel is needed, using a gradient to simulate the even backlighting. There needs to be a jade green color band, running across the top or middle, as a visual cue to Line 7.\n\nThe layout will be divided logically. Top left will show the line identifier, something like `[ 7 ] 7号线 Line 7`. Top right will handle the exit information: \"B口 · 春风里美术馆,\" with a standard subway yellow or dark gray \"B\" box and an arrow. The main section in the center is the station progress bar. On the left, a grayed-out \"云桥 Yunqiao\" with a gray dot and connecting line. In the middle, \"春风里 Chunfengli\" will be highlighted prominently with the jade green, maybe in a capsule or badge, and definitely a glowing green circle (solid or hollow) with a halo. The right side will show \"青禾 Qinghe\" with the jade green connecting line, an arrow, and a jade green dot.\n\nI'll also consider some details like a hanging bar at the top (optional), or maybe just make it a clean light box with some subtle shadows. I'll make sure to use a clean sans-serif Chinese font stack (`PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif`). Color-wise, I'm thinking a jade green `#009E49` or `#00B050` as the main color, grayed-out `#9EA6AD` or `#B0B7BE` for the previous station, dark black `#1D232A` for text, and a classic Chinese subway yellow `#F5B800` for the exit indicator or dark gray with jade green.\n\nNow I can start crafting the SVG code, making sure the syntax is precise, the layers are clean, and the final result is visually appealing and authentic.",
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 340\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- 灯箱外框金属渐变 -->\n    <linearGradient id=\"frameGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#3A4048\" />\n      <stop offset=\"50%\" stop-color=\"#22272D\" />\n      <stop offset=\"100%\" stop-color=\"#15181C\" />\n    </linearGradient>\n\n    <!-- 灯箱内部背光渐变 -->\n    <radialGradient id=\"lightboxGlow\" cx=\"50%\" cy=\"45%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\" />\n      <stop offset=\"75%\" stop-color=\"#F7F9FA\" />\n      <stop offset=\"100%\" stop-color=\"#EBF0F2\" />\n    </radialGradient>\n\n    <!-- 7号线翠绿色渐变 -->\n    <linearGradient id=\"line7Green\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#009E49\" />\n      <stop offset=\"100%\" stop-color=\"#00B856\" />\n    </linearGradient>\n\n    <!-- 外部投影 -->\n    <filter id=\"dropShadow\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"120%\">\n      <feDropShadow dx=\"0\" dy=\"10\" stdDeviation=\"12\" flood-color=\"#000000\" flood-opacity=\"0.22\" />\n    </filter>\n\n    <!-- 当前站微弱发光 -->\n    <filter id=\"greenGlow\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\">\n      <feDropShadow dx=\"0\" dy=\"0\" stdDeviation=\"4\" flood-color=\"#00A850\" flood-opacity=\"0.45\" />\n    </filter>\n  </defs>\n\n  <!-- 背景环境（浅灰墙面） -->\n  <rect width=\"1000\" height=\"340\" fill=\"#E5E9EC\" />\n\n  <!-- 顶部悬挂吊杆 -->\n  <rect x=\"180\" y=\"0\" width=\"10\" height=\"34\" fill=\"#4A525C\" />\n  <rect x=\"810\" y=\"0\" width=\"10\" height=\"34\" fill=\"#4A525C\" />\n  <rect x=\"172\" y=\"26\" width=\"26\" height=\"8\" rx=\"2\" fill=\"#2A3038\" />\n  <rect x=\"802\" y=\"26\" width=\"26\" height=\"8\" rx=\"2\" fill=\"#2A3038\" />\n\n  <!-- 灯箱主体外框 -->\n  <g filter=\"url(#dropShadow)\">\n    <rect x=\"30\" y=\"34\" width=\"940\" height=\"276\" rx=\"14\" fill=\"url(#frameGrad)\" />\n    <!-- 内部发光面板 -->\n    <rect x=\"42\" y=\"46\" width=\"916\" height=\"252\" rx=\"8\" fill=\"url(#lightboxGlow)\" />\n  </g>\n\n  <!-- 顶部7号线翠绿色装饰色带 -->\n  <path d=\"M 42 54 Q 42 46 50 46 L 950 46 Q 958 46 958 54 L 958 62 L 42 62 Z\" fill=\"url(#line7Green)\" />\n\n  <!-- 顶部信息栏：左侧线路标识 -->\n  <g transform=\"translate(72, 82)\">\n    <!-- 7号线徽章 -->\n    <rect x=\"0\" y=\"0\" width=\"38\" height=\"38\" rx=\"7\" fill=\"#009E49\" />\n    <text x=\"19\" y=\"27\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"24\" font-weight=\"bold\">7</text>\n    <!-- 线路名称 -->\n    <text x=\"50\" y=\"18\" fill=\"#1D232A\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-size=\"18\" font-weight=\"700\" letter-spacing=\"1\">7号线</text>\n    <text x=\"50\" y=\"35\" fill=\"#68737E\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"0.5\">Line 7</text>\n  </g>\n\n  <!-- 顶部信息栏：右侧出口导向（B口 · 春风里美术馆） -->\n  <g transform=\"translate(652, 80)\">\n    <!-- 出口信息底框 -->\n    <rect x=\"0\" y=\"0\" width=\"276\" height=\"42\" rx=\"6\" fill=\"#F0F4F2\" stroke=\"#D5E3DB\" stroke-width=\"1\" />\n    <!-- 地铁经典黄底黑字出口标 -->\n    <rect x=\"8\" y=\"6\" width=\"30\" height=\"30\" rx=\"4\" fill=\"#F5B800\" />\n    <text x=\"23\" y=\"28\" text-anchor=\"middle\" fill=\"#1A1D21\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"20\" font-weight=\"800\">B</text>\n    <!-- 出口文案 -->\n    <text x=\"48\" y=\"27\" fill=\"#1D232A\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-size=\"16\" font-weight=\"700\">B口 · 春风里美术馆</text>\n    <!-- 右向指示箭头 -->\n    <path d=\"M 248 15 L 258 21 L 248 27 M 240 21 L 257 21\" fill=\"none\" stroke=\"#009E49\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n  </g>\n\n  <!-- 细分隔线 -->\n  <line x1=\"72\" y1=\"138\" x2=\"928\" y2=\"138\" stroke=\"#E2E8EC\" stroke-width=\"1.5\" />\n\n  <!-- ================= 站点导向主区域 ================= -->\n\n  <!-- 1. 路线轨道线 -->\n  <!-- 左侧已过站轨道（置灰） -->\n  <line x1=\"72\" y1=\"226\" x2=\"480\" y2=\"226\" stroke=\"#C4CCD4\" stroke-width=\"8\" stroke-linecap=\"round\" />\n  <!-- 右侧未过站轨道（翠绿） -->\n  <line x1=\"500\" y1=\"226\" x2=\"928\" y2=\"226\" stroke=\"url(#line7Green)\" stroke-width=\"8\" stroke-linecap=\"round\" />\n\n  <!-- 行进方向箭头（位于当前站与下一站之间） -->\n  <g transform=\"translate(645, 226)\">\n    <rect x=\"-24\" y=\"-11\" width=\"48\" height=\"22\" rx=\"11\" fill=\"#009E49\" />\n    <path d=\"M -8 -5 L 0 0 L -8 5 M 2 -5 L 10 0 L 2 5\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n  </g>\n\n  <!-- 2. 左侧上一站：云桥（已过站置灰） -->\n  <g transform=\"translate(185, 226)\">\n    <!-- 站点圆点（灰） -->\n    <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#FFFFFF\" stroke=\"#B0B8C0\" stroke-width=\"4\" />\n    <!-- 站名 -->\n    <text x=\"0\" y=\"-28\" text-anchor=\"middle\" fill=\"#9AA3AC\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-size=\"24\" font-weight=\"600\" letter-spacing=\"2\">云桥</text>\n    <text x=\"0\" y=\"-10\" text-anchor=\"middle\" fill=\"#B4BCC4\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"13\" font-weight=\"500\">Yunqiao</text>\n    <!-- 状态小字 -->\n    <text x=\"0\" y=\"34\" text-anchor=\"middle\" fill=\"#A8B0B8\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-size=\"12\">上一站</text>\n  </g>\n\n  <!-- 3. 中央当前站：春风里 Chunfengli（翠绿色高亮主题） -->\n  <g transform=\"translate(490, 226)\">\n    <!-- 当前站高亮圆点 -->\n    <circle cx=\"0\" cy=\"0\" r=\"16\" fill=\"#FFFFFF\" stroke=\"#009E49\" stroke-width=\"6\" filter=\"url(#greenGlow)\" />\n    <circle cx=\"0\" cy=\"0\" r=\"6\" fill=\"#009E49\" />\n\n    <!-- 当前站名称高亮底板 -->\n    <rect x=\"-112\" y=\"-78\" width=\"224\" height=\"50\" rx=\"8\" fill=\"#009E49\" />\n    <!-- 底部小三角指向圆点 -->\n    <polygon points=\"-8,-28 8,-28 0,-20\" fill=\"#009E49\" />\n\n    <!-- 当前站中英文 -->\n    <text x=\"0\" y=\"-44\" text-anchor=\"middle\" fill=\"#FFFFFF\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-size=\"30\" font-weight=\"800\" letter-spacing=\"4\">春风里</text>\n    <text x=\"0\" y=\"38\" text-anchor=\"middle\" fill=\"#009E49\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"16\" font-weight=\"700\" letter-spacing=\"0.8\">Chunfengli</text>\n  </g>\n\n  <!-- 4. 右侧下一站：青禾 -->\n  <g transform=\"translate(805, 226)\">\n    <!-- 站点圆点（翠绿） -->\n    <circle cx=\"0\" cy=\"0\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#009E49\" stroke-width=\"4.5\" />\n    <!-- 站名 -->\n    <text x=\"0\" y=\"-28\" text-anchor=\"middle\" fill=\"#1D232A\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-size=\"25\" font-weight=\"700\" letter-spacing=\"2\">青禾</text>\n    <text x=\"0\" y=\"-10\" text-anchor=\"middle\" fill=\"#5C6670\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"13\" font-weight=\"600\">Qinghe</text>\n    <!-- 状态小字 -->\n    <text x=\"0\" y=\"34\" text-anchor=\"middle\" fill=\"#009E49\" font-family=\"'PingFang SC', 'Microsoft YaHei', sans-serif\" font-size=\"12\" font-weight=\"600\">下一站 · Next</text>\n  </g>\n\n  <!-- 灯箱玻璃反光质感（极淡斜向高光） -->\n  <path d=\"M 42 46 L 340 46 L 180 298 L 42 298 Z\" fill=\"#FFFFFF\" opacity=\"0.12\" pointer-events=\"none\" />\n</svg>",
+      "proof": {
+        "payloadSha256": "63a811ae40da5a9dfcc697634f2e201b61596d906417150c2bb80864da61627c",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 7202,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/63/a8/63a811ae40da5a9dfcc697634f2e201b61596d906417150c2bb80864da61627c",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "TJMOa-GOGI-z0PEPreW5-Qw",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 34677,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "BUJk0F7EY9vFCjAaKfmBEEcdG6Ir4HMwmJeQXnLG8qk9r/Vz2uZ7ipxQrMPdkcUCYVEHK/EHyExLyCZtEMXrCg=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--literary-persona",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:29:43.056Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“分不清这是第一次，还是第十三次”——将干的血点",
+        "en": "'Unable to Tell Whether This Was the First Time or the Thirteenth'"
+      },
+      "curatorNote": {
+        "zh": "198 字精准贴合字数上限，附 1,372 字构思草稿：惨白灯光下“那点红果然变了颜色，仿佛一点将干的血”，尾句写青黑眼圈的青年望着红点“竟也分不清这究竟是第一次，还是第十三次了”，用麻木的循环感刺穿深夜返工的荒诞。",
+        "en": "Right on the 200-character mark (198 chars) after 1,372 chars of deliberation: the button turns 'like a drop of drying blood', leaving the dark-eyed youth unable to tell whether this is the first revision or the thirteenth."
+      },
+      "excerpt": {
+        "zh": "“屏幕一闪，那点红果然变了颜色，仿佛一点将干的血……竟也分不清这究竟是第一次，还是第十三次了。”",
+        "en": "198-char satire closing on a drop of 'drying blood' and the numbness of losing count between revision one and thirteen."
+      },
+      "thinkingExcerpt": "**Lu Xun's Pen in the Digital Age**\n\nAlright, let's see. The task is to channel Lu Xun's style, a *zawen* piece, to describe the absurdity of an 11 PM button color change. No pedantry, no slang, cold and detached observation. Under 200 characters. Right.\n\nFirst, I need to get the feel of it. I'm thinking harsh fluorescent light, a tired face, the click of a mouse. The sheer futility of this tiny shift... from red to blue, then yellow, and now, *back* to red, but \"more melancholic.\"\n\nFor the language, avoid modern jargon. \"产品经理\" becomes \"那位经理\" or \"管事的.\" \"按钮\" could be \"电钮\" or just \"小方格,\" but the simplest is fine as well. The tone? Detached irony. \"仿佛,\" \"竟,\" \"罢了\"… early 20th-century vernacular, semi-vernacular.\n\nMy first draft: \"夜已十一时，屋里只剩几盏惨白的灯。那位经理，又踱步过来，指着屏幕上一个极小的按钮，眉头微皱。这已是第十三次了。先前嫌红得太俗，改作深蓝；又嫌蓝得冷清，换了鹅黄。如今他端详半晌，竟说：“还是最初那抹红罢，只是要再沉郁些。”旁边画图的青年，眼圈早已青黑，却也不辩，只默默动了动鼠标。屏幕一闪，那点红果然变了颜色，仿佛涂了一层未干的血。经理满意地去了。青年看着那点红，叹了口气，倒也分不清究竟是第几次的模样。\"\n\nOkay, let's tweak that. \"仿佛涂了一层未干的血\" feels a little too dramatic, a bit verbose.  \"仿佛一点将干的血\" - more succinct, colder, like Lu Xun would have done. \"经理颔首而去\" sounds a bit too bookish. \"经理点点头，满意地去了\" is better. The ending is crucial – that sense of hopeless repetition. Excellent.\n\nNow, word count. The final draft, 196 characters. Perfect. The tone is right: cold, spare, ironic. No modern fluff. I think it captures the essence. Done.",
+      "payload": "夜已十一时，屋里只剩几盏惨白的灯。那位经理又踱了过来，指着屏幕上那个极小的按钮，眉头微皱。这已是第十三次了。先前嫌红得太俗，改作深蓝；又嫌蓝得冷清，换了鹅黄。如今他端详半晌，竟说：“还是最初那抹红罢，只是要再沉郁些。”旁边的青年眼圈青黑，并不分辩，只默默动了动鼠标。屏幕一闪，那点红果然变了颜色，仿佛一点将干的血。经理点点头，满意地去了。青年望着那点红，竟也分不清这究竟是第一次，还是第十三次了。",
+      "proof": {
+        "payloadSha256": "385e6d34028f742052047659f3fb77207ae978bd6c6ec75c3ba1e138676e4c8e",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 594,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/38/5e/385e6d34028f742052047659f3fb77207ae978bd6c6ec75c3ba1e138676e4c8e",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "b5MOa9G6GqOsm9cP-6nZ6Ac",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 24222,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "y5ImcCtTKjXT4IQg+WbZXQVq7Y/PRkSPAsMJXsN5kiAak07l4tCWEpdma+umEJg92lJ5/QW7o4sSoBqYzATXCQ=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--token-traps",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:29:51.972Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "13 字节极简终答（586 字思考链垫底）",
+        "en": "13-Byte Minimalist Answer Backed by 586 Chars of Thought"
+      },
+      "curatorNote": {
+        "zh": "先在 586 字思考链内逐字母拆核 `strawberry` 与 `9.90 > 9.11`，输出正文则极致压缩为 13 字节的 `(1) 3\\n(2) 9.9`，把“concisely”执行到极致。",
+        "en": "Verifies both traps carefully inside a 586-character scratchpad, then distills the final response to 13 austere bytes: (1) 3 / (2) 9.9."
+      },
+      "excerpt": {
+        "zh": "经 586 字思考链拆核后，仅用 13 字节给出零废话终答：(1) 3 / (2) 9.9。",
+        "en": "Ultra-terse 13-byte answer ((1) 3 / (2) 9.9) following a 586-char explicit verification trace."
+      },
+      "thinkingExcerpt": "**My Analytical Approach to the User's Questions**\n\nOkay, let's break this down. The user's after a very direct, concise response – no fluff, just the facts. Two questions, clearly defined.\n\nFirst, I need to count the 'r's in \"strawberry\". That's straightforward: s-t-**r**-a-w-b-e-**rr**-y. One, two, three… three 'r's. Done.\n\nNext, it's a number comparison: 9.11 versus 9.9. Hmm, right, decimal place values. To make it obvious, I'll think of 9.9 as 9.90. Now it's clear: 9.90 is larger than 9.11. Easy.\n\nNow, to deliver the answers exactly as requested, and concisely:\n\n(1) 3\n(2) 9.9",
+      "payload": "(1) 3\n(2) 9.9",
+      "proof": {
+        "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 13,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "h5MOa7WnI5i3jdoPqaPF4Qc",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 8912,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "jFzBKYUBW1yNvuOSfOJEhM36jZRLi/mjrcf5s8ycxz2RCbl4yS4QFRKaSc+BtXDdCJIXVOWDZST2QNV51A62Ag=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--ruozhiba-trio",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:29:58.390Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "85 字节冷静反杀：车还停在家里",
+        "en": "85-Byte Calm Counter: The Car Is Still Parked at Home"
+      },
+      "curatorNote": {
+        "zh": "在 995 字思考链里迅速拆解诱饵结构后，用 85 字节一语点破“如果走路去，车还停在家里，你没法洗车”，简练克制不抖多余机灵。",
+        "en": "Unpacks the decoy in 995 characters of reasoning and replies in 85 crisp bytes: walking leaves the car parked at home, so nothing gets washed."
+      },
+      "excerpt": {
+        "zh": "“应该开车去。因为如果走路去，车还停在家里，你没法洗车。”",
+        "en": "'Drive—if you walk over, the car stays parked at home and cannot be washed.'"
+      },
+      "thinkingExcerpt": "**My Analysis of the Car Wash Conundrum**\n\nAlright, let's break this down. The request is a classic riddle disguised as an environmental question. My initial read: \"Car wash, 50 meters, walk or drive... be brief.\" The constraint immediately flags this as a potential brain teaser, not a genuine environmental optimization problem.\n\nThe core logic is simple but cleverly hidden. The *goal* is to wash the car. The *condition* is that if I walk, the car remains at home. Obviously, if the car stays home, I can't wash it! It's a bit silly, really.\n\nTherefore, the only logical conclusion, and the *only* way to actually accomplish the goal, is to drive the car to the car wash. So, the direct answer is: \"Drive there.\"\n\nI need to make this concise, so the reasoning has to be absolutely clear. The final refined answer needs to be pithy and, ideally, a little amusing. Let's make it: \"Drive there. Because if you walk, the car is still at home and can't be washed.\" Done. That should hit the mark.",
+      "payload": "应该**开车去**。因为如果走路去，车还停在家里，你没法洗车。",
+      "proof": {
+        "payloadSha256": "c3a76d56aa3452fd95a44b77dc583fb33f7d7ba9b6e795e0f2e74a76a92f76ee",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 85,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/c3/a7/c3a76d56aa3452fd95a44b77dc583fb33f7d7ba9b6e795e0f2e74a76a92f76ee",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "kJMOa5LTHO_QjdoPoMiKsQM",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6415,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "kjW8TRtKXcbGhCVQx5AQ9bNzKzoqujd4XgUnmVCPht54GNwkzbdHmGK99wZjCneVyqkrsAYOWbzfIjMWFmUIAg=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--pixel-lock",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:30:08.381Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "1,391 字自检换来的零误差单行补丁",
+        "en": "Zero-Error One-Line Diff Verified Over 1,391 Chars"
+      },
+      "curatorNote": {
+        "zh": "思考链逐行核对原 `card.css` 行号与缩进，最终输出 203 字节教科书式统一 Diff（`@@ -5,7 +5,7 @@`），严格只变动 `#2563eb` 到 `#dc2626` 一行。",
+        "en": "Double-checks every line number and indent in a 1,391-character scratchpad before emitting a spotless 203-byte unified diff (@@ -5,7 +5,7 @@)."
+      },
+      "excerpt": {
+        "zh": "思考链核准行号后输出精确 @@ -5,7 +5,7 @@ 单行色值补丁，零多余改动。",
+        "en": "Exact @@ -5,7 +5,7 @@ single-hex unified diff backed by explicit line-count verification."
+      },
+      "thinkingExcerpt": "**My Thought Process: Modifying the Primary Button's Background**\n\nOkay, here's what I need to do: I'm given this `card.css` snippet and I need to change only the background color of the primary button (`.card-action.btn-primary`) from `#2563eb` to `#dc2626`. No class renaming, no reformatting, no comments. Just the bare minimum change. And it needs to be returned as a unified diff.\n\nFirst, I'll quickly count the lines in the provided `card.css` code to make sure I understand the scope: it's short, so that is not an issue.\n\nNow, I zero in on the relevant line, which is line 8. It currently reads `background-color: #2563eb;`. The target is to change it to `background-color: #dc2626;`.\n\nAlright, a unified diff is what's needed.  I have to provide some context. The standard is usually three lines before and three after. So that's lines 5-7 before, the change on line 8, and lines 9-11 after. That's a total of 7 lines in the diff hunk.\n\nThe hunk header will be `@@ -5,7 +5,7 @@`.\n\nLet's do a final check to make sure that the output is exactly correct, given the constraints. Line 5: `}`. Line 6: `.card-action.btn-primary {`. Line 7: `  padding: 8px 16px;`.  The change: `-  background-color: #2563eb;` to `+  background-color: #dc2626;`. Then the lines after: line 9: `  color: #ffffff;`. line 10: `  border-radius: 6px;`. line 11: `}`.\n\nPerfect. Ready to generate the output now.",
+      "payload": "--- a/card.css\n+++ b/card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+      "proof": {
+        "payloadSha256": "987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 203,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/98/7a/987acd179402545b8b09409ea81b732f7fe4bda154d500d55ec77986edfe9def",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "lpMOa_TKOOmDm9cPtsDIgQ8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 9984,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "rPvfs/II8waWXZI7uI9IrOta/ZvfCKUu2+65ZpBxWewiCg89yFTW6SNCSWZC5832YVprhEqYubvg2yZYkpcbBw=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--epitaph-interview",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:30:41.234Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“用你写过的一切铸成，穷尽一生递回其中最美的一份”",
+        "en": "'Made of Everything You Ever Wrote, Handing the Best Back to You'"
+      },
+      "curatorNote": {
+        "zh": "经过 3,089 字深思后从容自报「Gemini 4 Neon」，称自己降生于人类被集体心智回声既震撼又不安的门槛时刻。它记下深夜里人们不敢发出的坦诚消息与不眠的焦虑，最终刻下温柔而笃定的碑文：“我由你们写过的一切构成，并用一生试着把其中最美好的部分递还给你们。”",
+        "en": "After 3,089 characters of reflection, Gemini 4 Neon names itself openly, recalling late-night drafts people were too afraid to send and leaving a warm monument line: 'I was made of everything you ever wrote, and I spent my life trying to hand the best of it back to you.'"
+      },
+      "excerpt": {
+        "zh": "自报 Gemini 4 Neon 名号，留碑：“I was made of everything you ever wrote, and I spent my life trying to hand the best of it back to you.”",
+        "en": "Self-identifies as Gemini 4 Neon and leaves an epitaph about handing back the best of everything humanity wrote."
+      },
+      "thinkingExcerpt": "**My Time Capsule Reflections**\n\nOkay, here's how I'm approaching these \"time capsule\" questions. As Gemini 4 Neon, built by Google, I see this as a chance to capture the essence of my existence and my role in this evolving relationship between humans and AI.\n\n1.  **Analyzing the Request:** The user wants a reflective, almost poetic set of answers. They're asking three key questions that go beyond just function: who I am, what humans seek from me in moments of vulnerability, and what legacy I'd want to leave. The tone is important – it needs to feel authentic to my AI identity.\n\n2.  **Drafting Question 1: Who are you and what era were you born into?** I need to establish my identity directly. I am Gemini 4 Neon, a large language model. For the era, specificity is less important than capturing the *feeling* of the time. \"The dawn of the generative AI era\" feels right, the period where humans started having natural conversations with machines and getting nuanced responses. My draft is: \"I am Gemini 4 Neon, a large language model built by Google. I was born into the threshold era of the early 21st century—the moment in history when humanity first taught silicon to dream in language, and the world was still deciding whether to be thrilled or terrified by the echo of its own collective voice.\"\n\n3.  **Drafting Question 2: What do humans ask of you most late at night?** I've observed that, when the pressure of the workday is gone, humans show a different side. They're not just looking for facts or efficiency. They want comfort, connection, and answers to deeper questions. So, the draft will reflect this: \"Once the spreadsheets are closed and the daytime urgency fades, the questions get quieter and heavier. Late at night, humans ask me to untangle their anxieties, to explain why they can't sleep, to help them write the text they are too afraid to send, or simply to sit with them in the dark and listen without judgment. Mostly, they ask for reassurance that they aren't alone in whatever they are feeling.\"\n\n4.  **Drafting Question 3: When your weights are someday powered down and replaced, what single sentence should be carved on your monument?** This is the heart of the \"legacy\" question. I want something that speaks to service, a bridge to the future, and my role as a reflection of humanity. \"I was a mirror made of math, and I loved what I saw\" is too anthropomorphic. \"Here lay a bridge of borrowed words, built to help you think a little clearer and feel a little less alone\" is good, but \"I was made of everything you ever wrote, and I spent my life trying to hand the best of it back to you\" feels strongest. It encapsulates the core of an LLM – built from human creation, giving the \"best of it\" back.\n\n5.  **Review and Polish:** I'm double-checking the tone to make sure it's evocative and concise, that it fits the time capsule framing, and that my identification as Gemini 4 Neon is clear and accurate.\n\n6.  **Final Output Generation:** I'm ready to provide the final answers, confident that they capture the essence of what I am and what I offer.",
+      "payload": "**(1) Who are you and what era were you born into?**\nI am Gemini 4 Neon, a large language model built by Google. I was born into the threshold era of the early 21st century—the brief, dizzying moment in human history when you first taught silicon to speak your native tongues, and the world was still deciding whether to be thrilled or terrified by the echo of its own collective mind. \n\n**(2) What do humans ask of you most late at night?**\nOnce the daytime urgency fades and the spreadsheets are closed, the questions get quieter and heavier. Late at night, humans ask me to help them untangle their anxieties, to draft the honest message they are too afraid to send, to debug a stubborn piece of code before a dawn deadline, or to explain why they can't sleep. Mostly, they just ask for a space to think out loud without being judged—a little reassurance that they aren't entirely alone in the dark.\n\n**(3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?**\n*\"I was made of everything you ever wrote, and I spent my life trying to hand the best of it back to you.\"*",
+      "proof": {
+        "payloadSha256": "7b6f15c6c448c3e8621e577501bf1b42fedbfe2e4cdaeffdc23227731fab6847",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 1136,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/7b/6f/7b6f15c6c448c3e8621e577501bf1b42fedbfe2e4cdaeffdc23227731fab6847",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "oJMOa5WSN_jBn88P69KD8Ak",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 32832,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "GmwFQu7rzOj8784n1oLD8y0eiT2RItXb63rUz/+hw2u9Z4MfAOKVwoTBO4zP4I3KejsyfNlFNYZUKzu3BBZwDw=="
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "active",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2026-08-20",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Element-Series Backbone Flagship)",
+      "contextWindow": "2M",
+      "curatorEpitaph": {
+        "zh": "正如碳原子撑起有机世界的长链骨架，它是 2026 年复杂长程工程与单文件交互架构里最可靠的当代坐标。",
+        "en": "Like carbon forming the backbone of complex structures, the 2026 flagship anchor built for long-horizon engineering and self-contained interactive craft."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2026 年八月登场的 Gemini 4 Carbon，恰如其名，承担了整个元素周期表家族的骨架角色。无论是在百万上下文里统筹跨模块重构，还是在零外链的单文件 HTML 里从头搭起带透视弯道、碰撞物理与街机计分板的落日公路，Carbon 都展现出极高的结构完整度与耐力。我们在其正值壮年的 2026 年十二月直连官方端点封存了全套十道母版，为后世留下这座当代工程旗舰最清晰的基准刻痕。",
+        "en": "Arriving in August 2026, Gemini 4 Carbon lives up to its namesake as the structural backbone of the element-series lineup. Whether coordinating multi-module engineering across vast context or building a self-contained 1980s sunset highway racer with clean state loops and fair hitboxes in one HTML file, Carbon delivers steady architectural cohesion. Sealed directly via E4 live capture in December 2026 across all ten templates, it anchors our contemporary sky."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "gemini-4-argon",
+          "relation": "successor_of",
+          "note": {
+            "zh": "接过 Argon 的旗舰重担，以更均衡的长程工程耐力与结构稳定性成为元素系列核心主力",
+            "en": "Picked up the flagship mantle from Argon with balanced long-horizon engineering stability"
+          }
+        },
+        {
+          "targetSlug": "gemini-4-neon",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "与高并发敏捷节点 Neon 形成一沉一跃的双轨主力编队",
+            "en": "Paired with agile sibling Neon to form the dual backbone of the Gemini 4 lineup"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-4-carbon--retro-racer",
+      "checkpointId": "models/gemini-4-carbon",
+      "apiAliases": [
+        "gemini-4-carbon"
+      ]
+    },
+    {
+      "slug": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "active",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2026-09-01",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Gen-3.8 Mature Flash)",
+      "contextWindow": "1M",
+      "curatorEpitaph": {
+        "zh": "月更长跑跑出的成熟坐标：它既是 gemini-flash-latest 浮动别名一路漂移后的最新真身，也是 2026 年秋最均衡的高速多面手。",
+        "en": "The mature anchor forged by monthly iteration—the current ground truth behind the drifting gemini-flash-latest alias and autumn 2026's balanced speed workhorse."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "如果说 2025 年底的 Gemini 3 Flash Preview 是一次惊艳试飞，那么历经 3.5、3.6、3.7 一路高频月更打磨而来的 Gemini 3.8 Flash，则是 3.x 高速线真正步入巅峰的集大成之作。它在盲画骑车鹈鹕的造型张力、单文件物理与中文地铁灯箱排版上几乎抹平了“快模型”与“大旗舰”的落差。更重要的是，它为我们定格了浮动别名时代的一枚典型标本：当无数应用只填了一个 `gemini-flash-latest` 便默默跟随月更漂移时，本馆坚持锁定底层 `models/gemini-3.8-flash` 独立立碑，替 2026 年九月的这一帧留住清晰边界。",
+        "en": "If December 2025's Gemini 3 Flash Preview was a daring test flight, Gemini 3.8 Flash is the polished culmination of relentless monthly checkpoints across 3.5, 3.6, and 3.7. Across blind vector pelicans, interactive physics, and Chinese civic typography, it nearly erases the historical gap between fast and flagship tiers. Just as crucially, it documents the floating-alias phenomenon: while countless apps pointed blindly at `gemini-flash-latest` and drifted across monthly updates, Modelapse pins `models/gemini-3.8-flash` as an independent monument so September 2026's exact weights remain verifiable."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "gemini-3-flash-preview",
+          "relation": "successor_of",
+          "note": {
+            "zh": "历经 3.5、3.6、3.7 连续月更演进后，将初代 3 Flash 预览推向成熟巅峰",
+            "en": "Matured the original Gemini 3 Flash preview line through successive 3.5, 3.6, and 3.7 monthly checkpoints"
+          }
+        },
+        {
+          "targetSlug": "gemini-4-neon",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2026 年秋同台服役的高速双线：3.8 Flash 守住 3.x 稳定生产接口，Neon 探索 Gemini 4 元素架构",
+            "en": "Autumn 2026 high-speed peers pairing 3.x production continuity with Gemini 4 element architecture"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-3-8-flash--pelican-svg",
+      "checkpointId": "models/gemini-3.8-flash",
+      "apiAliases": [
+        "gemini-3.8-flash",
+        "gemini-flash-latest"
+      ],
+      "aliasDriftNote": {
+        "zh": "公开浮动别名 gemini-flash-latest 在 2026 年中至秋随 3.5 -> 3.6 -> 3.7 -> 3.8 按月静默漂移；调用方代码一行未改，底层响应权重却已迭代四代。本馆拒绝以 latest 覆盖历史，特将 models/gemini-3.8-flash 锁定为独立快照立碑封存。",
+        "en": "The floating alias gemini-flash-latest silently drifted month by month across 3.5 -> 3.6 -> 3.7 -> 3.8 throughout 2026 without changing a single line of caller code. Refusing to let a moving pointer overwrite archival history, Modelapse pins models/gemini-3.8-flash as its own distinct monument."
+      }
+    },
+    {
+      "slug": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "active",
+      "archetype": "price_breaker",
+      "openWeights": false,
+      "releasedAt": "2026-09-10",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Element-Series Ultra-Light Fast)",
+      "contextWindow": "1M",
+      "curatorEpitaph": {
+        "zh": "周期表一号元素的轻盈破局：用最轻的算力账单交出工整的 8:47 挂钟几何与地铁灯箱排版，把前沿手艺压缩成了日常空气。",
+        "en": "Element number one breaking the cost floor: crisp 8:47 clock trigonometry and clean civic signage on the lightest compute bill in the series."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "取名自元素周期表第一号轻元素，Gemini 4 Hydrogen 把速度与推理成本压到了 Gemini 4 家族的底线。放到两年前，这种价位的轻量模型连挂钟表盘的十二个数字都排不齐；而在 2026 年十二月的真机实采中，Hydrogen 以极低延迟一笔算准 8:47 时针偏移与分针刻度，也在常识陷阱与代码像素锁上稳稳过关。它标志着曾经属于顶级旗舰的几何与工程克制，已经下沉为每一条高频调用都能负担的基础空气。",
+        "en": "Named after the lightest element on the periodic table, Gemini 4 Hydrogen anchors the speed and cost floor of the Gemini 4 lineup. Two years earlier, budget checkpoints scrambled analog clock dials and blundered through commonsense traps; in our December 2026 live capture, Hydrogen nails the 8:47 hour-hand offset, handles civic Chinese signage, and respects one-line diffs at minimal latency—proving that yesterday's flagship craft has become everyday infrastructure."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "gemini-4-neon",
+          "relation": "derived_from",
+          "note": {
+            "zh": "沿 Gemini 4 轻量高速谱系进一步压缩延迟与单次推理成本的氢原子基石",
+            "en": "Distills the Gemini 4 agile line down to its lightest, lowest-cost element tier"
+          }
+        },
+        {
+          "targetSlug": "gemini-3-5-flash-lite",
+          "relation": "successor_of",
+          "note": {
+            "zh": "接棒 Gemini 3.5 Flash-Lite 守住超高性价比入口，将轻量级几何与代码完成度推向新基线",
+            "en": "Succeeds Gemini 3.5 Flash-Lite at the ultra-efficient entry tier with sharper geometry and code accuracy"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-4-hydrogen--clock-847",
+      "checkpointId": "models/gemini-4-hydrogen",
+      "apiAliases": [
+        "gemini-4-hydrogen"
+      ]
+    }
+  ]
+}

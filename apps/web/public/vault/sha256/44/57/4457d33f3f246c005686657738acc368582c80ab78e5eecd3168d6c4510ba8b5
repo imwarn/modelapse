@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball in Rotating Hexagon</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="simulationCanvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('simulationCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height, centerX, centerY;
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            centerX = width / 2;
+            centerY = height / 2;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Physics & Geometry Configuration
+        const gravity = 0.25;
+        const restitution = 0.8; // Bounciness
+        const friction = 0.99; // Tangential friction against walls
+        const hexRadius = Math.min(width, height) * 0.35;
+        let hexAngle = 0;
+        const hexOmega = 0.015; // Angular velocity (radians per frame)
+
+        // Ball State
+        const ball = {
+            x: centerX,
+            y: centerY - 100,
+            vx: 5,
+            vy: 0,
+            radius: 15,
+            color: '#ff4757'
+        };
+
+        // Vector Math Helpers
+        const dot = (v1, v2) => v1.x * v2.x + v1.y * v2.y;
+        const length = (v) => Math.sqrt(v.x * v.x + v.y * v.y);
+        const normalize = (v) => {
+            const len = length(v);
+            return len === 0 ? {x: 0, y: 0} : {x: v.x / len, y: v.y / len};
+        };
+
+        function update() {
+            // Apply gravity
+            ball.vy += gravity;
+
+            // Update ball position
+            ball.x += ball.vx;
+            ball.y += ball.vy;
+
+            // Update hexagon rotation
+            hexAngle += hexOmega;
+
+            // Calculate Hexagon Vertices
+            const vertices = [];
+            for (let i = 0; i < 6; i++) {
+                const angle = hexAngle + (i * Math.PI) / 3;
+                vertices.push({
+                    x: centerX + hexRadius * Math.cos(angle),
+                    y: centerY + hexRadius * Math.sin(angle)
+                });
+            }
+
+            // Collision Detection & Response
+            for (let i = 0; i < 6; i++) {
+                const A = vertices[i];
+                const B = vertices[(i + 1) % 6];
+
+                // Vector from A to B
+                const AB = { x: B.x - A.x, y: B.y - A.y };
+                // Vector from A to Ball
+                const AP = { x: ball.x - A.x, y: ball.y - A.y };
+
+                // Project AP onto AB to find closest point Q on the segment
+                let t = dot(AP, AB) / dot(AB, AB);
+                t = Math.max(0, Math.min(1, t)); // Clamp between 0 and 1
+
+                const Q = {
+                    x: A.x + t * AB.x,
+                    y: A.y + t * AB.y
+                };
+
+                // Vector from closest point to ball
+                const N_unnormalized = { x: ball.x - Q.x, y: ball.y - Q.y };
+                const dist = length(N_unnormalized);
+
+                if (dist < ball.radius) {
+                    const N = normalize(N_unnormalized);
+
+                    // Positional correction (push ball out of the wall)
+                    const overlap = ball.radius - dist;
+                    ball.x += N.x * overlap;
+                    ball.y += N.y * overlap;
+
+                    // Calculate wall velocity at contact point Q
+                    // v = omega x r (in 2D: wx = -omega * ry, wy = omega * rx)
+                    const rQ = { x: Q.x - centerX, y: Q.y - centerY };
+                    const wallVel = {
+                        x: -hexOmega * rQ.y,
+                        y: hexOmega * rQ.x
+                    };
+
+                    // Relative velocity of ball to the wall
+                    const relVel = {
+                        x: ball.vx - wallVel.x,
+                        y: ball.vy - wallVel.y
+                    };
+
+                    // Velocity along the normal
+                    const velAlongNormal = dot(relVel, N);
+
+                    // Do not resolve if velocities are separating
+                    if (velAlongNormal < 0) {
+                        // Bounce (restitution)
+                        const impulse = -(1 + restitution) * velAlongNormal;
+                        
+                        relVel.x += impulse * N.x;
+                        relVel.y += impulse * N.y;
+
+                        // Tangential friction
+                        const tangent = { x: -N.y, y: N.x };
+                        const velAlongTangent = dot(relVel, tangent);
+                        relVel.x -= velAlongTangent * (1 - friction) * tangent.x;
+                        relVel.y -= velAlongTangent * (1 - friction) * tangent.y;
+
+                        // Convert relative velocity back to absolute velocity
+                        ball.vx = relVel.x + wallVel.x;
+                        ball.vy = relVel.y + wallVel.y;
+                    }
+                }
+            }
+        }
+
+        function draw() {
+            // Clear screen
+            ctx.fillStyle = '#111';
+            ctx.fillRect(0, 0, width, height);
+
+            // Draw Hexagon
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) {
+                const angle = hexAngle + (i * Math.PI) / 3;
+                const x = centerX + hexRadius * Math.cos(angle);
+                const y = centerY + hexRadius * Math.sin(angle);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = '#2ed573';
+            ctx.lineWidth = 4;
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+
+            // Draw Ball
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+            ctx.fillStyle = ball.color;
+            ctx.fill();
+        }
+
+        function loop() {
+            update();
+            draw();
+            requestAnimationFrame(loop);
+        }
+
+        // Start simulation
+        requestAnimationFrame(loop);
+
+    </script>
+</body>
+</html>

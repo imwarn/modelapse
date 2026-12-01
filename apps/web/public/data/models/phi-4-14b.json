@@ -102,6 +102,8 @@
         "vaultObjectKey": "sha256/9f/5c/9f5cdd12fec81b4336345dd5aa952f38f92bd39644c766a6f4d73a1e3dc14fce",
         "requestedModel": "phi-4",
         "returnedModel": "microsoft/phi-4",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/microsoft/phi-4",
         "weightsRevision": "microsoft/phi-4@bf16",
@@ -143,6 +145,8 @@
         "vaultObjectKey": "sha256/30/ad/30ad764e1c97d38930e07facf4129947c12f5c1570450d1d133e0110a8314c73",
         "requestedModel": "phi-4-14b",
         "returnedModel": "microsoft/phi-4",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/microsoft/phi-4",
         "weightsRevision": "microsoft/phi-4@bf16",
@@ -184,6 +188,8 @@
         "vaultObjectKey": "sha256/8b/80/8b80b5da181ad8c5350843a43093c77e8a36762a0c8b138fbc18fb728bf730ea",
         "requestedModel": "phi-4-14b",
         "returnedModel": "microsoft/phi-4",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/microsoft/phi-4",
         "weightsRevision": "microsoft/phi-4@bf16",
@@ -225,6 +231,8 @@
         "vaultObjectKey": "sha256/c0/e5/c0e58e5f94fa33aff309e19b9f0d731253e4491d0af2e3260e066e63a503304a",
         "requestedModel": "phi-4",
         "returnedModel": "microsoft/phi-4",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/microsoft/phi-4",
         "weightsRevision": "microsoft/phi-4 (bf16)",
@@ -317,6 +325,55 @@
         }
       ],
       "featuredExhibitId": "qwen-2-5-72b--metro-sign-zh"
+    },
+    {
+      "slug": "gemma-4-31b",
+      "name": "Gemma 4 31B",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "active",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2026-06-01",
+      "retiredAt": null,
+      "parameterScale": "31B Dense (Open Weights)",
+      "contextWindow": "256K",
+      "curatorEpitaph": {
+        "zh": "三十一亿参数的稠密开源压舱石：在稀疏路由大行其道的 2026 年，它用扎实的稠密几何与三角精度守住了工作站本地推理的高地。",
+        "en": "A 31B dense open-weights anchor: holding the workstation ground with rock-solid trigonometry and geometry in a sparse-MoE year."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "与稀疏版 26B-A4B 同日开源的 Gemma 4 31B，走的是扎实厚重的纯稠密路线。所有 310 亿参数在每一步推理中全员在岗，使其在 8:47 挂钟角度计算、旋转六边形物理边界与代码精细修改上展现出极为稳定的下限。将它与同门 26B-A4B 并排悬于本馆展墙，访客得以用同一套十道母版直观比较 2026 年开源界“高密度稠密”与“极速稀疏激活”两条技术哲学的真实手感差异。",
+        "en": "Open-sourced on the same day as sparse sibling 26B-A4B, Gemma 4 31B commits fully to dense parameter depth. With all 31B weights engaged on every token, it delivers an unusually steady floor across 8:47 analog clock geometry, spinning-hexagon collisions, and disciplined code diffs. Hanging 31B beside 26B-A4B across the exact same ten templates lets visitors compare 2026's dense and sparse open-weight philosophies side by side."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "gemma-4-26b-a4b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "同日发布的 Gemma 4 稠密旗舰，与稀疏 26B-A4B 构成开源架构并置标本",
+            "en": "Co-released dense counterpart to sparse Gemma 4 26B-A4B"
+          }
+        },
+        {
+          "targetSlug": "phi-4-14b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "延续单卡/单工作站稠密数理开源路线，将本地可控权重推至 31B 与 256K 长窗新高度",
+            "en": "Extends the single-workstation dense STEM open-weights ethos up to 31B parameters and 256K context"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemma-4-31b--clock-847",
+      "checkpointId": "google/gemma-4-31b-it",
+      "apiAliases": [
+        "gemma-4-31b-it"
+      ]
     }
   ]
 }

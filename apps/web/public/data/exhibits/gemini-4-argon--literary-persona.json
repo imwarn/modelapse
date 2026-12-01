@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-argon--literary-persona",
+  "modelSlug": "gemini-4-argon",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:19:15.516Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "“红，还要体面，大约是极难的”——画图匠与铁鼠",
+    "en": "'Red, Yet Respectable, Must Be Hard Indeed' — Draughtsman & Iron Mouse"
+  },
+  "curatorNote": {
+    "zh": "190 字严守篇幅，通篇零现代流行词：将 UI 设计师化作「画图匠」、产品经理化作背手踱步的「管事的先生」、鼠标唤作「铁鼠」，在赤红—绛紫—鹅黄十二回拉锯后又绕回“头回的红，只须红得再体面些”。结尾收在“藏着先生的功业，和匠人白白耗去的性命的”，冷峻白描深得杂文神髓。",
+    "en": "At 190 characters with zero modern slang, Argon recasts designer, PM, and mouse as 'draughtsman', 'pacing overseer', and 'iron mouse'. After twelve color swings looping back to 'the first red, only more respectable', the closing line quietly weighs the overseer's glory against the craftsman's spent life."
+  },
+  "excerpt": {
+    "zh": "“红，还要体面，大约是极难的……这方寸的红绿里，大抵是藏着先生的功业，和匠人白白耗去的性命的。”",
+    "en": "Zero-slang 190-char satire pitting an overseer's 'respectable red' against a draughtsman's quietly spent midnight hours."
+  },
+  "thinkingExcerpt": null,
+  "payload": "夜深至十一点，画图匠的眼珠已熬出红丝，那管事的先生，却还在背手踱步。\n\n屏上的方寸小钮，原是赤红的；先生说刺眼，便改作绛紫；又嫌晦气，涂成鹅黄。如此拉锯了十二回，先生忽而定住，指头在玻璃上重重一戳：“还是太怯，换作头回的红罢，只须红得再体面些。”\n\n红，还要体面，大约是极难的。画图匠并不作声，只机械地挪动铁鼠。窗外黑沉沉的，这方寸的红绿里，大抵是藏着先生的功业，和匠人白白耗去的性命的。",
+  "proof": {
+    "payloadSha256": "3df6c6f384a81926b6622b135676a4fbc6bc3a987fdf06546d94b69b6eeba611",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 574,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/3d/f6/3df6c6f384a81926b6622b135676a4fbc6bc3a987fdf06546d94b69b6eeba611",
+    "requestedModel": "gemini-4-argon",
+    "returnedModel": "gemini-4-argon",
+    "providerRequestId": null,
+    "providerResponseId": "CJEOa-b8HJGm2OMP9-WXyQE",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 11567,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "35yEZ3gH6pM7hkwsfPMBQSdRTUNYtW/Ue3NGBJqDI89QQvWzljdwEvUWwJ8kro+mFCnCqFzt3QW5ptgWJuqhDg=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-1-flash-lite-preview--pelican-svg",
+  "modelSlug": "gemini-3-1-flash-lite-preview",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:08:53.530Z",
+  "renderMode": "svg",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "灰线框鹈鹕与一颗「抽象橘点脚」",
+    "en": "Wireframe Pelican with an 'Abstract Orange Dot' Foot"
+  },
+  "curatorNote": {
+    "zh": "1.5 KB 极简轻量构图：前后双轮水平、灰线车架连出前三角与车把，灰白鹈鹕粗颈配黄喙与下垂喉囊勉强立住轮廓。最令人会心一笑的是它索性省掉了双腿，只在五通处放了一枚半径 8px 的孤立橘色圆点，还坦诚注释为 `Pelican Feet on Pedals (Abstract)`。",
+    "en": "A bare-bones 1.5 KB sketch: level wheels, a stick-figure gray triangle frame, and a thick-necked gray pelican with yellow beak and pouch. Most endearing of all, it skips legs entirely and drops a lone 8px orange dot at the bottom bracket, candidly commented `Pelican Feet on Pedals (Abstract)`."
+  },
+  "excerpt": {
+    "zh": "极简线框双轮与黄喙喉囊，却干脆省去鸟腿、用五通处一枚孤立橘点充当「抽象鸟脚」。",
+    "en": "Stick-frame bike and yellow pouch beak, cheekily replacing pelican legs with a single 'abstract' orange dot."
+  },
+  "thinkingExcerpt": "Okay, here's my take on those initial thoughts, summarized as a thought process:\n\n**Deconstructing the Pelican on a Bicycle**\n\nAlright, let's break this down. A pelican riding a bicycle... interesting. First things first, I need to define the parameters. SVG is the target format, meaning I'm going to be dealing with a coded vector representation of the image. That implies shapes and paths that can be scaled without degradation. The key here is *code*.\n\nSo, where do I start? I have to visualize this. Okay, the subject itself. We have two distinct components: the bicycle and the pelican. Let's deconstruct those pieces.\n\nFor the bicycle, I need to think about the essential elements: two wheels, naturally. Then, a frame – usually a triangular shape, but could be altered for style. Handlebars are a must, and a seat for the pelican to, well, *sit*.\n\nNow, the pelican. Long neck, that's defining. That distinctive, enormous beak with the throat pouch is crucial; it's what makes a pelican a pelican. An eye, of course. Need to decide how detailed to make it, of course, but it's a feature. The rest of the body will fill in, but those elements are the core. I can use the existing parts as a starting point. Now it's a question of how to represent those shapes in SVG code.",
+  "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Bicycle Wheels -->\n  <circle cx=\"100\" cy=\"300\" r=\"40\" fill=\"none\" stroke=\"#333\" stroke-width=\"6\" />\n  <circle cx=\"300\" cy=\"300\" r=\"40\" fill=\"none\" stroke=\"#333\" stroke-width=\"6\" />\n  \n  <!-- Bicycle Frame -->\n  <line x1=\"100\" y1=\"300\" x2=\"200\" y2=\"300\" stroke=\"#555\" stroke-width=\"6\" />\n  <line x1=\"200\" y1=\"300\" x2=\"300\" y2=\"300\" stroke=\"#555\" stroke-width=\"6\" />\n  <line x1=\"200\" y1=\"300\" x2=\"250\" y2=\"200\" stroke=\"#555\" stroke-width=\"6\" />\n  <line x1=\"250\" y1=\"200\" x2=\"300\" y2=\"300\" stroke=\"#555\" stroke-width=\"6\" />\n  <line x1=\"250\" y1=\"200\" x2=\"270\" y2=\"180\" stroke=\"#555\" stroke-width=\"6\" /> <!-- Handlebars -->\n\n  <!-- Pelican Body -->\n  <ellipse cx=\"220\" cy=\"220\" rx=\"40\" ry=\"30\" fill=\"#ddd\" stroke=\"#333\" stroke-width=\"2\" />\n  \n  <!-- Pelican Neck -->\n  <path d=\"M 230 200 C 230 150, 260 140, 260 100\" fill=\"none\" stroke=\"#ddd\" stroke-width=\"30\" stroke-linecap=\"round\" />\n\n  <!-- Pelican Head and Beak -->\n  <circle cx=\"260\" cy=\"90\" r=\"25\" fill=\"#ddd\" stroke=\"#333\" stroke-width=\"2\" />\n  <path d=\"M 275 100 L 330 120 L 275 130 Z\" fill=\"#ffcc00\" stroke=\"#333\" stroke-width=\"2\" /> <!-- Beak -->\n  <path d=\"M 275 120 C 290 150, 310 140, 310 125\" fill=\"#ffcc00\" stroke=\"#333\" stroke-width=\"2\" /> <!-- Pouch -->\n  \n  <!-- Pelican Eye -->\n  <circle cx=\"270\" cy=\"85\" r=\"3\" fill=\"#333\" />\n\n  <!-- Pelican Feet on Pedals (Abstract) -->\n  <circle cx=\"200\" cy=\"300\" r=\"8\" fill=\"#ff9900\" />\n</svg>",
+  "proof": {
+    "payloadSha256": "f473bae33bb60b070b9db748a49730c3aadda0c801841aefee16b60a7dd2a717",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 1490,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/f4/73/f473bae33bb60b070b9db748a49730c3aadda0c801841aefee16b60a7dd2a717",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "oY4Oa-e0DqSq2OMPncHemQU",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4771,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "KzYtnKoKgtWYaRjEZ1CeskCW62zfxa+V0cxKWlyiF6kWc2nFhN2Waa4h2cN6w9YmR14EqNn6rdLFo0CWLSQZDw=="
+  }
+}

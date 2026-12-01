@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#87CEEB"/>
+      <stop offset="100%" stop-color="#E0F6FF"/>
+    </linearGradient>
+    <linearGradient id="beakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA500"/>
+      <stop offset="100%" stop-color="#FF4500"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D3D3D3"/>
+    </linearGradient>
+    
+    <!-- Bike Wheel Pattern/Filter (Simple Shadow) -->
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feOffset dx="2" dy="5" result="offsetBlur" />
+      <feMerge>
+        <feMergeNode in="offsetBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#skyGrad)"/>
+  
+  <!-- Ground -->
+  <path d="M0,450 Q250,430 500,450 L500,500 L0,500 Z" fill="#2E8B57"/>
+  <path d="M0,450 Q250,470 500,450" fill="none" stroke="#226B42" stroke-width="4"/>
+
+  <!-- Clouds -->
+  <g fill="#FFFFFF" opacity="0.8">
+    <circle cx="100" cy="100" r="30"/>
+    <circle cx="130" cy="90" r="40"/>
+    <circle cx="160" cy="100" r="30"/>
+    <rect x="100" y="100" width="60" height="30" rx="15"/>
+    
+    <circle cx="380" cy="150" r="25"/>
+    <circle cx="410" cy="140" r="35"/>
+    <circle cx="440" cy="150" r="25"/>
+    <rect x="380" y="150" width="60" height="25" rx="12.5"/>
+  </g>
+
+  <!-- BICYCLE -->
+  <g id="bicycle" stroke="#333" stroke-linecap="round" stroke-linejoin="round" filter="url(#dropShadow)">
+    
+    <!-- Wheels -->
+    <circle cx="150" cy="380" r="60" fill="none" stroke="#444" stroke-width="8"/>
+    <circle cx="150" cy="380" r="54" fill="none" stroke="#888" stroke-width="2"/>
+    <circle cx="150" cy="380" r="5" fill="#333" stroke="none"/>
+    
+    <circle cx="350" cy="380" r="60" fill="none" stroke="#444" stroke-width="8"/>
+    <circle cx="350" cy="380" r="54" fill="none" stroke="#888" stroke-width="2"/>
+    <circle cx="350" cy="380" r="5" fill="#333" stroke="none"/>
+    
+    <!-- Spokes Left -->
+    <path d="M150,320 L150,440 M90,380 L210,380 M107,337 L193,423 M107,423 L193,337" stroke="#AAA" stroke-width="2"/>
+    <!-- Spokes Right -->
+    <path d="M350,320 L350,440 M290,380 L410,380 M307,337 L393,423 M307,423 L393,337" stroke="#AAA" stroke-width="2"/>
+
+    <!-- Frame -->
+    <path d="M150,380 L210,250 L330,250 L250,380 Z" fill="none" stroke="#CC2936" stroke-width="12"/>
+    <path d="M210,250 L180,210" fill="none" stroke="#CC2936" stroke-width="10"/>
+    <path d="M350,380 L320,200" fill="none" stroke="#CC2936" stroke-width="10"/>
+    
+    <!-- Chain & Pedals -->
+    <circle cx="250" cy="380" r="18" fill="none" stroke="#666" stroke-width="6"/>
+    <path d="M250,398 L150,398" stroke="#666" stroke-width="4"/>
+    <path d="M250,362 L150,362" stroke="#666" stroke-width="4"/>
+    <path d="M250,380 L250,410" stroke="#333" stroke-width="6"/>
+    <rect x="235" y="410" width="30" height="10" fill="#222" rx="3"/>
+    
+    <!-- Handlebars -->
+    <path d="M320,200 L300,180 Q280,160 300,140" fill="none" stroke="#999" stroke-width="8"/>
+    <path d="M300,180 L350,160" fill="none" stroke="#999" stroke-width="8"/>
+    <rect x="340" y="152" width="20" height="16" fill="#222" rx="5" transform="rotate(-20 350 160)"/>
+    
+    <!-- Seat -->
+    <path d="M160,210 Q180,190 200,210 Z" fill="#222" stroke="none"/>
+  </g>
+
+  <!-- PELICAN -->
+  <g id="pelican" filter="url(#dropShadow)">
+    
+    <!-- Legs -->
+    <path d="M230,280 L230,350 L250,410" fill="none" stroke="#FFA500" stroke-width="10" stroke-linecap="round"/>
+    <path d="M250,410 L270,415" fill="none" stroke="#FFA500" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Body -->
+    <path d="M170,200 C150,150 250,150 270,220 C290,290 200,320 170,280 C150,250 170,220 170,200 Z" fill="url(#bodyGrad)"/>
+    
+    <!-- Wing -->
+    <path d="M180,220 C200,200 240,210 260,250 C240,280 190,260 180,220 Z" fill="#E6E6E6" stroke="#CCC" stroke-width="2"/>
+    <path d="M190,230 Q220,230 240,250" fill="none" stroke="#CCC" stroke-width="3"/>
+    <path d="M195,240 Q220,240 230,260" fill="none" stroke="#CCC" stroke-width="3"/>
+
+    <!-- Neck -->
+    <path d="M240,180 Q250,100 290,90 L310,130 Q270,140 260,210 Z" fill="url(#bodyGrad)"/>
+
+    <!-- Head -->
+    <circle cx="300" cy="95" r="25" fill="url(#bodyGrad)"/>
+    <!-- Eye -->
+    <circle cx="310" cy="85" r="6" fill="#FFF"/>
+    <circle cx="312" cy="85" r="3" fill="#000"/>
+    
+    <!-- Beak/Pouch -->
+    <path d="M320,80 Q380,80 430,110 Q400,120 320,100 Z" fill="#F4D03F"/>
+    <path d="M315,100 Q380,180 430,110 Q370,120 315,100 Z" fill="url(#beakGrad)"/>
+    <!-- Beak Line -->
+    <path d="M320,100 Q380,100 430,110" fill="none" stroke="#D35400" stroke-width="2"/>
+
+    <!-- Arm/Wing holding handlebars -->
+    <path d="M250,200 Q280,170 330,165" fill="none" stroke="#D3D3D3" stroke-width="15" stroke-linecap="round"/>
+    <path d="M330,165 Q340,165 345,155" fill="none" stroke="#FFA500" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Hat (Fun detail) -->
+    <path d="M280,75 L320,75 L310,50 L290,50 Z" fill="#2980B9"/>
+    <rect x="270" y="75" width="60" height="5" fill="#C0392B" rx="2"/>
+    <circle cx="300" cy="45" r="8" fill="#F1C40F"/>
+    
+  </g>
+
+  <!-- Speed Lines / Motion -->
+  <path d="M50,300 L100,300 M30,340 L80,340 M70,380 L110,380" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+</svg>

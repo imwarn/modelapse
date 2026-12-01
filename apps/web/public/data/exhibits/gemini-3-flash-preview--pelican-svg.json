@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-flash-preview--pelican-svg",
+  "modelSlug": "gemini-3-flash-preview",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:06:31.415Z",
+  "renderMode": "svg",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "蓝底简笔画鹈鹕与梯形红车架",
+    "en": "Minimalist Sky-Blue Pelican on a Trapezoid Red Frame"
+  },
+  "curatorNote": {
+    "zh": "200×200 画幅走轻快简笔画路线：前后轮水平对齐，鹈鹕白颈圆头配橘色大喉囊辨识度十足，一只橘爪稳稳踩在踏板横杠上。不过红车架被画成了敞口梯形而非闭合三角，座管在踏板上方悬空截断，车把也孤零零探在鸟身前方，留下典型极速模型的盲画折中痕迹。",
+    "en": "A breezy 200x200 minimalist sketch: both wheels sit level, the curved white neck and orange pouch read cleanly as a pelican, and one orange foot lands squarely on the pedal bar. Yet the red frame forms an open trapezoid instead of a closed diamond, the seat tube stops short in mid-air, and the handlebars float ahead of the bird untouched."
+  },
+  "excerpt": {
+    "zh": "画风干净讨喜、橘爪落准踏板，但车架简化成敞口梯形且座管悬空。",
+    "en": "Clean silhouette with foot on pedal, paired with a simplified open-trapezoid frame and floating seat post."
+  },
+  "thinkingExcerpt": "**My SVG Pelican on a Bicycle**\n\nOkay, so I'm envisioning this minimalist SVG. The concept is a pelican riding a bicycle. The key here is clean and easily recognizable.\n\nFirst, I need to break down the elements. The pelican itself: large beak with its distinctive pouch, a roundish body, wings maybe folded forward like it’s holding handlebars, and those webbed feet on the pedals. Then the bicycle: just the essentials – two wheels, a frame, handlebars, and pedals. The interaction? The pelican is *sitting* on the seat, wings forward, feet on the pedals.\n\nWhite or transparent background is clean. Color palette... I'm thinking the pelican is a white or light grey body, with an orange or yellow beak. The bicycle needs a contrasting color – blue or red, maybe. Wheels are black or a dark grey.\n\nI'll start with the canvas setup: `<svg viewBox=\"0 0 200 200\">`.\n\nNow, the bicycle’s construction. Rear wheel at roughly (60, 150), front at (140, 150). Just lines for the frame, connecting the wheels to a central point and the seat post. A simple line for the handlebars jutting up from the front wheel.\n\nFor the pelican, the body’s an oval sitting on the frame. A curved line or path for the neck, and then a circle for the head. The beak is a large elongated triangle or shape attached to the head. Arced lines for the wings. Small lines for the feet near the center/pedals.\n\nTime to refine, starting with the pelican. The body will be a nice little `<ellipse cx=\"85\" cy=\"110\" rx=\"25\" ry=\"15\" ... />`. The head is a `<circle cx=\"115\" cy=\"80\" r=\"12\" ... />`. The beak... I think a nice scooped shape; I'll try a `<path d=\"M 125 75 Q 160 85 125 95 Z\" ... />`.\n\nFinally, the bicycle again. Wheels: `<circle cx=\"60\" cy=\"160\" r=\"25\" ... />` and `<circle cx=\"140\" cy=\"160\" r=\"25\" ... />`. Then simple lines for the frame. I can add some shadows or gradients later, but this should be a good starting point for a nice, clean SVG.",
+  "payload": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Background (Optional) -->\n  <rect width=\"200\" height=\"200\" fill=\"#f0f8ff\" rx=\"10\" />\n\n  <!-- Bicycle Wheels -->\n  <circle cx=\"60\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"3\" fill=\"#333\"/>\n  <circle cx=\"140\" cy=\"150\" r=\"25\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\"/>\n  <circle cx=\"140\" cy=\"150\" r=\"3\" fill=\"#333\"/>\n\n  <!-- Bicycle Frame -->\n  <path d=\"M 60 150 L 90 110 L 135 110 L 140 150\" fill=\"none\" stroke=\"#d32f2f\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n  <path d=\"M 90 110 L 85 130\" fill=\"none\" stroke=\"#d32f2f\" stroke-width=\"4\"/>\n  <path d=\"M 135 110 L 130 90 L 145 85\" fill=\"none\" stroke=\"#333\" stroke-width=\"3\" stroke-linecap=\"round\"/> <!-- Handlebars -->\n  \n  <!-- Pelican Body -->\n  <ellipse cx=\"85\" cy=\"100\" rx=\"25\" ry=\"18\" fill=\"white\" stroke=\"#ccc\" stroke-width=\"1\"/>\n  \n  <!-- Pelican Wing -->\n  <path d=\"M 70 100 Q 85 80 105 105\" fill=\"none\" stroke=\"#ccc\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n\n  <!-- Pelican Neck and Head -->\n  <path d=\"M 105 95 Q 120 95 120 75\" fill=\"none\" stroke=\"white\" stroke-width=\"12\" stroke-linecap=\"round\"/>\n  <circle cx=\"120\" cy=\"75\" r=\"12\" fill=\"white\" />\n  \n  <!-- The Beak (The iconic part) -->\n  <path d=\"M 125 70 Q 170 75 130 95 L 120 85 Z\" fill=\"#ffb74d\" stroke=\"#f57c00\" stroke-width=\"1\"/>\n  \n  <!-- Eye -->\n  <circle cx=\"125\" cy=\"72\" r=\"1.5\" fill=\"black\"/>\n\n  <!-- Pelican Legs/Feet -->\n  <line x1=\"85\" y1=\"115\" x2=\"95\" y2=\"140\" stroke=\"#f57c00\" stroke-width=\"2\" />\n  <path d=\"M 90 140 L 105 140\" stroke=\"#f57c00\" stroke-width=\"3\" stroke-linecap=\"round\"/> <!-- Foot on pedal -->\n  \n  <!-- Pedal -->\n  <line x1=\"85\" y1=\"140\" x2=\"105\" y2=\"140\" stroke=\"#333\" stroke-width=\"2\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "a69911538c6806a7319bb980cfc768351b2798862ab63c03ebdf1722c70c89f5",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 1762,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/a6/99/a69911538c6806a7319bb980cfc768351b2798862ab63c03ebdf1722c70c89f5",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "Do4Oa-WmOfGV0PEPkcWjmQo",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 9411,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "TrCibDQZFjQ8uxBw7RunHFy0WIH8GewjQlEgk6oInaSSaTiqycujPil0foOwEXq4EjytR7HBjHJYQAxUD3UbCw=="
+  }
+}

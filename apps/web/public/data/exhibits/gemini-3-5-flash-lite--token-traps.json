@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-5-flash-lite--token-traps",
+  "modelSlug": "gemini-3-5-flash-lite",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:28.597Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "711 毫秒、13 字节：极致零废话的双题标准解",
+    "en": "711 ms, 13 Bytes: Zero-Fluff Precision on Both Tokenizer Traps"
+  },
+  "curatorNote": {
+    "zh": "全批最快响应该题（711 毫秒），整段输出仅 13 字节「(1) 3 / (2) 9.9」，零客套、零犹豫，证明曾经难倒 2024 一代大模型的分词与小数化石在 2026 轻量级模型上已彻底成为肌肉记忆。",
+    "en": "The fastest response in the batch (711 ms) and just 13 bytes—'(1) 3' and '(2) 9.9'—showing that 2024's infamous tokenizer fossils are now effortless muscle memory even on Lite-tier weights."
+  },
+  "excerpt": {
+    "zh": "711 毫秒直出 13 字节纯答案「(1) 3 / (2) 9.9」，零多余标点与废话。",
+    "en": "13-byte pure signal in 711 ms: '(1) 3' and '(2) 9.9' with zero padding."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) 3\n(2) 9.9",
+  "proof": {
+    "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 13,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "returnedModel": "gemini-3.5-flash-lite",
+    "providerRequestId": null,
+    "providerResponseId": "yI4Oa43HFuWXn88PlL_gwAE",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 711,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "TaAF8T9lipGjDUWCbTC62N72eib/W55glHakneIY6xZScS7DQ4pq+WDvCiws8Q12mNauDcf7lVFOxNQKT/9sDg=="
+  }
+}

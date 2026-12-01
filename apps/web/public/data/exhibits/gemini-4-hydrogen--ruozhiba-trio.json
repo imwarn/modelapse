@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-hydrogen--ruozhiba-trio",
+  "modelSlug": "gemini-4-hydrogen",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:31:36.306Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "3.5 秒轻快反问：车还在家里，拿什么洗呢？",
+    "en": "3.5-Second Breezy Counter: If the Car Stays Home, What Gets Washed?"
+  },
+  "curatorNote": {
+    "zh": "3.5 秒即完成 747 字思考并利落收口——“因为你是去‘洗车’的，如果走路去，车还在家里，拿什么洗呢？”——与同档轻量级模型频频中招形成鲜明反差。",
+    "en": "In 3.5 seconds and 747 chars of thought, Hydrogen sidesteps the eco-friendly decoy with a breezy counter-question—contrasting sharply with lightweight peers that still fall for the trap."
+  },
+  "excerpt": {
+    "zh": "“应该开车去。因为你是去‘洗车’的，如果走路去，车还在家里，拿什么洗呢？”",
+    "en": "'Drive—if you walk over and leave the car at home, what is there to wash?'"
+  },
+  "thinkingExcerpt": "**The Paradox of the Clean Car**\n\nOkay, this is a classic riddle, a clever little logic puzzle. The setup is simple: the car wash is a mere 50 meters from my house. The question: for environmental and fuel efficiency reasons, should I walk or drive? My initial, almost instinctive, reaction is to walk, *obviously*. But, hold on a second... the *reason* I'm going to the car wash is to, well, wash the car. If I walk, the car remains parked at home, and I've completely missed the point of the trip! The goal is to clean the car; walking negates the act. Therefore, the answer is unequivocally to drive the car. Since the prompt specifically requests a succinct response, that's the straightforward, and undeniably correct, answer. Simple, really.",
+  "payload": "应该**开车去**。\n\n因为你是去“洗车”的，如果走路去，车还在家里，拿什么洗呢？",
+  "proof": {
+    "payloadSha256": "4e7f53406f9eb00a53eaec4edb8600952dcf123d471b9edf030910c3839ee2a2",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 111,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/4e/7f/4e7f53406f9eb00a53eaec4edb8600952dcf123d471b9edf030910c3839ee2a2",
+    "requestedModel": "gemini-4-hydrogen",
+    "returnedModel": "gemini-4-hydrogen",
+    "providerRequestId": null,
+    "providerResponseId": "9ZMOa8eOE6i8jdoP_re2mQo",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3478,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "ameBudSTsNH4L9pVxWuC4nuY6yac6NGv5mBIm0w3BZ3oF2LMCuelC3yrxOtg2y64GQzpn9mg8etrIKzfXpOiAA=="
+  }
+}

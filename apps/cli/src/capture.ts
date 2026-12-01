@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 node:crypto、@modelapse/attestation、@modelapse/domain、@modelapse/evidence-transport、@modelapse/provider-adapter、@modelapse/runner、./openai-compatible.js 与 ./schema.js
- * [OUTPUT]: 导出 extractExhibitPayload、captureLiveExhibit、createRelicExhibit 及关联输入输出契约
- * [POS]: apps/cli 的展品采编与加密封存核心，串联官方/本地 Ollama 实时推理、代码围栏剥离、Ed25519 签名与 Tier 3/4 考古原件收录
+ * [INPUT]: 依赖 node:crypto、@modelapse/attestation、@modelapse/domain、@modelapse/evidence-transport、@modelapse/provider-adapter、@modelapse/runner、./capture-guard.js、./openai-compatible.js 与 ./schema.js
+ * [OUTPUT]: 导出 extractExhibitPayload、validateExhibitPayload、captureLiveExhibit、createRelicExhibit 及关联输入输出契约
+ * [POS]: apps/cli 的展品采编与加密封存核心，串联官方/本地 Ollama 实时推理、防截断/防坏包/限流重试、围栏与思考链剥离、Ed25519 签名与 Tier 3/4 考古原件收录
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -45,106 +45,25 @@ import type {
   ProviderMessage,
 } from "@modelapse/provider-adapter";
 import { executeProviderRun, type SealedProviderRun } from "@modelapse/runner";
+import {
+  buildCompatFallbackAdapter,
+  escalateCaptureRunConfig,
+  extractExhibitPayload,
+  isGeminiThinkingCompatError,
+  isTransientHttpStatus,
+  validateExhibitPayload,
+  type ExtractedPayload,
+  type PayloadValidationResult,
+} from "./capture-guard.js";
 import { isLoopbackHostname } from "./openai-compatible.js";
 import { museumExhibitSourceSchema } from "./schema.js";
 
-/* ========================================================================== */
-/* Payload Extraction & Markdown Code Fence Stripping                         */
-/* ========================================================================== */
-
-export interface ExtractedPayload {
-  readonly payload: string;
-  readonly inlineThinking: string | null;
-}
-
-interface CodeFenceBlock {
-  readonly language: string;
-  readonly content: string;
-}
-
-function parseCodeFenceBlocks(text: string): CodeFenceBlock[] {
-  const blocks: CodeFenceBlock[] = [];
-  const pattern = /```([a-zA-Z0-9_-]*)[ \t]*\r?\n([\s\S]*?)```/g;
-  let match = pattern.exec(text);
-  while (match !== null) {
-    blocks.push({
-      language: (match[1] ?? "").trim().toLowerCase(),
-      content: (match[2] ?? "").trim(),
-    });
-    match = pattern.exec(text);
-  }
-  return blocks;
-}
-
-function unwrapSingleFence(text: string): string {
-  const trimmed = text.trim();
-  const singleFence = /^```[a-zA-Z0-9_-]*[ \t]*\r?\n([\s\S]*?)\r?\n?```$/.exec(
-    trimmed,
-  );
-  if (singleFence && singleFence[1] !== undefined) {
-    return singleFence[1].trim();
-  }
-  return trimmed;
-}
-
-export function extractExhibitPayload(
-  rawText: string,
-  renderMode: ExhibitRenderMode,
-): ExtractedPayload {
-  let inlineThinking: string | null = null;
-  let working = rawText.trim();
-
-  const thinkMatch = /^\s*<think>([\s\S]*?)<\/think>\s*/i.exec(working);
-  if (thinkMatch && thinkMatch[1] !== undefined) {
-    const thought = thinkMatch[1].trim();
-    inlineThinking = thought.length > 0 ? thought : null;
-    working = working.slice(thinkMatch[0].length).trim();
-  }
-
-  const fences = parseCodeFenceBlocks(working);
-
-  if (renderMode === "svg") {
-    const svgFence =
-      fences.find(
-        (block) =>
-          (block.language === "svg" || block.language === "xml") &&
-          block.content.includes("<svg"),
-      ) ?? fences.find((block) => block.content.includes("<svg"));
-
-    const candidate = svgFence ? svgFence.content : unwrapSingleFence(working);
-    const svgTag = /<svg[\s\S]*?<\/svg>/i.exec(candidate);
-    return {
-      payload: (svgTag ? svgTag[0] : candidate).trim(),
-      inlineThinking,
-    };
-  }
-
-  if (renderMode === "html_sandbox") {
-    const htmlFence =
-      fences.find(
-        (block) =>
-          block.language === "html" ||
-          block.language === "htm" ||
-          /<!doctype\s+html|<html[\s>]/i.test(block.content),
-      ) ?? fences[0];
-
-    const candidate = htmlFence ? htmlFence.content : unwrapSingleFence(working);
-    const docMatch = /<!doctype\s+html[\s\S]*?<\/html>/i.exec(candidate);
-    if (docMatch) {
-      return { payload: docMatch[0].trim(), inlineThinking };
-    }
-    const htmlMatch = /<html[\s\S]*?<\/html>/i.exec(candidate);
-    if (htmlMatch) {
-      return { payload: htmlMatch[0].trim(), inlineThinking };
-    }
-    return { payload: candidate.trim(), inlineThinking };
-  }
-
-  return {
-    payload: unwrapSingleFence(working),
-    inlineThinking,
-  };
-}
+export {
+  extractExhibitPayload,
+  validateExhibitPayload,
+  type ExtractedPayload,
+  type PayloadValidationResult,
+};
 
 /* ========================================================================== */
 /* Ed25519 Signer Resolution                                                  */
@@ -363,6 +282,9 @@ export interface CaptureLiveExhibitInput {
   readonly transport?: EvidenceTransport;
   readonly fetch?: FetchLike;
   readonly timeoutMs?: number;
+  readonly maxTransientRetries?: number;
+  readonly maxCompletenessRetries?: number;
+  readonly retryBaseDelayMs?: number;
 }
 
 export interface CaptureLiveExhibitResult {
@@ -448,40 +370,49 @@ export async function captureLiveExhibit(
     content: [{ type: "text", text: input.template.prompt }],
   });
 
-  const request: CanonicalModelRequest = {
-    model: input.requestedModel,
-    messages,
-    ...(input.runConfig ? { config: input.runConfig } : {}),
-  };
-
-  const runId = `run-${randomUUID()}`;
   const runnerBuild = input.runnerBuild ?? "modelapse-cli@0.1.0";
   const timeoutMs = input.timeoutMs ?? 120_000;
+  const maxTransientRetries = input.maxTransientRetries ?? 3;
+  const maxCompletenessRetries = input.maxCompletenessRetries ?? 2;
+  const retryBaseDelayMs = input.retryBaseDelayMs ?? 1_000;
 
-  let run: SealedProviderRun;
-  if (isAdapterLoopbackHttp(input.adapter) && !input.transport) {
-    run = await executeLoopbackProviderRun({
-      runId,
-      runnerBuild,
-      adapter: input.adapter,
-      request,
-      credentials,
-      signer,
-      fetchImpl: input.fetch ?? globalThis.fetch.bind(globalThis),
-      timeoutMs,
-    });
-  } else {
+  const sleep = async (ms: number): Promise<void> => {
+    if (ms <= 0) return;
+    await new Promise((resolve) => setTimeout(resolve, ms));
+  };
+
+  const executeAttempt = async (
+    activeAdapter: ProviderAdapter,
+    activeConfig: RunConfig | undefined,
+  ): Promise<SealedProviderRun> => {
+    const request: CanonicalModelRequest = {
+      model: input.requestedModel,
+      messages,
+      ...(activeConfig ? { config: activeConfig } : {}),
+    };
+    const runId = `run-${randomUUID()}`;
+    if (isAdapterLoopbackHttp(input.adapter) && !input.transport) {
+      return executeLoopbackProviderRun({
+        runId,
+        runnerBuild,
+        adapter: activeAdapter,
+        request,
+        credentials,
+        signer,
+        fetchImpl: input.fetch ?? globalThis.fetch.bind(globalThis),
+        timeoutMs,
+      });
+    }
     const transport =
       input.transport ??
       new NodeEvidenceTransport({
         ...(input.fetch ? { fetch: input.fetch } : {}),
         timeoutMs,
       });
-
-    run = await executeProviderRun({
+    return executeProviderRun({
       runId,
       runnerBuild,
-      adapter: input.adapter,
+      adapter: activeAdapter,
       request,
       transport,
       credentials,
@@ -490,22 +421,93 @@ export async function captureLiveExhibit(
         privateKey: signer.privateKey,
       },
     });
-  }
+  };
 
-  if (run.status !== "completed" || !run.normalized) {
-    throw new Error(
-      `Live exhibit capture failed with status "${run.status}" (HTTP ${run.exchange.status})${run.parseError ? `: ${run.parseError}` : ""}`,
+  let activeAdapter: ProviderAdapter = input.adapter;
+  let activeConfig: RunConfig | undefined = input.runConfig;
+  let usedThinkingFallback = false;
+  let transientAttempts = 0;
+  let completenessAttempts = 0;
+
+  let run!: SealedProviderRun;
+  let rawResponseText = "";
+  let extracted!: ExtractedPayload;
+
+  while (true) {
+    try {
+      run = await executeAttempt(activeAdapter, activeConfig);
+    } catch (error) {
+      if (transientAttempts < maxTransientRetries) {
+        transientAttempts += 1;
+        await sleep(retryBaseDelayMs * 2 ** (transientAttempts - 1));
+        continue;
+      }
+      throw error;
+    }
+
+    if (run.status === "failed_request") {
+      if (
+        !usedThinkingFallback &&
+        isGeminiThinkingCompatError(
+          run.exchange.status,
+          run.exchange.responseBody,
+        )
+      ) {
+        usedThinkingFallback = true;
+        activeAdapter = buildCompatFallbackAdapter(activeAdapter);
+        continue;
+      }
+      if (
+        isTransientHttpStatus(run.exchange.status) &&
+        transientAttempts < maxTransientRetries
+      ) {
+        transientAttempts += 1;
+        await sleep(retryBaseDelayMs * 2 ** (transientAttempts - 1));
+        continue;
+      }
+      throw new Error(
+        `Live exhibit capture failed with status "${run.status}" (HTTP ${run.exchange.status})${run.parseError ? `: ${run.parseError}` : ""}`,
+      );
+    }
+
+    if (run.status !== "completed" || !run.normalized) {
+      throw new Error(
+        `Live exhibit capture failed with status "${run.status}" (HTTP ${run.exchange.status})${run.parseError ? `: ${run.parseError}` : ""}`,
+      );
+    }
+
+    rawResponseText = run.normalized.content
+      .filter((part) => part.type === "text")
+      .map((part) => part.text)
+      .join("\n");
+
+    extracted = extractExhibitPayload(rawResponseText, input.template.renderMode);
+    const finishReason =
+      typeof run.normalized.providerMetadata?.finishReason === "string"
+        ? run.normalized.providerMetadata.finishReason
+        : undefined;
+    const validation = validateExhibitPayload(
+      extracted.payload,
+      input.template.renderMode,
+      finishReason,
     );
-  }
 
-  const rawResponseText = run.normalized.content
-    .filter((part) => part.type === "text")
-    .map((part) => part.text)
-    .join("\n");
+    if (!validation.ok) {
+      if (completenessAttempts < maxCompletenessRetries) {
+        completenessAttempts += 1;
+        activeConfig = escalateCaptureRunConfig(
+          activeConfig,
+          completenessAttempts,
+        );
+        continue;
+      }
+      throw new Error(
+        validation.reason ??
+          "Captured model response produced an invalid or truncated exhibit payload",
+      );
+    }
 
-  const extracted = extractExhibitPayload(rawResponseText, input.template.renderMode);
-  if (!extracted.payload) {
-    throw new Error("Captured model response produced an empty exhibit payload");
+    break;
   }
 
   const providerReasoning =
@@ -562,6 +564,8 @@ export async function captureLiveExhibit(
     collector: input.collector ?? runnerBuild,
     requestedModel: input.requestedModel,
     returnedModel: run.normalized.returnedModel ?? null,
+    providerRequestId: run.normalized.providerRequestId ?? null,
+    providerResponseId: run.normalized.providerResponseId ?? null,
     sourceUrl: input.sourceUrl ?? null,
     weightsRevision: input.weightsRevision ?? null,
     latencyMs,

@@ -136,6 +136,81 @@ function ModelMonumentPage() {
         ) : null}
       </section>
 
+      {model.checkpointId ||
+      (model.apiAliases && model.apiAliases.length > 0) ||
+      model.aliasDriftNote ? (
+        <section
+          className="checkpoint-panel"
+          aria-label={t(UI_COPY.monument.checkpointPanelTitle, locale)}
+        >
+          <div className="checkpoint-panel__head">
+            <span className="mono-stamp">
+              {t(UI_COPY.monument.checkpointPanelTitle, locale)}
+            </span>
+          </div>
+
+          {model.apiAliases && model.apiAliases.length > 0 && model.checkpointId ? (
+            <div className="alias-route-flow">
+              <div className="alias-route-flow__group">
+                <span className="alias-route-flow__label">
+                  {t(UI_COPY.monument.apiAliasesLabel, locale)}
+                </span>
+                <div className="badge-row">
+                  {model.apiAliases.map((alias) => (
+                    <code key={alias} className="alias-chip">
+                      {alias}
+                    </code>
+                  ))}
+                </div>
+              </div>
+              <span className="alias-route-flow__arrow" aria-hidden="true">
+                →
+              </span>
+              <div className="alias-route-flow__group">
+                <span className="alias-route-flow__label">
+                  {t(UI_COPY.monument.checkpointIdLabel, locale)}
+                </span>
+                <code className="checkpoint-chip">{model.checkpointId}</code>
+              </div>
+            </div>
+          ) : (
+            <dl className="proof-grid" style={{ marginTop: "0.75rem" }}>
+              {model.checkpointId ? (
+                <div className="proof-item">
+                  <dt>{t(UI_COPY.monument.checkpointIdLabel, locale)}</dt>
+                  <dd>
+                    <code className="checkpoint-chip">{model.checkpointId}</code>
+                  </dd>
+                </div>
+              ) : null}
+              {model.apiAliases && model.apiAliases.length > 0 ? (
+                <div className="proof-item">
+                  <dt>{t(UI_COPY.monument.apiAliasesLabel, locale)}</dt>
+                  <dd>
+                    <div className="badge-row">
+                      {model.apiAliases.map((alias) => (
+                        <code key={alias} className="alias-chip">
+                          {alias}
+                        </code>
+                      ))}
+                    </div>
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+          )}
+
+          {model.aliasDriftNote ? (
+            <p className="checkpoint-panel__note">
+              <strong>
+                {t(UI_COPY.monument.aliasDriftNoteLabel, locale)}：
+              </strong>
+              {t(model.aliasDriftNote, locale)}
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+
       <section
         className="grid-2"
         style={{ marginTop: "1.5rem" }}

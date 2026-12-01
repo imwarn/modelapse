@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-1-flash-lite-preview--clock-847",
+  "modelSlug": "gemini-3-1-flash-lite-preview",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:16.046Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "仅留四向刻度的 1.1 KB 极速准点挂钟",
+    "en": "1.1 KB Four-Cardinal Minimalist Clock on Exact Time"
+  },
+  "curatorNote": {
+    "zh": "全批体积最轻（1,111 字节）的挂钟：表盘极度克制，只画了 12/3/6/9 四道正交刻度线。但轻量化丝毫没丢几何精度，注释中清楚算出 `240 + 23.5 = 263.5°` 与 `47 × 6 = 282°`，双针角度准确无误。",
+    "en": "The lightest clock in the batch at just 1,111 bytes, pared down to four cardinal ticks (12, 3, 6, 9). Despite the minimalism, its geometry stays razor-sharp—explicitly deriving 263.5° for the hour hand and 282° for the minute hand."
+  },
+  "excerpt": {
+    "zh": "全批最轻 1.1 KB 四向极简钟盘，注释与旋转角精准锁定 263.5° 与 282°。",
+    "en": "Ultra-lean 1.1 KB four-tick face that still nails exact 263.5° hour and 282° minute angles."
+  },
+  "thinkingExcerpt": "Okay, here's my take on this – I'm thinking through this SVG analog clock request.\n\n**My Approach to Crafting the SVG Clock**\n\nAlright, let's break this down. First, I need to understand exactly what's being asked for. My goal is a standalone SVG analog wall clock, which is pretty straightforward. The critical requirements here are:\n\n1.  **Specificity:** I need to nail down the precise time display. It has to be 8:47. No room for error.\n2.  **Aesthetics:** The prompt asks for a \"clean\" style, which means I'll have to keep it simple, visually uncluttered and effective.\n3.  **Output:** It has to be rendered as an SVG, so everything needs to be perfectly vectorized.\n\nNow, let's get into the geometry. The clock face itself will definitely be circular. I'm visualizing a circle, centered at (100, 100), with a radius of 90 – that should give me a good, manageable size for the clock face in my SVG.\n\nNext, the most vital piece is calculating the hand positions. The hands will need to accurately display 8:47. That's the core of the challenge, so I have to be precise with those calculations. I'll get to the math shortly, making sure that I've accounted for minutes, degrees, and so on.",
+  "payload": "<svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Clock Face -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"#f8f9fa\" stroke=\"#333\" stroke-width=\"2\"/>\n  \n  <!-- Hour Markers -->\n  <g stroke=\"#333\" stroke-width=\"2\" stroke-linecap=\"round\">\n    <line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"20\"/> <!-- 12 -->\n    <line x1=\"190\" y1=\"100\" x2=\"180\" y2=\"100\"/> <!-- 3 -->\n    <line x1=\"100\" y1=\"190\" x2=\"100\" y2=\"180\"/> <!-- 6 -->\n    <line x1=\"10\" y1=\"100\" x2=\"20\" y2=\"100\"/> <!-- 9 -->\n  </g>\n\n  <!-- Hour Hand (8:47 position) -->\n  <!-- 8 hours = 240 degrees. 47 minutes moves it slightly further: 47/60 * 30 degrees = 23.5 degrees. Total = 263.5 deg -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"55\" \n        stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\" \n        transform=\"rotate(263.5 100 100)\"/>\n\n  <!-- Minute Hand (47 minutes = 282 degrees) -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"25\" \n        stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\" \n        transform=\"rotate(282 100 100)\"/>\n\n  <!-- Center Pin -->\n  <circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"#333\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "fb6243bfcd9c9b7aaba3710d08be80037a7622920a82fbda916ffdfce66e9f47",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 1111,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/fb/62/fb6243bfcd9c9b7aaba3710d08be80037a7622920a82fbda916ffdfce66e9f47",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "po4Oa_vFF-bW0PEPrv-_-AU",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 22224,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "32DmgdO22U/8+SNP79ivhB0QDcrm02P1AsDPlHFn/j49VpLT88NZ9R2GCmLWA09OYckp0rZTJ6ErY1pSXMFiCQ=="
+  }
+}

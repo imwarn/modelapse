@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <!-- Drop shadow for the clock body -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.15"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.1"/>
+    </filter>
+
+    <!-- Drop shadow for hands -->
+    <filter id="hand-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.2"/>
+    </filter>
+
+    <!-- Gradient for the bezel -->
+    <linearGradient id="bezel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e1e4e8"/>
+    </linearGradient>
+
+    <!-- Gradient for the clock face -->
+    <radialGradient id="face-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="90%" stop-color="#fcfcfd"/>
+      <stop offset="100%" stop-color="#f0f2f5"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Clock Outer Shadow & Bezel -->
+  <circle cx="250" cy="250" r="215" fill="url(#bezel-grad)" filter="url(#shadow)"/>
+  <circle cx="250" cy="250" r="203" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+
+  <!-- Clock Face Background -->
+  <circle cx="250" cy="250" r="200" fill="url(#face-grad)"/>
+
+  <!-- Minute/Second Ticks (Generated around the dial) -->
+  <g id="minute-ticks" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round">
+    <!-- We use multiple rotated lines for precision and cleanliness -->
+    <g transform="rotate(0 250 250)"><line x1="250" y1="58" x2="250" y2="66"/></g>
+    <g transform="rotate(6 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(12 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(18 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(24 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    
+    <g transform="rotate(36 250 250)"><line x1="250" y1="58" x2="250" y2="66"/></g>
+    <g transform="rotate(42 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(48 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(54 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(60 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    
+    <g transform="rotate(72 250 250)"><line x1="250" y1="58" x2="250" y2="66"/></g>
+    <g transform="rotate(78 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(84 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(90 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(96 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    
+    <g transform="rotate(108 250 250)"><line x1="250" y1="58" x2="250" y2="66"/></g>
+    <g transform="rotate(114 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(120 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(126 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(132 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    
+    <g transform="rotate(144 250 250)"><line x1="250" y1="58" x2="250" y2="66"/></g>
+    <g transform="rotate(150 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(156 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(162 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(168 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    
+    <g transform="rotate(180 250 250)"><line x1="250" y1="58" x2="250" y2="66"/></g>
+    <g transform="rotate(186 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(192 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(198 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(204 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    
+    <g transform="rotate(216 250 250)"><line x1="250" y1="58" x2="250" y2="66"/></g>
+    <g transform="rotate(222 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(228 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(234 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(240 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    
+    <g transform="rotate(252 250 250)"><line x1="250" y1="58" x2="250" y2="66"/></g>
+    <g transform="rotate(258 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(264 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(270 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(276 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    
+    <g transform="rotate(288 250 250)"><line x1="250" y1="58" x2="250" y2="66"/></g>
+    <g transform="rotate(294 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(300 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(306 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(312 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    
+    <g transform="rotate(324 250 250)"><line x1="250" y1="58" x2="250" y2="66"/></g>
+    <g transform="rotate(330 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(336 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(342 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+    <g transform="rotate(348 250 250)"><line x1="250" y1="58" x2="250" y2="63"/></g>
+  </g>
+
+  <!-- Numerals -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+     font-size="28" 
+     font-weight="600" 
+     fill="#1e293b" 
+     text-anchor="middle" 
+     dominant-baseline="central">
+    <text x="250" y="88">12</text>
+    <text x="350" y="115">1</text>
+    <text x="415" y="180">2</text>
+    <text x="442" y="250">3</text>
+    <text x="415" y="320">4</text>
+    <text x="350" y="385">5</text>
+    <text x="250" y="412">6</text>
+    <text x="150" y="385">7</text>
+    <text x="85" y="320">8</text>
+    <text x="58" y="250">9</text>
+    <text x="85" y="180">10</text>
+    <text x="150" y="115">11</text>
+  </g>
+
+  <!-- Clock Hands Group with Shadow -->
+  <g filter="url(#hand-shadow)">
+    
+    <!-- Hour Hand: 8:47 -> (8 * 30) + (47/60 * 30) = 240 + 23.5 = 263.5° -->
+    <g transform="rotate(263.5 250 250)">
+      <path d="M 245 250 L 247 135 L 253 135 L 255 250 Z" fill="#1e293b"/>
+      <path d="M 250 115 L 246 135 L 254 135 Z" fill="#1e293b"/>
+    </g>
+
+    <!-- Minute Hand: 47 mins -> 47 * 6 = 282° -->
+    <g transform="rotate(282 250 250)">
+      <path d="M 246 250 L 248 85 L 252 85 L 254 250 Z" fill="#1e293b"/>
+      <path d="M 250 65 L 245 85 L 255 85 Z" fill="#1e293b"/>
+    </g>
+
+    <!-- Second Hand (Pointing at 15 seconds / 90° for aesthetic balance) -->
+    <g transform="rotate(90 250 250)">
+      <line x1="250" y1="280" x2="250" y2="70" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="250" cy="95" r="4" fill="#ef4444"/>
+      <!-- Counterweight -->
+      <line x1="250" y1="250" x2="250" y2="220" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Center Pivot Cap -->
+    <circle cx="250" cy="250" r="7" fill="#1e293b"/>
+    <circle cx="250" cy="250" r="3" fill="#ffffff"/>
+  </g>
+</svg>

@@ -40,7 +40,7 @@
 - `src/components/EvolutionStage.tsx`: “一题观四年”交互式演化时间轴主舞台（首屏直用 loader 初始展品，切题按需拉取静态分片）
 - `src/components/ExhibitStageView.tsx`: 通用展品画框，支持内联 SVG、零外联隔离 `iframe` 沙盒、文学/对话与代码 Diff 渲染
 - `src/components/ExhibitCard.tsx`: 网格展品标本陈列卡（仅消费父级传入的轻量模型/母版 DTO）
-- `src/components/ProofDrawer.tsx`: 原生 `<details>` 存证验真抽屉（SHA-256、采集路径、Ed25519、Prompt、原始源码与 `<think>` 推理流）
+- `src/components/ProofDrawer.tsx`: 原生 `<details>` 存证验真抽屉（SHA-256、请求别名 vs 返回快照对比、厂商追踪/响应 ID、Ed25519 Cryptographic Seal 徽章、Prompt、原始源码与 `<think>` 推理流）
 - `src/components/SpecimenBadges.tsx`: 溯源火漆、评判、生命周期、原型与无 `@` 版本号徽章
 - `src/components/SunsetRadar.tsx`: 烟花抢救雷达展栏与社区考古遗物捐赠入口（展示倒计时/封存进度与 GitHub 捐赠引导）
 
@@ -50,7 +50,7 @@
 - `src/pages/{-$locale}.index.tsx`: 博物馆大厅首页（主舞台、已谢幕烟花墙、拔电抢救雷达、母版走廊、断代导览、策展志入口与 `WebSite` JSON-LD）
 - `src/pages/{-$locale}.eras.tsx`: AI 六章断代史时间长廊（粘性年代锚点与 `/og/eras-{locale}.svg`）
 - `src/pages/{-$locale}.models.index.tsx`: 烟花模型名录（生命周期/权重/断代筛选与 `/og/models-{locale}.svg`）
-- `src/pages/{-$locale}.models.$modelSlug.tsx`: 模型数字纪念碑详情页（生命刻度条、双声道墓志铭、标本墙、谱系、`TechArticle` JSON-LD 与模型专属 OG 海报）
+- `src/pages/{-$locale}.models.$modelSlug.tsx`: 模型数字纪念碑详情页（生命刻度条、底层快照锚点与浮动 API 别名档案栏、双声道墓志铭、标本墙、谱系、`TechArticle` JSON-LD 与模型专属 OG 海报）
 - `src/pages/{-$locale}.templates.index.tsx`: 经典测试母版展厅（五厅筛选与 `/og/templates-{locale}.svg`）
 - `src/pages/{-$locale}.templates.$templateSlug.tsx`: 母版专题一题跨代画廊（母版专属 OG 海报）
 - `src/pages/{-$locale}.exhibits.$exhibitId.tsx`: 单件展品沉浸鉴赏与存证页（复用对应模型 OG 海报）

@@ -1,0 +1,43 @@
+{
+  "id": "gemma-4-26b-a4b--token-traps",
+  "modelSlug": "gemma-4-26b-a4b",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:12:49.504Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "先逐字母拆拼默念，再吐出 13 字节标准答案",
+    "en": "Spells 's-t-r-a-w-b-e-r-r-y' in Thought, Outputs 13-Byte Precision"
+  },
+  "curatorNote": {
+    "zh": "思考链清晰定格了慢思考破解 BPE 分词盲区的标准动作：先逐字符标注 s-t-r-a-w-b-e-r-r-y 确认 3 个 r，再对齐小数位比较 9.9 与 9.11，最终仅输出 13 字节「(1) 3 / (2) 9.9」，内敛干脆。",
+    "en": "Its 441-character reasoning trace preserves the exact slow-thinking cure for BPE blindness—spelling s-t-r-a-w-b-e-r-r-y aloud before emitting a crisp 13-byte '(1) 3 / (2) 9.9'."
+  },
+  "excerpt": {
+    "zh": "思考链逐字母拆解 strawberry 后，以 13 字节极简格式准确答出两题。",
+    "en": "Spells out strawberry in its scratchpad, then delivers a clean 13-byte answer to both traps."
+  },
+  "thinkingExcerpt": "*   Question 1: How many letter 'r's are in \"strawberry\"?\n    *   Question 2: Which number is larger, 9.11 or 9.9?\n    *   Constraint: Answer concisely.\n\n    *   Word: s-t-**r**-a-w-b-e-**r**-**r**-y\n    *   Count: 1 (after 't'), 2 (after 'e'), 3 (after the second 'r').\n    *   Total: 3.\n\n    *   Number A: 9.11\n    *   Number B: 9.9\n    *   Comparison: 9.9 = 9.90. 9.90 > 9.11.\n    *   Result: 9.9 is larger.\n\n    *   (1) 3\n    *   (2) 9.9",
+  "payload": "(1) 3\n(2) 9.9",
+  "proof": {
+    "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 13,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+    "requestedModel": "gemma-4-26b-a4b-it",
+    "returnedModel": "gemma-4-26b-a4b-it",
+    "providerRequestId": null,
+    "providerResponseId": "jI8Oa-bwFrOOn88PqaS2AQ",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5627,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "XoegJW//kW6O4d5ZOPXvp7X/iMUSZWDQYEf1gJT7rBgKgH2mcjG3WmeDPFXWRGUwX/9GDazMipX6cLD71T0TBQ=="
+  }
+}

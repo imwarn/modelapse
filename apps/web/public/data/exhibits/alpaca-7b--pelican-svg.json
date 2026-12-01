@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/86/41/8641067d2c64c986e613c3c94502a3ea0ed0072f787d9af653a5ea0d41293ce6",
     "requestedModel": "alpaca-7b",
     "returnedModel": "tatsu-lab/alpaca-7b",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/tatsu-lab/alpaca-7b",
     "weightsRevision": "tatsu-lab/alpaca-7b@fp16",

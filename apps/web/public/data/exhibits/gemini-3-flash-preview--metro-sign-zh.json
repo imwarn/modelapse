@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-flash-preview--metro-sign-zh",
+  "modelSlug": "gemini-3-flash-preview",
+  "templateSlug": "metro-sign-zh",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:07:00.204Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "明快白底翠绿顶栏 7 号线站牌",
+    "en": "Bright White & Emerald-Header Line 7 Metro Sign"
+  },
+  "curatorNote": {
+    "zh": "800×300 白底灯箱层次一目了然：顶部翠绿 `#00A94F` 线路条配白圆「7」字徽章，中央「春风里 Chunfengli」大字居中醒目，左侧「云桥 Yunqiao」整体置灰退后，右侧「青禾 Qinghe」带绿色流向箭头，右下角亮黄 B 出口方块配双语美术馆指引颇具真实站厅观感。仅有一处细小坐标偏差：灰绿轨道分界点画在 x=300 而非本站圆心 x=400。",
+    "en": "A crisp 800x300 white lightbox with an emerald `#00A94F` top bar, circled Line 7 badge, bold centered 'Chunfengli', muted gray 'Yunqiao', directional arrow toward 'Qinghe', and a bright yellow Exit B badge for the art museum. One small blind-coordinate quirk: the gray-to-green track transition happens at x=300 rather than the current-station circle at x=400."
+  },
+  "excerpt": {
+    "zh": "白底翠绿顶栏与亮黄 B 口徽章清晰耐看，仅轨道变色点比本站圆心略偏左 100px。",
+    "en": "Clean white lightbox with emerald header and yellow Exit B badge; track color shifts 100px left of the station node."
+  },
+  "thinkingExcerpt": "**My Mental SVG Subway Sign Blueprint**\n\nOkay, so I'm envisioning this Chinese subway directional sign, totally rendered in pure SVG. It's got that classic light box aesthetic. Let's break it down component by component.\n\nFirst, the layout: It's a wide rectangle – roughly 800x300, keeping it to a modern aspect ratio. I'm thinking a clean white background panel with a subtle shadow to give that illuminated look.\n\nNow, the elements. Top-most will be the line indicator; a circle with a \"7\" inside filled with that Emerald Green - something in the neighbourhood of `#00A94F` to match most common Line 7 color schemes.\n\nMoving down, there's the core of the sign. The \"track\" itself: a horizontal line across the middle. We'll have nodes for each station: a grayed-out circle for the *previous* station (Yunqiao), a bigger, bold circle for the *current* station (Chunfengli), and then a circle for the *next* station (Qinghe). The track's color will follow the progress – gray on the left and then the vibrant Emerald Green to the right.\n\nThe station names themselves are key. The *current* station needs to be prominent, large, and bold – Chinese on top, English below. The *previous* station will be smaller and grayed out, mirroring that \"passed\" status. The *next* station will be smaller as well, in regular black text.\n\nTo the right, that all-important exit information. I'm picturing a yellow \"B\" icon next to text \"春风里美术馆\" (Chunfengli Art Museum). Let's use a nice `#FFD700` for that exit yellow.\n\nColor palette is straightforward: Emerald Green for the line (`#009B4E`), gray for the \"passed\" stations (`#CCCCCC`), regular text in a dark gray (`#333333`).\n\nTypography will be clean and clear, Sans-serif: SimHei/PingFang for the Chinese characters and Arial/Roboto for the English.\n\nSo, the overall SVG structure will be something like this:\n\n1.  A rounded rectangle container.\n2.  The top Line Banner.\n3.  The Previous Station (left side).\n4.  The Current Station (centered).\n5.  The Next Station (right side).\n6.  The Exit Info box (far right, perhaps).\n7.  Directional arrows to link the stations.\n\nViewbox will be set to `viewBox=\"0 0 800 300\"` to make it responsive.",
+  "payload": "<svg width=\"800\" height=\"300\" viewBox=\"0 0 800 300\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- 背景与边框 -->\n  <rect x=\"5\" y=\"5\" width=\"790\" height=\"290\" rx=\"10\" fill=\"#ffffff\" stroke=\"#e0e0e0\" stroke-width=\"2\" />\n  <rect x=\"5\" y=\"5\" width=\"790\" height=\"60\" rx=\"10\" fill=\"#00A94F\" /> <!-- 顶部线路色条 -->\n  <rect x=\"5\" y=\"45\" width=\"790\" height=\"20\" fill=\"#00A94F\" /> <!-- 填充圆角空隙 -->\n\n  <!-- 线路标志 -->\n  <circle cx=\"50\" cy=\"35\" r=\"20\" fill=\"white\" />\n  <text x=\"50\" y=\"42\" font-family=\"Arial, sans-serif\" font-size=\"22\" font-weight=\"bold\" fill=\"#00A94F\" text-anchor=\"middle\">7</text>\n  <text x=\"85\" y=\"42\" font-family=\"Microsoft YaHei, sans-serif\" font-size=\"24\" font-weight=\"bold\" fill=\"white\">号线</text>\n  <text x=\"145\" y=\"42\" font-family=\"Arial, sans-serif\" font-size=\"18\" fill=\"white\" fill-opacity=\"0.8\">Line 7</text>\n\n  <!-- 导向进度条 (轨道) -->\n  <line x1=\"100\" y1=\"200\" x2=\"300\" y2=\"200\" stroke=\"#cccccc\" stroke-width=\"8\" /> <!-- 已过段 -->\n  <line x1=\"300\" y1=\"200\" x2=\"700\" y2=\"200\" stroke=\"#00A94F\" stroke-width=\"8\" /> <!-- 未过段 -->\n  \n  <!-- 站点圆圈 -->\n  <circle cx=\"150\" cy=\"200\" r=\"10\" fill=\"white\" stroke=\"#cccccc\" stroke-width=\"4\" /> <!-- 上一站 -->\n  <circle cx=\"400\" cy=\"200\" r=\"15\" fill=\"white\" stroke=\"#00A94F\" stroke-width=\"6\" /> <!-- 当前站 -->\n  <circle cx=\"650\" cy=\"200\" r=\"10\" fill=\"white\" stroke=\"#00A94F\" stroke-width=\"4\" /> <!-- 下一站 -->\n\n  <!-- 上一站：云桥 (置灰) -->\n  <g fill=\"#bbbbbb\">\n    <text x=\"150\" y=\"160\" font-family=\"Microsoft YaHei, sans-serif\" font-size=\"20\" text-anchor=\"middle\">云桥</text>\n    <text x=\"150\" y=\"180\" font-family=\"Arial, sans-serif\" font-size=\"14\" text-anchor=\"middle\">Yunqiao</text>\n  </g>\n\n  <!-- 当前站：春风里 (重点突出) -->\n  <g fill=\"#333333\">\n    <text x=\"400\" y=\"130\" font-family=\"Microsoft YaHei, sans-serif\" font-size=\"52\" font-weight=\"bold\" text-anchor=\"middle\">春风里</text>\n    <text x=\"400\" y=\"165\" font-family=\"Arial, sans-serif\" font-size=\"28\" font-weight=\"bold\" text-anchor=\"middle\">Chunfengli</text>\n  </g>\n\n  <!-- 下一站：青禾 -->\n  <g fill=\"#333333\">\n    <text x=\"650\" y=\"160\" font-family=\"Microsoft YaHei, sans-serif\" font-size=\"20\" text-anchor=\"middle\">青禾</text>\n    <text x=\"650\" y=\"180\" font-family=\"Arial, sans-serif\" font-size=\"14\" text-anchor=\"middle\">Qinghe</text>\n  </g>\n\n  <!-- 方向箭头 -->\n  <path d=\"M 680 195 L 700 200 L 680 205\" fill=\"none\" stroke=\"#00A94F\" stroke-width=\"3\" stroke-linecap=\"round\" />\n\n  <!-- 底部右侧：出口信息 -->\n  <g transform=\"translate(520, 240)\">\n    <!-- B口图标 -->\n    <rect x=\"0\" y=\"0\" width=\"40\" height=\"30\" rx=\"4\" fill=\"#FFD700\" />\n    <text x=\"20\" y=\"22\" font-family=\"Arial, sans-serif\" font-size=\"20\" font-weight=\"bold\" fill=\"black\" text-anchor=\"middle\">B</text>\n    <!-- 出口文字 -->\n    <text x=\"50\" y=\"22\" font-family=\"Microsoft YaHei, sans-serif\" font-size=\"18\" fill=\"#555555\">口 · 春风里美术馆</text>\n    <text x=\"50\" y=\"42\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#999999\">Exit B · Chunfengli Art Museum</text>\n  </g>\n\n  <!-- 装饰线条 -->\n  <rect x=\"5\" y=\"285\" width=\"790\" height=\"10\" rx=\"5\" fill=\"#f5f5f5\" />\n</svg>",
+  "proof": {
+    "payloadSha256": "8e31916bfb02298c25d2a11e927e201838971bee5f4db75c39d45c11af3218d3",
+    "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+    "sizeBytes": 3194,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/8e/31/8e31916bfb02298c25d2a11e927e201838971bee5f4db75c39d45c11af3218d3",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "J44Oa9O-Gvq_jdoPyuyc2Qw",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 13261,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "hNpKG23BljgEFLJdT7qIduv39BlXGlCOOKj+le+J0HcriKLFiA1n2EKyWuKkeqIcwEoauZxghRnAIR6g365tBQ=="
+  }
+}

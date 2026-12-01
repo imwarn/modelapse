@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/f0/f1/f0f117d4939576319f3b70852470f330064290fc04a87e13a1453c62795cde5c",
     "requestedModel": "stanford-alpaca-7b",
     "returnedModel": "tatsu-lab/stanford_alpaca",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://github.com/tatsu-lab/stanford_alpaca",
     "weightsRevision": "tatsu-lab/stanford_alpaca (fp16-delta)",

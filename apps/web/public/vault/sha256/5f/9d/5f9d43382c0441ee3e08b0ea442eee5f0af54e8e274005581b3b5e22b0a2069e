@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER HIGHWAY 198X</title>
+    <style>
+        body {
+            background-color: #111;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        #game-container {
+            position: relative;
+            box-shadow: 0 0 30px #ff00ff, 0 0 60px #00ffff;
+            border: 4px solid #fff;
+        }
+        canvas {
+            display: block;
+            background: #000;
+        }
+        #ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px #ff00ff;
+            pointer-events: none;
+        }
+        #screen-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        h1 {
+            color: #00ffff;
+            font-size: 48px;
+            margin: 0 0 10px 0;
+            text-shadow: 4px 4px #ff00ff;
+            letter-spacing: 2px;
+        }
+        p {
+            color: #ffcc00;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .btn {
+            background: #ff00ff;
+            color: white;
+            border: 2px solid #00ffff;
+            padding: 10px 20px;
+            font-size: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            cursor: pointer;
+            margin-top: 20px;
+            text-shadow: 2px 2px #000;
+            box-shadow: 4px 4px #00ffff;
+        }
+        .btn:hover {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 4px 4px #ff00ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="ui">
+            <div>SCORE: <span id="scoreVal">000000</span></div>
+            <div>SPEED: <span id="speedVal">0</span> MPH</div>
+            <div>DIST: <span id="distVal">0</span> MI</div>
+        </div>
+        <div id="screen-overlay">
+            <h1>CYBER HIGHWAY<br>198X</h1>
+            <p>STEER: ARROW KEYS / A & D</p>
+            <p>ACCELERATE: UP / W | BRAKE: DOWN / S</p>
+            <button class="btn" onclick="startGame()">INSERT COIN</button>
+        </div>
+    </div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+// UI Elements
+const scoreEl = document.getElementById('scoreVal');
+const speedEl = document.getElementById('speedVal');
+const distEl = document.getElementById('distVal');
+const overlay = document.getElementById('screen-overlay');
+
+// Game Settings & Constants
+const WIDTH = 800;
+const HEIGHT = 600;
+const ROAD_WIDTH = 2000;
+const SEGMENT_LENGTH = 200;
+const DRAW_DISTANCE = 300;
+const FIELD_OF_VIEW = 100;
+const CAMERA_HEIGHT = 1000;
+
+// Game State
+let gameState = 'START'; // START, PLAYING, GAMEOVER
+let score = 0;
+let distance = 0;
+let position = 0;
+let speed = 0;
+let maxSpeed = 12000;
+let playerX = 0; // -1 to 1 (left to right)
+let playerRoadOffset = 0;
+let centrifugal = 0;
+let pitch = 0;
+
+let keys = { left: false, right: false, up: false, down: false };
+let segments = [];
+let cars = [];
+
+// Audio Context (Synth)
+let audioCtx = null;
+
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+}
+
+function playEngineSound(spd) {
+    if (!audioCtx || gameState !== 'PLAYING') return;
+    // Simple engine hum
+    try {
+        let osc = audioCtx.createOscillator();
+        let gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(40 + (spd / maxSpeed) * 150, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.1);
+    } catch(e){}
+}
+
+// Input Handling
+window.addEventListener('keydown', e => handleKey(e, true));
+window.addEventListener('keyup', e => handleKey(e, false));
+
+function handleKey(e, isDown) {
+    switch(e.key) {
+        case 'ArrowLeft':
+        case 'a':
+        case 'A':
+            keys.left = isDown; break;
+        case 'ArrowRight':
+        case 'd':
+        case 'D':
+            keys.right = isDown; break;
+        case 'ArrowUp':
+        case 'w':
+        case 'W':
+            keys.up = isDown; break;
+        case 'ArrowDown':
+        case 's':
+        case 'S':
+            keys.down = isDown; break;
+    }
+}
+
+// Track Generation
+function resetRoad() {
+    segments = [];
+    // Create straight and curved segments
+    let n = 0;
+    for (let i = 0; i < 500; i++) {
+        let curve = 0;
+        if (i > 50 && i < 150) curve = 2;
+        if (i > 200 && i < 300) curve = -3;
+        if (i > 350 && i < 450) curve = 4;
+        
+        segments.push({
+            index: i,
+            p1: { world: { x: 0, y: 0, z: i * SEGMENT_LENGTH }, camera: {}, screen: {} },
+            p2: { world: { x: 0, y: 0, z: (i + 1) * SEGMENT_LENGTH }, camera: {}, screen: {} },
+            curve: curve,
+            color: Math.floor(i / 3) % 2 === 0 ? { road: '#404040', grass: '#101010', rumble: '#ff0055' } : { road: '#353535', grass: '#202020', rumble: '#ffffff' }
+        });
+    }
+
+    cars = [];
+    for (let i = 10; i < segments.length; i += 20) {
+        cars.push({
+            offset: (Math.random() * 2 - 1) * 0.8,
+            z: i * SEGMENT_LENGTH,
+            speed: maxSpeed / 3 + Math.random() * (maxSpeed / 3),
+            color: ['#ff0000', '#00ffcc', '#ffff00'][Math.floor(Math.random() * 3)]
+        });
+    }
+}
+
+function startGame() {
+    initAudio();
+    resetRoad();
+    score = 0;
+    distance = 0;
+    position = 0;
+    speed = 0;
+    playerRoadOffset = 0;
+    gameState = 'PLAYING';
+    overlay.style.display = 'none';
+}
+
+function gameOver() {
+    gameState = 'GAMEOVER';
+    overlay.style.display = 'flex';
+    overlay.querySelector('h1').innerText = 'GAME OVER';
+    overlay.querySelector('.btn').innerText = 'PLAY AGAIN';
+}
+
+// Game Loop Updates
+function update(dt) {
+    if (gameState !== 'PLAYING') return;
+
+    // Speed handling
+    let accel = maxSpeed / 5;
+    let braking = maxSpeed / 2;
+    let decel = maxSpeed / 10;
+
+    if (keys.up) speed = Math.min(maxSpeed, speed + accel * dt);
+    else if (keys.down) speed = Math.max(0, speed - braking * dt);
+    else speed = Math.max(0, speed - decel * dt);
+
+    playEngineSound(speed);
+
+    // Steering
+    let steerSpeed = 2.5 * (speed / maxSpeed);
+    if (keys.left) {
+        playerRoadOffset -= steerSpeed * dt;
+        playerX = Math.max(-2, playerX - 2 * dt);
+    } else if (keys.right) {
+        playerRoadOffset += steerSpeed * dt;
+        playerX = Math.min(2, playerX + 2 * dt);
+    } else {
+        playerX *= 0.9;
+    }
+
+    // Move forward
+    let oldPosition = position;
+    position += speed * dt;
+    distance += (speed * dt) / 100000;
+    score += Math.floor(speed * dt / 100);
+
+    // Loop track
+    let trackLength = segments.length * SEGMENT_LENGTH;
+    if (position >= trackLength) position -= trackLength;
+
+    let currentSegmentIndex = Math.floor(position / SEGMENT_LENGTH) % segments.length;
+    let currentSegment = segments[currentSegmentIndex];
+
+    // Centrifugal force from curves
+    playerRoadOffset -= (speed / maxSpeed) * currentSegment.curve * dt * 0.5;
+    playerRoadOffset = Math.max(-1.5, Math.min(1.5, playerRoadOffset));
+
+    // Off-road slow down
+    if (Math.abs(playerRoadOffset) > 0.9) {
+        speed = Math.max(0, speed - (maxSpeed / 2) * dt);
+    }
+
+    // Update cars
+    for (let i = 0; i < cars.length; i++) {
+        let car = cars[i];
+        car.z += car.speed * dt;
+        if (car.z > trackLength) car.z -= trackLength;
+
+        // Collision detection
+        let carSegmentIndex = Math.floor(car.z / SEGMENT_LENGTH) % segments.length;
+        if (carSegmentIndex === currentSegmentIndex) {
+            if (Math.abs(playerRoadOffset - car.offset) < 0.3) {
+                // Crash!
+                speed = 2000;
+                score = Math.max(0, score - 1000);
+                car.z += 2000; // Push car away
+            }
+        }
+    }
+
+    // Update HUD
+    scoreEl.innerText = String(score).padStart(6, '0');
+    speedEl.innerText = Math.floor((speed / maxSpeed) * 160);
+    distEl.innerText = distance.toFixed(2);
+}
+
+// Rendering Engine (Pseudo-3D)
+function render() {
+    // Clear Screen (Sky & Sun)
+    ctx.fillStyle = '#050515';
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+    // Retro Sun
+    ctx.fillStyle = '#ff00ff';
+    ctx.beginPath();
+    ctx.arc(WIDTH / 2, HEIGHT / 2 - 50, 60, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Horizon Grid / Mountains (Simple aesthetic lines)
+    ctx.strokeStyle = '#330033';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, HEIGHT / 2);
+    ctx.lineTo(WIDTH, HEIGHT / 2);
+    ctx.stroke();
+
+    let baseSegment = segments[Math.floor(position / SEGMENT_LENGTH) % segments.length];
+    let basePercent = (position % SEGMENT_LENGTH) / SEGMENT_LENGTH;
+    let cameraY = CAMERA_HEIGHT + baseSegment.p1.world.y;
+
+    let x = 0;
+    let dx = -(baseSegment.curve * basePercent);
+
+    let maxy = HEIGHT;
+
+    // Render Road Segments (Painter's Algorithm: Back to Front)
+    let renderList = [];
+    for (let n = 0; n < DRAW_DISTANCE; n++) {
+        let segmentIndex = (Math.floor(position / SEGMENT_LENGTH) + n) % segments.length;
+        let segment = segments[segmentIndex];
+        
+        let looped = segmentIndex < Math.floor(position / SEGMENT_LENGTH);
+        let zVal = (n * SEGMENT_LENGTH) - (position % SEGMENT_LENGTH);
+        if (looped) zVal += segments.length * SEGMENT_LENGTH;
+
+        segment.p1.camera = { x: segment.p1.world.x - playerRoadOffset * ROAD_WIDTH, y: segment.p1.world.y - cameraY, z: zVal };
+        segment.p2.camera = { x: segment.p2.world.x - playerRoadOffset * ROAD_WIDTH, y: segment.p2.world.y - cameraY, z: zVal + SEGMENT_LENGTH };
+
+        // Project to Screen
+        let p1 = segment.p1.camera;
+        let p2 = segment.p2.camera;
+
+        segment.p1.screen = {
+            scale: FIELD_OF_VIEW / p1.z,
+            x: (WIDTH / 2) + (FIELD_OF_VIEW / p1.z * p1.x) * (WIDTH / 2),
+            y: (HEIGHT / 2) - (FIELD_OF_VIEW / p1.z * p1.y) * (HEIGHT / 2),
+            w: (FIELD_OF_VIEW / p1.z * ROAD_WIDTH) * (WIDTH / 2)
+        };
+
+        segment.p2.screen = {
+            scale: FIELD_OF_VIEW / p2.z,
+            x: (WIDTH / 2) + (FIELD_OF_VIEW / p2.z * p2.x) * (WIDTH / 2),
+            y: (HEIGHT / 2) - (FIELD_OF_VIEW / p2.z * p2.y) * (HEIGHT / 2),
+            w: (FIELD_OF_VIEW / p2.z * ROAD_WIDTH) * (WIDTH / 2)
+        };
+
+        // Clip against horizon
+        if (segment.p1.camera.z <= FIELD_OF_VIEW || segment.p2.screen.y >= maxy) continue;
+
+        renderList.push(segment);
+    }
+
+    // Draw from back to front
+    for (let i = renderList.length - 1; i >= 0; i--) {
+        let seg = renderList[i];
+        let p1 = seg.p1.screen;
+        let p2 = seg.p2.screen;
+
+        // Draw Grass
+        ctx.fillStyle = seg.color.grass;
+        ctx.fillRect(0, p2.y, WIDTH, p1.y - p2.y + 1);
+
+        // Draw Road Polygon
+        ctx.fillStyle = seg.color.road;
+        ctx.beginPath();
+        ctx.moveTo(p1.x - p1.w, p1.y);
+        ctx.lineTo(p1.x + p1.w, p1.y);
+        ctx.lineTo(p2.x + p2.w, p2.y);
+        ctx.lineTo(p2.x - p2.w, p2.y);
+        ctx.closePath();
+        ctx.fill();
+
+        // Draw Rumble Strips
+        let rumbleW1 = p1.w / 5;
+        let rumbleW2 = p2.w / 5;
+        ctx.fillStyle = seg.color.rumble;
+        ctx.beginPath();
+        ctx.moveTo(p1.x - p1.w - rumbleW1, p1.y);
+        ctx.lineTo(p1.x - p1.w, p1.y);
+        ctx.lineTo(p2.x - p2.w, p2.y);
+        ctx.lineTo(p2.x - p2.w - rumbleW2, p2.y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(p1.x + p1.w, p1.y);
+        ctx.lineTo(p1.x + p1.w + rumbleW1, p1.y);
+        ctx.lineTo(p2.x + p2.w + rumbleW2, p2.y);
+        ctx.lineTo(p2.x + p2.w, p2.y);
+        ctx.closePath();
+        ctx.fill();
+
+        maxy = p2.y;
+    }
+
+    // Render Cars
+    for (let i = 0; i < cars.length; i++) {
+        let car = cars[i];
+        let carSegmentIndex = Math.floor(car.z / SEGMENT_LENGTH) % segments.length;
+        
+        // Check if car is in the draw distance
+        let playerSegmentIndex = Math.floor(position / SEGMENT_LENGTH);
+        if (carSegmentIndex >= playerSegmentIndex && carSegmentIndex < playerSegmentIndex + DRAW_DISTANCE) {
+            let seg = segments[carSegmentIndex];
+            let zVal = car.z - position;
+            if (zVal < 0) zVal += segments.length * SEGMENT_LENGTH;
+
+            let scale = FIELD_OF_VIEW / zVal;
+            let carX = seg.p1.screen.x + scale * (car.offset - playerRoadOffset) * ROAD_WIDTH * (WIDTH / 2);
+            let carY = seg.p1.screen.y;
+            let carW = scale * ROAD_WIDTH * 0.2 * (WIDTH / 2);
+            let carH = scale * ROAD_WIDTH * 0.1 * (WIDTH / 2);
+
+            // Simple Retro Car Shape
+            ctx.fillStyle = car.color;
+            ctx.fillRect(carX - carW / 2, carY - carH, carW, carH);
+            ctx.fillStyle = '#00ffff'; // Windshield
+            ctx.fillRect(carX - carW / 4, carY - carH * 0.8, carW / 2, carH * 0.3);
+        }
+    }
+
+    // Render Player Car
+    let pWidth = 100;
+    let pHeight = 60;
+    let pX = WIDTH / 2 + (playerX * 150) - (pWidth / 2);
+    let pY = HEIGHT - pHeight - 20;
+
+    // Player Shadow/Glow
+    ctx.fillStyle = '#ff00ff';
+    ctx.fillRect(pX - 5, pY + pHeight, pWidth + 10, 10);
+
+    // Player Body (OutRun Style Testarossa Red)
+    ctx.fillStyle = '#ff0000';
+    ctx.fillRect(pX, pY + 20, pWidth, pHeight - 20);
+    ctx.fillStyle = '#cc0000';
+    ctx.fillRect(pX + 10, pY, pWidth - 20, 20); // Cockpit
+    ctx.fillStyle = '#ffff00'; // Headlights
+    ctx.fillRect(pX + 5, pY + pHeight - 10, 15, 5);
+    ctx.fillRect(pX + pWidth - 20, pY + pHeight - 10, 15, 5);
+}
+
+// Main Game Loop
+let lastTime = 0;
+function gameLoop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    let dt = (timestamp - lastTime) / 1000;
+    dt = Math.min(dt, 0.1); // Cap delta time
+    lastTime = timestamp;
+
+    update(dt);
+    render();
+
+    requestAnimationFrame(gameLoop);
+}
+
+// Start loop
+requestAnimationFrame(gameLoop);
+
+</script>
+</body>
+</html>

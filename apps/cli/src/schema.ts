@@ -121,6 +121,9 @@ export const modelMonumentSchema = z.object({
   sunsetCause: localizedTextSchema.nullable(),
   lineage: z.array(modelLineageEdgeSchema),
   featuredExhibitId: nonEmptyTextSchema.nullable(),
+  checkpointId: nonEmptyTextSchema.nullable().optional(),
+  apiAliases: z.array(nonEmptyTextSchema).optional(),
+  aliasDriftNote: localizedTextSchema.nullable().optional(),
 });
 
 export const museumExhibitSourceSchema = z.object({
@@ -141,6 +144,8 @@ export const museumExhibitSourceSchema = z.object({
   collector: nonEmptyTextSchema,
   requestedModel: nonEmptyTextSchema,
   returnedModel: nonEmptyTextSchema.nullable(),
+  providerRequestId: nonEmptyTextSchema.nullable().optional(),
+  providerResponseId: nonEmptyTextSchema.nullable().optional(),
   sourceUrl: z.string().url().nullable(),
   weightsRevision: nonEmptyTextSchema.nullable(),
   latencyMs: z.number().nonnegative().nullable(),
@@ -190,6 +195,26 @@ export const sunsetWatchEntrySchema = z
 
 export type SunsetWatchEntry = z.infer<typeof sunsetWatchEntrySchema>;
 
+export const signingKeyEntrySchema = z.object({
+  keyId: nonEmptyTextSchema,
+  algorithm: z.literal("ed25519"),
+  status: z.enum(["active", "rotated", "revoked"]),
+  createdAt: isoDateStringSchema,
+  holder: nonEmptyTextSchema,
+  publicKeyPem: nonEmptyTextSchema.refine(
+    (value) => value.includes("-----BEGIN PUBLIC KEY-----"),
+    { message: "must be a valid SPKI public key PEM" },
+  ),
+});
+
+export const signingKeyRegistrySchema = z.object({
+  schemaVersion: z.literal("1"),
+  keys: z.array(signingKeyEntrySchema).min(1),
+});
+
+export type SigningKeyEntry = z.infer<typeof signingKeyEntrySchema>;
+export type SigningKeyRegistry = z.infer<typeof signingKeyRegistrySchema>;
+
 export const eraListSchema = z.array(eraChapterSchema).min(1);
 export const templateListSchema = z.array(exhibitTemplateSchema).min(1);
 export const modelListSchema = z.array(modelMonumentSchema).min(1);
@@ -208,6 +233,7 @@ export interface RawMuseumContentInput {
   readonly exhibits: unknown;
   readonly journals: unknown;
   readonly sunsetWatch?: unknown;
+  readonly signingKeys?: unknown;
 }
 
 export interface MuseumContentBundle {
@@ -217,6 +243,7 @@ export interface MuseumContentBundle {
   readonly exhibits: readonly MuseumExhibitSource[];
   readonly journals: readonly JournalArticle[];
   readonly sunsetWatch?: readonly SunsetWatchEntry[];
+  readonly signingKeys?: SigningKeyRegistry;
 }
 
 export interface MuseumValidationResult {
@@ -285,13 +312,22 @@ export function validateMuseumContentBundle(
     errors.push(...formatZodIssues("sunsetWatch", sunsetWatchParsed.error));
   }
 
+  const hasSigningKeys = input.signingKeys !== undefined;
+  const signingKeysParsed = hasSigningKeys
+    ? signingKeyRegistrySchema.safeParse(input.signingKeys)
+    : null;
+  if (signingKeysParsed && !signingKeysParsed.success) {
+    errors.push(...formatZodIssues("signingKeys", signingKeysParsed.error));
+  }
+
   if (
     !erasParsed.success ||
     !templatesParsed.success ||
     !modelsParsed.success ||
     !exhibitsParsed.success ||
     !journalsParsed.success ||
-    (sunsetWatchParsed !== null && !sunsetWatchParsed.success)
+    (sunsetWatchParsed !== null && !sunsetWatchParsed.success) ||
+    (signingKeysParsed !== null && !signingKeysParsed.success)
   ) {
     return { ok: false, errors };
   }
@@ -303,6 +339,8 @@ export function validateMuseumContentBundle(
   const journals: readonly JournalArticle[] = journalsParsed.data;
   const sunsetWatch: readonly SunsetWatchEntry[] | undefined =
     sunsetWatchParsed?.success ? sunsetWatchParsed.data : undefined;
+  const signingKeys: SigningKeyRegistry | undefined =
+    signingKeysParsed?.success ? signingKeysParsed.data : undefined;
 
   const eraSlugs = collectDuplicates(
     eras.map((item) => item.slug),
@@ -417,6 +455,14 @@ export function validateMuseumContentBundle(
     }
   }
 
+  if (signingKeys !== undefined) {
+    collectDuplicates(
+      signingKeys.keys.map((item) => item.keyId),
+      "signing keyId",
+      errors,
+    );
+  }
+
   if (errors.length > 0) {
     return { ok: false, errors };
   }
@@ -431,6 +477,7 @@ export function validateMuseumContentBundle(
       exhibits,
       journals,
       ...(sunsetWatch !== undefined ? { sunsetWatch } : {}),
+      ...(signingKeys !== undefined ? { signingKeys } : {}),
     },
   };
 }

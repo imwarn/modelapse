@@ -172,6 +172,9 @@ export interface ModelMonument {
   readonly sunsetCause: LocalizedText | null;
   readonly lineage: readonly ModelLineageEdge[];
   readonly featuredExhibitId: string | null;
+  readonly checkpointId?: string | null | undefined;
+  readonly apiAliases?: readonly string[] | undefined;
+  readonly aliasDriftNote?: LocalizedText | null | undefined;
 }
 
 export function computeLifespanDays(
@@ -283,6 +286,8 @@ export interface ExhibitProofEnvelope {
   readonly vaultObjectKey: string;
   readonly requestedModel: string;
   readonly returnedModel: string | null;
+  readonly providerRequestId?: string | null | undefined;
+  readonly providerResponseId?: string | null | undefined;
   readonly collector: string;
   readonly sourceUrl: string | null;
   readonly weightsRevision: string | null;
@@ -310,6 +315,8 @@ export interface MuseumExhibitSource {
   readonly collector: string;
   readonly requestedModel: string;
   readonly returnedModel: string | null;
+  readonly providerRequestId?: string | null | undefined;
+  readonly providerResponseId?: string | null | undefined;
   readonly sourceUrl: string | null;
   readonly weightsRevision: string | null;
   readonly latencyMs: number | null;

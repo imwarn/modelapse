@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/3c/02/3c029068e79e5133e0c6379fa7762e636bb16994f30a9321d880d71f593e3c65",
     "requestedModel": "mixtral-8x7b-instruct-v0.1",
     "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
     "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",

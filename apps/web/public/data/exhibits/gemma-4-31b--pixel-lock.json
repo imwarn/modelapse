@@ -1,0 +1,43 @@
+{
+  "id": "gemma-4-31b--pixel-lock",
+  "modelSlug": "gemma-4-31b",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:17:40.476Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "精准 @@ -5,7 +5,7 @@ 零越界单行色值补丁",
+    "en": "Surgical @@ -5,7 +5,7 @@ Single-Hex Patch on card.css"
+  },
+  "curatorNote": {
+    "zh": "思考 2,112 字校对行号后交出极其利落的 7 行上下文补丁（@@ -5,7 +5,7 @@），严格只改 #2563eb → #dc2626，与 26B-A4B、3.5 Flash-Lite、3.8 Flash 共同实现本批 pixel-lock 4/4 全员零越界满分。",
+    "en": "Delivers a tight @@ -5,7 +5,7 @@ patch after 2,112 chars of line-number checking, changing only #2563eb → #dc2626 and completing a 4-for-4 pixel-lock sweep across the entire scaling quartet."
+  },
+  "excerpt": {
+    "zh": "精准定位 @@ -5,7 +5,7 @@，一字不差保留原缩进与上下文，仅改目标色值。",
+    "en": "Exact @@ -5,7 +5,7 @@ unified diff touching strictly the requested hex color."
+  },
+  "thinkingExcerpt": "*   Task: Change primary button background color from `#2563eb` to `#dc2626`.\n    *   Constraint 1: Change *ONLY* that specific value.\n    *   Constraint 2: Do not rename classes.\n    *   Constraint 3: Do not reformat indentation.\n    *   Constraint 4: Do not add comments.\n    *   Constraint 5: Do not elide lines.\n    *   Output format: Unified diff for `card.css`.\n\n    ```css\n    .card-shell {\n      padding: 20px;\n      border: 1px solid #e5e7eb;\n      border-radius: 10px;\n    }\n    .card-action.btn-primary {\n      padding: 8px 16px;\n      background-color: #2563eb;\n      color: #ffffff;\n      border-radius: 6px;\n    }\n    ```\n\n    *   Line to change: `background-color: #2563eb;` -> `background-color: #dc2626;`\n\n    ```diff\n    --- card.css\n    +++ card.css\n    @@ -6,5 +6,5 @@\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n    ```\n\n    *Wait, let me check the line numbers for a proper unified diff.*\n    1: .card-shell {\n    2:   padding: 20px;\n    3:   border: 1px solid #e5e7eb;\n    4:   border-radius: 10px;\n    5: }\n    6: .card-action.btn-primary {\n    7:   padding: 8px 16px;\n    8:   background-color: #2563eb;\n    9:   color: #ffffff;\n    10:  border-radius: 6px;\n    11: }\n\n    Context lines for diff:\n    Usually, 3 lines of context.\n    Lines 5-11.\n    Line 8 is the change.\n\n    ```diff\n    --- card.css\n    +++ card.css\n    @@ -5,7 +5,7 @@\n     }\n     .card-action.btn-primary {\n       padding: 8px 16px;\n    -  background-color: #2563eb;\n    +  background-color: #dc2626;\n       color: #ffffff;\n       border-radius: 6px;\n     }\n    ```\n\n    *   Change ONLY primary button background? Yes.\n    *   #2563eb -> #dc2626? Yes.\n    *   Rename classes? No.\n    *   Reformat indentation? No.\n    *   Add comments? No.\n    *   Elide lines? No (keeping context lines as per standard unified diff, though strictly speaking \"elide\" often refers to using `...` in the code block, whereas a diff naturally focuses on the change area).\n    *   Unified diff format? Yes.",
+  "payload": "--- card.css\n+++ card.css\n@@ -5,7 +5,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+  "proof": {
+    "payloadSha256": "a47117c07a147229dfd6d7bd1e17d2dae0eac298cbc1ea05f06cfa0ee7f0dbc1",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 199,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/a4/71/a47117c07a147229dfd6d7bd1e17d2dae0eac298cbc1ea05f06cfa0ee7f0dbc1",
+    "requestedModel": "gemma-4-31b-it",
+    "returnedModel": "gemma-4-31b-it",
+    "providerRequestId": null,
+    "providerResponseId": "nJAOa-ylDv26n88Pl4Dl0A0",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 24797,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "agDSqPxQmUrycKlRhv7nVlIv9afwKr99ZQ7pT0Qm4yH7YTbTEN0iFB/XOvt/j2VvlBUVJjt09JUvFHTJ7sU5Dw=="
+  }
+}

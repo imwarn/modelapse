@@ -116,6 +116,8 @@
         "vaultObjectKey": "sha256/70/bf/70bf5682c68825e075e91ab7bace176578bb668b7039657f92c4d1e74d57a0b5",
         "requestedModel": "qwq-32b-preview",
         "returnedModel": "Qwen/QwQ-32B-Preview",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
         "weightsRevision": "Qwen/QwQ-32B-Preview@bf16",
@@ -157,6 +159,8 @@
         "vaultObjectKey": "sha256/40/1c/401c457614d33e860e4799f7e8a14907dfdcf15cff758951b20c00053f937cc0",
         "requestedModel": "qwq-32b-preview",
         "returnedModel": "Qwen/QwQ-32B-Preview",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
         "weightsRevision": "Qwen/QwQ-32B-Preview@bf16",
@@ -198,6 +202,8 @@
         "vaultObjectKey": "sha256/da/71/da711350479995c62df4ad299fd94d1677c5cd94b39565a7ecfc61cb037e1956",
         "requestedModel": "qwq-32b-preview",
         "returnedModel": "Qwen/QwQ-32B-Preview",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
         "weightsRevision": "Qwen/QwQ-32B-Preview (bf16)",
@@ -250,7 +256,11 @@
           }
         }
       ],
-      "featuredExhibitId": "o1-preview--spinning-hexagon"
+      "featuredExhibitId": "o1-preview--spinning-hexagon",
+      "checkpointId": "o1-preview-2024-09-12",
+      "apiAliases": [
+        "o1-preview"
+      ]
     },
     {
       "slug": "qwen-2-5-72b",

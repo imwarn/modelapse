@@ -108,6 +108,8 @@
         "vaultObjectKey": "sha256/d4/8f/d48f9cc2847967f2acbdef418781874096864cc066e881cd748117bb0547fd66",
         "requestedModel": "deepseek-r1-zero",
         "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
@@ -149,6 +151,8 @@
         "vaultObjectKey": "sha256/73/e0/73e026c6f0543344bd1692bf74e9fd0d9893c803eecce45343f6a15fe8b276b7",
         "requestedModel": "deepseek-r1-zero",
         "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
@@ -190,6 +194,8 @@
         "vaultObjectKey": "sha256/45/6c/456c365e4704f09cbb29e383cf01f16fca3ab37ddc335443aa309f2e2d730e08",
         "requestedModel": "deepseek-r1-zero",
         "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
@@ -231,6 +237,8 @@
         "vaultObjectKey": "sha256/0e/98/0e984be1efa41c3c5767c2366ed409a3899a276ed1d40f5f25adde804ebf942e",
         "requestedModel": "deepseek-r1-zero",
         "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
@@ -272,6 +280,8 @@
         "vaultObjectKey": "sha256/fd/47/fd4765cb7904d20d89005f74c4436b00a1603df93744775280f2e04177862ef2",
         "requestedModel": "deepseek-r1-zero",
         "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero (fp8)",
@@ -313,6 +323,8 @@
         "vaultObjectKey": "sha256/52/ee/52eed437cc9a6688efdcf4660242a6420ba21052c921e2253d60970d5df72186",
         "requestedModel": "deepseek-r1-zero",
         "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
@@ -354,6 +366,8 @@
         "vaultObjectKey": "sha256/f3/96/f39641f908e32c2e16b71f52fa25f8e77c179daafc990167e51b7a1215ca0ea7",
         "requestedModel": "deepseek-r1-zero",
         "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
@@ -406,7 +420,15 @@
           }
         }
       ],
-      "featuredExhibitId": "deepseek-v2--ruozhiba-trio"
+      "featuredExhibitId": "deepseek-v2--ruozhiba-trio",
+      "checkpointId": "deepseek-ai/DeepSeek-V2",
+      "apiAliases": [
+        "deepseek-chat"
+      ],
+      "aliasDriftNote": {
+        "zh": "2024 年 5 月对外别名 deepseek-chat 曾直指 DeepSeek-V2；此后该同一别名一路静默迁移至 V2.5、V3 乃至 2026 年的 DeepSeek-V4.1-Flash-1017。",
+        "en": "In May 2024 the floating deepseek-chat alias pointed to DeepSeek-V2 before migrating silently across V2.5, V3, and eventually DeepSeek-V4.1-Flash-1017 in 2026."
+      }
     },
     {
       "slug": "o1-preview",
@@ -449,7 +471,11 @@
           }
         }
       ],
-      "featuredExhibitId": "o1-preview--spinning-hexagon"
+      "featuredExhibitId": "o1-preview--spinning-hexagon",
+      "checkpointId": "o1-preview-2024-09-12",
+      "apiAliases": [
+        "o1-preview"
+      ]
     },
     {
       "slug": "qwq-32b-preview",
@@ -518,11 +544,11 @@
         "name": "Google DeepMind"
       },
       "eraSlug": "living-sky",
-      "status": "active",
+      "status": "retired",
       "archetype": "frontier_anchor",
       "openWeights": false,
       "releasedAt": "2025-03-25",
-      "retiredAt": null,
+      "retiredAt": "2026-10-01",
       "parameterScale": "Undisclosed (Native Multimodal Thinking)",
       "contextWindow": "1M",
       "curatorEpitaph": {
@@ -531,10 +557,13 @@
       },
       "selfEpitaph": null,
       "biography": {
-        "zh": "作为博物馆当下夜空的坐标之一，Gemini 2.5 Pro 把百万级上下文、原生多模态理解与深度思考链融进了同一套权重。在我们的经典考题走廊里，它既能用纯 SVG 画出比例舒展、羽毛与车轮严丝合缝的骑车鹈鹕，也能在单文件 HTML 里搭起带晚霞山脉、动态弯道与氮气条的街机公路。趁它仍在高空稳定作答，我们按下封存键，为下一个四年留下一道清晰刻痕。",
-        "en": "Serving as a contemporary anchor under the museum's living sky, Gemini 2.5 Pro unites a million-token window, native multimodality, and built-in thinking inside one flagship. Across our gallery prompts, it draws crisp, balanced pelicans in pure SVG and builds sunset-lit arcade highways with dynamic road curves in a single HTML file. We seal its output now—while it still answers—to mark the waterline for the next four years."
+        "zh": "作为 2025 年多模态推理浪潮的标志性旗舰，Gemini 2.5 Pro 把百万级上下文、原生多模态理解与深度思考链融进了同一套权重。在我们的经典考题走廊里，它既能用纯 SVG 画出比例舒展、羽毛与车轮严丝合缝的骑车鹈鹕，也能在单文件 HTML 里搭起带晚霞山脉、动态弯道与氮气条的街机公路。2026 年秋，Google AI Studio 已对新调用正式关闭 gemini-2.5-pro 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列；所幸本馆早已在端口熄灯前抢先封存了它的核心切片。",
+        "en": "A defining flagship of the 2025 multimodal reasoning wave, Gemini 2.5 Pro united a million-token window, native multimodality, and built-in thinking inside one checkpoint. Across our gallery prompts, it drew crisp, balanced pelicans in pure SVG and built sunset-lit arcade highways with dynamic road curves in a single HTML file. By autumn 2026, Google AI Studio closed gemini-2.5-pro to new callers with HTTP 404 notices pointing toward Gemini 3.1 Pro and the Gemini 4 series—making our earlier captures permanent archival records."
       },
-      "sunsetCause": null,
+      "sunsetCause": {
+        "zh": "2026 年 10 月起 Google AI Studio 已对新调用关停 gemini-2.5-pro 端点（实测返回 HTTP 404 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列），本馆已将停服前采集的 5 件核心展品永久封存。",
+        "en": "Closed to new API callers on Google AI Studio from October 2026 (live probes return HTTP 404 directing migration to Gemini 3.1 Pro and the Gemini 4 series); five core exhibits captured prior to shutdown are permanently sealed."
+      },
       "lineage": [
         {
           "targetSlug": "deepseek-r1-zero",
@@ -553,7 +582,64 @@
           }
         }
       ],
-      "featuredExhibitId": "gemini-2-5-pro--pelican-svg"
+      "featuredExhibitId": "gemini-2-5-pro--pelican-svg",
+      "checkpointId": "models/gemini-2.5-pro",
+      "apiAliases": [
+        "gemini-2.5-pro"
+      ]
+    },
+    {
+      "slug": "deepseek-v4-pro-0813",
+      "name": "DeepSeek-V4-Pro (0813)",
+      "provider": {
+        "slug": "deepseek",
+        "name": "DeepSeek"
+      },
+      "eraSlug": "living-sky",
+      "status": "active",
+      "archetype": "frontier_anchor",
+      "openWeights": true,
+      "releasedAt": "2026-08-13",
+      "retiredAt": null,
+      "parameterScale": "Flagship Sparse MoE + MLA (V4-Pro 0813 Snapshot)",
+      "contextWindow": "256K",
+      "curatorEpitaph": {
+        "zh": "刻在八月十三日上的开源重型旗舰：对外始终叫 deepseek-v4-pro，但唯有钉住 0813 这枚日期坐标，才留得住这一刻的物理锋芒与鲁迅白描。",
+        "en": "The August 13 open-weights flagship: external calls say deepseek-v4-pro, yet only pinning the 0813 date stamp preserves this exact moment's physics craft and prose."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2026 年八月十三日定版的 DeepSeek-V4-Pro-0813，是 DeepSeek 第四代架构中面向复杂推理、单文件物理仿真与高难中文创作的重型旗舰快照。从 2025 年初野生自省的 R1-Zero 到 2026 年沉稳凌厉的 V4-Pro-0813，开源深度思考在一年半内完成了从科研惊雷到工业巅峰的蜕变：旋转六边形内的切向摩擦与碰撞法线一气呵成，深夜改按钮的杂文白描冷峻见骨。对外它以恒定的大版本别名 `deepseek-v4-pro` 示人，但本馆特以 `0813` 日期快照立碑并完成全十道母版 E4 密签封存，防止未来内部静默迭代抹去这一代开源重剑的本来面目。",
+        "en": "Timestamped August 13, 2026, DeepSeek-V4-Pro-0813 stands as the heavyweight open-weights flagship of DeepSeek's fourth generation, built for deep reasoning, single-file physics simulation, and razor-sharp Chinese prose. Across the eighteen months from R1-Zero's raw emergent monologues to V4-Pro-0813, open reasoning matured from a scientific shockwave into an industrial peak—handling spinning-hexagon tangential friction and spare Lu Xun satire with equal command. While external callers invoke the steady major-version alias `deepseek-v4-pro`, Modelapse monuments the exact `0813` checkpoint under E4 signatures so future silent refreshes cannot blur its legacy."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "deepseek-r1-zero",
+          "relation": "successor_of",
+          "note": {
+            "zh": "沿 DeepSeek 开源强化学习与 MLA 稀疏架构主干，将 2025 年初代慢思考推向 V4-Pro 重型旗舰巅峰",
+            "en": "Carried DeepSeek's open reinforcement-learning and MLA MoE lineage from R1-Zero to the heavyweight V4-Pro flagship"
+          }
+        },
+        {
+          "targetSlug": "gemini-4-carbon",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2026 年八月同期亮相的开源与闭源双极旗舰坐标，共同丈量当代工程与空间能力上限",
+            "en": "August 2026 open-weights and proprietary flagship counterparts defining the contemporary engineering frontier"
+          }
+        }
+      ],
+      "featuredExhibitId": "deepseek-v4-pro-0813--spinning-hexagon",
+      "checkpointId": "DeepSeek-V4-Pro-0813",
+      "apiAliases": [
+        "deepseek-v4-pro"
+      ],
+      "aliasDriftNote": {
+        "zh": "对外大版本别名 deepseek-v4-pro 名称恒定，而厂商内部按月日快照（如 0813）持续滚动迭代权重。本馆将本次真机实采严格锚定至 DeepSeek-V4-Pro-0813，确保后续同别名热更新不会回溯污染 2026 年 8 月快照的历史展品。",
+        "en": "The external major-version alias deepseek-v4-pro stays syntactically constant while underlying weights iterate across internal month-day snapshots such as 0813. Modelapse anchors this capture strictly to DeepSeek-V4-Pro-0813 so future hot swaps behind the same alias cannot retroactively blur the August 2026 record."
+      }
     }
   ]
 }

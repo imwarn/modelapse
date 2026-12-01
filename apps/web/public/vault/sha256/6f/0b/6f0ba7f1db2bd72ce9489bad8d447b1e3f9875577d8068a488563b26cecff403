@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <!-- 灯箱金属外框渐变 -->
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3A3F45"/>
+      <stop offset="50%" stop-color="#22252A"/>
+      <stop offset="100%" stop-color="#15171A"/>
+    </linearGradient>
+
+    <!-- 灯箱内部发光面板渐变 -->
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="85%" stop-color="#F5F7FA"/>
+      <stop offset="100%" stop-color="#E8ECEF"/>
+    </linearGradient>
+
+    <!-- 7号线翠绿色渐变 -->
+    <linearGradient id="line7Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00A859"/>
+      <stop offset="100%" stop-color="#00C268"/>
+    </linearGradient>
+
+    <!-- 阴影与发光滤镜 -->
+    <filter id="boxShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+    <filter id="greenGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#00A859" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1200" height="420" fill="#E2E6EA"/>
+
+  <!-- 灯箱主体外框 -->
+  <rect x="30" y="30" width="1140" height="360" rx="18" fill="url(#frameGrad)" filter="url(#boxShadow)"/>
+  <!-- 内嵌金属倒角线 -->
+  <rect x="40" y="40" width="1120" height="340" rx="12" fill="none" stroke="#525860" stroke-width="1.5"/>
+
+  <!-- 灯箱发光面板 -->
+  <rect x="46" y="46" width="1108" height="328" rx="8" fill="url(#panelGrad)"/>
+
+  <!-- 顶部翠绿色主题装饰条 -->
+  <path d="M 46 54 Q 46 46 54 46 L 1146 46 Q 1154 46 1154 54 L 1154 58 L 46 58 Z" fill="url(#line7Grad)"/>
+
+  <!-- 左上角：7号线标识 -->
+  <g transform="translate(80, 82)">
+    <rect x="0" y="0" width="44" height="44" rx="8" fill="#00A859"/>
+    <text x="22" y="31" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7</text>
+    <text x="56" y="22" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#1F2329">7号线</text>
+    <text x="56" y="40" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" fill="#646A73" letter-spacing="0.5">Line 7</text>
+  </g>
+
+  <!-- 右上角：开往方向提示 -->
+  <g transform="translate(880, 92)">
+    <text x="230" y="14" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" fill="#646A73" text-anchor="end">开往 青禾 方向</text>
+    <text x="230" y="32" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8F959E" text-anchor="end">To Qinghe</text>
+  </g>
+
+  <!-- 中央：当前站名「春风里 Chunfengli」 -->
+  <g transform="translate(600, 145)">
+    <text x="0" y="0" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="56" font-weight="800" fill="#111418" text-anchor="middle" letter-spacing="4">春风里</text>
+    <text x="0" y="34" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="600" fill="#00A859" text-anchor="middle" letter-spacing="1.5">Chunfengli</text>
+  </g>
+
+  <!-- 线路进度条区域 -->
+  <g transform="translate(0, 245)">
+    <!-- 左侧已过站灰线 -->
+    <line x1="120" y1="0" x2="600" y2="0" stroke="#C9CDD4" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- 右侧未过站翠绿线 -->
+    <line x1="600" y1="0" x2="870" y2="0" stroke="#00A859" stroke-width="10" stroke-linecap="round"/>
+    <!-- 方向箭头 -->
+    <polygon points="735,-11 755,0 735,11" fill="#00A859"/>
+
+    <!-- 左侧上一站：云桥（已过站置灰） -->
+    <g transform="translate(220, 0)">
+      <circle cx="0" cy="0" r="12" fill="#FFFFFF" stroke="#B0B5BA" stroke-width="5"/>
+      <text x="0" y="42" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600" fill="#9AA0A6" text-anchor="middle">云桥</text>
+      <text x="0" y="63" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#B0B5BA" text-anchor="middle">Yunqiao</text>
+    </g>
+
+    <!-- 当前站节点：春风里（翠绿色发光双环） -->
+    <g transform="translate(600, 0)">
+      <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#00A859" stroke-width="6" filter="url(#greenGlow)"/>
+      <circle cx="0" cy="0" r="8" fill="#00A859"/>
+    </g>
+
+    <!-- 右侧下一站：青禾 -->
+    <g transform="translate(870, 0)">
+      <circle cx="0" cy="0" r="12" fill="#FFFFFF" stroke="#00A859" stroke-width="5"/>
+      <text x="0" y="42" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="600" fill="#1F2329" text-anchor="middle">青禾</text>
+      <text x="0" y="63" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#646A73" text-anchor="middle">Qinghe</text>
+    </g>
+  </g>
+
+  <!-- 右侧标注：B口 · 春风里美术馆 -->
+  <g transform="translate(960, 215)">
+    <!-- 出口信息卡片背景 -->
+    <rect x="0" y="0" width="165" height="96" rx="10" fill="#F0F2F5" stroke="#DEE2E6" stroke-width="1.5"/>
+    
+    <!-- 经典地铁黄底黑字 B口 标识 -->
+    <rect x="14" y="14" width="44" height="32" rx="6" fill="#FFB800"/>
+    <text x="36" y="37" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="800" fill="#111418" text-anchor="middle">B口</text>
+
+    <!-- 出口箭头图标 -->
+    <path d="M 138 22 L 148 30 L 138 38 M 148 30 L 128 30" fill="none" stroke="#00A859" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 地点名称 -->
+    <text x="14" y="68" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#1F2329">春风里美术馆</text>
+    <text x="14" y="84" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#646A73">Chunfengli Art Museum</text>
+  </g>
+</svg>

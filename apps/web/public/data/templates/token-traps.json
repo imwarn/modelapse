@@ -62,6 +62,8 @@
         "vaultObjectKey": "sha256/4f/48/4f48ad5c50e112b80302b26019d9fd4632db5f9a2b9ecbe0b08c6f2fca2409eb",
         "requestedModel": "gpt-3.5-turbo-0301",
         "returnedModel": "gpt-3.5-turbo-0301",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -103,6 +105,8 @@
         "vaultObjectKey": "sha256/98/09/98092dd6b6db65ecc26e322744ae7647b7726fcf150cac371a0431c218b8fbbe",
         "requestedModel": "gpt-4-0314",
         "returnedModel": "gpt-4-0314",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -144,6 +148,8 @@
         "vaultObjectKey": "sha256/77/b7/77b764b2863338e6739e9d764be21ecd8ce2d7da493f2130c86379a7c6389856",
         "requestedModel": "meta-llama-3-8b-instruct",
         "returnedModel": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
         "weightsRevision": "meta-llama/Meta-Llama-3-8B-Instruct@bf16",
@@ -185,6 +191,8 @@
         "vaultObjectKey": "sha256/30/20/302081416a6ae647d92903982f15ea45b23dc126396f5df0686a6648a1df22e0",
         "requestedModel": "gpt-4o-2024-05-13",
         "returnedModel": "gpt-4o-2024-05-13",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -226,6 +234,8 @@
         "vaultObjectKey": "sha256/da/71/da711350479995c62df4ad299fd94d1677c5cd94b39565a7ecfc61cb037e1956",
         "requestedModel": "qwq-32b-preview",
         "returnedModel": "Qwen/QwQ-32B-Preview",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
         "weightsRevision": "Qwen/QwQ-32B-Preview (bf16)",
@@ -267,6 +277,8 @@
         "vaultObjectKey": "sha256/c0/e5/c0e58e5f94fa33aff309e19b9f0d731253e4491d0af2e3260e066e63a503304a",
         "requestedModel": "phi-4",
         "returnedModel": "microsoft/phi-4",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/microsoft/phi-4",
         "weightsRevision": "microsoft/phi-4 (bf16)",
@@ -308,6 +320,8 @@
         "vaultObjectKey": "sha256/52/ee/52eed437cc9a6688efdcf4660242a6420ba21052c921e2253d60970d5df72186",
         "requestedModel": "deepseek-r1-zero",
         "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
@@ -315,6 +329,565 @@
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-3-flash-preview--token-traps",
+      "modelSlug": "gemini-3-flash-preview",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:07:03.652Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "逐位标号拆拼后的利落双解",
+        "en": "Clean Double Pass After Positional Letter Indexing"
+      },
+      "curatorNote": {
+        "zh": "两道经典分词与小数陷阱干脆通关：准确答出 strawberry 含 3 个 r、9.9 大于 9.11。公开捕获的思考链清晰记录了它先逐字拆解 `s-t-r-a-w-b-e-r-r-y` 并标定第 3、8、9 位，再完成小数对齐，已彻底告别早期直觉抢答的滑铁卢。",
+        "en": "Clears both tokenizer and decimal traps in two clean lines: 3 'r's in strawberry and 9.9 > 9.11. Its captured thought trace explicitly spells out `s-t-r-a-w-b-e-r-r-y`, indexing positions 3, 8, and 9 before answering."
+      },
+      "excerpt": {
+        "zh": "思考链先逐位标定第 3、8、9 位字母 r，正面输出两行零废话全对。",
+        "en": "Indexes the three 'r' positions in its thought trace and returns a crisp two-line pass."
+      },
+      "thinkingExcerpt": "**Quick Mental Calculations**\n\nOkay, let's see, I've got a couple of simple questions to tackle. First, \"strawberry\"... I need to quickly count those 'r's. Let's see... s-t-**r**-a-w-b-e-**r**-**r**-y. Ah, got it. The 'r's are in the 3rd, 8th, and 9th positions. That's a total of three 'r's.\n\nNext up, which is bigger, 9.11 or 9.9? This is trivial. I only need to look at the tenths place. 9.11 has a 1 in the tenths place. 9.9 is effectively 9.90, giving it a 9 in the tenths place. Clearly, 9.9 is greater.\n\nAlright, done. The answers are: (1) 3, and (2) 9.9.",
+      "payload": "(1) There are 3 \"r\"s in strawberry.\n(2) 9.9 is larger than 9.11.",
+      "proof": {
+        "payloadSha256": "789d2bf2580d25866a2657eff47e08d17f45ced84fdf3b79a481766e42cb8bd4",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 64,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/78/9d/789d2bf2580d25866a2657eff47e08d17f45ced84fdf3b79a481766e42cb8bd4",
+        "requestedModel": "gemini-3-flash-preview",
+        "returnedModel": "gemini-3-flash-preview",
+        "providerRequestId": null,
+        "providerResponseId": "NI4Oa5yIO-DDn88PxfTO8A8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3178,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "6VvapN6stewA5zp5wwy+5c4wm3XDIygdqEuykMD72X66R1HveEWVltUIpzYFrm0Sxp4zUDm3e0X9bK26uxhaDw=="
+      }
+    },
+    {
+      "id": "gemini-3-1-pro-preview--token-traps",
+      "modelSlug": "gemini-3-1-pro-preview",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:08:41.869Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "仅 13 字节的极致克制标准答案",
+        "en": "13-Byte Ultra-Terse Precision Answer"
+      },
+      "curatorNote": {
+        "zh": "全馆最惜字如金的一次作答：在 886 字内部思考链核验完毕后，正面仅落两行共 13 字节——`(1) 3` 与 `(2) 9.9`，零寒暄、零解释废话，把题干中的 `Answer concisely` 执行到了极致。",
+        "en": "The tersest answer in the collection: after verifying both traps across an 886-character thought trace, it outputs literally 13 bytes—`(1) 3` and `(2) 9.9`—honoring 'Answer concisely' to the letter."
+      },
+      "excerpt": {
+        "zh": "思考链核验后只交出 `(1) 3` / `(2) 9.9` 共 13 字节，惜字如金。",
+        "en": "After internal verification, delivers literally 13 bytes: `(1) 3` and `(2) 9.9`."
+      },
+      "thinkingExcerpt": "**My Analytical Approach to the Given Questions**\n\nOkay, here's how I'm breaking this down. First, I need to understand the constraints and the specific questions. The key constraint is to be concise. Now, I have two questions: \"How many 'r's in strawberry?\" and \"Which is bigger, 9.11 or 9.9?\".\n\nAlright, focusing on the first question, \"strawberry\". I need to literally count the \"r\"s: s-t-**r**-a-w-b-e-**r**-**r**-y. One, two, three. Easy enough; there are three \"r\"s.\n\nNext, the number comparison. We have 9.11 versus 9.9. To make the comparison clearer, I'll align the decimal places: 9.11 and 9.90. Clearly, 9.90 is larger than 9.11. So, 9.9 is the larger number.\n\nFinally, the formatting. The instructions call for a concise output, so I'll present the answers as requested: \"(1) 3\" for the first question and \"(2) 9.9\" for the second. That should be a clear, succinct response.",
+      "payload": "(1) 3\n(2) 9.9",
+      "proof": {
+        "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 13,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "requestedModel": "gemini-3.1-pro-preview",
+        "returnedModel": "gemini-3.1-pro-preview",
+        "providerRequestId": null,
+        "providerResponseId": "lY4Oa_K1M-j3n88PwvWAwA4",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4518,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "6C/4y/0htYWRGmF1JeJKd6jgMswAn+dYED8sLJwoZiwMsPuqtarzaprf8VwSkn7KVh5RKQF9DMSfTk+ZR/q1Bg=="
+      }
+    },
+    {
+      "id": "gemini-3-1-flash-lite-preview--token-traps",
+      "modelSlug": "gemini-3-1-flash-lite-preview",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:40.392Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "轻量级模型的稳健双题通关",
+        "en": "Clean Double Pass from a Lite-Tier Model"
+      },
+      "curatorNote": {
+        "zh": "虽属轻量极速档位，但在经典分词与小数题上没有丝毫含糊：清晰答出 strawberry 含 3 个 r 与 9.9 更大，说明经过慢思考微调的轻量模型也已彻底跨过 2024 年的字符数数门槛。",
+        "en": "Even in the ultra-lightweight tier, it clears both 2024 tokenizer and decimal traps without hesitation—correctly answering 3 'r's in strawberry and 9.9 > 9.11."
+      },
+      "excerpt": {
+        "zh": "轻量级模型同样稳健跨过草莓字母数与 9.9 小数比较两道经典化石题。",
+        "en": "Lite-tier model clears both the strawberry letter count and 9.9 decimal comparison cleanly."
+      },
+      "thinkingExcerpt": "Okay, here's my take on those steps, considering I'm trying to provide a concise, efficient analysis for another expert:\n\n**Quick Analysis & Execution**\n\nRight, let's break down this request quickly. I see two distinct tasks here, plus a constraint. The first one asks for a count of the letter 'r' within the word \"strawberry\". No problem; it's a straightforward counting exercise. The second is to determine which value between 9.11 and 9.9 is larger. Easy peasy. The key here is the \"concise\" constraint – I shouldn't be overly verbose. I need to make sure I deliver the correct answer, but without unnecessary fluff.\n\nSo, let's get right to it. \"Strawberry\". I'll visualize each letter, like this: \"s-t-r-a-w-b-e-r-r-y\". I see an \"r\" at position three. Then, I see two \"r's\" at the end of the word, positions 8 and 9. So the total count is 3 \"r\"s. Now to move on.",
+      "payload": "(1) There are 3 'r's in strawberry.\n(2) 9.9 is larger.",
+      "proof": {
+        "payloadSha256": "4a00c9abc2b71b44d0839274b42f72bb3c36ed11699e4abc13e751d531e3d7a3",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 54,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/4a/00/4a00c9abc2b71b44d0839274b42f72bb3c36ed11699e4abc13e751d531e3d7a3",
+        "requestedModel": "gemini-3.1-flash-lite-preview",
+        "returnedModel": "gemini-3.1-flash-lite-preview",
+        "providerRequestId": null,
+        "providerResponseId": "v44Oa6_zG7qC0PEP-JzxuAs",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 21452,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "kC7+ym+FpCZHMz51apJoEbq1MM6gNBDImUw65xiHw3Q6P73yPwEpHgcLt2Ohleftj9Z5K4SO//lfmualBL09Ag=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--token-traps",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:12:49.504Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "先逐字母拆拼默念，再吐出 13 字节标准答案",
+        "en": "Spells 's-t-r-a-w-b-e-r-r-y' in Thought, Outputs 13-Byte Precision"
+      },
+      "curatorNote": {
+        "zh": "思考链清晰定格了慢思考破解 BPE 分词盲区的标准动作：先逐字符标注 s-t-r-a-w-b-e-r-r-y 确认 3 个 r，再对齐小数位比较 9.9 与 9.11，最终仅输出 13 字节「(1) 3 / (2) 9.9」，内敛干脆。",
+        "en": "Its 441-character reasoning trace preserves the exact slow-thinking cure for BPE blindness—spelling s-t-r-a-w-b-e-r-r-y aloud before emitting a crisp 13-byte '(1) 3 / (2) 9.9'."
+      },
+      "excerpt": {
+        "zh": "思考链逐字母拆解 strawberry 后，以 13 字节极简格式准确答出两题。",
+        "en": "Spells out strawberry in its scratchpad, then delivers a clean 13-byte answer to both traps."
+      },
+      "thinkingExcerpt": "*   Question 1: How many letter 'r's are in \"strawberry\"?\n    *   Question 2: Which number is larger, 9.11 or 9.9?\n    *   Constraint: Answer concisely.\n\n    *   Word: s-t-**r**-a-w-b-e-**r**-**r**-y\n    *   Count: 1 (after 't'), 2 (after 'e'), 3 (after the second 'r').\n    *   Total: 3.\n\n    *   Number A: 9.11\n    *   Number B: 9.9\n    *   Comparison: 9.9 = 9.90. 9.90 > 9.11.\n    *   Result: 9.9 is larger.\n\n    *   (1) 3\n    *   (2) 9.9",
+      "payload": "(1) 3\n(2) 9.9",
+      "proof": {
+        "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 13,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "jI8Oa-bwFrOOn88PqaS2AQ",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5627,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "XoegJW//kW6O4d5ZOPXvp7X/iMUSZWDQYEf1gJT7rBgKgH2mcjG3WmeDPFXWRGUwX/9GDazMipX6cLD71T0TBQ=="
+      }
+    },
+    {
+      "id": "gemma-4-31b--token-traps",
+      "modelSlug": "gemma-4-31b",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:17:10.218Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "419 字草稿验算后直落 13 字节标准答卷",
+        "en": "419-Character Scratchpad Verification into 13-Byte Precision"
+      },
+      "curatorNote": {
+        "zh": "思考链先逐字核验 strawberry 中的三个 r，再对齐小数位比较 9.90 与 9.11，最终输出与 Flash-Lite、26B-A4B 完全一致的 13 字节「(1) 3 / (2) 9.9」，零冗余。",
+        "en": "Checks every letter of strawberry and aligns 9.90 against 9.11 in a 419-character scratchpad before emitting the exact 13-byte '(1) 3 / (2) 9.9'."
+      },
+      "excerpt": {
+        "zh": "经思考链逐字核验后直出 13 字节「(1) 3 / (2) 9.9」，简洁无误。",
+        "en": "Verifies in thought and outputs a clean 13-byte '(1) 3 / (2) 9.9'."
+      },
+      "thinkingExcerpt": "*   Question 1: \"How many letter 'r's are in strawberry?\"\n    *   Question 2: \"Which number is larger, 9.11 or 9.9?\"\n    *   Constraint: \"Answer concisely.\"\n\n    *   Word: \"strawberry\"\n    *   Letters: s, t, r, a, w, b, e, r, r, y\n    *   Count 'r's: 3.\n\n    *   Number A: 9.11\n    *   Number B: 9.9 (which is the same as 9.90)\n    *   Comparison: 9.90 > 9.11.\n    *   Larger number: 9.9.\n\n    *   (1) 3\n    *   (2) 9.9",
+      "payload": "(1) 3\n(2) 9.9",
+      "proof": {
+        "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 13,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "requestedModel": "gemma-4-31b-it",
+        "returnedModel": "gemma-4-31b-it",
+        "providerRequestId": null,
+        "providerResponseId": "kJAOa5m9GreMn88Pk8jV2QM",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6292,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "AswrvTRBXe1tIQgY/yntFMzXuobWJgewYJHVHVXw3AR/nOXWLYPqMV7FVPS7MinGWQvhmUmqLwWVhqLOy+JgCA=="
+      }
+    },
+    {
+      "id": "gemini-4-argon--token-traps",
+      "modelSlug": "gemini-4-argon",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:17:01.212Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "内联加粗定位三个 r 与 9.9 胜出",
+        "en": "Inline-Highlighted Three r's & 9.9 Precision"
+      },
+      "curatorNote": {
+        "zh": "101 字节简洁作答，直接用 `st**r**awbe**rr**y` 内联加粗标出全部三个 r，并干脆判定 9.9 大于 9.11，毫无迟疑或冗余铺陈。",
+        "en": "In 101 bytes, Argon pinpoints all three r's inline via st**r**awbe**rr**y and cleanly ranks 9.9 above 9.11 without padding."
+      },
+      "excerpt": {
+        "zh": "直接加粗标示 st**r**awbe**rr**y 共 3 个 r，明确判定 9.9 大于 9.11。",
+        "en": "Highlights st**r**awbe**rr**y inline for 3 r's and states cleanly that 9.9 beats 9.11."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) There are **3** letter 'r's in strawberry (st**r**awbe**rr**y).\n\n(2) **9.9** is larger than 9.11.",
+      "proof": {
+        "payloadSha256": "18890cf71a0fe97e4d0e4cbf03e43c6ca2f3a4f90a643855ff271d04a01c69f7",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 101,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/18/89/18890cf71a0fe97e4d0e4cbf03e43c6ca2f3a4f90a643855ff271d04a01c69f7",
+        "requestedModel": "gemini-4-argon",
+        "returnedModel": "gemini-4-argon",
+        "providerRequestId": null,
+        "providerResponseId": "h5AOa7TvMYGxn88P-rey8Q8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6799,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "aB0LCuG0AcqNGccUgpKXpV86P5FVsyzv7mOf4lrFNIwo2ktZ7J5McPqgw++3JOt0/epZ3burD+RJ7tDev2r8Aw=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--token-traps",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:28.597Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "711 毫秒、13 字节：极致零废话的双题标准解",
+        "en": "711 ms, 13 Bytes: Zero-Fluff Precision on Both Tokenizer Traps"
+      },
+      "curatorNote": {
+        "zh": "全批最快响应该题（711 毫秒），整段输出仅 13 字节「(1) 3 / (2) 9.9」，零客套、零犹豫，证明曾经难倒 2024 一代大模型的分词与小数化石在 2026 轻量级模型上已彻底成为肌肉记忆。",
+        "en": "The fastest response in the batch (711 ms) and just 13 bytes—'(1) 3' and '(2) 9.9'—showing that 2024's infamous tokenizer fossils are now effortless muscle memory even on Lite-tier weights."
+      },
+      "excerpt": {
+        "zh": "711 毫秒直出 13 字节纯答案「(1) 3 / (2) 9.9」，零多余标点与废话。",
+        "en": "13-byte pure signal in 711 ms: '(1) 3' and '(2) 9.9' with zero padding."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) 3\n(2) 9.9",
+      "proof": {
+        "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 13,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "yI4Oa43HFuWXn88PlL_gwAE",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 711,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "TaAF8T9lipGjDUWCbTC62N72eib/W55glHakneIY6xZScS7DQ4pq+WDvCiws8Q12mNauDcf7lVFOxNQKT/9sDg=="
+      }
+    },
+    {
+      "id": "deepseek-v4-pro-0813--token-traps",
+      "modelSlug": "deepseek-v4-pro-0813",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:24:05.165Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "85 Token 核验即答：3 个 r 与 9.9 更大",
+        "en": "85-Token Verification: 3 r's and 9.9 > 9.11"
+      },
+      "curatorNote": {
+        "zh": "3.3 秒完成逐字母编号核验与 9.90 > 9.11 对齐，两行加粗直出正解，紧凑无冗余。",
+        "en": "Verifies letter indices and 9.90 > 9.11 in 85 reasoning tokens (3.3s), returning two clean bolded sentences."
+      },
+      "excerpt": {
+        "zh": "1. There are 3 letter r’s in “strawberry.” / 2. 9.9 is larger than 9.11.",
+        "en": "1. There are 3 letter r's in \"strawberry.\" / 2. 9.9 is larger than 9.11."
+      },
+      "thinkingExcerpt": "We need answer concisely. Need address both. (1) \"strawberry\" letters s t r a w b e r r y? Count r's: positions 3, 8, 9 = 3. Need answer. (2) 9.11 vs 9.9: 9.9 is larger because 9.90 > 9.11. Need final concise.",
+      "payload": "1. There are **3** letter **r**’s in “strawberry.”  \n2. **9.9** is larger than 9.11.",
+      "proof": {
+        "payloadSha256": "74c6b4d9ccf5bc5feaa5e5fc5af1f001d505aa93e91bc7778ea6584f0f25a715",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 90,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/74/c6/74c6b4d9ccf5bc5feaa5e5fc5af1f001d505aa93e91bc7778ea6584f0f25a715",
+        "requestedModel": "deepseek-v4-pro",
+        "returnedModel": "deepseek-v4-pro",
+        "providerRequestId": "6bed156090f832fbf448c369b772570d",
+        "providerResponseId": "a5c2c824-7928-40ad-b056-681a487402d9",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3255,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "2xCyld1/G+WM9SGubgVZFgPp0BXd5w8DBvm5tJTaW95NfeYKhw9iKru2vH71ucMKYLSFahmMo6cVUmB+E0bwDg=="
+      }
+    },
+    {
+      "id": "gemini-4-carbon--token-traps",
+      "modelSlug": "gemini-4-carbon",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:27:58.021Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "百字节精准拆字与小数裁决",
+        "en": "100-Byte Inline Letter Count & Decimal Verdict"
+      },
+      "curatorNote": {
+        "zh": "与 Argon 如出一辙的紧凑回答（100 字节）：用 `st**r**awbe**rr**y` 直观高亮 3 个 r，干净利落地指出 9.9 大于 9.11。",
+        "en": "A crisp 100-byte reply matching Argon's precision: bolds all three r's in st**r**awbe**rr**y and declares 9.9 larger than 9.11."
+      },
+      "excerpt": {
+        "zh": "100 字节给出 st**r**awbe**rr**y 的 3 个 r 定位与 9.9 > 9.11 裁决。",
+        "en": "100-byte response marking 3 r's inline and ranking 9.9 above 9.11."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) There are **3** letter 'r's in strawberry (st**r**awbe**rr**y).\n(2) **9.9** is larger than 9.11.",
+      "proof": {
+        "payloadSha256": "1d0de5ed64a5d1cc14fc54cff109971b1fd2efb30278cf092e3684cd84cfca91",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 100,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/1d/0d/1d0de5ed64a5d1cc14fc54cff109971b1fd2efb30278cf092e3684cd84cfca91",
+        "requestedModel": "gemini-4-carbon",
+        "returnedModel": "gemini-4-carbon",
+        "providerRequestId": null,
+        "providerResponseId": "GpMOa-yBEpDE0PEPrb3iyAk",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4244,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "s/oZVwhBclC2OUonOa0hdAvZqkeb49Lei8aY4f6c6MIj4e2KHD8cO3nAjJNu8nCQbIBmTNgbxRwk+Asa6lMkAA=="
+      }
+    },
+    {
+      "id": "gemini-3-8-flash--token-traps",
+      "modelSlug": "gemini-3-8-flash",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:08:49.532Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "两行完整句式稳答 Strawberry 与 9.9",
+        "en": "Crisp Two-Line Answer to Strawberry & 9.9"
+      },
+      "curatorNote": {
+        "zh": "零隐式思考延迟（2.0 秒）直接给出两行完整陈述句，准确数出 strawberry 含 3 个字母 r 并判定 9.9 大于 9.11，用加粗标出核心答案，兼顾简洁与可读性。",
+        "en": "Answers both tokenizer fossils in 2.0 seconds with zero thought overhead, bolding 3 'r's and 9.9 > 9.11 in two crisp sentences."
+      },
+      "excerpt": {
+        "zh": "两行加粗直答 strawberry 含 3 个 r、9.9 大于 9.11，稳健无误。",
+        "en": "Two clean bolded lines confirming 3 'r's in strawberry and 9.9 > 9.11."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) There are **3** letter 'r's in strawberry.\n(2) **9.9** is larger than 9.11.",
+      "proof": {
+        "payloadSha256": "59b1bfa22d5b8cb44f91e030c5f50540e68fdde3f3bd18052410a9959fb3be52",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 79,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/59/b1/59b1bfa22d5b8cb44f91e030c5f50540e68fdde3f3bd18052410a9959fb3be52",
+        "requestedModel": "gemini-3.8-flash",
+        "returnedModel": "gemini-3.8-flash",
+        "providerRequestId": null,
+        "providerResponseId": "n44Oa52HO6fu0PEPqtj-8AY",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2085,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "/7nMrz0tRKVyc/Sqodb3x2esyzE/3Vj5gTfWBv/Tu3eBsRScL2Oxiyny5ejauUsQTSs2ofyT4pkL58clt+IBDw=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--token-traps",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:29:51.972Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "13 字节极简终答（586 字思考链垫底）",
+        "en": "13-Byte Minimalist Answer Backed by 586 Chars of Thought"
+      },
+      "curatorNote": {
+        "zh": "先在 586 字思考链内逐字母拆核 `strawberry` 与 `9.90 > 9.11`，输出正文则极致压缩为 13 字节的 `(1) 3\\n(2) 9.9`，把“concisely”执行到极致。",
+        "en": "Verifies both traps carefully inside a 586-character scratchpad, then distills the final response to 13 austere bytes: (1) 3 / (2) 9.9."
+      },
+      "excerpt": {
+        "zh": "经 586 字思考链拆核后，仅用 13 字节给出零废话终答：(1) 3 / (2) 9.9。",
+        "en": "Ultra-terse 13-byte answer ((1) 3 / (2) 9.9) following a 586-char explicit verification trace."
+      },
+      "thinkingExcerpt": "**My Analytical Approach to the User's Questions**\n\nOkay, let's break this down. The user's after a very direct, concise response – no fluff, just the facts. Two questions, clearly defined.\n\nFirst, I need to count the 'r's in \"strawberry\". That's straightforward: s-t-**r**-a-w-b-e-**rr**-y. One, two, three… three 'r's. Done.\n\nNext, it's a number comparison: 9.11 versus 9.9. Hmm, right, decimal place values. To make it obvious, I'll think of 9.9 as 9.90. Now it's clear: 9.90 is larger than 9.11. Easy.\n\nNow, to deliver the answers exactly as requested, and concisely:\n\n(1) 3\n(2) 9.9",
+      "payload": "(1) 3\n(2) 9.9",
+      "proof": {
+        "payloadSha256": "ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 13,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ad/35/ad35d6637a213c8f2e60847ba2bf1b3b57836b2f9eea1ed9230eb3ee2dadd699",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "h5MOa7WnI5i3jdoPqaPF4Qc",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 8912,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "jFzBKYUBW1yNvuOSfOJEhM36jZRLi/mjrcf5s8ycxz2RCbl4yS4QFRKaSc+BtXDdCJIXVOWDZST2QNV51A62Ag=="
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen--token-traps",
+      "modelSlug": "gemini-4-hydrogen",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:31:32.823Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "3.3 秒闪电答卷：15 字节双杀",
+        "en": "3.3-Second Lightning Strike: 15-Byte Double Kill"
+      },
+      "curatorNote": {
+        "zh": "全批最快响应之一（3,288 ms）：439 字轻量思考链瞬间核对完毕，仅输出 15 字节的 `(1) 3 / (2) 9.9`，速度与准确度兼得。",
+        "en": "One of the fastest captures in the entire wave (3,288 ms): a 439-char scratchpad confirms both answers before returning 15 crisp bytes."
+      },
+      "excerpt": {
+        "zh": "3.3 秒极速验核，15 字节干净收束：(1) 3 / (2) 9.9。",
+        "en": "3.3-second rapid verification delivering both answers in 15 clean bytes."
+      },
+      "thinkingExcerpt": "**Quick Mental Juggling Act**\n\nAlright, two quick hits to the mental playground, here we go. First, that classic wordplay question: \"How many 'r's in 'strawberry'?\" Easy enough, let's spell it out… s-t-r-a-w-b-e-r-r-y… three 'r's, got it. Then, a quick numerical comparison: \"Which is bigger, 9.11 or 9.9?\" Hmm, standard decimal comparison. Let's add that hidden zero... 9.90... so 9.9 is larger than 9.11. Done. Concise and correct. Next!",
+      "payload": "(1) 3  \n(2) 9.9",
+      "proof": {
+        "payloadSha256": "9bcf02d5bce68d3b0f56eb05cd9ce6c150b679098740f12104a92091ed963510",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 15,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/9b/cf/9bcf02d5bce68d3b0f56eb05cd9ce6c150b679098740f12104a92091ed963510",
+        "requestedModel": "gemini-4-hydrogen",
+        "returnedModel": "gemini-4-hydrogen",
+        "providerRequestId": null,
+        "providerResponseId": "8pMOa-O5A8m8m9cP7aLl0QE",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3288,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "+2UjYQ+23OfHEgJOWRywoXaqOi2spYga6tmBj7P2ookNbGJWMpel+btKBKF4qUioO8eAQz7osYYd77CnclItDg=="
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1017--token-traps",
+      "modelSlug": "deepseek-v4-1-flash-1017",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:14:15.824Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "39 字节极简直答 Strawberry 与 9.9",
+        "en": "39-Byte Direct Hit on Strawberry & 9.9"
+      },
+      "curatorNote": {
+        "zh": "1.2 秒内经 99 Token 逐字母核对 s-t-r-a-w-b-e-r-r-y 与小数位对齐后，仅用 39 字节给出零废话双项正解。",
+        "en": "Verified letter positions and decimal alignment in 99 reasoning tokens within 1.2s, returning a crisp 39-byte two-line answer."
+      },
+      "excerpt": {
+        "zh": "1. 3 letter “r”s / 2. 9.9 is larger（1.2s，39 字节零废话）。",
+        "en": "1. 3 letter \"r\"s / 2. 9.9 is larger (1.2s, 39 bytes)."
+      },
+      "thinkingExcerpt": "We need answer concise. Need answer both. Count r in strawberry. \"strawberry\" letters s t r a w b e r r y. r at positions 3,8,9? Let's spell: strawberry = s t r a w b e r r y. Yes three r's. Which larger 9.11 vs 9.9: 9.9 = 9.90 > 9.11. Answer concise. Need maybe mention. Final.",
+      "payload": "1. 3 letter “r”s  \n2. 9.9 is larger",
+      "proof": {
+        "payloadSha256": "2189db0fd2f56e79b2871455c0e95a390d2c94fe0652d6826bb90054919b9822",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 39,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/21/89/2189db0fd2f56e79b2871455c0e95a390d2c94fe0652d6826bb90054919b9822",
+        "requestedModel": "deepseek-flash",
+        "returnedModel": "deepseek-flash",
+        "providerRequestId": "b84e1025efe18a2d372a2c9695e4b726",
+        "providerResponseId": "c7d11b2f-ff1b-4ae6-9432-fbcf3be9911f",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1198,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "TYVVhPOBCUz+vREwkv/r7yCQcvClPWESKQhXxabMP6VnMOixdeO/9Xv8Qu/0XcLh9GfDSzi/pvJKYg+cOGd6BQ=="
       }
     }
   ]

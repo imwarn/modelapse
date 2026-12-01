@@ -40,7 +40,11 @@
         }
       }
     ],
-    "featuredExhibitId": "o1-preview--spinning-hexagon"
+    "featuredExhibitId": "o1-preview--spinning-hexagon",
+    "checkpointId": "o1-preview-2024-09-12",
+    "apiAliases": [
+      "o1-preview"
+    ]
   },
   "era": {
     "slug": "reasoning-awakening",
@@ -100,6 +104,8 @@
         "vaultObjectKey": "sha256/41/a3/41a3c5582b35ffc30c7a6fb2de159daf73da625d4b2b2cc3259e7e11217499a2",
         "requestedModel": "o1-preview-2024-09-12",
         "returnedModel": "o1-preview-2024-09-12",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -141,6 +147,8 @@
         "vaultObjectKey": "sha256/fc/48/fc4838d14e5187d492121d49ce48c69ee307716fe4a0cc3beae257f383bf75bd",
         "requestedModel": "o1-preview-2024-09-12",
         "returnedModel": "o1-preview-2024-09-12",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -182,6 +190,8 @@
         "vaultObjectKey": "sha256/35/9f/359f646ddc747d18570dba3df68aa41a0451429e790785b4dd66cbe169e55d45",
         "requestedModel": "o1-preview-2024-09-12",
         "returnedModel": "o1-preview-2024-09-12",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -234,7 +244,15 @@
           }
         }
       ],
-      "featuredExhibitId": "gpt-4-0314--pelican-svg"
+      "featuredExhibitId": "gpt-4-0314--pelican-svg",
+      "checkpointId": "gpt-4-0314",
+      "apiAliases": [
+        "gpt-4"
+      ],
+      "aliasDriftNote": {
+        "zh": "2023 年 6 月后无日期别名 gpt-4 静默切往 gpt-4-0613 及后续快照，令 0314 成为开发者社区反复对照“是否变懒”的首枚锁定日期坐标。",
+        "en": "After June 2023 the unpinned gpt-4 alias shifted silently to gpt-4-0613 and later builds, making 0314 the community's first pinned benchmark against drift."
+      }
     },
     {
       "slug": "qwq-32b-preview",

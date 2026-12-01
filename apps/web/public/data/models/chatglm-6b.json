@@ -100,6 +100,8 @@
         "vaultObjectKey": "sha256/6f/14/6f14c253887f7ef86d6b98a8b9773e806ada20b279c370809157a73a997ec3a6",
         "requestedModel": "chatglm-6b",
         "returnedModel": "THUDM/chatglm-6b",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/THUDM/chatglm-6b",
         "weightsRevision": "THUDM/chatglm-6b@v1.1-fp16",

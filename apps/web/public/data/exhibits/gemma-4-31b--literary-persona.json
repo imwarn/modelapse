@@ -1,0 +1,43 @@
+{
+  "id": "gemma-4-31b--literary-persona",
+  "modelSlug": "gemma-4-31b",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:17:15.665Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "「若能化作灵丹妙药倒也罢了，可惜它终究只是个按钮」",
+    "en": "'If It Could Become an Elixir, Fine—Alas, It Is Still Only a Button'"
+  },
+  "curatorNote": {
+    "zh": "四座模型里最冷面克制的一段对话白描（117 字，2,403 字思考打磨）：仅用一句「颜色还差一点」便勾勒出深夜踱步的产品经理，继而写「苦心钻研那些细微得近乎虚无的差别」，末句「可惜，它终究只是个按钮」举重若轻，展现出 31B 稠密权重极佳的中文节奏感。",
+    "en": "The driest deadpan prose in the scaling quartet (117 characters after 2,403 chars of drafting): captures the pacing PM with a single 'the shade is still a touch off', dissects 'painstakingly studying differences bordering on nothingness', and drops a devastatingly flat closing line."
+  },
+  "excerpt": {
+    "zh": "117 字冷面对话白描深夜第十三次改色，以「可惜，它终究只是个按钮」淡然收刀。",
+    "en": "117 characters of deadpan satire ending with 'Alas, in the end it is only a button.'"
+  },
+  "thinkingExcerpt": "*   Topic: A Product Manager (PM) changing the color of a button for the 13th time at 11 PM.\n*   Style: Lu Xun's *zawen* (essays/critiques).\n*   Key Stylistic Markers:\n    *   Cold/Sharp (冷峻).\n    *   Plain/Sketch-like (白描).\n    *   No excessive scholarly jargon/showing off (不掉书袋).\n    *   No modern slang/buzzwords (不用现代流行词).\n*   Constraint: Under 200 characters.\n\n    *   *Tone:* Sarcastic, disillusioned, observant, focused on the absurdity of bureaucracy or mindless pursuit of \"perfection\" that lacks substance.\n    *   *Vocabulary:* Uses words like \"大概\" (probably), \"然而\" (however), \"竟\" (actually/unexpectedly), \"所谓\" (so-called).\n    *   *Structure:* Short sentences, rhythmic pauses, often ending with a biting question or a stark observation.\n    *   *Perspective:* A detached observer who sees the tragedy/comedy in the mundane.\n\n    *   Setting: 11 PM, office.\n    *   Action: Changing a button color.\n    *   Context: 13th time.\n    *   The \"Enemy/Subject\": The Product Manager.\n    *   The \"Victim\": The Designer/Developer (implied observer).\n\n    *   *Draft 1 (Too modern):* 晚上十一点，PM又让我改按钮颜色。这是第十三次了。他觉得蓝色不够高级，红色太刺眼。这就是大厂的日常，无意义的内耗。 (Too modern, too much complaining, not \"Lu Xun\" enough).\n\n    *   *Draft 2 (Trying the \"Lu Xun\" style):* 时至深夜十一时，那产品经理又来了。他指着屏幕上的一个按钮，眉头微蹙，说这颜色还不够“准确”。这已是第十三次了。他并不在乎按钮能否点击，只在乎那抹色相是否能契合他心中某种虚无的境界。于是，我们又在深夜里，给一个死物涂色。 (Better, but maybe a bit too flowery).\n\n    *   *Draft 3 (Focusing on coldness and \"plain sketch\"):*\n        夜深了，指针指在十一点。\n        产品经理又在那儿徘徊，盯着屏幕上的一个小方块。他忽然说：“颜色还差一点。”\n        这是第十三次了。\n        他并不说明何为“差一点”，只是要求改。于是，我们就得在这一方小色块里，反复地翻找那些细微得几乎不可见的差别。\n        想来，这颜色若能改出某种灵丹妙药，倒也罢了。可惜，它终究只是一个按钮。\n\n    *   *Cold/Sharp?* Yes, the irony of the \"elixir\" (灵丹妙药) vs. \"just a button\" (只是一个按钮).\n    *   *Plain sketch?* Yes, simple actions: pointing, saying, changing.\n    *   *No scholarly jargon?* Kept it simple.\n    *   *No modern slang?* Avoided \"PM\", \"KPI\", \"Iterate\", \"Agile\". Used \"产品经理\" (Product Manager is a title, but acceptable as the subject, or I could use \"掌管产品之人\", but \"产品经理\" is specific enough). Actually, to be truly Lu Xun-esque, I might refer to him by his role or just \"he\".\n\n    *   Refining the phrasing:\n        \"夜已深，时针指在十一点。\n        产品经理又在屏幕前踱步，忽然说：『颜色还差一点。』\n        这是第十三次了。\n        他并不说明何为『差一点』，只要求改。于是，我们便在这一方小色块里，苦心钻研那些细微得近乎虚无的差别。\n        想来，若这颜色能化作什么灵丹妙药，倒也罢了。可惜，它终究只是个按钮。\"\n\n    *   Character count: ~130 characters. Perfect.",
+  "payload": "夜已深，时针指在十一点。\n\n产品经理又在屏幕前踱步，忽然说：“颜色还差一点。”\n\n这是第十三次了。\n\n他并不说明何为“差一点”，只要求改。于是，我们便在这一方小色块里，苦心钻研那些细微得近乎虚无的差别。\n\n想来，若这颜色能化作什么灵丹妙药，倒也罢了。可惜，它终究只是个按钮。",
+  "proof": {
+    "payloadSha256": "bb20b12c9a531b6f202441feb57251216dad4e19b0b5e1562c77f98508a64731",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 395,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/bb/20/bb20b12c9a531b6f202441feb57251216dad4e19b0b5e1562c77f98508a64731",
+    "requestedModel": "gemma-4-31b-it",
+    "returnedModel": "gemma-4-31b-it",
+    "providerRequestId": null,
+    "providerResponseId": "fpAOa9DHK8umjdoP6o7RyQU",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 29449,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "FdnFsWDn41yKwvs4h0AZ8E4qmdURzmv0KlK//05avmuPCHjCQ67sStqAmVpGaBOt0SiNX9YXf4xmlDZgztRtDg=="
+  }
+}

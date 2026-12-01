@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/a5/02/a50248e3d487a406c7def4428a53db1a1cfe1b385f9529ebec4d0e04b17112d7",
     "requestedModel": "gemini-2.5-pro",
     "returnedModel": "gemini-2.5-pro-preview-06-05",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-cli-direct",
     "sourceUrl": null,
     "weightsRevision": null,

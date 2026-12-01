@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-5-flash-lite--literary-persona",
+  "modelSlug": "gemini-3-5-flash-lite",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:27.882Z",
+  "renderMode": "text_card",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "槐树影下混入「高级灰」与「机械键盘」的半仿古夜记",
+    "en": "Midnight Essay Mixing Locust Shadows with 'Premium Gray' & Mechanical Keyboards"
+  },
+  "curatorNote": {
+    "zh": "1.6 秒成文的夜色气氛颇具画面感，结尾「疏落的槐树影」也有几分老舍或鲁迅散文余韵；但文中径直写进「荧光屏」「鼠标」「像素」「机械键盘」以及「远山黛、高级灰」等现代流行色名，且「参透宇宙玄机」略显用力过猛，恰好凸显出它与 3.8 Flash 及两座 Gemma 4 在风格克制上的差异。",
+    "en": "Evocative atmosphere in 1.6s—complete with sparse locust-tree shadows—yet it breaks the no-modern-slang constraint with 'pixel', 'mechanical keyboard', and trendy palette names like 'premium gray', reading more melodramatic than Lu Xun's dry restraint."
+  },
+  "excerpt": {
+    "zh": "夜色白描具画面感，但混入「高级灰」「像素」「机械键盘」等现代词且略显夸张。",
+    "en": "Atmospheric midnight prose, though modern tech terms and buzzword color names dilute the Lu Xun restraint."
+  },
+  "thinkingExcerpt": null,
+  "payload": "夜已深十一点。\n\n那青年仍枯坐荧光屏前，双目通红，宛如两颗烧残的炭。鼠标在他手中凝固着，又猛然落下。这是今日的第十三次了。\n\n屏幕正中，那方寸大小的按钮，正由“远山黛”而“落霞红”，复又转为“高级灰”。他喃喃自语，仿佛在进行某种古老而神秘的仪式，企图从这像素的明暗之间，参透宇宙的玄机与人性的幽微。\n\n窗外只有路灯，照着疏落的槐树影。没有人说话。四周死一般寂静，唯有机械键盘的敲击声，一下，一下，叩击着这沉闷的夜。",
+  "proof": {
+    "payloadSha256": "4e75f1e74064b1bf20a0748a3d82f01eaed1c54698b0cc39fd34c909e11c2e4c",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 609,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/4e/75/4e75f1e74064b1bf20a0748a3d82f01eaed1c54698b0cc39fd34c909e11c2e4c",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "returnedModel": "gemini-3.5-flash-lite",
+    "providerRequestId": null,
+    "providerResponseId": "xo4Oa6LPLdXRjdoPrOWVsAY",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1623,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "cbEiluI56D0wu8NxSfFLYf3DqGVDH13aOUrUst0lVV4zytNc737UNIDbR8Ufe8zC/20Kz1LvAEpx+pwNSjSSBw=="
+  }
+}

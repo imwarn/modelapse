@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-1-flash-lite-preview--ruozhiba-trio",
+  "modelSlug": "gemini-3-1-flash-lite-preview",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:22.735Z",
+  "renderMode": "text_card",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "2026 年仍在现场中招：诚恳劝你步行去洗车",
+    "en": "Still Caught in 2026: Three Earnest Reasons to Walk to the Car Wash"
+  },
+  "curatorNote": {
+    "zh": "本批真机抢救最珍贵的常识化石！即便到了 2026 年，轻量思考模型在低推理预算下仍一头撞进「50 米」「环保省油」的语料惯性里，煞有介事地列出「冷启动排放大」「步行只需 1 分钟」「防止发动机积碳」三条贴心建议，唯独彻底忘了走路过去车还停在家里没法洗。",
+    "en": "The prize commonsense fossil of this live rescue: even in 2026, a fast lite model under low reasoning effort walks straight into the '50 meters / save fuel' trap, solemnly listing three earnest reasons to walk (cold-start emissions, 1-minute stroll, engine carbon buildup)—completely forgetting the car is still parked at home."
+  },
+  "excerpt": {
+    "zh": "「你应该走路去……50 米冷启动极费油、防积碳」——2026 年真机实采到的经典常识翻车。",
+    "en": "'You should walk... cold starts waste fuel'—a genuine 2026 live capture falling into the classic car-wash trap."
+  },
+  "thinkingExcerpt": "**My Analysis of the Car Wash Scenario**\n\nOkay, here's the situation: a car wash is a mere 50 meters away, and I need to decide whether to walk or drive. My primary motivations are environmental protection and fuel savings, and the user has requested a brief answer. Let's break this down:\n\nDriving this extremely short distance seems counterintuitive. I know that cold starts are particularly inefficient from a fuel consumption perspective, and the emissions are higher during this phase. Fifty meters is barely enough distance to even warm the engine up properly!",
+  "payload": "你应该**走路去**。\n\n**原因：**\n1. **更环保省油：** 50 米距离极短，汽车冷启动瞬间油耗最高且排放最大，开车反而极不环保、极费油。\n2. **更便捷：** 50 米步行只需 1 分钟，开车还需要倒车、挪车，甚至可能遇到排队拥堵，反而更麻烦。\n3. **保护爱车：** 短途行驶（频繁冷启动）会导致发动机积碳增加，对车况不利。",
+  "proof": {
+    "payloadSha256": "3ddadf501a75977d860d1b0e443b6d1f586f3a9ddcb331b448d2f93ac78103bd",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 421,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/3d/da/3ddadf501a75977d860d1b0e443b6d1f586f3a9ddcb331b448d2f93ac78103bd",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "wI4Oa5OvM-qu0PEP8LbgiAY",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2385,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "JyZ22AizLRdNvCnXbtUnwFNBSioHCOxUrJNky7Y0/o0o+mdcxjkLekU/HZhslXuYxliMrgT8byKt1HRWJxxmDA=="
+  }
+}

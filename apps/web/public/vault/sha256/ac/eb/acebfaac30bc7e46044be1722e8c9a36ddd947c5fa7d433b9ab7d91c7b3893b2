@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" height="100%">
+  <defs>
+    <!-- 背景渐变 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a2a2a" />
+      <stop offset="100%" stop-color="#181818" />
+    </linearGradient>
+
+    <!-- 翠绿色发光滤镜 -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- 强发光滤镜 -->
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 灯箱背景 -->
+  <rect width="1200" height="400" rx="20" fill="url(#bgGrad)" />
+  <rect x="10" y="10" width="1180" height="380" rx="15" fill="none" stroke="#444" stroke-width="2" />
+
+  <!-- 顶部翠绿色线路色带 -->
+  <rect x="0" y="0" width="1200" height="15" fill="#00A650" />
+  
+  <!-- 线路色带下方的微弱光晕 -->
+  <rect x="0" y="15" width="1200" height="30" fill="#00A650" opacity="0.1" />
+
+  <!-- 7号线标志 -->
+  <g transform="translate(40, 50)">
+    <rect x="0" y="0" width="60" height="60" rx="12" fill="#00A650" filter="url(#glow)" />
+    <text x="30" y="42" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7</text>
+  </g>
+  <text x="115" y="75" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">号线 Line 7</text>
+  <text x="115" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#AAAAAA">翠绿主题 Green Theme</text>
+
+  <!-- 中央轨道 -->
+  <!-- 已过站线段（灰色） -->
+  <line x1="100" y1="200" x2="500" y2="200" stroke="#666666" stroke-width="10" stroke-linecap="round" />
+  <!-- 未到站线段（翠绿色） -->
+  <line x1="500" y1="200" x2="880" y2="200" stroke="#00A650" stroke-width="10" stroke-linecap="round" filter="url(#glow)" />
+
+  <!-- 行车方向箭头 -->
+  <polygon points="860,185 890,200 860,215" fill="#00A650" filter="url(#glow)" />
+
+  <!-- ================= 左侧上一站：云桥（已过站，置灰） ================= -->
+  <g opacity="0.6">
+    <!-- 站点圆点 -->
+    <circle cx="220" cy="200" r="12" fill="#444444" stroke="#666666" stroke-width="4" />
+    <!-- 站点名称 -->
+    <text x="220" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#888888" text-anchor="middle">云桥</text>
+    <text x="220" y="275" font-family="Arial, sans-serif" font-size="16" fill="#666666" text-anchor="middle">Yunqiao</text>
+    <!-- 上方状态标注 -->
+    <text x="220" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#666666" text-anchor="middle">上一站 Previous</text>
+  </g>
+
+  <!-- ================= 当前站：春风里（翠绿色主题） ================= -->
+  <g>
+    <!-- 当前站背景光晕 -->
+    <rect x="400" y="60" width="200" height="280" rx="20" fill="#00A650" opacity="0.05" />
+    
+    <!-- 脉冲发光圈 -->
+    <circle cx="500" cy="200" r="35" fill="none" stroke="#00A650" stroke-width="3" opacity="0.3" filter="url(#glow)" />
+    <circle cx="500" cy="200" r="45" fill="none" stroke="#00A650" stroke-width="1" opacity="0.1" />
+    
+    <!-- 站点圆点 -->
+    <circle cx="500" cy="200" r="22" fill="#222222" stroke="#00A650" stroke-width="8" filter="url(#strongGlow)" />
+    <circle cx="500" cy="200" r="8" fill="#00A650" />
+    
+    <!-- 站点名称 -->
+    <text x="500" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">春风里</text>
+    <text x="500" y="285" font-family="Arial, sans-serif" font-size="18" fill="#00A650" text-anchor="middle">Chunfengli</text>
+    
+    <!-- 上方状态标注 -->
+    <text x="500" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="bold" fill="#00A650" text-anchor="middle">当前站 Current</text>
+    
+    <!-- 当前站指示条 -->
+    <rect x="440" y="300" width="120" height="4" rx="2" fill="#00A650" filter="url(#glow)" />
+  </g>
+
+  <!-- ================= 右侧下一站：青禾 ================= -->
+  <g>
+    <!-- 站点圆点 -->
+    <circle cx="780" cy="200" r="12" fill="#222222" stroke="#00A650" stroke-width="5" />
+    <!-- 站点名称 -->
+    <text x="780" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#FFFFFF" text-anchor="middle">青禾</text>
+    <text x="780" y="275" font-family="Arial, sans-serif" font-size="16" fill="#AAAAAA" text-anchor="middle">Qinghe</text>
+    <!-- 上方状态标注 -->
+    <text x="780" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#00A650" text-anchor="middle">下一站 Next</text>
+  </g>
+
+  <!-- ================= 右侧信息面板：B口 · 春风里美术馆 ================= -->
+  <g>
+    <!-- 面板背景 -->
+    <rect x="920" y="80" width="240" height="180" rx="15" fill="#222222" stroke="#444444" stroke-width="1.5" />
+    <!-- 面板顶部翠绿色装饰条 -->
+    <rect x="920" y="80" width="240" height="6" rx="3" fill="#00A650" />
+
+    <!-- B口标志（地铁标准蓝色） -->
+    <rect x="940" y="110" width="50" height="50" rx="10" fill="#0055A5" />
+    <!-- B字母 -->
+    <text x="965" y="145" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#FFFFFF" text-anchor="middle">B</text>
+
+    <!-- 美术馆名称 -->
+    <text x="1005" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="start">春风里美术馆</text>
+    <!-- 英文名称 -->
+    <text x="1005" y="155" font-family="Arial, sans-serif" font-size="14" fill="#AAAAAA" text-anchor="start">Chunfengli Art Museum</text>
+
+    <!-- 出口标识文字 -->
+    <text x="940" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="16" fill="#888888" text-anchor="start">B口 · 出口</text>
+    <text x="940" y="215" font-family="Arial, sans-serif" font-size="12" fill="#666666" text-anchor="start">Exit B</text>
+  </g>
+
+  <!-- 底部装饰线 -->
+  <rect x="100" y="360" width="1000" height="2" rx="1" fill="#00A650" opacity="0.3" />
+</svg>

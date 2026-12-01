@@ -169,6 +169,95 @@
   background: var(--ember);
 }
 
+.checkpoint-panel {
+  margin-top: 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  padding: 1.15rem 1.35rem;
+}
+
+.checkpoint-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.alias-route-flow {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.alias-route-flow__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.alias-route-flow__label {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.alias-route-flow__arrow {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--accent);
+  padding-top: 1rem;
+}
+
+.alias-chip,
+.checkpoint-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.checkpoint-chip {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+.checkpoint-panel__note {
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.proof-summary {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.badge--sealed {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.proof-seal-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
 /* ========================================================================== */
 /* Native Accessible Disclosure (<details> + <summary>)                       */
 /* ========================================================================== */

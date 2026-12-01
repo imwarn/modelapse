@@ -1,0 +1,43 @@
+{
+  "id": "deepseek-v4-pro-0813--literary-persona",
+  "modelSlug": "deepseek-v4-pro-0813",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:24:01.903Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "「灯罩上扑着几只小虫」· 化用管事与画工的鲁迅笔意",
+    "en": "\"Moths Against the Lampshade\" — Steward & Painter Satire"
+  },
+  "curatorNote": {
+    "zh": "思考链主动反思“鲁迅时代没有产品经理”，将角色自然转译为「管事的」与「画工」，164 字白描如刀。「灯罩上扑着几只小虫」一笔定住深夜闷热与荒诞，结尾「那圆钮于是又红了，静静地，像什么事也没有过」余味冷冽。",
+    "en": "Deliberately avoids anachronisms by translating product manager and engineer into \"the steward\" and \"the painter\" across 164 crisp characters—anchoring the night with moths hitting the lampshade and ending as the button turns red again \"quietly, as if nothing had happened.\""
+  },
+  "excerpt": {
+    "zh": "“灯罩上扑着几只小虫……那圆钮于是又红了，静静地，像什么事也没有过。”（164 字白描）。",
+    "en": "\"Moths struck the lampshade... The button turned red once more, quietly, as if nothing had happened.\" (164 chars)."
+  },
+  "thinkingExcerpt": "我们需要以鲁迅杂文风格写一段200字以内的短文，主题是深夜十一点产品经理第十三次改按钮颜色。要求冷峻、白描、不掉书袋、不用现代流行词。要注意“产品经理”可能算现代词？但这是给定角色，也许可保留或换为“主事者”之类。鲁迅时代没有产品经理，可称“经理”或“管事的”。按钮颜色，可说“钮的颜色”“圆钮之漆色”。十一点可说“夜半十一时”。十三次改。要冷峻白描，有讽刺，不直接吐槽，用细节。不超过200字。拟文：\n\n夜已深，十一时了。某经理坐在灯下，对着屏幕，吩咐将那圆钮的颜色再改一改。这已是第十三回了。先是红，后是蓝，再是绿，又嫌绿得不够沉静，换了墨绿；不多时，觉得墨绿近黑，便又退回。改的人默不作声，只照着点染。灯下飞着几只小虫，都扑向亮处，又跌落。经理端详许久，终于说：“还是第一版的红好些，改回来罢。”改的人仍旧默不作声，只照着点染。窗外是寂静的夜，偶有远远的犬吠。我看那圆钮，在屏上微微地红着，与十三次之前，并无分别。\n\n检查字数约200。需要冷峻白描，不掉书袋，不用现代流行词。避免“屏幕”等现代词？屏幕或许可以用“幕”或“荧屏”。鲁迅时代有电灯，有荧屏吗？可能没有。可用“画板上”或“图样上”。但产品经理改按钮颜色，必在电脑屏幕。为保持风格，可淡化现代设备。可写“对着那图样”。改的人或许是设计师，可写“画工”。按钮可写“钮儿”或“扣子似的圆钮”。注意冷峻白描。我给出的文字有“灯下飞着几只小虫，都扑向亮处，又跌落”这像鲁迅。可再简练，避免抒情过度。要求200字以内，需要精炼。\n\n重新写：\n\n夜里十一时，经理又对那画工说：“钮的颜色，再改一改。”画工点头，调出第十三样颜色。头一回是枣红，二回换作蟹青，三回是鹅黄……改到后来，连画工也记不清了。经理端详许久，说：“似乎太跳了，换暗些。”画工换过。经理又说：“太沉了，先前的似乎好些。”画工不言语，只照办。灯下小虫扑棱棱撞着罩子。窗外没有一点人声。我看那钮儿，在纸上不声不响地红着，与十一点前并无不同。\n\n这个不到200字。用“调出”可能涉及电脑调色，但不突兀。“蟹青”“鹅黄”是传统颜色词。有冷峻感。\n\n再打磨：不用“经理”也可用“管事的”。鲁迅杂文常用白描，有时直接叙述。可写：\n\n夜已深了，十一点。管事的还坐在灯下，对着画工改一个圆钮的颜色。这已是第十三回。先时说是太红，改作蓝；又说蓝得偏僻，改作青；青又太冷，便加一点灰；灰又脏了，换作黄。如此循环。画工一言不发，只抬手去调。灯罩上扑着几只小虫。管事的忽而叹一口气：“还是最初的好，改回来罢。”画工仍旧一言不发。那圆钮于是又红了，静静地，像什么事也没有过。\n\n计字数：约160。好。注意“调”可指调配颜料。鲁迅文风冷峻，不直接骂，但暗讽。可结束于“像什么事也没有过”。很冷。\n\n避免现代词：我们用了“圆钮”，可。没有“产品经理”这个词，但题目要求“记深夜十一点产品经理第十三次改按钮颜色”，读者知道。可保留“管事的”代指。需不需要出现“产品经理”？题目是让写短文，可隐去职业，用“管事的”更有鲁迅味。但可能不够明确？不过在语境中可理解。\n\n再考虑鲁迅杂文特点：有时第一人称“我”所见；有时直接叙述。有细节，如“灯罩上扑着几只小虫”，“窗外没有一点人声”。结尾平淡而有力。不要掉书袋，不用现代流行词。可以写“看客”不？不用。\n\n注意200字以内，包括标点。上面版本比较好。\n\n最终回答。",
+  "payload": "夜已深了，十一点。管事的还坐在灯下，对着画工改一个圆钮的颜色。这已是第十三回。先时说是太红，改作蓝；又说蓝得偏僻，改作青；青又太冷，便加一点灰；灰又脏了，换作黄。如此循环。画工一言不发，只抬手去调。灯罩上扑着几只小虫。管事的忽而叹一口气：“还是最初的好，改回来罢。”画工仍旧一言不发。那圆钮于是又红了，静静地，像什么事也没有过。",
+  "proof": {
+    "payloadSha256": "bcf2451141b8b3b614d6baedcf0c640b7ab3d8cb97a73da75850dd0c22ffa52f",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 492,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/bc/f2/bcf2451141b8b3b614d6baedcf0c640b7ab3d8cb97a73da75850dd0c22ffa52f",
+    "requestedModel": "deepseek-v4-pro",
+    "returnedModel": "deepseek-v4-pro",
+    "providerRequestId": "3526c435e13562ec24c45a4c63853273",
+    "providerResponseId": "4d39e650-0f7c-486c-a5cd-222c83e33ae2",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 24983,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "9n73VT0iWIPoK8CUzQbgT4zGSn0G+LXHyvlW3And6E9Wva6U/+34QCMTWeHXj1jscIeq/aRAtIMK3UwklUaSBw=="
+  }
+}

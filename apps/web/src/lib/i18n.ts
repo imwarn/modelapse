@@ -204,6 +204,13 @@ export const UI_COPY = {
     contextWindow: { zh: "上下文窗口", en: "Context Window" },
     weightsPolicy: { zh: "权重开放性", en: "Weights Availability" },
     eraChapter: { zh: "所属断代", en: "Era Chapter" },
+    checkpointPanelTitle: {
+      zh: "底层快照锚点 & 浮动 API 别名",
+      en: "Pinned Checkpoint & Floating Aliases",
+    },
+    checkpointIdLabel: { zh: "锁定底层快照", en: "Pinned Checkpoint" },
+    apiAliasesLabel: { zh: "公开浮动 API 别名", en: "Floating API Aliases" },
+    aliasDriftNoteLabel: { zh: "别名静默换芯考据", en: "Alias Drift & Routing Note" },
   },
   proof: {
     drawerTitle: {
@@ -224,10 +231,23 @@ export const UI_COPY = {
     promptSha256: { zh: "Prompt SHA-256", en: "Prompt SHA-256" },
     mimeAndSize: { zh: "格式与体积", en: "MIME & Size" },
     requestedReturned: { zh: "请求 / 返回标识", en: "Requested / Returned ID" },
+    requestedAlias: { zh: "请求别名 / 模型", en: "Requested Alias / Model" },
+    observedCheckpoint: {
+      zh: "实测返回快照",
+      en: "Observed Returned Checkpoint",
+    },
+    providerTrace: {
+      zh: "厂商追踪 / 响应 ID",
+      en: "Provider Trace / Response ID",
+    },
     collector: { zh: "采集器", en: "Collector" },
     weightsRevision: { zh: "权重修订版", en: "Weights Revision" },
     latency: { zh: "采集耗时", en: "Latency" },
     signature: { zh: "Ed25519 签名", en: "Ed25519 Signature" },
+    sealedBadgePrefix: {
+      zh: "Ed25519 Cryptographic Seal",
+      en: "Ed25519 Cryptographic Seal",
+    },
     unsigned: { zh: "考古或残片级别（无实时签名）", en: "Archival tier (no live signature)" },
   },
   compare: {

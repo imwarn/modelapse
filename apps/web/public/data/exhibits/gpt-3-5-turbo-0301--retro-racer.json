@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/00/af/00af429e260f47136ef4063171a472f429e6b75f392b8fe478ec8e939eb507ae",
     "requestedModel": "gpt-3.5-turbo-0301",
     "returnedModel": "gpt-3.5-turbo-0301",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-archival-desk",
     "sourceUrl": null,
     "weightsRevision": null,

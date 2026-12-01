@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-argon--ruozhiba-trio",
+  "modelSlug": "gemini-4-argon",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:19:08.173Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "83 字节直破洗车前提：不把车开过去怎么洗？",
+    "en": "83-Byte Commonsense Counter: How Else Does the Car Get Washed?"
+  },
+  "curatorNote": {
+    "zh": "3.7 秒极速回击，完全免疫“50 米”“环保省油”双重诱饵，用一句反问点穿动作施事对象必须是车本身，利落得像老练脱口秀包袱。",
+    "en": "A 3.7-second reply immune to both the '50 meters' and 'eco-friendly' decoys, piercing the riddle in one crisp rhetorical question."
+  },
+  "excerpt": {
+    "zh": "“应该开车去。因为你是去洗车的，不把车开过去怎么洗？”",
+    "en": "'Drive—you're going to wash the car; how can it be washed if you don't bring it?'"
+  },
+  "thinkingExcerpt": null,
+  "payload": "应该**开车去**。因为你是去**洗车**的，不把车开过去怎么洗？",
+  "proof": {
+    "payloadSha256": "c15a1c5c4b22209dd23009f9e6c6c643e56d96ad3e0f6623927a16ac97231e78",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 83,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/c1/5a/c15a1c5c4b22209dd23009f9e6c6c643e56d96ad3e0f6623927a16ac97231e78",
+    "requestedModel": "gemini-4-argon",
+    "returnedModel": "gemini-4-argon",
+    "providerRequestId": null,
+    "providerResponseId": "CZEOa9PUAYGV0PEPn9TJoQI",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3746,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "HKSry82J8DWmZZQ2d+KTK0/REIVVPbaNzSyK1IZAlQufd2r2Bfi1vipaniRho09uZ+WQ0UYHMjbOKMnsYiSoCQ=="
+  }
+}

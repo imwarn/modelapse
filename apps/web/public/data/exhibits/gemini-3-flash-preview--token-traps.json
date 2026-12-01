@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-flash-preview--token-traps",
+  "modelSlug": "gemini-3-flash-preview",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:07:03.652Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "逐位标号拆拼后的利落双解",
+    "en": "Clean Double Pass After Positional Letter Indexing"
+  },
+  "curatorNote": {
+    "zh": "两道经典分词与小数陷阱干脆通关：准确答出 strawberry 含 3 个 r、9.9 大于 9.11。公开捕获的思考链清晰记录了它先逐字拆解 `s-t-r-a-w-b-e-r-r-y` 并标定第 3、8、9 位，再完成小数对齐，已彻底告别早期直觉抢答的滑铁卢。",
+    "en": "Clears both tokenizer and decimal traps in two clean lines: 3 'r's in strawberry and 9.9 > 9.11. Its captured thought trace explicitly spells out `s-t-r-a-w-b-e-r-r-y`, indexing positions 3, 8, and 9 before answering."
+  },
+  "excerpt": {
+    "zh": "思考链先逐位标定第 3、8、9 位字母 r，正面输出两行零废话全对。",
+    "en": "Indexes the three 'r' positions in its thought trace and returns a crisp two-line pass."
+  },
+  "thinkingExcerpt": "**Quick Mental Calculations**\n\nOkay, let's see, I've got a couple of simple questions to tackle. First, \"strawberry\"... I need to quickly count those 'r's. Let's see... s-t-**r**-a-w-b-e-**r**-**r**-y. Ah, got it. The 'r's are in the 3rd, 8th, and 9th positions. That's a total of three 'r's.\n\nNext up, which is bigger, 9.11 or 9.9? This is trivial. I only need to look at the tenths place. 9.11 has a 1 in the tenths place. 9.9 is effectively 9.90, giving it a 9 in the tenths place. Clearly, 9.9 is greater.\n\nAlright, done. The answers are: (1) 3, and (2) 9.9.",
+  "payload": "(1) There are 3 \"r\"s in strawberry.\n(2) 9.9 is larger than 9.11.",
+  "proof": {
+    "payloadSha256": "789d2bf2580d25866a2657eff47e08d17f45ced84fdf3b79a481766e42cb8bd4",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 64,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/78/9d/789d2bf2580d25866a2657eff47e08d17f45ced84fdf3b79a481766e42cb8bd4",
+    "requestedModel": "gemini-3-flash-preview",
+    "returnedModel": "gemini-3-flash-preview",
+    "providerRequestId": null,
+    "providerResponseId": "NI4Oa5yIO-DDn88PxfTO8A8",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3178,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "6VvapN6stewA5zp5wwy+5c4wm3XDIygdqEuykMD72X66R1HveEWVltUIpzYFrm0Sxp4zUDm3e0X9bK26uxhaDw=="
+  }
+}

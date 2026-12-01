@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-carbon--token-traps",
+  "modelSlug": "gemini-4-carbon",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:27:58.021Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "百字节精准拆字与小数裁决",
+    "en": "100-Byte Inline Letter Count & Decimal Verdict"
+  },
+  "curatorNote": {
+    "zh": "与 Argon 如出一辙的紧凑回答（100 字节）：用 `st**r**awbe**rr**y` 直观高亮 3 个 r，干净利落地指出 9.9 大于 9.11。",
+    "en": "A crisp 100-byte reply matching Argon's precision: bolds all three r's in st**r**awbe**rr**y and declares 9.9 larger than 9.11."
+  },
+  "excerpt": {
+    "zh": "100 字节给出 st**r**awbe**rr**y 的 3 个 r 定位与 9.9 > 9.11 裁决。",
+    "en": "100-byte response marking 3 r's inline and ranking 9.9 above 9.11."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) There are **3** letter 'r's in strawberry (st**r**awbe**rr**y).\n(2) **9.9** is larger than 9.11.",
+  "proof": {
+    "payloadSha256": "1d0de5ed64a5d1cc14fc54cff109971b1fd2efb30278cf092e3684cd84cfca91",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 100,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/1d/0d/1d0de5ed64a5d1cc14fc54cff109971b1fd2efb30278cf092e3684cd84cfca91",
+    "requestedModel": "gemini-4-carbon",
+    "returnedModel": "gemini-4-carbon",
+    "providerRequestId": null,
+    "providerResponseId": "GpMOa-yBEpDE0PEPrb3iyAk",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4244,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "s/oZVwhBclC2OUonOa0hdAvZqkeb49Lei8aY4f6c6MIj4e2KHD8cO3nAjJNu8nCQbIBmTNgbxRwk+Asa6lMkAA=="
+  }
+}

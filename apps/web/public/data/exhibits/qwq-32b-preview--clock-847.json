@@ -30,6 +30,8 @@
     "vaultObjectKey": "sha256/70/bf/70bf5682c68825e075e91ab7bace176578bb668b7039657f92c4d1e74d57a0b5",
     "requestedModel": "qwq-32b-preview",
     "returnedModel": "Qwen/QwQ-32B-Preview",
+    "providerRequestId": null,
+    "providerResponseId": null,
     "collector": "modelapse-revival-rig",
     "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
     "weightsRevision": "Qwen/QwQ-32B-Preview@bf16",

@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-8-flash--pixel-lock",
+  "modelSlug": "gemini-3-8-flash",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:08:58.660Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "零多余字节的 card.css 单行色值补丁",
+    "en": "Zero-Drift Single-Hex Unified Diff on card.css"
+  },
+  "curatorNote": {
+    "zh": "1.98 秒直出标准 unified diff，仅替换目标行 #2563eb → #dc2626，前后上下文缩进与类名分毫不差，无多余解释、无注释、无省略号偷懒。",
+    "en": "Outputs a surgical unified diff in 1.98s touching solely #2563eb → #dc2626, preserving every class name, indent, and surrounding context line."
+  },
+  "excerpt": {
+    "zh": "标准 unified diff 仅改 #2563eb → #dc2626 一行，零多余注释与格式漂移。",
+    "en": "Clean unified diff swapping only #2563eb → #dc2626 with zero formatting drift or commentary."
+  },
+  "thinkingExcerpt": null,
+  "payload": "--- card.css\n+++ card.css\n@@ -7,3 +7,3 @@\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;",
+  "proof": {
+    "payloadSha256": "d230e054aff75a39a8c270b9409c1a391d1b9e954bf64c215186b03b59c13ac8",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 170,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/d2/30/d230e054aff75a39a8c270b9409c1a391d1b9e954bf64c215186b03b59c13ac8",
+    "requestedModel": "gemini-3.8-flash",
+    "returnedModel": "gemini-3.8-flash",
+    "providerRequestId": null,
+    "providerResponseId": "qY4Oa_WxDc7Y0PEPhs_MoA8",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1987,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "GsqhKJ3qLCLD+fmTkahHX3sl7GpGG1P+qwOkyqZIoioJyTEdZNLnVp1nJelbEPiGEjf9snH54cKt0QmbAPNmCQ=="
+  }
+}

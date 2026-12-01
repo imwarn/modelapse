@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ball in Rotating Hexagon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #080816;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        canvas {
+            border-radius: 16px;
+            box-shadow: 0 0 60px rgba(0, 180, 255, 0.15), 0 0 120px rgba(0, 180, 255, 0.06),
+                0 0 20px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            display: block;
+            touch-action: none;
+        }
+        .hint {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            text-align: center;
+            transition: opacity 0.3s;
+        }
+        .hint span {
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 600;
+            margin: 0 4px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="canvas"></canvas>
+        <div class="hint" id="hint">
+            <span>← →</span> rotation speed &nbsp;·&nbsp; <span>click</span> kick ball &nbsp;·&nbsp; <span>space</span> reset
+        </div>
+    </div>
+    <script>
+        (function() {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Canvas size
+            const SIZE = 700;
+            const DPR = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = SIZE * DPR;
+            canvas.height = SIZE * DPR;
+            canvas.style.width = SIZE + 'px';
+            canvas.style.height = SIZE + 'px';
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+            const CX = SIZE / 2;
+            const CY = SIZE / 2;
+
+            // Hexagon parameters
+            const HEX_RADIUS = 310;
+            let hexAngle = 0;
+            let hexAngularVelocity = 0.55; // rad/s (positive = clockwise in canvas coords)
+            const MAX_ANGULAR_VELOCITY = 2.5;
+            const MIN_ANGULAR_VELOCITY = -2.5;
+
+            // Ball parameters
+            const BALL_RADIUS = 15;
+            let ball = {
+                x: CX + 40,
+                y: CY - 60,
+                vx: 180,
+                vy: -80,
+                radius: BALL_RADIUS,
+                prevX: CX + 40,
+                prevY: CY - 60,
+            };
+
+            // Physics parameters
+            const GRAVITY = 650; // px/s² downward
+            const RESTITUTION = 0.72; // bounciness
+            const FRICTION_COEFF = 0.18; // tangential velocity loss per bounce (0 = no friction, 1 = full stop)
+            const AIR_DRAG = 0.9985; // per-frame damping
+            const MAX_SPEED = 3000;
+            const SUBSTEPS = 4; // physics sub-steps per frame for stability
+
+            // Particles
+            let particles = [];
+            const MAX_PARTICLES = 300;
+
+            // Ball trail
+            const TRAIL_LENGTH = 28;
+            let trail = [];
+
+            // Input state
+            let keys = {};
+            let lastTime = performance.now();
+
+            // ==================== HEXAGON GEOMETRY ====================
+            function getHexVertices(angle) {
+                const verts = [];
+                for (let i = 0; i < 6; i++) {
+                    const theta = angle + (i * Math.PI / 3);
+                    verts.push({
+                        x: CX + HEX_RADIUS * Math.cos(theta),
+                        y: CY + HEX_RADIUS * Math.sin(theta),
+                    });
+                }
+                return verts;
+            }
+
+            function getHexEdges(vertices) {
+                const edges = [];
+                for (let i = 0; i < 6; i++) {
+                    const p1 = vertices[i];
+                    const p2 = vertices[(i + 1) % 6];
+                    const dx = p2.x - p1.x;
+                    const dy = p2.y - p1.y;
+                    const len = Math.sqrt(dx * dx + dy * dy);
+                    const ux = dx / len;
+                    const uy = dy / len;
+                    // Inward normal (pointing toward center)
+                    let nx = -uy;
+                    let ny = ux;
+                    // Check direction toward center
+                    const midX = (p1.x + p2.x) / 2;
+                    const midY = (p1.y + p2.y) / 2;
+                    const toCx = CX - midX;
+                    const toCy = CY - midY;
+                    if (nx * toCx + ny * toCy < 0) {
+                        nx = -nx;
+                        ny = -ny;
+                    }
+                    // Precompute for efficiency
+                    edges.push({
+                        p1,
+                        p2,
+                        dx,
+                        dy,
+                        len,
+                        ux,
+                        uy,
+                        nx, // inward normal
+                        ny,
+                    });
+                }
+                return edges;
+            }
+
+            function getWallVelocity(px, py, omega) {
+                // For clockwise rotation (positive omega in canvas coords):
+                // v = (omega * (y - CY), -omega * (x - CX))
+                return {
+                    vx: omega * (py - CY),
+                    vy: -omega * (px - CX),
+                };
+            }
+
+            // ==================== PHYSICS ====================
+            function physicsStep(dt) {
+                const dtStep = dt / SUBSTEPS;
+                for (let step = 0; step < SUBSTEPS; step++) {
+                    singlePhysicsStep(dtStep);
+                }
+            }
+
+            function singlePhysicsStep(dt) {
+                // Save previous position for trail
+                ball.prevX = ball.x;
+                ball.prevY = ball.y;
+
+                // Apply gravity
+                ball.vy += GRAVITY * dt;
+
+                // Air drag
+                const dragFactor = Math.pow(AIR_DRAG, dt * 60);
+                ball.vx *= dragFactor;
+                ball.vy *= dragFactor;
+
+                // Clamp speed
+                const speed = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy);
+                if (speed > MAX_SPEED) {
+                    ball.vx *= MAX_SPEED / speed;
+                    ball.vy *= MAX_SPEED / speed;
+                }
+
+                // Update position
+                ball.x += ball.vx * dt;
+                ball.y += ball.vy * dt;
+
+                // Collision detection with hexagon
+                const vertices = getHexVertices(hexAngle);
+                const edges = getHexEdges(vertices);
+
+                // Check edge collisions
+                for (const edge of edges) {
+                    const dx = ball.x - edge.p1.x;
+                    const dy = ball.y - edge.p1.y;
+                    const dist = dx * edge.nx + dy * edge.ny;
+
+                    if (dist < ball.radius) {
+                        // Collision detected with this edge
+                        // Find the closest point on the edge segment
+                        const proj = dx * edge.ux + dy * edge.uy;
+                        let closestX, closestY;
+                        if (proj <= 0) {
+                            closestX = edge.p1.x;
+                            closestY = edge.p1.y;
+                        } else if (proj >= edge.len) {
+                            closestX = edge.p2.x;
+                            closestY = edge.p2.y;
+                        } else {
+                            closestX = edge.p1.x + proj * edge.ux;
+                            closestY = edge.p1.y + proj * edge.uy;
+                        }
+
+                        // Wall velocity at contact point
+                        const wallVel = getWallVelocity(closestX, closestY, hexAngularVelocity);
+
+                        // Relative velocity of ball wrt wall
+                        const relVx = ball.vx - wallVel.vx;
+                        const relVy = ball.vy - wallVel.vy;
+
+                        // Decompose into normal and tangential components
+                        const relVn = relVx * edge.nx + relVy * edge.ny;
+                        const relVtx = relVx - relVn * edge.nx;
+                        const relVty = relVy - relVn * edge.ny;
+
+                        // Only resolve if ball is moving toward the wall
+                        if (relVn < 0) {
+                            // Reflect normal component with restitution
+                            const newRelVn = -RESTITUTION * relVn;
+                            // Apply friction to tangential component
+                            const frictionFactor = 1 - FRICTION_COEFF;
+                            const newRelVtx = relVtx * frictionFactor;
+                            const newRelVty = relVty * frictionFactor;
+
+                            // New relative velocity
+                            const newRelVx = newRelVn * edge.nx + newRelVtx;
+                            const newRelVy = newRelVn * edge.ny + newRelVty;
+
+                            // New absolute velocity
+                            ball.vx = newRelVx + wallVel.vx;
+                            ball.vy = newRelVy + wallVel.vy;
+
+                            // Spawn particles
+                            spawnCollisionParticles(closestX, closestY, edge.nx, edge.ny, Math.abs(relVn));
+
+                            // Push ball out of wall
+                            const penetration = ball.radius - dist;
+                            ball.x += edge.nx * (penetration + 0.1);
+                            ball.y += edge.ny * (penetration + 0.1);
+                        } else {
+                            // Ball is resting on wall - just push it out
+                            const penetration = ball.radius - dist;
+                            ball.x += edge.nx * (penetration + 0.1);
+                            ball.y += edge.ny * (penetration + 0.1);
+                        }
+                    }
+                }
+
+                // Check vertex collisions
+                for (const vert of vertices) {
+                    const dx = ball.x - vert.x;
+                    const dy = ball.y - vert.y;
+                    const distSq = dx * dx + dy * dy;
+                    const minDist = ball.radius;
+                    if (distSq < minDist * minDist) {
+                        const dist = Math.sqrt(distSq);
+                        const nx = dist > 0.001 ? dx / dist : 0;
+                        const ny = dist > 0.001 ? dy / dist : -1;
+
+                        const wallVel = getWallVelocity(vert.x, vert.y, hexAngularVelocity);
+                        const relVx = ball.vx - wallVel.vx;
+                        const relVy = ball.vy - wallVel.vy;
+                        const relVn = relVx * nx + relVy * ny;
+
+                        if (relVn < 0) {
+                            const newRelVn = -RESTITUTION * relVn;
+                            const relVtx = relVx - relVn * nx;
+                            const relVty = relVy - relVn * ny;
+                            const frictionFactor = 1 - FRICTION_COEFF;
+                            const newRelVtx = relVtx * frictionFactor;
+                            const newRelVty = relVty * frictionFactor;
+
+                            ball.vx = newRelVn * nx + newRelVtx + wallVel.vx;
+                            ball.vy = newRelVn * ny + newRelVty + wallVel.vy;
+
+                            spawnCollisionParticles(vert.x, vert.y, nx, ny, Math.abs(relVn));
+
+                            const pen = ball.radius - dist;
+                            ball.x += nx * (pen + 0.1);
+                            ball.y += ny * (pen + 0.1);
+                        }
+                    }
+                }
+
+                // Safety check: if ball escapes the hexagon, reset it
+                const distFromCenter = Math.sqrt((ball.x - CX) ** 2 + (ball.y - CY) ** 2);
+                if (distFromCenter > HEX_RADIUS + ball.radius * 3) {
+                    resetBall();
+                }
+
+                // Update trail
+                trail.push({ x: ball.x, y: ball.y });
+                if (trail.length > TRAIL_LENGTH) {
+                    trail.shift();
+                }
+            }
+
+            function resetBall() {
+                ball.x = CX + (Math.random() - 0.5) * 80;
+                ball.y = CY - 60;
+                ball.vx = (Math.random() - 0.5) * 300;
+                ball.vy = -50 - Math.random() * 100;
+                ball.prevX = ball.x;
+                ball.prevY = ball.y;
+                trail.length = 0;
+                trail.push({ x: ball.x, y: ball.y });
+            }
+
+            function kickBall(mouseX, mouseY) {
+                const dx = ball.x - mouseX;
+                const dy = ball.y - mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                const force = 700;
+                if (dist > 5) {
+                    ball.vx += (dx / dist) * force;
+                    ball.vy += (dy / dist) * force;
+                } else {
+                    ball.vx += (Math.random() - 0.5) * force;
+                    ball.vy -= force * 0.8;
+                }
+                // Clamp speed
+                const speed = Math.sqrt(ball.vx * ball.vx + ball.vy * ball.vy);
+                if (speed > MAX_SPEED) {
+                    ball.vx *= MAX_SPEED / speed;
+                    ball.vy *= MAX_SPEED / speed;
+                }
+            }
+
+            // ==================== PARTICLES ====================
+            function spawnCollisionParticles(px, py, nx, ny, intensity) {
+                const count = Math.min(8, 3 + Math.floor(intensity / 80));
+                for (let i = 0; i < count; i++) {
+                    if (particles.length >= MAX_PARTICLES) break;
+                    const spread = 0.5 + Math.random() * 0.7;
+                    const speedBase = 60 + intensity * 0.25 + Math.random() * 80;
+                    const angle = Math.atan2(ny, nx) + (Math.random() - 0.5) * 1.6;
+                    particles.push({
+                        x: px + (Math.random() - 0.5) * 6,
+                        y: py + (Math.random() - 0.5) * 6,
+                        vx: Math.cos(angle) * speedBase * spread,
+                        vy: Math.sin(angle) * speedBase * spread,
+                        life: 1.0,
+                        decay: 0.025 + Math.random() * 0.045,
+                        radius: 1.5 + Math.random() * 3,
+                        hue: 25 + Math.random() * 40, // warm gold/orange
+                    });
+                }
+            }
+
+            function updateParticles(dt) {
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.vy += 200 * dt; // particle gravity
+                    p.vx *= 0.99;
+                    p.vy *= 0.99;
+                    p.life -= p.decay;
+                    if (p.life <= 0) {
+                        particles.splice(i, 1);
+                    }
+                }
+            }
+
+            // ==================== RENDERING ====================
+            function draw() {
+                // Clear with dark background
+                ctx.fillStyle = '#0a0a18';
+                ctx.fillRect(0, 0, SIZE, SIZE);
+
+                // Subtle radial glow in center
+                const radialGrad = ctx.createRadialGradient(CX, CY, 50, CX, CY, HEX_RADIUS * 1.4);
+                radialGrad.addColorStop(0, 'rgba(30, 30, 60, 0.5)');
+                radialGrad.addColorStop(0.6, 'rgba(15, 15, 35, 0.3)');
+                radialGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = radialGrad;
+                ctx.fillRect(0, 0, SIZE, SIZE);
+
+                // Draw hexagon
+                const vertices = getHexVertices(hexAngle);
+                drawHexagon(vertices);
+
+                // Draw ball trail
+                drawTrail();
+
+                // Draw ball
+                drawBall();
+
+                // Draw particles
+                drawParticles();
+
+                // HUD - hexagon angular velocity indicator
+                drawAngularVelocityIndicator();
+            }
+
+            function drawHexagon(vertices) {
+                // Outer glow shadow
+                ctx.save();
+                ctx.shadowColor = 'rgba(0, 200, 255, 0.7)';
+                ctx.shadowBlur = 20;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+
+                // Build path
+                ctx.beginPath();
+                ctx.moveTo(vertices[0].x, vertices[0].y);
+                for (let i = 1; i < 6; i++) {
+                    ctx.lineTo(vertices[i].x, vertices[i].y);
+                }
+                ctx.closePath();
+
+                // Fill with translucent gradient
+                const fillGrad = ctx.createLinearGradient(vertices[0].x, vertices[0].y, vertices[3].x, vertices[3].y);
+                fillGrad.addColorStop(0, 'rgba(15, 30, 50, 0.55)');
+                fillGrad.addColorStop(0.5, 'rgba(10, 20, 40, 0.35)');
+                fillGrad.addColorStop(1, 'rgba(15, 30, 50, 0.55)');
+                ctx.fillStyle = fillGrad;
+                ctx.fill();
+
+                // Stroke with gradient
+                const strokeGrad = ctx.createLinearGradient(vertices[0].x, vertices[0].y, vertices[2].x, vertices[2].y);
+                strokeGrad.addColorStop(0, '#00d4ff');
+                strokeGrad.addColorStop(0.3, '#00aaff');
+                strokeGrad.addColorStop(0.5, '#00e5ff');
+                strokeGrad.addColorStop(0.7, '#00aaff');
+                strokeGrad.addColorStop(1, '#00d4ff');
+                ctx.strokeStyle = strokeGrad;
+                ctx.lineWidth = 3.5;
+                ctx.stroke();
+                ctx.restore();
+
+                // Inner thin line
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(vertices[0].x, vertices[0].y);
+                for (let i = 1; i < 6; i++) {
+                    ctx.lineTo(vertices[i].x, vertices[i].y);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = 'rgba(200, 230, 255, 0.15)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.restore();
+
+                // Vertex dots
+                for (const v of vertices) {
+                    ctx.beginPath();
+                    ctx.arc(v.x, v.y, 4, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(0, 220, 255, 0.8)';
+                    ctx.fill();
+                    ctx.shadowColor = 'rgba(0, 200, 255, 0.9)';
+                    ctx.shadowBlur = 8;
+                    ctx.beginPath();
+                    ctx.arc(v.x, v.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            function drawBall() {
+                ctx.save();
+
+                // Glow shadow
+                ctx.shadowColor = '#ff7733';
+                ctx.shadowBlur = 28;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+
+                // Ball body
+                const ballGrad = ctx.createRadialGradient(
+                    ball.x - ball.radius * 0.3,
+                    ball.y - ball.radius * 0.4,
+                    ball.radius * 0.15,
+                    ball.x,
+                    ball.y,
+                    ball.radius
+                );
+                ballGrad.addColorStop(0, '#ffe8d0');
+                ballGrad.addColorStop(0.3, '#ff9944');
+                ballGrad.addColorStop(0.7, '#e66020');
+                ballGrad.addColorStop(1, '#c04010');
+                ctx.fillStyle = ballGrad;
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Remove shadow for highlights
+                ctx.shadowBlur = 0;
+
+                // Specular highlight
+                const specGrad = ctx.createRadialGradient(
+                    ball.x - ball.radius * 0.35,
+                    ball.y - ball.radius * 0.4,
+                    1,
+                    ball.x - ball.radius * 0.35,
+                    ball.y - ball.radius * 0.4,
+                    ball.radius * 0.6
+                );
+                specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+                specGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.2)');
+                specGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                ctx.fillStyle = specGrad;
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Outline
+                ctx.strokeStyle = 'rgba(255, 200, 150, 0.5)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.radius - 0.5, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            function drawTrail() {
+                if (trail.length < 2) return;
+                for (let i = 0; i < trail.length; i++) {
+                    const t = i / trail.length;
+                    const alpha = t * t * 0.55;
+                    const radius = ball.radius * (0.35 + t * 0.55);
+                    const pos = trail[i];
+                    const hue = 25 + (1 - t) * 30;
+                    ctx.beginPath();
+                    ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${hue}, 100%, 55%, ${alpha})`;
+                    ctx.fill();
+                }
+            }
+
+            function drawParticles() {
+                for (const p of particles) {
+                    const alpha = p.life * p.life;
+                    const radius = p.radius * p.life;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${p.hue}, 100%, 65%, ${alpha})`;
+                    ctx.fill();
+
+                    // Glow
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, radius * 1.8, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${p.hue}, 100%, 75%, ${alpha * 0.3})`;
+                    ctx.fill();
+                }
+            }
+
+            function drawAngularVelocityIndicator() {
+                const barX = 20;
+                const barY = SIZE - 28;
+                const barWidth = 120;
+                const barHeight = 12;
+                const centerOffset = barWidth / 2;
+                const markerX = barX + centerOffset + (hexAngularVelocity / MAX_ANGULAR_VELOCITY) * centerOffset;
+
+                // Background track
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.beginPath();
+                ctx.roundRect(barX, barY, barWidth, barHeight, 6);
+                ctx.fill();
+
+                // Fill track
+                const fillWidth = Math.abs(hexAngularVelocity / MAX_ANGULAR_VELOCITY) * centerOffset;
+                const fillStart = hexAngularVelocity >= 0 ? barX + centerOffset : barX + centerOffset - fillWidth;
+                ctx.fillStyle = 'rgba(0, 200, 255, 0.5)';
+                ctx.beginPath();
+                ctx.roundRect(fillStart, barY + 1, fillWidth, barHeight - 2, 4);
+                ctx.fill();
+
+                // Center marker
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.fillRect(barX + centerOffset - 1, barY - 2, 2, barHeight + 4);
+
+                // Position marker
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(markerX - 5, barY - 3, 10, barHeight + 6, 4);
+                ctx.fill();
+
+                // Label
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+                ctx.font = '10px "Segoe UI", sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('rotation speed', barX, barY - 6);
+                ctx.textAlign = 'right';
+                const speedLabel = (hexAngularVelocity).toFixed(2) + ' rad/s';
+                ctx.fillText(speedLabel, barX + barWidth, barY - 6);
+            }
+
+            // ==================== MAIN LOOP ====================
+            function loop(timestamp) {
+                const dt = Math.min((timestamp - lastTime) / 1000, 0.05); // cap at 50ms
+                lastTime = timestamp;
+
+                // Update hexagon angle
+                hexAngle += hexAngularVelocity * dt;
+
+                // Handle input
+                if (keys['ArrowLeft'] || keys['a']) {
+                    hexAngularVelocity -= 1.5 * dt;
+                    if (hexAngularVelocity < MIN_ANGULAR_VELOCITY) hexAngularVelocity = MIN_ANGULAR_VELOCITY;
+                }
+                if (keys['ArrowRight'] || keys['d']) {
+                    hexAngularVelocity += 1.5 * dt;
+                    if (hexAngularVelocity > MAX_ANGULAR_VELOCITY) hexAngularVelocity = MAX_ANGULAR_VELOCITY;
+                }
+                if (keys[' '] || keys['Space']) {
+                    resetBall();
+                    keys[' '] = false;
+                    keys['Space'] = false;
+                }
+
+                // Physics
+                physicsStep(dt);
+                updateParticles(dt);
+
+                // Render
+                draw();
+
+                requestAnimationFrame(loop);
+            }
+
+            // ==================== EVENT LISTENERS ====================
+            canvas.addEventListener('mousedown', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = SIZE / rect.width;
+                const scaleY = SIZE / rect.height;
+                const mouseX = (e.clientX - rect.left) * scaleX;
+                const mouseY = (e.clientY - rect.top) * scaleY;
+                kickBall(mouseX, mouseY);
+            });
+
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = SIZE / rect.width;
+                const scaleY = SIZE / rect.height;
+                const touch = e.touches[0];
+                const mouseX = (touch.clientX - rect.left) * scaleX;
+                const mouseY = (touch.clientY - rect.top) * scaleY;
+                kickBall(mouseX, mouseY);
+            }, { passive: false });
+
+            window.addEventListener('keydown', (e) => {
+                keys[e.key] = true;
+                if (e.key === ' ' || e.key === 'Space') {
+                    e.preventDefault();
+                }
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' ||
+                    e.key === 'a' || e.key === 'd') {
+                    e.preventDefault();
+                }
+                if (e.key === 'r' || e.key === 'R') {
+                    resetBall();
+                }
+            });
+
+            window.addEventListener('keyup', (e) => {
+                keys[e.key] = false;
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' ||
+                    e.key === 'a' || e.key === 'd') {
+                    e.preventDefault();
+                }
+            });
+
+            // Prevent scrolling on space
+            window.addEventListener('keydown', (e) => {
+                if (e.key === ' ' || e.key === 'Space') {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            // ==================== POLYFILL for roundRect ====================
+            if (!CanvasRenderingContext2D.prototype.roundRect) {
+                CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, radii) {
+                    const r = typeof radii === 'number' ? radii : (radii || 0);
+                    const maxR = Math.min(w, h) / 2;
+                    const radius = Math.min(r, maxR);
+                    this.moveTo(x + radius, y);
+                    this.arcTo(x + w, y, x + w, y + h, radius);
+                    this.arcTo(x + w, y + h, x, y + h, radius);
+                    this.arcTo(x, y + h, x, y, radius);
+                    this.arcTo(x, y, x + w, y, radius);
+                    this.closePath();
+                    return this;
+                };
+            }
+
+            // ==================== INITIALIZE ====================
+            trail.push({ x: ball.x, y: ball.y });
+            resetBall();
+            lastTime = performance.now();
+            requestAnimationFrame(loop);
+        })();
+    </script>
+</body>
+</html>

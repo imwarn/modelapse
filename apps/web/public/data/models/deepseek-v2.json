@@ -40,7 +40,15 @@
         }
       }
     ],
-    "featuredExhibitId": "deepseek-v2--ruozhiba-trio"
+    "featuredExhibitId": "deepseek-v2--ruozhiba-trio",
+    "checkpointId": "deepseek-ai/DeepSeek-V2",
+    "apiAliases": [
+      "deepseek-chat"
+    ],
+    "aliasDriftNote": {
+      "zh": "2024 年 5 月对外别名 deepseek-chat 曾直指 DeepSeek-V2；此后该同一别名一路静默迁移至 V2.5、V3 乃至 2026 年的 DeepSeek-V4.1-Flash-1017。",
+      "en": "In May 2024 the floating deepseek-chat alias pointed to DeepSeek-V2 before migrating silently across V2.5, V3, and eventually DeepSeek-V4.1-Flash-1017 in 2026."
+    }
   },
   "era": {
     "slug": "context-price-wars",
@@ -100,6 +108,8 @@
         "vaultObjectKey": "sha256/bf/76/bf762b31812a70c9a7c425f15f627b75531cea23aaa5ae168a5c2fb797415f62",
         "requestedModel": "deepseek-v2-chat",
         "returnedModel": "deepseek-ai/DeepSeek-V2-Chat",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat",
         "weightsRevision": "deepseek-ai/DeepSeek-V2-Chat@bf16",
@@ -152,7 +162,11 @@
           }
         }
       ],
-      "featuredExhibitId": "claude-3-opus--literary-persona"
+      "featuredExhibitId": "claude-3-opus--literary-persona",
+      "checkpointId": "claude-3-opus-20240229",
+      "apiAliases": [
+        "claude-3-opus-latest"
+      ]
     },
     {
       "slug": "gpt-4o-2024-05-13",
@@ -200,7 +214,11 @@
           }
         }
       ],
-      "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon"
+      "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon",
+      "checkpointId": "gpt-4o-2024-05-13",
+      "apiAliases": [
+        "gpt-4o"
+      ]
     },
     {
       "slug": "deepseek-r1-zero",
@@ -252,6 +270,61 @@
         }
       ],
       "featuredExhibitId": "deepseek-r1-zero--spinning-hexagon"
+    },
+    {
+      "slug": "deepseek-v4-1-flash-1017",
+      "name": "DeepSeek-V4.1-Flash (1017)",
+      "provider": {
+        "slug": "deepseek",
+        "name": "DeepSeek"
+      },
+      "eraSlug": "living-sky",
+      "status": "active",
+      "archetype": "price_breaker",
+      "openWeights": true,
+      "releasedAt": "2026-10-17",
+      "retiredAt": null,
+      "parameterScale": "Sparse MoE + MLA (V4.1 High-Speed Checkpoint)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "一芯承三名：在 2026 年岁末的实测里，deepseek-flash、deepseek-chat 与 deepseek-reasoner 三扇大门背后，站着的都是这枚 1017 日期快照。",
+        "en": "One dated core behind three public doors: live December 2026 probes revealed deepseek-flash, deepseek-chat, and deepseek-reasoner all resolving to this 1017 checkpoint."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2026 年十月十七日落地的 DeepSeek-V4.1-Flash-1017，延续了 DeepSeek 家族以 MLA 与极致稀疏 MoE 击穿推理成本底线的传统：它在极快输出节奏下同时交出了凌厉的中文语感、稳健的 SVG 空间构图与可玩单文件交互。但对本馆而言，它更具有划时代的策展方法论意义——2026 年十二月本馆真机直连探测证实，DeepSeek 官方三大公开别名 `deepseek-flash`、`deepseek-chat` 与 `deepseek-reasoner` 此时已全部静默汇聚指向同一底层权重 `DeepSeek-V4.1-Flash-1017`。正因如此，本馆没有为浮动别名立碑，而是严格以底层日期快照 `1017` 独立建档并附上 Ed25519 密签，让未来的考古者一眼分辨：当年敲开三个名字，究竟是哪一颗灵魂在应答。",
+        "en": "Released on October 17, 2026, DeepSeek-V4.1-Flash-1017 carries forward DeepSeek's tradition of breaking inference cost floors with MLA and sparse MoE—combining brisk generation with crisp Chinese literary cadence, confident vector geometry, and playable single-file apps. For Modelapse, it also crystallizes an essential curatorial rule: our live December 2026 API probes verified that all three major public aliases—`deepseek-flash`, `deepseek-chat`, and `deepseek-reasoner`—currently route silently to the single underlying checkpoint `DeepSeek-V4.1-Flash-1017`. Rather than letting floating names blur across eras, we monument the dated `1017` checkpoint directly and seal all ten live responses under Ed25519 signatures."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "deepseek-v2",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承袭 DeepSeek-V2 以 MLA 与稀疏 MoE 击穿价格底线的架构衣钵，演进至 V4.1 高速快照",
+            "en": "Continues DeepSeek-V2's MLA and sparse-MoE cost-breaking lineage into the high-speed V4.1 generation"
+          }
+        },
+        {
+          "targetSlug": "deepseek-v4-pro-0813",
+          "relation": "derived_from",
+          "note": {
+            "zh": "在 V4-Pro-0813 旗舰底座之上提炼出的 1017 高速全能快照，于 2026 年末统一承接多条公开别名流量",
+            "en": "High-velocity October 17 checkpoint evolved alongside the V4-Pro-0813 flagship to serve unified public alias traffic"
+          }
+        }
+      ],
+      "featuredExhibitId": "deepseek-v4-1-flash-1017--pelican-svg",
+      "checkpointId": "DeepSeek-V4.1-Flash-1017",
+      "apiAliases": [
+        "deepseek-flash",
+        "deepseek-chat",
+        "deepseek-reasoner"
+      ],
+      "aliasDriftNote": {
+        "zh": "2026 年 12 月真机直连实测证实，deepseek-flash、deepseek-chat、deepseek-reasoner 三大公开浮动别名在响应头与模型标识中均指向同一底层快照 DeepSeek-V4.1-Flash-1017。这印证了本馆的核心考古原则：按底层日期快照独立立碑，记录 requestedModel 与 returnedModel 真实映射，绝不允许浮动别名静默覆写历史记忆。",
+        "en": "Live December 2026 direct-API captures verified that all three public floating aliases—deepseek-flash, deepseek-chat, and deepseek-reasoner—resolve to the same underlying checkpoint DeepSeek-V4.1-Flash-1017. This anchors Modelapse's core archaeological rule: monument each dated checkpoint independently, preserve exact requestedModel-to-returnedModel evidence, and never let floating aliases silently overwrite history."
+      }
     }
   ]
 }

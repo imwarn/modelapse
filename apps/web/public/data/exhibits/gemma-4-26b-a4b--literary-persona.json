@@ -1,0 +1,43 @@
+{
+  "id": "gemma-4-26b-a4b--literary-persona",
+  "modelSlug": "gemma-4-26b-a4b",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:12:43.871Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "「麻木的庄重」：116 字零热词冷峻深夜白描",
+    "en": "'Numb Solemnity': 116-Character Slang-Free Midnight Sketch"
+  },
+  "curatorNote": {
+    "zh": "在 2,280 字风格自检后写出的 116 字短章堪称开源小模型惊喜：惨白灯光、枯坐的脸、「红了，青了，又复归于某种不伦不类的灰」，全程零现代热词、零生硬名句拼接，一句「透着一种麻木的庄重」冷峻贴骨，文风克制度反超体量更大的 Flash-Lite。",
+    "en": "A quiet open-weight triumph crafted after 2,280 characters of stylistic self-checking: pale light, a gaunt face, a color patch cycling into 'an incongruous gray', zero slang or forced quotes—capturing 'a numb solemnity' more faithfully than Flash-Lite."
+  },
+  "excerpt": {
+    "zh": "116 字白描惨白灯下十三次变幻的色块，以「麻木的庄重」写透深夜荒诞，零热词穿帮。",
+    "en": "116 characters of stark prose capturing the 'numb solemnity' of 13 color tweaks with zero modern slang."
+  },
+  "thinkingExcerpt": "*   Topic: A Product Manager (PM) changing a button color for the 13th time at 11 PM.\n*   Style: Lu Xun's essays (Zaxun/杂文).\n    *   Keywords: Cold/stark (冷峻), plain sketching (白描), no pedantry/jargon (不掉书袋), no modern slang (不用现代流行词).\n    *   Key elements of Lu Xun's style: Irony, social critique disguised as observation, short/punchy sentences, \"coldness\" that hits the heart, a sense of the absurd/tragedy in the mundane.\n\n    *   Time: 11 PM (深夜).\n    *   Actor: Product Manager (产品经理).\n    *   Action: Changing a button color (改按钮颜色) for the 13th time (第十三次).\n    *   Subtext: Futility, the madness of modern corporate life, the triviality of technical work, the loss of purpose.\n\n    *   Avoid \"hardcore\" tech terms like \"UI/UX,\" \"iteration,\" \"feedback loop,\" \"optimization.\"\n    *   Instead, use descriptions of the *act*: \"looking at the screen,\" \"tinkering with the hue,\" \"fiddling with a shade of red/blue.\"\n    *   Use traditional/literary yet simple vocabulary: \"灯火\" (lamp light), \"枯坐\" (sitting withered/motionless), \"无端\" (for no reason), \"戏弄\" (to mock/play with).\n\n    *   *Draft 1 (Too literal):*\n        深夜十一点，办公室的灯还亮着。产品经理又在改那个按钮的颜色了。这是第十三次了。他盯着屏幕，从红变蓝，从蓝变绿。这有什么意义呢？大家都在忙，但这忙碌看起来很荒唐。\n\n    *   *Draft 2 (Adding Lu Xun's \"coldness\"):*\n        墙上的钟指向十一，灯光惨白。那人对着屏幕，又在调弄那一点颜色。红了，青了，又成了灰。恍惚间，已是第十三回。他眼底无光，只剩下指尖的机械运动。这颜色究竟是给谁看的？在这寂静的夜里，只有那跳动的光点，在做无谓的挣扎。\n\n    *   *Draft 3 (Refining the tone - more \"Zaxun\" feel):*\n        深夜的灯光是惨白的，照着那张枯坐的脸。又是那一点微末的色块，在屏幕上变幻。红了，绿了，又复归于一种不伦不类的灰。算来，已是第十三次了。这变幻并无大碍，也不见什么深意，只是在这一场漫长的、无目的的折腾里，透着一种近乎麻木的庄重。围观者并无所感，唯有那指尖的敲击声，在寂静中显得格外荒诞。\n\n    *   \"惨白的灯光\" (Stark white light) - classic imagery.\n    *   \"微末的色块\" (Minute color block) - instead of \"button.\"\n    *   \"不伦不类的灰\" (Indeterminate gray) - captures the absurdity.\n    *   \"第十三次\" (13th time) - integrates the prompt.\n    *   \"无目的的折腾\" (Purposeless tossing/turning) - captures the essence.\n    *   \"荒诞\" (Absurdity) - the core theme.\n\n    *   *Text:*\n        灯光是惨白的，照着那张枯坐的脸。屏幕上，那一点微末的色块，正机械地变幻着。红了，青了，又复归于某种不伦不类的灰。算来，已是第十三次了。这变幻并无大碍，也并不见什么深意，只是在这一场漫长的、近乎空洞的折腾里，透着一种麻木的庄重。在这寂静的深夜，唯有那指尖的敲击声，在空气中显得格外荒诞。\n\n    *   Cold/Stark? Yes.\n    *   Plain sketching? Yes.\n    *   No jargon? Yes (\"色块\" instead of \"UI element\").\n    *   No modern slang? Yes.\n    *   Under 200 words? Yes (approx 130 chars).",
+  "payload": "灯光是惨白的，照着那张枯坐的脸。屏幕上，那一点微末的色块，正机械地变幻着。红了，青了，又复归于某种不伦不类的灰。\n\n算来，已是第十三次了。这变幻并无大碍，也并不见什么深意，只是在这一场漫长的、近乎空洞的折腾里，透着一种麻木的庄重。在这寂静的深夜，唯有那指尖的敲击声，在空气中显得格外荒诞。",
+  "proof": {
+    "payloadSha256": "5ed3bd367439a2eb547541b07a08b7646acde88d6da1aff1a92391fb04acd6ac",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 428,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/5e/d3/5ed3bd367439a2eb547541b07a08b7646acde88d6da1aff1a92391fb04acd6ac",
+    "requestedModel": "gemma-4-26b-a4b-it",
+    "returnedModel": "gemma-4-26b-a4b-it",
+    "providerRequestId": null,
+    "providerResponseId": "c48Oa9OXM7GssNYPt4zr6Q8",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 24523,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "dclHgqypdcc1/+PJ/93h5mLfewvVULZNCLDL3zGI4CoyETwOOk7lVD3K4E2rYMWzIvlTMDzecyy+VaL7hOO/Cw=="
+  }
+}

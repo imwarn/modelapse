@@ -108,6 +108,8 @@
         "vaultObjectKey": "sha256/e3/2f/e32f0b525a1c4283bda4b809d2c60bbde54b5e08ce80aa6ae362ae98014ad149",
         "requestedModel": "moonshot-v1-8k",
         "returnedModel": "moonshot-v1-8k",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -149,6 +151,8 @@
         "vaultObjectKey": "sha256/a4/f0/a4f0a14ade37f98b6d98f75c3f14d7a4967016f0e42fc643b10b4cc61243b0c5",
         "requestedModel": "moonshot-v1-8k",
         "returnedModel": "moonshot-v1-8k",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -190,6 +194,8 @@
         "vaultObjectKey": "sha256/10/13/1013dc881a1b937ddb650f5f271a037b4b57415b3035f241a5d824bbf7b6a3e8",
         "requestedModel": "moonshot-v1-8k",
         "returnedModel": "moonshot-v1-8k",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -231,6 +237,8 @@
         "vaultObjectKey": "sha256/75/09/750955cad6bf468ee8fc1ef6bfe73ec77f3e68a484f67180b537d677482c1064",
         "requestedModel": "moonshot-v1-128k",
         "returnedModel": "moonshot-v1-128k",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -334,7 +342,11 @@
           }
         }
       ],
-      "featuredExhibitId": "gemini-1-5-pro-001--clock-847"
+      "featuredExhibitId": "gemini-1-5-pro-001--clock-847",
+      "checkpointId": "models/gemini-1.5-pro-001",
+      "apiAliases": [
+        "gemini-1.5-pro"
+      ]
     }
   ]
 }

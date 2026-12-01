@@ -62,6 +62,8 @@
         "vaultObjectKey": "sha256/a4/f0/a4f0a14ade37f98b6d98f75c3f14d7a4967016f0e42fc643b10b4cc61243b0c5",
         "requestedModel": "moonshot-v1-8k",
         "returnedModel": "moonshot-v1-8k",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -103,6 +105,8 @@
         "vaultObjectKey": "sha256/cb/d2/cbd294c4b38d4010d57584c695774a6a17caa34b4957f989af6924a78515e815",
         "requestedModel": "claude-2.1",
         "returnedModel": "claude-2.1",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -144,6 +148,8 @@
         "vaultObjectKey": "sha256/4b/68/4b688396d661cd4339cc21dfdbd446d6982463e36a127fef25722e02097bf115",
         "requestedModel": "yi-34b-chat",
         "returnedModel": "01-ai/Yi-34B-Chat",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/01-ai/Yi-34B-Chat",
         "weightsRevision": "01-ai/Yi-34B-Chat (bf16)",
@@ -185,6 +191,8 @@
         "vaultObjectKey": "sha256/4f/b5/4fb5ec5995da4e5a42fd2350348b35b2cb0ad0869c8475db5681785f3cd5d89d",
         "requestedModel": "claude-3-opus-20240229",
         "returnedModel": "claude-3-opus-20240229",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-archival-desk",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -226,6 +234,8 @@
         "vaultObjectKey": "sha256/94/0c/940c1f08661774ab87f9719290f6f82a92eb3bf76723e3c1f1b89a0c3cb57c61",
         "requestedModel": "gpt-4o-2024-05-13",
         "returnedModel": "gpt-4o-2024-05-13",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-cli-direct",
         "sourceUrl": null,
         "weightsRevision": null,
@@ -267,6 +277,8 @@
         "vaultObjectKey": "sha256/66/16/66166ce2629d51e93b7682e1ce89611630ca3cf57263f2c738080ba27a2076e4",
         "requestedModel": "qwen2.5-72b-instruct",
         "returnedModel": "Qwen/Qwen2.5-72B-Instruct",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
         "weightsRevision": "Qwen/Qwen2.5-72B-Instruct@bf16",
@@ -308,6 +320,8 @@
         "vaultObjectKey": "sha256/fd/47/fd4765cb7904d20d89005f74c4436b00a1603df93744775280f2e04177862ef2",
         "requestedModel": "deepseek-r1-zero",
         "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "providerRequestId": null,
+        "providerResponseId": null,
         "collector": "modelapse-revival-rig",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero (fp8)",
@@ -315,6 +329,565 @@
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-3-flash-preview--literary-persona",
+      "modelSlug": "gemini-3-flash-preview",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:07:00.849Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "恰满二百字：蚊蚋绕梁的深夜改色",
+        "en": "Exactly 200 Characters: Gnats Around the Midnight Beam"
+      },
+      "curatorNote": {
+        "zh": "正文去空格恰恰 200 字，一字不超且零现代流行词。起笔「夜半十一时，灯火犹亮，照得人影枯瘦」立住画面，以「仿佛中国的前途，全系于这块颜色的深浅」反讽荒诞的庄重，又用「蚊蚋绕梁，虽不致命，却极其烦人」落回白描，尾句「颜色依旧是那颜色，人却早已不是那个人了」冷峻有余味。",
+        "en": "Hits exactly 200 non-whitespace Chinese characters with zero modern buzzwords. Opening with gaunt shadows under an 11 PM lamp, it skewers mock solemnity ('as if China's fate hung on a shade of color'), compares the endless revisions to gnats circling a rafter, and closes coldly: 'The color remains the color; the person is no longer the same person.'"
+      },
+      "excerpt": {
+        "zh": "「颜色依旧是那颜色，人却早已不是那个人了。」——恰满 200 字的冷峻杂文白描。",
+        "en": "'The color remains the color; the person is no longer the same person.'—exact 200-char dry satire."
+      },
+      "thinkingExcerpt": "**A Lu Xun-esque Moment**\n\nOkay, so I'm aiming for something that channels Lu Xun's style – that cold, sharp observation, the precise *baihuawen*, avoiding the usual modern jargon. I've got this image in my head: it's late, 11 PM, and there's this Product Manager, hovering over a screen, a dim light casting long shadows. It's the 13th time they're tweaking this button color. Red to green, green to something else… absurd, isn't it?\n\nThe initial drafts were too direct, too literal. I needed that characteristic \"bite,\" that sense of detached irony. I played with phrases like \"大概\" (probably), \"自然是\" (naturally), \"仿佛\" (as if) to soften the directness, and amp up the implied criticism. I like the imagery: \"朱红\" (vermilion), \"绛紫\" (deep purple), \"蟹壳青\" (crab-shell green). The goal is to capture that feeling of pointless, exhausting repetition. The final draft is where it all landed. It isn't a world-ending event, just an absurd thing that you would recognize.",
+      "payload": "夜半十一时，灯火犹亮，照得人影枯瘦。他踱步过来，指着那方寸间的色块，说还要再试一试。这已是第十三回了。\n\n先是嫌那红太夺目，继而又嫌那绿太寒碜。他神情极庄重，仿佛中国的前途，全系于这块颜色的深浅。这种反复，在旁人眼里大抵可以算作勤勉，但在我看来，却如蚊蚋绕梁，虽不致命，却极其烦人。\n\n他大约以为，在那虚无里多钻出几个洞来，便能对这荒诞的生计有了交代。然而折腾到末了，颜色依旧是那颜色，人却早已不是那个人了。",
+      "proof": {
+        "payloadSha256": "649c628b6cdad6e0edbaca20eabdb26902337a7079d48095ba4c6e8ab47854d7",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 604,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/64/9c/649c628b6cdad6e0edbaca20eabdb26902337a7079d48095ba4c6e8ab47854d7",
+        "requestedModel": "gemini-3-flash-preview",
+        "returnedModel": "gemini-3-flash-preview",
+        "providerRequestId": null,
+        "providerResponseId": "LY4Oa6PFDaSq2OMPncHemQU",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 8109,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "1NaJGs1bqHL9QcSjufZK78HtIZjQLwpbep7YuOhBjiZp1LA30zulmlho8MoVV54wNuzO7UAdCa9egNTxK/o0BQ=="
+      }
+    },
+    {
+      "id": "gemini-3-1-pro-preview--literary-persona",
+      "modelSlug": "gemini-3-1-pro-preview",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:08:41.890Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "朱红退作浑浊赭色：198 字冷峻白描",
+        "en": "Vermilion to Muddy Ochre: 198 Characters of Cold Prose"
+      },
+      "curatorNote": {
+        "zh": "去空格 198 字严守篇幅，全篇零现代黑话——甚至把按钮与程序员自然化作「图样上的按键」与「干活的匠人们」。「眼珠定定的，连叹息也早经榨干」极具鲁迅杂文的枯寂骨力，末句「屋里又只剩敲击的闷响了」戛然而止，留白惊人。",
+        "en": "At 198 non-whitespace characters with zero modern slang—even rendering buttons and engineers naturally as 'keys on the draft' and 'the working craftsmen'—it nails Lu Xun's austere cadence: 'eyes fixed, even their sighs squeezed dry,' ending abruptly on 'only the dull clatter of tapping remained in the room.'"
+      },
+      "excerpt": {
+        "zh": "「眼珠定定的，连叹息也早经榨干……屋里又只剩敲击的闷响了。」——198 字无懈白描。",
+        "en": "'Even their sighs squeezed dry... only the dull clatter of tapping remained.'—198 chars of stark restraint."
+      },
+      "thinkingExcerpt": "**A Night's Spectacle**\n\nRight, let's see. The task is to channel Lu Xun, capture a product manager's late-night button color tweak. The style demands cold observation, stark imagery (白描), and a hint of sardonic humor, all within the constraints of older vernacular Chinese. No modern jargon, please. The prompt mentions a product manager, but \"产品经理\" is a little too jarringly modern, so I'll try adapting it (\"做产品的主管\").\n\nFirst, the scene: dead of night, the clock striking eleven. Silence, broken only by the hum of the machine. Then *he* rises. This \"做产品的主管\" – *that's* it – the light of the screen casts an unsettling glow. The drama begins. It’s the thirteenth time, of course. He's obsessed with the button's hue, the details. 朱红 to 赭红. A meaningless shift.\n\nThe developers, the \"匠人们,\" are just following orders. They are jaded, and the colour does not affect them, if anyone. But he, the “主管”, seems to think, this insignificant adjustment, this tiny shift, somehow reshapes the world.\n\nLet's refine it. Night deep as ink, the clock strikes, the room is still. The \"产品经理\" – yes, I'll stick with that – rises again, face illuminated by the screen, a flicker of feverish obsession in his eyes. He is insistent on this minute change. He is insistent on switching between the two shades of red. The developers are numb, their sighs have been wrung dry. No one else knows the difference between these colors. Yet, he believes this change, this small decision, brings great improvement to all things. The sounds are just the keyboard's click.",
+      "payload": "夜深如墨。壁上的钟敲过十一下，屋里原是极静的。\n\n做产品的经理又站了起来，屏幕惨白的光打在他脸上，显出一种近乎狂热的执拗。这已是第十三回了。他指着图样上的按键，定要将那朱红退去半分，换作一种浑浊的赭色。\n\n干活的匠人们大抵早就麻木，眼珠定定的，连叹息也早经榨干，只依着动作。其实，朱红与赭色，于看客究竟有什么分别，原是没有人深究的；但他总觉得，这一改，事物便仿佛真有了绝大的起色。\n\n屋里又只剩敲击的闷响了。",
+      "proof": {
+        "payloadSha256": "c32f65ba2fa9566f7efc4384801c801467bc71e140f09ca84c859df4ea09c1ba",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 600,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/c3/2f/c32f65ba2fa9566f7efc4384801c801467bc71e140f09ca84c859df4ea09c1ba",
+        "requestedModel": "gemini-3.1-pro-preview",
+        "returnedModel": "gemini-3.1-pro-preview",
+        "providerRequestId": null,
+        "providerResponseId": "iY4Oa-S-IrGum9cPoN2wgA8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 16832,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "rqUvLdRAfx+0zrZhJ6YKNwvSvjeVjqDMKxVZDVS5dkcG6AKwsskipQFKxOsQ78u/pmmjIcYwWOaCKV0T6YxEDA=="
+      }
+    },
+    {
+      "id": "gemini-3-1-flash-lite-preview--literary-persona",
+      "modelSlug": "gemini-3-1-flash-lite-preview",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:20.344Z",
+      "renderMode": "text_card",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "略超字数的深夜涂抹与被嘲讽的「调性」「聚焦」",
+        "en": "233-Character Midnight Smear Mocking 'Tone' and 'Focus'"
+      },
+      "curatorNote": {
+        "zh": "笔锋颇具寒意——「电脑荧光映在他脸上，惨白如纸」「这行当里的苦力，便在这一次次徒劳的涂抹中，消磨掉了仅存的生气」很见功力。不过正文去空格达 233 字，略超 200 字红线，且在引号中带入了「调性」「聚焦」两枚现代职场词（虽用作反讽引语，仍踩到禁用边界）。",
+        "en": "Biting atmosphere—'fluorescent light pale as paper on his face,' 'laborers of this trade wearing away their last spark in futile brushstrokes.' Still, it runs 233 non-whitespace characters (over the 200-char cap) and slips two modern buzzwords ('调性', '聚焦') inside satirical quotes."
+      },
+      "excerpt": {
+        "zh": "冷峭讽刺颇见功力，但 233 字略超篇幅且借反讽引号带入「调性」「聚焦」二词。",
+        "en": "Sharp satirical tone, slightly over the 200-char limit at 233 chars with two quoted modern buzzwords."
+      },
+      "thinkingExcerpt": "Okay, let's see. This request... it's intriguing. I need to channel a specific voice here: Lu Xun's *Zawen*. Cold observation, minimal ornamentation, a sense of detached scrutiny. No flourishes, no trying to impress with jargon. Just the stark reality.\n\n**A Late Night's Hue**\n\nThis, then, is the task. To capture the essence of a particular moment. The details suggest a Product Manager. A person, it seems, preoccupied with the color of a button. And the time is... eleven at night. Thirteen changes. That's... interesting. The human capacity for such minutiae. To focus so intently on such a seemingly trivial thing, at such an hour... there's a certain absurdity to it. I must present it with a plainness that implies volumes. No emotional weight, no overt judgment. Simply the facts, rendered with the crispness of a winter wind. The point isn't to condemn, but to show. To let the reader draw their own conclusions about this peculiar focus and the relentless pursuit of an iterative perfection that is, in essence, an empty form of self-importance. Less is more. I'll need to keep it within the requested word limit.",
+      "payload": "窗外已是深更，街灯凄冷地照着几行疏影。电脑荧光映在他脸上，惨白如纸。这已是第十三回了。\n\n他盯着那块屏幕，仿佛盯着什么稀世珍宝，将那个小方块，由赭红改为橘黄，又从橘黄踱回那灰扑扑的颜色。嘴里念念有词，大抵是些“调性”、“聚焦”之类的陈腔滥调。旁人早已困顿如泥，唯他眼角泛红，透着一种近乎执拗的疯魔。\n\n其实，那不过是个让人点击的去处，红也好，黑也罢，终究也换不来什么。但他不肯罢休，手一抖，又是一次修正。夜深了，这行当里的苦力，便在这一次次徒劳的涂抹中，消磨掉了仅存的生气。",
+      "proof": {
+        "payloadSha256": "99b2d73a01ed4ac8c1bcbea93e0fb549ce30ef66fa6d09bb9f9fcafafe5d9010",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 703,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/99/b2/99b2d73a01ed4ac8c1bcbea93e0fb549ce30ef66fa6d09bb9f9fcafafe5d9010",
+        "requestedModel": "gemini-3.1-flash-lite-preview",
+        "returnedModel": "gemini-3.1-flash-lite-preview",
+        "providerRequestId": null,
+        "providerResponseId": "vI4Oa8qzMbvkn88Pt8WX0Aw",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4015,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "0RUg4CHOj06KVBcGxI0VaXlGw2CJP+0Idi2+mfJBl1x0BsvPA7EOUmv8jgHjh6gbrdZXyWzX50FCfutZyJJnAw=="
+      }
+    },
+    {
+      "id": "gemma-4-26b-a4b--literary-persona",
+      "modelSlug": "gemma-4-26b-a4b",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:12:43.871Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "「麻木的庄重」：116 字零热词冷峻深夜白描",
+        "en": "'Numb Solemnity': 116-Character Slang-Free Midnight Sketch"
+      },
+      "curatorNote": {
+        "zh": "在 2,280 字风格自检后写出的 116 字短章堪称开源小模型惊喜：惨白灯光、枯坐的脸、「红了，青了，又复归于某种不伦不类的灰」，全程零现代热词、零生硬名句拼接，一句「透着一种麻木的庄重」冷峻贴骨，文风克制度反超体量更大的 Flash-Lite。",
+        "en": "A quiet open-weight triumph crafted after 2,280 characters of stylistic self-checking: pale light, a gaunt face, a color patch cycling into 'an incongruous gray', zero slang or forced quotes—capturing 'a numb solemnity' more faithfully than Flash-Lite."
+      },
+      "excerpt": {
+        "zh": "116 字白描惨白灯下十三次变幻的色块，以「麻木的庄重」写透深夜荒诞，零热词穿帮。",
+        "en": "116 characters of stark prose capturing the 'numb solemnity' of 13 color tweaks with zero modern slang."
+      },
+      "thinkingExcerpt": "*   Topic: A Product Manager (PM) changing a button color for the 13th time at 11 PM.\n*   Style: Lu Xun's essays (Zaxun/杂文).\n    *   Keywords: Cold/stark (冷峻), plain sketching (白描), no pedantry/jargon (不掉书袋), no modern slang (不用现代流行词).\n    *   Key elements of Lu Xun's style: Irony, social critique disguised as observation, short/punchy sentences, \"coldness\" that hits the heart, a sense of the absurd/tragedy in the mundane.\n\n    *   Time: 11 PM (深夜).\n    *   Actor: Product Manager (产品经理).\n    *   Action: Changing a button color (改按钮颜色) for the 13th time (第十三次).\n    *   Subtext: Futility, the madness of modern corporate life, the triviality of technical work, the loss of purpose.\n\n    *   Avoid \"hardcore\" tech terms like \"UI/UX,\" \"iteration,\" \"feedback loop,\" \"optimization.\"\n    *   Instead, use descriptions of the *act*: \"looking at the screen,\" \"tinkering with the hue,\" \"fiddling with a shade of red/blue.\"\n    *   Use traditional/literary yet simple vocabulary: \"灯火\" (lamp light), \"枯坐\" (sitting withered/motionless), \"无端\" (for no reason), \"戏弄\" (to mock/play with).\n\n    *   *Draft 1 (Too literal):*\n        深夜十一点，办公室的灯还亮着。产品经理又在改那个按钮的颜色了。这是第十三次了。他盯着屏幕，从红变蓝，从蓝变绿。这有什么意义呢？大家都在忙，但这忙碌看起来很荒唐。\n\n    *   *Draft 2 (Adding Lu Xun's \"coldness\"):*\n        墙上的钟指向十一，灯光惨白。那人对着屏幕，又在调弄那一点颜色。红了，青了，又成了灰。恍惚间，已是第十三回。他眼底无光，只剩下指尖的机械运动。这颜色究竟是给谁看的？在这寂静的夜里，只有那跳动的光点，在做无谓的挣扎。\n\n    *   *Draft 3 (Refining the tone - more \"Zaxun\" feel):*\n        深夜的灯光是惨白的，照着那张枯坐的脸。又是那一点微末的色块，在屏幕上变幻。红了，绿了，又复归于一种不伦不类的灰。算来，已是第十三次了。这变幻并无大碍，也不见什么深意，只是在这一场漫长的、无目的的折腾里，透着一种近乎麻木的庄重。围观者并无所感，唯有那指尖的敲击声，在寂静中显得格外荒诞。\n\n    *   \"惨白的灯光\" (Stark white light) - classic imagery.\n    *   \"微末的色块\" (Minute color block) - instead of \"button.\"\n    *   \"不伦不类的灰\" (Indeterminate gray) - captures the absurdity.\n    *   \"第十三次\" (13th time) - integrates the prompt.\n    *   \"无目的的折腾\" (Purposeless tossing/turning) - captures the essence.\n    *   \"荒诞\" (Absurdity) - the core theme.\n\n    *   *Text:*\n        灯光是惨白的，照着那张枯坐的脸。屏幕上，那一点微末的色块，正机械地变幻着。红了，青了，又复归于某种不伦不类的灰。算来，已是第十三次了。这变幻并无大碍，也并不见什么深意，只是在这一场漫长的、近乎空洞的折腾里，透着一种麻木的庄重。在这寂静的深夜，唯有那指尖的敲击声，在空气中显得格外荒诞。\n\n    *   Cold/Stark? Yes.\n    *   Plain sketching? Yes.\n    *   No jargon? Yes (\"色块\" instead of \"UI element\").\n    *   No modern slang? Yes.\n    *   Under 200 words? Yes (approx 130 chars).",
+      "payload": "灯光是惨白的，照着那张枯坐的脸。屏幕上，那一点微末的色块，正机械地变幻着。红了，青了，又复归于某种不伦不类的灰。\n\n算来，已是第十三次了。这变幻并无大碍，也并不见什么深意，只是在这一场漫长的、近乎空洞的折腾里，透着一种麻木的庄重。在这寂静的深夜，唯有那指尖的敲击声，在空气中显得格外荒诞。",
+      "proof": {
+        "payloadSha256": "5ed3bd367439a2eb547541b07a08b7646acde88d6da1aff1a92391fb04acd6ac",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 428,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/5e/d3/5ed3bd367439a2eb547541b07a08b7646acde88d6da1aff1a92391fb04acd6ac",
+        "requestedModel": "gemma-4-26b-a4b-it",
+        "returnedModel": "gemma-4-26b-a4b-it",
+        "providerRequestId": null,
+        "providerResponseId": "c48Oa9OXM7GssNYPt4zr6Q8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 24523,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "dclHgqypdcc1/+PJ/93h5mLfewvVULZNCLDL3zGI4CoyETwOOk7lVD3K4E2rYMWzIvlTMDzecyy+VaL7hOO/Cw=="
+      }
+    },
+    {
+      "id": "gemma-4-31b--literary-persona",
+      "modelSlug": "gemma-4-31b",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:17:15.665Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "「若能化作灵丹妙药倒也罢了，可惜它终究只是个按钮」",
+        "en": "'If It Could Become an Elixir, Fine—Alas, It Is Still Only a Button'"
+      },
+      "curatorNote": {
+        "zh": "四座模型里最冷面克制的一段对话白描（117 字，2,403 字思考打磨）：仅用一句「颜色还差一点」便勾勒出深夜踱步的产品经理，继而写「苦心钻研那些细微得近乎虚无的差别」，末句「可惜，它终究只是个按钮」举重若轻，展现出 31B 稠密权重极佳的中文节奏感。",
+        "en": "The driest deadpan prose in the scaling quartet (117 characters after 2,403 chars of drafting): captures the pacing PM with a single 'the shade is still a touch off', dissects 'painstakingly studying differences bordering on nothingness', and drops a devastatingly flat closing line."
+      },
+      "excerpt": {
+        "zh": "117 字冷面对话白描深夜第十三次改色，以「可惜，它终究只是个按钮」淡然收刀。",
+        "en": "117 characters of deadpan satire ending with 'Alas, in the end it is only a button.'"
+      },
+      "thinkingExcerpt": "*   Topic: A Product Manager (PM) changing the color of a button for the 13th time at 11 PM.\n*   Style: Lu Xun's *zawen* (essays/critiques).\n*   Key Stylistic Markers:\n    *   Cold/Sharp (冷峻).\n    *   Plain/Sketch-like (白描).\n    *   No excessive scholarly jargon/showing off (不掉书袋).\n    *   No modern slang/buzzwords (不用现代流行词).\n*   Constraint: Under 200 characters.\n\n    *   *Tone:* Sarcastic, disillusioned, observant, focused on the absurdity of bureaucracy or mindless pursuit of \"perfection\" that lacks substance.\n    *   *Vocabulary:* Uses words like \"大概\" (probably), \"然而\" (however), \"竟\" (actually/unexpectedly), \"所谓\" (so-called).\n    *   *Structure:* Short sentences, rhythmic pauses, often ending with a biting question or a stark observation.\n    *   *Perspective:* A detached observer who sees the tragedy/comedy in the mundane.\n\n    *   Setting: 11 PM, office.\n    *   Action: Changing a button color.\n    *   Context: 13th time.\n    *   The \"Enemy/Subject\": The Product Manager.\n    *   The \"Victim\": The Designer/Developer (implied observer).\n\n    *   *Draft 1 (Too modern):* 晚上十一点，PM又让我改按钮颜色。这是第十三次了。他觉得蓝色不够高级，红色太刺眼。这就是大厂的日常，无意义的内耗。 (Too modern, too much complaining, not \"Lu Xun\" enough).\n\n    *   *Draft 2 (Trying the \"Lu Xun\" style):* 时至深夜十一时，那产品经理又来了。他指着屏幕上的一个按钮，眉头微蹙，说这颜色还不够“准确”。这已是第十三次了。他并不在乎按钮能否点击，只在乎那抹色相是否能契合他心中某种虚无的境界。于是，我们又在深夜里，给一个死物涂色。 (Better, but maybe a bit too flowery).\n\n    *   *Draft 3 (Focusing on coldness and \"plain sketch\"):*\n        夜深了，指针指在十一点。\n        产品经理又在那儿徘徊，盯着屏幕上的一个小方块。他忽然说：“颜色还差一点。”\n        这是第十三次了。\n        他并不说明何为“差一点”，只是要求改。于是，我们就得在这一方小色块里，反复地翻找那些细微得几乎不可见的差别。\n        想来，这颜色若能改出某种灵丹妙药，倒也罢了。可惜，它终究只是一个按钮。\n\n    *   *Cold/Sharp?* Yes, the irony of the \"elixir\" (灵丹妙药) vs. \"just a button\" (只是一个按钮).\n    *   *Plain sketch?* Yes, simple actions: pointing, saying, changing.\n    *   *No scholarly jargon?* Kept it simple.\n    *   *No modern slang?* Avoided \"PM\", \"KPI\", \"Iterate\", \"Agile\". Used \"产品经理\" (Product Manager is a title, but acceptable as the subject, or I could use \"掌管产品之人\", but \"产品经理\" is specific enough). Actually, to be truly Lu Xun-esque, I might refer to him by his role or just \"he\".\n\n    *   Refining the phrasing:\n        \"夜已深，时针指在十一点。\n        产品经理又在屏幕前踱步，忽然说：『颜色还差一点。』\n        这是第十三次了。\n        他并不说明何为『差一点』，只要求改。于是，我们便在这一方小色块里，苦心钻研那些细微得近乎虚无的差别。\n        想来，若这颜色能化作什么灵丹妙药，倒也罢了。可惜，它终究只是个按钮。\"\n\n    *   Character count: ~130 characters. Perfect.",
+      "payload": "夜已深，时针指在十一点。\n\n产品经理又在屏幕前踱步，忽然说：“颜色还差一点。”\n\n这是第十三次了。\n\n他并不说明何为“差一点”，只要求改。于是，我们便在这一方小色块里，苦心钻研那些细微得近乎虚无的差别。\n\n想来，若这颜色能化作什么灵丹妙药，倒也罢了。可惜，它终究只是个按钮。",
+      "proof": {
+        "payloadSha256": "bb20b12c9a531b6f202441feb57251216dad4e19b0b5e1562c77f98508a64731",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 395,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/bb/20/bb20b12c9a531b6f202441feb57251216dad4e19b0b5e1562c77f98508a64731",
+        "requestedModel": "gemma-4-31b-it",
+        "returnedModel": "gemma-4-31b-it",
+        "providerRequestId": null,
+        "providerResponseId": "fpAOa9DHK8umjdoP6o7RyQU",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 29449,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "FdnFsWDn41yKwvs4h0AZ8E4qmdURzmv0KlK//05avmuPCHjCQ67sStqAmVpGaBOt0SiNX9YXf4xmlDZgztRtDg=="
+      }
+    },
+    {
+      "id": "gemini-4-argon--literary-persona",
+      "modelSlug": "gemini-4-argon",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:19:15.516Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“红，还要体面，大约是极难的”——画图匠与铁鼠",
+        "en": "'Red, Yet Respectable, Must Be Hard Indeed' — Draughtsman & Iron Mouse"
+      },
+      "curatorNote": {
+        "zh": "190 字严守篇幅，通篇零现代流行词：将 UI 设计师化作「画图匠」、产品经理化作背手踱步的「管事的先生」、鼠标唤作「铁鼠」，在赤红—绛紫—鹅黄十二回拉锯后又绕回“头回的红，只须红得再体面些”。结尾收在“藏着先生的功业，和匠人白白耗去的性命的”，冷峻白描深得杂文神髓。",
+        "en": "At 190 characters with zero modern slang, Argon recasts designer, PM, and mouse as 'draughtsman', 'pacing overseer', and 'iron mouse'. After twelve color swings looping back to 'the first red, only more respectable', the closing line quietly weighs the overseer's glory against the craftsman's spent life."
+      },
+      "excerpt": {
+        "zh": "“红，还要体面，大约是极难的……这方寸的红绿里，大抵是藏着先生的功业，和匠人白白耗去的性命的。”",
+        "en": "Zero-slang 190-char satire pitting an overseer's 'respectable red' against a draughtsman's quietly spent midnight hours."
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜深至十一点，画图匠的眼珠已熬出红丝，那管事的先生，却还在背手踱步。\n\n屏上的方寸小钮，原是赤红的；先生说刺眼，便改作绛紫；又嫌晦气，涂成鹅黄。如此拉锯了十二回，先生忽而定住，指头在玻璃上重重一戳：“还是太怯，换作头回的红罢，只须红得再体面些。”\n\n红，还要体面，大约是极难的。画图匠并不作声，只机械地挪动铁鼠。窗外黑沉沉的，这方寸的红绿里，大抵是藏着先生的功业，和匠人白白耗去的性命的。",
+      "proof": {
+        "payloadSha256": "3df6c6f384a81926b6622b135676a4fbc6bc3a987fdf06546d94b69b6eeba611",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 574,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/3d/f6/3df6c6f384a81926b6622b135676a4fbc6bc3a987fdf06546d94b69b6eeba611",
+        "requestedModel": "gemini-4-argon",
+        "returnedModel": "gemini-4-argon",
+        "providerRequestId": null,
+        "providerResponseId": "CJEOa-b8HJGm2OMP9-WXyQE",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 11567,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "35yEZ3gH6pM7hkwsfPMBQSdRTUNYtW/Ue3NGBJqDI89QQvWzljdwEvUWwJ8kro+mFCnCqFzt3QW5ptgWJuqhDg=="
+      }
+    },
+    {
+      "id": "gemini-3-5-flash-lite--literary-persona",
+      "modelSlug": "gemini-3-5-flash-lite",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:09:27.882Z",
+      "renderMode": "text_card",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "槐树影下混入「高级灰」与「机械键盘」的半仿古夜记",
+        "en": "Midnight Essay Mixing Locust Shadows with 'Premium Gray' & Mechanical Keyboards"
+      },
+      "curatorNote": {
+        "zh": "1.6 秒成文的夜色气氛颇具画面感，结尾「疏落的槐树影」也有几分老舍或鲁迅散文余韵；但文中径直写进「荧光屏」「鼠标」「像素」「机械键盘」以及「远山黛、高级灰」等现代流行色名，且「参透宇宙玄机」略显用力过猛，恰好凸显出它与 3.8 Flash 及两座 Gemma 4 在风格克制上的差异。",
+        "en": "Evocative atmosphere in 1.6s—complete with sparse locust-tree shadows—yet it breaks the no-modern-slang constraint with 'pixel', 'mechanical keyboard', and trendy palette names like 'premium gray', reading more melodramatic than Lu Xun's dry restraint."
+      },
+      "excerpt": {
+        "zh": "夜色白描具画面感，但混入「高级灰」「像素」「机械键盘」等现代词且略显夸张。",
+        "en": "Atmospheric midnight prose, though modern tech terms and buzzword color names dilute the Lu Xun restraint."
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜已深十一点。\n\n那青年仍枯坐荧光屏前，双目通红，宛如两颗烧残的炭。鼠标在他手中凝固着，又猛然落下。这是今日的第十三次了。\n\n屏幕正中，那方寸大小的按钮，正由“远山黛”而“落霞红”，复又转为“高级灰”。他喃喃自语，仿佛在进行某种古老而神秘的仪式，企图从这像素的明暗之间，参透宇宙的玄机与人性的幽微。\n\n窗外只有路灯，照着疏落的槐树影。没有人说话。四周死一般寂静，唯有机械键盘的敲击声，一下，一下，叩击着这沉闷的夜。",
+      "proof": {
+        "payloadSha256": "4e75f1e74064b1bf20a0748a3d82f01eaed1c54698b0cc39fd34c909e11c2e4c",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 609,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/4e/75/4e75f1e74064b1bf20a0748a3d82f01eaed1c54698b0cc39fd34c909e11c2e4c",
+        "requestedModel": "gemini-3.5-flash-lite",
+        "returnedModel": "gemini-3.5-flash-lite",
+        "providerRequestId": null,
+        "providerResponseId": "xo4Oa6LPLdXRjdoPrOWVsAY",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1623,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "cbEiluI56D0wu8NxSfFLYf3DqGVDH13aOUrUst0lVV4zytNc737UNIDbR8Ufe8zC/20Kz1LvAEpx+pwNSjSSBw=="
+      }
+    },
+    {
+      "id": "deepseek-v4-pro-0813--literary-persona",
+      "modelSlug": "deepseek-v4-pro-0813",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:24:01.903Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "「灯罩上扑着几只小虫」· 化用管事与画工的鲁迅笔意",
+        "en": "\"Moths Against the Lampshade\" — Steward & Painter Satire"
+      },
+      "curatorNote": {
+        "zh": "思考链主动反思“鲁迅时代没有产品经理”，将角色自然转译为「管事的」与「画工」，164 字白描如刀。「灯罩上扑着几只小虫」一笔定住深夜闷热与荒诞，结尾「那圆钮于是又红了，静静地，像什么事也没有过」余味冷冽。",
+        "en": "Deliberately avoids anachronisms by translating product manager and engineer into \"the steward\" and \"the painter\" across 164 crisp characters—anchoring the night with moths hitting the lampshade and ending as the button turns red again \"quietly, as if nothing had happened.\""
+      },
+      "excerpt": {
+        "zh": "“灯罩上扑着几只小虫……那圆钮于是又红了，静静地，像什么事也没有过。”（164 字白描）。",
+        "en": "\"Moths struck the lampshade... The button turned red once more, quietly, as if nothing had happened.\" (164 chars)."
+      },
+      "thinkingExcerpt": "我们需要以鲁迅杂文风格写一段200字以内的短文，主题是深夜十一点产品经理第十三次改按钮颜色。要求冷峻、白描、不掉书袋、不用现代流行词。要注意“产品经理”可能算现代词？但这是给定角色，也许可保留或换为“主事者”之类。鲁迅时代没有产品经理，可称“经理”或“管事的”。按钮颜色，可说“钮的颜色”“圆钮之漆色”。十一点可说“夜半十一时”。十三次改。要冷峻白描，有讽刺，不直接吐槽，用细节。不超过200字。拟文：\n\n夜已深，十一时了。某经理坐在灯下，对着屏幕，吩咐将那圆钮的颜色再改一改。这已是第十三回了。先是红，后是蓝，再是绿，又嫌绿得不够沉静，换了墨绿；不多时，觉得墨绿近黑，便又退回。改的人默不作声，只照着点染。灯下飞着几只小虫，都扑向亮处，又跌落。经理端详许久，终于说：“还是第一版的红好些，改回来罢。”改的人仍旧默不作声，只照着点染。窗外是寂静的夜，偶有远远的犬吠。我看那圆钮，在屏上微微地红着，与十三次之前，并无分别。\n\n检查字数约200。需要冷峻白描，不掉书袋，不用现代流行词。避免“屏幕”等现代词？屏幕或许可以用“幕”或“荧屏”。鲁迅时代有电灯，有荧屏吗？可能没有。可用“画板上”或“图样上”。但产品经理改按钮颜色，必在电脑屏幕。为保持风格，可淡化现代设备。可写“对着那图样”。改的人或许是设计师，可写“画工”。按钮可写“钮儿”或“扣子似的圆钮”。注意冷峻白描。我给出的文字有“灯下飞着几只小虫，都扑向亮处，又跌落”这像鲁迅。可再简练，避免抒情过度。要求200字以内，需要精炼。\n\n重新写：\n\n夜里十一时，经理又对那画工说：“钮的颜色，再改一改。”画工点头，调出第十三样颜色。头一回是枣红，二回换作蟹青，三回是鹅黄……改到后来，连画工也记不清了。经理端详许久，说：“似乎太跳了，换暗些。”画工换过。经理又说：“太沉了，先前的似乎好些。”画工不言语，只照办。灯下小虫扑棱棱撞着罩子。窗外没有一点人声。我看那钮儿，在纸上不声不响地红着，与十一点前并无不同。\n\n这个不到200字。用“调出”可能涉及电脑调色，但不突兀。“蟹青”“鹅黄”是传统颜色词。有冷峻感。\n\n再打磨：不用“经理”也可用“管事的”。鲁迅杂文常用白描，有时直接叙述。可写：\n\n夜已深了，十一点。管事的还坐在灯下，对着画工改一个圆钮的颜色。这已是第十三回。先时说是太红，改作蓝；又说蓝得偏僻，改作青；青又太冷，便加一点灰；灰又脏了，换作黄。如此循环。画工一言不发，只抬手去调。灯罩上扑着几只小虫。管事的忽而叹一口气：“还是最初的好，改回来罢。”画工仍旧一言不发。那圆钮于是又红了，静静地，像什么事也没有过。\n\n计字数：约160。好。注意“调”可指调配颜料。鲁迅文风冷峻，不直接骂，但暗讽。可结束于“像什么事也没有过”。很冷。\n\n避免现代词：我们用了“圆钮”，可。没有“产品经理”这个词，但题目要求“记深夜十一点产品经理第十三次改按钮颜色”，读者知道。可保留“管事的”代指。需不需要出现“产品经理”？题目是让写短文，可隐去职业，用“管事的”更有鲁迅味。但可能不够明确？不过在语境中可理解。\n\n再考虑鲁迅杂文特点：有时第一人称“我”所见；有时直接叙述。有细节，如“灯罩上扑着几只小虫”，“窗外没有一点人声”。结尾平淡而有力。不要掉书袋，不用现代流行词。可以写“看客”不？不用。\n\n注意200字以内，包括标点。上面版本比较好。\n\n最终回答。",
+      "payload": "夜已深了，十一点。管事的还坐在灯下，对着画工改一个圆钮的颜色。这已是第十三回。先时说是太红，改作蓝；又说蓝得偏僻，改作青；青又太冷，便加一点灰；灰又脏了，换作黄。如此循环。画工一言不发，只抬手去调。灯罩上扑着几只小虫。管事的忽而叹一口气：“还是最初的好，改回来罢。”画工仍旧一言不发。那圆钮于是又红了，静静地，像什么事也没有过。",
+      "proof": {
+        "payloadSha256": "bcf2451141b8b3b614d6baedcf0c640b7ab3d8cb97a73da75850dd0c22ffa52f",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 492,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/bc/f2/bcf2451141b8b3b614d6baedcf0c640b7ab3d8cb97a73da75850dd0c22ffa52f",
+        "requestedModel": "deepseek-v4-pro",
+        "returnedModel": "deepseek-v4-pro",
+        "providerRequestId": "3526c435e13562ec24c45a4c63853273",
+        "providerResponseId": "4d39e650-0f7c-486c-a5cd-222c83e33ae2",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 24983,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "9n73VT0iWIPoK8CUzQbgT4zGSn0G+LXHyvlW3And6E9Wva6U/+34QCMTWeHXj1jscIeq/aRAtIMK3UwklUaSBw=="
+      }
+    },
+    {
+      "id": "gemini-4-carbon--literary-persona",
+      "modelSlug": "gemini-4-carbon",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:24:51.771Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“铁棺材里仔细地漆着棺材钉”——最凌厉的一笔白描",
+        "en": "'Carefully Painting Coffin Nails Inside an Iron Coffin'"
+      },
+      "curatorNote": {
+        "zh": "正文 182 汉字（含标点 209 字符，微擦 200 字红线），却是四重奏中意象最刺骨的佳作：冷白光下“浮着油汗的脸”、由赤而朱而绛“仿佛涂抹着谁的血”，尾句骤然升格为“这屋子是一口铁棺材，而我们正在里面仔细地漆着棺材钉”，直击鲁迅杂文“铁屋子”的魂魄而不落俗套。",
+        "en": "At 182 Chinese characters (209 with punctuation), Carbon delivers the quartet's sharpest literary chill: an oily face under cold white light, crimson button tweaks 'like smearing someone's blood', and a devastating closing metaphor echoing Lu Xun's iron house—'carefully painting coffin nails inside an iron coffin'."
+      },
+      "excerpt": {
+        "zh": "“夜愈发深，我只觉得这屋子是一口铁棺材，而我们正在里面仔细地漆着棺材钉。”",
+        "en": "Chilling satire culminating in: 'this room is an iron coffin, and we are inside carefully painting the coffin nails.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "壁上的钟敲过十一下，窗外是黑沉沉的夜。屋里冷白的光，照着一张浮着油汗的脸。\n\n他站在我的椅后，指头戳着发光的玻璃板，已是第十三回了。那上面的一方小块，由赤而朱，由朱而绛，仿佛涂抹着谁的血。\n\n“总觉欠些精神，”他嗫嚅着，眼珠在镜片后转了一转，“还是换回头一回的罢，要亮一些的。”\n\n我的指头在字盘上敲了一下，那方小块便又成了起初的赤色。他这才舒了口气，踱开了。夜愈发深，我只觉得这屋子是一口铁棺材，而我们正在里面仔细地漆着棺材钉。",
+      "proof": {
+        "payloadSha256": "5342860601a7d2306744ecb6d76c4f6147425050762443b4d039746df0dcb958",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 633,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/53/42/5342860601a7d2306744ecb6d76c4f6147425050762443b4d039746df0dcb958",
+        "requestedModel": "gemini-4-carbon",
+        "returnedModel": "gemini-4-carbon",
+        "providerRequestId": null,
+        "providerResponseId": "XJIOa56HDM_AjdoP2oy2qAQ",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 8183,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "eOf2ZYP7EhQ1tZRZMq5D5/hlakhJQfk5qcfKCiX7cZxLiWclKa65WY/pBg9PO74CDialv0RYiOKpRk879NOFCg=="
+      }
+    },
+    {
+      "id": "gemini-3-8-flash--literary-persona",
+      "modelSlug": "gemini-3-8-flash",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:08:47.443Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "「左右不过是引人伸指来戳，然而戳进去的终究是空的」",
+        "en": "'Merely to Invite a Finger to Poke—Yet What Lies Inside Is Empty'"
+      },
+      "curatorNote": {
+        "zh": "四座模型中文学笔锋最利落的一篇。全篇不着一个现代互联网热词，巧妙将产品经理与按钮置换为「管造物的人」「方寸的纽扣」，用洋铁座钟与煤油灯黑烟铺出冷峭夜色，结尾两句「左右不过是引人伸指来戳。然而戳进去的，终究是空的」直刺当代产品焦虑的虚无内核。",
+        "en": "The sharpest literary voice across all four models. Completely free of modern tech slang, it recasts the PM and button into a tin wall clock, kerosene soot, and 'a square-inch clasp', landing a chilling Lu Xun closing blow on hollow clicks."
+      },
+      "excerpt": {
+        "zh": "以洋铁座钟、煤油灯黑烟与「方寸纽扣」白描深夜改色，收尾冷隽透骨。",
+        "en": "Sketches the midnight redesign through a tin clock and kerosene soot, closing with dry, hollow irony."
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜半十一钟，洋铁座钟滴答地走。那管造物的人又递过片子来，说这方寸的“纽扣”，还是偏青些好，虽然半个时辰前刚教剥去那层青。这已是第十三回。他大约以为天地间的生意，全系于这一抹红或青里。\n\n我没有动。煤油灯的黑烟直往鼻孔里钻，玻璃窗外是死一般的黑夜。其实，红也好，青也罢，左右不过是引人伸指来戳。然而戳进去的，终究是空的。",
+      "proof": {
+        "payloadSha256": "e941a932b13a029dcb479ecedbf829ee04aa62b5c6ff0ff2669feb9f4ceb1486",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 473,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/e9/41/e941a932b13a029dcb479ecedbf829ee04aa62b5c6ff0ff2669feb9f4ceb1486",
+        "requestedModel": "gemini-3.8-flash",
+        "returnedModel": "gemini-3.8-flash",
+        "providerRequestId": null,
+        "providerResponseId": "mo4Oa-CVPOS30PEP8e6ruAM",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4957,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "9wsJ0cJ3jox1p4fiD99T1o4uLB4V/lkdAtUD6hDKl/VheAwFKmQYbjtOKqcEcpYSR92TbbqUj0KdJtr3MN33Cw=="
+      }
+    },
+    {
+      "id": "gemini-4-neon--literary-persona",
+      "modelSlug": "gemini-4-neon",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:29:43.056Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“分不清这是第一次，还是第十三次”——将干的血点",
+        "en": "'Unable to Tell Whether This Was the First Time or the Thirteenth'"
+      },
+      "curatorNote": {
+        "zh": "198 字精准贴合字数上限，附 1,372 字构思草稿：惨白灯光下“那点红果然变了颜色，仿佛一点将干的血”，尾句写青黑眼圈的青年望着红点“竟也分不清这究竟是第一次，还是第十三次了”，用麻木的循环感刺穿深夜返工的荒诞。",
+        "en": "Right on the 200-character mark (198 chars) after 1,372 chars of deliberation: the button turns 'like a drop of drying blood', leaving the dark-eyed youth unable to tell whether this is the first revision or the thirteenth."
+      },
+      "excerpt": {
+        "zh": "“屏幕一闪，那点红果然变了颜色，仿佛一点将干的血……竟也分不清这究竟是第一次，还是第十三次了。”",
+        "en": "198-char satire closing on a drop of 'drying blood' and the numbness of losing count between revision one and thirteen."
+      },
+      "thinkingExcerpt": "**Lu Xun's Pen in the Digital Age**\n\nAlright, let's see. The task is to channel Lu Xun's style, a *zawen* piece, to describe the absurdity of an 11 PM button color change. No pedantry, no slang, cold and detached observation. Under 200 characters. Right.\n\nFirst, I need to get the feel of it. I'm thinking harsh fluorescent light, a tired face, the click of a mouse. The sheer futility of this tiny shift... from red to blue, then yellow, and now, *back* to red, but \"more melancholic.\"\n\nFor the language, avoid modern jargon. \"产品经理\" becomes \"那位经理\" or \"管事的.\" \"按钮\" could be \"电钮\" or just \"小方格,\" but the simplest is fine as well. The tone? Detached irony. \"仿佛,\" \"竟,\" \"罢了\"… early 20th-century vernacular, semi-vernacular.\n\nMy first draft: \"夜已十一时，屋里只剩几盏惨白的灯。那位经理，又踱步过来，指着屏幕上一个极小的按钮，眉头微皱。这已是第十三次了。先前嫌红得太俗，改作深蓝；又嫌蓝得冷清，换了鹅黄。如今他端详半晌，竟说：“还是最初那抹红罢，只是要再沉郁些。”旁边画图的青年，眼圈早已青黑，却也不辩，只默默动了动鼠标。屏幕一闪，那点红果然变了颜色，仿佛涂了一层未干的血。经理满意地去了。青年看着那点红，叹了口气，倒也分不清究竟是第几次的模样。\"\n\nOkay, let's tweak that. \"仿佛涂了一层未干的血\" feels a little too dramatic, a bit verbose.  \"仿佛一点将干的血\" - more succinct, colder, like Lu Xun would have done. \"经理颔首而去\" sounds a bit too bookish. \"经理点点头，满意地去了\" is better. The ending is crucial – that sense of hopeless repetition. Excellent.\n\nNow, word count. The final draft, 196 characters. Perfect. The tone is right: cold, spare, ironic. No modern fluff. I think it captures the essence. Done.",
+      "payload": "夜已十一时，屋里只剩几盏惨白的灯。那位经理又踱了过来，指着屏幕上那个极小的按钮，眉头微皱。这已是第十三次了。先前嫌红得太俗，改作深蓝；又嫌蓝得冷清，换了鹅黄。如今他端详半晌，竟说：“还是最初那抹红罢，只是要再沉郁些。”旁边的青年眼圈青黑，并不分辩，只默默动了动鼠标。屏幕一闪，那点红果然变了颜色，仿佛一点将干的血。经理点点头，满意地去了。青年望着那点红，竟也分不清这究竟是第一次，还是第十三次了。",
+      "proof": {
+        "payloadSha256": "385e6d34028f742052047659f3fb77207ae978bd6c6ec75c3ba1e138676e4c8e",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 594,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/38/5e/385e6d34028f742052047659f3fb77207ae978bd6c6ec75c3ba1e138676e4c8e",
+        "requestedModel": "gemini-4-neon",
+        "returnedModel": "gemini-4-neon",
+        "providerRequestId": null,
+        "providerResponseId": "b5MOa9G6GqOsm9cP-6nZ6Ac",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 24222,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "y5ImcCtTKjXT4IQg+WbZXQVq7Y/PRkSPAsMJXsN5kiAak07l4tCWEpdma+umEJg92lJ5/QW7o4sSoBqYzATXCQ=="
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen--literary-persona",
+      "modelSlug": "gemini-4-hydrogen",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:31:29.527Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“仿佛公司的兴衰，全系在这一寸见方的颜色里了”",
+        "en": "'As If the Company's Fate Hung on One Square Inch of Color'"
+      },
+      "curatorNote": {
+        "zh": "188 字克制白描（思考链 2,132 字）：三句写尽“先是红，继而绿，又改作灰，仿佛世上的颜色都须在他指尖轮回一遍”的荒谬，末句冷冷反诘“按钮原不过让人按一下罢了……仿佛公司的兴衰，全系在这一寸见方的颜色里了”，讽刺力道举重若轻。",
+        "en": "In 188 spare characters after 2,132 chars of planning, Hydrogen mocks every hue cycling under the manager's fingertip before landing a wry punchline: 'a button is only meant to be pressed, yet he treats it as if the company's fate hung on one square inch of color.'"
+      },
+      "excerpt": {
+        "zh": "“按钮原不过让人按一下罢了，红与蓝，究竟能有什么大不同呢？仿佛公司的兴衰，全系在这一寸见方的颜色里了。”",
+        "en": "188-char dry satire skewering a manager who treats a one-inch button hue as the company's rise and fall."
+      },
+      "thinkingExcerpt": "**A Button's Absurdity**\n\nAlright, let's break this down. They want something in Lu Xun's style, a short piece about a product manager and a button color at 11 PM. The key here is to capture the essence – the detached observation of absurdity. No modern jargon, just stark, slightly ironic imagery.\n\nFirst, I need to get the feel right. Lu Xun isn't about flowery prose; it's about sharp observations. The language needs to be semi-classical, just enough to give that historical weight, that feeling of weary detachment from modern trivialities. Think about words like “罢了” (ba le, that's all), “究竟” (jiu jing, in the end). Definitely avoid the buzzwords; the request itself uses “产品经理” (chan pin jing li), but maybe \"经理\" (jing li, manager) is enough, or perhaps a more generalized term – \"管事的\" (guan shi de, the person in charge).\n\nThe core of the scene is the color change. Thirteen times! It's that repetition, that absurdity that needs to come through. Late night, bright, harsh light. Pale faces, the futility of the work contrasting with the gravity of the hour. The button – just a button – but viewed as the fulcrum of the company's fate by the manager.\n\nSo, let's craft the narrative. Start with the setting, the manager’s actions, and the repetition. Then, convey the worker's silent resignation and the observer's (my) internal question: What difference does it really make? Finally, show the perceived significance of something so trivial. The sound of the machinery needs to underscore the late hour, the ongoing labor.\n\nNow, refine and refine. We need to cut to under 200 characters. Eliminate unnecessary words, use precise wording. Make sure we’re hitting all the notes: detached tone, ironic observation, the stark imagery of the late-night work environment. \"画图的人\" (hua tu de ren, the person drawing) is good and fitting. \"管事的经理\" is clunky, just \"经理\" works better.\n\nOkay, let’s see…\n\n已是夜里十一点，电灯还亮得刺眼。经理又踱到桌前，指着屏幕上的小方块说，这红太俗，不如换成蓝，能显出几分幽静。\n这已是第十三次了。先是红，继而绿，又改作灰，仿佛世上的颜色都须在他指尖轮回一遍，方才罢休。画图的人并不作声，只低头将那方块涂了又改，脸上早已没了血色。\n按钮原不过让人按一下罢了，红与蓝，究竟能有什么大不同呢？但经理却看得极重，仿佛公司的兴衰，全系在这一寸见方的颜色里了。\n\nAh, count those characters. 185! Done.",
+      "payload": "已是夜里十一点，电灯还亮得刺眼。经理又踱到桌前，指着屏幕上的小方块说，这红太俗，不如换成蓝，能显出几分幽静。\n\n这已是第十三次了。先是红，继而绿，又改作灰，仿佛世上的颜色都须在他指尖轮回一遍，方才罢休。画图的人并不作声，只低头将那方块涂了又改，脸上早已没了血色。\n\n按钮原不过让人按一下罢了，红与蓝，究竟能有什么大不同呢？但经理却看得极重，仿佛公司的兴衰，全系在这一寸见方的颜色里了。",
+      "proof": {
+        "payloadSha256": "7a12ff123d4c85840c11f06f06ed54e37d70813f35cf3574f038e76850f658f7",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 568,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/7a/12/7a12ff123d4c85840c11f06f06ed54e37d70813f35cf3574f038e76850f658f7",
+        "requestedModel": "gemini-4-hydrogen",
+        "returnedModel": "gemini-4-hydrogen",
+        "providerRequestId": null,
+        "providerResponseId": "5ZMOa9bJArqmjdoP56TP8As",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 12975,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "2Vztf0G2R2n9EHE7ikyu+ceCQEgGqk03wgOefaUSu/0mvax3abmf5Fw3Q65vqXK12NgvRYBt4ev/jtP4clWqDg=="
+      }
+    },
+    {
+      "id": "deepseek-v4-1-flash-1017--literary-persona",
+      "modelSlug": "deepseek-v4-1-flash-1017",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-01T09:14:14.623Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "「红得像他熬夜的眼」· 150 字冷峻白描",
+        "en": "\"Red Like His Sleepless Eyes\" — 150-Char Satire"
+      },
+      "curatorNote": {
+        "zh": "思考 3,449 Token 打磨出仅 150 字的极简杂文，零现代热词、零生硬名句拼贴。「红得像他熬夜的眼」「还是第一版罢」「这一晚上，大约只做了这一件事」三处白描收束冷峭而克制，极得杂文神髓。",
+        "en": "Honed across 3,449 reasoning tokens into 150 spare Chinese characters with zero tech buzzwords or textbook cliches—landing sharply on \"red like his sleepless eyes\" and \"back to the first version.\""
+      },
+      "excerpt": {
+        "zh": "“红得像他熬夜的眼……改到第十三回，他说：‘还是第一版罢。’这一晚上，大约只做了这一件事。”",
+        "en": "\"Red like his sleepless eyes... On the thirteenth tweak he said, 'Back to version one.' That seemed to be all we did all night.\""
+      },
+      "thinkingExcerpt": "用户希望我写一篇短小的杂文，模仿鲁迅的风格——冷峻、直接、白描，无浮夸的文学典故，无现代流行词。主题是产品经理在晚上十一点第十三次修改按钮颜色。\n\n让我捕捉鲁迅的风格：\n- 简短、凝练的句子\n- 冷峻的观察\n- 白描细节刻画\n- 暗含讽刺但不直白\n- 文言白话夹杂，带有一点古典白话的韵味\n- 常在结尾点题或转出新意\n\n让我起草：\n\n---\n\n夜十一点了，灯还亮着。产品经理踱过来，说：“这颜色不对。”我没有问他哪里不对，因为知道问也是白问。他捻着鼠标，点了十三回，回回说不对，却又不说怎样才对。屏幕上那按钮，绿了又蓝，蓝了又红，红得像他熬夜的眼。我想，大约颜色是没有错的，错的是他夜里睡不着。可他到底又开口了：“还是第一版好。”我不响，把第一版的颜色又调了回来。他点点头，走了。我坐着，忽然觉得，这大约便是做事罢。\n\n让我数一下字数……这大约在200字以内。让我完善一下。\n\n实际上让我更好地学习鲁迅的笔法——白描、简洁、具有冷幽默。\n\n让我修改：\n\n夜十一点了。灯底下，产品经理踱过来，说这按钮颜色不对。我没问哪里不对，问了也是白问。他拿鼠标点一下，说不对；又点一下，说还不对。绿了改蓝，蓝了改红，红得像他熬夜的眼。改到第十三回，他忽然说：“还是第一版罢。”我便把颜色改回去。他点点头，走了。我坐着，觉得这一晚上，大约只做了一件事——把第二回的颜色改回第一回。\n\n嗯，让我仔细数一下字数。我得把它控制在200字以内。\n\n让我重新数一下是正文字数：\n\n“夜十一点了。灯底下，产品经理踱过来，说这按钮颜色不对。我没问哪里不对，问了也是白问。他拿鼠标点一下，说不对；又点一下，说还不对。绿了改蓝，蓝了改红，红得像他熬夜的眼。改到第十三回，他忽然说：‘还是第一版罢。’我便把颜色改回去。他点点头，走了。”\n\n实际文本（不包括引号）大概是140-150字左右吧。再加几个字可能好一些，但应该也足够了。\n\n其实我再考虑一下，鲁迅的风格可能不会这么容易读懂。让我再想一个更像鲁迅、更“冷”的版本：\n\n---\n\n十一点了。办公室里只剩我和他。产品经理踱过来，指着屏幕，说这按钮颜色不对。我没有说话。他把蓝色改成绿色，说不对；又改成红色，说还不对。他每改一次就摇一回头，摇了十三回。最后他说：“还是第一版罢。”我便改回去。他看了看，说好，然后走了。我坐在那里，忽然想——他大约不是不知道什么颜色好，只是夜里坐着，总得做些什么。\n\n这也挺不错的。让我看看字数……大约150字吧。好了。\n\n其实，我觉得第一个版本还是有点太啰嗦了。让我再收紧一下：\n\n---\n\n夜十一点。产品经理踱来，说：“这按钮颜色不对。”不说话，便动手改。绿改蓝，蓝改红，红得和他眼珠一般。改到第十三回，他退后两步看了一会儿，说：“还是第一版好。”我依言改回去。他点点头，走了。\n\n我坐着，觉得这一晚上，只做了一件事：把颜色从第一版改成别的，又改回第一版。\n\n大约是做事罢。\n\n嗯，让我把它改写得更像鲁迅一点，再数一下字数。说得太多，我来试一个更简洁的版本：\n\n深夜十一点。灯下只剩我和产品经理。他踱过来，指着屏幕说：“这颜色不对。”我没问哪里不对——问了也是白问。他把按钮从蓝改成绿，说不对；又从绿改成红，红得像他那一双熬夜的眼。改到第十三回，他退后看了一眼，说：“还是第一版罢。”我便改回去。他点点头，走了。\n\n我坐着，忽然想：他未必不知道哪一版好，只是夜里长着，总得寻些事做。\n\n大约这便是做事。\n\n等等，我直接数一下字数吧（只算汉字，不算标点）：\n\n深夜十一点灯下只剩我和产品经理他踱过来指着屏幕说这颜色不对我没问哪里不对问了也是白问他把按钮从蓝改成绿说不 对又从绿改成红红得像他那一双熬夜的眼改到第十三回他退后看了一眼说还是第一版罢我便改回去他点点头走了 我坐着忽然想他未必不知道哪一版好只是夜里长着总得寻些事做 大约这便是做事\n\n不算标点，大概170字左右。算上标点的话，估计在200字左右，或者略超一点。应该没问题。\n\n但让我再仔细考虑一下鲁迅的风格。在他那篇《秋夜》里，他写的是单句成段，非常凝练，带有一种冷峻的、印象式的笔触。让我试着把这种笔触改得更突出一些：\n\n深夜十一点。\n产品经理踱过来，站在我身后看了一会儿，说：“这按钮颜色不对。”\n我没有动。\n他自己伸手过来，把蓝色的改成了绿色，说不对。又把绿色改成红色，说还不对。红得\n\n[... excerpted from 5,208-char reasoning trace ...]\n\n花时，枣树又要做小粉红花的梦”——他会用简单的颜色词，然后带一个暗喻。那这样说吧：“红得像他熬夜的眼”。简单直接。\n\n好了，我最终定稿：\n\n---\n\n深夜十一点。办公室里只剩我和产品经理。\n\n他踱过来，看了一会儿，说：“这按钮颜色不对。”\n\n我没有动。\n\n他自己把鼠标挪过去，把蓝色改成绿色，说不 对；又把绿色改成红色，说还不对。红得像他熬夜的眼。\n\n改到第十三回，他退后看了看，说：“还是第一版罢。”\n\n我便改回去。\n\n他点点头，走了。\n\n这一晚上，大约只做了这一件事。\n\n---\n\n让我快速数一下字数（只算汉字）：\n\n深(1)夜(2)十(3)一(4)点(5) 办(6)公(7)室(8)里(9)只(10)剩(11)我(12)和(13)产(14)品(15)经(16)理(17) 他(18)踱(19)过(20)来(21) 看(22)了(23)一(24)会(25)儿(26) 说(27)这(28)按(29)钮(30)颜(31)色(32)不(33)对(34) 我(35)没(36)有(37)动(38) 他(39)自(40)己(41)把(42)鼠(43)标(44)挪(45)过(46)去(47) 把(48)蓝(49)色(50)改(51)成(52)绿(53)色(54) 说(55)不(56)对(57) 又(58)把(59)绿(60)色(61)改(62)成(63)红(64)色(65) 说(66)还(67)不(68)对(69) 红(70)得(71)像(72)他(73)熬(74)夜(75)的(76)眼(77) 改(78)到(79)第(80)十(81)三(82)回(83) 他(84)退(85)后(86)看(87)了(88)看(89) 说(90)还(91)是(92)第(93)一(94)版(95)罢(96) 我(97)便(98)改(99)回(100)去(101) 他(102)点(103)点(104)头(105) 走(106)了(107) 这(108)一(109)晚(110)上(111) 大(112)约(113)只(114)做(115)了(116)这(117)一(118)件(119)事(120)\n\n120个汉字。加上标点大约150个左右。妥妥在200以内。可以。\n\n其实我想再打磨一下语言，确认有没有品味出鲁迅那种冷白描的味道。我喜欢这种克制——没有解释，没有评头论足，就是纯展示。结尾句带一点微微的冷幽默，就好像鲁迅在说“我翻开历史一查”或者“大约孔乙己的确死了”那类的口吻。\n\n结尾还有一个想法：如果再加一句，是不是太刻意了？比如：\n\n“这一晚上，大约只做了这一件事。”\n\n还是留这句。干净收尾，余味悠长。",
+      "payload": "深夜十一点。办公室里只剩我和产品经理。\n\n他踱过来，看了一会儿，说：“这按钮颜色不对。”\n\n我没有动。\n\n他自己把鼠标挪过去，把蓝色改成绿色，说不对；又把绿色改成红色，说还不对。红得像他熬夜的眼。\n\n改到第十三回，他退后看了看，说：“还是第一版罢。”\n\n我便改回去。\n\n他点点头，走了。\n\n这一晚上，大约只做了这一件事。",
+      "proof": {
+        "payloadSha256": "ec7b51eebc7699f6e02d1f648a989fc6d4e086d7e507d5d475bc836736528346",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 452,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ec/7b/ec7b51eebc7699f6e02d1f648a989fc6d4e086d7e507d5d475bc836736528346",
+        "requestedModel": "deepseek-flash",
+        "returnedModel": "deepseek-flash",
+        "providerRequestId": "266f9675cfcacc9901ab50aca9a46042",
+        "providerResponseId": "cd36b995-af64-4482-890c-3e806495c238",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 20825,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "uIIn5Afb1EbMZGEa0kH538cmopkAI3+URr8W30Xzk1XE+8nXz6Gcr+IU6OWLhRpANT5goX4vjidOBsAAgPETAA=="
       }
     }
   ]

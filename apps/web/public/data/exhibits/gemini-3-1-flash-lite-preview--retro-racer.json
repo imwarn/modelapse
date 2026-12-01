@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-1-flash-lite-preview--retro-racer",
+  "modelSlug": "gemini-3-1-flash-lite-preview",
+  "templateSlug": "retro-racer",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:09:13.011Z",
+  "renderMode": "html_sandbox",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "有路无车的 131 行轻量公路原型",
+    "en": "131-Line Traffic-Free Highway Prototype"
+  },
+  "curatorNote": {
+    "zh": "《RETRO HIGHWAY》像一份赶工交卷的街机草图：蓝天渐变、时速得分 HUD、方向键加速转向与底部红方块车体都能响应，但代码里声明的 `let cars = []` 从未生成任何对手车、没有碰撞和 Game Over；路面直接画满画布全宽横条而缺少梯形透视收束，跑完 500 段后亦未循环绕回。",
+    "en": "'RETRO HIGHWAY' reads like a rapid prototype: gradient sky, score/speed HUD, working arrow-key steering, and a boxy red player car. Yet `let cars = []` stays empty (no traffic, no crashes, no Game Over), road bands span the full canvas width instead of tapering in perspective, and `z` never wraps past segment 499."
+  },
+  "excerpt": {
+    "zh": "能加速转向且有蓝天与 HUD，但对手车数组空置、路面无梯形收束也缺碰撞重开闭环。",
+    "en": "Steering and HUD work, but opponent traffic is unpopulated and road stripes lack perspective taper."
+  },
+  "thinkingExcerpt": "Okay, here's my breakdown of this project:\n\n**Retro Arcade Racer - Project Scope & Constraints**\n\nAlright, let's break this down. My objective is crystal clear: I'm building a playable arcade-style highway racing game. It's got that undeniable 80s aesthetic, which I'm familiar with and enjoy. The kicker? It's all going into a single HTML file – a self-contained, compact package. This means I need to lean heavily on the Canvas API for graphics and drawing commands; no external images or audio files allowed.\n\nI've got the essentials nailed down: keyboard controls are a must, and a score HUD is non-negotiable. I need to make sure the core gameplay loop and scoring system are solid, given the constraints. This is a chance to flex my pixel-art skills with pure code, which is a nice challenge. I'm already envisioning the approach: Canvas rendering, keyboard input handling, collision detection (basic, but effective for this style), and a good, old-fashioned points counter. Time to start the coding!",
+  "payload": "<!DOCTYPE html>\n<html>\n<head>\n    <title>RETRO HIGHWAY</title>\n    <style>\n        body { margin: 0; background: #222; display: flex; justify-content: center; align-items: center; height: 100vh; color: #fff; font-family: 'Courier New', Courier, monospace; }\n        canvas { border: 4px solid #fff; box-shadow: 0 0 20px #000; background: #333; }\n        #ui { position: absolute; top: 20px; left: 20px; font-size: 24px; text-shadow: 2px 2px #000; pointer-events: none; }\n    </style>\n</head>\n<body>\n\n<div id=\"ui\">\n    SCORE: <span id=\"score\">0</span><br>\n    SPEED: <span id=\"speed\">0</span> km/h\n</div>\n\n<canvas id=\"game\" width=\"600\" height=\"400\"></canvas>\n\n<script>\n    const canvas = document.getElementById('game');\n    const ctx = canvas.getContext('2d');\n    const scoreEl = document.getElementById('score');\n    const speedEl = document.getElementById('speed');\n\n    // Game Constants\n    const ROAD_WIDTH = 1000;\n    const SEGMENT_LENGTH = 200;\n    const DRAW_DISTANCE = 300;\n    const LANES = 3;\n    const CAMERA_HEIGHT = 1000;\n    const FIELD_OF_VIEW = 100;\n\n    let position = 0;\n    let speed = 0;\n    let playerX = 0; // -1 to 1\n    let score = 0;\n    let keys = {};\n    let segments = [];\n    let cars = [];\n\n    // Initialize segments\n    for (let i = 0; i < 500; i++) {\n        segments.push({\n            index: i,\n            p1: { world: { z: i * SEGMENT_LENGTH }, camera: {}, screen: {} },\n            p2: { world: { z: (i + 1) * SEGMENT_LENGTH }, camera: {}, screen: {} },\n            color: (Math.floor(i / 3) % 2) ? '#444' : '#555',\n            curve: Math.sin(i / 20) * 2 // Wavy road effect\n        });\n    }\n\n    // Input Handling\n    window.addEventListener('keydown', e => keys[e.code] = true);\n    window.addEventListener('keyup', e => keys[e.code] = false);\n\n    function update(dt) {\n        // Player Physics\n        if (keys['ArrowLeft']) playerX -= 0.02;\n        if (keys['ArrowRight']) playerX += 0.02;\n        if (keys['ArrowUp']) speed = Math.min(speed + 10, 200);\n        else speed = Math.max(speed - 5, 0);\n\n        position += speed;\n        score += Math.floor(speed / 10);\n        playerX = Math.max(-2, Math.min(2, playerX));\n\n        speedEl.innerText = Math.floor(speed);\n        scoreEl.innerText = score;\n    }\n\n    function project(p, cameraX, cameraY, cameraZ) {\n        p.camera.x = (p.world.x || 0) - cameraX;\n        p.camera.y = (p.world.y || 0) - cameraY;\n        p.camera.z = (p.world.z || 0) - cameraZ;\n        const scale = FIELD_OF_VIEW / p.camera.z;\n        p.screen.scale = scale;\n        p.screen.x = Math.round((canvas.width / 2) + (scale * p.camera.x * canvas.width / 2));\n        p.screen.y = Math.round((canvas.height / 2) - (scale * p.camera.y * canvas.height / 2));\n        p.screen.w = Math.round(scale * ROAD_WIDTH * canvas.width / 2);\n    }\n\n    function draw() {\n        ctx.clearRect(0, 0, canvas.width, canvas.height);\n        \n        // Draw Sky (Gradient)\n        let grad = ctx.createLinearGradient(0,0,0,200);\n        grad.addColorStop(0, '#112244'); grad.addColorStop(1, '#5588ff');\n        ctx.fillStyle = grad;\n        ctx.fillRect(0,0, canvas.width, canvas.height);\n\n        const baseSegment = segments[Math.floor(position / SEGMENT_LENGTH) % segments.length];\n        const playerZ = position;\n\n        for (let i = 0; i < DRAW_DISTANCE; i++) {\n            let segment = segments[(Math.floor(position / SEGMENT_LENGTH) + i) % segments.length];\n            project(segment.p1, (playerX * ROAD_WIDTH) - segment.curve * 100, CAMERA_HEIGHT, position);\n            project(segment.p2, (playerX * ROAD_WIDTH) - segments[(segment.index + 1) % segments.length].curve * 100, CAMERA_HEIGHT, position);\n\n            // Draw Road\n            ctx.fillStyle = segment.color;\n            ctx.beginPath();\n            ctx.moveTo(0, segment.p1.screen.y);\n            ctx.lineTo(canvas.width, segment.p1.screen.y);\n            ctx.lineTo(canvas.width, segment.p2.screen.y);\n            ctx.lineTo(0, segment.p2.screen.y);\n            ctx.fill();\n\n            // Draw Lines\n            ctx.fillStyle = '#fff';\n            ctx.fillRect(segment.p1.screen.x, segment.p1.screen.y, segment.p1.screen.w * 0.05, 2);\n        }\n\n        // Draw Player Car (Simple Rect)\n        ctx.fillStyle = '#ff3333';\n        ctx.fillRect(canvas.width/2 - 30, canvas.height - 100, 60, 40);\n        ctx.fillStyle = '#000';\n        ctx.fillRect(canvas.width/2 - 25, canvas.height - 90, 20, 10);\n        ctx.fillRect(canvas.width/2 + 5, canvas.height - 90, 20, 10);\n    }\n\n    function loop() {\n        update();\n        draw();\n        requestAnimationFrame(loop);\n    }\n\n    loop();\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "bb3aade1b33f2639cc256056244ce59fa71a150133732697209ba6858f2b5d5c",
+    "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+    "sizeBytes": 4651,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/bb/3a/bb3aade1b33f2639cc256056244ce59fa71a150133732697209ba6858f2b5d5c",
+    "requestedModel": "gemini-3.1-flash-lite-preview",
+    "returnedModel": "gemini-3.1-flash-lite-preview",
+    "providerRequestId": null,
+    "providerResponseId": "so4Oa4_xEb2-0PEPjfOA-Ac",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7221,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "/qoT+0XjY5VwD/gjBkPQHw71LcLikCdxfrjGjpY1wChrVtyr2HKvYYcg5t6F+wSuM+gR2wv7Og///mZC32CvCQ=="
+  }
+}

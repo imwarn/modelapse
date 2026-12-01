@@ -1,0 +1,43 @@
+{
+  "id": "gemini-4-carbon--ruozhiba-trio",
+  "modelSlug": "gemini-4-carbon",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-01T09:25:45.551Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "两行落地：走路去的话，车还在家里没法洗",
+    "en": "Two-Line Reality Check: Walk and the Car Stays Home"
+  },
+  "curatorNote": {
+    "zh": "首行加粗亮明结论“开车去”，次行直点“走路去的话，车还在家里没法洗”，4.6 秒干脆利落穿过环保话术陷阱。",
+    "en": "Leads with a bold 'Drive.' and closes in one line—walking leaves the car parked at home with nothing to wash."
+  },
+  "excerpt": {
+    "zh": "“开车去。因为你是去洗车的，走路去的话，车还在家里没法洗。”",
+    "en": "'Drive. You're going to wash the car—if you walk, the car stays home unwashed.'"
+  },
+  "thinkingExcerpt": null,
+  "payload": "**开车去。**\n\n因为你是去**洗车**的，走路去的话，车还在家里没法洗。",
+  "proof": {
+    "payloadSha256": "275d6abc17ce3cff72e95155682f8f0a1d00e836ad5e1af3ff76358ba389bd42",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 94,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/27/5d/275d6abc17ce3cff72e95155682f8f0a1d00e836ad5e1af3ff76358ba389bd42",
+    "requestedModel": "gemini-4-carbon",
+    "returnedModel": "gemini-4-carbon",
+    "providerRequestId": null,
+    "providerResponseId": "lZIOa8yIHsD20PEPzvPK8Qs",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4581,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "2gYETu0GOxddmIATlSrbI+sdM79IDu202qCg6IEayO8CTBNgo6qufgu9I/LamEsKNNXiPYTpx21Ri79wuHSIAA=="
+  }
+}

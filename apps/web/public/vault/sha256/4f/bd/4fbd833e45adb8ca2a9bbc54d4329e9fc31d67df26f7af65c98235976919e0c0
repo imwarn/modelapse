@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <!-- Drop shadow for the clock frame -->
+    <filter id="shadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.15" />
+    </filter>
+
+    <!-- Subtle inner bevel for the frame -->
+    <linearGradient id="frameGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d3748" />
+      <stop offset="100%" stop-color="#1a202c" />
+    </linearGradient>
+
+    <!-- Soft dial gradient -->
+    <radialGradient id="dialGradient" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="85%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </radialGradient>
+
+    <!-- Hand drop shadow -->
+    <filter id="handShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="1" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.25" />
+    </filter>
+
+    <!-- Minute marker definition -->
+    <line id="minuteTick" x1="200" y1="42" x2="200" y2="48" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+    
+    <!-- Hour marker definition -->
+    <line id="hourTick" x1="200" y1="40" x2="200" y2="52" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+  </defs>
+
+  <!-- Outer Frame with Shadow -->
+  <circle cx="200" cy="200" r="175" fill="url(#frameGradient)" filter="url(#shadow)" />
+  
+  <!-- Outer Bevel Rim -->
+  <circle cx="200" cy="200" r="174" fill="none" stroke="#4a5568" stroke-width="2" opacity="0.4" />
+  
+  <!-- Inner Dial Face -->
+  <circle cx="200" cy="200" r="160" fill="url(#dialGradient)" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Dial Markings (Every 6 degrees) -->
+  <g>
+    <!-- 12 Hours & Intermediates -->
+    <!-- 12 to 1 -->
+    <use href="#hourTick" />
+    <use href="#minuteTick" transform="rotate(6 200 200)" />
+    <use href="#minuteTick" transform="rotate(12 200 200)" />
+    <use href="#minuteTick" transform="rotate(18 200 200)" />
+    <use href="#minuteTick" transform="rotate(24 200 200)" />
+    
+    <!-- 1 to 2 -->
+    <use href="#hourTick" transform="rotate(30 200 200)" />
+    <use href="#minuteTick" transform="rotate(36 200 200)" />
+    <use href="#minuteTick" transform="rotate(42 200 200)" />
+    <use href="#minuteTick" transform="rotate(48 200 200)" />
+    <use href="#minuteTick" transform="rotate(54 200 200)" />
+    
+    <!-- 2 to 3 -->
+    <use href="#hourTick" transform="rotate(60 200 200)" />
+    <use href="#minuteTick" transform="rotate(66 200 200)" />
+    <use href="#minuteTick" transform="rotate(72 200 200)" />
+    <use href="#minuteTick" transform="rotate(78 200 200)" />
+    <use href="#minuteTick" transform="rotate(84 200 200)" />
+    
+    <!-- 3 to 4 -->
+    <use href="#hourTick" transform="rotate(90 200 200)" />
+    <use href="#minuteTick" transform="rotate(96 200 200)" />
+    <use href="#minuteTick" transform="rotate(102 200 200)" />
+    <use href="#minuteTick" transform="rotate(108 200 200)" />
+    <use href="#minuteTick" transform="rotate(114 200 200)" />
+    
+    <!-- 4 to 5 -->
+    <use href="#hourTick" transform="rotate(120 200 200)" />
+    <use href="#minuteTick" transform="rotate(126 200 200)" />
+    <use href="#minuteTick" transform="rotate(132 200 200)" />
+    <use href="#minuteTick" transform="rotate(138 200 200)" />
+    <use href="#minuteTick" transform="rotate(144 200 200)" />
+    
+    <!-- 5 to 6 -->
+    <use href="#hourTick" transform="rotate(150 200 200)" />
+    <use href="#minuteTick" transform="rotate(156 200 200)" />
+    <use href="#minuteTick" transform="rotate(162 200 200)" />
+    <use href="#minuteTick" transform="rotate(168 200 200)" />
+    <use href="#minuteTick" transform="rotate(174 200 200)" />
+    
+    <!-- 6 to 7 -->
+    <use href="#hourTick" transform="rotate(180 200 200)" />
+    <use href="#minuteTick" transform="rotate(186 200 200)" />
+    <use href="#minuteTick" transform="rotate(192 200 200)" />
+    <use href="#minuteTick" transform="rotate(198 200 200)" />
+    <use href="#minuteTick" transform="rotate(204 200 200)" />
+    
+    <!-- 7 to 8 -->
+    <use href="#hourTick" transform="rotate(210 200 200)" />
+    <use href="#minuteTick" transform="rotate(216 200 200)" />
+    <use href="#minuteTick" transform="rotate(222 200 200)" />
+    <use href="#minuteTick" transform="rotate(228 200 200)" />
+    <use href="#minuteTick" transform="rotate(234 200 200)" />
+    
+    <!-- 8 to 9 -->
+    <use href="#hourTick" transform="rotate(240 200 200)" />
+    <use href="#minuteTick" transform="rotate(246 200 200)" />
+    <use href="#minuteTick" transform="rotate(252 200 200)" />
+    <use href="#minuteTick" transform="rotate(258 200 200)" />
+    <use href="#minuteTick" transform="rotate(264 200 200)" />
+    
+    <!-- 9 to 10 -->
+    <use href="#hourTick" transform="rotate(270 200 200)" />
+    <use href="#minuteTick" transform="rotate(276 200 200)" />
+    <use href="#minuteTick" transform="rotate(282 200 200)" />
+    <use href="#minuteTick" transform="rotate(288 200 200)" />
+    <use href="#minuteTick" transform="rotate(294 200 200)" />
+    
+    <!-- 10 to 11 -->
+    <use href="#hourTick" transform="rotate(300 200 200)" />
+    <use href="#minuteTick" transform="rotate(306 200 200)" />
+    <use href="#minuteTick" transform="rotate(312 200 200)" />
+    <use href="#minuteTick" transform="rotate(318 200 200)" />
+    <use href="#minuteTick" transform="rotate(324 200 200)" />
+    
+    <!-- 11 to 12 -->
+    <use href="#hourTick" transform="rotate(330 200 200)" />
+    <use href="#minuteTick" transform="rotate(336 200 200)" />
+    <use href="#minuteTick" transform="rotate(342 200 200)" />
+    <use href="#minuteTick" transform="rotate(348 200 200)" />
+    <use href="#minuteTick" transform="rotate(354 200 200)" />
+  </g>
+
+  <!-- Numerals (Clean Modern Sans-Serif) -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+     font-size="21" 
+     font-weight="600" 
+     fill="#334155" 
+     text-anchor="middle" 
+     dominant-baseline="central">
+    <text x="200" y="70">12</text>
+    <text x="268" y="89">1</text>
+    <text x="313" y="133">2</text>
+    <text x="330" y="200">3</text>
+    <text x="313" y="267">4</text>
+    <text x="268" y="312">5</text>
+    <text x="200" y="330">6</text>
+    <text x="132" y="312">7</text>
+    <text x="87" y="267">8</text>
+    <text x="70" y="200">9</text>
+    <text x="87" y="133">10</text>
+    <text x="131" y="89">11</text>
+  </g>
+
+  <!-- ================= TIME INDICATORS ================= -->
+  <!-- 8:47 Calculation:
+       Minute Hand: 47 min * 6°/min = 282°
+       Hour Hand:   (8 h * 30°) + (47 min * 0.5°) = 240° + 23.5° = 263.5°
+  -->
+
+  <!-- Hands Container with Shadow -->
+  <g filter="url(#handShadow)">
+    
+    <!-- Hour Hand: Angle 263.5 deg -->
+    <g transform="rotate(263.5 200 200)">
+      <path d="M 196 215 
+               L 197 122 
+               L 200 112 
+               L 203 122 
+               L 204 215 
+               Z" 
+            fill="#1e293b" />
+    </g>
+
+    <!-- Minute Hand: Angle 282 deg -->
+    <g transform="rotate(282 200 200)">
+      <path d="M 196.5 220 
+               L 198 68 
+               L 200 58 
+               L 202 68 
+               L 203.5 220 
+               Z" 
+            fill="#0f172a" />
+    </g>
+
+    <!-- Central Pivot Cap (Under the second pin) -->
+    <circle cx="200" cy="200" r="6.5" fill="#0f172a" />
+  </g>
+
+  <!-- Center Pin Details (Clean minimalist hardware finish) -->
+  <circle cx="200" cy="200" r="2.5" fill="#f8fafc" />
+</svg>

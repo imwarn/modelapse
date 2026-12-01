@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RETRO DRIVE 1984</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        #gameCanvas {
+            border: 4px solid #ff00ff;
+            box-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff;
+            image-rendering: pixelated;
+            background: #000;
+        }
+        .ui-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #00ffff;
+            text-shadow: 2px 2px #ff00ff;
+            font-size: 24px;
+            pointer-events: none;
+        }
+        .instructions {
+            position: absolute;
+            bottom: 20px;
+            color: #fff;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ui-overlay">
+        SCORE: <span id="score">0</span><br>
+        SPEED: <span id="speed">0</span> KM/H
+    </div>
+
+    <div class="instructions">Use Left/Right Arrows to Steer</div>
+    <canvas id="gameCanvas"></canvas>
+
+<script>
+/**
+ * RETRO ARCADE RACER ENGINE
+ * A pseudo-3D implementation using segment projection
+ */
+
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const scoreEl = document.getElementById('score');
+const speedEl = document.getElementById('speed');
+
+// Game Constants
+const WIDTH = 640;
+const HEIGHT = 480;
+const FPS = 60;
+const ROAD_WIDTH = 2000;
+const SEGMENT_LENGTH = 200;
+const RUMBLE_LENGTH = 3;
+const LANES = 3;
+const DRAW_DISTANCE = 300;
+const CAMERA_HEIGHT = 1000;
+const CAMERA_DEPTH = 0.8;
+
+canvas.width = WIDTH;
+canvas.height = HEIGHT;
+
+// Game State
+let playerX = 0;          // -1 to 1 (road center is 0)
+let playerZ = 0;          // distance traveled
+let speed = 0;
+let score = 0;
+let gameOver = false;
+
+const keys = { left: false, right: false, up: false };
+
+// Road Geometry
+let segments = [];
+
+function resetRoad() {
+    segments = [];
+    for (let i = 0; i < 5000; i++) {
+        segments.push({
+            index: i,
+            p1: { world: { z: i * SEGMENT_LENGTH }, screen: { x: 0, y: 0, w: 0 } },
+            p2: { world: { z: (i + 1) * SEGMENT_LENGTH }, screen: { x: 0, y: 0, w: 0 } },
+            curve: Math.sin(i / 30) * 2, // Creates winding road
+            color: Math.floor(i / RUMBLE_LENGTH) % 2 ? 
+                   { road: '#333', grass: '#111', rumble: '#ff00ff' } : 
+                   { road: '#3a3a3a', grass: '#050505', rumble: '#00ffff' },
+            obstacle: (i > 10 && i % 25 === 0) ? { x: Math.random() * 2 - 1, type: 'car' } : null
+        });
+    }
+}
+
+// Input Listeners
+window.addEventListener('keydown', e => {
+    if (e.code === 'ArrowLeft') keys.left = true;
+    if (e.code === 'ArrowRight') keys.right = true;
+    if (e.code === 'ArrowUp') keys.up = true;
+    if (gameOver && e.code === 'Space') location.reload();
+});
+
+window.addEventListener('keyup', e => {
+    if (e.code === 'ArrowLeft') keys.left = false;
+    if (e.code === 'ArrowRight') keys.right = false;
+    if (e.code === 'ArrowUp') keys.up = false;
+});
+
+// Projection Math
+function project(p, cameraX, cameraY, cameraZ, width, height, depth) {
+    const scale = depth / (p.world.z - cameraZ);
+    p.screen.x = Math.round((width / 2) + (scale * (p.world.x - cameraX) * width / 2));
+    p.screen.y = Math.round((height / 2) - (scale * cameraY * height / 2));
+    p.screen.w = Math.round(scale * ROAD_WIDTH * width / 2);
+}
+
+// Fix road coordinates for projection
+function updateRoadGeometry() {
+    for (let i = 0; i < segments.length; i++) {
+        const s = segments[i];
+        s.p1.world.x = 0; // Simple road center
+        // Add cumulative curve
+        // In a real engine we'd accumulate curves, but for this simple version 
+        // we just use the curve value to offset the perspective
+    }
+}
+
+function drawPolygon(x1, y1, w1, x2, y2, w2, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x1 - w1, y1);
+    ctx.lineTo(x2 - w2, y2);
+    ctx.lineTo(x2 + w2, y2);
+    ctx.lineTo(x1 + w1, y1);
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawPlayer() {
+    const carW = 80;
+    const carH = 40;
+    const x = WIDTH / 2;
+    const y = HEIGHT - 60;
+
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    ctx.fillRect(x - carW/2, y + carH - 5, carW, 10);
+
+    // Car Body (Retro Sprite style)
+    ctx.fillStyle = '#ff0000'; // Main body
+    ctx.fillRect(x - carW/2, y, carW, carH);
+    
+    ctx.fillStyle = '#cc0000'; // Side detail
+    ctx.fillRect(x - carW/2, y + 10, carW, 10);
+
+    ctx.fillStyle = '#00ffff'; // Windshield
+    ctx.fillRect(x - carW/2 + 10, y + 5, carW - 20, 12);
+
+    ctx.fillStyle = '#333'; // Tires
+    ctx.fillRect(x - carW/2 - 5, y + 25, 10, 15);
+    ctx.fillRect(x + carW/2 - 5, y + 25, 10, 15);
+
+    // Tail lights
+    ctx.fillStyle = speed > 0 ? '#ff0000' : '#550000';
+    ctx.fillRect(x - carW/2, y + 30, 15, 5);
+    ctx.fillRect(x + carW/2 - 15, y + 30, 15, 5);
+}
+
+function update(dt) {
+    if (gameOver) return;
+
+    // Speed Logic
+    if (keys.up) speed += 2;
+    else speed -= 1;
+
+    speed = Math.max(0, Math.min(speed, 150));
+    playerZ += speed;
+    score += Math.floor(speed / 10);
+
+    // Steering
+    if (keys.left) playerX -= 0.02 * (speed / 100 + 0.5);
+    if (keys.right) playerX += 0.02 * (speed / 100 + 0.5);
+
+    // Keep player on road (soft limits)
+    playerX = Math.max(-2, Math.min(2, playerX));
+
+    // Update UI
+    scoreEl.innerText = score;
+    speedEl.innerText = Math.floor(speed);
+
+    // Collision Detection with Obstacles
+    const currentSegmentIndex = Math.floor(playerZ / SEGMENT_LENGTH);
+    const currentSegment = segments[currentSegmentIndex % segments.length];
+    
+    // Check segments ahead for obstacles
+    for(let i = 1; i < 10; i++) {
+        const checkIdx = (currentSegmentIndex + i) % segments.length;
+        const obs = segments[checkIdx].obstacle;
+        if (obs) {
+            const obsZ = segments[checkIdx].p1.world.z;
+            const playerZTarget = playerZ + 200; // Hits when near
+            
+            // If obstacle is at player position
+            if (Math.abs(obsZ - playerZ) < 200) {
+                if (Math.abs(playerX - obs.x) < 0.3) {
+                    gameOver = true;
+                    speed = 0;
+                }
+            }
+        }
+    }
+
+    // Wrap road if end reached
+    if (playerZ >= segments.length * SEGMENT_LENGTH) {
+        playerZ = 0;
+    }
+}
+
+function render() {
+    // 1. Clear Screen & Draw Sky/Background
+    const grad = ctx.createLinearGradient(0, 0, 0, HEIGHT/2);
+    grad.addColorStop(0, '#000033');
+    grad.addColorStop(1, '#ff00ff');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+    // 2. Draw Mountains/Scenery (Simple Parallax)
+    ctx.fillStyle = '#110022';
+    ctx.beginPath();
+    ctx.moveTo(0, HEIGHT/2);
+    for(let i=0; i<WIDTH; i+=20) {
+        ctx.lineTo(i, HEIGHT/2 - (Math.sin(i*0.01 + playerZ*0.0001) * 30 + 40));
+    }
+    ctx.lineTo(WIDTH, HEIGHT/2);
+    ctx.fill();
+
+    // 3. Draw Road
+    const baseSegment = Math.floor(playerZ / SEGMENT_LENGTH);
+    let dx = 0;
+    let xOffset = 0;
+
+    for (let i = 0; i < DRAW_DISTANCE; i++) {
+        const segment = segments[(baseSegment + i) % segments.length];
+        
+        // Handle road wrapping Z for projection
+        const zOffset = (baseSegment + i >= segments.length) ? segments.length * SEGMENT_LENGTH : 0;
+        
+        project(segment.p1, playerX * ROAD_WIDTH - xOffset, CAMERA_HEIGHT, playerZ - zOffset, WIDTH, HEIGHT, CAMERA_DEPTH);
+        project(segment.p2, playerX * ROAD_WIDTH - xOffset, CAMERA_HEIGHT, playerZ - zOffset, WIDTH, HEIGHT, CAMERA_DEPTH);
+
+        xOffset += segment.curve * 50; // Add curve effect
+
+        // If segment is behind camera, skip
+        if (segment.p1.screen.y <= segment.p2.screen.y) continue;
+
+        const p1 = segment.p1.screen;
+        const p2 = segment.p2.screen;
+
+        // Draw Grass
+        ctx.fillStyle = segment.color.grass;
+        ctx.fillRect(0, p2.y, WIDTH, p1.y - p2.y);
+
+        // Draw Rumble Strips
+        drawPolygon(p1.x, p1.y, p1.w * 1.1, p2.x, p2.y, p2.w * 1.1, segment.color.rumble);
+        
+        // Draw Road
+        drawPolygon(p1.x, p1.y, p1.w, p2.x, p2.y, p2.w, segment.color.road);
+
+        // Draw Lane Markings
+        if (segment.index % 2 === 0) {
+            drawPolygon(p1.x, p1.y, p1.w * 0.02, p2.x, p2.y, p2.w * 0.02, '#fff');
+        }
+
+        // Draw Obstacles
+        if (segment.obstacle) {
+            const obsX = p1.x + (segment.obstacle.x * p1.w);
+            const obsY = p1.y;
+            const obsW = p1.w * 0.3;
+            ctx.fillStyle = '#00ff00'; // Green obstacle car
+            ctx.fillRect(obsX - obsW/2, obsY - obsW, obsW, obsW);
+            ctx.fillStyle = '#000';
+            ctx.fillRect(obsX - obsW/2, obsY - obsW/4, obsW, obsW/4);
+        }
+    }
+
+    // 4. Draw Player
+    drawPlayer();
+
+    // 5. Game Over Overlay
+    if (gameOver) {
+        ctx.fillStyle = 'rgba(0,0,0,0.7)';
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        ctx.fillStyle = '#ff00ff';
+        ctx.font = '48px Courier New';
+        ctx.textAlign = 'center';
+        ctx.fillText("CRASHED!", WIDTH/2, HEIGHT/2);
+        ctx.font = '20px Courier New';
+        ctx.fillStyle = '#fff';
+        ctx.fillText("PRESS SPACE TO RESTART", WIDTH/2, HEIGHT/2 + 50);
+    }
+}
+
+function loop() {
+    update(1/FPS);
+    render();
+    requestAnimationFrame(loop);
+}
+
+// Init
+resetRoad();
+loop();
+
+</script>
+</body>
+</html>
