@@ -130,10 +130,10 @@ export function SunsetRadar({
                         params={{ locale, modelSlug: entry.linkedModelSlug }}
                         className="text-link"
                       >
-                        {entry.modelName}
+                        <span translate="no">{entry.modelName}</span>
                       </Link>
                     ) : (
-                      entry.modelName
+                      <span translate="no">{entry.modelName}</span>
                     )}
                   </h3>
 

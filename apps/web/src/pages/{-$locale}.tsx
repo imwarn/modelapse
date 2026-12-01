@@ -7,7 +7,7 @@
 
 import { Outlet, createFileRoute, notFound } from "@tanstack/react-router";
 import { SiteShell } from "../components/SiteShell";
-import { resolveLocale } from "../lib/i18n";
+import { localeParamFor, resolveLocale } from "../lib/i18n";
 import { getSiteStatsFn } from "../lib/museum-server";
 
 export const Route = createFileRoute("/{-$locale}")({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/{-$locale}")({
       return { locale: resolveLocale(locale) };
     },
     stringify: ({ locale }) => ({
-      locale: locale === "en" ? "en" : undefined,
+      locale: localeParamFor(locale),
     }),
   },
   loader: () => getSiteStatsFn(),

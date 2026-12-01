@@ -101,7 +101,7 @@ export function ExhibitCard({
         >
           {t(UI_COPY.stage.inspectExhibit, locale)}
         </Link>
-        <span className="mono-stamp">
+        <span className="mono-stamp" translate="no">
           {exhibit.proof.payloadSha256.slice(0, 10)}
         </span>
       </div>

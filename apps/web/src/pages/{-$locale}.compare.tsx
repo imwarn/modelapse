@@ -393,9 +393,11 @@ function CompareStagePage() {
                   void handleCopyPermalink();
                 }}
               >
-                {copied
-                  ? t(UI_COPY.compare.permalinkCopied, locale)
-                  : t(UI_COPY.compare.copyPermalink, locale)}
+                <span>
+                  {copied
+                    ? t(UI_COPY.compare.permalinkCopied, locale)
+                    : t(UI_COPY.compare.copyPermalink, locale)}
+                </span>
               </button>
             </div>
           </div>
@@ -458,20 +460,23 @@ function CompareStagePage() {
                         to="/{-$locale}/models/$modelSlug"
                         params={{ locale, modelSlug: model.slug }}
                       >
-                        {model.name}
+                        <span translate="no">{model.name}</span>
                       </Link>
                     ) : (
-                      exhibit.modelSlug
+                      <span translate="no">{exhibit.modelSlug}</span>
                     )}
                   </h2>
                   {model ? (
                     <div className="mono-stamp">
-                      {model.providerName} ·{" "}
-                      {formatLifespanStamp(
-                        model.releasedAt,
-                        model.retiredAt,
-                        locale,
-                      )}
+                      <span translate="no">{model.providerName}</span>
+                      {" · "}
+                      <span>
+                        {formatLifespanStamp(
+                          model.releasedAt,
+                          model.retiredAt,
+                          locale,
+                        )}
+                      </span>
                     </div>
                   ) : null}
                 </div>

@@ -63,7 +63,7 @@ function ExhibitDetailPage() {
   const { exhibit, model, template } = Route.useLoaderData();
 
   return (
-    <div>
+    <div key={exhibit.id}>
       <header style={{ marginBottom: "1.5rem" }}>
         <div className="badge-row">
           <VerdictBadge verdict={exhibit.verdict} locale={locale} />

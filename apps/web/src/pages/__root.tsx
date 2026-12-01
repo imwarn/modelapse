@@ -28,7 +28,6 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "color-scheme", content: "light dark" },
       {
         name: "theme-color",
         content: "#f7f6f2",
@@ -60,8 +59,13 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang={isEnglish ? "en" : "zh-CN"} suppressHydrationWarning>
       <head>
-        <HeadContent />
+        <meta
+          name="color-scheme"
+          content="light dark"
+          suppressHydrationWarning
+        />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <HeadContent />
       </head>
       <body>
         {children}

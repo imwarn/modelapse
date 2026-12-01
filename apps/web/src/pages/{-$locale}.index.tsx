@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain、../components/EvolutionStage、../components/ExhibitStageView、../components/SpecimenBadges、../components/SunsetRadar、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain、../components/EvolutionStage、../components/ExhibitStageView、../components/JsonLdScript、../components/SpecimenBadges、../components/SunsetRadar、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出博物馆大厅首页路由 /{-$locale}/
- * [POS]: apps/web/src/pages 的主展厅入口，集成镇馆演化舞台、已谢幕烟花墙、拔电抢救雷达、经典母版走廊、六章断代导览与策展志入口
+ * [POS]: apps/web/src/pages 的主展厅入口，集成镇馆演化舞台、已谢幕烟花墙、拔电抢救雷达、经典母版走廊、六章断代导览、策展志入口与正文内 WebSite JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -9,6 +9,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { EXHIBIT_HALL_LABELS } from "@modelapse/domain";
 import { EvolutionStage } from "../components/EvolutionStage";
 import { ExhibitStageView } from "../components/ExhibitStageView";
+import { JsonLdScript } from "../components/JsonLdScript";
 import {
   ArchetypeBadge,
   LifecycleBadge,
@@ -41,7 +42,6 @@ export const Route = createFileRoute("/{-$locale}/")({
           : "Modelapse — AI 烟花模型与模板测试数字博物馆",
       description,
       ogImagePath: `/og/home-${locale}.svg`,
-      jsonLd: buildWebsiteJsonLd(locale, description),
     });
   },
   component: MuseumHallPage,
@@ -61,9 +61,14 @@ function MuseumHallPage() {
     modelsBySlug,
     sunsetWatch,
   } = Route.useLoaderData();
+  const websiteJsonLd = buildWebsiteJsonLd(
+    locale,
+    t(UI_COPY.home.lead, locale),
+  );
 
   return (
     <div>
+      <JsonLdScript id={`jsonld-website-${locale}`} data={websiteJsonLd} />
       <section className="hero-band">
         <div>
           <h1 className="display-title">{t(UI_COPY.home.headline, locale)}</h1>

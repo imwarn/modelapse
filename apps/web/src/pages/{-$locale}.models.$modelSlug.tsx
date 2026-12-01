@@ -1,13 +1,14 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain 的 computeLifespanDays，依赖 ../components/ExhibitCard、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain 的 computeLifespanDays，依赖 ../components/ExhibitCard、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出模型数字纪念碑详情页路由 /{-$locale}/models/$modelSlug
- * [POS]: apps/web/src/pages 的单模型纪念碑档案页，通过 createServerFn 按模型加载最小 DTO，注入 TechArticle JSON-LD 与专属 OG 海报
+ * [POS]: apps/web/src/pages 的单模型纪念碑档案页，通过 createServerFn 按模型加载最小 DTO，在正文内注入 TechArticle JSON-LD 并配置专属 OG 海报
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { computeLifespanDays } from "@modelapse/domain";
 import { ExhibitCard } from "../components/ExhibitCard";
+import { JsonLdScript } from "../components/JsonLdScript";
 import {
   ArchetypeBadge,
   LifecycleBadge,
@@ -55,15 +56,6 @@ export const Route = createFileRoute("/{-$locale}/models/$modelSlug")({
       description,
       ogType: "article",
       ogImagePath,
-      jsonLd: buildModelMonumentJsonLd({
-        locale,
-        slug: model.slug,
-        name: model.name,
-        providerName: model.provider.name,
-        releasedAt: model.releasedAt,
-        description,
-        ogImagePath,
-      }),
     });
   },
   component: ModelMonumentPage,
@@ -78,9 +70,23 @@ function ModelMonumentPage() {
     100,
     Math.max(12, Math.round((lifespanDays / 1200) * 100)),
   );
+  const ogImagePath = `/og/models/${model.slug}-${locale}.svg`;
+  const modelJsonLd = buildModelMonumentJsonLd({
+    locale,
+    slug: model.slug,
+    name: model.name,
+    providerName: model.provider.name,
+    releasedAt: model.releasedAt,
+    description: t(model.curatorEpitaph, locale),
+    ogImagePath,
+  });
 
   return (
-    <div>
+    <div key={model.slug}>
+      <JsonLdScript
+        id={`jsonld-model-${model.slug}-${locale}`}
+        data={modelJsonLd}
+      />
       <section className="monument-header">
         <div className="badge-row">
           <LifecycleBadge status={model.status} locale={locale} />
@@ -93,16 +99,24 @@ function ModelMonumentPage() {
               hash={era.slug}
               className="badge"
             >
-              {era.period} · {t(era.title, locale)}
+              <span translate="no">{era.period}</span>
+              {" · "}
+              <span>{t(era.title, locale)}</span>
             </Link>
           ) : null}
         </div>
 
-        <h1 className="display-title" style={{ marginTop: "0.75rem" }}>
+        <h1
+          className="display-title"
+          style={{ marginTop: "0.75rem" }}
+          translate="no"
+        >
           {model.name}
         </h1>
         <p className="lead-copy" style={{ marginTop: "0.45rem" }}>
-          {model.provider.name} · {t(model.biography, locale)}
+          <span translate="no">{model.provider.name}</span>
+          {" · "}
+          <span>{t(model.biography, locale)}</span>
         </p>
 
         <div className="lifespan-bar">
@@ -130,8 +144,8 @@ function ModelMonumentPage() {
               color: "var(--ember)",
             }}
           >
-            {t(UI_COPY.monument.sunsetNote, locale)}：
-            {t(model.sunsetCause, locale)}
+            <span>{`${t(UI_COPY.monument.sunsetNote, locale)}：`}</span>
+            <span>{t(model.sunsetCause, locale)}</span>
           </p>
         ) : null}
       </section>
@@ -157,7 +171,7 @@ function ModelMonumentPage() {
                 </span>
                 <div className="badge-row">
                   {model.apiAliases.map((alias) => (
-                    <code key={alias} className="alias-chip">
+                    <code key={alias} className="alias-chip" translate="no">
                       {alias}
                     </code>
                   ))}
@@ -170,7 +184,9 @@ function ModelMonumentPage() {
                 <span className="alias-route-flow__label">
                   {t(UI_COPY.monument.checkpointIdLabel, locale)}
                 </span>
-                <code className="checkpoint-chip">{model.checkpointId}</code>
+                <code className="checkpoint-chip" translate="no">
+                  {model.checkpointId}
+                </code>
               </div>
             </div>
           ) : (
@@ -179,7 +195,9 @@ function ModelMonumentPage() {
                 <div className="proof-item">
                   <dt>{t(UI_COPY.monument.checkpointIdLabel, locale)}</dt>
                   <dd>
-                    <code className="checkpoint-chip">{model.checkpointId}</code>
+                    <code className="checkpoint-chip" translate="no">
+                      {model.checkpointId}
+                    </code>
                   </dd>
                 </div>
               ) : null}
@@ -189,7 +207,7 @@ function ModelMonumentPage() {
                   <dd>
                     <div className="badge-row">
                       {model.apiAliases.map((alias) => (
-                        <code key={alias} className="alias-chip">
+                        <code key={alias} className="alias-chip" translate="no">
                           {alias}
                         </code>
                       ))}
@@ -203,9 +221,9 @@ function ModelMonumentPage() {
           {model.aliasDriftNote ? (
             <p className="checkpoint-panel__note">
               <strong>
-                {t(UI_COPY.monument.aliasDriftNoteLabel, locale)}：
+                {`${t(UI_COPY.monument.aliasDriftNoteLabel, locale)}：`}
               </strong>
-              {t(model.aliasDriftNote, locale)}
+              <span>{t(model.aliasDriftNote, locale)}</span>
             </p>
           ) : null}
         </section>

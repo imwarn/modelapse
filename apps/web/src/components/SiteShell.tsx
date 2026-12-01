@@ -41,7 +41,9 @@ export function SiteShell({
             className="brand-mark"
             aria-label={SITE_NAME}
           >
-            <span className="brand-name">{SITE_NAME}</span>
+            <span className="brand-name" translate="no">
+              {SITE_NAME}
+            </span>
             <span className="brand-sub">
               {t(UI_COPY.siteTagline, locale)}
             </span>
@@ -55,7 +57,7 @@ export function SiteShell({
               className="nav-link"
               activeProps={{ "aria-current": "page" }}
             >
-              {t(UI_COPY.nav.hall, locale)}
+              <span>{t(UI_COPY.nav.hall, locale)}</span>
             </Link>
             <Link
               to="/{-$locale}/eras"
@@ -63,7 +65,7 @@ export function SiteShell({
               className="nav-link"
               activeProps={{ "aria-current": "page" }}
             >
-              {t(UI_COPY.nav.eras, locale)}
+              <span>{t(UI_COPY.nav.eras, locale)}</span>
             </Link>
             <Link
               to="/{-$locale}/models"
@@ -71,7 +73,7 @@ export function SiteShell({
               className="nav-link"
               activeProps={{ "aria-current": "page" }}
             >
-              {t(UI_COPY.nav.models, locale)}
+              <span>{t(UI_COPY.nav.models, locale)}</span>
             </Link>
             <Link
               to="/{-$locale}/templates"
@@ -79,7 +81,7 @@ export function SiteShell({
               className="nav-link"
               activeProps={{ "aria-current": "page" }}
             >
-              {t(UI_COPY.nav.templates, locale)}
+              <span>{t(UI_COPY.nav.templates, locale)}</span>
             </Link>
             <Link
               to="/{-$locale}/compare"
@@ -87,7 +89,7 @@ export function SiteShell({
               className="nav-link"
               activeProps={{ "aria-current": "page" }}
             >
-              {t(UI_COPY.nav.compare, locale)}
+              <span>{t(UI_COPY.nav.compare, locale)}</span>
             </Link>
             <Link
               to="/{-$locale}/journal"
@@ -95,7 +97,7 @@ export function SiteShell({
               className="nav-link"
               activeProps={{ "aria-current": "page" }}
             >
-              {t(UI_COPY.nav.journal, locale)}
+              <span>{t(UI_COPY.nav.journal, locale)}</span>
             </Link>
           </nav>
 
@@ -104,8 +106,9 @@ export function SiteShell({
               href={switchHref}
               className="ctrl-btn"
               hrefLang={targetLocale === "en" ? "en" : "zh-CN"}
+              translate="no"
             >
-              {locale === "zh" ? "EN" : "中文"}
+              <span>{locale === "zh" ? "EN" : "中文"}</span>
             </a>
 
             <button
@@ -134,13 +137,11 @@ export function SiteShell({
           {siteStats ? (
             <div className="footer-meta">
               <span>
-                {t(UI_COPY.footer.compiledAt, locale)}{" "}
-                {formatDateDot(siteStats.generatedAt)}
+                <span>{t(UI_COPY.footer.compiledAt, locale)}</span>{" "}
+                <span translate="no">{formatDateDot(siteStats.generatedAt)}</span>
               </span>
-              <span>
-                {siteStats.monumentCount} Monuments ·{" "}
-                {siteStats.templateCount} Templates ·{" "}
-                {siteStats.exhibitCount} Specimens
+              <span translate="no">
+                {`${siteStats.monumentCount} Monuments · ${siteStats.templateCount} Templates · ${siteStats.exhibitCount} Specimens`}
               </span>
             </div>
           ) : null}

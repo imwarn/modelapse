@@ -49,7 +49,9 @@ export function ProvenanceBadge({
     >
       <span>{t(meta.badgeLabel, locale)}</span>
       {evidenceLevel ? (
-        <span className="badge--mono">{evidenceLevel}</span>
+        <span className="badge--mono" translate="no">
+          {evidenceLevel}
+        </span>
       ) : null}
     </span>
   );
@@ -127,6 +129,8 @@ export function OpenWeightsBadge({
 
 export function VersionBadge({ version }: Readonly<{ version: string }>) {
   return (
-    <span className="badge badge--mono">{formatVersionBadge(version)}</span>
+    <span className="badge badge--mono" translate="no">
+      {formatVersionBadge(version)}
+    </span>
   );
 }

@@ -66,17 +66,19 @@ function TemplateGalleryPage() {
   };
 
   return (
-    <div>
+    <div key={template.slug}>
       <header style={{ marginBottom: "1.75rem" }}>
         <div className="badge-row">
-          <span className="mono-stamp">
-            No.{String(template.order).padStart(2, "0")}
+          <span className="mono-stamp" translate="no">
+            {`No.${String(template.order).padStart(2, "0")}`}
           </span>
           <span className="badge">
             {t(EXHIBIT_HALL_LABELS[template.hall], locale)}
           </span>
           <VersionBadge version={template.version} />
-          <span className="badge badge--mono">{template.runtimePolicy}</span>
+          <span className="badge badge--mono" translate="no">
+            {template.runtimePolicy}
+          </span>
         </div>
 
         <h1 className="display-title" style={{ marginTop: "0.7rem" }}>
@@ -99,10 +101,11 @@ function TemplateGalleryPage() {
             {locale === "en" ? "Canonical Test Prompt" : "公开完整 Prompt 全文"}
           </span>
           <span className="mono-stamp">
-            {locale === "en" ? "Origin" : "出处"}: {template.origin.author}
+            <span>{`${locale === "en" ? "Origin" : "出处"}: `}</span>
+            <span translate="no">{template.origin.author}</span>
           </span>
         </div>
-        <pre>{template.prompt}</pre>
+        <pre translate="no">{template.prompt}</pre>
         <p
           style={{
             margin: "0.9rem 0 0",
@@ -115,7 +118,7 @@ function TemplateGalleryPage() {
           <strong style={{ color: "var(--ink)", fontWeight: 500 }}>
             {locale === "en" ? "What to watch for: " : "鉴赏看点："}
           </strong>
-          {t(template.watchFor, locale)}
+          <span>{t(template.watchFor, locale)}</span>
         </p>
       </section>
 

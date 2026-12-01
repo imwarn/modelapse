@@ -50,11 +50,13 @@ export function ExhibitStageView({
 
   if (exhibit.renderMode === "svg") {
     return (
-      <div className={frameClass}>
+      <div key={`${exhibit.id}-svg`} className={frameClass}>
         <div
+          key={exhibit.id}
           className="svg-plate"
           role="img"
           aria-label={t(exhibit.title, locale)}
+          translate="no"
           dangerouslySetInnerHTML={{ __html: exhibit.payload }}
         />
       </div>
@@ -65,7 +67,7 @@ export function ExhibitStageView({
     const sandboxSrc = `/sandbox/${exhibit.proof.payloadSha256}?theme=${theme}&r=${reloadNonce}`;
 
     return (
-      <div className={frameClass}>
+      <div key={`${exhibit.id}-sandbox`} className={frameClass}>
         {sandboxActive ? (
           <>
             <iframe
@@ -84,14 +86,14 @@ export function ExhibitStageView({
                 className="ctrl-btn"
                 onClick={() => setReloadNonce((n) => n + 1)}
               >
-                {t(UI_COPY.stage.reloadSandbox, locale)}
+                <span>{t(UI_COPY.stage.reloadSandbox, locale)}</span>
               </button>
             </div>
           </>
         ) : (
-          <div className="sandbox-curtain">
-            <span className="mono-stamp">
-              HTML · {(exhibit.proof.sizeBytes / 1024).toFixed(1)} KB
+          <div key={`${exhibit.id}-curtain`} className="sandbox-curtain">
+            <span className="mono-stamp" translate="no">
+              {`HTML · ${(exhibit.proof.sizeBytes / 1024).toFixed(1)} KB`}
             </span>
             <p className="plate-title">{t(exhibit.title, locale)}</p>
             <p className="lead-copy" style={{ marginTop: 0, fontSize: "0.9rem" }}>
@@ -102,7 +104,7 @@ export function ExhibitStageView({
               className="action-btn"
               onClick={() => setSandboxActive(true)}
             >
-              {t(UI_COPY.stage.launchSandbox, locale)}
+              <span>{t(UI_COPY.stage.launchSandbox, locale)}</span>
             </button>
             <span className="mono-stamp">
               {t(UI_COPY.stage.sandboxNotice, locale)}
@@ -116,8 +118,8 @@ export function ExhibitStageView({
   if (exhibit.renderMode === "code_diff") {
     const lines = exhibit.payload.split("\n");
     return (
-      <div className={frameClass}>
-        <pre className="code-diff-specimen">
+      <div key={`${exhibit.id}-diff`} className={frameClass}>
+        <pre key={exhibit.id} className="code-diff-specimen" translate="no">
           <code>
             {lines.map((line, idx) => {
               const cls = line.startsWith("+")
@@ -140,8 +142,10 @@ export function ExhibitStageView({
   }
 
   return (
-    <div className={frameClass}>
-      <div className="text-specimen">{exhibit.payload}</div>
+    <div key={`${exhibit.id}-text`} className={frameClass}>
+      <div key={exhibit.id} className="text-specimen">
+        {exhibit.payload}
+      </div>
     </div>
   );
 }

@@ -1,12 +1,13 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、../components/ExhibitCard、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 @tanstack/react-router、../components/ExhibitCard、../components/JsonLdScript、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出策展志与悼念特展正文路由 /{-$locale}/journal/$slug
- * [POS]: apps/web/src/pages 的策展文章详情页，通过 createServerFn 按文章加载正文与关联展品，注入 Article JSON-LD 与专属 OG 海报
+ * [POS]: apps/web/src/pages 的策展文章详情页，通过 createServerFn 按文章加载正文与关联展品，在正文内注入 Article JSON-LD 并配置专属 OG 海报
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ExhibitCard } from "../components/ExhibitCard";
+import { JsonLdScript } from "../components/JsonLdScript";
 import {
   JOURNAL_CATEGORY_LABELS,
   UI_COPY,
@@ -49,14 +50,6 @@ export const Route = createFileRoute("/{-$locale}/journal/$slug")({
       description: summary,
       ogType: "article",
       ogImagePath,
-      jsonLd: buildJournalArticleJsonLd({
-        locale,
-        slug: article.slug,
-        title,
-        summary,
-        publishedAt: article.publishedAt,
-        ogImagePath,
-      }),
     });
   },
   component: JournalArticlePage,
@@ -72,9 +65,21 @@ function JournalArticlePage() {
     modelsBySlug,
     templatesBySlug,
   } = Route.useLoaderData();
+  const articleJsonLd = buildJournalArticleJsonLd({
+    locale,
+    slug: article.slug,
+    title: t(article.title, locale),
+    summary: t(article.summary, locale),
+    publishedAt: article.publishedAt,
+    ogImagePath: `/og/journal/${article.slug}-${locale}.svg`,
+  });
 
   return (
-    <article className="article-shell">
+    <article key={article.slug} className="article-shell">
+      <JsonLdScript
+        id={`jsonld-article-${article.slug}-${locale}`}
+        data={articleJsonLd}
+      />
       <header style={{ marginBottom: "2rem" }}>
         <div className="badge-row">
           <span className="badge badge--amber">

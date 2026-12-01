@@ -110,7 +110,9 @@ function ErasChronologyPage() {
                     color: "var(--ink-muted)",
                   }}
                 >
-                  {locale === "en" ? "Defining shift: " : "时代拐点："}
+                  <span>
+                    {locale === "en" ? "Defining shift: " : "时代拐点："}
+                  </span>
                   <span style={{ color: "var(--ink)" }}>
                     {t(era.definingShift, locale)}
                   </span>

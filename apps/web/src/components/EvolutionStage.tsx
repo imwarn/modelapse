@@ -239,20 +239,29 @@ export function EvolutionStage({
                 </div>
 
                 <div>
-                  <h3 className="section-title" style={{ fontSize: "1.75rem" }}>
-                    {currentModel ? currentModel.name : currentExhibit.modelSlug}
+                  <h3
+                    className="section-title"
+                    style={{ fontSize: "1.75rem" }}
+                    translate="no"
+                  >
+                    <span>
+                      {currentModel ? currentModel.name : currentExhibit.modelSlug}
+                    </span>
                   </h3>
                   {currentModel ? (
                     <div
                       className="mono-stamp"
                       style={{ marginTop: "0.25rem" }}
                     >
-                      {currentModel.providerName} ·{" "}
-                      {formatLifespanStamp(
-                        currentModel.releasedAt,
-                        currentModel.retiredAt,
-                        locale,
-                      )}
+                      <span translate="no">{currentModel.providerName}</span>
+                      {" · "}
+                      <span>
+                        {formatLifespanStamp(
+                          currentModel.releasedAt,
+                          currentModel.retiredAt,
+                          locale,
+                        )}
+                      </span>
                     </div>
                   ) : null}
                 </div>
@@ -325,10 +334,12 @@ export function EvolutionStage({
               }}
             >
               <label htmlFor={sliderId} className="mono-stamp">
-                {t(UI_COPY.stage.sliderLabel, locale)} ({clampedIndex + 1} /{" "}
-                {exhibits.length})
+                <span>{t(UI_COPY.stage.sliderLabel, locale)}</span>{" "}
+                <span translate="no">
+                  {`(${clampedIndex + 1} / ${exhibits.length})`}
+                </span>
               </label>
-              <span className="mono-stamp">
+              <span className="mono-stamp" translate="no">
                 {currentModel ? currentModel.releasedAt.slice(0, 7) : ""}
               </span>
             </div>
