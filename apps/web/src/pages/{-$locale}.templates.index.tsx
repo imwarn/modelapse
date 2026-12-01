@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 react、@tanstack/react-router、@modelapse/domain 的 exhibitHalls 与 EXHIBIT_HALL_LABELS，依赖 ../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 react、@tanstack/react-router、@modelapse/domain 的 exhibitHalls 与 EXHIBIT_HALL_LABELS，依赖 ../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出经典测试母版展厅索引路由 /{-$locale}/templates/
- * [POS]: apps/web/src/pages 的母版目录页，通过 createServerFn 仅加载母版元数据与标本计数，支持五大展厅实时筛选
+ * [POS]: apps/web/src/pages 的母版目录页，通过 createServerFn 仅加载母版元数据与标本计数，支持五大展厅实时筛选并注入 CollectionPage+BreadcrumbList JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -12,25 +12,34 @@ import {
   type ExhibitHall,
 } from "@modelapse/domain";
 import { useMemo, useState } from "react";
+import { JsonLdScript } from "../components/JsonLdScript";
 import { VersionBadge } from "../components/SpecimenBadges";
 import { UI_COPY, resolveLocale, t } from "../lib/i18n";
 import { getTemplatesIndexDataFn } from "../lib/museum-server";
-import { buildRouteHead } from "../lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionPageJsonLd,
+  buildGraphJsonLd,
+  buildRouteHead,
+} from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/templates/")({
   loader: () => getTemplatesIndexDataFn(),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
+    const title =
+      locale === "en" ? "Signature Test Templates" : "经典测试母版展厅";
+    const description =
+      locale === "en"
+        ? "Explore the shared prompt templates that reveal spatial geometry, physics intuition, typography, and reasoning leaps."
+        : "浏览跨越五座主题展厅的经典测试母版，以同一道考题照见各代 AI 模型的空间、物理与审美演进。";
     return buildRouteHead({
       locale,
       path: "/templates",
-      title:
-        locale === "en" ? "Signature Test Templates" : "经典测试母版展厅",
-      description:
-        locale === "en"
-          ? "Explore the shared prompt templates that reveal spatial geometry, physics intuition, typography, and reasoning leaps."
-          : "浏览跨越五座主题展厅的经典测试母版，以同一道考题照见各代 AI 模型的空间、物理与审美演进。",
-      ogImagePath: `/og/templates-${locale}.svg`,
+      title,
+      description,
+      ogImagePath: `/og/templates-${locale}.png`,
+      ogImageAlt: `${title} · Modelapse`,
     });
   },
   component: TemplatesHallPage,
@@ -40,6 +49,27 @@ function TemplatesHallPage() {
   const { locale } = Route.useParams();
   const { rows } = Route.useLoaderData();
   const [selectedHall, setSelectedHall] = useState<ExhibitHall | "all">("all");
+
+  const pageTitle =
+    locale === "en" ? "Signature Test Templates" : "经典测试母版展厅";
+  const pageDescription =
+    locale === "en"
+      ? "Explore the shared prompt templates that reveal spatial geometry, physics intuition, typography, and reasoning leaps."
+      : "浏览跨越五座主题展厅的经典测试母版，以同一道考题照见各代 AI 模型的空间、物理与审美演进。";
+  const jsonLd = buildGraphJsonLd(
+    buildCollectionPageJsonLd({
+      locale,
+      path: "/templates",
+      name: pageTitle,
+      description: pageDescription,
+      ogImagePath: `/og/templates-${locale}.png`,
+      itemCount: rows.length,
+    }),
+    buildBreadcrumbJsonLd(locale, [
+      { name: t(UI_COPY.nav.hall, locale), path: "/" },
+      { name: t(UI_COPY.nav.templates, locale), path: "/templates" },
+    ]),
+  );
 
   const filtered = useMemo(
     () =>
@@ -51,10 +81,9 @@ function TemplatesHallPage() {
 
   return (
     <div>
+      <JsonLdScript id={`jsonld-templates-${locale}`} data={jsonLd} />
       <header>
-        <h1 className="display-title">
-          {locale === "en" ? "Signature Test Templates" : "经典测试母版展厅"}
-        </h1>
+        <h1 className="display-title">{pageTitle}</h1>
         <p className="lead-copy">
           {locale === "en"
             ? "Every template defines an immutable prompt and runtime contract so models from 2022 through 2026 can be observed under the exact same light."
@@ -62,7 +91,11 @@ function TemplatesHallPage() {
         </p>
       </header>
 
-      <div className="filter-bar" role="region" aria-label="Hall filters">
+      <div
+        className="filter-bar"
+        role="region"
+        aria-label={locale === "en" ? "Hall filters" : "展厅筛选器"}
+      >
         <div className="filter-group">
           <button
             type="button"

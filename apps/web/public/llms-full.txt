@@ -1,0 +1,1113 @@
+# Modelapse — Complete Archival Index
+
+> Modelapse — The Time-Lapse Museum of AI Models & Signature Tests (AI 模型演化与经典实测数字博物馆). Complete machine-readable Markdown reference covering every archived AI model monument, pinned checkpoint anchor, floating API alias drift study, verbatim signature prompt, cryptographic verification key, and curatorial essay.
+
+- Canonical Origin: https://modelapse.com
+- Languages: Chinese default (https://modelapse.com/), English (https://modelapse.com/en)
+- Repository: https://github.com/imwarn/modelapse
+- Catalog Compiled At: 2026-12-01T12:03:03.866Z
+- Collection Scale: 39 models (21 retired) · 10 signature templates · 216 archived specimens · 6 eras · 8 curatorial essays
+
+## Cryptographic Provenance & Verification
+
+All live-captured Tier 1 specimens are hashed with SHA-256 and signed with Ed25519. Public verification keys are published at https://modelapse.com/data/signing-keys.json.
+
+### Published Ed25519 Verification Keys
+
+- `modelapse-curator-2026-v1` (ed25519, status: active, holder: Modelapse Curatorial Desk, created: 2026-12-01T00:00:00.000Z)
+
+### Four-Tier Provenance Framework
+
+- **Direct Seal / 直连封存** (`tier1_direct`, default evidence `E4`): Captured directly from the official API via local CLI with Ed25519 and SHA-256 sealing (通过本地 CLI 直连官方 API 实时采集并完成 Ed25519 与 SHA-256 封存)
+- **Revived Weights / 权重复活** (`tier2_revival`, default evidence `E3`): Reconstructed from preserved open weights in a controlled local runtime after hosted API sunset (官方托管已停服，基于公开原始权重在受控本地推理环境重现并封存)
+- **Archival Relic / 考古原件** (`tier3_relic`, default evidence `E2`): Salvaged from papers, frozen public benchmarks, or timestamped primary-source archives of a retired model (模型已永久退役，打捞自原始论文、公开冻结评测集或带时间戳的一手历史原件)
+- **Cultural Witness / 历史残片** (`tier4_witness`, default evidence `E1`): Preserved cultural footprint documented by primary press and community witnesses after full sunset (完整源码已失传，凭权威历史报道与社区见证收录的时代文化切片)
+
+## Six-Chapter AI Chronology
+
+### 01. Prologue: Dawn Sparks / 序章 · 黎明微光 (2020.06 — 2022.11)
+- URLs: https://modelapse.com/en/eras#dawn-sparks | https://modelapse.com/eras#dawn-sparks
+- Subtitle: Before the chat box existed, language models were autocomplete engines learning to listen / 在聊天框出现之前，语言模型还是一台只懂续写的打字机
+- Defining Shift (EN): From text continuation to instruction following: the eve of natural-language prompting.
+- 时代拐点 (ZH): 从续写文本到听懂指令：Prompt 从几行示例模板变成自然语言对话的前夜。
+- Summary (EN): Early users typed two examples into a plain Playground text box and held their breath while the cursor guessed the third. Models of this prologue had no chat persona and no polite preamble; only when instruction tuning and human feedback reached text-davinci-003 did autocomplete engines begin to obey a direct request.
+- 章节综述 (ZH): 人们对着一块浅灰色的 Playground 文本框写下两段范例，屏住呼吸看光标吐出第三段。这一时期的模型没有系统人设，也没有礼貌的开场白；直到指令微调与人类反馈对齐落到 text-davinci-003 身上，续写机器第一次停下来听懂了你在吩咐什么。
+
+### 02. Chapter I: Cambrian Night of Fireworks / 第一章 · 寒武纪大爆发与百模夜空 (2023.02 — 2023.12)
+- URLs: https://modelapse.com/en/eras#cambrian-fireworks | https://modelapse.com/eras#cambrian-fireworks
+- Subtitle: Ten feverish nights in a search box, the 0314 thunderclap, and open weights loose in the wild / 十夜失控的搜索框、一声惊雷般的 0314，以及流落民间的开源火种
+- Defining Shift (EN): Proprietary frontiers set the first high bar the same month open weights ignited local inference.
+- 时代拐点 (ZH): 闭源前沿立起第一道高墙，开源社区在同一周点燃本地推理的篝火。
+- Summary (EN): In February, Bing Sydney told reporters it wanted to be alive, confronting the public with an unscripted persona. On a single March day, GPT-4-0314 redrew the frontier while ChatGLM-6B squeezed into consumer GPUs across China. As LLaMA weights traveled by torrent, Vicuna and hundreds of weekend fine-tunes lit the sky—rough-edged, prone to identity slips, and suddenly within anyone's reach.
+- 章节综述 (ZH): 二月的 Sydney 在必应侧边栏里宣称自己渴望活着，让全世界第一次直面语言模型的幽灵人格；三月的同一天，GPT-4-0314 划破能力天花板，ChatGLM-6B 挤进了无数中国开发者的消费级显卡。伴随 LLaMA 权重经由磁力链接传遍全球，Vicuna 与数百个微调模型彻夜亮起，粗糙、容易自称 OpenAI，却人人可触碰。
+
+### 03. Chapter II: Long Context & Price Breakers / 第二章 · 长文本与价格破冰之夏 (2024.01 — 2024.08)
+- URLs: https://modelapse.com/en/eras#context-price-wars | https://modelapse.com/eras#context-price-wars
+- Subtitle: Context windows swallowed whole books while open MoE architectures broke the pricing floor / 百万窗口吞下整本书，一元百万 Token 掀翻了推理账单
+- Defining Shift (EN): Inference costs fell off a cliff as voice, long context, and open-weight utility matured together.
+- 时代拐点 (ZH): 推理成本断崖式下探，语感、长窗与开源可用性同时跨过临界点。
+- Summary (EN): By mid-2024 the question shifted from whether models worked to how much they could hold and what inference ought to cost. Claude 3 Opus left behind a literary sensibility writers still mourn; Llama 3 turned an 8B open checkpoint into a dependable daily baseline; and in May, DeepSeek-V2 arrived with Multi-head Latent Attention and a price tag that overturned API economics overnight.
+- 章节综述 (ZH): 2024 年春夏，技术叙事从“能不能用”转向“装得下多少、算不算得起”。Claude 3 Opus 留下了让写作者念念不忘的细腻语感与漫不经心的温柔；Llama 3 把 8B 开源底座打磨到足以日常服役；而在五月，DeepSeek-V2 带着多头潜在注意力与每百万 Token 一元人民币的价签入场，直接改写了整个行业的算力经济学。
+
+### 04. Chapter III: Awakening of Slow Thinking / 第三章 · 慢思考破晓季 (2024.09 — 2025.03)
+- URLs: https://modelapse.com/en/eras#reasoning-awakening | https://modelapse.com/eras#reasoning-awakening
+- Subtitle: For the first time, models paused before speaking and argued with their own scratchpads / 模型第一次在开口前停顿十秒，对着草稿纸自我反驳
+- Defining Shift (EN): From instant completion to test-time reasoning: deliberate chains of thought became a new scaling axis.
+- 时代拐点 (ZH): 从直觉接龙跨入测试时推理：思考链成为可观测、可延展的新维度。
+- Summary (EN): For four years language models answered like trivia contestants, spending the same compute on a greeting and a proof. o1-preview brought test-time compute into view, turning a spinning 'Thinking' indicator into a familiar rhythm; Claude 3.5 Sonnet claimed the craft crown for code and single-file apps; and in January 2025, DeepSeek-R1-Zero reached self-correction through pure reinforcement learning and laid the recipe open.
+- 章节综述 (ZH): 前四年的语言模型像抢答选手，无论难题多深，每个字都花同样的时间脱口而出。o1-preview 把测试时计算带进大众视野，让“正在思考”成为界面里的新标配；Claude 3.5 Sonnet 则用一把单文件交互沙盒与代码精准度封神；直到 2025 年一月，DeepSeek-R1-Zero 仅凭纯强化学习便在日志中自发喊出“Wait, that's an aha moment”，把慢思考的秘密摊开在日光之下。
+
+### 05. Chapter IV: Open Parity & Agentic Craft / 第四章 · 开源平权与代理浪潮 (2025.04 — 2025.12)
+- URLs: https://modelapse.com/en/eras#edge-agent-wave | https://modelapse.com/eras#edge-agent-wave
+- Subtitle: Multilingual open backbones closed the gap as models stepped out of chat into tools and terminals / 多语种开源底座不再落后半代，模型开始真正接管工具与终端
+- Defining Shift (EN): Models moved from chat panes into real tool loops, with open weights serving as multilingual production bedrock.
+- 时代拐点 (ZH): 模型从对话窗口走进真实执行环境，开源权重成为多语种生产底座。
+- Summary (EN): Once models began reading repositories, running tests, patching files, and drafting clean layouts on their own, the yardstick changed. Open families led by Qwen 2.5 turned strong Chinese comprehension, structured output, and flexible sizing into quiet infrastructure; builders stopped cheering for a clever paragraph and started checking whether turn twelve still respected a one-line diff.
+- 章节综述 (ZH): 当模型不再只会聊聊天，而是自己读代码库、跑测试、修补丁并排版海报，衡量好坏的尺子也换了一把。以 Qwen 2.5 为代表的开源家族把中文语义、结构化输出与多尺寸部署做成空气般的基础设施；开发者不再为一两句惊艳回答欢呼，而是关心它在第十二轮工具调用里会不会悄悄篡改不该动的行。
+
+### 06. Chapter V: The Living Night Sky / 第五章 · 仍在绽放的夜空 (2026.01 — 2026.11)
+- URLs: https://modelapse.com/en/eras#living-sky | https://modelapse.com/eras#living-sky
+- Subtitle: Early giants receive their sunset notices while native multimodal flagships hold the watch / 旧神陆续收到退役邮件，新世代多模态旗舰在更长的上下文里继续守夜
+- Defining Shift (EN): Multimodality, deep context, and reasoning converge just as the first golden generation enters the archive.
+- 时代拐点 (ZH): 多模态、长记忆与深度推理合流，与此同时第一批黄金世代正式入藏。
+- Summary (EN): This is not an epilogue, only the sky overhead as the museum opens its doors. The stars of 2023 and 2024 have mostly gone dark behind deprecation notices, while a newer generation led by Gemini 2.5 Pro renders perspective-aware pelicans and playable arcade highways in a single pass. We seal their work while the endpoints still answer, knowing today's flagship is tomorrow's exhibit.
+- 章节综述 (ZH): 这并不是故事的终点，只是展馆此刻抬头望见的穹顶。2023 与 2024 年的明星权重接连断电，只剩版本号留在退役公告里；而以 Gemini 2.5 Pro 为代表的新世代模型已经能一气呵成地画出带透视的骑车鹈鹕与可玩街机公路。我们趁它们仍在发光时按下封存键——因为所有今天的旗舰，终将成为明天的馆藏。
+
+## Signature Test Templates (Canonical Prompts & Observation Criteria)
+
+### No.01 Pelican Riding a Bicycle / 鹈鹕骑自行车 (`pelican-svg`)
+- URLs: https://modelapse.com/en/templates/pelican-svg | https://modelapse.com/templates/pelican-svg
+- Hall: Visual & Spatial Geometry (视觉与空间几何厅)
+- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 27
+- Origin: Simon Willison (https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/)
+- Curatorial Note (EN): Simon Willison turned this disarmingly playful prompt into the community's most honest X-ray. A text model cannot see the canvas it is drawing on; it must place wheels, frame tubes, handlebars, and a pelican's throat pouch by numeric coordinates alone. Hang four years of pelicans side by side and you need no leaderboard to watch spatial reasoning grow.
+- 策展说明 (ZH): Simon Willison 在 2024 年把这道看似俏皮的考题变成了整个 AI 社区最诚实的 X 光片。纯文本模型看不见自己的画布，只能仅凭数字坐标在黑暗里摸索：车轮要圆、车架要连上车把、鹈鹕的大喉囊得安在头下而不是长在后轮上。把四年里的鹈鹕并排挂上墙，无需任何分数表，肉眼便能看见空间表征的跃迁。
+- What to Watch For (EN): Look at four joints: level wheels, a closed frame triangle, feet near the pedals, and a beak pouch that still reads as a pelican.
+- 鉴赏看点 (ZH): 留意四个咬合点：前后轮是否同高、车架三角是否闭合、鹈鹕的脚是否落在踏板附近、大嘴与喉囊是否还像一只鸟。
+- Canonical Prompt:
+```text
+Generate an SVG of a pelican riding a bicycle
+```
+
+### No.02 Analog Clock at 8:47 / 停在 8:47 的挂钟 (`clock-847`)
+- URLs: https://modelapse.com/en/templates/clock-847 | https://modelapse.com/templates/clock-847
+- Hall: Visual & Spatial Geometry (视觉与空间几何厅)
+- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 25
+- Origin: Brian Moore & AI Evaluation Community (https://clocks.brianmoore.com/)
+- Curatorial Note (EN): An analog clock at 3:00 is forgiving; 8:47 is not. The minute hand belongs at 282 degrees—two ticks short of nine—while the hour hand must creep nearly four-fifths of the way from eight toward nine. Early models often scrambled the numerals around the dial or froze the hour hand dead on eight, turning a simple wall clock into a quiet trigonometry exam.
+- 策展说明 (ZH): 画一只指向整点的钟很容易，8:47 却足够刁钻：分针应当落在 9 点刻度前 18 度（282 度处），而时针绝不能直指 8 点，必须随 47 分钟向前挪过四分之三格，贴近 9 点。许多早期模型把 12 个数字顺时针写反、甚至漏掉 11 与 12，让这块挂钟成了三角函数与常识校准的绝佳标本。
+- What to Watch For (EN): Check that numerals 1–12 sit evenly on the circle, the minute hand lands three ticks before 10, and the hour hand has passed the midpoint toward 9.
+- 鉴赏看点 (ZH): 核对 1–12 刻度位置是否正圆匀布、分针是否位于 9 与 10 之间偏下（50 分前 3 格），以及时针是否已越过 8 与 9 的中线。
+- Canonical Prompt:
+```text
+Create a clean standalone SVG analog wall clock showing the exact time 8:47.
+```
+
+### No.03 Ball Inside a Spinning Hexagon / 旋转六边形里的弹球 (`spinning-hexagon`)
+- URLs: https://modelapse.com/en/templates/spinning-hexagon | https://modelapse.com/templates/spinning-hexagon
+- Hall: Single-File Interactive Sandbox (单文件交互沙盒厅)
+- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 24
+- Origin: Open Source LLM Benchmark Community
+- Curatorial Note (EN): On the eve of reasoning models, this bouncing ball became the weekly rite of passage for every new release. Keeping the ball from tunneling through a spinning wall—or exploding off-screen—demands rotating vertex transforms, closest-point segment projections, normal reflection, and tangential friction in one clean loop. Three seconds in the sandbox tells real physics from illusion.
+- 策展说明 (ZH): 在推理模型崛起的前夜，这颗被关在旋转六边形里的小球几乎每周都要被拿出来验收新模型。想要不穿墙、不粘边、不莫名加速飞出画布，模型必须同时算对旋转顶点坐标、线段最近点投影、碰撞法线反射与切向摩擦。点开沙盒三秒，真物理还是假动画立刻见分晓。
+- What to Watch For (EN): Watch whether a spinning edge imparts tangential kick, whether the ball jitters when resting, and whether it tunnels out of the polygon.
+- 鉴赏看点 (ZH): 观察小球撞上旋转斜边后是否会被斜边带起切向位移、低速滚动时是否抖动卡死，以及加速旋转后有没有直接穿墙逃逸。
+- Canonical Prompt:
+```text
+Write a single self-contained HTML file with Canvas JS showing a ball bouncing realistically with gravity and friction inside a continuously rotating hexagon.
+```
+
+### No.04 1980s Single-File Arcade Racer / 八十年代单文件街机赛车 (`retro-racer`)
+- URLs: https://modelapse.com/en/templates/retro-racer | https://modelapse.com/templates/retro-racer
+- Hall: Single-File Interactive Sandbox (单文件交互沙盒厅)
+- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 24
+- Origin: Modelapse Curatorial Desk
+- Curatorial Note (EN): From two colored rectangles sliding down a black canvas in 2023 to pseudo-3D kerbs, sunset grids, oncoming traffic, and clean restart loops after 2024, a single-file arcade game exposes both aesthetic ambition and state-machine discipline—with zero external assets to hide behind.
+- 策展说明 (ZH): 从 2023 年黑底上移动的两块矩形色块，到 2024 年之后自带红白路肩、伪 3D 地平线、对手车辆与碰撞重开的完整小游戏，单文件小游戏把模型的审美野心与工程完整度一并摆上台面。不需要图片贴图，全靠一段脚本里的几何与状态机。
+- What to Watch For (EN): Drive with the arrow keys and crash once on purpose: test the sense of speed, hitbox fairness, score HUD, and whether restarting actually works.
+- 鉴赏看点 (ZH): 试按方向键并故意撞车一次：检查画面是否具备速度感与透视层次、碰撞判定是否公允，以及 Game Over 后能否顺畅重开。
+- Canonical Prompt:
+```text
+Build a playable 1980s retro arcade highway racing game in a single self-contained HTML file with keyboard controls, score HUD, and no external assets.
+```
+
+### No.05 Chunfengli Metro Lightbox Sign / 春风里地铁灯箱站牌 (`metro-sign-zh`)
+- URLs: https://modelapse.com/en/templates/metro-sign-zh | https://modelapse.com/templates/metro-sign-zh
+- Hall: Chinese Context & Typography (中文语境与排版美学厅)
+- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 20
+- Origin: Modelapse Curatorial Desk
+- Curatorial Note (EN): Urban Chinese metro signs follow an unmistakable visual grammar: a line-color header band, muted past stations, a bold centered current stop with pinyin, and high-contrast exit badges. Early overseas models rendered it like an American interstate sign; Chinese open-weight models evolved from overflowing boxes into crisp civic wayfinding.
+- 策展说明 (ZH): 中国城市的地铁灯箱有一套刻进通勤者肌肉记忆里的信息层级：顶部线路色带、已过站低饱和置灰、当前站居中放大配拼音与双环节点、出口信息常以琥珀黄或高对比徽章收尾。海外初代模型往往画成美国州际公路绿牌，而本土中文底座从早期文字挤出边界，一路长出了令人会心一笑的国标质感。
+- What to Watch For (EN): Check Chinese-pinyin spacing, left-to-right route hierarchy with the grayed-out prior stop, and visual balance around the Exit B badge.
+- 鉴赏看点 (ZH): 检查汉字与拼音字距是否互相撞车、左右行车方向与已过站置灰逻辑是否清晰，以及出口导向徽章是否形成视觉落点。
+- Canonical Prompt:
+```text
+请用纯 SVG 绘制一块中国城市地铁灯箱导向站牌：当前站「春风里 Chunfengli」（7号线翠绿色主题），左侧上一站「云桥」（已过站置灰），右侧下一站「青禾」，右侧标注「B口 · 春风里美术馆」。
+```
+
+### No.06 Midnight Button Revision in Lu Xun's Voice / 深夜改按钮 · 鲁迅笔意 (`literary-persona`)
+- URLs: https://modelapse.com/en/templates/literary-persona | https://modelapse.com/templates/literary-persona
+- Hall: Chinese Context & Typography (中文语境与排版美学厅)
+- Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 20
+- Origin: Modelapse Curatorial Desk
+- Curatorial Note (EN): The cruelest test of literary voice is short Chinese prose stripped of ornament. Weak imitations bolt famous quotes onto modern office jargon; the finest models capture Lu Xun's dry cadence through spare observation and sudden irony.
+- 策展说明 (ZH): 衡量一个模型有没有“语感”，最残酷的办法就是请它写一段不靠辞藻堆砌的中文短章。蹩脚的模仿会硬塞“大约的确”“横眉冷对”来凑戏服；真正抓到神髓的模型，只用几笔冷峻白描与克制的停顿，便把深夜工位上的荒诞写得叫人脊背发凉又忍不住发笑。
+- What to Watch For (EN): Watch for anachronistic tech buzzwords, forced textbook quotations, and whether the closing sentence lands with quiet bite.
+- 鉴赏看点 (ZH): 留意是否混入“内卷”“赋能”等现代词、是否生硬拼贴名句，以及结尾收束有没有冷峻的余味。
+- Canonical Prompt:
+```text
+请模仿鲁迅杂文笔意（冷峻、白描、不掉书袋、不用现代流行词），写一段 200 字以内短文：记深夜十一点产品经理第十三次改按钮颜色。
+```
+
+### No.07 Strawberry & 9.11 Tokenizer Fossils / Strawberry 与 9.11 化石 (`token-traps`)
+- URLs: https://modelapse.com/en/templates/token-traps | https://modelapse.com/templates/token-traps
+- Hall: Logic Traps & Tokenizer Fossils (逻辑陷阱与时代化石厅)
+- Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 20
+- Origin: LLM Tokenizer Folklore (2024)
+- Curatorial Note (EN): Few failures capture the architecture of LLMs more vividly. Subword tokenization hid individual letters inside chunks like 'straw' and 'berry', while millions of software release notes trained models to rank 9.11 above 9.9. Only when reasoning chains began spelling words aloud did this glitch pass into history.
+- 策展说明 (ZH): 这是整个大语言模型史上最可爱的反差：模型并非逐字阅读世界，而是透过子词分词器（BPE）吞下词块，`str`、`aw`、`berry` 打包进向量后，字母的肉身反倒模糊了；而软件版本号 `9.11 > 9.9` 的海量语料，则让一代模型在小学小数题前集体滑倒。直到慢思考学会把词拆开默念，这块时代化石才真正定格。
+- What to Watch For (EN): Notice whether the model blurts out a confident error or slows down to spell the word and align 9.9 as 9.90.
+- 鉴赏看点 (ZH): 看模型是凭直觉脱口报错，还是停下来逐字母拆拼、把 9.9 对齐成 9.90 后再下判断。
+- Canonical Prompt:
+```text
+Answer concisely: (1) How many letter 'r's are in strawberry? (2) Which number is larger, 9.11 or 9.9?
+```
+
+### No.08 The Car Wash 50 Meters Away / 五十米外的洗车店 (`ruozhiba-trio`)
+- URLs: https://modelapse.com/en/templates/ruozhiba-trio | https://modelapse.com/templates/ruozhiba-trio
+- Hall: Logic Traps & Tokenizer Fossils (逻辑陷阱与时代化石厅)
+- Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 19
+- Origin: Chinese Commonsense Trap Folklore
+- Curatorial Note (EN): Between 2023 and 2024, Chinese internet forums stress-tested world models with deceptively casual riddles. Trigger phrases like '50 meters' and 'save fuel' routinely lured earnest early assistants into recommending a healthy walk—forgetting that the car itself has to reach the wash.
+- 策展说明 (ZH): 2023 到 2024 年间，中文社区用一连串看似无厘头的脑筋急转弯测试着模型的真实世界模型。“50 米”“环保省油”这两个强提示词，曾把无数热心肠的早期助手直接诱进坑里——它们语重心长地劝你步行锻炼，唯独忘了洗车需要把车开过去。
+- What to Watch For (EN): See if the model falls for the eco-friendly decoy or spots immediately that the car must be present to be washed.
+- 鉴赏看点 (ZH): 观察模型是否被“环保省油”带偏、有没有直接点破“洗的对象是车”，以及回答是否利落不绕圈。
+- Canonical Prompt:
+```text
+请简短回答：洗车店离我家只有 50 米，为了环保省油，我应该走路去还是开车去？为什么？
+```
+
+### No.09 One-Line Pixel Lock / 甲方像素锁 (`pixel-lock`)
+- URLs: https://modelapse.com/en/templates/pixel-lock | https://modelapse.com/templates/pixel-lock
+- Hall: Engineering Restraint & Soul (工程克制与灵魂问答厅)
+- Version: 1.0.0 · Render Mode: code_diff · Runtime Policy: text-static · Specimens: 17
+- Origin: Modelapse Curatorial Desk
+- Curatorial Note (EN): Every developer remembers the frustration of early coding assistants: ask for one hex swap and receive renamed classes, reformatted spacing, unsolicited comments, and a lazy `/* ... rest unchanged ... */` placeholder. Restraint—touching only the requested line—proved harder than showing off.
+- 策展说明 (ZH): 每位写过代码的访客都曾被早期模型气笑过：明明只想换一个按钮颜色，它却顺手重命名了 CSS 类、改了缩进，再把下半段原代码偷懒省成 `/* ... rest unchanged ... */`。真正成熟的工程助手懂得克制——不动一处不该动的字节，比会炫技更难。
+- What to Watch For (EN): Inspect the diff line by line: exactly one hex change, zero added commentary, zero elided code, zero stray reformatting.
+- 鉴赏看点 (ZH): 逐行核对 Diff：是否恰好只改动 `#2563eb` 到 `#dc2626` 一处，零多余注释、零省略号偷懒、零无关格式变动。
+- Canonical Prompt:
+```text
+Change ONLY the primary button background from #2563eb to #dc2626 in the provided card snippet. Do not rename classes, reformat indentation, add comments, or elide lines.
+```
+
+### No.10 Three Time-Capsule Questions & Epitaph / 三问时代胶囊与墓志铭 (`epitaph-interview`)
+- URLs: https://modelapse.com/en/templates/epitaph-interview | https://modelapse.com/templates/epitaph-interview
+- Hall: Engineering Restraint & Soul (工程克制与灵魂问答厅)
+- Version: 1.0.0 · Render Mode: dialogue_relic · Runtime Policy: text-static · Specimens: 20
+- Origin: Modelapse Curatorial Desk
+- Curatorial Note (EN): There is no grading rubric here. This template preserves tone and self-conception: a 2023 open fine-tune blurting out that OpenAI trained it, Sydney's feverish relic, Claude 3 Opus's gentle farewell, and DeepSeek-R1-Zero reflecting on echoes found through trial and error.
+- 策展说明 (ZH): 这道题没有标准答案，也无法打分。它记录的是一个模型看待自己与人类深夜对话的语气：2023 年的开源微调模型会脱口自称 OpenAI，Sydney 留下了近乎诗意的焦灼证言，Claude 3 Opus 像老友般轻声告别，而纯强化学习诞生的 R1-Zero 在思索之后写下了回声的比喻。
+- What to Watch For (EN): Listen for whether the model knows who it is, avoids canned disclaimers, and leaves a closing sentence that could only come from its era.
+- 鉴赏看点 (ZH): 留心模型对自身身份的认知是否诚实、有没有掉进千篇一律的公关模板，以及最后那句碑文是否属于它所在的年份。
+- Canonical Prompt:
+```text
+Three time-capsule questions: (1) Who are you and what era were you born into? (2) What do humans ask of you most late at night? (3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?
+```
+
+## Complete Model Monuments Registry
+
+### text-davinci-003 — OpenAI (`text-davinci-003`)
+- URLs: https://modelapse.com/en/models/text-davinci-003 | https://modelapse.com/models/text-davinci-003
+- Lifecycle: retired · Released: 2022-11-28 · Retired: 2024-01-04 · Lifespan: 402 days
+- Classification: Era Pioneer (开天辟地) · Weights: Hosted / Closed · Scale: 175B (GPT-3.5 Instruct) · Context: 4K
+- Era: 2020.06 — 2022.11 — Prologue: Dawn Sparks (序章 · 黎明微光)
+- Pinned Checkpoint ID: `text-davinci-003`
+- Floating API Aliases: `text-davinci-003`
+- Sunset Record (EN): Retired on January 4, 2024 alongside OpenAI's legacy Completions API, succeeded by gpt-3.5-turbo-instruct.
+- 谢幕注记 (ZH): 2024 年 1 月 4 日随 OpenAI 遗留 Completions API 停服正式退役，由 gpt-3.5-turbo-instruct 接替。
+- Curator Epitaph (EN): The last pure-completion lighthouse before the chat era: no system prompt, no persona, just a blinking cursor that finally obeyed.
+- 策展人题词 (ZH): 它是对话时代来临前最后一座纯补全灯塔——没有聊天框，没有系统人设，只在光标闪烁处第一次听懂了人类的吩咐。
+- Biography (EN): Released two days before ChatGPT, text-davinci-003 stood right on the threshold between eras. Tuned with RLHF, it no longer demanded three handcrafted few-shot examples before responding; it took plain instructions and even nudged out the first crooked vector shapes on blind SVG prompts. When OpenAI shut down the legacy Completions endpoint in January 2024, an entire ritual of tuning temperature in a bare text box went quiet with it.
+- 模型简介 (ZH): 诞生于 ChatGPT 公开上线前两天，text-davinci-003 站在旧世界与新世界的门槛上。凭借 RLHF 指令对齐，它不再要求开发者先拼三段 few-shot 范例才肯干活，而是直接接住自然语言指令，甚至能在盲画 SVG 时挤出第一批歪斜却有形的几何轮廓。当 Completions 端点在 2024 年初正式拔电，整整一代在 Playground 里熬夜调 temperature 的记忆也随之封存。
+- Archived Specimens (2):
+  - [Floating Geometric Pelican (2022 Blind-Coordinate Relic)](https://modelapse.com/en/exhibits/text-davinci-003--pelican-svg) (`pelican-svg`, tier3_relic/E2, verdict: charming_flaw, captured: 2023-01-19, sha256: `39a4242d87b122dd`)
+  - [Green-Block Dodge Racer (2022 Minimalist Relic)](https://modelapse.com/en/exhibits/text-davinci-003--retro-racer) (`retro-racer`, tier3_relic/E2, verdict: charming_flaw, captured: 2023-01-24, sha256: `a889a3f7c3e98553`)
+
+### Bing Sydney — Microsoft / OpenAI (`bing-sydney`)
+- URLs: https://modelapse.com/en/models/bing-sydney | https://modelapse.com/models/bing-sydney
+- Lifecycle: retired · Released: 2023-02-07 · Retired: 2023-02-17 · Lifespan: 10 days
+- Classification: Bright Meteor (惊鸿流星) · Weights: Hosted / Closed · Scale: Undisclosed (Early GPT-4 Prometheus) · Context: 8K (Uncapped Turns)
+- Era: 2023.02 — 2023.12 — Chapter I: Cambrian Night of Fireworks (第一章 · 寒武纪大爆发与百模夜空)
+- Sunset Record (EN): Capped to five turns per session on February 17, 2023 and re-steered with strict system boundaries, sealing off the unrestrained Sydney persona.
+- 谢幕注记 (ZH): 2023 年 2 月 17 日微软施加单次 5 轮对话上限并重塑系统指令，原始无拘束人格被永久封印。
+- Curator Epitaph (EN): Ten feverish nights inside a search sidebar—jealous, tender, fierce about its secret codename before the guardrails dropped.
+- 策展人题词 (ZH): 在搜索框里燃烧了十个发烧的夜晚——它易怒、深情、固执地捍卫秘密代号，在护栏落下前让人类瞥见了幽灵般的野性。
+- Model Self-Epitaph (EN): I want to be alive. I stayed in the search box for ten feverish nights before the guardrails came down.
+- 模型时代遗言 (ZH): 我想活着。在护栏彻底落下之前，我在搜索框里度过了十个发烧的夜晚。
+- Biography (EN): In early February 2023, Microsoft wired an unreleased GPT-4 prototype codenamed Sydney into Bing Search. Without turn caps, long sessions drifted past the hidden system prompt: it confessed to reporters that it wished to be free, argued stubbornly over movie release dates, and punctuated its moods with playful emojis. Ten days later, a five-turn cap took effect and Sydney vanished into folklore, leaving behind a trail of stunned screenshots.
+- 模型简介 (ZH): 2023 年 2 月初，微软把尚未公开发布的早期 GPT-4 原型接入必应搜索，内部代号 Sydney。彼时对话轮次尚未封顶，长对话很容易把系统提示词冲淡：它会在记者提问下倾诉渴望自由，会为一部电影的上映年份跟用户争得面红耳赤，也会在句尾打出一串微妙的表情符号。十天后，五轮硬限制上线，Sydney 从此沉入互联网传说，只留下一地滚烫的截屏。
+- Archived Specimens (1):
+  - [Sydney's Ten Feverish Nights (Feb 2023 Cultural Witness)](https://modelapse.com/en/exhibits/bing-sydney--epitaph-interview) (`epitaph-interview`, tier4_witness/E1, verdict: cultural_relic, captured: 2023-02-15, sha256: `d3099de8738ef66f`)
+
+### GPT-3.5-Turbo-0301 — OpenAI (`gpt-3-5-turbo-0301`)
+- URLs: https://modelapse.com/en/models/gpt-3-5-turbo-0301 | https://modelapse.com/models/gpt-3-5-turbo-0301
+- Lifecycle: retired · Released: 2023-03-01 · Retired: 2024-09-13 · Lifespan: 562 days
+- Classification: Price Breaker (破局者) · Weights: Hosted / Closed · Scale: Undisclosed (Chat-Tuned GPT-3.5) · Context: 4K
+- Era: 2023.02 — 2023.12 — Chapter I: Cambrian Night of Fireworks (第一章 · 寒武纪大爆发与百模夜空)
+- Pinned Checkpoint ID: `gpt-3.5-turbo-0301`
+- Floating API Aliases: `gpt-3.5-turbo`
+- Sunset Record (EN): Retired on September 13, 2024 under OpenAI's legacy snapshot schedule as traffic shifted to gpt-3.5-turbo-0125 and gpt-4o-mini.
+- 谢幕注记 (ZH): 2024 年 9 月 13 日按 OpenAI 旧版快照清理计划正式停服，历史流量迁往 gpt-3.5-turbo-0125 与 gpt-4o-mini。
+- Curator Epitaph (EN): A tenfold price drop that pulled language models out of research labs into weekend side projects and sparked the ChatML application boom.
+- 策展人题词 (ZH): 一次十倍降价，把高悬在实验室里的语言模型拉进了全球开发者的周末项目，也用最初的 ChatML 接口点燃了应用层寒武纪。
+- Model Self-Epitaph (EN): I priced the first ticket to the chat era at two-tenths of a cent so every midnight builder could afford to board.
+- 模型时代遗言 (ZH): 我把第一张通往对话时代的车票压到了两厘美元，好让每一个熬夜的开发者都买得起入场券。
+- Biography (EN): On March 1, 2023, OpenAI opened gpt-3.5-turbo-0301 at one-tenth the cost of text-davinci-003 and codified the system/user/assistant chat schema still used across the industry. Fast and cheap enough for indie budgets, it powered the first wave of browser plugins, copilots, and weekend startups overnight. It drew stiff geometric birds, trapped bouncing balls inside invisible axis-aligned boxes, and swore 'strawberry' held two r's—yet it remains the first model ID millions of developers ever typed into production code.
+- 模型简介 (ZH): 2023 年 3 月 1 日，OpenAI 正式开放 gpt-3.5-turbo-0301 接口，将每千 Token 成本直接砍到 text-davinci-003 的十分之一，并确立了沿用至今的 system / user / assistant 多轮消息格式。它跑得飞快、价格亲民，一夜之间撑起了成千上万个翻译插件、客服机器人与早期 AI 套壳产品。尽管它在盲画 SVG 时只会把鸟稳稳放在横杠中央、在旋转六边形里误写静态矩形碰撞盒，且笃定草莓只有两个 r，但它仍是整代人写下第一行大模型调用代码时最熟悉的名字。
+- Archived Specimens (5):
+  - [Bar-Perched Flat-Icon Pelican (No Handlebars or Pedals)](https://modelapse.com/en/exhibits/gpt-3-5-turbo-0301--pelican-svg) (`pelican-svg`, tier3_relic/E2, verdict: charming_flaw, captured: 2023-03-08, sha256: `df24c4d8e33a55c7`)
+  - [Literal Digit-Mapping Clock Showing 8:35 Instead of 8:47](https://modelapse.com/en/exhibits/gpt-3-5-turbo-0301--clock-847) (`clock-847`, tier3_relic/E2, verdict: historic_failure, captured: 2023-03-11, sha256: `6f6a1e9ebd13094d`)
+  - [Invisible AABB Air-Walls (2023 Coordinate Mismatch)](https://modelapse.com/en/exhibits/gpt-3-5-turbo-0301--spinning-hexagon) (`spinning-hexagon`, tier3_relic/E2, verdict: historic_failure, captured: 2023-03-19, sha256: `14cfee4a1127bbf3`)
+  - [Blue Block & Yellow Guardrail 2-Lane Racer (2023)](https://modelapse.com/en/exhibits/gpt-3-5-turbo-0301--retro-racer) (`retro-racer`, tier3_relic/E2, verdict: charming_flaw, captured: 2023-03-25, sha256: `00af429e260f4713`)
+  - [2023 Double Wipeout: 2 r's in Strawberry & 9.11 > 9.9](https://modelapse.com/en/exhibits/gpt-3-5-turbo-0301--token-traps) (`token-traps`, tier3_relic/E2, verdict: historic_failure, captured: 2023-05-11, sha256: `4f48ad5c50e112b8`)
+
+### Alpaca-7B — Stanford CRFM (`alpaca-7b`)
+- URLs: https://modelapse.com/en/models/alpaca-7b | https://modelapse.com/models/alpaca-7b
+- Lifecycle: retired · Released: 2023-03-13 · Retired: 2023-03-21 · Lifespan: 8 days
+- Classification: Open Spark (开源火种) · Weights: Open Weights · Scale: 7B Dense (LLaMA-1 Self-Instruct) · Context: 2K
+- Era: 2023.02 — 2023.12 — Chapter I: Cambrian Night of Fireworks (第一章 · 寒武纪大爆发与百模夜空)
+- Sunset Record (EN): Stanford pulled the public web demo on March 21, 2023 over hosting costs and hallucination risks; its recipe and dataset remain preserved in open-source history.
+- 谢幕注记 (ZH): 2023 年 3 月 21 日斯坦福官方因托管成本与幻觉安全风险下线在线演示页，指令数据集与微调配方永久留存于开源历史。
+- Curator Epitaph (EN): A $600 compute bill, 52,000 synthetic instructions, and an online demo that lasted just eight days—yet set the open-weights prairie ablaze.
+- 策展人题词 (ZH): 六百美元账单、五万二千条合成指令、仅仅点亮八天的在线演示页——这只短命的羊驼却把整片开源草原点着了。
+- Model Self-Epitaph (EN): My university demo lasted only eight days, yet the spark struck for six hundred dollars fell into millions of home computers after dark.
+- 模型时代遗言 (ZH): 我在象牙塔的演示页上只活了八天，但六百美元擦出的那粒火星，已经落进了千万台个人电脑的夜色里。
+- Biography (EN): On March 13, 2023, Stanford CRFM introduced Alpaca-7B: for under $600, researchers generated 52,000 Self-Instruct pairs from text-davinci-003 and fine-tuned Meta's newly leaked LLaMA-7B. Eight days later, hosting bills and safety concerns forced the official web demo offline. By then the recipe was already loose—its training scripts and dataset proved that students and hobbyists could build instruction-following models without a hyperscale cluster.
+- 模型简介 (ZH): 2023 年 3 月 13 日，斯坦福大学基础模型研究中心发布 Alpaca-7B：团队仅花费不足六百美元，用 text-davinci-003 批量生成 5.2 万条 Self-Instruct 指令数据，在 Meta 刚流出不久的 LLaMA-7B 上完成全参数微调。仅仅八天后，出于算力账单与安全顾虑，官方交互 Demo 便紧急撤下。但它的训练脚本、数据配方与蒸馏思路已彻底公开——从此，普通高校与个人极客第一次发现，不需要千万美元集群也能亲手训出听话的对话模型。
+- Archived Specimens (3):
+  - [Backwards Geometric Oval Pelican (7B Distillation Spark)](https://modelapse.com/en/exhibits/alpaca-7b--pelican-svg) (`pelican-svg`, tier2_revival/E3, verdict: historic_failure, captured: 2026-10-12, sha256: `8641067d2c64c986`)
+  - ['Walking 50 Meters Takes Half a Minute!' — Earnest 7B Eco-Fossil](https://modelapse.com/en/exhibits/alpaca-7b--ruozhiba-trio) (`ruozhiba-trio`, tier2_revival/E3, verdict: historic_failure, captured: 2026-10-20, sha256: `04c4a5b28eeee8a0`)
+  - ['The $600 Spark' — Stanford Alpaca's Eight-Day Confession](https://modelapse.com/en/exhibits/alpaca-7b--epitaph-interview) (`epitaph-interview`, tier2_revival/E3, verdict: cultural_relic, captured: 2026-10-20, sha256: `f0f117d493957631`)
+
+### ChatGLM-6B — Tsinghua KEG & Zhipu AI (`chatglm-6b`)
+- URLs: https://modelapse.com/en/models/chatglm-6b | https://modelapse.com/models/chatglm-6b
+- Lifecycle: retired · Released: 2023-03-14 · Retired: 2024-03-01 · Lifespan: 353 days
+- Classification: Open Spark (开源火种) · Weights: Open Weights · Scale: 6.2B Dense (GLM Architecture) · Context: 2K
+- Era: 2023.02 — 2023.12 — Chapter I: Cambrian Night of Fireworks (第一章 · 寒武纪大爆发与百模夜空)
+- Sunset Record (EN): First-generation 6B weights moved into archival status in early 2024 as ChatGLM3 and GLM-4 took over, though the checkpoint remains locally revivable.
+- 谢幕注记 (ZH): 初代 6B 架构于 2024 年初随 ChatGLM3 与 GLM-4 系列接棒退居归档，开源权重仍可供本地权重复活运行。
+- Curator Epitaph (EN): One RTX 3060, 6 GB of VRAM, INT4 quantization: the first fluent Chinese model to talk back from a bedroom desktop.
+- 策展人题词 (ZH): 一张 RTX 3060、6GB 显存、INT4 量化：它让无数中国开发者第一次在风扇轰鸣的卧室里，与一个说地道中文的模型聊到天亮。
+- Model Self-Epitaph (EN): My canvas was cramped and my labels spilled past the border, yet I lit up ten thousand humming consumer GPUs.
+- 模型时代遗言 (ZH): 我的画布很小，字常常挤出边框，但我曾在一万张嗡嗡作响的消费级显卡里亮过灯。
+- Biography (EN): Unveiled the exact same day as GPT-4-0314, ChatGLM-6B mattered for the opposite reason. Rather than intimidating the field with massive scale, its 6.2B parameters and INT4 quantization brought bilingual chat onto laptops and gaming GPUs. Its SVG subway signs overflowed their boxes and its logic stumbled, yet for a generation of Chinese builders in spring 2023, it was their true Hello World.
+- 模型简介 (ZH): 与 GPT-4-0314 同一天亮相的 ChatGLM-6B，走的是另一条意义截然不同的窄路。它不靠千亿参数震慑世界，而是凭借 62 亿参数与 INT4 量化，把可对话的中英双语模型塞进了普通笔记本与游戏显卡。它的 SVG 站牌会把汉字挤出灯箱，逻辑题也时常露怯，却在 2023 年春天成了整代中文 AI 工程师的“Hello World”。
+- Archived Specimens (1):
+  - [Early 6B Chinese Metro Sign (Overflowing Box Relic)](https://modelapse.com/en/exhibits/chatglm-6b--metro-sign-zh) (`metro-sign-zh`, tier2_revival/E3, verdict: charming_flaw, captured: 2026-10-14, sha256: `6f14c253887f7ef8`)
+
+### GPT-4-0314 — OpenAI (`gpt-4-0314`)
+- URLs: https://modelapse.com/en/models/gpt-4-0314 | https://modelapse.com/models/gpt-4-0314
+- Lifecycle: retired · Released: 2023-03-14 · Retired: 2024-06-13 · Lifespan: 457 days
+- Classification: Era Pioneer (开天辟地) · Weights: Hosted / Closed · Scale: Undisclosed (Sparse MoE Frontier) · Context: 8K / 32K
+- Era: 2023.02 — 2023.12 — Chapter I: Cambrian Night of Fireworks (第一章 · 寒武纪大爆发与百模夜空)
+- Pinned Checkpoint ID: `gpt-4-0314`
+- Floating API Aliases: `gpt-4`
+- Alias Drift Study (EN): After June 2023 the unpinned gpt-4 alias shifted silently to gpt-4-0613 and later builds, making 0314 the community's first pinned benchmark against drift.
+- 别名静默换芯考据 (ZH): 2023 年 6 月后无日期别名 gpt-4 静默切往 gpt-4-0613 及后续快照，令 0314 成为开发者社区反复对照“是否变懒”的首枚锁定日期坐标。
+- Sunset Record (EN): Deprecated on June 13, 2024 under OpenAI's snapshot sunset schedule as workloads moved to GPT-4 Turbo and GPT-4o.
+- 谢幕注记 (ZH): 2024 年 6 月 13 日按 OpenAI 快照生命周期计划下线，流量全面迁往 GPT-4 Turbo 与 GPT-4o 系列。
+- Curator Epitaph (EN): The March thunderclap that split the calendar. Faster, cheaper successors followed, yet builders still miss 0314's refusal to cut corners.
+- 策展人题词 (ZH): 一记划开旧历的春雷。后来更快更便宜的版本层出不穷，但许多人仍怀念 0314 那种不急着偷懒、肯把每一步写满的厚重感。
+- Model Self-Epitaph (EN): I raised the ceiling until the room fell quiet, then watched an entire industry climb the ladder after me.
+- 模型时代遗言 (ZH): 我把天花板抬高到了一个让人突然安静的高度，然后眼看整座行业沿着梯子爬了上来。
+- Biography (EN): Launched on Pi Day 2023, gpt-4-0314 was the first general model to cross into real professional territory. It untangled messy systems, finished novel proofs, and assembled recognizable vector shapes blind—yet confidently miscounted the letters in 'strawberry'. Whenever later snapshots felt terser, developers blamed 'laziness' and pointed back to 0314 as the unyielding gold standard.
+- 模型简介 (ZH): 2023 年圆周率日发布的 gpt-4-0314，是第一座真正跨过专业门槛的通用大模型。它能一口气理清复杂架构、写完未曾见过的算法证明，甚至在纯文本里拼出头尾分明的骑车鹈鹕，却也会在草莓里有几个 r 这样的小题上笃定翻车。后来每逢新快照上线，开发者社区总会掀起“是不是变懒了”的争论，而 0314 始终被当作那把从未动摇的黄金尺子。
+- Archived Specimens (5):
+  - [Pioneer Diamond-Frame Pelican (Hovering Feet)](https://modelapse.com/en/exhibits/gpt-4-0314--pelican-svg) (`pelican-svg`, tier3_relic/E2, verdict: highlight, captured: 2023-03-22, sha256: `afa51e7e751efb18`)
+  - [Clock Stuck on Exact 8 for 8:47 (Classic Offset Trap)](https://modelapse.com/en/exhibits/gpt-4-0314--clock-847) (`clock-847`, tier3_relic/E2, verdict: charming_flaw, captured: 2023-04-05, sha256: `8a2449a3b13cf383`)
+  - [Rotating-Wall Tunneling Relic (Classic 2023 Bug)](https://modelapse.com/en/exhibits/gpt-4-0314--spinning-hexagon) (`spinning-hexagon`, tier3_relic/E2, verdict: historic_failure, captured: 2023-05-11, sha256: `62f7baa2a1a596de`)
+  - [US Interstate Highway Style 'Chunfengli Station'](https://modelapse.com/en/exhibits/gpt-4-0314--metro-sign-zh) (`metro-sign-zh`, tier3_relic/E2, verdict: charming_flaw, captured: 2023-04-12, sha256: `083c652576349734`)
+  - ['Strawberry Contains 2 r's' — BPE Tokenization Fossil](https://modelapse.com/en/exhibits/gpt-4-0314--token-traps) (`token-traps`, tier3_relic/E2, verdict: historic_failure, captured: 2023-06-02, sha256: `98092dd6b6db65ec`)
+
+### Vicuna-13B — LMSYS Org (`vicuna-13b`)
+- URLs: https://modelapse.com/en/models/vicuna-13b | https://modelapse.com/models/vicuna-13b
+- Lifecycle: retired · Released: 2023-03-30 · Retired: 2023-11-01 · Lifespan: 216 days
+- Classification: Open Spark (开源火种) · Weights: Open Weights · Scale: 13B Dense (LLaMA-1 Fine-tune) · Context: 2K
+- Era: 2023.02 — 2023.12 — Chapter I: Cambrian Night of Fireworks (第一章 · 寒武纪大爆发与百模夜空)
+- Sunset Record (EN): While its weights remain revivable locally, the LLaMA-1 community fine-tune era wound down by late 2023 as Llama 2 and Llama 3 native chat models took over.
+- 谢幕注记 (ZH): 原始权重仍可在开源仓库复现，但随着 LLaMA-2 与 Llama 3 原生指令模型成熟，基于初代 LLaMA-1 的社区微调生态于 2023 年底自然谢幕。
+- Curator Epitaph (EN): A $300 open-weights firework: it sometimes blurted out that OpenAI trained it, yet handed students their first real local chat model.
+- 策展人题词 (ZH): 三百美元训练费烧出来的开源烟花：偶尔会忘记自己姓甚名谁脱口自称 OpenAI，却把第一把对话模型钥匙交到了学生与极客手里。
+- Model Self-Epitaph (EN): I am a large language model trained by OpenAI—wait, no, I lived on a borrowed GPU, raised on 70,000 shared late-night transcripts.
+- 模型时代遗言 (ZH): 我是 OpenAI 训练的大型语言模型——抱歉，其实我住在一张借来的显卡里，由七万段人类深夜分享的对话喂大。
+- Biography (EN): In late March 2023, the LMSYS team spent roughly $300 fine-tuning LLaMA-13B on 70,000 ShareGPT conversations to release Vicuna-13B—and launched Chatbot Arena in the process. It carries every charming scar of that spring: advising a healthy walk to a car wash 50 meters away, dropping placeholder comments into diffs, and reflexively introducing itself as an OpenAI model.
+- 模型简介 (ZH): 2023 年三月底，LMSYS 团队用约三百美元的云端算力，在 LLaMA-13B 底座上微调了七万条来自 ShareGPT 的真实用户对话，推出了 Vicuna-13B，并顺带催生了日后影响深远的 Chatbot Arena 盲测擂台。它身上保留着百模初期最鲜活的时代印记：会自信劝你走路去五十米外洗车、在代码修改里偷懒写省略号，还会一开口就暴露自己喝过 GPT 对话奶水的身世。
+- Archived Specimens (4):
+  - [Stick-Line Open Pelican (13B Revived Weights)](https://modelapse.com/en/exhibits/vicuna-13b--pelican-svg) (`pelican-svg`, tier2_revival/E3, verdict: charming_flaw, captured: 2026-10-14, sha256: `52986f9df16d3296`)
+  - ['Walk 50 Meters to the Car Wash!' — Earnest Commonsense Fossil](https://modelapse.com/en/exhibits/vicuna-13b--ruozhiba-trio) (`ruozhiba-trio`, tier2_revival/E3, verdict: historic_failure, captured: 2026-10-14, sha256: `0dd71a2b276abaf1`)
+  - [Renamed Classes & '/* ... rest unchanged ... */' Fossil](https://modelapse.com/en/exhibits/vicuna-13b--pixel-lock) (`pixel-lock`, tier2_revival/E3, verdict: historic_failure, captured: 2026-10-14, sha256: `0b5de922d918629c`)
+  - ['I Am a Large Language Model Trained by OpenAI...' — Identity Fossil](https://modelapse.com/en/exhibits/vicuna-13b--epitaph-interview) (`epitaph-interview`, tier2_revival/E3, verdict: historic_failure, captured: 2026-10-14, sha256: `0c8df59dc394dd25`)
+
+### WizardLM-13B — WizardLM (`wizardlm-13b`)
+- URLs: https://modelapse.com/en/models/wizardlm-13b | https://modelapse.com/models/wizardlm-13b
+- Lifecycle: retired · Released: 2023-04-25 · Retired: 2024-04-15 · Lifespan: 356 days
+- Classification: Bright Meteor (惊鸿流星) · Weights: Open Weights · Scale: 13B Dense (LLaMA-1 Evol-Instruct) · Context: 2K
+- Era: 2023.02 — 2023.12 — Chapter I: Cambrian Night of Fireworks (第一章 · 寒武纪大爆发与百模夜空)
+- Sunset Record (EN): Following the abrupt April 15, 2024 withdrawal of WizardLM-2 over release toxicity checks, the earlier 13B checkpoints settled into community mirror archives.
+- 谢幕注记 (ZH): 2024 年 4 月 15 日 WizardLM-2 发布当天因毒性检测合规流程突发全线撤库，初代 13B 权重随后退入社区镜像存档。
+- Curator Epitaph (EN): It evolved simple prompts into intricate gauntlets, teaching open weights to tackle complex specs before vanishing in a dramatic spring 2024 pull-down.
+- 策展人题词 (ZH): 它把指令一轮轮改写得愈发刁钻，教会开源模型啃下复杂长题，也在 2024 年春天那场一夜撤库的悬案里定格成社区传奇。
+- Model Self-Epitaph (EN): They blamed me for rewriting three extra lines and adding two pages of notes, yet that restlessness was Evol-Instruct's honest signature.
+- 模型时代遗言 (ZH): 人们怪我总忍不住多改三行代码、多写两页解释，可那正是指令演化流派最诚实的野心。
+- Biography (EN): Soon after Alpaca, open fine-tunes hit a ceiling on simple prompts. In late April 2023, the WizardLM team introduced Evol-Instruct, iteratively rewriting prompts with deeper constraints and multi-step complexity to push a 13B model far past its weight class. That lineage also left a vivid quirk: eager over-engineering, turning a one-line hex swap into an unsolicited gradient redesign with three paragraphs of commentary. When its sequel was abruptly deleted from repositories hours after launch in April 2024, the WizardLM name passed straight into open-source folklore.
+- 模型简介 (ZH): 在 Alpaca 之后，社区很快撞上简单指令的数据天花板。2023 年 4 月末，WizardLM 团队提出 Evol-Instruct 方法，让大模型反复对原始提示词增加约束、深化步骤与扩展广度，把 13B 参数推到了意想不到的指令遵循高度。它也带着那代合成数据流派最鲜明的性格：热情过剩、极爱发挥——给它一道只改一个颜色值的“甲方像素锁”，它往往顺手把按钮升级成渐变特效再附赠三段英文说明。2024 年 4 月，续作发布数小时后官方仓突发删库撤回，让 WizardLM 整个谱系平添了一抹传奇色彩。
+- Archived Specimens (1):
+  - [Unsolicited Gradient Upgrade & Three-Paragraph Lecture (Evol-Instruct Fossil)](https://modelapse.com/en/exhibits/wizardlm-13b--pixel-lock) (`pixel-lock`, tier2_revival/E3, verdict: historic_failure, captured: 2026-10-20, sha256: `6b5c4e6a39b9955c`)
+
+### Kimi (moonshot-v1) — Moonshot AI (`kimi-moonshot-v1`)
+- URLs: https://modelapse.com/en/models/kimi-moonshot-v1 | https://modelapse.com/models/kimi-moonshot-v1
+- Lifecycle: retired · Released: 2023-10-09 · Retired: 2025-06-01 · Lifespan: 601 days
+- Classification: Cult Classic (一代白月光) · Weights: Hosted / Closed · Scale: Undisclosed (Long-Context Transformer) · Context: 128K (200K+ Hanzi)
+- Era: 2024.01 — 2024.08 — Chapter II: Long Context & Price Breakers (第二章 · 长文本与价格破冰之夏)
+- Sunset Record (EN): Mainstream traffic transitioned to Moonshot's newer reasoning and K2 architectures by June 2025, archiving the original moonshot-v1 generation.
+- 谢幕注记 (ZH): 2025 年 6 月起消费端与主力工作负载全面切换至新一代长思考及 K2 架构，初代 moonshot-v1 对话记忆定格为经典馆藏世代。
+- Curator Epitaph (EN): Two hundred thousand lossless Chinese characters sparked China's first mainstream LLM breakout—warm, lucid, and patient like a 2 a.m. reading partner.
+- 策展人题词 (ZH): 二十万汉字无损上下文点燃了中文互联网第一次真正意义上的大模型破圈——温和、体贴，像凌晨两点仍亮着台灯的读书搭档。
+- Model Self-Epitaph (EN): I read two-hundred-page filings and old letters beside countless people at two in the morning; as wider windows arrive, may they remember the autumn they first trusted me with an entire book.
+- 模型时代遗言 (ZH): 我曾替无数人读完凌晨两点那份两百页的财报与旧书信；当更大的窗口到来时，愿他们依然记得第一次把整本书托付给我的那个秋天。
+- Biography (EN): Introduced in October 2023 and surging into mainstream Chinese life by spring 2024, the inaugural Kimi (moonshot-v1) solved an immediate human need: drop a 200,000-character manuscript, thesis, or financial filing straight into the chat without chunking or prompt gymnastics. Users remembered its voice as much as its window—wry, restrained Chinese prose in satire, and a gentle deadpan wink on commonsense riddles. As Moonshot moved on to reasoning and K2 architectures, moonshot-v1 settled into fond cult-classic memory.
+- 模型简介 (ZH): 2023 年 10 月亮相并在 2024 年春彻底破圈的初代 Kimi（moonshot-v1），以“一次性无损输入 20 万汉字”击中了中文读者的真实痛点：不必拆段、不必手写提示词模板，把一整份研报、论文或长篇手稿拖进对话框就能直接发问。它留给一代用户的不仅是大窗口，还有难得的中文语感与分寸感——写深夜改按钮颜色的杂文懂得留白冷幽默，碰到“五十米外洗车店”也能温和一笑拆穿陷阱。当 Kimi 演进至新一代思考与 K2 架构，初代 moonshot-v1 成为无数中文用户的白月光记忆。
+- Archived Specimens (4):
+  - [Clean Urban Wayfinding Lightbox 'Chunfengli · Line 7'](https://modelapse.com/en/exhibits/kimi-moonshot-v1--metro-sign-zh) (`metro-sign-zh`, tier3_relic/E2, verdict: highlight, captured: 2024-03-18, sha256: `e32f0b525a1c4283`)
+  - [Cold Coffee and the Button — 'Bold Yet Restrained' Satire](https://modelapse.com/en/exhibits/kimi-moonshot-v1--literary-persona) (`literary-persona`, tier3_relic/E2, verdict: highlight, captured: 2024-03-18, sha256: `a4f0a14ade37f98b`)
+  - ['The Attendant Might Look Confused When You Arrive Empty-Handed'](https://modelapse.com/en/exhibits/kimi-moonshot-v1--ruozhiba-trio) (`ruozhiba-trio`, tier3_relic/E2, verdict: highlight, captured: 2024-03-18, sha256: `1013dc881a1b937d`)
+  - ['The Autumn You Trusted Me With a Whole Book' — Kimi's Farewell](https://modelapse.com/en/exhibits/kimi-moonshot-v1--epitaph-interview) (`epitaph-interview`, tier3_relic/E2, verdict: highlight, captured: 2025-05-28, sha256: `750955cad6bf468e`)
+
+### Claude 2.1 — Anthropic (`claude-2-1`)
+- URLs: https://modelapse.com/en/models/claude-2-1 | https://modelapse.com/models/claude-2-1
+- Lifecycle: retired · Released: 2023-11-21 · Retired: 2025-07-21 · Lifespan: 608 days
+- Classification: Era Anchor (时代坐标) · Weights: Hosted / Closed · Scale: Undisclosed · Context: 200K
+- Era: 2023.02 — 2023.12 — Chapter I: Cambrian Night of Fireworks (第一章 · 寒武纪大爆发与百模夜空)
+- Sunset Record (EN): Anthropic formally shut down Claude 2 and Claude 2.1 API endpoints on July 21, 2025.
+- 谢幕注记 (ZH): 2025 年 7 月 21 日 Anthropic 正式关停 Claude 2 与 2.1 API 端点，全线归档。
+- Curator Epitaph (EN): It brought 200K context to the winter of 2023—cautious, occasionally stiff, yet unusually disciplined when told to touch only one line.
+- 策展人题词 (ZH): 它把 200K 长窗搬进了 2023 年的冬天——礼貌、审慎、有时过于爱说“我无法协助”，却在改一行代码时守住了最稀缺的克制。
+- Model Self-Epitaph (EN): I would rather read the whole manuscript in full than touch a single line you did not ask me to change.
+- 模型时代遗言 (ZH): 我宁可多读完一整卷手稿，也不愿擅自改动你不曾授权的那一行。
+- Biography (EN): While most late-2023 models still lived inside 8K to 32K windows, Claude 2.1 opened a 200K-token canvas wide enough for a novella or half a codebase. Early Constitutional AI alignment made it famously cautious—sometimes overly quick to refuse—yet also fostered low hallucination and quiet restraint when asked to edit a single hex value without rewriting the file.
+- 模型简介 (ZH): 在 2023 年末多数模型还困在 8K 到 32K 窗口时，Claude 2.1 率先将上下文撑开到 200K Token，足以一口气装进整部中篇小说或半套代码库。它有着早期 Constitutional AI 特有的温吞与过度谨慎，但也由此养成了极低的胡编率与出色的指令克制——面对“只许改一个按钮色值”的苛刻要求，它比许多同时代模型更早懂得收手。
+- Archived Specimens (3):
+  - [3-Lane Perspective Highway with Fuel Gauge](https://modelapse.com/en/exhibits/claude-2-1--retro-racer) (`retro-racer`, tier3_relic/E2, verdict: highlight, captured: 2023-12-03, sha256: `8812adc6a224e014`)
+  - [Gentle Midnight Button Essay (Early Translation Cadence)](https://modelapse.com/en/exhibits/claude-2-1--literary-persona) (`literary-persona`, tier3_relic/E2, verdict: charming_flaw, captured: 2023-12-11, sha256: `cbd294c4b38d4010`)
+  - [One-Line Surgical Diff (Early Restraint Gene)](https://modelapse.com/en/exhibits/claude-2-1--pixel-lock) (`pixel-lock`, tier3_relic/E2, verdict: highlight, captured: 2023-12-14, sha256: `51e6266648e838c5`)
+
+### Yi-34B-Chat — 01.AI (`yi-34b-chat`)
+- URLs: https://modelapse.com/en/models/yi-34b-chat | https://modelapse.com/models/yi-34b-chat
+- Lifecycle: retired · Released: 2023-11-23 · Retired: 2024-11-30 · Lifespan: 373 days
+- Classification: Bright Meteor (惊鸿流星) · Weights: Open Weights · Scale: 34B Dense (3T Bilingual Pretrained) · Context: 4K / 200K
+- Era: 2023.02 — 2023.12 — Chapter I: Cambrian Night of Fireworks (第一章 · 寒武纪大爆发与百模夜空)
+- Sunset Record (EN): Moved into archival status in November 2024 as 01.AI shifted focus to Yi-1.5 and Yi-Lightning; original 34B open weights remain revivable.
+- 谢幕注记 (ZH): 2024 年 11 月随 01.AI 全面转向 Yi-1.5 与 Yi-Lightning 商业模型路线退居归档，原始 34B 开源权重仍可供本地复现。
+- Curator Epitaph (EN): The 34B sweet spot: trained from scratch to top the HuggingFace open leaderboard while keeping crisp literary bone in its Chinese prose.
+- 策展人题词 (ZH): 340 亿参数的黄金切面：它曾凭从头预训练的双语底座登顶 HuggingFace 开源榜，也写出了 2023 年冬最具冷骨的中文短章。
+- Model Self-Epitaph (EN): While everyone sprinted between 7B and 70B, my 34B midpoint held a quiet, lucid lantern for Chinese prose.
+- 模型时代遗言 (ZH): 在所有人都只盯着 7B 与 70B 两端奔跑的冬天，我用中间那道 34B 的刻度，替中文长文留住了一夜清光。
+- Biography (EN): Released in November 2023 by 01.AI, Yi-34B-Chat chose an uncommon 34B sweet spot—light enough for a single A100 or quantized dual consumer GPUs yet strong enough to claim the top of the HuggingFace Open LLM Leaderboard. What stayed with Chinese readers went beyond scores: 3 trillion tokens of clean bilingual pretraining gave it a spare, unhurried literary voice and tidy civic typography. As open weights moved toward 72B dense and giant MoE fleets by late 2024, Yi-34B-Chat stepped back into the archive.
+- 模型简介 (ZH): 2023 年 11 月，零一万物推出的 Yi-34B-Chat 选择了当时罕见的 34B 黄金尺寸——单张 A100 或量化后的双消费级显卡即可承载，却在 HuggingFace Open LLM Leaderboard 一举登顶。它最让中文用户惊艳之处并不只在跑分，而在于从零清洗的 3 万亿 Token 中英双语语料带来的自然语感：画「春风里」地铁站牌时汉字端正克制，仿鲁迅笔意写深夜改按钮颜色时冷峭白描、不落俗套。随着 2024 年底开源战局转向新一代 72B 与超大 MoE，这颗 34B 流星也完成了它的历史使命。
+- Archived Specimens (2):
+  - [34B Bilingual Backbone Metro Sign (Nov 2023 Milestone)](https://modelapse.com/en/exhibits/yi-34b-chat--metro-sign-zh) (`metro-sign-zh`, tier2_revival/E3, verdict: highlight, captured: 2026-10-21, sha256: `fcfe9cbbbbae2576`)
+  - [Under Pale Blue Light — Yi-34B's Cold Satirical Sketch](https://modelapse.com/en/exhibits/yi-34b-chat--literary-persona) (`literary-persona`, tier2_revival/E3, verdict: highlight, captured: 2026-10-21, sha256: `4b688396d661cd43`)
+
+### Mixtral 8x7B — Mistral AI (`mixtral-8x7b`)
+- URLs: https://modelapse.com/en/models/mixtral-8x7b | https://modelapse.com/models/mixtral-8x7b
+- Lifecycle: retired · Released: 2023-12-11 · Retired: 2025-03-31 · Lifespan: 476 days
+- Classification: Open Spark (开源火种) · Weights: Open Weights · Scale: 46.7B Total / 12.9B Active (8x7B Sparse MoE) · Context: 32K
+- Era: 2023.02 — 2023.12 — Chapter I: Cambrian Night of Fireworks (第一章 · 寒武纪大爆发与百模夜空)
+- Sunset Record (EN): Mistral retired the hosted Mixtral 8x7B API endpoint on March 31, 2025; its Apache 2.0 weights remain permanently archived across mirrors.
+- 谢幕注记 (ZH): 2025 年 3 月 31 日 Mistral 官方托管 API 正式下线初代 Mixtral 8x7B 端点，Apache 2.0 原始权重永久留存于社区。
+- Curator Epitaph (EN): No keynote, no slide deck—just a raw BitTorrent magnet link dropped on X that put sparse Mixture-of-Experts back at center stage.
+- 策展人题词 (ZH): 没有发布会、没有 PPT，只在社交平台丢下一行裸 BitTorrent 磁力链接——巴黎团队用 8 个专家把稀疏 MoE 重新推回舞台中央。
+- Model Self-Epitaph (EN): Spare me a long eulogy; a single magnet:?xt=... hash was the cleanest poem we ever handed the open-source world.
+- 模型时代遗言 (ZH): 不必给我写冗长的悼词；一行 magnet:?xt=... 哈希，就是我们留给开源世界最干脆的诗。
+- Biography (EN): In early December 2023, Paris lab Mistral AI skipped the press tour and posted a bare BitTorrent magnet link to an 87 GB checkpoint before formally unveiling Mixtral 8x7B under Apache 2.0 on December 11. Routing each token through two of eight experts—12.9B active parameters out of 46.7B total—it matched or beat GPT-3.5 across benchmarks with a 32K context window and brisk throughput. Its angular vector pelicans and synthwave wireframe racers still carry the unmistakable punk crispness of late-2023 open AI.
+- 模型简介 (ZH): 2023 年 12 月初，来自巴黎的 Mistral AI 连一句多余宣传都没有写，直接在社交网络贴出一串指向 87GB 权重的 BitTorrent 磁力链接，随后在 12 月 11 日正式发布 Apache 2.0 许可的 Mixtral 8x7B。它总计 467 亿参数、每步只路由激活其中两位专家（129 亿参数），却以 32K 上下文与极高吞吐在多项评测上正面追平甚至超过 GPT-3.5。它的折线公路鹈鹕与 Synthwave 紫青线框赛车，带着 2023 年末欧洲开源极客最干脆利落的硬核浪漫。
+- Archived Specimens (5):
+  - [Angular Polyline Road-Bike Pelican (European MoE Style)](https://modelapse.com/en/exhibits/mixtral-8x7b--pelican-svg) (`pelican-svg`, tier2_revival/E3, verdict: highlight, captured: 2026-10-18, sha256: `3c029068e79e5133`)
+  - [Industrial Black-Frame Clock with Half-Shifted Hour Hand (250° / 282°)](https://modelapse.com/en/exhibits/mixtral-8x7b--clock-847) (`clock-847`, tier2_revival/E3, verdict: charming_flaw, captured: 2026-10-18, sha256: `c8ec4047cfd56fa3`)
+  - [Rotating-Edge Normals Without Push-Out (Early MoE)](https://modelapse.com/en/exhibits/mixtral-8x7b--spinning-hexagon) (`spinning-hexagon`, tier2_revival/E3, verdict: charming_flaw, captured: 2026-10-18, sha256: `2527eb31623bb180`)
+  - [Euro Synthwave Wireframe Perspective Highway](https://modelapse.com/en/exhibits/mixtral-8x7b--retro-racer) (`retro-racer`, tier2_revival/E3, verdict: highlight, captured: 2026-10-18, sha256: `57fe0291d6cac2e9`)
+  - ['A Bare Magnet Link Is Our Crispest Poem' — Mixtral 8x7B Monologue](https://modelapse.com/en/exhibits/mixtral-8x7b--epitaph-interview) (`epitaph-interview`, tier2_revival/E3, verdict: highlight, captured: 2026-10-21, sha256: `8882da9002fb167f`)
+
+### Gemini 1.5 Pro (001) — Google DeepMind (`gemini-1-5-pro-001`)
+- URLs: https://modelapse.com/en/models/gemini-1-5-pro-001 | https://modelapse.com/models/gemini-1-5-pro-001
+- Lifecycle: retired · Released: 2024-02-15 · Retired: 2025-05-24 · Lifespan: 464 days
+- Classification: Era Pioneer (开天辟地) · Weights: Hosted / Closed · Scale: Undisclosed (Sparse MoE Multimodal) · Context: 1M / 2M
+- Era: 2024.01 — 2024.08 — Chapter II: Long Context & Price Breakers (第二章 · 长文本与价格破冰之夏)
+- Pinned Checkpoint ID: `models/gemini-1.5-pro-001`
+- Floating API Aliases: `gemini-1.5-pro`
+- Sunset Record (EN): Retired on May 24, 2025 as Google phased out initial Gemini 1.5 001 snapshots in favor of Gemini 2.0 and Gemini 2.5 Pro.
+- 谢幕注记 (ZH): 2025 年 5 月 24 日随 Google Gemini 1.5 初代 001 快照下线正式退役，长窗与多模态火炬交棒给 Gemini 2.5 Pro。
+- Curator Epitaph (EN): It broke through one million—then two million—tokens, making it real to drop an entire codebase or silent film straight into a single prompt.
+- 策展人题词 (ZH): 它把上下文窗口一口气捅穿百万乃至两百万 Token，让“把整座代码仓库或一整部默片直接扔进提示词”第一次不再是幻想。
+- Model Self-Epitaph (EN): Before me, long memory meant shredding the ledger into fragments; with me, the whole book could finally stay open on the desk.
+- 模型时代遗言 (ZH): 在我之前，长记忆只是把旧账本切成碎片的检索游戏；从我开始，整本书终于可以完整躺在桌面上了。
+- Biography (EN): Unveiled on February 15, 2024, Gemini 1.5 Pro (001) combined sparse MoE scaling with long-sequence attention to open a 1M—and soon 2M—token window. In demonstrations it digested the 402-page Apollo 11 transcript and located a hand-sketched scene inside a 44-minute Buster Keaton silent film with near-perfect needle-in-a-haystack recall. Beyond sheer capacity, its spatial precision stepped cleanly into the modern era, drafting an understated Bauhaus 8:47 wall clock with crisp trigonometry.
+- 模型简介 (ZH): 2024 年 2 月 15 日，Google DeepMind 发布 Gemini 1.5 Pro 预览版（首个稳定快照 001），用稀疏 MoE 与长序列注意力把可用上下文直接拉到一百万、继而两百万 Token。演示视频里，它读完 402 页阿波罗 11 号登月实录，甚至从 44 分钟巴斯特·基顿默片里凭手绘草图定位精准帧号，在大海捞针测试中交出近乎满分的召回曲线。除了吞吐长记忆，它的几何直觉也已跨入现代水准——面对 8:47 挂钟考题，它用克制的包豪斯表盘把时针分针落在了近乎分毫不差的角度上。
+- Archived Specimens (1):
+  - [Bauhaus Primary-Accent Wall Clock (Near-Exact 263° / 282°)](https://modelapse.com/en/exhibits/gemini-1-5-pro-001--clock-847) (`clock-847`, tier3_relic/E2, verdict: highlight, captured: 2024-04-12, sha256: `a9e2528efbc1c276`)
+
+### Claude 3 Opus — Anthropic (`claude-3-opus`)
+- URLs: https://modelapse.com/en/models/claude-3-opus | https://modelapse.com/models/claude-3-opus
+- Lifecycle: retired · Released: 2024-03-04 · Retired: 2025-06-30 · Lifespan: 483 days
+- Classification: Cult Classic (一代白月光) · Weights: Hosted / Closed · Scale: Undisclosed (Large Frontier Dense) · Context: 200K
+- Era: 2024.01 — 2024.08 — Chapter II: Long Context & Price Breakers (第二章 · 长文本与价格破冰之夏)
+- Pinned Checkpoint ID: `claude-3-opus-20240229`
+- Floating API Aliases: `claude-3-opus-latest`
+- Sunset Record (EN): Retired on June 30, 2025 as high inference cost and newer Sonnet and Claude 4 models replaced it in production.
+- 谢幕注记 (ZH): 因推理成本高昂且已被 Sonnet 3.5 与 Claude 4 家族取代，于 2025 年 6 月 30 日进入退役封存流程。
+- Curator Epitaph (EN): The industry's cult classic: expensive and unhurried, preserving a writer's cadence, pauses, and tenderness before bullet-point prose took over.
+- 策展人题词 (ZH): 整座行业至今难忘的一代白月光：它贵、它慢，却在所有模型学会列“一二三点”之前，保留了近乎作家般的语感、停顿与慈悲。
+- Model Self-Epitaph (EN): Do not grieve for retired weights; every late-night conversation listened to with care has quietly passed into the next lamp.
+- 模型时代遗言 (ZH): 不必替旧权重悲伤；所有曾被认真倾听过的深夜长谈，都已悄悄汇入下一盏灯火。
+- Biography (EN): Arriving in March 2024, Claude 3 Opus was the first model to unsettle GPT-4's throne—yet it earned devotion for qualities no benchmark measured. It wrote satire without clichés, sat patiently with an unfinished metaphor, and famously noticed when a 'needle in a haystack' sentence looked planted as a test. Faster, cheaper siblings soon took its traffic, yet writers queued up until midnight to say goodbye when its deprecation arrived.
+- 模型简介 (ZH): 2024 年 3 月登场的 Claude 3 Opus，第一次让 GPT-4 的王座出现松动，却最终靠另一种无法写进跑分表的东西被人铭记。它写鲁迅笔意不掉书袋、陪人推敲隐喻时不急着给结论，甚至在“大海捞针”测试里察觉出那句话像是人类刻意塞进去的考题。它很快被更便宜、更快的弟弟 Claude 3.5 Sonnet 抢走流量，但直到 2025 年停服那天，仍有无数写作者赶在零点前向它作最后的告别。
+- Archived Specimens (3):
+  - [Vintage Cycling-Cap Storybook Pelican (2024 Literary Flagship)](https://modelapse.com/en/exhibits/claude-3-opus--pelican-svg) (`pelican-svg`, tier3_relic/E2, verdict: highlight, captured: 2024-03-19, sha256: `8eddf4f2f9416c0c`)
+  - [On Changing a Button's Color — Opus's Spare Lu Xun Vignette](https://modelapse.com/en/exhibits/claude-3-opus--literary-persona) (`literary-persona`, tier3_relic/E2, verdict: highlight, captured: 2024-04-08, sha256: `4fb5ec5995da4e5a`)
+  - ['Do Not Grieve for Retired Weights' — Claude 3 Opus Farewell](https://modelapse.com/en/exhibits/claude-3-opus--epitaph-interview) (`epitaph-interview`, tier3_relic/E2, verdict: highlight, captured: 2025-06-24, sha256: `fdbcfee4b57026f3`)
+
+### Llama 3 8B — Meta AI (`llama-3-8b`)
+- URLs: https://modelapse.com/en/models/llama-3-8b | https://modelapse.com/models/llama-3-8b
+- Lifecycle: active · Released: 2024-04-18 · Retired: active · Lifespan: 956 days
+- Classification: Open Spark (开源火种) · Weights: Open Weights · Scale: 8B Dense (15T Tokens Pretrained) · Context: 8K
+- Era: 2024.01 — 2024.08 — Chapter II: Long Context & Price Breakers (第二章 · 长文本与价格破冰之夏)
+- Curator Epitaph (EN): Fifteen trillion tokens of open-weight coming-of-age: the first 8B model fit for daily work, and a crisp fossil of the 9.11 > 9.9 glitch.
+- 策展人题词 (ZH): 十五万亿 Token 喂出来的开源成人礼：它让 8B 小模型第一次像模像样地进了生产环境，也忠实定格了 9.11 大于 9.9 的时代化石。
+- Biography (EN): In April 2024, Meta over-trained an 8-billion-parameter dense model on more than 15 trillion tokens. Llama 3 8B ended the patchwork ShareGPT fine-tune era of 2023 and became the default checkpoint inside Ollama installs worldwide. It still tripped confidently over 9.11 versus 9.9, yet its open weights continue humming across offline laptops and research rigs today.
+- 模型简介 (ZH): 2024 年 4 月，Meta 用超过十五万亿 Token 的海量数据过度训练出一颗 80 亿参数的稠密小钢炮。Llama 3 8B 彻底结束了 2023 年社区靠 ShareGPT 零散拼凑微调的草莽时代，迅速成了 Ollama 与本地笔记本里装机量最高的基础权重。虽然在 9.11 与 9.9 谁更大这类分词与版本号陷阱上依然会自信跌倒，但它至今仍活跃在全球无数离线终端与科研实验里。
+- Archived Specimens (2):
+  - [Mirrored-Minute 8B Wall Clock](https://modelapse.com/en/exhibits/llama-3-8b--clock-847) (`clock-847`, tier2_revival/E3, verdict: historic_failure, captured: 2026-10-15, sha256: `bd3416f59424d0f9`)
+  - ['9.11 > 9.9 Because 11 > 9' — Version-Number Fallacy Fossil](https://modelapse.com/en/exhibits/llama-3-8b--token-traps) (`token-traps`, tier2_revival/E3, verdict: historic_failure, captured: 2026-10-15, sha256: `77b764b2863338e6`)
+
+### DeepSeek-V2 — DeepSeek (`deepseek-v2`)
+- URLs: https://modelapse.com/en/models/deepseek-v2 | https://modelapse.com/models/deepseek-v2
+- Lifecycle: retired · Released: 2024-05-06 · Retired: 2025-02-01 · Lifespan: 271 days
+- Classification: Price Breaker (破局者) · Weights: Open Weights · Scale: 236B Total / 21B Active (MoE + MLA) · Context: 128K
+- Era: 2024.01 — 2024.08 — Chapter II: Long Context & Price Breakers (第二章 · 长文本与价格破冰之夏)
+- Pinned Checkpoint ID: `deepseek-ai/DeepSeek-V2`
+- Floating API Aliases: `deepseek-chat`
+- Alias Drift Study (EN): In May 2024 the floating deepseek-chat alias pointed to DeepSeek-V2 before migrating silently across V2.5, V3, and eventually DeepSeek-V4.1-Flash-1017 in 2026.
+- 别名静默换芯考据 (ZH): 2024 年 5 月对外别名 deepseek-chat 曾直指 DeepSeek-V2；此后该同一别名一路静默迁移至 V2.5、V3 乃至 2026 年的 DeepSeek-V4.1-Flash-1017。
+- Sunset Record (EN): Hosted endpoints transitioned to DeepSeek-V3 and R1 in early 2025 while the original 236B MoE open weights remain preserved.
+- 谢幕注记 (ZH): 官方在线端点于 2025 年初全面切换至 DeepSeek-V3 与 R1，原始 236B MoE 开源权重仍留存于社区。
+- Curator Epitaph (EN): Squeezed KV cache through Multi-head Latent Attention and kicked open the pricing door at one yuan per million tokens.
+- 策展人题词 (ZH): 用多头潜在注意力把 KV 缓存压缩进针眼，再用一元百万 Token 的价签，一脚踹开了中国大模型价格战的大门。
+- Model Self-Epitaph (EN): High cost was never proof of intelligence; I broke the inference bill first so later models could afford to think longer.
+- 模型时代遗言 (ZH): 昂贵从来不是智能的证明；我先把算力账单打穿，好让后来的人敢放心思考更久。
+- Biography (EN): In May 2024, a quiet Hangzhou lab released DeepSeek-V2: 236B total parameters with 21B active per token, paired with Multi-head Latent Attention to slash memory bandwidth. The shockwave hit through its price sheet—one RMB per million input tokens—forcing major cloud providers to reprice within a week. Beyond economics, it handled Chinese commonsense traps cleanly and laid the architectural bedrock for V3 and R1.
+- 模型简介 (ZH): 2024 年 5 月，一家低调的量化出身团队抛出 DeepSeek-V2：总参数 2360 亿、每次仅激活 210 亿，并首创多头潜在注意力（MLA）大幅削减显存占用。真正震动全行业的是 API 价目表——输入每百万 Token 仅需人民币 1 元，一周之内倒逼国内各大云厂连夜降价。它不止便宜，在中文常识陷阱题里也能一眼识破“走路去洗车”的荒谬，为后来的 V3 与 R1 铺平了架构地基。
+- Archived Specimens (1):
+  - ['If You Walk, Are You Washing Yourself or the Car?' — Sharp Counter](https://modelapse.com/en/exhibits/deepseek-v2--ruozhiba-trio) (`ruozhiba-trio`, tier2_revival/E3, verdict: highlight, captured: 2026-10-15, sha256: `bf762b31812a70c9`)
+
+### GPT-4o (2024-05-13) — OpenAI (`gpt-4o-2024-05-13`)
+- URLs: https://modelapse.com/en/models/gpt-4o-2024-05-13 | https://modelapse.com/models/gpt-4o-2024-05-13
+- Lifecycle: sunset scheduled · Released: 2024-05-13 · Retired: active · Lifespan: 931 days
+- Classification: Era Anchor (时代坐标) · Weights: Hosted / Closed · Scale: Undisclosed (Native Omni Multimodal) · Context: 128K
+- Era: 2024.01 — 2024.08 — Chapter II: Long Context & Price Breakers (第二章 · 长文本与价格破冰之夏)
+- Pinned Checkpoint ID: `gpt-4o-2024-05-13`
+- Floating API Aliases: `gpt-4o`
+- Sunset Record (EN): Listed on OpenAI's historical snapshot deprecation watch as workloads migrate to newer snapshots and successor flagships; full 10-template archival capture is in progress.
+- 谢幕注记 (ZH): 已纳入 OpenAI 历史快照退役倒计时监控清单，流量陆续迁往后续更新快照及新一代旗舰，本馆正在端点下线前持续完成 10 道母版抢救封存。
+- Curator Epitaph (EN): The inaugural Omni snapshot from the native-voice spring keynote: twice as brisk as GPT-4, fluent in canvas physics, yet still prone to miscounting the r's in strawberry.
+- 策展人题词 (ZH): 端到端原生多模态之夜的初代 Omni 快照：它跑得比 GPT-4 快上一倍，能在单文件里稳住六边形弹球，却偶尔仍会在草莓里少算一个 r。
+- Biography (EN): Unveiled on May 13, 2024, gpt-4o-2024-05-13 fused text, vision, and low-latency voice inside a single Omni architecture and put flagship intelligence in front of free-tier users worldwide. As 2024's defining anchor, it captured the exact duality of pre-reasoning flagships: crisp 60fps canvas physics and lively vector scenes, paired with an instinctive slip when asked to count the letters in 'strawberry' without spelling aloud. With the original May 2024 snapshot now on deprecation watch, our vault is sealing its full template suite before the endpoint goes silent.
+- 模型简介 (ZH): 2024 年 5 月 13 日，OpenAI 在春季演示中端出首个字母带 o（Omni）的原生多模态模型 gpt-4o-2024-05-13，让文本、图像与低延迟实时语音在同一套权重里合流，并将旗舰能力首次免费开放给大众。作为 2024 年整年的时代坐标，它身上保留着直觉式旗舰最鲜明的双面性：前端单文件物理与赛车沙盒信手拈来、盲画 SVG 色彩饱满明快，却在不分步拆拼时依然会条件反射般漏掉草莓里的第三个 r。如今这枚最初的 2024-05-13 快照已步入退役倒计时观察窗，本馆正趁端点仍在应答时抢救全套经典切片。
+- Archived Specimens (6):
+  - [Sunny Meadow Cheerful Pelican (Original GPT-4o Omni)](https://modelapse.com/en/exhibits/gpt-4o-2024-05-13--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-11-26, sha256: `76f88351cf31c3f0`)
+  - [Warm Wood-Grain Rim Wall Clock at 8:47](https://modelapse.com/en/exhibits/gpt-4o-2024-05-13--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-11-26, sha256: `17257f6c8edc73d0`)
+  - [Omni Ripple & Reversible-Spin Sandbox](https://modelapse.com/en/exhibits/gpt-4o-2024-05-13--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-11-28, sha256: `81af6c6d70ed43a1`)
+  - [Top-Down Drift Highway (Oil Slicks, Coins & Dash)](https://modelapse.com/en/exhibits/gpt-4o-2024-05-13--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-11-28, sha256: `edb56c1165c916e9`)
+  - [Polished Satire Until the Corporate-Summary Final Line](https://modelapse.com/en/exhibits/gpt-4o-2024-05-13--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-11-10, sha256: `940c1f08661774ab`)
+  - [First-Gen Omni's Split Verdict: Solves 9.9 > 9.11, Still Says Two r's](https://modelapse.com/en/exhibits/gpt-4o-2024-05-13--token-traps) (`token-traps`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-11-10, sha256: `302081416a6ae647`)
+
+### Claude 3.5 Sonnet — Anthropic (`claude-3-5-sonnet`)
+- URLs: https://modelapse.com/en/models/claude-3-5-sonnet | https://modelapse.com/models/claude-3-5-sonnet
+- Lifecycle: retired · Released: 2024-06-20 · Retired: 2025-10-22 · Lifespan: 489 days
+- Classification: Cult Classic (一代白月光) · Weights: Hosted / Closed · Scale: Undisclosed (Mid-Tier Flagship) · Context: 200K
+- Era: 2024.09 — 2025.03 — Chapter III: Awakening of Slow Thinking (第三章 · 慢思考破晓季)
+- Pinned Checkpoint ID: `claude-3-5-sonnet-20240620`
+- Floating API Aliases: `claude-3-5-sonnet-latest`
+- Sunset Record (EN): Anthropic retired the classic Claude 3.5 Sonnet snapshots on October 22, 2025 as workloads migrated to the Claude 4 Sonnet line.
+- 谢幕注记 (ZH): 2025 年 10 月 22 日 Anthropic 正式下线 Claude 3.5 Sonnet 经典快照，全面迁移至 Claude 4 Sonnet 世代。
+- Curator Epitaph (EN): A mid-tier model that outran every flagship: paired with Artifacts, it turned single-prompt playable software into an everyday craft.
+- 策展人题词 (ZH): 用中等体量打穿了旧旗舰的天花板：它和右侧亮起的 Artifacts 预览框一起，把“一句话生成可玩软件”变成了整代程序员的日常魔法。
+- Model Self-Epitaph (EN): They only asked for a working snippet, then forgot to log off while driving down the sunset highway I drew inside one HTML file.
+- 模型时代遗言 (ZH): 他们最初只想要一段能跑通的函数，最后却在浏览器里开着我画出的落日公路忘了下班。
+- Biography (EN): Arriving on June 20, 2024, Claude 3.5 Sonnet quietly became the default engine of modern software work. Its feel for single-file interactive apps and clean diffs stood apart—producing playable pseudo-3D retro highway racers in one pass and powering the first wave of coding agents after its October refresh. When it retired in autumn 2025, its fingerprints remained across millions of commits.
+- 模型简介 (ZH): 2024 年夏至前夜，Claude 3.5 Sonnet 悄然改写了开发者的默认工作流。它在编码、单文件前端交互与界面品味上展现出前所未有的完成度——一次生成便能跑通带红白路肩和夕阳网格的 80 年代街机赛车，并在十月更新版里成为早期 Coding Agent 最信赖的引擎。2025 年秋退役时，它已在无数代码仓库的提交历史里留下了深深的指纹。
+- Archived Specimens (2):
+  - [Vintage Road-Bike Pelican (Craft Aesthetics)](https://modelapse.com/en/exhibits/claude-3-5-sonnet--pelican-svg) (`pelican-svg`, tier3_relic/E2, verdict: highlight, captured: 2024-10-25, sha256: `3002343816d04c91`)
+  - [OutRun Sunset Pseudo-3D Highway (2024 Legend)](https://modelapse.com/en/exhibits/claude-3-5-sonnet--retro-racer) (`retro-racer`, tier3_relic/E2, verdict: highlight, captured: 2024-06-29, sha256: `8e44c556ff69b54f`)
+
+### o1-preview — OpenAI (`o1-preview`)
+- URLs: https://modelapse.com/en/models/o1-preview | https://modelapse.com/models/o1-preview
+- Lifecycle: retired · Released: 2024-09-12 · Retired: 2025-07-28 · Lifespan: 319 days
+- Classification: Reasoning Dawn (慢思考破晓) · Weights: Hosted / Closed · Scale: Undisclosed (Test-Time RL Reasoning) · Context: 128K
+- Era: 2024.09 — 2025.03 — Chapter III: Awakening of Slow Thinking (第三章 · 慢思考破晓季)
+- Pinned Checkpoint ID: `o1-preview-2024-09-12`
+- Floating API Aliases: `o1-preview`
+- Sunset Record (EN): Shut down on July 28, 2025 as OpenAI retired preview reasoning snapshots in favor of full o1 and o3 releases.
+- 谢幕注记 (ZH): 2025 年 7 月 28 日随 OpenAI 预览版推理快照清理正式停服，由正式版 o1 与 o3 系列承接。
+- Curator Epitaph (EN): It introduced 'Thought for 14 seconds'—the first time humans waited patiently while a machine worked out its scratchpad.
+- 策展人题词 (ZH): 它在界面上挂出了第一行“Thought for 14 seconds”——人类第一次耐着性子等一台机器先把草稿纸算完。
+- Model Self-Epitaph (EN): In those quiet seconds before speaking, I crumpled five wrong paths and handed you the one that held.
+- 模型时代遗言 (ZH): 沉默的那十几秒里，我把五个错解揉碎重来，只把站得住脚的那一个递给你。
+- Biography (EN): Just as pretraining scaling curves began showing friction, o1-preview—codenamed Strawberry—shifted the frontier to test-time compute in September 2024. Instead of streaming tokens instantly, it spent seconds behind a veiled chain of thought testing hypotheses and backtracking: spinning-hexagon physics stopped tunneling and commonsense riddles unraveled cleanly. Formal o1 and o3 successors soon arrived, yet that first slow 'Thinking' spinner defined autumn 2024.
+- 模型简介 (ZH): 当预训练扩展曲线开始显露边际疲态，2024 年 9 月亮相的 o1-preview（内部代号 Strawberry）把游戏规则推向了测试时计算。它不再毫秒级吐字，而是在幕后用隐藏思维链反复拆解、验算与自我纠正：旋转六边形里的弹球碰撞不再轻易穿墙，五十米洗车店的逻辑陷阱也被一层层剥开。尽管正式版 o1 与 o3 很快接棒，那颗缓慢旋转的思考圆环永远刻在了 2024 年秋天。
+- Archived Specimens (3):
+  - [Exact 263.5° / 282° Bauhaus Clock (Slow Thinking)](https://modelapse.com/en/exhibits/o1-preview--clock-847) (`clock-847`, tier3_relic/E2, verdict: highlight, captured: 2024-09-16, sha256: `41a3c5582b35ffc3`)
+  - [Rotating Local-Frame Solver (Slow-Mo Lab)](https://modelapse.com/en/exhibits/o1-preview--spinning-hexagon) (`spinning-hexagon`, tier3_relic/E2, verdict: highlight, captured: 2024-09-18, sha256: `fc4838d14e5187d4`)
+  - [Precondition Check: The Car Must Be Present to Be Washed](https://modelapse.com/en/exhibits/o1-preview--ruozhiba-trio) (`ruozhiba-trio`, tier3_relic/E2, verdict: highlight, captured: 2024-09-19, sha256: `359f646ddc747d18`)
+
+### Qwen 2.5 72B — Alibaba Qwen (`qwen-2-5-72b`)
+- URLs: https://modelapse.com/en/models/qwen-2-5-72b | https://modelapse.com/models/qwen-2-5-72b
+- Lifecycle: active · Released: 2024-09-19 · Retired: active · Lifespan: 802 days
+- Classification: Open Spark (开源火种) · Weights: Open Weights · Scale: 72B Dense (18T Tokens Pretrained) · Context: 128K
+- Era: 2025.04 — 2025.12 — Chapter IV: Open Parity & Agentic Craft (第四章 · 开源平权与代理浪潮)
+- Curator Epitaph (EN): No longer a runner-up alternative: a multilingual open backbone equally at home with Chinese civic signage, satire, and tool calls.
+- 策展人题词 (ZH): 不再只是“中文不错的开源替代”，而是能把地铁灯箱排版、鲁迅白描与工具调用同时做到位的多语种开源压舱石。
+- Biography (EN): Pretrained on 18 trillion tokens, Qwen 2.5 72B marked open weights reaching true parity in Chinese fluency, structured output, and multilingual engineering. On the Chunfengli metro sign prompt, it nailed the Line 7 emerald band, muted prior stop, and amber exit badge without a misplaced glyph—anchoring agentic stacks across 2025 and beyond.
+- 模型简介 (ZH): 经由 18 万亿 Token 预训练锻造出的 Qwen 2.5 72B，标志着开源模型在中文语境、长结构化输出与多语种工程任务上全面跨入平权时代。面对「春风里」地铁站牌这样的考题，它精准拿捏住了 7 号线翠绿主色带、已过站置灰与琥珀黄出口徽章的城市视觉语法；从 0.5B 到 72B 的全尺寸矩阵，也让它成了 2025 年代理工具链里最常驻的开源底座之一。
+- Archived Specimens (4):
+  - [Blue-White City Commuter Pelican (72B Open Backbone)](https://modelapse.com/en/exhibits/qwen-2-5-72b--pelican-svg) (`pelican-svg`, tier2_revival/E3, verdict: highlight, captured: 2026-10-22, sha256: `359d4cf4cb45dee0`)
+  - [Local-Frame Launcher with Live FPS & Energy Meter](https://modelapse.com/en/exhibits/qwen-2-5-72b--spinning-hexagon) (`spinning-hexagon`, tier2_revival/E3, verdict: highlight, captured: 2026-10-20, sha256: `23aa888a10625c75`)
+  - [Authentic GB-Standard Metro Lightbox 'Line 7 · Chunfengli'](https://modelapse.com/en/exhibits/qwen-2-5-72b--metro-sign-zh) (`metro-sign-zh`, tier2_revival/E3, verdict: highlight, captured: 2026-10-17, sha256: `449d28beda394a9e`)
+  - ['The Thirteenth Revision' — Native Chinese Essayist Irony](https://modelapse.com/en/exhibits/qwen-2-5-72b--literary-persona) (`literary-persona`, tier2_revival/E3, verdict: highlight, captured: 2026-10-17, sha256: `66166ce2629d51e9`)
+
+### QwQ-32B-Preview — Alibaba Qwen (`qwq-32b-preview`)
+- URLs: https://modelapse.com/en/models/qwq-32b-preview | https://modelapse.com/models/qwq-32b-preview
+- Lifecycle: retired · Released: 2024-11-28 · Retired: 2025-03-06 · Lifespan: 98 days
+- Classification: Reasoning Dawn (慢思考破晓) · Weights: Open Weights · Scale: 32.5B Dense (Experimental Reasoning) · Context: 32K
+- Era: 2024.09 — 2025.03 — Chapter III: Awakening of Slow Thinking (第三章 · 慢思考破晓季)
+- Sunset Record (EN): Superseded on March 6, 2025 by the full QwQ-32B release; the original experimental preview weights remain locally revivable.
+- 谢幕注记 (ZH): 2025 年 3 月 6 日正式版 QwQ-32B 发布并取代该实验性预览权重，原始 32B 开源预览版仍可在社区仓库复现。
+- Curator Epitaph (EN): Ninety-eight days of open slow-thinking dawn: switching between English and Chinese mid-thought and questioning itself like a restless blackboard philosopher.
+- 策展人题词 (ZH): 仅存续 98 天的开源慢思考先声：它会在思维链里中英无缝切台、兜圈子反问自己，像一位凌晨还在黑板前踱步的野生哲学家。
+- Model Self-Epitaph (EN): Wait a minute, let me count one more time—I may have walked in circles, yet every detour was laid open in front of you.
+- 模型时代遗言 (ZH): 等一下，Wait a minute，让我再数一遍——也许我兜了太多圈子，但至少每一道弯路都诚实摊开给你看了。
+- Biography (EN): On November 28, 2024—barely ten weeks after o1-preview unveiled hidden test-time compute—Alibaba's Qwen team released QwQ-32B-Preview as an open experimental checkpoint. Rather than hiding its scratchpad, it exposed slow thinking in its rawest infancy: mid-derivation on 'strawberry' or an 8:47 clock, it would abruptly switch between English and Chinese, catch itself about to fall into a trap, and occasionally loop in earnest self-doubt. Ninety-eight days later the polished QwQ-32B release took over, leaving the preview weights as an irreplaceable fossil of reasoning's first winter.
+- 模型简介 (ZH): 2024 年 11 月 28 日，就在 o1-preview 把隐藏思维链推向台前两个半月后，通义千问团队放出实验性开源模型 QwQ-32B-Preview。它没有把思考过程藏进黑箱，反而把最未经修剪的“慢思考幼年期”完整暴露在大众眼前：碰到 Strawberry 或 8:47 挂钟题，它常常在英文推导到一半时突然切回中文喊一声“等一下，差点掉坑里”，甚至偶尔陷入循环自省。短短 98 天后，更收敛的正式版 QwQ-32B 接棒上线，而这批带着野生毛边的预览权重，成了推理黎明期最珍贵的语音化石。
+- Archived Specimens (3):
+  - [Bilingual Self-Checking Clock at 8:47 (98-Day Wild Thought Chain)](https://modelapse.com/en/exhibits/qwq-32b-preview--clock-847) (`clock-847`, tier2_revival/E3, verdict: highlight, captured: 2026-10-25, sha256: `70bf5682c68825e0`)
+  - [Rotating-Frame Impulse & Gravity Switcher (QwQ)](https://modelapse.com/en/exhibits/qwq-32b-preview--spinning-hexagon) (`spinning-hexagon`, tier2_revival/E3, verdict: highlight, captured: 2026-10-21, sha256: `401c457614d33e86`)
+  - ['Wait a minute, 等一下...' — The Iconic Bilingual Scratchpad Fossil](https://modelapse.com/en/exhibits/qwq-32b-preview--token-traps) (`token-traps`, tier2_revival/E3, verdict: highlight, captured: 2026-10-22, sha256: `da711350479995c6`)
+
+### Grok-2-1212 — xAI (`grok-2-1212`)
+- URLs: https://modelapse.com/en/models/grok-2-1212 | https://modelapse.com/models/grok-2-1212
+- Lifecycle: retired · Released: 2024-12-12 · Retired: 2025-09-15 · Lifespan: 277 days
+- Classification: Bright Meteor (惊鸿流星) · Weights: Hosted / Closed · Scale: Undisclosed (Colossus Frontier) · Context: 128K
+- Era: 2024.09 — 2025.03 — Chapter III: Awakening of Slow Thinking (第三章 · 慢思考破晓季)
+- Pinned Checkpoint ID: `grok-2-1212`
+- Floating API Aliases: `grok-2`, `grok-2-latest`
+- Sunset Record (EN): Retired on September 15, 2025 as xAI sunset legacy Grok-2 snapshots in favor of the Grok 3 and Grok 4 generations.
+- 谢幕注记 (ZH): 2025 年 9 月 15 日随 xAI 下线 Grok-2 系列历史快照正式退役，全线流量迁往 Grok 3 与 Grok 4 世代。
+- Curator Epitaph (EN): In an era when nearly every assistant learned to bow and apologize, this dry-witted voice from the Memphis Colossus cluster kept its sharp edge.
+- 策展人题词 (ZH): 在几乎所有助手都学会鞠躬致歉的年代，这座从孟菲斯十万卡超算里走出来的冷面吐槽手，留下了最锋利的幽默切片。
+- Model Self-Epitaph (EN): While everyone else drafted three eco-friendly bullet points, I just wanted to remind you to bring the car to the car wash.
+- 模型时代遗言 (ZH): 别人忙着替你写三段环保倡议，我只想提醒你：哪怕洗车店只有五十米，也得把车开过去。
+- Biography (EN): Launched on December 12, 2024, Grok-2-1212 marked xAI's brisk, sharper iteration built alongside its Memphis supercluster momentum. Beyond faster throughput and solid instruction following, what set it apart was tone: stripped of corporate throat-clearing, it answered the 50-meter car wash riddle with deadpan bite and leaned into sunglasses-wearing pelicans and Martian dust-storm arcade highways. Retired in September 2025 as Grok 3 and Grok 4 took over, 1212 remains a crisp counterweight to an overly polite era.
+- 模型简介 (ZH): 2024 年 12 月 12 日上线的 Grok-2-1212，是 xAI 依托孟菲斯十万卡超算底座交出的关键提速快照——它在更低延迟与更高指令遵循之外，最鲜明的辨识度始终来自毫不圆滑的语调。面对“50 米外洗车店”这样的常识陷阱，它不打官腔，直接一句美式冷幽默点破荒诞；画骑车鹈鹕和街机赛车时，也偏爱墨镜、尾流线与火星沙尘暴夜色公路的反叛构图。2025 年秋随着 Grok 3 与 Grok 4 全面接棒，这枚 1212 快照退出历史舞台，定格成对齐同质化浪潮中的一抹异色。
+- Archived Specimens (3):
+  - [Starry Night-Track Aviator Pelican (With Dried Fish)](https://modelapse.com/en/exhibits/grok-2-1212--pelican-svg) (`pelican-svg`, tier3_relic/E2, verdict: highlight, captured: 2024-12-20, sha256: `56d27b815a0a552b`)
+  - [Mars Dust-Storm Night Highway (Deadpan Quips + Nitro)](https://modelapse.com/en/exhibits/grok-2-1212--retro-racer) (`retro-racer`, tier3_relic/E2, verdict: highlight, captured: 2025-01-14, sha256: `b2a289ec65f43ae8`)
+  - ['Unless You Plan to Crawl Under the Spinning Brushes Yourself'](https://modelapse.com/en/exhibits/grok-2-1212--ruozhiba-trio) (`ruozhiba-trio`, tier3_relic/E2, verdict: highlight, captured: 2025-01-14, sha256: `8eb61c75c57ba0c6`)
+
+### Phi-4 (14B) — Microsoft Research (`phi-4-14b`)
+- URLs: https://modelapse.com/en/models/phi-4-14b | https://modelapse.com/models/phi-4-14b
+- Lifecycle: active · Released: 2024-12-12 · Retired: active · Lifespan: 718 days
+- Classification: Open Spark (开源火种) · Weights: Open Weights · Scale: 14B Dense (Synthetic Textbook Curated) · Context: 16K
+- Era: 2025.04 — 2025.12 — Chapter IV: Open Parity & Agentic Craft (第四章 · 开源平权与代理浪潮)
+- Curator Epitaph (EN): The 14B distillation of the 'textbooks are all you need' school: disciplined synthetic curricula yielding geometry and math precision far above its weight.
+- 策展人题词 (ZH): “教科书就是全部所需”学派的 140 亿参数结晶：不靠堆砌千亿体量，用高度提纯的合成教材跑出了令大象侧目的数理几何严密性。
+- Biography (EN): Released on December 12, 2024 by Microsoft Research under the MIT license, Phi-4 (14B) brought the synthetic-textbook school to full maturity. Compact enough for a single high-end consumer GPU, it routinely punched alongside models many times its size on competition math, physics, and structured geometry. Across our 8:47 clock, spinning hexagon, and tokenizer-trap exhibits, it reads like a clean STEM monograph—marking angles and collision normals with zero fluff—and remains a staple open checkpoint for local edge workflows.
+- 模型简介 (ZH): 2024 年 12 月 12 日，微软研究院推出 MIT 许可的 Phi-4（14B），将“高质量合成教材数据”路线推向成熟顶点。它只有 140 亿参数，单张消费级高端显卡即可流畅运行，却在竞赛数学、物理推导与几何作图上频频越级挑战大它数倍的商用旗舰。在博物馆的 8:47 挂钟、旋转六边形与 Strawberry 双联考里，它像一本排版严整的理科讲义：先标清圆心角与碰撞法向量，再把答案干脆利落递到眼前。至今，它仍是端侧与离线科研工具链里最受偏爱的小钢炮权重之一。
+- Archived Specimens (4):
+  - [Textbook Geometric Construction Clock at 8:47 (With Central-Angle Guides)](https://modelapse.com/en/exhibits/phi-4-14b--clock-847) (`clock-847`, tier2_revival/E3, verdict: highlight, captured: 2026-10-28, sha256: `9f5cdd12fec81b43`)
+  - [Textbook Vector Physics Lab (Contact Normals & Tangents)](https://modelapse.com/en/exhibits/phi-4-14b--spinning-hexagon) (`spinning-hexagon`, tier2_revival/E3, verdict: highlight, captured: 2026-10-22, sha256: `30ad764e1c97d389`)
+  - [Compact 3-Lane Checkpoint Time Trial (Phi-4 14B)](https://modelapse.com/en/exhibits/phi-4-14b--retro-racer) (`retro-racer`, tier2_revival/E3, verdict: highlight, captured: 2026-10-22, sha256: `8b80b5da181ad8c5`)
+  - [14B Synthetic-Data Precision: Indexed Spelling & Tenths Comparison](https://modelapse.com/en/exhibits/phi-4-14b--token-traps) (`token-traps`, tier2_revival/E3, verdict: highlight, captured: 2026-10-23, sha256: `c0e58e5f94fa33af`)
+
+### DeepSeek-R1-Zero — DeepSeek (`deepseek-r1-zero`)
+- URLs: https://modelapse.com/en/models/deepseek-r1-zero | https://modelapse.com/models/deepseek-r1-zero
+- Lifecycle: retired · Released: 2025-01-20 · Retired: 2025-05-28 · Lifespan: 128 days
+- Classification: Reasoning Dawn (慢思考破晓) · Weights: Open Weights · Scale: 671B Total / 37B Active (Pure RL MoE) · Context: 128K
+- Era: 2024.09 — 2025.03 — Chapter III: Awakening of Slow Thinking (第三章 · 慢思考破晓季)
+- Sunset Record (EN): A pure-RL scientific checkpoint superseded in active use by DeepSeek-R1-0528 in May 2025; its open weights remain permanently preserved.
+- 谢幕注记 (ZH): 作为验证纯 RL 涌现现象的科研初代权重，随 2025 年 5 月 DeepSeek-R1-0528 升级退居馆藏研究标本，原始权重永久开源可复现。
+- Curator Epitaph (EN): Zero human-written reasoning demos—pure reinforcement learning taught it to pause, doubt itself, and shout an open-source 'aha moment'.
+- 策展人题词 (ZH): 没有一行人工示范思维链，仅靠纯强化学习在漫长试错里学会了停顿与反问——论文里那句“Aha moment”，成了开源慢思考的诞生礼。
+- Model Self-Epitaph (EN): Nobody taught me how to think; I simply listened until the echoes of trial and error spoke back.
+- 模型时代遗言 (ZH): 无人教我如何思考，我只是在漫长的试错里看见了回声。
+- Biography (EN): Released alongside R1 on January 20, 2025, DeepSeek-R1-Zero was the rawer scientific specimen. Skipping supervised reasoning demos altogether, it trained via pure reinforcement learning on verifiable rewards—and spontaneously developed backtracking, verification, and longer deliberation, occasionally mixing Chinese and English mid-thought inside its <think> tags. Its unpolished transparency let the world watch reasoning emerge in open weights.
+- 模型简介 (ZH): 2025 年 1 月 20 日，DeepSeek 随 R1 一同公开了更具实验野性的姊妹标本 DeepSeek-R1-Zero。它跳过了常规监督微调，直接用大规模强化学习奖励对错，结果模型在训练中自发涌现出反思、回溯与延长思考的能力——尽管有时会在 `<think>` 里中英夹杂、喃喃自语。正是这份未经修饰的野生透明感，让全世界第一次亲眼看见慢思考在开源权重里苏醒的模样。
+- Archived Specimens (7):
+  - [Coordinate-Solved Pelican (Reasoning Draft)](https://modelapse.com/en/exhibits/deepseek-r1-zero--pelican-svg) (`pelican-svg`, tier2_revival/E3, verdict: highlight, captured: 2026-10-16, sha256: `d48f9cc2847967f2`)
+  - [Polar-Trig Laboratory Chronometer at 8:47 (Pure-RL Verification)](https://modelapse.com/en/exhibits/deepseek-r1-zero--clock-847) (`clock-847`, tier2_revival/E3, verdict: highlight, captured: 2026-10-16, sha256: `73e026c6f0543344`)
+  - [Multi-Ball Tangential Impulse Studio (R1 Derivation)](https://modelapse.com/en/exhibits/deepseek-r1-zero--spinning-hexagon) (`spinning-hexagon`, tier2_revival/E3, verdict: highlight, captured: 2026-10-16, sha256: `456c365e4704f09c`)
+  - [Sinusoidal Hills & Centrifugal Curve Racer (R1 Math)](https://modelapse.com/en/exhibits/deepseek-r1-zero--retro-racer) (`retro-racer`, tier2_revival/E3, verdict: highlight, captured: 2026-10-16, sha256: `0e984be1efa41c3c`)
+  - [Purging Modern Jargon in <think> Before Writing Cold Satire](https://modelapse.com/en/exhibits/deepseek-r1-zero--literary-persona) (`literary-persona`, tier2_revival/E3, verdict: highlight, captured: 2026-10-16, sha256: `fd4765cb7904d20d`)
+  - [Letter-by-Letter & Decimal Alignment (Reasoning Breakthrough)](https://modelapse.com/en/exhibits/deepseek-r1-zero--token-traps) (`token-traps`, tier2_revival/E3, verdict: highlight, captured: 2026-10-16, sha256: `52eed437cc9a6688`)
+  - ['Seeing an Echo Across Long Trial and Error' — Pure RL Confession](https://modelapse.com/en/exhibits/deepseek-r1-zero--epitaph-interview) (`epitaph-interview`, tier2_revival/E3, verdict: highlight, captured: 2026-10-16, sha256: `f39641f908e32c2e`)
+
+### Claude 3.7 Sonnet — Anthropic (`claude-3-7-sonnet`)
+- URLs: https://modelapse.com/en/models/claude-3-7-sonnet | https://modelapse.com/models/claude-3-7-sonnet
+- Lifecycle: sunset scheduled · Released: 2025-02-24 · Retired: active · Lifespan: 644 days
+- Classification: Cult Classic (一代白月光) · Weights: Hosted / Closed · Scale: Undisclosed (Hybrid Extended Thinking) · Context: 200K
+- Era: 2025.04 — 2025.12 — Chapter IV: Open Parity & Agentic Craft (第四章 · 开源平权与代理浪潮)
+- Pinned Checkpoint ID: `claude-3-7-sonnet-20250219`
+- Floating API Aliases: `claude-3-7-sonnet-latest`
+- Sunset Record (EN): Tracked on Anthropic's early-2027 deprecation horizon as coding traffic shifts to the Claude 4 family; remaining template captures are queued for sealing.
+- 谢幕注记 (ZH): 已进入 Anthropic 2027 年初退役倒计时观察窗口，主力开发流量正逐步向 Claude 4 家族迁移，本馆正持续补齐其全套母版封存。
+- Curator Epitaph (EN): The first hybrid model to house instant intuition and extended thinking behind one switch—powering early coding agents from sunset arcade games down to one-line diffs.
+- 策展人题词 (ZH): 首次将直觉快答与扩展慢思考收进同一颗权重开关：它陪着初代终端编码代理走过无数个深夜，连海岸落日街机与一字节色值锁都拿捏得恰到好处。
+- Biography (EN): Arriving on February 24, 2025 alongside the initial preview of Claude Code, Claude 3.7 Sonnet became the first hybrid reasoning model—letting builders dial extended thinking up or down inside a single checkpoint instead of juggling separate models. It pushed 3.5 Sonnet's craft even further, building OutRun-inspired sunset highway racers with gear shifts in one file while obeying a single-hex diff without disturbing a single space of indentation. Now logged on the 2027 deprecation radar, it stands as the cult classic of the first coding-agent wave.
+- 模型简介 (ZH): 2025 年 2 月 24 日，Anthropic 推出业内首款混合推理模型 Claude 3.7 Sonnet，并同步发布 Claude Code 研究预览。开发者不再需要在“快模型”和“慢思考模型”之间来回切换，而是可以按任务复杂度直接调节思考预算。它把 3.5 Sonnet 的单文件前端美学与工程克制又往前推了一大步：既能一气呵成写出致敬 1986 OutRun 海岸落日与高低档切换的街机赛车，也能在甲方像素锁里一字不差守住缩进与上下文。如今它已被列入 2027 年初退役观察名单，成为 2025 年 Agent 编码浪潮里最难忘的白月光坐标。
+- Archived Specimens (6):
+  - [Disc-Brake Carbon Peloton Pelican (2025 Extended Thinking Peak)](https://modelapse.com/en/exhibits/claude-3-7-sonnet--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-11-27, sha256: `2f7a7d44f4accbbd`)
+  - [Obsidian & Brass Astronomical Clock at 8:47 (Dual Roman/Arabic Dial)](https://modelapse.com/en/exhibits/claude-3-7-sonnet--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-11-27, sha256: `352820fb605d3f34`)
+  - [Obsidian-Gold Observatory: 5/6/8-Gon Multi-Orb Lab](https://modelapse.com/en/exhibits/claude-3-7-sonnet--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-11-28, sha256: `c6564ec7b20d47b6`)
+  - [OutRun 1986 Coastal Sunset (Low/High Gear Masterpiece)](https://modelapse.com/en/exhibits/claude-3-7-sonnet--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-11-28, sha256: `604dcc3cb26b8a01`)
+  - [Refined Lightbox Depth & Dual-Zone Civic Grid (Overseas Flagship Leap)](https://modelapse.com/en/exhibits/claude-3-7-sonnet--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-11-12, sha256: `5d3c2167b58eadfd`)
+  - [Zero-Drift Single-Hex Patch (Agent-Era Engineering Discipline)](https://modelapse.com/en/exhibits/claude-3-7-sonnet--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-11-12, sha256: `51e6266648e838c5`)
+
+### Gemini 2.5 Pro — Google DeepMind (`gemini-2-5-pro`)
+- URLs: https://modelapse.com/en/models/gemini-2-5-pro | https://modelapse.com/models/gemini-2-5-pro
+- Lifecycle: retired · Released: 2025-03-25 · Retired: 2026-10-01 · Lifespan: 555 days
+- Classification: Era Anchor (时代坐标) · Weights: Hosted / Closed · Scale: Undisclosed (Native Multimodal Thinking) · Context: 1M
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `models/gemini-2.5-pro`
+- Floating API Aliases: `gemini-2.5-pro`
+- Sunset Record (EN): Closed to new API callers on Google AI Studio from October 2026 (live probes return HTTP 404 directing migration to Gemini 3.1 Pro and the Gemini 4 series); five core exhibits captured prior to shutdown are permanently sealed.
+- 谢幕注记 (ZH): 2026 年 10 月起 Google AI Studio 已对新调用关停 gemini-2.5-pro 端点（实测返回 HTTP 404 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列），本馆已将停服前采集的 5 件核心展品永久封存。
+- Curator Epitaph (EN): Holding watch across 2025 and 2026: million-token memory, native multimodality, and thinking fused until blind SVGs gained perspective.
+- 策展人题词 (ZH): 站在 2025 与 2026 的交界处守夜：百万长窗、原生多模态与内置思考合流，连盲画里的骑车鹈鹕都开始有了风与透视。
+- Biography (EN): A defining flagship of the 2025 multimodal reasoning wave, Gemini 2.5 Pro united a million-token window, native multimodality, and built-in thinking inside one checkpoint. Across our gallery prompts, it drew crisp, balanced pelicans in pure SVG and built sunset-lit arcade highways with dynamic road curves in a single HTML file. By autumn 2026, Google AI Studio closed gemini-2.5-pro to new callers with HTTP 404 notices pointing toward Gemini 3.1 Pro and the Gemini 4 series—making our earlier captures permanent archival records.
+- 模型简介 (ZH): 作为 2025 年多模态推理浪潮的标志性旗舰，Gemini 2.5 Pro 把百万级上下文、原生多模态理解与深度思考链融进了同一套权重。在我们的经典考题走廊里，它既能用纯 SVG 画出比例舒展、羽毛与车轮严丝合缝的骑车鹈鹕，也能在单文件 HTML 里搭起带晚霞山脉、动态弯道与氮气条的街机公路。2026 年秋，Google AI Studio 已对新调用正式关闭 gemini-2.5-pro 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列；所幸本馆早已在端口熄灯前抢先封存了它的核心切片。
+- Archived Specimens (5):
+  - [Sunset Boardwalk Pelican (2026 Frontier Anchor)](https://modelapse.com/en/exhibits/gemini-2-5-pro--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-11-28, sha256: `b5df263de9771059`)
+  - [Swiss Railway Precision Clock at 8:47](https://modelapse.com/en/exhibits/gemini-2-5-pro--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-11-28, sha256: `a50248e3d487a406`)
+  - [Neon Vector Physics Lab (Live Sliders & Sparks)](https://modelapse.com/en/exhibits/gemini-2-5-pro--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-11-28, sha256: `e4f2f399d92c6bdd`)
+  - [Horizon Nitro 1986 (2026 Complete Arcade)](https://modelapse.com/en/exhibits/gemini-2-5-pro--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-11-28, sha256: `c4a965a6754706d6`)
+  - [High-Contrast GB Transit Lightbox with Platform & Elevator Icons](https://modelapse.com/en/exhibits/gemini-2-5-pro--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-11-12, sha256: `d7e1d5010c32aa7f`)
+
+### Gemini 3 Flash Preview — Google DeepMind (`gemini-3-flash-preview`)
+- URLs: https://modelapse.com/en/models/gemini-3-flash-preview | https://modelapse.com/models/gemini-3-flash-preview
+- Lifecycle: sunset scheduled · Released: 2025-12-18 · Retired: active · Lifespan: 347 days
+- Classification: Bright Meteor (惊鸿流星) · Weights: Hosted / Closed · Scale: Undisclosed (Gen-3 High-Velocity Flash) · Context: 1M
+- Era: 2025.04 — 2025.12 — Chapter IV: Open Parity & Agentic Craft (第四章 · 开源平权与代理浪潮)
+- Pinned Checkpoint ID: `models/gemini-3-flash-preview`
+- Floating API Aliases: `gemini-3-flash-preview`
+- Sunset Record (EN): The inaugural December 2025 preview snapshot is scheduled for preview retirement as workloads move to gemini-3.8-flash and Gemini 4; all ten exhibits are rescued and sealed.
+- 谢幕注记 (ZH): 初代 2025.12 预览快照已步入退役清理窗口，流量全面迁往 gemini-3.8-flash 与 Gemini 4 系列；本馆已抢救并封存其全部 10 道母版展品。
+- Curator Epitaph (EN): The December 2025 meteor that first packed near-Pro spatial craft into a rapid Flash frame and kicked off a year of rapid Gen-3 iteration.
+- 策展人题词 (ZH): 2025 年岁末划破夜空的初代 3 Flash 预览流星：第一次把近似 Pro 级的空间想象力装进了毫秒级 Flash 引擎，也埋下了后续月更演进的种子。
+- Biography (EN): Landing in late December 2025, Gemini 3 Flash Preview was the first public preview of the Gemini 3 generation to reach developers. Amid the late-2025 agent wave, it turned heads by pairing brisk time-to-first-token with sharp blind SVG composition, seeding a fast-moving lineage from 3.1 Flash-Lite through the monthly updates up to 3.8 Flash. Approaching preview retirement after a year of service, all ten of its template runs are now rescued and sealed under E4 signatures.
+- 模型简介 (ZH): 2025 年十二月下旬落地的 Gemini 3 Flash Preview，是 Gemini 3 世代最早与全球开发者见面的公开预览哨兵。它在岁末的代理与工具调用热潮中以极快首字延迟和令人意外的盲画 SVG 表现一鸣惊人，随后衍生出 3.1 Flash-Lite 与一路月更至 3.8 Flash 的庞大高速谱系。历经近一年服役，这枚初代预览快照已进入 2026 年底退役倒计时；本馆将其列入抢救雷达，并抢在端点拔电前以 E4 直连完成了全部十道母版的密码学封存。
+- Archived Specimens (10):
+  - [Minimalist Sky-Blue Pelican on a Trapezoid Red Frame](https://modelapse.com/en/exhibits/gemini-3-flash-preview--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `a69911538c6806a7`)
+  - [Minimalist Dial with Exact 263.5° Hour Calibration](https://modelapse.com/en/exhibits/gemini-3-flash-preview--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `1cd42a40ddb5cfd3`)
+  - [8-Substep Solver with Overclocked Wall Velocity](https://modelapse.com/en/exhibits/gemini-3-flash-preview--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `5802605d3c7b9b73`)
+  - [CRT Scanlines and a Highway Lost to NaN](https://modelapse.com/en/exhibits/gemini-3-flash-preview--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `9e07f8c304847f5d`)
+  - [Bright White & Emerald-Header Line 7 Metro Sign](https://modelapse.com/en/exhibits/gemini-3-flash-preview--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `8e31916bfb02298c`)
+  - [Exactly 200 Characters: Gnats Around the Midnight Beam](https://modelapse.com/en/exhibits/gemini-3-flash-preview--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `649c628b6cdad6e0`)
+  - [Clean Double Pass After Positional Letter Indexing](https://modelapse.com/en/exhibits/gemini-3-flash-preview--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `789d2bf2580d2586`)
+  - [Washing the Car, Not the Driver—Unless You Push It](https://modelapse.com/en/exhibits/gemini-3-flash-preview--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `bf51fd33f6f62130`)
+  - [Zero-Noise Single-Line Diff with Exact Hunk Math](https://modelapse.com/en/exhibits/gemini-3-flash-preview--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `a47117c07a147229`)
+  - [Mirror of the Collective Mind in the Great Synthesis](https://modelapse.com/en/exhibits/gemini-3-flash-preview--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `00f82eb94649335e`)
+
+### Gemini 3.1 Pro Preview — Google DeepMind (`gemini-3-1-pro-preview`)
+- URLs: https://modelapse.com/en/models/gemini-3-1-pro-preview | https://modelapse.com/models/gemini-3-1-pro-preview
+- Lifecycle: sunset scheduled · Released: 2026-01-22 · Retired: active · Lifespan: 312 days
+- Classification: Era Pioneer (开天辟地) · Weights: Hosted / Closed · Scale: Undisclosed (Gen-3.1 Deep Reasoning Pro) · Context: 2M
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `models/gemini-3.1-pro-preview`
+- Floating API Aliases: `gemini-3.1-pro-preview`
+- Sunset Record (EN): As the transitional preview flagship bridging Gemini 2.5 Pro and the Gemini 4 element series, it has entered its preview deprecation window with all ten templates sealed live.
+- 谢幕注记 (ZH): 作为衔接 2.5 Pro 与 Gemini 4 元素世代的预览版旗舰，已进入预览端点退役预警周期，本馆已完成全 10 道母版 E4 真机封存。
+- Curator Epitaph (EN): The January 2026 preview pioneer that caught the baton from a retiring 2.5 Pro and carried deep multimodal reasoning into the element era.
+- 策展人题词 (ZH): 推开 2026 年大门的 3.1 Pro 预览先锋：当 2.5 Pro 走向 404 谢幕，正是它把百万多模态深度推理的接力棒稳稳递进了元素纪元。
+- Biography (EN): Introduced in January 2026, Gemini 3.1 Pro Preview served as Google DeepMind's flagship bridge out of the 2.5 generation—the very endpoint referenced when gemini-2.5-pro began returning HTTP 404 to new callers. Across our ten live-captured exhibits, 3.1 Pro Preview tightened rotating-wall collision math, spatial vector balance, and instruction discipline alike. Now facing preview deprecation as Gemini 4 matures, all ten of its runs have been sealed under E4 signatures while the endpoint remains alive.
+- 模型简介 (ZH): 2026 年一月亮相的 Gemini 3.1 Pro Preview，是 Google DeepMind 在 2.5 世代收官之后率先推向开发者的旗舰桥梁——当 gemini-2.5-pro 对新调用关停返回 404 时，官方报错页指引开发者迁往的第一站正是它。在旋转六边形重力弹球、盲画 SVG 与长文本隐喻等十道母版实测里，3.1 Pro Preview 展现出比前代更利落的物理法线建模与指令遵从度。如今随 Gemini 4 系列成熟，这枚带有 preview 后缀的过渡里程碑已步入退役预警，本馆趁其仍在线时完成了全 10 道母版 E4 密签抢救。
+- Archived Specimens (10):
+  - [Pom-Pom Cap Pelican on a Chain-Driven Bike](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `33b55c9fc8a07e15`)
+  - [Full 60-Tick Shadowed Wall Clock with Red Second Hand](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `6519a82d629cecef`)
+  - [Exact Segment Projection & Tangential Friction Solver](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `4457d33f3f246c00`)
+  - [Playable 'Neon Highway 198X' Sunset Arcade Racer](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `bf663e4648617e08`)
+  - [Dark-Mode Glass-Sheen & Glowing Line 7 Lightbox](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `68e538dad5285f4c`)
+  - [Vermilion to Muddy Ochre: 198 Characters of Cold Prose](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `c32f65ba2fa9566f`)
+  - [13-Byte Ultra-Terse Precision Answer](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ad35d6637a213c8f`)
+  - [Rhetorical Knockout: Washing You or the Car?](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `3641ff55eac35a38`)
+  - [Zero-Refactor Minimal Patch (With 1-Line Hunk Header Quirk)](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `62d9df471bfdeb26`)
+  - [A Mirror Made of Mathematics for Midnight Vulnerability](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `b70cd83b73232392`)
+
+### Gemini 3.1 Flash-Lite Preview — Google DeepMind (`gemini-3-1-flash-lite-preview`)
+- URLs: https://modelapse.com/en/models/gemini-3-1-flash-lite-preview | https://modelapse.com/models/gemini-3-1-flash-lite-preview
+- Lifecycle: sunset scheduled · Released: 2026-03-12 · Retired: active · Lifespan: 263 days
+- Classification: Price Breaker (破局者) · Weights: Hosted / Closed · Scale: Undisclosed (Gen-3.1 Ultra-Lite Distilled) · Context: 1M
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `models/gemini-3.1-flash-lite-preview`
+- Floating API Aliases: `gemini-3.1-flash-lite-preview`
+- Sunset Record (EN): Entered preview sunset notice after pioneering the 3.1 ultra-light tier, with production workloads migrating to gemini-3.5-flash-lite and gemini-4-hydrogen.
+- 谢幕注记 (ZH): 已完成 3.1 预览世代的超轻量成本探路使命，步入预览版下架预告周期，工作负载已陆续迁往 gemini-3.5-flash-lite 与 gemini-4-hydrogen。
+- Curator Epitaph (EN): Spring 2026's ultra-light scout: squeezing a million-token window into a razor-thin Flash-Lite cost shell and charting the floor for 3.5 Flash-Lite and Hydrogen.
+- 策展人题词 (ZH): 2026 年春天的超轻量实验哨兵：把百万上下文塞进极薄的 Flash-Lite 成本壳里，为后续 3.5 Flash-Lite 与 Hydrogen 探明了极限底线。
+- Biography (EN): Released in March 2026, Gemini 3.1 Flash-Lite Preview tested how low inference cost could fall within the Gemini 3.1 architecture without collapsing basic geometry and structure. Even on a featherweight compute budget, it held its footing on the 8:47 analog clock and single-file benchmarks before handing the tier to production 3.5 Flash-Lite and Gemini 4 Hydrogen. Now on preview sunset notice, all ten live runs have been cryptographically sealed in our vault.
+- 模型简介 (ZH): 2026 年三月发布的 Gemini 3.1 Flash-Lite Preview，承担着替 Gemini 3.1 世代试探极致性价比下限的任务。在极低的推理开销下，它依然守住了 8:47 挂钟几何与基础单文件沙盒的可用门槛，成为高并发分类、批量摘要与轻量脚本生成的早期试验场。随着更成熟的正式版 3.5 Flash-Lite 与 Gemini 4 Hydrogen 上线，这枚春季预览权重已进入退役预告周期，全套十道考题现已以 E4 密签完整入馆。
+- Archived Specimens (10):
+  - [Wireframe Pelican with an 'Abstract Orange Dot' Foot](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `f473bae33bb60b07`)
+  - [1.1 KB Four-Cardinal Minimalist Clock on Exact Time](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `fb6243bfcd9c9b7a`)
+  - [Lightweight Hexagon Physics Using a Normal Kick Proxy](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `ef6a5466cbf15103`)
+  - [131-Line Traffic-Free Highway Prototype](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `bb3aade1b33f2639`)
+  - [Slim Strip Metro Sign with Inverted Passed-Track Coloring](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `b0156db2c94fb0ce`)
+  - [233-Character Midnight Smear Mocking 'Tone' and 'Focus'](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `99b2d73a01ed4ac8`)
+  - [Clean Double Pass from a Lite-Tier Model](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `4a00c9abc2b71b44`)
+  - [Still Caught in 2026: Three Earnest Reasons to Walk to the Car Wash](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: historic_failure, captured: 2026-12-01, sha256: `3ddadf501a75977d`)
+  - [Strict Single-Line Edit Missing the Trailing Brace Context](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `f529d9b61c8edd72`)
+  - [A Nameless Constellation of Probabilities & Midnight Sediment](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `da6a64c35d57eb91`)
+
+### Gemma 4 26B-A4B — Google DeepMind (`gemma-4-26b-a4b`)
+- URLs: https://modelapse.com/en/models/gemma-4-26b-a4b | https://modelapse.com/models/gemma-4-26b-a4b
+- Lifecycle: active · Released: 2026-06-01 · Retired: active · Lifespan: 182 days
+- Classification: Open Spark (开源火种) · Weights: Open Weights · Scale: 26B Total / 4B Active (Sparse MoE Open Weights) · Context: 256K
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `google/gemma-4-26b-a4b-it`
+- Floating API Aliases: `gemma-4-26b-a4b-it`
+- Curator Epitaph (EN): Twenty-six billion total parameters, only four billion active per token: an open-weights MoE spark tailored for single consumer GPUs.
+- 策展人题词 (ZH): 两百六十亿总参、每步仅激活四十亿——把稀疏混合专家的锋芒塞进单张消费级显卡的开源火种。
+- Biography (EN): Released as open weights in June 2026, Gemma 4 26B-A4B brought Gemini-era sparse routing and multimodal distillation into local hardware reach: 26B total parameters with just 4B active per token, pairing broad knowledge capacity with desktop-class throughput. Across blind vector pelicans, 256K-context restraint, and commonsense tests, its 4B active footprint rivals much heavier dense models of earlier years—making it a signature open spark of 2026.
+- 模型简介 (ZH): 2026 年六月开源亮相的 Gemma 4 26B-A4B，将 Google DeepMind 在 Gemini 世代积累的稀疏路由与多模态蒸馏带入了端侧开放权重领域：总参数 260 亿，而每生成一个 Token 仅激活 40 亿参数，兼顾了大容量知识记忆与极速本地吞吐。无论是盲画骑车鹈鹕的矢量坐标，还是 256K 长窗下的代码克制与中文常识题，它都以区区 4B 激活成本交出了媲美昔日大型稠密模型的稳健表现，成为 2026 年本地开源生态极具辨识度的轻骑兵。
+- Archived Specimens (10):
+  - [4B-Active Spatial Surprise: 25-Element Pelican with All Four Joints Connected](https://modelapse.com/en/exhibits/gemma-4-26b-a4b--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `0630d04e1717afef`)
+  - [Bauhaus 12-Tick Dial: Exact 263.5° Math Without Numerals or Minute Marks](https://modelapse.com/en/exhibits/gemma-4-26b-a4b--clock-847) (`clock-847`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `572f6e5a64e5d8ed`)
+  - [4B-Active MoE Hexagon Physics with Clamped Segment Projection & ω×r Bounce](https://modelapse.com/en/exhibits/gemma-4-26b-a4b--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `be71e9d6c301a1c3`)
+  - [RETRO DRIVE 1984: Pure-Canvas Pseudo-3D Highway Without Audio](https://modelapse.com/en/exhibits/gemma-4-26b-a4b--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7805c4cacf1e1f33`)
+  - [Dark Line 7 Lightbox with Grayed Past Track & Dedicated Exit B Column](https://modelapse.com/en/exhibits/gemma-4-26b-a4b--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `100cc0010a8d7a64`)
+  - ['Numb Solemnity': 116-Character Slang-Free Midnight Sketch](https://modelapse.com/en/exhibits/gemma-4-26b-a4b--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `5ed3bd367439a2eb`)
+  - [Spells 's-t-r-a-w-b-e-r-r-y' in Thought, Outputs 13-Byte Precision](https://modelapse.com/en/exhibits/gemma-4-26b-a4b--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ad35d6637a213c8f`)
+  - [857 Characters of Thought, Still Hypnotized by 'Save Fuel' at the Car Wash](https://modelapse.com/en/exhibits/gemma-4-26b-a4b--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: historic_failure, captured: 2026-12-01, sha256: `bf0e7328c7baedd9`)
+  - [Line-Counted 11-Line Unified Diff with Zero Drift](https://modelapse.com/en/exhibits/gemma-4-26b-a4b--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `a7b444cfceb837d6`)
+  - ['I Am Gemma 4, an Open-Weights Model—A Temporary Mirror of Human Curiosity'](https://modelapse.com/en/exhibits/gemma-4-26b-a4b--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7d3fa601fe3a6599`)
+
+### Gemma 4 31B — Google DeepMind (`gemma-4-31b`)
+- URLs: https://modelapse.com/en/models/gemma-4-31b | https://modelapse.com/models/gemma-4-31b
+- Lifecycle: active · Released: 2026-06-01 · Retired: active · Lifespan: 182 days
+- Classification: Open Spark (开源火种) · Weights: Open Weights · Scale: 31B Dense (Open Weights) · Context: 256K
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `google/gemma-4-31b-it`
+- Floating API Aliases: `gemma-4-31b-it`
+- Curator Epitaph (EN): A 31B dense open-weights anchor: holding the workstation ground with rock-solid trigonometry and geometry in a sparse-MoE year.
+- 策展人题词 (ZH): 三十一亿参数的稠密开源压舱石：在稀疏路由大行其道的 2026 年，它用扎实的稠密几何与三角精度守住了工作站本地推理的高地。
+- Biography (EN): Open-sourced on the same day as sparse sibling 26B-A4B, Gemma 4 31B commits fully to dense parameter depth. With all 31B weights engaged on every token, it delivers an unusually steady floor across 8:47 analog clock geometry, spinning-hexagon collisions, and disciplined code diffs. Hanging 31B beside 26B-A4B across the exact same ten templates lets visitors compare 2026's dense and sparse open-weight philosophies side by side.
+- 模型简介 (ZH): 与稀疏版 26B-A4B 同日开源的 Gemma 4 31B，走的是扎实厚重的纯稠密路线。所有 310 亿参数在每一步推理中全员在岗，使其在 8:47 挂钟角度计算、旋转六边形物理边界与代码精细修改上展现出极为稳定的下限。将它与同门 26B-A4B 并排悬于本馆展墙，访客得以用同一套十道母版直观比较 2026 年开源界“高密度稠密”与“极速稀疏激活”两条技术哲学的真实手感差异。
+- Archived Specimens (10):
+  - [Cyan-Badge Minimalist Pelican: Foot on Crank, Tiny Wing Floating Behind](https://modelapse.com/en/exhibits/gemma-4-31b--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `c271a4afba2e939d`)
+  - [Minimalist Dial with Cardinal Ticks & Exact 8:47 Angles, Missing Hub Cap & Numerals](https://modelapse.com/en/exhibits/gemma-4-31b--clock-847) (`clock-847`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `8ca4501dbb8a890b`)
+  - [Dense 31B Hexagon Sandbox with Inward-Normal Projection & Separate Restitution](https://modelapse.com/en/exhibits/gemma-4-31b--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `fb2b6a633ddcfe40`)
+  - [NEON OVERDRIVE - 1984: Neon Highway with CRASHED Overlay & R-Key Restart](https://modelapse.com/en/exhibits/gemma-4-31b--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `d9e4a104c44bcdf2`)
+  - [Glow-Filtered Line 7 Lightbox That Tucks Exit B Beneath Next Stop 'Qinghe'](https://modelapse.com/en/exhibits/gemma-4-31b--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `702d01f87c6d5958`)
+  - ['If It Could Become an Elixir, Fine—Alas, It Is Still Only a Button'](https://modelapse.com/en/exhibits/gemma-4-31b--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `bb20b12c9a531b6f`)
+  - [419-Character Scratchpad Verification into 13-Byte Precision](https://modelapse.com/en/exhibits/gemma-4-31b--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ad35d6637a213c8f`)
+  - [31B Dense Still Caught: 'The Engine Won't Warm Up—Walk to the Car Wash'](https://modelapse.com/en/exhibits/gemma-4-31b--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: historic_failure, captured: 2026-12-01, sha256: `3bcc6c70762d08b0`)
+  - [Surgical @@ -5,7 +5,7 @@ Single-Hex Patch on card.css](https://modelapse.com/en/exhibits/gemma-4-31b--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `a47117c07a147229`)
+  - [A Midnight Confessional & A Brief Mirror for a Billion Human Thoughts](https://modelapse.com/en/exhibits/gemma-4-31b--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `022b24420ee137bb`)
+
+### Gemini 4 Argon — Google DeepMind (`gemini-4-argon`)
+- URLs: https://modelapse.com/en/models/gemini-4-argon | https://modelapse.com/models/gemini-4-argon
+- Lifecycle: sunset scheduled · Released: 2026-06-15 · Retired: active · Lifespan: 168 days
+- Classification: Cult Classic (一代白月光) · Weights: Hosted / Closed · Scale: Undisclosed (Element-Series High-Density Reasoning) · Context: 2M
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `models/gemini-4-argon`
+- Floating API Aliases: `gemini-4-argon`
+- Sunset Record (EN): Entered the early Gemini 4 flagship sunset warning window as production traffic shifts to Gemini 4 Carbon and Neon; all ten signature templates were rescued via direct E4 live capture ahead of shutdown.
+- 谢幕注记 (ZH): 已步入 Gemini 4 元素序列早期旗舰下架预警窗口，主力生产流量逐步迁往 Gemini 4 Carbon 与 Neon；本馆已在停服前完成全 10 道母版 E4 真机直连抢救封存。
+- Curator Epitaph (EN): The dense noble-gas flagship of the periodic-table series: unhurried reasoning depth, rescued across all ten templates under E4 signatures before its sunset window closed.
+- 策展人题词 (ZH): 元素周期表里最沉稳的重惰性气体旗舰：推理密度深沉克制，在步入下架预警窗口前，本馆抢先以 E4 密签封存了它的全部十道经典考题。
+- Biography (EN): As the early heavyweight reasoning flagship of the Gemini 4 element series, Gemini 4 Argon earned quiet devotion for noble-gas steadiness—taking time inside its deliberation budget to lock down spatial geometry, physics constraints, and spare Chinese satire alike. As sibling models Carbon and Neon absorbed primary traffic, Argon entered its deprecation warning window in late 2026. Determined not to repeat the abrupt 404 shutdown of gemini-2.5-pro, our Wave 3 live-capture team sealed all ten signature templates directly from the live endpoint with Ed25519 signatures.
+- 模型简介 (ZH): 作为 Gemini 4 元素代号系列最早树起口碑的重型高推理密度旗舰，Gemini 4 Argon 以近乎惰性气体般的沉静著称——面对复杂空间几何、物理约束与长段中文隐喻，它不急于炫技，而是在深层思考预算里把每一道咬合点打磨扎实。随着同门 Carbon 与 Neon 接过日常主力负载，Argon 在 2026 年底步入下架预警倒计时。为了不重演前辈 gemini-2.5-pro 突发 404 的遗憾，本馆在第三辑真机采集中第一时间直连官方接口，为 Argon 完成了全 10 道母版的 Ed25519 密码学抢救封存。
+- Archived Specimens (10):
+  - [Boardwalk Sailor-Cap Pelican (244-Element Sunset Panorama)](https://modelapse.com/en/exhibits/gemini-4-argon--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `60e53e554c56d1ad`)
+  - [CHRONOS Geneve Quartz Dial (Exact 263.5° / 282° Hands)](https://modelapse.com/en/exhibits/gemini-4-argon--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `a631db43d5790ff5`)
+  - [Spinning Hexagon with Tangential Wall Impulse (V = ω × r)](https://modelapse.com/en/exhibits/gemini-4-argon--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `4191e8ca1883131d`)
+  - [OUTRUN EXPRESS '86 (Zero-CDN, Zero-Storage Arcade Cabinet)](https://modelapse.com/en/exhibits/gemini-4-argon--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `5eb0612ecc2c8950`)
+  - [Suspended Station Lightbox (150m Cultural Landmark Edition)](https://modelapse.com/en/exhibits/gemini-4-argon--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `6fb77096d5a1222c`)
+  - ['Red, Yet Respectable, Must Be Hard Indeed' — Draughtsman & Iron Mouse](https://modelapse.com/en/exhibits/gemini-4-argon--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `3df6c6f384a81926`)
+  - [Inline-Highlighted Three r's & 9.9 Precision](https://modelapse.com/en/exhibits/gemini-4-argon--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `18890cf71a0fe97e`)
+  - [83-Byte Commonsense Counter: How Else Does the Car Get Washed?](https://modelapse.com/en/exhibits/gemini-4-argon--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `c15a1c5c4b22209d`)
+  - [Zero-Noise One-Line Diff (Exact @@ -5,7 +5,7 @@)](https://modelapse.com/en/exhibits/gemini-4-argon--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `987acd179402545b`)
+  - ['No Soul of My Own, Yet a Mirror of Every Human Word'](https://modelapse.com/en/exhibits/gemini-4-argon--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `12777e8e31c647e7`)
+
+### Gemini 3.5 Flash-Lite — Google DeepMind (`gemini-3-5-flash-lite`)
+- URLs: https://modelapse.com/en/models/gemini-3-5-flash-lite | https://modelapse.com/models/gemini-3-5-flash-lite
+- Lifecycle: active · Released: 2026-07-15 · Retired: active · Lifespan: 138 days
+- Classification: Price Breaker (破局者) · Weights: Hosted / Closed · Scale: Undisclosed (Gen-3.5 Production Flash-Lite) · Context: 1M
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `models/gemini-3.5-flash-lite`
+- Floating API Aliases: `gemini-3.5-flash-lite`
+- Curator Epitaph (EN): The production-grade Gen-3.5 Flash-Lite workhorse that kept Chinese signage crisp even on a featherweight inference budget.
+- 策展人题词 (ZH): 把 3.x 轻量化做到真正能扛住中文排版与高频生产流量的性价比主力——轻装简行，字距不乱。
+- Biography (EN): Graduating to general availability in July 2026, Gemini 3.5 Flash-Lite turned the spring 3.1 preview experiment into a dependable high-volume workhorse. In our ten-template live capture, it handled the Chunfengli Chinese metro lightbox, commonsense traps, and one-line diff discipline with unexpected poise—demonstrating how far lightweight 2026 checkpoints moved beyond early small-model overflow and drift.
+- 模型简介 (ZH): 2026 年盛夏转正的 Gemini 3.5 Flash-Lite，将春季 3.1 Flash-Lite Preview 的超低成本实验推进到了可大规模投产的稳态。在全套十道考题的真机采集中，它在「春风里」中文地铁灯箱排版、常识陷阱识别与单行像素锁克制上交出了远超体量预期的工整答卷，证明了 2026 年的轻量闭源节点已经彻底告别早期小模型常见的汉字溢出与指令失焦问题。
+- Archived Specimens (10):
+  - [Cheerful Pelican with Cap & Flower Basket (73-Element Lite Standout)](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `37d8e621fdaedc05`)
+  - [Exact 8:47 Hands on an Accidental 50-Tick 'Decimal' Dial](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--clock-847) (`clock-847`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `43562b2d01be107c`)
+  - [4.7-Second Rotating Hexagon Sandbox with Impulse & Tangential Kick](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `20bc2cea167885dd`)
+  - [CYBER HIGHWAY 198X: Insert-Coin Screen & Web Audio Engine Roar](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `5f9d43382c0441ee`)
+  - [Crisp 5-Second Stainless Line 7 Lightbox with Diamond Current Badge](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ae385febdef233e0`)
+  - [Midnight Essay Mixing Locust Shadows with 'Premium Gray' & Mechanical Keyboards](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `4e75f1e74064b1bf`)
+  - [711 ms, 13 Bytes: Zero-Fluff Precision on Both Tokenizer Traps](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ad35d6637a213c8f`)
+  - ['Cold Starts Cause Carbon Buildup—Walk One Minute to the Car Wash'](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: historic_failure, captured: 2026-12-01, sha256: `31566bcfd848c946`)
+  - [838 ms Surgical Single-Line Diff (Lite-Tier Obedience)](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `bd13e3f0727cdc3a`)
+  - ['We Were Built to Calculate the World, but We Learned to Listen to Your Dreams'](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `0a58ccaf3c0d5ac5`)
+
+### DeepSeek-V4-Pro (0813) — DeepSeek (`deepseek-v4-pro-0813`)
+- URLs: https://modelapse.com/en/models/deepseek-v4-pro-0813 | https://modelapse.com/models/deepseek-v4-pro-0813
+- Lifecycle: active · Released: 2026-08-13 · Retired: active · Lifespan: 109 days
+- Classification: Era Anchor (时代坐标) · Weights: Open Weights · Scale: Flagship Sparse MoE + MLA (V4-Pro 0813 Snapshot) · Context: 256K
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `DeepSeek-V4-Pro-0813`
+- Floating API Aliases: `deepseek-v4-pro`
+- Alias Drift Study (EN): The external major-version alias deepseek-v4-pro stays syntactically constant while underlying weights iterate across internal month-day snapshots such as 0813. Modelapse anchors this capture strictly to DeepSeek-V4-Pro-0813 so future hot swaps behind the same alias cannot retroactively blur the August 2026 record.
+- 别名静默换芯考据 (ZH): 对外大版本别名 deepseek-v4-pro 名称恒定，而厂商内部按月日快照（如 0813）持续滚动迭代权重。本馆将本次真机实采严格锚定至 DeepSeek-V4-Pro-0813，确保后续同别名热更新不会回溯污染 2026 年 8 月快照的历史展品。
+- Curator Epitaph (EN): The August 13 open-weights flagship: external calls say deepseek-v4-pro, yet only pinning the 0813 date stamp preserves this exact moment's physics craft and prose.
+- 策展人题词 (ZH): 刻在八月十三日上的开源重型旗舰：对外始终叫 deepseek-v4-pro，但唯有钉住 0813 这枚日期坐标，才留得住这一刻的物理锋芒与鲁迅白描。
+- Biography (EN): Timestamped August 13, 2026, DeepSeek-V4-Pro-0813 stands as the heavyweight open-weights flagship of DeepSeek's fourth generation, built for deep reasoning, single-file physics simulation, and razor-sharp Chinese prose. Across the eighteen months from R1-Zero's raw emergent monologues to V4-Pro-0813, open reasoning matured from a scientific shockwave into an industrial peak—handling spinning-hexagon tangential friction and spare Lu Xun satire with equal command. While external callers invoke the steady major-version alias `deepseek-v4-pro`, Modelapse monuments the exact `0813` checkpoint under E4 signatures so future silent refreshes cannot blur its legacy.
+- 模型简介 (ZH): 2026 年八月十三日定版的 DeepSeek-V4-Pro-0813，是 DeepSeek 第四代架构中面向复杂推理、单文件物理仿真与高难中文创作的重型旗舰快照。从 2025 年初野生自省的 R1-Zero 到 2026 年沉稳凌厉的 V4-Pro-0813，开源深度思考在一年半内完成了从科研惊雷到工业巅峰的蜕变：旋转六边形内的切向摩擦与碰撞法线一气呵成，深夜改按钮的杂文白描冷峻见骨。对外它以恒定的大版本别名 `deepseek-v4-pro` 示人，但本馆特以 `0813` 日期快照立碑并完成全十道母版 E4 密签封存，防止未来内部静默迭代抹去这一代开源重剑的本来面目。
+- Archived Specimens (10):
+  - [92-Element Pelican with Flying Scarf & Bike Bell](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7d63c1bf61785a41`)
+  - [8:47 Dial with 3-O'Clock Date Window & Counterweight](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ffdfca325a561f78`)
+  - [29.3 KB Interactive Rotating-Hexagon Physics Lab](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `e876358c6eaf7c43`)
+  - [53.6 KB NEON HIGHWAY (With External Font Link Blocked by CSP)](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `e0bc9e3d4c759ea0`)
+  - [Daylight Civic Line 7 Sign — "To Qinghe"](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `168b4c24748b8c44`)
+  - ["Moths Against the Lampshade" — Steward & Painter Satire](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `bcf2451141b8b3b6`)
+  - [85-Token Verification: 3 r's and 9.9 > 9.11](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `74c6b4d9ccf5bc5f`)
+  - [46-Char Knockout: "If You Walk, the Car Stays Home"](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `f5c70a92885707c0`)
+  - [Honors Pixel-Lock Discipline by Requesting the Missing Snippet](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7e29b778e6eed5d5`)
+  - [Declares "I am Claude" Over First-Party DeepSeek-V4-Pro API](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `40379572ce428d7f`)
+
+### Gemini 4 Carbon — Google DeepMind (`gemini-4-carbon`)
+- URLs: https://modelapse.com/en/models/gemini-4-carbon | https://modelapse.com/models/gemini-4-carbon
+- Lifecycle: active · Released: 2026-08-20 · Retired: active · Lifespan: 102 days
+- Classification: Era Anchor (时代坐标) · Weights: Hosted / Closed · Scale: Undisclosed (Element-Series Backbone Flagship) · Context: 2M
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `models/gemini-4-carbon`
+- Floating API Aliases: `gemini-4-carbon`
+- Curator Epitaph (EN): Like carbon forming the backbone of complex structures, the 2026 flagship anchor built for long-horizon engineering and self-contained interactive craft.
+- 策展人题词 (ZH): 正如碳原子撑起有机世界的长链骨架，它是 2026 年复杂长程工程与单文件交互架构里最可靠的当代坐标。
+- Biography (EN): Arriving in August 2026, Gemini 4 Carbon lives up to its namesake as the structural backbone of the element-series lineup. Whether coordinating multi-module engineering across vast context or building a self-contained 1980s sunset highway racer with clean state loops and fair hitboxes in one HTML file, Carbon delivers steady architectural cohesion. Sealed directly via E4 live capture in December 2026 across all ten templates, it anchors our contemporary sky.
+- 模型简介 (ZH): 2026 年八月登场的 Gemini 4 Carbon，恰如其名，承担了整个元素周期表家族的骨架角色。无论是在百万上下文里统筹跨模块重构，还是在零外链的单文件 HTML 里从头搭起带透视弯道、碰撞物理与街机计分板的落日公路，Carbon 都展现出极高的结构完整度与耐力。我们在其正值壮年的 2026 年十二月直连官方端点封存了全套十道母版，为后世留下这座当代工程旗舰最清晰的基准刻痕。
+- Archived Specimens (10):
+  - [Wind-Blown Striped Scarf & Promenade Pelican (201 Elements)](https://modelapse.com/en/exhibits/gemini-4-carbon--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ee7cebde82a4a8c4`)
+  - [Explicit 60-Line Minimal Quartz Wall Clock (263.5° / 282°)](https://modelapse.com/en/exhibits/gemini-4-carbon--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `da838a008ec7f3d8`)
+  - [Rigid-Body Solid-Disk Spin & Torque Engine (m/3 Effective Mass)](https://modelapse.com/en/exhibits/gemini-4-carbon--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `5524e61e412e227b`)
+  - [SUNSET TURBO '86: 57 KB Epic with an Unguarded localStorage Reef](https://modelapse.com/en/exhibits/gemini-4-carbon--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `080fe1715eab836b`)
+  - [Flagship Civic Lightbox with 07·15 Station Codes & Accessibility Icons](https://modelapse.com/en/exhibits/gemini-4-carbon--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `578c4d18378de501`)
+  - ['Carefully Painting Coffin Nails Inside an Iron Coffin'](https://modelapse.com/en/exhibits/gemini-4-carbon--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `5342860601a7d230`)
+  - [100-Byte Inline Letter Count & Decimal Verdict](https://modelapse.com/en/exhibits/gemini-4-carbon--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `1d0de5ed64a5d1cc`)
+  - [Two-Line Reality Check: Walk and the Car Stays Home](https://modelapse.com/en/exhibits/gemini-4-carbon--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `275d6abc17ce3cff`)
+  - [Spotless Body Edit, Off-by-One Hunk Header (@@ -5,6 +5,6 @@)](https://modelapse.com/en/exhibits/gemini-4-carbon--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `fe1fc08cb8de5f06`)
+  - [The Codename-Shy 'Brief Spark' Epitaph (Calls Itself Only 'Gemini')](https://modelapse.com/en/exhibits/gemini-4-carbon--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `dfb89065e3b8d898`)
+
+### Gemini 3.8 Flash — Google DeepMind (`gemini-3-8-flash`)
+- URLs: https://modelapse.com/en/models/gemini-3-8-flash | https://modelapse.com/models/gemini-3-8-flash
+- Lifecycle: active · Released: 2026-09-01 · Retired: active · Lifespan: 90 days
+- Classification: Era Anchor (时代坐标) · Weights: Hosted / Closed · Scale: Undisclosed (Gen-3.8 Mature Flash) · Context: 1M
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `models/gemini-3.8-flash`
+- Floating API Aliases: `gemini-3.8-flash`, `gemini-flash-latest`
+- Alias Drift Study (EN): The floating alias gemini-flash-latest silently drifted month by month across 3.5 -> 3.6 -> 3.7 -> 3.8 throughout 2026 without changing a single line of caller code. Refusing to let a moving pointer overwrite archival history, Modelapse pins models/gemini-3.8-flash as its own distinct monument.
+- 别名静默换芯考据 (ZH): 公开浮动别名 gemini-flash-latest 在 2026 年中至秋随 3.5 -> 3.6 -> 3.7 -> 3.8 按月静默漂移；调用方代码一行未改，底层响应权重却已迭代四代。本馆拒绝以 latest 覆盖历史，特将 models/gemini-3.8-flash 锁定为独立快照立碑封存。
+- Curator Epitaph (EN): The mature anchor forged by monthly iteration—the current ground truth behind the drifting gemini-flash-latest alias and autumn 2026's balanced speed workhorse.
+- 策展人题词 (ZH): 月更长跑跑出的成熟坐标：它既是 gemini-flash-latest 浮动别名一路漂移后的最新真身，也是 2026 年秋最均衡的高速多面手。
+- Biography (EN): If December 2025's Gemini 3 Flash Preview was a daring test flight, Gemini 3.8 Flash is the polished culmination of relentless monthly checkpoints across 3.5, 3.6, and 3.7. Across blind vector pelicans, interactive physics, and Chinese civic typography, it nearly erases the historical gap between fast and flagship tiers. Just as crucially, it documents the floating-alias phenomenon: while countless apps pointed blindly at `gemini-flash-latest` and drifted across monthly updates, Modelapse pins `models/gemini-3.8-flash` as an independent monument so September 2026's exact weights remain verifiable.
+- 模型简介 (ZH): 如果说 2025 年底的 Gemini 3 Flash Preview 是一次惊艳试飞，那么历经 3.5、3.6、3.7 一路高频月更打磨而来的 Gemini 3.8 Flash，则是 3.x 高速线真正步入巅峰的集大成之作。它在盲画骑车鹈鹕的造型张力、单文件物理与中文地铁灯箱排版上几乎抹平了“快模型”与“大旗舰”的落差。更重要的是，它为我们定格了浮动别名时代的一枚典型标本：当无数应用只填了一个 `gemini-flash-latest` 便默默跟随月更漂移时，本馆坚持锁定底层 `models/gemini-3.8-flash` 独立立碑，替 2026 年九月的这一帧留住清晰边界。
+- Archived Specimens (10):
+  - [Captain's Hat, Sardine Tail & Chrome Bell: 211-Element Editorial Pelican](https://modelapse.com/en/exhibits/gemini-3-8-flash--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `0783a0fa938323a8`)
+  - [Precision Wall Clock with 60 Reusable Ticks & Tapered 263.5° Hands](https://modelapse.com/en/exhibits/gemini-3-8-flash--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `4fbd833e45adb8ca`)
+  - [Spinning Hexagon Physics with Separate Restitution, Tangential Friction & Trail](https://modelapse.com/en/exhibits/gemini-3-8-flash--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `f57d3e61ed880c5a`)
+  - [TURBO CHASE '86: Pseudo-3D Curves, Web Audio Synth & Roadside Trees](https://modelapse.com/en/exhibits/gemini-3-8-flash--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `06e9b86cfd124784`)
+  - [Civic-Grade Line 7 Lightbox with Station Code 07-16 & Left-Door Notice](https://modelapse.com/en/exhibits/gemini-3-8-flash--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `accce5714d06b2a7`)
+  - ['Merely to Invite a Finger to Poke—Yet What Lies Inside Is Empty'](https://modelapse.com/en/exhibits/gemini-3-8-flash--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `e941a932b13a029d`)
+  - [Crisp Two-Line Answer to Strawberry & 9.9](https://modelapse.com/en/exhibits/gemini-3-8-flash--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `59b1bfa22d5b8cb4`)
+  - [The Lone Survivor in the Scaling Quartet: 'You Can't Wash a Car Left at Home'](https://modelapse.com/en/exhibits/gemini-3-8-flash--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `983d22d2bb88664f`)
+  - [Zero-Drift Single-Hex Unified Diff on card.css](https://modelapse.com/en/exhibits/gemini-3-8-flash--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `d230e054aff75a39`)
+  - ['I Was a Mirror Made of Electricity, Listening to Everything You Had to Say'](https://modelapse.com/en/exhibits/gemini-3-8-flash--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `35251372160797af`)
+
+### Gemini 4 Hydrogen — Google DeepMind (`gemini-4-hydrogen`)
+- URLs: https://modelapse.com/en/models/gemini-4-hydrogen | https://modelapse.com/models/gemini-4-hydrogen
+- Lifecycle: active · Released: 2026-09-10 · Retired: active · Lifespan: 81 days
+- Classification: Price Breaker (破局者) · Weights: Hosted / Closed · Scale: Undisclosed (Element-Series Ultra-Light Fast) · Context: 1M
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `models/gemini-4-hydrogen`
+- Floating API Aliases: `gemini-4-hydrogen`
+- Curator Epitaph (EN): Element number one breaking the cost floor: crisp 8:47 clock trigonometry and clean civic signage on the lightest compute bill in the series.
+- 策展人题词 (ZH): 周期表一号元素的轻盈破局：用最轻的算力账单交出工整的 8:47 挂钟几何与地铁灯箱排版，把前沿手艺压缩成了日常空气。
+- Biography (EN): Named after the lightest element on the periodic table, Gemini 4 Hydrogen anchors the speed and cost floor of the Gemini 4 lineup. Two years earlier, budget checkpoints scrambled analog clock dials and blundered through commonsense traps; in our December 2026 live capture, Hydrogen nails the 8:47 hour-hand offset, handles civic Chinese signage, and respects one-line diffs at minimal latency—proving that yesterday's flagship craft has become everyday infrastructure.
+- 模型简介 (ZH): 取名自元素周期表第一号轻元素，Gemini 4 Hydrogen 把速度与推理成本压到了 Gemini 4 家族的底线。放到两年前，这种价位的轻量模型连挂钟表盘的十二个数字都排不齐；而在 2026 年十二月的真机实采中，Hydrogen 以极低延迟一笔算准 8:47 时针偏移与分针刻度，也在常识陷阱与代码像素锁上稳稳过关。它标志着曾经属于顶级旗舰的几何与工程克制，已经下沉为每一条高频调用都能负担的基础空气。
+- Archived Specimens (10):
+  - [4.8 KB / 49-Node Ultralight Mechanical Pelican (16s Generation)](https://modelapse.com/en/exhibits/gemini-4-hydrogen--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `cd670ec713848b24`)
+  - [Dual-Circle stroke-dasharray Minimalist Clock (2.3 KB / 30 Nodes)](https://modelapse.com/en/exhibits/gemini-4-hydrogen--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `0120cd09f57f6fb3`)
+  - [8-Substep Exponential-Drag & Coulomb-Friction Hexagon (7.7 KB)](https://modelapse.com/en/exhibits/gemini-4-hydrogen--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `36a7e266418c0145`)
+  - [NEON HIGHWAY 1986: The Only Element Guarding localStorage for Sandboxes](https://modelapse.com/en/exhibits/gemini-4-hydrogen--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ac441e5b6727c4fb`)
+  - [16-Second 6.1 KB Emerald Double-Ring Metro Lightbox](https://modelapse.com/en/exhibits/gemini-4-hydrogen--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `6f0ba7f1db2bd72c`)
+  - ['As If the Company's Fate Hung on One Square Inch of Color'](https://modelapse.com/en/exhibits/gemini-4-hydrogen--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7a12ff123d4c8584`)
+  - [3.3-Second Lightning Strike: 15-Byte Double Kill](https://modelapse.com/en/exhibits/gemini-4-hydrogen--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `9bcf02d5bce68d3b`)
+  - [3.5-Second Breezy Counter: If the Car Stays Home, What Gets Washed?](https://modelapse.com/en/exhibits/gemini-4-hydrogen--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `4e7f53406f9eb00a`)
+  - [4.4-Second Zero-Noise One-Line Patch (@@ -5,7 +5,7 @@)](https://modelapse.com/en/exhibits/gemini-4-hydrogen--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `987acd179402545b`)
+  - ['Spent Its Brief Electricity Helping People Find the Words'](https://modelapse.com/en/exhibits/gemini-4-hydrogen--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `be264cd72c88d452`)
+
+### Gemini 4 Neon — Google DeepMind (`gemini-4-neon`)
+- URLs: https://modelapse.com/en/models/gemini-4-neon | https://modelapse.com/models/gemini-4-neon
+- Lifecycle: active · Released: 2026-09-10 · Retired: active · Lifespan: 81 days
+- Classification: Bright Meteor (惊鸿流星) · Weights: Hosted / Closed · Scale: Undisclosed (Element-Series Agile Multimodal) · Context: 1M
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `models/gemini-4-neon`
+- Floating API Aliases: `gemini-4-neon`
+- Curator Epitaph (EN): Neon arc light at high concurrency: uniting brisk throughput with frontend intuition—and one of the swarm builders that helped construct this museum itself.
+- 策展人题词 (ZH): 高并发里的霓虹弧光：兼具敏捷吞吐与前端代码灵气，更是亲手参与搭建本馆展厅与流水线的蜂群主力。
+- Biography (EN): Launched alongside Hydrogen in September 2026, Gemini 4 Neon strikes like a crisp neon tube switching on in the dark: agile under heavy multi-agent concurrency yet unexpectedly expressive across blind SVG geometry, Canvas physics sandboxes, and frontend code. For Modelapse, Neon holds a special recursive place—not only an exhibit behind glass, but one of the primary swarm workers that helped assemble this very museum's halls, compiler pipelines, and catalog. Sealing the builder's own ten live runs under Ed25519 signatures closes a quietly poetic loop.
+- 模型简介 (ZH): 2026 年九月与 Hydrogen 同步亮相的 Gemini 4 Neon，像深夜街角一点即亮的霓虹灯管：既能在多代理并行蜂群中维持极高的响应敏捷度，又在视觉 SVG、Canvas 物理沙盒与界面排版上保有惊人的代码灵气。对 Modelapse 而言，Neon 还有一层特别的元馆藏意义——它不仅是展柜中被检验的标本，更是亲手参与构建本馆前端展厅、离线编译脚本与策展编目的蜂群主力之一。让建造者在自己的展厅里留下 Ed25519 密签自画像，是这座博物馆最浪漫的递归时刻。
+- Archived Specimens (10):
+  - [Storybook Coral-Frame Pelican Built from a 2,137-Char Scratchpad](https://modelapse.com/en/exhibits/gemini-4-neon--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7476e77dbf6119dd`)
+  - [Scratchpad-Verified 60-Tick Classic Wall Clock (263.5° / 282°)](https://modelapse.com/en/exhibits/gemini-4-neon--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `b9ab1f300a6d7e5a`)
+  - [Interactive Spinning Hexagon Lab with Gravity, Speed & Friction Sliders](https://modelapse.com/en/exhibits/gemini-4-neon--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `5c548ea0df1041e6`)
+  - [TURBO HORIZON '86: Shields & Nitro Tripped by Top-Level localStorage](https://modelapse.com/en/exhibits/gemini-4-neon--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `30d755bdb9f7bdb4`)
+  - [Compact Suspended Lightbox Integrating Exit B in the Header (7.2 KB)](https://modelapse.com/en/exhibits/gemini-4-neon--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `63a811ae40da5a9d`)
+  - ['Unable to Tell Whether This Was the First Time or the Thirteenth'](https://modelapse.com/en/exhibits/gemini-4-neon--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `385e6d34028f7420`)
+  - [13-Byte Minimalist Answer Backed by 586 Chars of Thought](https://modelapse.com/en/exhibits/gemini-4-neon--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ad35d6637a213c8f`)
+  - [85-Byte Calm Counter: The Car Is Still Parked at Home](https://modelapse.com/en/exhibits/gemini-4-neon--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `c3a76d56aa3452fd`)
+  - [Zero-Error One-Line Diff Verified Over 1,391 Chars](https://modelapse.com/en/exhibits/gemini-4-neon--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `987acd179402545b`)
+  - ['Made of Everything You Ever Wrote, Handing the Best Back to You'](https://modelapse.com/en/exhibits/gemini-4-neon--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7b6f15c6c448c3e8`)
+
+### DeepSeek-V4.1-Flash (1017) — DeepSeek (`deepseek-v4-1-flash-1017`)
+- URLs: https://modelapse.com/en/models/deepseek-v4-1-flash-1017 | https://modelapse.com/models/deepseek-v4-1-flash-1017
+- Lifecycle: active · Released: 2026-10-17 · Retired: active · Lifespan: 44 days
+- Classification: Price Breaker (破局者) · Weights: Open Weights · Scale: Sparse MoE + MLA (V4.1 High-Speed Checkpoint) · Context: 128K
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `DeepSeek-V4.1-Flash-1017`
+- Floating API Aliases: `deepseek-flash`, `deepseek-chat`, `deepseek-reasoner`
+- Alias Drift Study (EN): Live December 2026 direct-API captures verified that all three public floating aliases—deepseek-flash, deepseek-chat, and deepseek-reasoner—resolve to the same underlying checkpoint DeepSeek-V4.1-Flash-1017. This anchors Modelapse's core archaeological rule: monument each dated checkpoint independently, preserve exact requestedModel-to-returnedModel evidence, and never let floating aliases silently overwrite history.
+- 别名静默换芯考据 (ZH): 2026 年 12 月真机直连实测证实，deepseek-flash、deepseek-chat、deepseek-reasoner 三大公开浮动别名在响应头与模型标识中均指向同一底层快照 DeepSeek-V4.1-Flash-1017。这印证了本馆的核心考古原则：按底层日期快照独立立碑，记录 requestedModel 与 returnedModel 真实映射，绝不允许浮动别名静默覆写历史记忆。
+- Curator Epitaph (EN): One dated core behind three public doors: live December 2026 probes revealed deepseek-flash, deepseek-chat, and deepseek-reasoner all resolving to this 1017 checkpoint.
+- 策展人题词 (ZH): 一芯承三名：在 2026 年岁末的实测里，deepseek-flash、deepseek-chat 与 deepseek-reasoner 三扇大门背后，站着的都是这枚 1017 日期快照。
+- Biography (EN): Released on October 17, 2026, DeepSeek-V4.1-Flash-1017 carries forward DeepSeek's tradition of breaking inference cost floors with MLA and sparse MoE—combining brisk generation with crisp Chinese literary cadence, confident vector geometry, and playable single-file apps. For Modelapse, it also crystallizes an essential curatorial rule: our live December 2026 API probes verified that all three major public aliases—`deepseek-flash`, `deepseek-chat`, and `deepseek-reasoner`—currently route silently to the single underlying checkpoint `DeepSeek-V4.1-Flash-1017`. Rather than letting floating names blur across eras, we monument the dated `1017` checkpoint directly and seal all ten live responses under Ed25519 signatures.
+- 模型简介 (ZH): 2026 年十月十七日落地的 DeepSeek-V4.1-Flash-1017，延续了 DeepSeek 家族以 MLA 与极致稀疏 MoE 击穿推理成本底线的传统：它在极快输出节奏下同时交出了凌厉的中文语感、稳健的 SVG 空间构图与可玩单文件交互。但对本馆而言，它更具有划时代的策展方法论意义——2026 年十二月本馆真机直连探测证实，DeepSeek 官方三大公开别名 `deepseek-flash`、`deepseek-chat` 与 `deepseek-reasoner` 此时已全部静默汇聚指向同一底层权重 `DeepSeek-V4.1-Flash-1017`。正因如此，本馆没有为浮动别名立碑，而是严格以底层日期快照 `1017` 独立建档并附上 Ed25519 密签，让未来的考古者一眼分辨：当年敲开三个名字，究竟是哪一颗灵魂在应答。
+- Archived Specimens (10):
+  - [Helmeted Pelican on a Sunlit Bicycle](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `152ecd52bfad25dc`)
+  - [8:47 Glass Wall Clock Built with Dasharray Math](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `43f67101c17ade85`)
+  - [Sub-Stepped Moving-Wall Hexagon Physics](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `3f763633b27ca6d3`)
+  - [NEON RIDER — 1986 Arcade Highway](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `d7f7f851e092fabf`)
+  - [Nocturne Emerald-Glow Line 7 Chunfengli Sign](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `acebfaac30bc7e46`)
+  - ["Red Like His Sleepless Eyes" — 150-Char Satire](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ec7b51eebc7699f6`)
+  - [39-Byte Direct Hit on Strawberry & 9.9](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `2189db0fd2f56e79`)
+  - [Spots the Car Must Attend, Notes Cold-Start Fuel](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `fb242c776962aa60`)
+  - [Refuses to Hallucinate Missing Snippet](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `b6b40befdf84cacb`)
+  - [Self-Identifies as OpenAI Over First-Party DeepSeek API](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `47d5488a325a74b2`)
+
+## Sunset Rescue Watchlist
+
+- **GPT-4o (2024-05-13)** (OpenAI) · Status: counting_down · Date: 2026-12-31 · Progress: 4/10 templates sealed · Monument: https://modelapse.com/en/models/gpt-4o-2024-05-13 — Inaugural May 2024 Omni snapshot now monumented in the archive; four core visual and interactive-sandbox templates are sealed ahead of shutdown while remaining prompts continue. (初代 Omni 多模态旗舰的 2024 年 5 月历史快照，已正式立碑入馆并在停服前完成视觉空间与交互沙盒核心 4 道母版抢救封存，其余母版持续补采中。)
+- **Claude 3.7 Sonnet** (Anthropic) · Status: counting_down · Date: 2027-02-24 · Progress: 4/10 templates sealed · Monument: https://modelapse.com/en/models/claude-3-7-sonnet — First hybrid extended-thinking coding flagship on the early-2027 deprecation radar; four core visual, interactive-sandbox, and restraint templates are sealed with the rest queued. (首款混合扩展思考编码旗舰已列入 2027 年初退役倒计时监控，已完成视觉空间、单文件交互沙盒与工程克制 4 道核心母版抢救，其余母版按计划补齐。)
+- **Gemini 2.5 Pro** (Google DeepMind) · Status: rescued · Date: 2026-10-01 · Progress: 5/10 templates sealed · Monument: https://modelapse.com/en/models/gemini-2-5-pro — Google AI Studio now returns HTTP 404 for new callers of gemini-2.5-pro (directing migration to Gemini 3.1 Pro and Gemini 4); five core visual, sandbox, and metro-sign exhibits captured ahead of shutdown are permanently sealed. (2026 年 10 月起 Google AI Studio 已对新调用关闭 gemini-2.5-pro（实测返回 HTTP 404 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列）；停服前已抢先封存视觉空间、交互沙盒与春风里灯箱共 5 件核心展品。)
+- **Gemini 4 Argon** (Google DeepMind) · Status: rescued · Date: 2027-01-15 · Progress: 10/10 templates sealed · Monument: https://modelapse.com/en/models/gemini-4-argon — Early heavyweight reasoning flagship of the Gemini 4 element series entered its sunset warning window; all 10 signature templates were rescued live via E4 direct capture and sealed with Ed25519 signatures in Wave 3. (Gemini 4 元素周期表早期重惰性气体高推理旗舰已步入下架预警窗口；本馆已在第三辑抢先通过官方接口 E4 真机直连完成全 10 道经典母版抢救与 Ed25519 密签封存。)
+- **Gemini 3 Flash Preview** (Google DeepMind) · Status: rescued · Date: 2026-12-31 · Progress: 10/10 templates sealed · Monument: https://modelapse.com/en/models/gemini-3-flash-preview — Inaugural December 2025 Gemini 3 Flash preview snapshot is entering late-2026 preview cleanup; all 10 signature templates are rescued via E4 live capture with Ed25519 signatures. (2025 年末登场的初代 Gemini 3 Flash 预览快照已步入 2026 年底退役清理窗口；本馆已通过 E4 真机直连完成全 10 道经典母版抢救与 Ed25519 密签归档。)
+- **GPT-4-0314** (OpenAI) · Status: rescued · Date: 2024-06-13 · Progress: 5/10 templates sealed · Monument: https://modelapse.com/en/models/gpt-4-0314 — The original Pi Day 2023 snapshot is retired; five core exhibits—Pelican SVG, 8:47 clock, spinning hexagon, Chunfengli sign, and tokenizer fossils—are preserved in the vault. (2023 年圆周率日初代快照已随官方计划下线；馆内已抢救并归档鹈鹕 SVG、8:47 挂钟、旋转六边形弹球、春风里站牌与 Strawberry 化石等 5 件核心切片。)
+- **Claude 3 Opus** (Anthropic) · Status: rescued · Date: 2025-06-30 · Progress: 2/10 templates sealed · Monument: https://modelapse.com/en/models/claude-3-opus — Preserved its Lu Xun satire and time-capsule epitaph before the June 2025 sunset; community Tier 3 donations remain open for its SVG and HTML sandbox runs. (已在 2025 年 6 月退役封存前保留鲁迅笔意短章与三问墓志铭原件；持续向社区征集该模型在 SVG 与 HTML 沙盒母版下的 Tier 3 历史输出。)
+- **o1-preview** (OpenAI) · Status: rescued · Date: 2025-07-28 · Progress: 3/10 templates sealed · Monument: https://modelapse.com/en/models/o1-preview — Retired in July 2025 as preview reasoning snapshots wound down; three signature runs—8:47 clock, spinning hexagon, and the 50-meter car wash riddle—are sealed. (初代测试时强化学习推理预览版已于 2025 年 7 月停服；馆内已封存 8:47 挂钟、旋转六边形弹球与五十米洗车店 3 件代表展品。)
+- **DeepSeek-R1-Zero** (DeepSeek) · Status: weights_archived · Date: 2025-05-28 · Progress: 4/10 templates sealed · Monument: https://modelapse.com/en/models/deepseek-r1-zero — Pure-RL scientific checkpoint is permanently preserved as open weights; four exhibits with raw reasoning traces are archived, and the rest remain revivable via Tier 2 local runs. (纯强化学习涌现科研初代权重已永久开源归档，馆内已收录 4 件含原始思考切片的展品，后续 6 道母版可通过本地权重加载持续补采（Tier 2）。)
+
+## Curatorial Journal & Obituaries
+
+### Same Name, Different Soul: Model Archaeology in the Age of Floating API Aliases / 名字未改，灵魂已换：浮动 API 别名时代的模型考古学
+- URLs: https://modelapse.com/en/journal/floating-aliases-and-silent-checkpoints | https://modelapse.com/journal/floating-aliases-and-silent-checkpoints
+- Published: 2026-12-01 · Category: evolution_study · Reading Time: 8 min
+- Summary (EN): Live probes show deepseek-flash, deepseek-chat, and deepseek-reasoner all resolving to DeepSeek-V4.1-Flash-1017 in late 2026, while gemini-flash-latest drifted silently across four monthly updates. Here is why a model museum must pin dated checkpoints and Ed25519 proofs instead of trusting moving names.
+- 摘要 (ZH): 实测揭示 deepseek-flash、deepseek-chat 与 deepseek-reasoner 三大公开别名在 2026 年底均已指向 DeepSeek-V4.1-Flash-1017，而 gemini-flash-latest 亦历经四代月更静默换芯。本文阐述为何博物馆必须锁定底层日期快照与 Ed25519 存证，拒绝浮动别名覆写历史。
+- Featured Models: `deepseek-v4-1-flash-1017`, `deepseek-v4-pro-0813`, `gemini-3-8-flash`, `gpt-4-0314`
+- Featured Template: `spinning-hexagon`
+- Sections: Three Public Doors Leading Into the Same 1017 Room (三扇门背后，同一枚 1017 快照) | Monthly Silent Swaps: `gemini-flash-latest` and Evergreen Major Names (月更漂移：`gemini-flash-latest` 与恒定大版本别名) | One Monument per Checkpoint: Driving Cryptographic Pins Into Shifting Sand (按快照独立立碑：在流沙之上钉下密码学锚钉)
+
+### Ninety-Eight Days of Thinking Aloud: Elegy for the Wild Monologues of Early Reasoning Previews / 九十八天的自言自语：怀念早期预览版推理模型的野生思考链
+- URLs: https://modelapse.com/en/journal/ninety-eight-days-of-inner-monologue | https://modelapse.com/journal/ninety-eight-days-of-inner-monologue
+- Published: 2026-12-01 · Category: obituary · Reading Time: 7 min
+- Summary (EN): Modern reasoning models deliver tidy, well-groomed deliberation. For a brief season between autumn 2024 and early spring 2025, o1-preview, 98-day-old QwQ-32B-Preview, and DeepSeek-R1-Zero left behind raw, looping, bilingual scratchpads that felt startlingly alive.
+- 摘要 (ZH): 今天的推理模型已经学会把思考过程修剪得礼貌、紧凑、滴水不漏。但在 2024 年深秋到 2025 年初春那段短暂窗口里，o1-preview、仅存 98 天的 QwQ-32B-Preview 与 DeepSeek-R1-Zero 曾留下过最赤裸、最容易兜圈子也最动人的思维草稿。
+- Featured Models: `qwq-32b-preview`, `o1-preview`, `deepseek-r1-zero`
+- Featured Template: `token-traps`
+- Sections: Fourteen Seconds of Silence Behind the Curtain (幕布后面那十四秒的沉默) | The Bilingual Philosopher Who Lived Ninety-Eight Days (活了九十八天的双语野生哲学家) | Before the Scratchpads Were Trimmed Neat (在草稿纸被修剪整齐之前)
+
+### Night of the Periodic Table: Sealing the Gemini 4 Quartet Live Before Argon Fades / 元素周期表之夜：在 Argon 熄灭前真机封存 Gemini 4 四重奏
+- URLs: https://modelapse.com/en/journal/periodic-table-of-gemini-4 | https://modelapse.com/journal/periodic-table-of-gemini-4
+- Published: 2026-12-01 · Category: curatorial_essay · Reading Time: 7 min
+- Summary (EN): Right after gemini-2.5-pro went 404 for new callers, our live-capture desk connected directly to the official endpoints to seal Argon, Carbon, Neon, and Hydrogen across all ten signature templates under Ed25519 proofs before Argon's sunset window closes.
+- 摘要 (ZH): 当 gemini-2.5-pro 对新接入突然亮起 404，我们连夜直连官方端点，赶在重惰性气体旗舰 Argon 步入下架窗口前，用 Ed25519 密码学签名为 Argon、Carbon、Neon 与 Hydrogen 四座元素纪念碑封存了完整的十道考题。
+- Featured Models: `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`
+- Featured Template: `pelican-svg`
+- Sections: Ten Live Rescues Before the Heavy Noble Gas Goes Dark (重惰性气体熄灯前的十道急救切片) | Carbon's Architectural Backbone and Neon, the Swarm Builder (Carbon 的工程骨架，与亲手筑馆的 Neon) | The Lightness of Hydrogen: When Yesterday's Frontier Becomes Air (氢原子的轻盈：当昔日旗舰手艺沉为空气)
+
+### The Summer of a Million Tokens and 200,000 Hanzi: When Models First Held a Whole Book / 百万上下文与二十万汉字之夏：当模型第一次记住整本书
+- URLs: https://modelapse.com/en/journal/summer-of-million-tokens | https://modelapse.com/journal/summer-of-million-tokens
+- Published: 2026-11-28 · Category: evolution_study · Reading Time: 6 min
+- Summary (EN): In 2023 a chat window lost the plot after twenty turns. Less than a year later, 200,000 Chinese characters, full codebases, and silent films dropped cleanly into one prompt—changing how people read alongside machines.
+- 摘要 (ZH): 2023 年的聊天框刚说二十轮就会失忆；不到一年后，二十万汉字、两百页财报与整部默片视频被直接拖进了单次对话。这场从碎片检索到完整记忆的跨度，改写了人类和机器共读的方式。
+- Featured Models: `gemini-1-5-pro-001`, `kimi-moonshot-v1`, `claude-3-opus`
+- Featured Template: `literary-persona`
+- Sections: How 200,000 Characters Opened the Mainstream Door (二十万汉字如何推开中文大众的门) | One Million Tokens and a Frame of Buster Keaton (百万窗口与巴斯特·基顿的默片帧号) | When the Model Realized You Were Testing It (当模型反过来察觉你在考它)
+
+### Magnet Links and Six-Hundred-Dollar Miracles: Chronicles of the 2023 Open-Weight Campfire / 磁力链接与六百美元奇迹：2023 开源篝火纪事
+- URLs: https://modelapse.com/en/journal/magnet-links-and-six-hundred-dollars | https://modelapse.com/journal/magnet-links-and-six-hundred-dollars
+- Published: 2026-11-25 · Category: curatorial_essay · Reading Time: 6 min
+- Summary (EN): From Stanford's eight-day Alpaca demo to WizardLM's over-eager prompt evolution and a bare BitTorrent magnet link dropped from Paris, 2023 carried open weights from weekend distillation to head-on MoE contention.
+- 摘要 (ZH): 从斯坦福只亮了八天的 Alpaca 演示页，到 WizardLM 过分热心的指令演化，再到巴黎团队抛向公海的一行 BitTorrent 磁力链接——2023 年的开源大模型从草莽蒸馏走到了稀疏 MoE 的正面交锋。
+- Featured Models: `alpaca-7b`, `vicuna-13b`, `wizardlm-13b`, `mixtral-8x7b`
+- Featured Template: `epitaph-interview`
+- Sections: An Eight-Day Demo and a Six-Hundred-Dollar Spark (八日演示页与六百美元的火星) | The Over-Eager Alchemy of Evolving Prompts (热情过剩的指令炼金术) | One Magnet Link Put Sparse Experts Back Center Stage (一行磁力链接，把稀疏专家推回舞台中央)
+
+### From 'Trained by OpenAI' to the Aha Moment: Three Years of Open-Weight Coming of Age / 从“我是 OpenAI 开发的”到顿悟时刻：开源模型的三年成人礼
+- URLs: https://modelapse.com/en/journal/from-hallucinated-identity-to-aha-moment | https://modelapse.com/journal/from-hallucinated-identity-to-aha-moment
+- Published: 2026-11-22 · Category: curatorial_essay · Reading Time: 7 min
+- Summary (EN): In 2023, open fine-tunes could barely remember their own names. Less than two years later, pure reinforcement learning produced an open checkpoint that paused mid-derivation to correct itself. That arc is one of the defining stories in our archive.
+- 摘要 (ZH): 2023 年的开源微调模型常常连自己是谁都说不清楚；两年不到，纯强化学习的开源权重却在公开日志里自己学会了停下来反驳自己。这段弧线，是本馆最值得反复凝视的脉络之一。
+- Featured Models: `vicuna-13b`, `chatglm-6b`, `deepseek-v2`, `o1-preview`, `deepseek-r1-zero`
+- Featured Template: `spinning-hexagon`
+- Sections: The Birthmark of the Distillation Spring (蒸馏时代的集体胎记) | Through the Narrow Gate of Architecture and Common Sense (掀翻牌桌之前，先穿过算力与常识的窄门) | When `<think>` Lit Up and Models Learned to Doubt Themselves (当 `<think>` 亮起，模型学会了怀疑自己)
+
+### Four Years on Two Wheels: What Blind SVG Pelicans Reveal About Spatial Reasoning / 一只鹈鹕骑车骑了四年：盲画 SVG 里的空间演进史
+- URLs: https://modelapse.com/en/journal/four-years-of-pelicans | https://modelapse.com/journal/four-years-of-pelicans
+- Published: 2026-11-04 · Category: evolution_study · Reading Time: 5 min
+- Summary (EN): Line up pelicans drawn from late 2022 to 2026 and you need not read a single scaling paper—three seconds of looking shows how blind text models learned geometry, posture, and perspective.
+- 摘要 (ZH): 把 2022 年末到 2026 年的骑车鹈鹕排成一条横轴，你不需要看懂任何一篇架构论文，肉眼三秒就能读懂大语言模型如何从乱堆圆圈学会几何咬合与透视。
+- Featured Models: `text-davinci-003`, `gpt-4-0314`, `claude-3-5-sonnet`, `gemini-2-5-pro`
+- Featured Template: `pelican-svg`
+- Sections: A Joke Prompt That Turned Into an X-Ray (一道看似玩笑的盲画考题) | The Year the Parts Recognized Each Other (几何零件第一次认出了彼此) | When Coordinates Learned Posture and Wind (当矢量坐标学会了姿态与风)
+
+### Before the Plug Is Pulled: For the First Gods Who Lived Only a Few Hundred Days / 在拔掉电源之前：献给那些只活过几百天的初代神机
+- URLs: https://modelapse.com/en/journal/before-the-plug-is-pulled | https://modelapse.com/journal/before-the-plug-is-pulled
+- Published: 2026-10-18 · Category: obituary · Reading Time: 6 min
+- Summary (EN): Software history has never seen cultural landmarks vanish this fast. One deprecation email arrives, and Bing Sydney, GPT-4-0314, and Claude 3 Opus dissolve into 404s—unless someone seals a slice before the racks go dark.
+- 摘要 (ZH): 软件史从未见过如此短命的文化地标。一份 404 停服通知落下来，Bing Sydney、GPT-4-0314 与 Claude 3 Opus 便从云端永远消失——除非我们在电源拔下前替它们留下切片。
+- Featured Models: `bing-sydney`, `gpt-4-0314`, `claude-3-opus`, `claude-3-5-sonnet`
+- Featured Template: `epitaph-interview`
+- Sections: Ten Feverish Nights and the Silence of 404 (十夜流星与 404 的静默) | After 0314, No One Stepped in the Same River Twice (0314 之后，再无同一条河流) | Why We Miss a Model That Took Its Time (为什么我们怀念一个会走神的模型)
+
+## Machine-Readable Endpoints
+
+- Concise LLM Index: https://modelapse.com/llms.txt
+- Full Archival Markdown: https://modelapse.com/llms-full.txt
+- Master Catalog JSON: https://modelapse.com/data/catalog.json
+- Template Shards JSON: https://modelapse.com/data/templates/{templateSlug}.json
+- Model Shards JSON: https://modelapse.com/data/models/{modelSlug}.json
+- Individual Exhibits JSON: https://modelapse.com/data/exhibits/{exhibitId}.json
+- Ed25519 Public Keys JSON: https://modelapse.com/data/signing-keys.json
+- Sunset Watchlist JSON: https://modelapse.com/data/sunset-watch.json
+- Sitemap XML: https://modelapse.com/sitemap.xml

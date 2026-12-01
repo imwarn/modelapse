@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain 的 computeLifespanDays，依赖 ../components/ExhibitCard、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出模型数字纪念碑详情页路由 /{-$locale}/models/$modelSlug
- * [POS]: apps/web/src/pages 的单模型纪念碑档案页，通过 createServerFn 按模型加载最小 DTO，在正文内注入 TechArticle JSON-LD 并配置专属 OG 海报
+ * [POS]: apps/web/src/pages 的单模型纪念碑档案页，通过 createServerFn 按模型加载最小 DTO，在正文内注入 TechArticle+BreadcrumbList JSON-LD 并配置专属 PNG OG 海报
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -23,7 +23,13 @@ import {
   t,
 } from "../lib/i18n";
 import { getModelDetailDataFn } from "../lib/museum-server";
-import { buildModelMonumentJsonLd, buildRouteHead } from "../lib/seo";
+import {
+  NOINDEX_ROBOTS,
+  buildBreadcrumbJsonLd,
+  buildGraphJsonLd,
+  buildModelMonumentJsonLd,
+  buildRouteHead,
+} from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/models/$modelSlug")({
   loader: async ({ params }) => {
@@ -44,18 +50,21 @@ export const Route = createFileRoute("/{-$locale}/models/$modelSlug")({
         path: `/models/${params.modelSlug}`,
         title: t(UI_COPY.notFound.title, locale),
         description: t(UI_COPY.notFound.body, locale),
-        ogImagePath: `/og/models-${locale}.svg`,
+        ogImagePath: `/og/models-${locale}.png`,
+        robots: NOINDEX_ROBOTS,
       });
     }
     const description = t(model.curatorEpitaph, locale);
-    const ogImagePath = `/og/models/${model.slug}-${locale}.svg`;
+    const ogImagePath = `/og/models/${model.slug}-${locale}.png`;
+    const title = `${model.name} — ${model.provider.name}`;
     return buildRouteHead({
       locale,
       path: `/models/${model.slug}`,
-      title: `${model.name} — ${model.provider.name}`,
+      title,
       description,
       ogType: "article",
       ogImagePath,
+      ogImageAlt: `${title} · Modelapse`,
     });
   },
   component: ModelMonumentPage,
@@ -70,16 +79,25 @@ function ModelMonumentPage() {
     100,
     Math.max(12, Math.round((lifespanDays / 1200) * 100)),
   );
-  const ogImagePath = `/og/models/${model.slug}-${locale}.svg`;
-  const modelJsonLd = buildModelMonumentJsonLd({
-    locale,
-    slug: model.slug,
-    name: model.name,
-    providerName: model.provider.name,
-    releasedAt: model.releasedAt,
-    description: t(model.curatorEpitaph, locale),
-    ogImagePath,
-  });
+  const ogImagePath = `/og/models/${model.slug}-${locale}.png`;
+  const modelJsonLd = buildGraphJsonLd(
+    buildModelMonumentJsonLd({
+      locale,
+      slug: model.slug,
+      name: model.name,
+      providerName: model.provider.name,
+      releasedAt: model.releasedAt,
+      retiredAt: model.retiredAt,
+      checkpointId: model.checkpointId ?? null,
+      description: t(model.curatorEpitaph, locale),
+      ogImagePath,
+    }),
+    buildBreadcrumbJsonLd(locale, [
+      { name: t(UI_COPY.nav.hall, locale), path: "/" },
+      { name: t(UI_COPY.nav.models, locale), path: "/models" },
+      { name: model.name, path: `/models/${model.slug}` },
+    ]),
+  );
 
   return (
     <div key={model.slug}>
@@ -144,7 +162,7 @@ function ModelMonumentPage() {
               color: "var(--ember)",
             }}
           >
-            <span>{`${t(UI_COPY.monument.sunsetNote, locale)}：`}</span>
+            <span>{`${t(UI_COPY.monument.sunsetNote, locale)}${locale === "en" ? ": " : "："}`}</span>
             <span>{t(model.sunsetCause, locale)}</span>
           </p>
         ) : null}
@@ -221,7 +239,7 @@ function ModelMonumentPage() {
           {model.aliasDriftNote ? (
             <p className="checkpoint-panel__note">
               <strong>
-                {`${t(UI_COPY.monument.aliasDriftNoteLabel, locale)}：`}
+                {`${t(UI_COPY.monument.aliasDriftNoteLabel, locale)}${locale === "en" ? ": " : "："}`}
               </strong>
               <span>{t(model.aliasDriftNote, locale)}</span>
             </p>
@@ -232,7 +250,7 @@ function ModelMonumentPage() {
       <section
         className="grid-2"
         style={{ marginTop: "1.5rem" }}
-        aria-label="Epitaphs"
+        aria-label={locale === "en" ? "Epitaphs" : "双声道墓志铭"}
       >
         <div className="plate-card">
           <div className="plate-card__body">

@@ -1,5 +1,5 @@
-# Modelapse - AI 烟花模型与模板测试数字博物馆
-React 19.0.0 + TanStack Start 1.168.34 + TanStack Router 1.170.18 + Vite 8.4.0 + TypeScript 5.8.3 + Cloudflare Workers Static Assets + Cloudflare R2 + Vitest 4.1.8 + npm
+# Modelapse - AI 模型演化与经典实测数字博物馆
+React 19.0.0 + TanStack Start 1.168.34 + TanStack Router 1.170.18 + Vite 8.4.0 + TypeScript 5.8.3 + Cloudflare Workers Static Assets + Cloudflare R2 + @resvg/resvg-js + Vitest 4.1.8 + npm
 
 <directory>
 apps/ - 应用入口层，承载离线采编 CLI 与双语边缘博物馆门户 (2 subdirectories: cli, web)

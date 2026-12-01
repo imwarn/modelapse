@@ -1,14 +1,14 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router 的 Link，依赖 @modelapse/domain 类型，依赖 ./ExhibitStageView、./SpecimenBadges、../lib/i18n 与 ../lib/museum-types
- * [OUTPUT]: 导出 ExhibitCard 展品标本陈列卡组件
- * [POS]: apps/web/src/components 的网格展品卡片，仅消费父路由传入的轻量模型/母版 DTO，零静态快照导入
+ * [INPUT]: depends on @tanstack/react-router Link, @modelapse/domain Locale & MuseumExhibit, ./ExhibitStageView, ./SpecimenBadges, ../lib/i18n, and ../lib/museum-types
+ * [OUTPUT]: exports ExhibitCard museum plate specimen grid card component without inline style clutter
+ * [POS]: apps/web/src/components gallery specimen card consuming minimal parent-passed ModelBrief and HomeTemplateBrief DTOs with zero snapshot imports
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link } from "@tanstack/react-router";
 import type { Locale, MuseumExhibit } from "@modelapse/domain";
 import { UI_COPY, formatLifespanStamp, t } from "../lib/i18n";
-import type { ModelBrief, TemplateBrief } from "../lib/museum-types";
+import type { HomeTemplateBrief, ModelBrief } from "../lib/museum-types";
 import { ExhibitStageView } from "./ExhibitStageView";
 import { ProvenanceBadge, VerdictBadge } from "./SpecimenBadges";
 
@@ -23,7 +23,7 @@ export function ExhibitCard({
   exhibit: MuseumExhibit;
   locale: Locale;
   model?: ModelBrief | null | undefined;
-  template?: TemplateBrief | null | undefined;
+  template?: HomeTemplateBrief | null | undefined;
   showModel?: boolean;
   showTemplate?: boolean;
 }>) {
@@ -50,18 +50,19 @@ export function ExhibitCard({
           <Link
             to="/{-$locale}/exhibits/$exhibitId"
             params={{ locale, exhibitId: exhibit.id }}
+            className="plate-title__link"
           >
             {t(exhibit.title, locale)}
           </Link>
         </h3>
 
         {showModel && model ? (
-          <div className="mono-stamp">
+          <div className="mono-stamp plate-card__model-row">
             <Link
               to="/{-$locale}/models/$modelSlug"
               params={{ locale, modelSlug: model.slug }}
-              className="text-link"
-              style={{ marginRight: "0.55rem" }}
+              className="text-link plate-card__model-link"
+              translate="no"
             >
               {model.name}
             </Link>
@@ -72,25 +73,18 @@ export function ExhibitCard({
         ) : null}
 
         {showTemplate && template ? (
-          <div style={{ fontSize: "0.84rem", color: "var(--ink-muted)" }}>
+          <div className="plate-card__template-row">
             <Link
               to="/{-$locale}/templates/$templateSlug"
               params={{ locale, templateSlug: template.slug }}
+              className="plate-card__template-link"
             >
               {t(template.title, locale)}
             </Link>
           </div>
         ) : null}
 
-        <p
-          style={{
-            margin: 0,
-            fontSize: "0.88rem",
-            color: "var(--ink-muted)",
-          }}
-        >
-          {t(exhibit.curatorNote, locale)}
-        </p>
+        <p className="plate-card__note">{t(exhibit.curatorNote, locale)}</p>
       </div>
 
       <div className="plate-card__footer">

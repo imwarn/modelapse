@@ -32,15 +32,19 @@
     <circle cx="1055" cy="195" r="4" fill="#E5A93C"/>
   </g>
   <g>
-    <path d="M 96 74 L 99 81 L 106 84 L 99 87 L 96 94 L 93 87 L 86 84 L 93 81 Z" fill="#E5A93C"/>
-    <text x="116" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="3" fill="#E5A93C">MODELAPSE</text>
-    <line x1="258" y1="73" x2="258" y2="94" stroke="#253145" stroke-width="1.5"/>
-    <text x="274" y="90" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#A4AEBF">模型纪念碑</text>
+    <g transform="translate(88 71) scale(0.75)">
+      <path d="M 3 14 H 5 A 1 1 0 0 1 6 15 V 25 A 1 1 0 0 0 7 26 H 17 A 1 1 0 0 1 18 27 V 29 A 1 1 0 0 1 17 30 H 4 A 2 2 0 0 1 2 28 V 15 A 1 1 0 0 1 3 14 Z" fill="#737F96"/>
+      <path d="M 9 8 H 11 A 1 1 0 0 1 12 9 V 19 A 1 1 0 0 0 13 20 H 23 A 1 1 0 0 1 24 21 V 23 A 1 1 0 0 1 23 24 H 10 A 2 2 0 0 1 8 22 V 9 A 1 1 0 0 1 9 8 Z" fill="#C86D5E"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M 16 2 H 28 A 2 2 0 0 1 30 4 V 16 A 2 2 0 0 1 28 18 H 16 A 2 2 0 0 1 14 16 V 4 A 2 2 0 0 1 16 2 Z M 19 6 A 1 1 0 0 0 18 7 V 13 A 1 1 0 0 0 19 14 H 25 A 1 1 0 0 0 26 13 V 7 A 1 1 0 0 0 25 6 H 19 Z" fill="#E5A93C"/>
+    </g>
+    <text x="122" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="3" fill="#E5A93C">MODELAPSE</text>
+    <line x1="266" y1="73" x2="266" y2="94" stroke="#253145" stroke-width="1.5"/>
+    <text x="282" y="90" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#A4AEBF">模型纪念碑</text>
     <rect x="1005" y="66" width="107" height="31" rx="16" fill="#C86D5E" fill-opacity="0.18" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="1058.5" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">已化作烟花</text>
   </g>
-  <rect x="88" y="134" width="79" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#ECE8DF" stroke-opacity="0.72" stroke-width="1.2"/><text x="127.5" y="154.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#ECE8DF">OpenAI</text>
-  <rect x="179" y="134" width="92" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#E5A93C" stroke-opacity="0.72" stroke-width="1.2"/><text x="225" y="154.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E5A93C">开天辟地</text>
-  <rect x="283" y="134" width="92" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#A4AEBF" stroke-opacity="0.72" stroke-width="1.2"/><text x="329" y="154.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#A4AEBF">闭源托管</text>
+  <rect x="88" y="134" width="87" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#ECE8DF" stroke-opacity="0.72" stroke-width="1.2"/><text x="131.5" y="154.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#ECE8DF">OpenAI</text>
+  <rect x="187" y="134" width="92" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#E5A93C" stroke-opacity="0.72" stroke-width="1.2"/><text x="233" y="154.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E5A93C">开天辟地</text>
+  <rect x="291" y="134" width="92" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#A4AEBF" stroke-opacity="0.72" stroke-width="1.2"/><text x="337" y="154.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#A4AEBF">闭源托管</text>
   <text x="88" y="238" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="#ECE8DF">GPT-4-0314</text>
   <text x="88" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="600" fill="#C86D5E">2023.03.14 — 2024.06.13  ·  存续 457 天</text>
   <rect x="88" y="322" width="1024" height="164" rx="12" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
@@ -49,6 +53,6 @@
   <text x="118" y="396" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">「一记划开旧历的春雷。后来更快更便宜的版本层出不穷，但许多人仍怀念</text>
   <text x="118" y="430" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">0314 那种不急着偷懒、肯把每一步写满的厚重感。」</text>
   <line x1="88" y1="522" x2="1112" y2="522" stroke="#1C2536" stroke-width="1.5"/>
-  <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">参数 Undisclosed (Sparse MoE Frontier) · 上下文 8K / 32K · 5 件封存标本 · 第一章 · 寒武纪大爆发与百模夜空</text>
+  <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">参数 Undisclosed (Sparse MoE Frontier) · 上下文 8K / 32K · 5 件封存标本 ·…</text>
   <text x="1112" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#E5A93C">modelapse.com/models/gpt-4-0314</text>
 </svg>

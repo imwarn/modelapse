@@ -2,7 +2,7 @@
   "name": "modelapse",
   "version": "0.2.0",
   "private": true,
-  "description": "Modelapse — The Museum of Ephemeral AI Models & Signature Template Tests",
+  "description": "Modelapse — The Time-Lapse Museum of AI Models & Signature Tests",
   "engines": {
     "node": ">=22"
   },

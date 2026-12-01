@@ -1,15 +1,28 @@
 /**
- * [INPUT]: 依赖 react、@tanstack/react-router 的 Link、@modelapse/domain 类型，依赖 ./ExhibitStageView、./SpecimenBadges、../lib/i18n、../lib/museum-types 与 ../lib/template-shard-client
- * [OUTPUT]: 导出 EvolutionStage“一题观四年”交互式演化时间轴主舞台组件
- * [POS]: apps/web/src/components 的镇馆之宝交互舞台，首屏直接使用路由 loader 传入的初始母版展品，切换其他母版时按需拉取静态 JSON 分片
+ * [INPUT]: depends on react, @tanstack/react-router Link, @modelapse/domain Locale & MuseumExhibit, ./ExhibitStageView, ./SpecimenBadges, ../lib/i18n, ../lib/museum-types, and ../lib/template-shard-client
+ * [OUTPUT]: exports EvolutionStage interactive time-lapse filmstrip showcase with one-click playback, reduced-motion safety, and lean homepage DTO shard hydration
+ * [POS]: apps/web/src/components flagship centerpiece on the homepage and template gallery, rendering immediate frame 0 plus full filmstrip metadata while lazy-loading /data/templates/:slug.json on demand
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link } from "@tanstack/react-router";
 import type { Locale, MuseumExhibit } from "@modelapse/domain";
-import { useEffect, useId, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { UI_COPY, formatLifespanStamp, t } from "../lib/i18n";
-import type { ModelBrief, TemplateBrief } from "../lib/museum-types";
+import type {
+  HomeTemplateBrief,
+  ModelBrief,
+  StageCheckpointBrief,
+  StageExhibitDTO,
+} from "../lib/museum-types";
 import {
   fetchTemplateExhibits,
   getCachedTemplateExhibits,
@@ -25,11 +38,106 @@ import {
 
 export interface EvolutionStageProps {
   readonly locale: Locale;
-  readonly templates: readonly TemplateBrief[];
+  readonly templates: readonly HomeTemplateBrief[];
   readonly initialTemplateSlug: string;
-  readonly initialExhibits: readonly MuseumExhibit[];
+  readonly initialExhibits?: readonly StageExhibitDTO[] | undefined;
+  readonly initialCheckpoints?: readonly StageCheckpointBrief[] | undefined;
+  readonly initialExhibit?: StageExhibitDTO | null | undefined;
   readonly modelsBySlug: Readonly<Record<string, ModelBrief>>;
-  readonly lockedTemplateSlug?: string;
+  readonly lockedTemplateSlug?: string | undefined;
+}
+
+const TIMELAPSE_INTERVAL_MS = 1450;
+const TIMELAPSE_REDUCED_INTERVAL_MS = 2400;
+
+function isFullMuseumExhibit(
+  exhibit: StageExhibitDTO,
+): exhibit is MuseumExhibit {
+  return "executionPath" in exhibit && "collector" in exhibit.proof;
+}
+
+function formatFrameNumber(index: number): string {
+  return String(index + 1).padStart(2, "0");
+}
+
+function PrevIcon() {
+  return (
+    <svg
+      width={15}
+      height={15}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M10.5 3.5L6 8l4.5 4.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function NextIcon() {
+  return (
+    <svg
+      width={15}
+      height={15}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M5.5 3.5L10 8l-4.5 4.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function PlayIcon() {
+  return (
+    <svg
+      width={14}
+      height={14}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M4.5 3.2L13 8l-8.5 4.8V3.2z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <svg
+      width={14}
+      height={14}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="4" y="3.2" width="2.8" height="9.6" rx="0.6" fill="currentColor" />
+      <rect
+        x="9.2"
+        y="3.2"
+        width="2.8"
+        height="9.6"
+        rx="0.6"
+        fill="currentColor"
+      />
+    </svg>
+  );
 }
 
 export function EvolutionStage({
@@ -37,27 +145,40 @@ export function EvolutionStage({
   templates,
   initialTemplateSlug,
   initialExhibits,
+  initialCheckpoints,
+  initialExhibit,
   modelsBySlug,
   lockedTemplateSlug,
 }: EvolutionStageProps) {
   const sliderId = useId();
+  const filmstripTrackRef = useRef<HTMLDivElement | null>(null);
+  const frameButtonRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
+  const hasInteractedRef = useRef(false);
 
   const [selectedTemplateSlug, setSelectedTemplateSlug] = useState<string>(
     lockedTemplateSlug ?? initialTemplateSlug ?? templates[0]?.slug ?? "",
   );
   const [exhibitsByTemplate, setExhibitsByTemplate] = useState<
-    Readonly<Record<string, readonly MuseumExhibit[]>>
+    Readonly<Record<string, readonly StageExhibitDTO[]>>
   >(() =>
-    initialTemplateSlug
+    initialTemplateSlug && initialExhibits && initialExhibits.length > 0
       ? { [initialTemplateSlug]: initialExhibits }
       : {},
   );
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
+  const [failedSlug, setFailedSlug] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] =
+    useState<boolean>(false);
 
+  // Only seed the shared template cache when the caller provides a full array of MuseumExhibit.
+  // Never seed partial single-exhibit homepage hydration payloads into templateShardCache.
   useEffect(() => {
-    if (initialTemplateSlug && initialExhibits.length > 0) {
-      seedTemplateShardCache(initialTemplateSlug, initialExhibits);
+    if (initialTemplateSlug && initialExhibits && initialExhibits.length > 0) {
+      if (initialExhibits.every(isFullMuseumExhibit)) {
+        seedTemplateShardCache(initialTemplateSlug, initialExhibits);
+      }
       setExhibitsByTemplate((prev) => ({
         ...prev,
         [initialTemplateSlug]: initialExhibits,
@@ -71,71 +192,260 @@ export function EvolutionStage({
     }
   }, [lockedTemplateSlug]);
 
+  // Track prefers-reduced-motion and pause active playback immediately if enabled.
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) {
+      return;
+    }
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPreference = () => {
+      setPrefersReducedMotion(mq.matches);
+      if (mq.matches) {
+        setIsPlaying(false);
+      }
+    };
+    syncPreference();
+    mq.addEventListener("change", syncPreference);
+    return () => {
+      mq.removeEventListener("change", syncPreference);
+    };
+  }, []);
+
+  // Automatically pause playback when the browser tab loses visibility.
+  useEffect(() => {
+    if (typeof document === "undefined") {
+      return;
+    }
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        setIsPlaying(false);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
   const activeTemplate =
     templates.find((tpl) => tpl.slug === selectedTemplateSlug) ??
     templates[0] ??
     null;
 
   const activeSlug = activeTemplate?.slug ?? "";
-  const exhibits = exhibitsByTemplate[activeSlug] ?? [];
+  const loadedExhibits = exhibitsByTemplate[activeSlug];
+
+  const checkpoints = useMemo<readonly StageCheckpointBrief[]>(() => {
+    if (loadedExhibits && loadedExhibits.length > 0) {
+      return loadedExhibits.map((item) => ({
+        id: item.id,
+        modelSlug: item.modelSlug,
+        capturedAt: item.capturedAt,
+      }));
+    }
+    if (
+      activeSlug === initialTemplateSlug &&
+      initialCheckpoints &&
+      initialCheckpoints.length > 0
+    ) {
+      return initialCheckpoints;
+    }
+    if (activeSlug === initialTemplateSlug && initialExhibit) {
+      return [
+        {
+          id: initialExhibit.id,
+          modelSlug: initialExhibit.modelSlug,
+          capturedAt: initialExhibit.capturedAt,
+        },
+      ];
+    }
+    return [];
+  }, [
+    activeSlug,
+    initialCheckpoints,
+    initialExhibit,
+    initialTemplateSlug,
+    loadedExhibits,
+  ]);
+
+  const maxIndex = Math.max(0, checkpoints.length - 1);
+  const clampedIndex = Math.min(activeIndex, maxIndex);
+  const activeCheckpoint = checkpoints[clampedIndex] ?? null;
+
+  const currentExhibit: StageExhibitDTO | null = useMemo(() => {
+    if (loadedExhibits && loadedExhibits.length > 0) {
+      return loadedExhibits[clampedIndex] ?? null;
+    }
+    if (
+      activeSlug === initialTemplateSlug &&
+      initialExhibit &&
+      (!activeCheckpoint || activeCheckpoint.id === initialExhibit.id)
+    ) {
+      return initialExhibit;
+    }
+    return null;
+  }, [
+    activeCheckpoint,
+    activeSlug,
+    clampedIndex,
+    initialExhibit,
+    initialTemplateSlug,
+    loadedExhibits,
+  ]);
+
+  const needsShard =
+    Boolean(activeSlug) &&
+    !loadedExhibits &&
+    (activeSlug !== initialTemplateSlug ||
+      clampedIndex > 0 ||
+      isPlaying ||
+      !initialExhibit);
+
+  const loadTemplateShard = useCallback(
+    (slug: string) => {
+      if (!slug) {
+        return;
+      }
+      const cached = getCachedTemplateExhibits(slug);
+      if (cached) {
+        setExhibitsByTemplate((prev) => ({ ...prev, [slug]: cached }));
+        setFailedSlug((current) => (current === slug ? null : current));
+        return;
+      }
+
+      setLoadingSlug(slug);
+      setFailedSlug((current) => (current === slug ? null : current));
+      void fetchTemplateExhibits(slug, modelsBySlug)
+        .then((loaded) => {
+          setExhibitsByTemplate((prev) => ({ ...prev, [slug]: loaded }));
+        })
+        .catch(() => {
+          setFailedSlug(slug);
+          setIsPlaying(false);
+        })
+        .finally(() => {
+          setLoadingSlug((current) => (current === slug ? null : current));
+        });
+    },
+    [modelsBySlug],
+  );
 
   useEffect(() => {
+    if (!needsShard || loadingSlug === activeSlug || failedSlug === activeSlug) {
+      return;
+    }
+    loadTemplateShard(activeSlug);
+  }, [activeSlug, failedSlug, loadTemplateShard, loadingSlug, needsShard]);
+
+  // Reset frame index and stop playback when switching templates.
+  const handleSelectTemplate = (slug: string) => {
+    if (slug === activeSlug) {
+      return;
+    }
+    hasInteractedRef.current = true;
+    setIsPlaying(false);
     setActiveIndex(0);
-  }, [activeSlug]);
+    const cached = getCachedTemplateExhibits(slug);
+    if (cached && !exhibitsByTemplate[slug]) {
+      setExhibitsByTemplate((prev) => ({ ...prev, [slug]: cached }));
+    }
+    setSelectedTemplateSlug(slug);
+  };
 
+  const selectFrame = useCallback((nextIndex: number) => {
+    hasInteractedRef.current = true;
+    setIsPlaying(false);
+    setActiveIndex(nextIndex);
+  }, []);
+
+  const handleTogglePlayback = () => {
+    if (maxIndex <= 0) {
+      return;
+    }
+    hasInteractedRef.current = true;
+    if (isPlaying) {
+      setIsPlaying(false);
+      return;
+    }
+    if (clampedIndex >= maxIndex) {
+      setActiveIndex(0);
+    }
+    setIsPlaying(true);
+  };
+
+  // Drive time-lapse stepping once the full template shard is loaded.
   useEffect(() => {
-    if (!activeSlug || exhibitsByTemplate[activeSlug]) {
+    if (!isPlaying || !loadedExhibits || loadedExhibits.length <= 1) {
       return;
     }
-
-    const cached = getCachedTemplateExhibits(activeSlug);
-    if (cached) {
-      setExhibitsByTemplate((prev) => ({ ...prev, [activeSlug]: cached }));
-      return;
-    }
-
-    let cancelled = false;
-    setLoadingSlug(activeSlug);
-    void fetchTemplateExhibits(activeSlug, modelsBySlug)
-      .then((loaded) => {
-        if (cancelled) {
-          return;
+    const intervalMs = prefersReducedMotion
+      ? TIMELAPSE_REDUCED_INTERVAL_MS
+      : TIMELAPSE_INTERVAL_MS;
+    const stepForward = () => {
+      setActiveIndex((prev) => {
+        if (prev >= loadedExhibits.length - 1) {
+          setIsPlaying(false);
+          return prev;
         }
-        setExhibitsByTemplate((prev) => ({ ...prev, [activeSlug]: loaded }));
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setExhibitsByTemplate((prev) => ({ ...prev, [activeSlug]: [] }));
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoadingSlug((current) => (current === activeSlug ? null : current));
-        }
+        return prev + 1;
       });
+    };
+
+    let intervalId: number | undefined;
+    const initialDelay = prefersReducedMotion ? intervalMs : 380;
+    const startTimeoutId = window.setTimeout(() => {
+      stepForward();
+      intervalId = window.setInterval(stepForward, intervalMs);
+    }, initialDelay);
 
     return () => {
-      cancelled = true;
+      window.clearTimeout(startTimeoutId);
+      if (intervalId !== undefined) {
+        window.clearInterval(intervalId);
+      }
     };
-  }, [activeSlug, exhibitsByTemplate, modelsBySlug]);
+  }, [isPlaying, loadedExhibits, prefersReducedMotion]);
+
+  // Keep the active filmstrip frame centered horizontally without ever scrolling the page vertically.
+  useEffect(() => {
+    if (!hasInteractedRef.current) {
+      return;
+    }
+    const track = filmstripTrackRef.current;
+    const frameEl = frameButtonRefs.current.get(clampedIndex);
+    if (!track || !frameEl) {
+      return;
+    }
+    const targetLeft =
+      frameEl.offsetLeft - (track.clientWidth - frameEl.clientWidth) / 2;
+    const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+    const clampedLeft = Math.max(0, Math.min(targetLeft, maxScrollLeft));
+    track.scrollTo({
+      left: clampedLeft,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  }, [clampedIndex, activeSlug, prefersReducedMotion]);
 
   if (!activeTemplate) {
     return null;
   }
 
-  const isLoading = loadingSlug === activeSlug && exhibits.length === 0;
-  if (!isLoading && exhibits.length === 0) {
+  const isShardLoading = loadingSlug === activeSlug;
+  const hasAnyFrames = checkpoints.length > 0;
+  if (!isShardLoading && !hasAnyFrames && failedSlug !== activeSlug) {
     return null;
   }
 
-  const clampedIndex = Math.min(activeIndex, Math.max(0, exhibits.length - 1));
-  const currentExhibit = exhibits[clampedIndex] ?? null;
-  const currentModel = currentExhibit
-    ? (modelsBySlug[currentExhibit.modelSlug] ?? null)
+  const activeModelSlug =
+    currentExhibit?.modelSlug ?? activeCheckpoint?.modelSlug ?? "";
+  const currentModel = activeModelSlug
+    ? (modelsBySlug[activeModelSlug] ?? null)
     : null;
-  const maxIndex = Math.max(0, exhibits.length - 1);
   const progressPercent =
     maxIndex > 0 ? Math.round((clampedIndex / maxIndex) * 100) : 100;
+  const activeReleaseStamp = currentModel
+    ? currentModel.releasedAt.slice(0, 7)
+    : (activeCheckpoint?.capturedAt.slice(0, 7) ?? "");
 
   return (
     <section
@@ -143,19 +453,13 @@ export function EvolutionStage({
       aria-label={t(UI_COPY.home.stageTitle, locale)}
     >
       <div className="stage-toolbar">
-        <div>
-          <h2 className="section-title" style={{ fontSize: "1.45rem" }}>
+        <div className="stage-toolbar__heading">
+          <h2 className="section-title stage-toolbar__title">
             {lockedTemplateSlug
               ? t(activeTemplate.title, locale)
               : t(UI_COPY.home.stageTitle, locale)}
           </h2>
-          <p
-            style={{
-              margin: "0.2rem 0 0",
-              fontSize: "0.86rem",
-              color: "var(--ink-muted)",
-            }}
-          >
+          <p className="stage-toolbar__hint">
             {t(UI_COPY.home.stageHint, locale)}
           </p>
         </div>
@@ -168,7 +472,7 @@ export function EvolutionStage({
                 type="button"
                 className="tab-btn"
                 aria-pressed={tpl.slug === activeTemplate.slug}
-                onClick={() => setSelectedTemplateSlug(tpl.slug)}
+                onClick={() => handleSelectTemplate(tpl.slug)}
               >
                 {t(tpl.title, locale)}
               </button>
@@ -179,54 +483,49 @@ export function EvolutionStage({
         )}
       </div>
 
-      {isLoading || !currentExhibit ? (
-        <div
-          style={{
-            padding: "3rem 1.5rem",
-            textAlign: "center",
-            color: "var(--ink-muted)",
-          }}
-        >
-          <span className="mono-stamp">
-            {t(UI_COPY.compare.loadingShard, locale)}
-          </span>
-        </div>
-      ) : (
-        <>
-          <div className="stage-body">
-            <div className="stage-canvas-col">
-              <ExhibitStageView
-                exhibit={currentExhibit}
-                locale={locale}
-                size="default"
-                autoLaunchSandbox={currentExhibit.renderMode === "html_sandbox"}
-              />
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: "0.86rem",
-                  color: "var(--ink-muted)",
-                }}
-              >
-                {t(activeTemplate.watchFor, locale)}
-              </p>
+      <div className="stage-body">
+        <div className="stage-canvas-col">
+          {currentExhibit ? (
+            <ExhibitStageView
+              exhibit={currentExhibit}
+              locale={locale}
+              size="default"
+              autoLaunchSandbox={currentExhibit.renderMode === "html_sandbox"}
+            />
+          ) : (
+            <div className="specimen-frame stage-loading-frame" role="status">
+              <span className="mono-stamp">
+                {failedSlug === activeSlug
+                  ? locale === "en"
+                    ? "Unable to load this template shard."
+                    : "该母版标本分片加载失败。"
+                  : t(UI_COPY.compare.loadingShard, locale)}
+              </span>
+              {failedSlug === activeSlug ? (
+                <button
+                  type="button"
+                  className="action-btn action-btn--subtle"
+                  onClick={() => loadTemplateShard(activeSlug)}
+                >
+                  <span>{locale === "en" ? "Retry" : "重试加载"}</span>
+                </button>
+              ) : null}
             </div>
+          )}
 
-            <aside className="stage-plaque-col">
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.85rem",
-                }}
-              >
-                <div className="badge-row">
-                  {currentModel ? (
-                    <LifecycleBadge
-                      status={currentModel.status}
-                      locale={locale}
-                    />
-                  ) : null}
+          <p className="stage-watch-note">
+            {t(activeTemplate.watchFor, locale)}
+          </p>
+        </div>
+
+        <aside className="stage-plaque-col">
+          <div className="stage-plaque__content">
+            <div className="badge-row">
+              {currentModel ? (
+                <LifecycleBadge status={currentModel.status} locale={locale} />
+              ) : null}
+              {currentExhibit ? (
+                <>
                   <VerdictBadge
                     verdict={currentExhibit.verdict}
                     locale={locale}
@@ -236,147 +535,216 @@ export function EvolutionStage({
                     evidenceLevel={currentExhibit.evidenceLevel}
                     locale={locale}
                   />
-                </div>
+                </>
+              ) : null}
+            </div>
 
-                <div>
-                  <h3
-                    className="section-title"
-                    style={{ fontSize: "1.75rem" }}
-                    translate="no"
-                  >
-                    <span>
-                      {currentModel ? currentModel.name : currentExhibit.modelSlug}
-                    </span>
-                  </h3>
-                  {currentModel ? (
-                    <div
-                      className="mono-stamp"
-                      style={{ marginTop: "0.25rem" }}
-                    >
-                      <span translate="no">{currentModel.providerName}</span>
-                      {" · "}
-                      <span>
-                        {formatLifespanStamp(
-                          currentModel.releasedAt,
-                          currentModel.retiredAt,
-                          locale,
-                        )}
-                      </span>
-                    </div>
-                  ) : null}
+            <div className="stage-plaque__identity">
+              <h3 className="section-title stage-plaque__model" translate="no">
+                <span>
+                  {currentModel
+                    ? currentModel.name
+                    : activeModelSlug || t(activeTemplate.title, locale)}
+                </span>
+              </h3>
+              {currentModel ? (
+                <div className="mono-stamp stage-plaque__lifespan">
+                  <span translate="no">{currentModel.providerName}</span>
+                  {" · "}
+                  <span>
+                    {formatLifespanStamp(
+                      currentModel.releasedAt,
+                      currentModel.retiredAt,
+                      locale,
+                    )}
+                  </span>
                 </div>
+              ) : null}
+            </div>
 
-                <p style={{ margin: 0, fontWeight: 500, fontSize: "0.95rem" }}>
+            {currentExhibit ? (
+              <>
+                <p className="stage-plaque__title">
                   {t(currentExhibit.title, locale)}
                 </p>
-
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "0.9rem",
-                    color: "var(--ink-muted)",
-                  }}
-                >
+                <p className="stage-plaque__note">
                   {t(currentExhibit.curatorNote, locale)}
                 </p>
+              </>
+            ) : (
+              <p className="stage-plaque__note" role="status">
+                {t(UI_COPY.compare.loadingShard, locale)}
+              </p>
+            )}
 
-                {currentModel ? (
-                  <blockquote className="epitaph-quote">
-                    {t(currentModel.curatorEpitaph, locale)}
-                  </blockquote>
-                ) : null}
-              </div>
+            {currentModel ? (
+              <blockquote className="epitaph-quote">
+                {t(currentModel.curatorEpitaph, locale)}
+              </blockquote>
+            ) : null}
+          </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "0.65rem 1.15rem",
-                  paddingTop: "0.9rem",
-                  borderTop: "1px solid var(--border)",
-                }}
+          <div className="stage-plaque__links">
+            {currentModel ? (
+              <Link
+                to="/{-$locale}/models/$modelSlug"
+                params={{ locale, modelSlug: currentModel.slug }}
+                className="text-link"
               >
-                {currentModel ? (
-                  <Link
-                    to="/{-$locale}/models/$modelSlug"
-                    params={{ locale, modelSlug: currentModel.slug }}
-                    className="text-link"
-                  >
-                    {t(UI_COPY.stage.inspectMonument, locale)}
-                  </Link>
-                ) : null}
-                <Link
-                  to="/{-$locale}/exhibits/$exhibitId"
-                  params={{ locale, exhibitId: currentExhibit.id }}
-                  className="text-link"
-                >
-                  {t(UI_COPY.stage.inspectExhibit, locale)}
-                </Link>
-                <Link
-                  to="/{-$locale}/compare"
-                  params={{ locale }}
-                  search={{ template: activeTemplate.slug }}
-                  className="text-link"
-                >
-                  {t(UI_COPY.stage.compareTemplate, locale)}
-                </Link>
-              </div>
-            </aside>
-          </div>
-
-          <div className="stage-timeline">
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "0.75rem",
-              }}
+                {t(UI_COPY.stage.inspectMonument, locale)}
+              </Link>
+            ) : null}
+            {currentExhibit ? (
+              <Link
+                to="/{-$locale}/exhibits/$exhibitId"
+                params={{ locale, exhibitId: currentExhibit.id }}
+                className="text-link"
+              >
+                {t(UI_COPY.stage.inspectExhibit, locale)}
+              </Link>
+            ) : null}
+            <Link
+              to="/{-$locale}/compare"
+              params={{ locale }}
+              search={{ template: activeTemplate.slug }}
+              className="text-link"
             >
-              <label htmlFor={sliderId} className="mono-stamp">
-                <span>{t(UI_COPY.stage.sliderLabel, locale)}</span>{" "}
-                <span translate="no">
-                  {`(${clampedIndex + 1} / ${exhibits.length})`}
-                </span>
-              </label>
-              <span className="mono-stamp" translate="no">
-                {currentModel ? currentModel.releasedAt.slice(0, 7) : ""}
-              </span>
-            </div>
+              {t(UI_COPY.stage.compareTemplate, locale)}
+            </Link>
+          </div>
+        </aside>
+      </div>
 
-            <input
-              id={sliderId}
-              type="range"
-              className="timeline-range"
-              min={0}
-              max={maxIndex}
-              step={1}
-              value={clampedIndex}
-              style={{ "--progress": `${progressPercent}%` } as CSSProperties}
-              onChange={(event) => setActiveIndex(Number(event.target.value))}
+      <div className="stage-timeline">
+        <div className="filmstrip-bar">
+          <div className="filmstrip-controls">
+            <button
+              type="button"
+              className="filmstrip-btn filmstrip-btn--icon"
+              aria-label={t(UI_COPY.stage.prevSpecimen, locale)}
+              title={t(UI_COPY.stage.prevSpecimen, locale)}
+              disabled={clampedIndex <= 0 || !hasAnyFrames}
+              onClick={() => selectFrame(Math.max(0, clampedIndex - 1))}
+            >
+              <PrevIcon />
+            </button>
+
+            <button
+              type="button"
+              className={`filmstrip-btn filmstrip-btn--play ${isPlaying ? "is-playing" : ""}`}
               disabled={maxIndex === 0}
-            />
+              onClick={handleTogglePlayback}
+            >
+              {isPlaying ? <PauseIcon /> : <PlayIcon />}
+              <span>
+                {isPlaying
+                  ? t(UI_COPY.stage.pauseTimelapse, locale)
+                  : t(UI_COPY.stage.playTimelapse, locale)}
+              </span>
+            </button>
 
-            <div className="timeline-nodes">
-              {exhibits.map((item, idx) => {
-                const m = modelsBySlug[item.modelSlug];
-                const year = (m?.releasedAt ?? item.capturedAt).slice(0, 4);
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`node-pill ${idx === clampedIndex ? "is-active" : ""}`}
-                    onClick={() => setActiveIndex(idx)}
-                  >
-                    <span className="node-year">{year}</span>
-                    <span>{m ? m.name : item.modelSlug}</span>
-                  </button>
-                );
-              })}
+            <button
+              type="button"
+              className="filmstrip-btn filmstrip-btn--icon"
+              aria-label={t(UI_COPY.stage.nextSpecimen, locale)}
+              title={t(UI_COPY.stage.nextSpecimen, locale)}
+              disabled={clampedIndex >= maxIndex || !hasAnyFrames}
+              onClick={() => selectFrame(Math.min(maxIndex, clampedIndex + 1))}
+            >
+              <NextIcon />
+            </button>
+          </div>
+
+          <div className="filmstrip-telemetry">
+            <label htmlFor={sliderId} className="mono-stamp filmstrip-label">
+              <span>{t(UI_COPY.stage.sliderLabel, locale)}</span>
+            </label>
+            <div className="filmstrip-readout mono-stamp" translate="no">
+              <span className="filmstrip-readout__counter">
+                {`${formatFrameNumber(clampedIndex)} / ${String(Math.max(checkpoints.length, 1)).padStart(2, "0")}`}
+              </span>
+              {activeReleaseStamp ? (
+                <span className="filmstrip-readout__date">
+                  {activeReleaseStamp}
+                </span>
+              ) : null}
             </div>
           </div>
-        </>
-      )}
+        </div>
+
+        <input
+          id={sliderId}
+          type="range"
+          className="timeline-range"
+          min={0}
+          max={maxIndex}
+          step={1}
+          value={clampedIndex}
+          aria-valuetext={
+            currentModel
+              ? `${formatFrameNumber(clampedIndex)} / ${checkpoints.length} — ${currentModel.name} (${activeReleaseStamp})`
+              : undefined
+          }
+          style={{ "--progress": `${progressPercent}%` } as CSSProperties}
+          onChange={(event) => selectFrame(Number(event.target.value))}
+          disabled={maxIndex === 0}
+        />
+
+        {hasAnyFrames ? (
+          <div
+            ref={filmstripTrackRef}
+            className="filmstrip-track"
+            role="group"
+            aria-label={t(UI_COPY.stage.filmstripLabel, locale)}
+          >
+            {checkpoints.map((item, idx) => {
+              const model = modelsBySlug[item.modelSlug];
+              const yearMonth = (model?.releasedAt ?? item.capturedAt).slice(
+                0,
+                7,
+              );
+              const isActive = idx === clampedIndex;
+              const statusClass =
+                model?.status === "retired"
+                  ? "filmstrip-dot--retired"
+                  : model?.status === "sunset_announced"
+                    ? "filmstrip-dot--sunset"
+                    : "filmstrip-dot--active";
+
+              return (
+                <button
+                  key={item.id}
+                  ref={(node) => {
+                    if (node) {
+                      frameButtonRefs.current.set(idx, node);
+                    } else {
+                      frameButtonRefs.current.delete(idx);
+                    }
+                  }}
+                  type="button"
+                  className={`filmstrip-frame ${isActive ? "is-active" : ""}`}
+                  aria-current={isActive ? "step" : undefined}
+                  onClick={() => selectFrame(idx)}
+                >
+                  <span className="filmstrip-frame__meta" translate="no">
+                    <span className="filmstrip-frame__index">
+                      {formatFrameNumber(idx)}
+                    </span>
+                    <span className="filmstrip-frame__date">{yearMonth}</span>
+                    <span
+                      className={`filmstrip-dot ${statusClass}`}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <span className="filmstrip-frame__name" translate="no">
+                    {model ? model.name : item.modelSlug}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

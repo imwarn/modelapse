@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 无外部运行依赖，纯 TypeScript SVG 原语与排版测量模块
- * [OUTPUT]: 导出 OG 画布常量（PALETTE/FONT_*）、strict XML 转义器 escapeXml、CJK 感知换行截断 wrapDisplayLines 及天文台标本框原语（renderPosterShell/renderPill/renderPillRow/renderMetricGrid/renderTextLines）
- * [POS]: apps/cli/src/og-cards.ts 的底层零依赖 SVG 排版与安全转义原语模块
+ * [OUTPUT]: 导出 OG 画布常量（PALETTE/FONT_*）、strict XML 转义器 escapeXml、CJK 感知换行截断 wrapDisplayLines、延时叠影切片品牌徽标 renderBrandMark 及天文台标本框原语（renderPosterShell/renderPill/renderPillRow/renderMetricGrid/renderTextLines）
+ * [POS]: apps/cli/src/og-cards.ts 的底层零依赖 SVG 排版、品牌徽标与安全转义原语模块
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -52,32 +52,49 @@ export function escapeXml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function charVisualUnits(char: string): number {
+function charVisualUnits(char: string, monospace = false): number {
   const code = char.codePointAt(0) ?? 0;
   if (code > 0x2e7f) return 1.0;
-  if (char === " " || char === "i" || char === "l" || char === "I" || char === ".") {
-    return 0.36;
+  if (monospace) return 0.62;
+  if (
+    char === " " ||
+    char === "i" ||
+    char === "l" ||
+    char === "I" ||
+    char === "." ||
+    char === "," ||
+    char === ":" ||
+    char === ";"
+  ) {
+    return 0.38;
   }
-  if (char === "W" || char === "M" || char === "—") {
-    return 0.85;
+  if (char === "W" || char === "M" || char === "—" || char === "…") {
+    return 0.96;
   }
-  return 0.56;
+  if (code >= 0x41 && code <= 0x5a) {
+    return 0.72;
+  }
+  return 0.62;
 }
 
-function measureVisualUnits(text: string): number {
+function measureVisualUnits(text: string, monospace = false): number {
   let total = 0;
   for (const ch of text) {
-    total += charVisualUnits(ch);
+    total += charVisualUnits(ch, monospace);
   }
   return total;
 }
 
-function truncateLine(text: string, maxUnits: number): string {
+function truncateLine(
+  text: string,
+  maxUnits: number,
+  monospace = false,
+): string {
   const target = Math.max(2, maxUnits - 1);
   let out = "";
   let units = 0;
   for (const ch of text) {
-    const next = units + charVisualUnits(ch);
+    const next = units + charVisualUnits(ch, monospace);
     if (next > target) break;
     out += ch;
     units = next;
@@ -89,6 +106,7 @@ export function wrapDisplayLines(
   rawText: string,
   maxUnits: number,
   maxLines: number,
+  monospace = false,
 ): string[] {
   const normalized = rawText.replace(/\s+/g, " ").trim();
   if (!normalized || maxLines <= 0) return [];
@@ -104,7 +122,7 @@ export function wrapDisplayLines(
 
     while (end < chars.length) {
       const ch = chars[end]!;
-      const nextUnits = units + charVisualUnits(ch);
+      const nextUnits = units + charVisualUnits(ch, monospace);
       if (nextUnits > maxUnits) break;
       if (ch === " ") lastSpace = end;
       units = nextUnits;
@@ -118,7 +136,9 @@ export function wrapDisplayLines(
     }
 
     if (lines.length === maxLines - 1) {
-      lines.push(truncateLine(chars.slice(cursor).join("").trim(), maxUnits));
+      lines.push(
+        truncateLine(chars.slice(cursor).join("").trim(), maxUnits, monospace),
+      );
       break;
     }
 
@@ -228,13 +248,15 @@ export function renderHeadingBlock(options: {
   readonly isEn: boolean;
   readonly titleFontSize?: number;
 }): string {
+  const titleFontSize = options.titleFontSize ?? 40;
+  const titleMaxUnits = Math.floor((1024 * 0.94) / titleFontSize);
   return [
     renderTextLines({
       x: 88,
       y: 170,
-      lines: wrapDisplayLines(options.title, options.isEn ? 38 : 24, 1),
+      lines: wrapDisplayLines(options.title, titleMaxUnits, 1),
       lineHeight: 50,
-      fontSize: options.titleFontSize ?? 40,
+      fontSize: titleFontSize,
       fontFamily: FONT_SERIF,
       fill: PALETTE.ink,
       fontWeight: "700",
@@ -242,7 +264,7 @@ export function renderHeadingBlock(options: {
     renderTextLines({
       x: 88,
       y: 222,
-      lines: wrapDisplayLines(options.lead, options.isEn ? 72 : 44, 2),
+      lines: wrapDisplayLines(options.lead, options.isEn ? 48 : 44, 2),
       lineHeight: 28,
       fontSize: 19,
       fontFamily: FONT_SANS,
@@ -271,6 +293,21 @@ export function renderMetricGrid(
     .join("\n  ");
 }
 
+/**
+ * Renders the unified Modelapse Time-Lapse Frames emblem (32x32 base coordinate grid)
+ * scaled cleanly into OG social cards.
+ */
+export function renderBrandMark(x: number, y: number, size = 24): string {
+  const scale = Number((size / 32).toFixed(4));
+  return [
+    `<g transform="translate(${x} ${y}) scale(${scale})">`,
+    `      <path d="M 3 14 H 5 A 1 1 0 0 1 6 15 V 25 A 1 1 0 0 0 7 26 H 17 A 1 1 0 0 1 18 27 V 29 A 1 1 0 0 1 17 30 H 4 A 2 2 0 0 1 2 28 V 15 A 1 1 0 0 1 3 14 Z" fill="${PALETTE.subtle}"/>`,
+    `      <path d="M 9 8 H 11 A 1 1 0 0 1 12 9 V 19 A 1 1 0 0 0 13 20 H 23 A 1 1 0 0 1 24 21 V 23 A 1 1 0 0 1 23 24 H 10 A 2 2 0 0 1 8 22 V 9 A 1 1 0 0 1 9 8 Z" fill="${PALETTE.copper}"/>`,
+    `      <path fill-rule="evenodd" clip-rule="evenodd" d="M 16 2 H 28 A 2 2 0 0 1 30 4 V 16 A 2 2 0 0 1 28 18 H 16 A 2 2 0 0 1 14 16 V 4 A 2 2 0 0 1 16 2 Z M 19 6 A 1 1 0 0 0 18 7 V 13 A 1 1 0 0 0 19 14 H 25 A 1 1 0 0 0 26 13 V 7 A 1 1 0 0 0 25 6 H 19 Z" fill="${PALETTE.gold}"/>`,
+    `    </g>`,
+  ].join("\n");
+}
+
 export function renderPosterShell(options: {
   readonly ariaLabel: string;
   readonly eyebrow: string;
@@ -289,6 +326,27 @@ export function renderPosterShell(options: {
     alignRight: true,
     filled: true,
   });
+
+  const eyebrowBudgetPx = Math.max(160, 1112 - topPill.width - 28 - 282);
+  const safeEyebrow =
+    wrapDisplayLines(
+      options.eyebrow,
+      Math.floor((eyebrowBudgetPx * 0.94) / 16),
+      1,
+    )[0] ?? options.eyebrow;
+
+  const footerRightWidthPx = measureVisualUnits(options.footerRight, true) * 15;
+  const footerLeftBudgetPx = Math.max(
+    240,
+    1112 - 88 - footerRightWidthPx - 28,
+  );
+  const safeFooterLeft =
+    wrapDisplayLines(
+      options.footerLeft,
+      Math.floor((footerLeftBudgetPx * 0.96) / 15),
+      1,
+      true,
+    )[0] ?? options.footerLeft;
 
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,
@@ -325,15 +383,15 @@ export function renderPosterShell(options: {
     `    <circle cx="1055" cy="195" r="4" fill="${PALETTE.gold}"/>`,
     `  </g>`,
     `  <g>`,
-    `    <path d="M 96 74 L 99 81 L 106 84 L 99 87 L 96 94 L 93 87 L 86 84 L 93 81 Z" fill="${PALETTE.gold}"/>`,
-    `    <text x="116" y="90" font-family="${FONT_MONO}" font-size="18" font-weight="700" letter-spacing="3" fill="${PALETTE.gold}">MODELAPSE</text>`,
-    `    <line x1="258" y1="73" x2="258" y2="94" stroke="${PALETTE.border}" stroke-width="1.5"/>`,
-    `    <text x="274" y="90" font-family="${FONT_SANS}" font-size="16" font-weight="500" fill="${PALETTE.muted}">${escapeXml(options.eyebrow)}</text>`,
+    `    ${renderBrandMark(88, 71, 24)}`,
+    `    <text x="122" y="90" font-family="${FONT_MONO}" font-size="18" font-weight="700" letter-spacing="3" fill="${PALETTE.gold}">MODELAPSE</text>`,
+    `    <line x1="266" y1="73" x2="266" y2="94" stroke="${PALETTE.border}" stroke-width="1.5"/>`,
+    `    <text x="282" y="90" font-family="${FONT_SANS}" font-size="16" font-weight="500" fill="${PALETTE.muted}">${escapeXml(safeEyebrow)}</text>`,
     `    ${topPill.svg}`,
     `  </g>`,
     `  ${options.bodySvg}`,
     `  <line x1="88" y1="522" x2="1112" y2="522" stroke="${PALETTE.borderSoft}" stroke-width="1.5"/>`,
-    `  <text x="88" y="556" font-family="${FONT_MONO}" font-size="15" fill="${PALETTE.subtle}">${escapeXml(options.footerLeft)}</text>`,
+    `  <text x="88" y="556" font-family="${FONT_MONO}" font-size="15" fill="${PALETTE.subtle}">${escapeXml(safeFooterLeft)}</text>`,
     `  <text x="1112" y="556" text-anchor="end" font-family="${FONT_MONO}" font-size="15" font-weight="600" fill="${PALETTE.gold}">${escapeXml(options.footerRight)}</text>`,
     `</svg>`,
     "",

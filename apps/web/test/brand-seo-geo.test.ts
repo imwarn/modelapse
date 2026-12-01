@@ -1,0 +1,396 @@
+/**
+ * [INPUT]: depends on node:fs, node:path, react, react-dom/server, vitest, ../src/components/BrandMark, ../src/components/SunsetRadar, ../src/lib/i18n, and ../src/lib/seo
+ * [OUTPUT]: verifies brand positioning, BrandMark SVG, localized footer stats, imwarn/modelapse repository links, Favicon/App Icons/Manifest/WOFF2/PNG OG binary integrity, full-route Schema.org JSON-LD, GEO llms*.txt & _headers, and prerendered home HTML slimming & clean sitemap
+ * [POS]: apps/web/test dedicated Brand, SEO/GEO, static asset integrity, and performance regression suite
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { BrandMark } from "../src/components/BrandMark";
+import { SunsetRadar } from "../src/components/SunsetRadar";
+import {
+  REPOSITORY_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  UI_COPY,
+  formatCatalogStats,
+} from "../src/lib/i18n";
+import {
+  DEFAULT_ROBOTS,
+  NOINDEX_ROBOTS,
+  ORGANIZATION_LOGO_URL,
+  buildBreadcrumbJsonLd,
+  buildCollectionPageJsonLd,
+  buildExhibitJsonLd,
+  buildGraphJsonLd,
+  buildJournalArticleJsonLd,
+  buildModelMonumentJsonLd,
+  buildOrganizationJsonLd,
+  buildRouteHead,
+  buildTemplateJsonLd,
+  buildWebsiteJsonLd,
+  resolveOgImageUrl,
+} from "../src/lib/seo";
+
+const WEB_ROOT = resolve(import.meta.dirname, "..");
+const PUBLIC_DIR = resolve(WEB_ROOT, "public");
+const DIST_CLIENT_DIR = resolve(WEB_ROOT, "dist", "client");
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+function readPngDimensions(filePath: string): {
+  readonly validPng: boolean;
+  readonly width: number;
+  readonly height: number;
+} {
+  const buf = readFileSync(filePath);
+  const validPng = buf.length >= 24 && buf.subarray(0, 8).equals(PNG_MAGIC);
+  return {
+    validPng,
+    width: validPng ? buf.readUInt32BE(16) : 0,
+    height: validPng ? buf.readUInt32BE(20) : 0,
+  };
+}
+
+describe("brand positioning, BrandMark, localized stats & SunsetRadar links", () => {
+  it("aligns global brand copy with Model + Time-lapse positioning and imwarn/modelapse repo", () => {
+    expect(SITE_NAME).toBe("Modelapse");
+    expect(REPOSITORY_URL).toBe("https://github.com/imwarn/modelapse");
+    expect(UI_COPY.siteTagline.zh).toContain("AI 模型演化");
+    expect(UI_COPY.siteTagline.en).toContain("Time-Lapse Museum");
+    expect(SITE_DESCRIPTION.zh).toContain("AI 模型演化与经典实测数字博物馆");
+    expect(SITE_DESCRIPTION.en).toContain("time-lapse museum");
+    expect(UI_COPY.a11y.skipToMain.zh.length).toBeGreaterThan(0);
+    expect(UI_COPY.stage.playTimelapse.en).toContain("Time-Lapse");
+    expect(UI_COPY.stage.pauseTimelapse.zh).toContain("暂停");
+  });
+
+  it("formats localized catalog stats for footer in both zh and en", () => {
+    const sample = { monumentCount: 39, templateCount: 10, exhibitCount: 216 };
+    expect(formatCatalogStats(sample, "zh")).toBe(
+      "39 座模型 · 10 套母版 · 216 件标本",
+    );
+    expect(formatCatalogStats(sample, "en")).toBe(
+      "39 Models · 10 Templates · 216 Specimens",
+    );
+  });
+
+  it("renders BrandMark as accessible Time-Lapse Frames inline SVG", () => {
+    const decorativeHtml = renderToStaticMarkup(
+      createElement(BrandMark, { size: 26 }),
+    );
+    expect(decorativeHtml).toContain('viewBox="0 0 32 32"');
+    expect(decorativeHtml).toContain('aria-hidden="true"');
+    expect(decorativeHtml).toContain("var(--accent");
+
+    const labeledHtml = renderToStaticMarkup(
+      createElement(BrandMark, {
+        decorative: false,
+        title: "Modelapse Emblem",
+      }),
+    );
+    expect(labeledHtml).toContain('role="img"');
+    expect(labeledHtml).toContain('aria-label="Modelapse Emblem"');
+  });
+
+  it("renders SunsetRadar GitHub contribution links pointing to imwarn/modelapse", () => {
+    const html = renderToStaticMarkup(
+      createElement(SunsetRadar, { entries: [], locale: "zh" }),
+    );
+    expect(html).toContain(
+      "https://github.com/imwarn/modelapse/issues/new?template=donate-relic.yml",
+    );
+    expect(html).toContain(
+      "https://github.com/imwarn/modelapse/blob/main/CONTRIBUTING.md",
+    );
+    expect(html).not.toContain("github.com/modelapse");
+  });
+});
+
+describe("Favicon, App Icons, Manifest, self-hosted fonts & PNG OG assets", () => {
+  it("ships valid binary favicon.ico, adaptive favicon.svg, PNG app icons, and site.webmanifest", () => {
+    const ico = readFileSync(resolve(PUBLIC_DIR, "favicon.ico"));
+    // ICO header: reserved=0, type=1 (icon), count>=2 (16x16 + 32x32)
+    expect(ico.readUInt16LE(0)).toBe(0);
+    expect(ico.readUInt16LE(2)).toBe(1);
+    expect(ico.readUInt16LE(4)).toBeGreaterThanOrEqual(2);
+
+    const svg = readFileSync(resolve(PUBLIC_DIR, "favicon.svg"), "utf8");
+    expect(svg).toContain('viewBox="0 0 32 32"');
+    expect(svg).toContain("prefers-color-scheme: dark");
+
+    expect(
+      readPngDimensions(resolve(PUBLIC_DIR, "apple-touch-icon.png")),
+    ).toEqual({ validPng: true, width: 180, height: 180 });
+    expect(readPngDimensions(resolve(PUBLIC_DIR, "icon-192.png"))).toEqual({
+      validPng: true,
+      width: 192,
+      height: 192,
+    });
+    expect(readPngDimensions(resolve(PUBLIC_DIR, "icon-512.png"))).toEqual({
+      validPng: true,
+      width: 512,
+      height: 512,
+    });
+
+    const manifest = JSON.parse(
+      readFileSync(resolve(PUBLIC_DIR, "site.webmanifest"), "utf8"),
+    ) as {
+      name: string;
+      theme_color: string;
+      background_color: string;
+      display: string;
+      icons: Array<{ src: string; sizes: string }>;
+    };
+    expect(manifest.name).toContain("Modelapse");
+    expect(manifest.theme_color).toBe("#0c1017");
+    expect(manifest.background_color).toBe("#0c1017");
+    expect(manifest.display).toBe("standalone");
+    expect(manifest.icons.map((icon) => icon.src)).toEqual(
+      expect.arrayContaining(["/icon-192.png", "/icon-512.png"]),
+    );
+  });
+
+  it("ships valid self-hosted WOFF2 fonts with zero external CDN dependencies", () => {
+    const fontFiles = [
+      "instrument-serif-latin-400.woff2",
+      "instrument-serif-latin-400-italic.woff2",
+      "jetbrains-mono-latin-400.woff2",
+      "jetbrains-mono-latin-500.woff2",
+    ];
+    for (const file of fontFiles) {
+      const buf = readFileSync(resolve(PUBLIC_DIR, "fonts", file));
+      expect(buf.subarray(0, 4).toString("ascii"), file).toBe("wOF2");
+    }
+  });
+
+  it("ships valid 1200x630 PNG OG images across core, model, template, and journal routes", () => {
+    const sampleOgPngs = [
+      "home-zh.png",
+      "home-en.png",
+      "eras-zh.png",
+      "models-en.png",
+      "templates-zh.png",
+      "compare-en.png",
+      "journal-zh.png",
+      "models/gpt-4-0314-zh.png",
+      "models/gpt-4-0314-en.png",
+      "templates/pelican-svg-zh.png",
+      "journal/before-the-plug-is-pulled-en.png",
+    ];
+    for (const relPath of sampleOgPngs) {
+      const dims = readPngDimensions(resolve(PUBLIC_DIR, "og", relPath));
+      expect(dims, relPath).toEqual({
+        validPng: true,
+        width: 1200,
+        height: 630,
+      });
+    }
+  });
+});
+
+describe("Full-route SEO head & Schema.org JSON-LD builders", () => {
+  it("strips query/hash from canonical, sets x-default -> /en, and supports noindex overrides", () => {
+    expect(resolveOgImageUrl(undefined, "zh")).toBe(
+      "https://modelapse.com/og/home-zh.png",
+    );
+
+    const compareHead = buildRouteHead({
+      locale: "zh",
+      path: "/compare?template=pelican-svg&models=gpt-4-0314#top",
+      title: "跨代同题对决台",
+      description: "测试对决",
+      ogImagePath: "/og/compare-zh.png",
+    });
+    expect(compareHead.links).toContainEqual({
+      rel: "canonical",
+      href: "https://modelapse.com/compare",
+    });
+    expect(compareHead.links).toContainEqual({
+      rel: "alternate",
+      hrefLang: "x-default",
+      href: "https://modelapse.com/en/compare",
+    });
+    expect(compareHead.meta).toContainEqual({
+      name: "robots",
+      content: DEFAULT_ROBOTS,
+    });
+    expect(compareHead.meta).toContainEqual({
+      property: "og:locale:alternate",
+      content: "en_US",
+    });
+
+    const notFoundHead = buildRouteHead({
+      locale: "en",
+      path: "/models/missing",
+      title: "Not Found",
+      description: "Missing",
+      robots: NOINDEX_ROBOTS,
+    });
+    expect(notFoundHead.meta).toContainEqual({
+      name: "robots",
+      content: "noindex, nofollow",
+    });
+  });
+
+  it("emits valid Organization, WebSite, BreadcrumbList, CollectionPage, Dataset, CreativeWork, TechArticle, and Article JSON-LD", () => {
+    const org = buildOrganizationJsonLd();
+    expect(org["@type"]).toBe("Organization");
+    expect(org.sameAs).toEqual([REPOSITORY_URL]);
+    expect((org.logo as { url: string }).url).toBe(ORGANIZATION_LOGO_URL);
+
+    const site = buildWebsiteJsonLd("en", "Time-lapse AI museum");
+    const graph = site["@graph"] as Array<Record<string, unknown>>;
+    expect(graph.map((n) => n["@type"])).toEqual(["WebSite", "Organization"]);
+
+    const crumb = buildBreadcrumbJsonLd("zh", [
+      { name: "展厅大厅", path: "/" },
+      { name: "模型档案", path: "/models" },
+    ]);
+    expect(crumb["@type"]).toBe("BreadcrumbList");
+    expect((crumb.itemListElement as unknown[]).length).toBe(2);
+
+    const collection = buildCollectionPageJsonLd({
+      locale: "en",
+      path: "/models",
+      name: "AI Model Monuments",
+      description: "Directory",
+      ogImagePath: "/og/models-en.png",
+      itemCount: 39,
+    });
+    expect(collection["@type"]).toBe("CollectionPage");
+    expect(
+      (collection.mainEntity as { numberOfItems: number }).numberOfItems,
+    ).toBe(39);
+
+    const dataset = buildTemplateJsonLd({
+      locale: "en",
+      slug: "pelican-svg",
+      title: "Pelican on a Bicycle",
+      description: "SVG benchmark",
+      prompt: "Generate an SVG of a pelican riding a bicycle",
+      version: "1.0.0",
+      exhibitCount: 27,
+      originAuthor: "Simon Willison",
+      ogImagePath: "/og/templates/pelican-svg-en.png",
+    });
+    expect(dataset["@type"]).toBe("Dataset");
+    expect(dataset.variableMeasured).toContain("pelican");
+
+    const exhibit = buildExhibitJsonLd({
+      locale: "zh",
+      id: "gpt-4-0314--pelican-svg",
+      title: "几何鹈鹕",
+      description: "早期高光",
+      capturedAt: "2023-03-14T00:00:00.000Z",
+      modelName: "GPT-4-0314",
+      modelSlug: "gpt-4-0314",
+      providerName: "OpenAI",
+      templateTitle: "鹈鹕骑自行车",
+      templateSlug: "pelican-svg",
+      sha256: "a".repeat(64),
+      ogImagePath: "/og/models/gpt-4-0314-zh.png",
+    });
+    expect(exhibit["@type"]).toBe("CreativeWork");
+    expect(exhibit.identifier).toBe(`sha256:${"a".repeat(64)}`);
+
+    const modelLd = buildModelMonumentJsonLd({
+      locale: "en",
+      slug: "gpt-4-0314",
+      name: "GPT-4-0314",
+      providerName: "OpenAI",
+      releasedAt: "2023-03-14",
+      retiredAt: "2024-06-13",
+      checkpointId: "gpt-4-0314",
+      description: "Monument",
+      ogImagePath: "/og/models/gpt-4-0314-en.png",
+    });
+    expect(modelLd["@type"]).toBe("TechArticle");
+    expect(modelLd.mainEntityOfPage).toBeDefined();
+
+    const articleLd = buildJournalArticleJsonLd({
+      locale: "en",
+      slug: "before-the-plug-is-pulled",
+      title: "Before the Plug Is Pulled",
+      summary: "Essay",
+      publishedAt: "2026-10-18",
+      ogImagePath: "/og/journal/before-the-plug-is-pulled-en.png",
+    });
+    expect(articleLd["@type"]).toBe("Article");
+    expect(articleLd.author).toBeDefined();
+
+    const combined = buildGraphJsonLd(collection, crumb);
+    expect((combined["@graph"] as unknown[]).length).toBe(2);
+  });
+});
+
+describe("GEO llms*.txt, _headers & prerendered build verification", () => {
+  it("emits compliant /llms.txt, /llms-full.txt, and precise Cloudflare _headers", () => {
+    const llms = readFileSync(resolve(PUBLIC_DIR, "llms.txt"), "utf8");
+    expect(llms.startsWith("# Modelapse\n")).toBe(true);
+    expect(llms).toContain("> Modelapse — The Time-Lapse Museum");
+    expect(llms).toContain("https://modelapse.com/llms-full.txt");
+    expect(llms).toContain("https://github.com/imwarn/modelapse");
+
+    const llmsFull = readFileSync(resolve(PUBLIC_DIR, "llms-full.txt"), "utf8");
+    expect(llmsFull).toContain("# Modelapse — Complete Archival Index");
+    expect(llmsFull).toContain("Ed25519");
+    expect(llmsFull).toContain("/data/signing-keys.json");
+    expect(llmsFull).toContain("checkpoint");
+
+    const headers = readFileSync(resolve(PUBLIC_DIR, "_headers"), "utf8");
+    expect(headers).toContain("/fonts/*");
+    expect(headers).toContain("max-age=31536000, immutable");
+    expect(headers).toContain("/favicon.ico");
+    expect(headers).toContain("/favicon.svg");
+    expect(headers).toContain("/apple-touch-icon.png");
+    expect(headers).toContain("/icon-*.png");
+    expect(headers).toContain("/site.webmanifest");
+    expect(headers).toContain("application/manifest+json; charset=utf-8");
+    expect(headers).toContain("/llms.txt");
+    expect(headers).toContain("/llms-full.txt");
+    expect(headers).toContain("Content-Type: text/plain; charset=utf-8");
+  });
+
+  it("keeps prerendered home HTML slim (<180 KB vs 420 KB baseline) with Favicon/PNG OG & clean sitemap", () => {
+    const zhIndexPath = resolve(DIST_CLIENT_DIR, "index.html");
+    const enIndexPath = resolve(DIST_CLIENT_DIR, "en", "index.html");
+    const sitemapPath = resolve(DIST_CLIENT_DIR, "sitemap.xml");
+    if (!existsSync(zhIndexPath) || !existsSync(enIndexPath)) {
+      return;
+    }
+
+    const zhHtml = readFileSync(zhIndexPath, "utf8");
+    const enHtml = readFileSync(enIndexPath, "utf8");
+
+    expect(Buffer.byteLength(zhHtml)).toBeLessThan(180_000);
+    expect(Buffer.byteLength(enHtml)).toBeLessThan(180_000);
+
+    expect(zhHtml).toContain('href="/favicon.ico"');
+    expect(zhHtml).toContain('href="/favicon.svg"');
+    expect(zhHtml).toContain('href="/apple-touch-icon.png"');
+    expect(zhHtml).toContain('href="/site.webmanifest"');
+    expect(zhHtml).toContain('href="/fonts/instrument-serif-latin-400.woff2"');
+    expect(zhHtml).toContain("https://modelapse.com/og/home-zh.png");
+    expect(zhHtml).toContain('property="og:image:type" content="image/png"');
+    expect(zhHtml).toContain(
+      'hrefLang="x-default" href="https://modelapse.com/en"',
+    );
+    expect(zhHtml).toContain("座模型 ·");
+    expect(zhHtml).not.toContain("github.com/modelapse");
+
+    if (existsSync(sitemapPath)) {
+      const sitemap = readFileSync(sitemapPath, "utf8");
+      const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+        (match) => match[1] ?? "",
+      );
+      expect(locs.length).toBeGreaterThan(500);
+      expect(locs.filter((u) => u.includes("?"))).toEqual([]);
+      expect(locs.filter((u) => u.includes("#"))).toEqual([]);
+      expect(locs.filter((u) => u.includes("/sandbox/"))).toEqual([]);
+    }
+  });
+});

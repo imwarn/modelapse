@@ -1,12 +1,13 @@
 /**
- * [INPUT]: 依赖 react、@tanstack/react-router、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
- * [OUTPUT]: 导出烟花模型名录路由 /{-$locale}/models/
- * [POS]: apps/web/src/pages 的模型纪念碑索引页，通过 createServerFn 仅加载模型摘要，支持生命周期/权重/断代实时筛选
+ * [INPUT]: 依赖 react、@tanstack/react-router、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [OUTPUT]: 导出模型档案名录路由 /{-$locale}/models/
+ * [POS]: apps/web/src/pages 的模型纪念碑索引页，通过 createServerFn 仅加载模型摘要，支持生命周期/权重/断代实时筛选并注入 CollectionPage+BreadcrumbList JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { JsonLdScript } from "../components/JsonLdScript";
 import {
   ArchetypeBadge,
   LifecycleBadge,
@@ -20,24 +21,30 @@ import {
   t,
 } from "../lib/i18n";
 import { getModelsIndexDataFn } from "../lib/museum-server";
-import { buildRouteHead } from "../lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionPageJsonLd,
+  buildGraphJsonLd,
+  buildRouteHead,
+} from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/models/")({
   loader: () => getModelsIndexDataFn(),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
+    const title =
+      locale === "en" ? "AI Model Monuments" : "AI 模型档案名录";
+    const description =
+      locale === "en"
+        ? "Browse every archived AI model monument by retirement status, open-weights availability, and historical era."
+        : "按退役状态、开源权重与时代断代浏览全部 AI 模型数字档案、生卒天数与双声道墓志铭。";
     return buildRouteHead({
       locale,
       path: "/models",
-      title:
-        locale === "en"
-          ? "Firework Model Monuments"
-          : "烟花模型纪念碑名录",
-      description:
-        locale === "en"
-          ? "Browse every archived AI model monument by retirement status, open-weights availability, and historical era."
-          : "按退役状态、开源权重与时代断代浏览全部 AI 模型数字纪念碑、生卒天数与墓志铭。",
-      ogImagePath: `/og/models-${locale}.svg`,
+      title,
+      description,
+      ogImagePath: `/og/models-${locale}.png`,
+      ogImageAlt: `${title} · Modelapse`,
     });
   },
   component: ModelsDirectoryPage,
@@ -52,6 +59,27 @@ function ModelsDirectoryPage() {
   const [lifecycle, setLifecycle] = useState<LifecycleFilter>("all");
   const [weights, setWeights] = useState<WeightsFilter>("all");
   const [eraFilter, setEraFilter] = useState<string>("all");
+
+  const pageTitle =
+    locale === "en" ? "AI Model Monuments" : "AI 模型档案名录";
+  const pageDescription =
+    locale === "en"
+      ? "Browse every archived AI model monument by retirement status, open-weights availability, and historical era."
+      : "按退役状态、开源权重与时代断代浏览全部 AI 模型数字档案、生卒天数与双声道墓志铭。";
+  const jsonLd = buildGraphJsonLd(
+    buildCollectionPageJsonLd({
+      locale,
+      path: "/models",
+      name: pageTitle,
+      description: pageDescription,
+      ogImagePath: `/og/models-${locale}.png`,
+      itemCount: rows.length,
+    }),
+    buildBreadcrumbJsonLd(locale, [
+      { name: t(UI_COPY.nav.hall, locale), path: "/" },
+      { name: t(UI_COPY.nav.models, locale), path: "/models" },
+    ]),
+  );
 
   const filtered = useMemo(() => {
     return rows.filter(({ model }) => {
@@ -76,18 +104,21 @@ function ModelsDirectoryPage() {
 
   return (
     <div>
+      <JsonLdScript id={`jsonld-models-${locale}`} data={jsonLd} />
       <header>
-        <h1 className="display-title">
-          {locale === "en" ? "Firework Model Monuments" : "烟花模型纪念碑名录"}
-        </h1>
+        <h1 className="display-title">{pageTitle}</h1>
         <p className="lead-copy">
           {locale === "en"
             ? "Each monument records birth date, sunset date, lifespan in days, dual epitaphs, and verified specimens."
-            : "每座纪念碑都刻有诞生日、谢幕日、璀璨存续天数、双声道墓志铭与同题标本墙。"}
+            : "每座档案都刻有诞生日、谢幕日、存续天数、双声道墓志铭与同题标本墙。"}
         </p>
       </header>
 
-      <div className="filter-bar" role="region" aria-label="Filters">
+      <div
+        className="filter-bar"
+        role="region"
+        aria-label={locale === "en" ? "Model filters" : "模型筛选器"}
+      >
         <div className="filter-group">
           {(["all", "retired", "active"] as const).map((key) => (
             <button

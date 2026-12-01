@@ -1,12 +1,13 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、../components/ExhibitCard、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 @tanstack/react-router、../components/ExhibitCard、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出 AI 六章断代史时间长廊路由 /{-$locale}/eras
- * [POS]: apps/web/src/pages 的断代史纵览页，通过 createServerFn 加载最小 DTO，提供粘性年代锚点与各章节代表模型及标本
+ * [POS]: apps/web/src/pages 的断代史纵览页，通过 createServerFn 加载最小 DTO，提供粘性年代锚点、各章节代表模型标本及正文内 CollectionPage+BreadcrumbList JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ExhibitCard } from "../components/ExhibitCard";
+import { JsonLdScript } from "../components/JsonLdScript";
 import {
   ArchetypeBadge,
   LifecycleBadge,
@@ -19,24 +20,32 @@ import {
   t,
 } from "../lib/i18n";
 import { getErasPageDataFn } from "../lib/museum-server";
-import { buildRouteHead } from "../lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionPageJsonLd,
+  buildGraphJsonLd,
+  buildRouteHead,
+} from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/eras")({
   loader: () => getErasPageDataFn(),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
+    const title =
+      locale === "en"
+        ? "Six-Chapter AI Chronology"
+        : "AI 六章断代史时间长廊";
+    const description =
+      locale === "en"
+        ? "Walk through the six chapters of modern AI checkpoints, from early sparks to open-weight reasoning."
+        : "按时间纵览现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑与标本。";
     return buildRouteHead({
       locale,
       path: "/eras",
-      title:
-        locale === "en"
-          ? "Six-Chapter AI Chronology"
-          : "AI 六章断代史时间长廊",
-      description:
-        locale === "en"
-          ? "Walk through the six chapters of modern AI checkpoints, from early sparks to open-weight reasoning."
-          : "按时间纵览现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑与标本。",
-      ogImagePath: `/og/eras-${locale}.svg`,
+      title,
+      description,
+      ogImagePath: `/og/eras-${locale}.png`,
+      ogImageAlt: `${title} · Modelapse`,
     });
   },
   component: ErasChronologyPage,
@@ -46,15 +55,32 @@ function ErasChronologyPage() {
   const { locale } = Route.useParams();
   const { eras, modelsByEra, exhibitsByEra, modelsBySlug, templatesBySlug } =
     Route.useLoaderData();
+  const pageTitle =
+    locale === "en" ? "Six-Chapter AI Chronology" : "AI 六章断代史时间长廊";
+  const pageDescription =
+    locale === "en"
+      ? "Walk through the six chapters of modern AI checkpoints, from early sparks to open-weight reasoning."
+      : "按时间纵览现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑与标本。";
+  const jsonLd = buildGraphJsonLd(
+    buildCollectionPageJsonLd({
+      locale,
+      path: "/eras",
+      name: pageTitle,
+      description: pageDescription,
+      ogImagePath: `/og/eras-${locale}.png`,
+      itemCount: eras.length,
+    }),
+    buildBreadcrumbJsonLd(locale, [
+      { name: t(UI_COPY.nav.hall, locale), path: "/" },
+      { name: t(UI_COPY.nav.eras, locale), path: "/eras" },
+    ]),
+  );
 
   return (
     <div>
+      <JsonLdScript id={`jsonld-eras-${locale}`} data={jsonLd} />
       <header style={{ marginBottom: "2.25rem" }}>
-        <h1 className="display-title">
-          {locale === "en"
-            ? "Six-Chapter AI Chronology"
-            : "AI 六章断代史时间长廊"}
-        </h1>
+        <h1 className="display-title">{pageTitle}</h1>
         <p className="lead-copy">
           {locale === "en"
             ? "Every chapter captures the prevailing technical climate, the checkpoints that flared brightest, and the artifacts they left behind."
@@ -63,7 +89,10 @@ function ErasChronologyPage() {
       </header>
 
       <div className="era-layout">
-        <aside className="era-rail" aria-label="Era anchors">
+        <aside
+          className="era-rail"
+          aria-label={locale === "en" ? "Era anchors" : "断代章节导航"}
+        >
           {eras.map((era) => (
             <a key={era.slug} href={`#${era.slug}`}>
               <div className="mono-stamp">

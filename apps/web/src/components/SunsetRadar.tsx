@@ -1,24 +1,22 @@
 /**
- * [INPUT]: 依赖 react、@tanstack/react-router 的 Link、@modelapse/domain 的 Locale、../lib/i18n 与 ../lib/museum-types
- * [OUTPUT]: 导出 SunsetRadar 烟花抢救雷达与社区考古遗物征集组件
- * [POS]: apps/web/src/components 的退役抢救监测与社区捐赠展栏，呈现待退役/已封存模型进度条与遗物提交入口
+ * [INPUT]: 依赖 react、@tanstack/react-router 的 Link、@modelapse/domain 的 Locale、../lib/i18n（含 REPOSITORY_URL）与 ../lib/museum-types
+ * [OUTPUT]: 导出 SunsetRadar 退役模型抢救雷达与社区考古遗物征集组件
+ * [POS]: apps/web/src/components 的退役抢救监测与社区捐赠展栏，呈现待退役/已封存模型进度条与真实 GitHub 仓库遗物提交入口
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link } from "@tanstack/react-router";
 import type { Locale } from "@modelapse/domain";
 import { useEffect, useState } from "react";
-import { UI_COPY, formatDateDot, t } from "../lib/i18n";
+import { REPOSITORY_URL, UI_COPY, formatDateDot, t } from "../lib/i18n";
 import {
   normalizeSunsetWatchEntries,
   type SunsetWatchEntry,
   type SunsetWatchStatus,
 } from "../lib/museum-types";
 
-const DONATE_RELIC_ISSUE_URL =
-  "https://github.com/modelapse/modelapse/issues/new?template=donate-relic.yml";
-const CONTRIBUTING_GUIDE_URL =
-  "https://github.com/modelapse/modelapse/blob/main/CONTRIBUTING.md";
+const DONATE_RELIC_ISSUE_URL = `${REPOSITORY_URL}/issues/new?template=donate-relic.yml`;
+const CONTRIBUTING_GUIDE_URL = `${REPOSITORY_URL}/blob/main/CONTRIBUTING.md`;
 
 function renderStatusBadge(status: SunsetWatchStatus, locale: Locale) {
   if (status === "counting_down") {

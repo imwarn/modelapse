@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 react、@tanstack/react-router、../components/ExhibitStageView、../components/SpecimenBadges、../lib/i18n、../lib/museum-server、../lib/museum-types、../lib/template-shard-client 与 ../lib/seo
+ * [INPUT]: 依赖 react、@tanstack/react-router、../components/ExhibitStageView、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server、../lib/museum-types、../lib/template-shard-client 与 ../lib/seo
  * [OUTPUT]: 导出跨代同题双栏/三栏对决台路由 /{-$locale}/compare
- * [POS]: apps/web/src/pages 的横向对比展厅，支持精选对决预设一键切换、按需拉取 /data/templates/:slug.json 静态分片与一键复制永久分享链接
+ * [POS]: apps/web/src/pages 的横向对比展厅，支持精选对决预设一键切换、按需拉取 /data/templates/:slug.json 静态分片、一键复制永久分享链接及正文内 CollectionPage+BreadcrumbList JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -9,6 +9,7 @@ import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import type { MuseumExhibit } from "@modelapse/domain";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ExhibitStageView } from "../components/ExhibitStageView";
+import { JsonLdScript } from "../components/JsonLdScript";
 import {
   LifecycleBadge,
   ProvenanceBadge,
@@ -29,7 +30,12 @@ import {
   filterAvailableComparePresets,
   selectCompareExhibits,
 } from "../lib/museum-types";
-import { buildRouteHead } from "../lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionPageJsonLd,
+  buildGraphJsonLd,
+  buildRouteHead,
+} from "../lib/seo";
 import {
   fetchTemplateExhibits,
   getCachedTemplateExhibits,
@@ -49,12 +55,14 @@ export const Route = createFileRoute("/{-$locale}/compare")({
   loader: () => getCompareBootstrapFn(),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
+    const title = t(UI_COPY.compare.title, locale);
     return buildRouteHead({
       locale,
       path: "/compare",
-      title: t(UI_COPY.compare.title, locale),
+      title,
       description: t(UI_COPY.compare.lead, locale),
-      ogImagePath: `/og/compare-${locale}.svg`,
+      ogImagePath: `/og/compare-${locale}.png`,
+      ogImageAlt: `${title} · Modelapse`,
     });
   },
   component: CompareStagePage,
@@ -271,8 +279,24 @@ function CompareStagePage() {
       ? "compare-grid compare-grid--3"
       : "compare-grid compare-grid--2";
 
+  const compareJsonLd = buildGraphJsonLd(
+    buildCollectionPageJsonLd({
+      locale,
+      path: "/compare",
+      name: t(UI_COPY.compare.title, locale),
+      description: t(UI_COPY.compare.lead, locale),
+      ogImagePath: `/og/compare-${locale}.png`,
+      itemCount: templates.length,
+    }),
+    buildBreadcrumbJsonLd(locale, [
+      { name: t(UI_COPY.nav.hall, locale), path: "/" },
+      { name: t(UI_COPY.nav.compare, locale), path: "/compare" },
+    ]),
+  );
+
   return (
     <div>
+      <JsonLdScript id={`jsonld-compare-${locale}`} data={compareJsonLd} />
       <header>
         <h1 className="display-title">{t(UI_COPY.compare.title, locale)}</h1>
         <p className="lead-copy">{t(UI_COPY.compare.lead, locale)}</p>
@@ -428,7 +452,12 @@ function CompareStagePage() {
           </span>
         </section>
       ) : (
-        <section className={gridClass} aria-label="Side-by-side specimens">
+        <section
+          className={gridClass}
+          aria-label={
+            locale === "en" ? "Side-by-side specimens" : "同题并置标本"
+          }
+        >
           {selectedExhibits.map((exhibit) => {
             const model = modelsBySlug[exhibit.modelSlug];
             return (

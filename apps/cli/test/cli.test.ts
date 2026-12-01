@@ -582,6 +582,9 @@ describe("OG poster generation & optional sunset-watch.json pass-through", () =>
 
     // 6 section pages + 2 models + 3 templates + 1 journal = 12 per locale => 24 total
     expect(compiled.ogCardCount).toBe(24);
+    expect(compiled.ogPngCount).toBe(24);
+    expect(compiled.llmsTxtPath).toContain("llms.txt");
+    expect(compiled.llmsFullTxtPath).toContain("llms-full.txt");
     expect(compiled.sunsetWatchCount).toBe(0);
 
     // Missing content/sunset-watch.json defaults to empty JSON array []

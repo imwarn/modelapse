@@ -1,48 +1,119 @@
+/**
+ * [INPUT]: depends on self-hosted OFL woff2 fonts under /fonts/* and root meta[name="color-scheme"] managed by ../lib/theme
+ * [OUTPUT]: provides Nocturne Observatory & Archival Rag Paper dual-theme design tokens, @font-face declarations, Forced Colors fallbacks, and CSS-only theme label branching
+ * [POS]: apps/web/src/styles foundation layer imported before museum.css and exhibits.css in __root.tsx
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
 /* ========================================================================== */
-/* Modelapse Design Tokens — Nocturne Observatory & Archival Specimen Press   */
+/* Self-Hosted OFL Display & Monospace Fonts (Zero Third-Party Tracking)      */
+/* ========================================================================== */
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-latin-400.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin-400.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin-500.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ========================================================================== */
+/* Modelapse Design Tokens — Nocturne Observatory & Archival Rag Paper        */
 /* ========================================================================== */
 
 :root {
-  /* Raw light (Archival Rag Paper) tokens */
-  --bg-light: #f7f6f2;
-  --surface-light: #ffffff;
-  --surface-alt-light: #efece4;
-  --border-light: #dcdad2;
-  --border-strong-light: #c3bfb3;
-  --ink-light: #161a22;
-  --ink-muted-light: #565e6c;
-  --accent-light: #9a6512;
-  --accent-soft-light: rgba(154, 101, 18, 0.1);
-  --ember-light: #a63d2f;
-  --ember-soft-light: rgba(166, 61, 47, 0.1);
-  --cobalt-light: #2563a6;
-  --cobalt-soft-light: rgba(37, 99, 166, 0.1);
-  --scrollbar-track-light: #edeae1;
-  --scrollbar-thumb-light: #8d887c;
+  /* Raw light (Archival Rag Paper) tokens — WCAG AA >= 4.5:1 verified */
+  --bg-light: #f6f4ee;
+  --surface-light: #fdfcf9;
+  --surface-elevated-light: #ffffff;
+  --surface-alt-light: #ece8de;
+  --border-light: #d8d4c8;
+  --border-strong-light: #b5afa0;
+  --border-control-light: #807b6e;
+  --ink-light: #151922;
+  --ink-muted-light: #4d5563;
+  --accent-light: #7c4e08;
+  --accent-soft-light: rgba(124, 78, 8, 0.1);
+  --ember-light: #9e3326;
+  --ember-soft-light: rgba(158, 51, 38, 0.1);
+  --cobalt-light: #1d5796;
+  --cobalt-soft-light: rgba(29, 87, 150, 0.1);
+  --shadow-card-light: 0 1px 2px rgba(21, 25, 34, 0.04);
+  --shadow-popover-light:
+    0 12px 32px rgba(21, 25, 34, 0.14), 0 2px 6px rgba(21, 25, 34, 0.08);
+  --scrollbar-track-light: #e8e4da;
+  --scrollbar-thumb-light: #857f72;
 
-  /* Raw dark (Nocturne Observatory) tokens */
+  /* Raw dark (Nocturne Observatory) tokens — WCAG AA >= 4.5:1 verified */
   --bg-dark: #0c1017;
-  --surface-dark: #131924;
-  --surface-alt-dark: #192231;
-  --border-dark: #232d3f;
-  --border-strong-dark: #34425b;
-  --ink-dark: #ece8df;
-  --ink-muted-dark: #949ba8;
-  --accent-dark: #e5a93c;
-  --accent-soft-dark: rgba(229, 169, 60, 0.12);
-  --ember-dark: #c86d5e;
-  --ember-soft-dark: rgba(200, 109, 94, 0.14);
-  --cobalt-dark: #4f9dde;
-  --cobalt-soft-dark: rgba(79, 157, 222, 0.14);
+  --surface-dark: #121823;
+  --surface-elevated-dark: #172030;
+  --surface-alt-dark: #1b2434;
+  --border-dark: #243044;
+  --border-strong-dark: #3a4b68;
+  --border-control-dark: #64789a;
+  --ink-dark: #f0ece2;
+  --ink-muted-dark: #a2aab8;
+  --accent-dark: #e8b048;
+  --accent-soft-dark: rgba(232, 176, 72, 0.13);
+  --ember-dark: #e5897a;
+  --ember-soft-dark: rgba(229, 137, 122, 0.13);
+  --cobalt-dark: #6eb4ef;
+  --cobalt-soft-dark: rgba(110, 180, 239, 0.13);
+  --shadow-card-dark: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-popover-dark:
+    0 16px 40px rgba(0, 0, 0, 0.56), 0 2px 8px rgba(0, 0, 0, 0.36);
   --scrollbar-track-dark: #101621;
-  --scrollbar-thumb-dark: #46556e;
+  --scrollbar-thumb-dark: #4f617f;
 
   /* Default light fallback values (pre-light-dark browsers) */
   --bg: var(--bg-light);
   --surface: var(--surface-light);
+  --surface-elevated: var(--surface-elevated-light);
   --surface-alt: var(--surface-alt-light);
   --border: var(--border-light);
   --border-strong: var(--border-strong-light);
+  --border-control: var(--border-control-light);
   --ink: var(--ink-light);
   --ink-muted: var(--ink-muted-light);
   --accent: var(--accent-light);
@@ -51,21 +122,24 @@
   --ember-soft: var(--ember-soft-light);
   --cobalt: var(--cobalt-light);
   --cobalt-soft: var(--cobalt-soft-light);
+  --shadow-card: var(--shadow-card-light);
+  --shadow-popover: var(--shadow-popover-light);
   --scrollbar-track: var(--scrollbar-track-light);
   --scrollbar-thumb: var(--scrollbar-thumb-light);
 
-  /* Typography */
+  /* Typography — Self-hosted Latin display/mono paired with crisp CJK stacks */
   --font-serif:
     "Instrument Serif", "Songti SC", "STSong", "Noto Serif SC",
-    "Iowan Old Style", Georgia, serif;
+    "Source Han Serif SC", "Iowan Old Style", Georgia, serif;
   --font-sans:
-    "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
-    "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono:
     "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
 
   /* Layout rhythm */
-  --container-max: 1220px;
+  --container-max: 1240px;
+  --header-height: 4rem;
   --radius-sm: 2px;
   --radius-md: 4px;
 
@@ -89,9 +163,11 @@
   :root:not([data-theme="light"]) {
     --bg: var(--bg-dark);
     --surface: var(--surface-dark);
+    --surface-elevated: var(--surface-elevated-dark);
     --surface-alt: var(--surface-alt-dark);
     --border: var(--border-dark);
     --border-strong: var(--border-strong-dark);
+    --border-control: var(--border-control-dark);
     --ink: var(--ink-dark);
     --ink-muted: var(--ink-muted-dark);
     --accent: var(--accent-dark);
@@ -100,6 +176,8 @@
     --ember-soft: var(--ember-soft-dark);
     --cobalt: var(--cobalt-dark);
     --cobalt-soft: var(--cobalt-soft-dark);
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-popover: var(--shadow-popover-dark);
     --scrollbar-track: var(--scrollbar-track-dark);
     --scrollbar-thumb: var(--scrollbar-thumb-dark);
   }
@@ -109,9 +187,11 @@
   color-scheme: dark;
   --bg: var(--bg-dark);
   --surface: var(--surface-dark);
+  --surface-elevated: var(--surface-elevated-dark);
   --surface-alt: var(--surface-alt-dark);
   --border: var(--border-dark);
   --border-strong: var(--border-strong-dark);
+  --border-control: var(--border-control-dark);
   --ink: var(--ink-dark);
   --ink-muted: var(--ink-muted-dark);
   --accent: var(--accent-dark);
@@ -120,6 +200,8 @@
   --ember-soft: var(--ember-soft-dark);
   --cobalt: var(--cobalt-dark);
   --cobalt-soft: var(--cobalt-soft-dark);
+  --shadow-card: var(--shadow-card-dark);
+  --shadow-popover: var(--shadow-popover-dark);
   --scrollbar-track: var(--scrollbar-track-dark);
   --scrollbar-thumb: var(--scrollbar-thumb-dark);
 }
@@ -128,9 +210,11 @@
   color-scheme: light;
   --bg: var(--bg-light);
   --surface: var(--surface-light);
+  --surface-elevated: var(--surface-elevated-light);
   --surface-alt: var(--surface-alt-light);
   --border: var(--border-light);
   --border-strong: var(--border-strong-light);
+  --border-control: var(--border-control-light);
   --ink: var(--ink-light);
   --ink-muted: var(--ink-muted-light);
   --accent: var(--accent-light);
@@ -139,6 +223,8 @@
   --ember-soft: var(--ember-soft-light);
   --cobalt: var(--cobalt-light);
   --cobalt-soft: var(--cobalt-soft-light);
+  --shadow-card: var(--shadow-card-light);
+  --shadow-popover: var(--shadow-popover-light);
   --scrollbar-track: var(--scrollbar-track-light);
   --scrollbar-thumb: var(--scrollbar-thumb-light);
 }
@@ -148,11 +234,19 @@
   :root {
     --bg: light-dark(var(--bg-light), var(--bg-dark));
     --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-elevated: light-dark(
+      var(--surface-elevated-light),
+      var(--surface-elevated-dark)
+    );
     --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
     --border: light-dark(var(--border-light), var(--border-dark));
     --border-strong: light-dark(
       var(--border-strong-light),
       var(--border-strong-dark)
+    );
+    --border-control: light-dark(
+      var(--border-control-light),
+      var(--border-control-dark)
     );
     --ink: light-dark(var(--ink-light), var(--ink-dark));
     --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
@@ -162,6 +256,14 @@
     --ember-soft: light-dark(var(--ember-soft-light), var(--ember-soft-dark));
     --cobalt: light-dark(var(--cobalt-light), var(--cobalt-dark));
     --cobalt-soft: light-dark(var(--cobalt-soft-light), var(--cobalt-soft-dark));
+    --shadow-card: light-dark(
+      var(--shadow-card-light),
+      var(--shadow-card-dark)
+    );
+    --shadow-popover: light-dark(
+      var(--shadow-popover-light),
+      var(--shadow-popover-dark)
+    );
     --scrollbar-track: light-dark(
       var(--scrollbar-track-light),
       var(--scrollbar-track-dark)
@@ -170,6 +272,20 @@
       var(--scrollbar-thumb-light),
       var(--scrollbar-thumb-dark)
     );
+  }
+}
+
+/* High Contrast / Forced Colors Mode system fallbacks */
+@media (forced-colors: active) {
+  :root {
+    --border: CanvasText;
+    --border-strong: CanvasText;
+    --border-control: ButtonBorder;
+    --accent: Highlight;
+    --ember: Highlight;
+    --cobalt: LinkText;
+    --shadow-card: none;
+    --shadow-popover: none;
   }
 }
 
@@ -208,7 +324,7 @@
     background: linear-gradient(
       to right,
       var(--accent) var(--progress, 0%),
-      var(--border-strong) var(--progress, 0%)
+      var(--border-control) var(--progress, 0%)
     );
   }
 
@@ -228,7 +344,7 @@
     width: 100%;
     height: 4px;
     border-radius: 2px;
-    background: var(--border-strong);
+    background: var(--border-control);
   }
 
   input[type="range"]::-moz-range-progress {
@@ -247,13 +363,17 @@
   }
 }
 
-/* Theme toggle label visibility without relying solely on JS */
+/* Theme toggle label/icon branching driven directly by CSS without JS FOUC */
 .theme-label-to-light {
   display: none;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .theme-label-to-dark {
-  display: inline;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -261,7 +381,7 @@
       :has(> head > meta[name="color-scheme"][content="light"])
     )
     .theme-label-to-light {
-    display: inline;
+    display: inline-flex;
   }
 
   :root:not([data-theme="light"]):not(
@@ -275,7 +395,7 @@
 :root[data-theme="dark"] .theme-label-to-light,
 :root:has(> head > meta[name="color-scheme"][content="dark"])
   .theme-label-to-light {
-  display: inline;
+  display: inline-flex;
 }
 
 :root[data-theme="dark"] .theme-label-to-dark,
@@ -293,5 +413,5 @@
 :root[data-theme="light"] .theme-label-to-dark,
 :root:has(> head > meta[name="color-scheme"][content="light"])
   .theme-label-to-dark {
-  display: inline;
+  display: inline-flex;
 }

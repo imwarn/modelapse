@@ -1,0 +1,694 @@
+/**
+ * [INPUT]: depends on CSS custom properties declared in ./tokens.css and base shell primitives in ./museum.css
+ * [OUTPUT]: provides EvolutionStage cabinet, Time-Lapse Filmstrip Scrubber, Specimen Stage View (SVG / iframe sandbox / text / code diff), action buttons, and stage responsive rules
+ * [POS]: apps/web/src/styles flagship interactive centerpiece stylesheet imported at the top of exhibits.css
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+/* ========================================================================== */
+/* Evolution Stage & Time-Lapse Filmstrip Scrubber                            */
+/* ========================================================================== */
+
+.evolution-stage {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  padding: 1.05rem 1.35rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.stage-toolbar__heading {
+  min-width: 0;
+}
+
+.stage-toolbar__title {
+  font-size: clamp(1.38rem, 2vw, 1.62rem);
+}
+
+.stage-toolbar__hint {
+  margin: 0.22rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.tab-btn[aria-pressed="true"],
+.tab-btn.is-active {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+.stage-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(300px, 0.92fr);
+}
+
+.stage-canvas-col {
+  padding: 1.3rem;
+  border-inline-end: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.stage-loading-frame {
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.stage-watch-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.stage-plaque-col {
+  padding: 1.4rem 1.45rem;
+  background: var(--surface-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.stage-plaque__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.stage-plaque__identity {
+  min-width: 0;
+}
+
+.stage-plaque__model {
+  font-size: clamp(1.55rem, 2.2vw, 1.85rem);
+  overflow-wrap: anywhere;
+}
+
+.stage-plaque__lifespan {
+  margin-top: 0.25rem;
+}
+
+.stage-plaque__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.stage-plaque__note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.stage-plaque__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border);
+}
+
+.stage-timeline {
+  padding: 1rem 1.35rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.filmstrip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.filmstrip-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.filmstrip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-block-size: 38px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.84rem;
+  background: var(--surface);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.filmstrip-btn--icon {
+  min-inline-size: 38px;
+  padding: 0.35rem;
+}
+
+.filmstrip-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.filmstrip-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.filmstrip-btn--play {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+  font-weight: 500;
+  padding-inline: 0.9rem;
+}
+
+.filmstrip-btn--play:hover:not(:disabled),
+.filmstrip-btn--play.is-playing {
+  background: var(--accent-soft);
+}
+
+.filmstrip-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 0.9rem;
+  min-width: 0;
+}
+
+.filmstrip-label {
+  color: var(--ink-muted);
+}
+
+.filmstrip-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.22rem 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+
+.filmstrip-readout__counter {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.filmstrip-readout__date {
+  padding-inline-start: 0.5rem;
+  border-inline-start: 1px solid var(--border-strong);
+  color: var(--ink-muted);
+}
+
+.timeline-range {
+  width: 100%;
+  min-block-size: 26px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Archival Microfilm / Contact-Sheet Filmstrip Track */
+.filmstrip-track {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding: 0.85rem 0.65rem;
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      transparent 0 10px,
+      var(--border-strong) 10px 14px,
+      transparent 14px 24px
+    ),
+    repeating-linear-gradient(
+      to right,
+      transparent 0 10px,
+      var(--border-strong) 10px 14px,
+      transparent 14px 24px
+    );
+  background-size:
+    100% 3px,
+    100% 3px;
+  background-position:
+    0 4px,
+    0 calc(100% - 4px);
+  background-repeat: no-repeat;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.filmstrip-frame {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  min-inline-size: 138px;
+  max-inline-size: 196px;
+  min-block-size: 54px;
+  padding: 0.45rem 0.72rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.2rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-block-start-width: 2px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.filmstrip-frame:hover {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+  color: var(--ink);
+}
+
+.filmstrip-frame.is-active {
+  color: var(--ink);
+  border-color: var(--accent);
+  border-block-start: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.filmstrip-frame__meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+
+.filmstrip-frame__index {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.filmstrip-frame__date {
+  color: var(--ink-muted);
+}
+
+.filmstrip-dot {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  inline-size: 6px;
+  block-size: 6px;
+}
+
+.filmstrip-dot--active {
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.filmstrip-dot--retired {
+  transform: rotate(45deg);
+  background: var(--ember);
+}
+
+.filmstrip-dot--sunset {
+  border-radius: 50%;
+  border: 1.5px solid var(--cobalt);
+  background: transparent;
+}
+
+.filmstrip-frame__name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Kept for multi-select model chips in CompareStagePage */
+.timeline-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.node-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 36px;
+  padding: 0.32rem 0.68rem;
+  font-size: 0.81rem;
+  background: var(--surface);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.node-pill:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.node-pill.is-active,
+.node-pill[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+.node-year {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+/* ========================================================================== */
+/* Specimen Stage View (SVG / Sandboxed iframe / Text / Code Diff)            */
+/* ========================================================================== */
+
+.specimen-frame {
+  position: relative;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.specimen-frame--compact {
+  min-height: 215px;
+}
+
+.specimen-frame--tall {
+  min-height: 450px;
+}
+
+.svg-plate {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem;
+  overflow: hidden;
+}
+
+.svg-plate svg {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  display: block;
+}
+
+.specimen-frame--compact .svg-plate svg {
+  max-height: 215px;
+}
+
+.specimen-frame--tall .svg-plate svg {
+  max-height: 520px;
+}
+
+.sandbox-iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 320px;
+  border: 0;
+  display: block;
+  background: var(--bg);
+}
+
+.specimen-frame--compact .sandbox-iframe {
+  min-height: 225px;
+}
+
+.specimen-frame--tall .sandbox-iframe {
+  min-height: 460px;
+}
+
+.sandbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.48rem 0.8rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.sandbox-bar__notice {
+  min-width: 0;
+}
+
+.sandbox-bar__reload {
+  flex-shrink: 0;
+}
+
+.sandbox-curtain {
+  flex: 1;
+  min-height: 235px;
+  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.8rem;
+  background:
+    radial-gradient(
+      circle at 86% 18%,
+      color-mix(in oklab, var(--accent) 11%, transparent),
+      transparent 52%
+    ),
+    var(--bg);
+}
+
+.sandbox-curtain__excerpt {
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+
+.sandbox-curtain__notice {
+  font-size: 0.74rem;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: 40px;
+  padding: 0.48rem 1rem;
+  font-size: 0.87rem;
+  font-weight: 500;
+  background: var(--surface-elevated);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.action-btn:hover {
+  background: var(--accent-soft);
+}
+
+.action-btn--subtle {
+  border-color: var(--border-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.action-btn--subtle:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+.text-specimen {
+  padding: 1.35rem 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.78;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.code-diff-specimen {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.58;
+  overflow: auto;
+  max-height: 420px;
+}
+
+.diff-line {
+  display: block;
+  padding: 0 0.35rem;
+}
+
+.diff-line--add {
+  background: color-mix(in oklab, var(--cobalt) 15%, transparent);
+}
+
+.diff-line--del {
+  background: color-mix(in oklab, var(--ember) 16%, transparent);
+}
+
+.diff-line--hunk {
+  color: var(--accent);
+}
+
+/* ========================================================================== */
+/* Stage Accessibility & Responsive Breakpoints                               */
+/* ========================================================================== */
+
+@media (forced-colors: active) {
+  .filmstrip-frame.is-active,
+  .tab-btn[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+@media (pointer: coarse) {
+  .tab-btn,
+  .action-btn,
+  .filmstrip-btn,
+  .node-pill {
+    min-block-size: 44px;
+  }
+
+  .filmstrip-btn--icon {
+    min-inline-size: 44px;
+  }
+}
+
+@media (max-width: 960px) {
+  .stage-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage-canvas-col {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 680px) {
+  .stage-toolbar,
+  .stage-canvas-col,
+  .stage-plaque-col,
+  .stage-timeline {
+    padding-inline: 1rem;
+  }
+
+  .filmstrip-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filmstrip-controls {
+    width: 100%;
+  }
+
+  .filmstrip-btn--play {
+    flex: 1;
+  }
+
+  .filmstrip-telemetry {
+    justify-content: space-between;
+  }
+
+  .filmstrip-frame {
+    min-inline-size: 126px;
+  }
+}

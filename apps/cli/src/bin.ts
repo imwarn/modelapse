@@ -132,7 +132,8 @@ Usage:
 Subcommands:
   validate      Validate content/{eras,templates,models,exhibits,journal} schemas and cross-references.
   build-site    Compile content/ into apps/web/public/vault CAS, apps/web/public/data/*.json,
-                apps/web/public/og/*.svg posters, and apps/web/src/generated/museum-snapshot.ts.
+                apps/web/public/og/*.{svg,png} posters, apps/web/public/llms*.txt GEO indexes,
+                and apps/web/src/generated/museum-snapshot.ts.
   capture       Capture a live exhibit via an OpenAI-compatible provider (presets: openai, deepseek,
                 openrouter, qwen, gemini, ollama) and seal with Ed25519 + SHA-256.
   import-relic  Seal a Tier 3 archival relic or Tier 4 cultural witness exhibit JSON entry.
@@ -202,7 +203,7 @@ async function handleBuildSite(
       `${compiled.catalog.stats.monumentCount} models, ` +
       `${compiled.catalog.stats.templateCount} templates, ` +
       `${compiled.catalog.stats.exhibitCount} exhibits, ` +
-      `${compiled.ogCardCount} OG cards -> ` +
+      `${compiled.ogCardCount} OG cards (${compiled.ogPngCount} PNG) + llms.txt -> ` +
       `${compiled.dataDir}, ${compiled.vaultDir} & ${compiled.ogDir}` +
       (compiled.generatedTsPath ? ` & ${compiled.generatedTsPath}` : ""),
   );

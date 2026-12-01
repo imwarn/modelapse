@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @modelapse/domain 的 PROVENANCE_TIER_META、EXHIBIT_VERDICT_LABELS、ARCHETYPE_LABELS 等枚举元数据，依赖 ../lib/i18n
- * [OUTPUT]: 导出 ProvenanceBadge、VerdictBadge、LifecycleBadge、ArchetypeBadge、VersionBadge 与 OpenWeightsBadge 组件
- * [POS]: apps/web/src/components 的博物馆铭牌与火漆印章原子组件库
+ * [INPUT]: depends on @modelapse/domain provenance, verdict, and archetype metadata alongside ../lib/i18n labels and version formatter
+ * [OUTPUT]: exports ProvenanceBadge, VerdictBadge, LifecycleBadge, ArchetypeBadge, OpenWeightsBadge, and VersionBadge museum plaque atoms
+ * [POS]: apps/web/src/components atomic archival seal and lifecycle pill library ensuring non-color state differentiation and zero @-obfuscated version tokens
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -49,7 +49,7 @@ export function ProvenanceBadge({
     >
       <span>{t(meta.badgeLabel, locale)}</span>
       {evidenceLevel ? (
-        <span className="badge--mono" translate="no">
+        <span className="badge__code" translate="no">
           {evidenceLevel}
         </span>
       ) : null}
@@ -93,10 +93,17 @@ export function LifecycleBadge({
       : status === "active"
         ? "badge--amber"
         : "badge--cobalt";
+  const dotClass =
+    status === "retired"
+      ? "badge__dot--retired"
+      : status === "active"
+        ? "badge__dot--active"
+        : "badge__dot--sunset";
 
   return (
     <span className={`badge ${toneClass}`}>
-      {t(LIFECYCLE_LABELS[status], locale)}
+      <span className={`badge__dot ${dotClass}`} aria-hidden="true" />
+      <span>{t(LIFECYCLE_LABELS[status], locale)}</span>
     </span>
   );
 }

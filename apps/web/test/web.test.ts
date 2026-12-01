@@ -266,20 +266,25 @@ describe("bilingual utilities & compare defaults", () => {
 });
 
 describe("SEO Open Graph, Twitter Card & Schema.org JSON-LD", () => {
-  it("emits og:image 1200x630, twitter:card summary_large_image, and WebSite JSON-LD", () => {
+  it("emits PNG og:image 1200x630, og:image:type/alt, x-default -> /en, and WebSite+Organization JSON-LD", () => {
     const head = buildSeoHead({
       locale: "zh",
       path: "/",
-      title: "Modelapse — AI 烟花模型博物馆",
+      title: "Modelapse — AI 模型演化与经典实测数字博物馆",
       description: "测试摘要",
-      ogImagePath: "/og/home-zh.svg",
+      ogImagePath: "/og/home-zh.png",
+      ogImageAlt: "Modelapse 首页海报",
       jsonLd: buildWebsiteJsonLd("zh", "测试摘要"),
     });
 
     expect(buildRouteHead).toBe(buildSeoHead);
     expect(head.meta).toContainEqual({
       property: "og:image",
-      content: "https://modelapse.com/og/home-zh.svg",
+      content: "https://modelapse.com/og/home-zh.png",
+    });
+    expect(head.meta).toContainEqual({
+      property: "og:image:type",
+      content: "image/png",
     });
     expect(head.meta).toContainEqual({
       property: "og:image:width",
@@ -290,16 +295,30 @@ describe("SEO Open Graph, Twitter Card & Schema.org JSON-LD", () => {
       content: "630",
     });
     expect(head.meta).toContainEqual({
+      property: "og:image:alt",
+      content: "Modelapse 首页海报",
+    });
+    expect(head.meta).toContainEqual({
       name: "twitter:card",
       content: "summary_large_image",
     });
     expect(head.meta).toContainEqual({
       name: "twitter:image",
-      content: "https://modelapse.com/og/home-zh.svg",
+      content: "https://modelapse.com/og/home-zh.png",
+    });
+    expect(head.meta).toContainEqual({
+      name: "twitter:image:alt",
+      content: "Modelapse 首页海报",
+    });
+    expect(head.links).toContainEqual({
+      rel: "alternate",
+      hrefLang: "x-default",
+      href: "https://modelapse.com/en",
     });
     expect(head.scripts).toHaveLength(1);
     expect(head.scripts?.[0]?.type).toBe("application/ld+json");
     expect(head.scripts?.[0]?.children).toContain('"@type":"WebSite"');
+    expect(head.scripts?.[0]?.children).toContain('"@type":"Organization"');
   });
 
   it("builds TechArticle and Article JSON-LD and escapes closing script tags safely", () => {
@@ -310,7 +329,7 @@ describe("SEO Open Graph, Twitter Card & Schema.org JSON-LD", () => {
       providerName: "OpenAI",
       releasedAt: "2023-03-14",
       description: "Epitaph </script>",
-      ogImagePath: "/og/models/gpt-4-0314-en.svg",
+      ogImagePath: "/og/models/gpt-4-0314-en.png",
     });
     const serialized = serializeJsonLd(modelLd);
     expect(serialized).not.toContain("</script>");
@@ -322,7 +341,7 @@ describe("SEO Open Graph, Twitter Card & Schema.org JSON-LD", () => {
       title: "在拔掉电源之前",
       summary: "悼词摘要",
       publishedAt: "2026-10-18",
-      ogImagePath: "/og/journal/before-the-plug-is-pulled-zh.svg",
+      ogImagePath: "/og/journal/before-the-plug-is-pulled-zh.png",
     });
     const articleHead = buildRouteHead({
       locale: "zh",
@@ -330,14 +349,14 @@ describe("SEO Open Graph, Twitter Card & Schema.org JSON-LD", () => {
       title: "在拔掉电源之前",
       description: "悼词摘要",
       ogType: "article",
-      ogImagePath: "/og/journal/before-the-plug-is-pulled-zh.svg",
+      ogImagePath: "/og/journal/before-the-plug-is-pulled-zh.png",
       jsonLd: articleLd,
     });
     expect(articleHead.scripts?.[0]?.children).toContain('"@type":"Article"');
     expect(articleHead.meta).toContainEqual({
       property: "og:image",
       content:
-        "https://modelapse.com/og/journal/before-the-plug-is-pulled-zh.svg",
+        "https://modelapse.com/og/journal/before-the-plug-is-pulled-zh.png",
     });
   });
 });
@@ -416,11 +435,13 @@ describe("compare presets, shard client & sunset radar normalization", () => {
     expect(entries[0]?.capturedTemplatesCount).toBe(4);
   });
 
-  it("emits canonical https://modelapse.com sitemap in robots.txt regardless of request host", () => {
+  it("emits canonical https://modelapse.com sitemap and llms.txt references in robots.txt", () => {
     const robotsTxt = buildRobotsTxt();
     expect(robotsTxt).toContain("Allow: /");
     expect(robotsTxt).toContain("Disallow: /sandbox/");
     expect(robotsTxt).toContain("Sitemap: https://modelapse.com/sitemap.xml");
+    expect(robotsTxt).toContain("https://modelapse.com/llms.txt");
+    expect(robotsTxt).toContain("https://modelapse.com/llms-full.txt");
     expect(robotsTxt).not.toContain("workers.dev");
   });
 });

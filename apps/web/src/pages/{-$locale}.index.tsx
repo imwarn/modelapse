@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain、../components/EvolutionStage、../components/ExhibitStageView、../components/JsonLdScript、../components/SpecimenBadges、../components/SunsetRadar、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain、../components/EvolutionStage、../components/ExhibitStageView、../components/JsonLdScript、../components/SpecimenBadges、../components/SunsetRadar、../lib/i18n、../lib/museum-server、../lib/museum-types 与 ../lib/seo
  * [OUTPUT]: 导出博物馆大厅首页路由 /{-$locale}/
- * [POS]: apps/web/src/pages 的主展厅入口，集成镇馆演化舞台、已谢幕烟花墙、拔电抢救雷达、经典母版走廊、六章断代导览、策展志入口与正文内 WebSite JSON-LD
+ * [POS]: apps/web/src/pages 的主展厅入口，消费精简水合 DTO，集成镇馆演化舞台、已谢幕烟花墙、拔电抢救雷达、经典母版走廊、六章断代导览、策展志入口与正文内 WebSite+Organization JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -18,6 +18,7 @@ import {
 import { SunsetRadar } from "../components/SunsetRadar";
 import {
   JOURNAL_CATEGORY_LABELS,
+  SITE_DESCRIPTION,
   UI_COPY,
   formatDateDot,
   formatLifespanDuration,
@@ -26,22 +27,26 @@ import {
   t,
 } from "../lib/i18n";
 import { getHomePageDataFn } from "../lib/museum-server";
+import type { HomeTemplateBrief } from "../lib/museum-types";
 import { buildRouteHead, buildWebsiteJsonLd } from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/")({
-  loader: () => getHomePageDataFn(),
+  loader: ({ params }) =>
+    getHomePageDataFn({ data: { locale: resolveLocale(params.locale) } }),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
-    const description = t(UI_COPY.home.lead, locale);
+    const description = t(SITE_DESCRIPTION, locale);
+    const title =
+      locale === "en"
+        ? "Modelapse — The Time-Lapse Museum of AI Models & Signature Tests"
+        : "Modelapse — AI 模型演化与经典实测数字博物馆";
     return buildRouteHead({
       locale,
       path: "/",
-      title:
-        locale === "en"
-          ? "Modelapse — The Museum of Ephemeral AI Models"
-          : "Modelapse — AI 烟花模型与模板测试数字博物馆",
+      title,
       description,
-      ogImagePath: `/og/home-${locale}.svg`,
+      ogImagePath: `/og/home-${locale}.png`,
+      ogImageAlt: title,
     });
   },
   component: MuseumHallPage,
@@ -51,9 +56,10 @@ function MuseumHallPage() {
   const { locale } = Route.useParams();
   const {
     stats,
-    stageTemplates,
+    stageTemplateSlugs,
     initialStageTemplateSlug,
-    initialStageExhibits,
+    initialStageCheckpoints,
+    initialStageExhibit,
     sunsetItems,
     templates,
     eras,
@@ -61,9 +67,15 @@ function MuseumHallPage() {
     modelsBySlug,
     sunsetWatch,
   } = Route.useLoaderData();
+
+  const templatesBySlug = new Map(templates.map((tpl) => [tpl.slug, tpl]));
+  const stageTemplates = stageTemplateSlugs
+    .map((slug) => templatesBySlug.get(slug))
+    .filter((tpl): tpl is HomeTemplateBrief => tpl !== undefined);
+
   const websiteJsonLd = buildWebsiteJsonLd(
     locale,
-    t(UI_COPY.home.lead, locale),
+    t(SITE_DESCRIPTION, locale),
   );
 
   return (
@@ -98,7 +110,10 @@ function MuseumHallPage() {
           </div>
         </div>
 
-        <div className="hero-metrics" aria-label="Archive telemetry">
+        <div
+          className="hero-metrics"
+          aria-label={locale === "en" ? "Archive telemetry" : "馆藏核心指标"}
+        >
           <div className="metric-cell">
             <span className="metric-value">{stats.monumentCount}</span>
             <span className="metric-label">
@@ -132,7 +147,8 @@ function MuseumHallPage() {
         locale={locale}
         templates={stageTemplates}
         initialTemplateSlug={initialStageTemplateSlug}
-        initialExhibits={initialStageExhibits}
+        initialCheckpoints={initialStageCheckpoints}
+        initialExhibit={initialStageExhibit}
         modelsBySlug={modelsBySlug}
       />
 
@@ -193,7 +209,7 @@ function MuseumHallPage() {
                   </h3>
 
                   <span className="mono-stamp">
-                    {model.provider.name} ·{" "}
+                    {model.providerName} ·{" "}
                     {formatLifespanStamp(
                       model.releasedAt,
                       model.retiredAt,

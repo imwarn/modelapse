@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Modelapse — Digital Museum of Ephemeral AI Models">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Modelapse — The Time-Lapse Museum of AI Models &amp; Signature Tests">
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0C1017"/>
@@ -32,17 +32,21 @@
     <circle cx="1055" cy="195" r="4" fill="#E5A93C"/>
   </g>
   <g>
-    <path d="M 96 74 L 99 81 L 106 84 L 99 87 L 96 94 L 93 87 L 86 84 L 93 81 Z" fill="#E5A93C"/>
-    <text x="116" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="3" fill="#E5A93C">MODELAPSE</text>
-    <line x1="258" y1="73" x2="258" y2="94" stroke="#253145" stroke-width="1.5"/>
-    <text x="274" y="90" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#A4AEBF">AI FIREWORK MODEL &amp; TEMPLATE MUSEUM</text>
-    <rect x="963" y="66" width="149" height="31" rx="16" fill="#E5A93C" fill-opacity="0.18" stroke="#E5A93C" stroke-opacity="0.72" stroke-width="1.2"/><text x="1037.5" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E5A93C">6 ERAS ARCHIVED</text>
+    <g transform="translate(88 71) scale(0.75)">
+      <path d="M 3 14 H 5 A 1 1 0 0 1 6 15 V 25 A 1 1 0 0 0 7 26 H 17 A 1 1 0 0 1 18 27 V 29 A 1 1 0 0 1 17 30 H 4 A 2 2 0 0 1 2 28 V 15 A 1 1 0 0 1 3 14 Z" fill="#737F96"/>
+      <path d="M 9 8 H 11 A 1 1 0 0 1 12 9 V 19 A 1 1 0 0 0 13 20 H 23 A 1 1 0 0 1 24 21 V 23 A 1 1 0 0 1 23 24 H 10 A 2 2 0 0 1 8 22 V 9 A 1 1 0 0 1 9 8 Z" fill="#C86D5E"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M 16 2 H 28 A 2 2 0 0 1 30 4 V 16 A 2 2 0 0 1 28 18 H 16 A 2 2 0 0 1 14 16 V 4 A 2 2 0 0 1 16 2 Z M 19 6 A 1 1 0 0 0 18 7 V 13 A 1 1 0 0 0 19 14 H 25 A 1 1 0 0 0 26 13 V 7 A 1 1 0 0 0 25 6 H 19 Z" fill="#E5A93C"/>
+    </g>
+    <text x="122" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="3" fill="#E5A93C">MODELAPSE</text>
+    <line x1="266" y1="73" x2="266" y2="94" stroke="#253145" stroke-width="1.5"/>
+    <text x="282" y="90" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#A4AEBF">TIME-LAPSE AI MODEL MUSEUM</text>
+    <rect x="935" y="66" width="177" height="31" rx="16" fill="#E5A93C" fill-opacity="0.18" stroke="#E5A93C" stroke-opacity="0.72" stroke-width="1.2"/><text x="1023.5" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E5A93C">6 ERAS ARCHIVED</text>
   </g>
-  <text x="88" y="176" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#ECE8DF">Some AI models rise like fireworks, light a season, and vanish in</text>
-  <text x="88" y="230" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#ECE8DF">silence.</text>
+  <text x="88" y="176" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#ECE8DF">Watch AI models evolve in time-lapse—from</text>
+  <text x="88" y="230" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#ECE8DF">early sparks to quiet sunsets.</text>
   <rect x="88" y="290" width="242" height="104" rx="10" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
   <text x="110" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#ECE8DF">39</text>
-  <text x="110" y="374" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#A4AEBF">MONUMENTS</text>
+  <text x="110" y="374" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#A4AEBF">MODEL MONUMENTS</text>
   <rect x="348" y="290" width="242" height="104" rx="10" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
   <text x="370" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#C86D5E">21</text>
   <text x="370" y="374" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#A4AEBF">SUNSET FIREWORKS</text>
@@ -53,10 +57,9 @@
   <text x="890" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#4F9DDE">216</text>
   <text x="890" y="374" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#A4AEBF">SEALED SPECIMENS</text>
   <text x="88" y="434" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="1.6" fill="#737F96">FLAGSHIP TEMPLATES</text>
-  <rect x="88" y="450" width="207" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#E5A93C" stroke-opacity="0.72" stroke-width="1.2"/><text x="191.5" y="470.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E5A93C">Pelican Riding a Bicycle</text>
-  <rect x="307" y="450" width="185" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="399.5" y="470.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">Analog Clock at 8:47</text>
-  <rect x="504" y="450" width="254" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#E5A93C" stroke-opacity="0.72" stroke-width="1.2"/><text x="631" y="470.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E5A93C">Ball Inside a Spinning Hexagon</text>
-  <rect x="770" y="450" width="263" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="901.5" y="470.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">1980s Single-File Arcade Racer</text>
+  <rect x="88" y="450" width="227" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#E5A93C" stroke-opacity="0.72" stroke-width="1.2"/><text x="201.5" y="470.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E5A93C">Pelican Riding a Bicycle</text>
+  <rect x="327" y="450" width="199" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="426.5" y="470.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">Analog Clock at 8:47</text>
+  <rect x="538" y="450" width="279" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#E5A93C" stroke-opacity="0.72" stroke-width="1.2"/><text x="677.5" y="470.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E5A93C">Ball Inside a Spinning Hexagon</text>
   <line x1="88" y1="522" x2="1112" y2="522" stroke="#1C2536" stroke-width="1.5"/>
   <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">Zero-network sandbox · SHA-256 content-addressed archival vault</text>
   <text x="1112" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#E5A93C">modelapse.com/en</text>

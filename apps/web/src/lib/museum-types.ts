@@ -1,18 +1,21 @@
 /**
- * [INPUT]: 依赖 @modelapse/domain 的馆藏类型定义
- * [OUTPUT]: 导出客户端安全的轻量 DTO 类型、退役抢救雷达条目模型与解析器、经典对决预设清单及纯函数展品筛选器
+ * [INPUT]: 依赖 @modelapse/domain 的馆藏类型定义（EvidenceLevel、ExhibitHall、ExhibitRenderMode、ExhibitVerdict、FireworkArchetype、JournalCategory、LocalizedText、MonumentLifecycleStatus、MuseumExhibit、ProvenanceTier）
+ * [OUTPUT]: 导出客户端安全的轻量 DTO 类型（含首页精简契约 StageCheckpointBrief、ExhibitPreviewDTO、StageExhibitDTO、HomeTemplateBrief、HomeEraBrief）、退役抢救雷达条目模型与解析器、经典对决预设清单及纯函数展品筛选器
  * [POS]: apps/web/src/lib 的纯类型与客户端安全工具层，严禁导入 museum-snapshot.ts 以保障首包零静态快照体积
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import type {
+  EvidenceLevel,
   ExhibitHall,
   ExhibitRenderMode,
+  ExhibitVerdict,
   FireworkArchetype,
   JournalCategory,
   LocalizedText,
   MonumentLifecycleStatus,
   MuseumExhibit,
+  ProvenanceTier,
 } from "@modelapse/domain";
 
 export interface SiteStatsDTO {
@@ -38,17 +41,67 @@ export interface ModelBrief {
   readonly curatorEpitaph: LocalizedText;
 }
 
-export interface TemplateBrief {
+export interface HomeTemplateBrief {
   readonly slug: string;
   readonly order: number;
   readonly hall: ExhibitHall;
   readonly renderMode: ExhibitRenderMode;
-  readonly runtimePolicy: string;
   readonly version: string;
   readonly title: LocalizedText;
   readonly subtitle: LocalizedText;
   readonly watchFor: LocalizedText;
+}
+
+export interface TemplateBrief extends HomeTemplateBrief {
+  readonly runtimePolicy: string;
   readonly prompt: string;
+}
+
+export interface HomeEraBrief {
+  readonly slug: string;
+  readonly order: number;
+  readonly period: string;
+  readonly title: LocalizedText;
+  readonly definingShift: LocalizedText;
+}
+
+export interface StageCheckpointBrief {
+  readonly id: string;
+  readonly modelSlug: string;
+  readonly capturedAt: string;
+}
+
+export interface ExhibitProofPreview {
+  readonly payloadSha256: string;
+  readonly sizeBytes: number;
+}
+
+/**
+ * Minimal exhibit payload needed by ExhibitStageView.
+ * Full MuseumExhibit objects are structurally assignable to ExhibitPreviewDTO.
+ * For `html_sandbox` exhibits, `payload` may be empty because the iframe loads `/sandbox/:sha256`.
+ */
+export interface ExhibitPreviewDTO {
+  readonly id: string;
+  readonly modelSlug: string;
+  readonly templateSlug: string;
+  readonly renderMode: ExhibitRenderMode;
+  readonly title: LocalizedText;
+  readonly excerpt: LocalizedText;
+  readonly payload: string;
+  readonly proof: ExhibitProofPreview;
+}
+
+/**
+ * Minimal exhibit payload needed by EvolutionStage plaque + stage canvas.
+ * Full MuseumExhibit objects are structurally assignable to StageExhibitDTO.
+ */
+export interface StageExhibitDTO extends ExhibitPreviewDTO {
+  readonly provenanceTier: ProvenanceTier;
+  readonly evidenceLevel: EvidenceLevel;
+  readonly capturedAt: string;
+  readonly verdict: ExhibitVerdict;
+  readonly curatorNote: LocalizedText;
 }
 
 export interface JournalSummaryDTO {

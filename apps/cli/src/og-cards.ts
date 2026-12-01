@@ -77,12 +77,12 @@ const JOURNAL_CATEGORY_BADGE: Record<
 function renderHomePoster(catalog: MuseumCatalogIndex, locale: Locale): string {
   const headline =
     locale === "en"
-      ? "Some AI models rise like fireworks, light a season, and vanish in silence."
-      : "有些模型如烟花升空，照亮一个季节，又在静默中下线。";
+      ? "Watch AI models evolve in time-lapse—from early sparks to quiet sunsets."
+      : "延时见证 AI 模型的代际跃迁，为每一代高光与谢幕留痕。";
 
   const statsSvg = renderMetricGrid(
     [
-      { value: String(catalog.stats.monumentCount), label: locale === "en" ? "MONUMENTS" : "模型纪念碑", color: PALETTE.ink },
+      { value: String(catalog.stats.monumentCount), label: locale === "en" ? "MODEL MONUMENTS" : "模型纪念碑", color: PALETTE.ink },
       { value: String(catalog.stats.retiredMonumentCount), label: locale === "en" ? "SUNSET FIREWORKS" : "已谢幕烟花", color: PALETTE.copper },
       { value: String(catalog.stats.templateCount), label: locale === "en" ? "SIGNATURE TESTS" : "经典测试母版", color: PALETTE.gold },
       { value: String(catalog.stats.exhibitCount), label: locale === "en" ? "SEALED SPECIMENS" : "封存数字标本", color: PALETTE.blue },
@@ -99,7 +99,7 @@ function renderHomePoster(catalog: MuseumCatalogIndex, locale: Locale): string {
     renderTextLines({
       x: 88,
       y: 176,
-      lines: wrapDisplayLines(headline, locale === "en" ? 36 : 22, 2),
+      lines: wrapDisplayLines(headline, locale === "en" ? 25 : 22, 2),
       lineHeight: 54,
       fontSize: locale === "en" ? 38 : 40,
       fontFamily: FONT_SERIF,
@@ -114,12 +114,12 @@ function renderHomePoster(catalog: MuseumCatalogIndex, locale: Locale): string {
   return renderPosterShell({
     ariaLabel:
       locale === "en"
-        ? "Modelapse — Digital Museum of Ephemeral AI Models"
-        : "Modelapse — AI 烟花模型与模板测试数字博物馆",
+        ? "Modelapse — The Time-Lapse Museum of AI Models & Signature Tests"
+        : "Modelapse — AI 模型演化与经典实测数字博物馆",
     eyebrow:
       locale === "en"
-        ? "AI FIREWORK MODEL & TEMPLATE MUSEUM"
-        : "AI 烟花模型与模板测试数字博物馆",
+        ? "TIME-LAPSE AI MODEL MUSEUM"
+        : "AI 模型演化与经典实测数字博物馆",
     topBadgeLabel:
       locale === "en"
         ? `${catalog.stats.eraCount} ERAS ARCHIVED`
@@ -144,7 +144,7 @@ function renderErasPoster(catalog: MuseumCatalogIndex, locale: Locale): string {
       : `AI 模型演化断代史（${minYear} — ${maxYear}）`;
   const lead =
     locale === "en"
-      ? `${catalog.stats.eraCount} historical chapters tracing ${catalog.stats.monumentCount} checkpoints from early completions to slow-thinking fireworks.`
+      ? `${catalog.stats.eraCount} historical chapters tracing ${catalog.stats.monumentCount} checkpoints from early completions to frontier reasoning.`
       : `以 ${catalog.stats.eraCount} 个断代章节串联 ${catalog.stats.monumentCount} 座里程碑模型，铭记从对话萌芽到慢思考破晓的每一次跃迁。`;
 
   const eraCards = catalog.eras
@@ -153,7 +153,7 @@ function renderErasPoster(catalog: MuseumCatalogIndex, locale: Locale): string {
       const x = 88 + (idx % 3) * 348;
       const y = 278 + Math.floor(idx / 3) * 112;
       const chapterTitle =
-        wrapDisplayLines(pickLocale(era.title, locale), locale === "en" ? 22 : 14, 1)[0] ?? "";
+        wrapDisplayLines(pickLocale(era.title, locale), 12, 1)[0] ?? "";
       return [
         `<rect x="${x}" y="${y}" width="328" height="92" rx="10" fill="${PALETTE.inset}" stroke="${PALETTE.border}" stroke-width="1.2"/>`,
         `<text x="${x + 20}" y="${y + 34}" font-family="${FONT_MONO}" font-size="14" fill="${PALETTE.gold}">${escapeXml(`0${era.order} · ${era.period}`)}</text>`,
@@ -175,8 +175,8 @@ function renderErasPoster(catalog: MuseumCatalogIndex, locale: Locale): string {
     bodySvg,
     footerLeft:
       locale === "en"
-        ? `${catalog.stats.eraCount} chapters · ${catalog.stats.monumentCount} monuments`
-        : `共 ${catalog.stats.eraCount} 章断代史 · 收录 ${catalog.stats.monumentCount} 座模型纪念碑`,
+        ? `${catalog.stats.eraCount} chapters · ${catalog.stats.monumentCount} models`
+        : `共 ${catalog.stats.eraCount} 章断代史 · 收录 ${catalog.stats.monumentCount} 座模型档案`,
     footerRight: locale === "en" ? "modelapse.com/en/eras" : "modelapse.com/eras",
   });
 }
@@ -198,21 +198,26 @@ function renderComparePoster(catalog: MuseumCatalogIndex, locale: Locale): strin
   const rightLabel = latest ? latest.name : "2026 Frontier";
   const leftDate = earliest ? formatDateDot(earliest.releasedAt) : "2023";
   const rightDate = latest ? formatDateDot(latest.releasedAt) : "2026";
-  const promptTitle = flagship
-    ? pickLocale(flagship.title, locale)
-    : locale === "en"
-      ? "Signature Template"
-      : "经典母版";
+  const promptTitle =
+    wrapDisplayLines(
+      flagship
+        ? pickLocale(flagship.title, locale)
+        : locale === "en"
+          ? "Signature Template"
+          : "经典母版",
+      23,
+      1,
+    )[0] ?? "";
 
   const bodySvg = [
     renderHeadingBlock({ title, lead, isEn: locale === "en" }),
     `<rect x="88" y="294" width="468" height="190" rx="12" fill="${PALETTE.inset}" stroke="${PALETTE.copper}" stroke-opacity="0.7" stroke-width="1.5"/>`,
     `<text x="116" y="334" font-family="${FONT_MONO}" font-size="14" fill="${PALETTE.copper}">${escapeXml(`${leftDate} · ${locale === "en" ? "EARLIER ERA" : "早期时代"}`)}</text>`,
-    `<text x="116" y="390" font-family="${FONT_SERIF}" font-size="34" font-weight="700" fill="${PALETTE.ink}">${escapeXml(wrapDisplayLines(leftLabel, 18, 1)[0] ?? leftLabel)}</text>`,
+    `<text x="116" y="390" font-family="${FONT_SERIF}" font-size="34" font-weight="700" fill="${PALETTE.ink}">${escapeXml(wrapDisplayLines(leftLabel, 11, 1)[0] ?? leftLabel)}</text>`,
     `<text x="116" y="444" font-family="${FONT_SANS}" font-size="16" fill="${PALETTE.muted}">${escapeXml(promptTitle)}</text>`,
     `<rect x="644" y="294" width="468" height="190" rx="12" fill="${PALETTE.inset}" stroke="${PALETTE.gold}" stroke-opacity="0.75" stroke-width="1.5"/>`,
     `<text x="672" y="334" font-family="${FONT_MONO}" font-size="14" fill="${PALETTE.gold}">${escapeXml(`${rightDate} · ${locale === "en" ? "LATER ERA" : "当代演进"}`)}</text>`,
-    `<text x="672" y="390" font-family="${FONT_SERIF}" font-size="34" font-weight="700" fill="${PALETTE.ink}">${escapeXml(wrapDisplayLines(rightLabel, 18, 1)[0] ?? rightLabel)}</text>`,
+    `<text x="672" y="390" font-family="${FONT_SERIF}" font-size="34" font-weight="700" fill="${PALETTE.ink}">${escapeXml(wrapDisplayLines(rightLabel, 11, 1)[0] ?? rightLabel)}</text>`,
     `<text x="672" y="444" font-family="${FONT_SANS}" font-size="16" fill="${PALETTE.muted}">${escapeXml(promptTitle)}</text>`,
     `<circle cx="600" cy="389" r="30" fill="${PALETTE.frame}" stroke="${PALETTE.gold}" stroke-width="2"/>`,
     `<text x="600" y="396" text-anchor="middle" font-family="${FONT_MONO}" font-size="18" font-weight="700" fill="${PALETTE.gold}">VS</text>`,
@@ -241,17 +246,17 @@ function renderModelsIndexPoster(
   locale: Locale,
 ): string {
   const title =
-    locale === "en" ? "Firework Monuments Archive" : "AI 烟花模型纪念碑馆藏";
+    locale === "en" ? "AI Model Monuments Archive" : "AI 模型档案与纪念碑馆藏";
   const openCount = catalog.models.filter((m) => m.openWeights).length;
   const activeCount = catalog.models.filter((m) => m.status === "active").length;
   const lead =
     locale === "en"
       ? "Lifespans, lineage graphs, curatorial epitaphs, and verifiable output specimens for iconic model checkpoints."
-      : "记录每一代标志性模型快照的生卒年份、血脉谱系、策展墓志铭与可验真输出标本。";
+      : "记录每一代标志性模型快照的生卒年份、血脉谱系、策展题词与可验真输出标本。";
 
   const metricBoxes = renderMetricGrid(
     [
-      { value: String(catalog.stats.monumentCount), label: locale === "en" ? "TOTAL MONUMENTS" : "收录纪念碑", color: PALETTE.ink },
+      { value: String(catalog.stats.monumentCount), label: locale === "en" ? "TOTAL MODELS" : "收录模型", color: PALETTE.ink },
       { value: String(catalog.stats.retiredMonumentCount), label: locale === "en" ? "RETIRED FIREWORKS" : "已谢幕烟花", color: PALETTE.copper },
       { value: String(activeCount), label: locale === "en" ? "STILL LIT" : "仍在发光", color: PALETTE.blue },
       { value: String(openCount), label: locale === "en" ? "OPEN WEIGHTS" : "开源权重", color: PALETTE.gold },
@@ -272,17 +277,17 @@ function renderModelsIndexPoster(
 
   return renderPosterShell({
     ariaLabel: title,
-    eyebrow: locale === "en" ? "MONUMENTS GALLERY" : "烟花纪念碑",
+    eyebrow: locale === "en" ? "MODEL ARCHIVE" : "模型档案",
     topBadgeLabel:
       locale === "en"
-        ? `${catalog.stats.monumentCount} MONUMENTS`
-        : `${catalog.stats.monumentCount} 座纪念碑`,
+        ? `${catalog.stats.monumentCount} MODELS`
+        : `${catalog.stats.monumentCount} 座模型档案`,
     topBadgeColor: PALETTE.copper,
     bodySvg,
     footerLeft:
       locale === "en"
         ? "Each monument preserves release/sunset stamps and SHA-256 exhibits"
-        : "每座纪念碑完整封存生卒日期、存续天数与代表作标本",
+        : "每座档案完整封存生卒日期、存续天数与代表作标本",
     footerRight:
       locale === "en" ? "modelapse.com/en/models" : "modelapse.com/models",
   });
@@ -311,14 +316,21 @@ function renderTemplatesIndexPoster(
     .map((tpl, idx) => {
       const x = 88 + idx * 348;
       const tplTitle =
-        wrapDisplayLines(pickLocale(tpl.title, locale), locale === "en" ? 22 : 14, 1)[0] ??
+        wrapDisplayLines(pickLocale(tpl.title, locale), 12, 1)[0] ??
         tpl.slug;
       const hallName = pickLocale(EXHIBIT_HALL_LABELS[tpl.hall], locale);
+      const badgeLine =
+        wrapDisplayLines(
+          `${formatVersionBadge(tpl.version)} · ${hallName}`,
+          20,
+          1,
+          true,
+        )[0] ?? formatVersionBadge(tpl.version);
       return [
         `<rect x="${x}" y="352" width="328" height="128" rx="10" fill="${PALETTE.inset}" stroke="${PALETTE.border}" stroke-width="1.2"/>`,
-        `<text x="${x + 20}" y="386" font-family="${FONT_MONO}" font-size="13" fill="${PALETTE.gold}">${escapeXml(`${formatVersionBadge(tpl.version)} · ${wrapDisplayLines(hallName, 20, 1)[0] ?? ""}`)}</text>`,
+        `<text x="${x + 20}" y="386" font-family="${FONT_MONO}" font-size="13" fill="${PALETTE.gold}">${escapeXml(badgeLine)}</text>`,
         `<text x="${x + 20}" y="424" font-family="${FONT_SERIF}" font-size="22" font-weight="700" fill="${PALETTE.ink}">${escapeXml(tplTitle)}</text>`,
-        `<text x="${x + 20}" y="458" font-family="${FONT_SANS}" font-size="14" fill="${PALETTE.muted}">${escapeXml(wrapDisplayLines(tpl.prompt, 34, 1)[0] ?? "")}</text>`,
+        `<text x="${x + 20}" y="458" font-family="${FONT_SANS}" font-size="14" fill="${PALETTE.muted}">${escapeXml(wrapDisplayLines(tpl.prompt, 19, 1)[0] ?? "")}</text>`,
       ].join("\n  ");
     })
     .join("\n  ");
@@ -361,8 +373,8 @@ function renderJournalIndexPoster(
   const latestTitle = latest
     ? pickLocale(latest.title, locale)
     : locale === "en"
-      ? "Archival essays on ephemeral AI models"
-      : "献给短暂而炽热的 AI 模型演进手记";
+      ? "Archival essays on AI model evolution & sunsets"
+      : "记录 AI 模型代际演化与退役考据的策展手记";
   const latestSummary = latest
     ? pickLocale(latest.summary, locale)
     : locale === "en"
@@ -375,7 +387,7 @@ function renderJournalIndexPoster(
     renderTextLines({
       x: 88,
       y: 170,
-      lines: wrapDisplayLines(title, locale === "en" ? 36 : 24, 1),
+      lines: wrapDisplayLines(title, locale === "en" ? 23 : 22, 1),
       lineHeight: 50,
       fontSize: 40,
       fontFamily: FONT_SERIF,
@@ -388,7 +400,7 @@ function renderJournalIndexPoster(
     renderTextLines({
       x: 122,
       y: 326,
-      lines: wrapDisplayLines(latestTitle, locale === "en" ? 42 : 26, 2),
+      lines: wrapDisplayLines(latestTitle, locale === "en" ? 29 : 26, 2),
       lineHeight: 40,
       fontSize: 30,
       fontFamily: FONT_SERIF,
@@ -398,7 +410,7 @@ function renderJournalIndexPoster(
     renderTextLines({
       x: 122,
       y: 416,
-      lines: wrapDisplayLines(latestSummary, locale === "en" ? 68 : 42, 2),
+      lines: wrapDisplayLines(latestSummary, locale === "en" ? 48 : 42, 2),
       lineHeight: 28,
       fontSize: 18,
       fontFamily: FONT_SANS,
@@ -449,10 +461,11 @@ function renderModelPoster(
       : `${startStr} — ${endStr}  ·  ${model.retiredAt ? `存续 ${days} 天` : `已亮起 ${days} 天`}`;
 
   const nameFontSize = model.name.length > 26 ? 40 : model.name.length > 18 ? 46 : 52;
+  const nameMaxUnits = Math.floor((1024 * 0.94) / nameFontSize);
   const epitaph = pickLocale(model.curatorEpitaph, locale);
   const epitaphLines = wrapDisplayLines(
     locale === "en" ? `“${epitaph}”` : `「${epitaph}」`,
-    locale === "en" ? 56 : 34,
+    locale === "en" ? 38 : 34,
     3,
   );
 
@@ -482,7 +495,7 @@ function renderModelPoster(
     renderTextLines({
       x: 88,
       y: 238,
-      lines: wrapDisplayLines(model.name, 28, 1),
+      lines: wrapDisplayLines(model.name, nameMaxUnits, 1),
       lineHeight: 56,
       fontSize: nameFontSize,
       fontFamily: FONT_SERIF,
@@ -551,7 +564,7 @@ function renderTemplatePoster(
     renderTextLines({
       x: 88,
       y: 230,
-      lines: wrapDisplayLines(title, locale === "en" ? 34 : 22, 1),
+      lines: wrapDisplayLines(title, 21, 1),
       lineHeight: 52,
       fontSize: 44,
       fontFamily: FONT_SERIF,
@@ -561,7 +574,7 @@ function renderTemplatePoster(
     renderTextLines({
       x: 88,
       y: 274,
-      lines: wrapDisplayLines(subtitle, locale === "en" ? 68 : 44, 1),
+      lines: wrapDisplayLines(subtitle, locale === "en" ? 46 : 44, 1),
       lineHeight: 28,
       fontSize: 20,
       fontFamily: FONT_SANS,
@@ -572,7 +585,7 @@ function renderTemplatePoster(
     renderTextLines({
       x: 116,
       y: 382,
-      lines: wrapDisplayLines(template.prompt, 72, 3),
+      lines: wrapDisplayLines(template.prompt, 49, 3, true),
       lineHeight: 32,
       fontSize: 18,
       fontFamily: FONT_MONO,
@@ -610,7 +623,7 @@ function renderJournalPoster(
       ? `${formatDateDot(journal.publishedAt)}  ·  ${journal.readingMinutes} min read`
       : `${formatDateDot(journal.publishedAt)}  ·  约 ${journal.readingMinutes} 分钟阅读`;
 
-  const titleLines = wrapDisplayLines(title, locale === "en" ? 36 : 22, 2);
+  const titleLines = wrapDisplayLines(title, locale === "en" ? 23 : 22, 2);
   const summaryStartY = titleLines.length > 1 ? 302 : 254;
   const featuredPills = journal.featuredModelSlugs.slice(0, 4).map((slug) => {
     const model = modelsBySlug.get(slug);
@@ -635,7 +648,7 @@ function renderJournalPoster(
     renderTextLines({
       x: 88,
       y: summaryStartY,
-      lines: wrapDisplayLines(summary, locale === "en" ? 66 : 40, 3),
+      lines: wrapDisplayLines(summary, locale === "en" ? 44 : 40, 3),
       lineHeight: 34,
       fontSize: 21,
       fontFamily: FONT_SANS,

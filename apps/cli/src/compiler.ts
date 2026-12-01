@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/attestation 的 sha256Utf8、@modelapse/blob-store 的 FileSystemContentAddressedBlobStore、@modelapse/domain 契约、./og-cards.js 海报生成器与 ./schema.js 校验器
+ * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/attestation 的 sha256Utf8、@modelapse/blob-store 的 FileSystemContentAddressedBlobStore、@modelapse/domain 契约、./llms-txt.js 的 GEO 索引生成器、./og-cards.js 的 SVG 海报生成器、./og-png.js 的确定性 PNG 光栅化器与 ./schema.js 校验器
  * [OUTPUT]: 导出 inferMimeType、loadRawMuseumContent、validateMuseumRepository 与 compileMuseumSiteData
- * [POS]: apps/cli 的离线静态馆藏编译器，将 content/ JSON 编译为 CAS 展品库、静态分片 JSON（含 sunset-watch.json 与 signing-keys.json）、双语 1200×630 OG 海报与 apps/web/src/generated/museum-snapshot.ts
+ * [POS]: apps/cli 的离线静态馆藏编译器，将 content/ JSON 编译为 CAS 展品库、静态分片 JSON（含 sunset-watch.json 与 signing-keys.json）、双语 1200×630 OG SVG+PNG 海报、GEO 档案（llms.txt / llms-full.txt）与 apps/web/src/generated/museum-snapshot.ts
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -20,7 +20,9 @@ import type {
   MuseumExhibit,
   TemplateShardDTO,
 } from "@modelapse/domain";
-import { writeMuseumOgCards } from "./og-cards.js";
+import { writeMuseumLlmsTxt } from "./llms-txt.js";
+import { buildMuseumOgCards, writeMuseumOgCards } from "./og-cards.js";
+import { writeMuseumOgPngCards } from "./og-png.js";
 import {
   assertValidMuseumContent,
   validateMuseumContentBundle,
@@ -56,6 +58,9 @@ export interface CompileMuseumSiteResult {
   readonly dataDir: string;
   readonly ogDir: string;
   readonly ogCardCount: number;
+  readonly ogPngCount: number;
+  readonly llmsTxtPath: string;
+  readonly llmsFullTxtPath: string;
   readonly sunsetWatchCount: number;
   readonly signingKeyCount: number;
   readonly generatedTsPath: string | null;
@@ -562,12 +567,24 @@ export async function compileMuseumSiteData(
     );
   }
 
-  const [, ogPaths] = await Promise.all([
+  const publicDir = join(options.repoRoot, "apps", "web", "public");
+  const ogInput = {
+    catalog,
+    exhibitsByModel: exhibitsByModelMutable,
+    exhibitsByTemplate: exhibitsByTemplateMutable,
+  };
+  const ogArtifacts = buildMuseumOgCards(ogInput);
+
+  const [, ogPaths, ogPngPaths, llmsResult] = await Promise.all([
     Promise.all(writeTasks),
-    writeMuseumOgCards(ogDir, {
+    writeMuseumOgCards(ogDir, ogInput),
+    writeMuseumOgPngCards(ogDir, ogArtifacts),
+    writeMuseumLlmsTxt(publicDir, {
       catalog,
       exhibitsByModel: exhibitsByModelMutable,
       exhibitsByTemplate: exhibitsByTemplateMutable,
+      sunsetWatch: bundle.sunsetWatch,
+      signingKeys: bundle.signingKeys,
     }),
   ]);
 
@@ -580,6 +597,9 @@ export async function compileMuseumSiteData(
     dataDir,
     ogDir,
     ogCardCount: ogPaths.length,
+    ogPngCount: ogPngPaths.length,
+    llmsTxtPath: llmsResult.llmsTxtPath,
+    llmsFullTxtPath: llmsResult.llmsFullTxtPath,
     sunsetWatchCount,
     signingKeyCount,
     generatedTsPath,

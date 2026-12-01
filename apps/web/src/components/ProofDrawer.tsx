@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @modelapse/domain 的 ExhibitTemplate、Locale、MuseumExhibit 与 PROVENANCE_TIER_META，依赖 ../lib/i18n
- * [OUTPUT]: 导出 ProofDrawer 原生无障碍折叠存证抽屉组件
- * [POS]: apps/web/src/components 的可信存证验真与源码/Prompt/推理链展开面板，严格遵循原生 details/summary 规范且无邮箱混淆字符串
+ * [INPUT]: depends on @modelapse/domain ExhibitTemplate, Locale, MuseumExhibit & PROVENANCE_TIER_META, and ../lib/i18n
+ * [OUTPUT]: exports ProofDrawer native accessible disclosure panel for reasoning trace, prompt, raw payload, and cryptographic provenance verification
+ * [POS]: apps/web/src/components verifiable evidence drawer used on ExhibitDetailPage following native details/summary Find-in-Page semantics
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -37,8 +37,8 @@ export function ProofDrawer({
 
   return (
     <section
+      className="proof-drawer-stack"
       aria-label={t(UI_COPY.proof.drawerTitle, locale)}
-      style={{ marginTop: "2rem" }}
     >
       {exhibit.thinkingExcerpt ? (
         <details className="archival-details">
@@ -75,7 +75,9 @@ export function ProofDrawer({
         <summary className="proof-summary">
           <span>{t(UI_COPY.proof.drawerTitle, locale)}</span>
           {sealBadgeText ? (
-            <span className="badge badge--sealed">{sealBadgeText}</span>
+            <span className="badge badge--sealed" translate="no">
+              {sealBadgeText}
+            </span>
           ) : null}
         </summary>
         <div className="archival-details__body">

@@ -1,11 +1,12 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 @tanstack/react-router、../components/JsonLdScript、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出双语策展志与悼念特展目录路由 /{-$locale}/journal/
- * [POS]: apps/web/src/pages 的深度文章索引页，通过 createServerFn 仅加载文章摘要列表与专属 OG 海报
+ * [POS]: apps/web/src/pages 的深度文章索引页，通过 createServerFn 仅加载文章摘要列表、专属 PNG OG 海报与正文内 CollectionPage+BreadcrumbList JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { JsonLdScript } from "../components/JsonLdScript";
 import {
   JOURNAL_CATEGORY_LABELS,
   UI_COPY,
@@ -14,21 +15,29 @@ import {
   t,
 } from "../lib/i18n";
 import { getJournalIndexDataFn } from "../lib/museum-server";
-import { buildRouteHead } from "../lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionPageJsonLd,
+  buildGraphJsonLd,
+  buildRouteHead,
+} from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/journal/")({
   loader: () => getJournalIndexDataFn(),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
+    const title = t(UI_COPY.home.journalTitle, locale);
+    const description =
+      locale === "en"
+        ? "Obituaries for retired frontier checkpoints, longitudinal prompt studies, and archival notes."
+        : "为退役模型写下的时代悼词、跨代演化考据与数字博物馆策展手记。";
     return buildRouteHead({
       locale,
       path: "/journal",
-      title: t(UI_COPY.home.journalTitle, locale),
-      description:
-        locale === "en"
-          ? "Obituaries for retired frontier checkpoints, longitudinal prompt studies, and archival notes."
-          : "为退役模型写下的时代悼词、跨代演化考据与数字博物馆策展手记。",
-      ogImagePath: `/og/journal-${locale}.svg`,
+      title,
+      description,
+      ogImagePath: `/og/journal-${locale}.png`,
+      ogImageAlt: `${title} · Modelapse`,
     });
   },
   component: JournalIndexPage,
@@ -37,9 +46,29 @@ export const Route = createFileRoute("/{-$locale}/journal/")({
 function JournalIndexPage() {
   const { locale } = Route.useParams();
   const { articles } = Route.useLoaderData();
+  const pageTitle = t(UI_COPY.home.journalTitle, locale);
+  const pageDescription =
+    locale === "en"
+      ? "Obituaries for retired frontier checkpoints, longitudinal prompt studies, and archival notes."
+      : "为退役模型写下的时代悼词、跨代演化考据与数字博物馆策展手记。";
+  const journalJsonLd = buildGraphJsonLd(
+    buildCollectionPageJsonLd({
+      locale,
+      path: "/journal",
+      name: pageTitle,
+      description: pageDescription,
+      ogImagePath: `/og/journal-${locale}.png`,
+      itemCount: articles.length,
+    }),
+    buildBreadcrumbJsonLd(locale, [
+      { name: t(UI_COPY.nav.hall, locale), path: "/" },
+      { name: t(UI_COPY.nav.journal, locale), path: "/journal" },
+    ]),
+  );
 
   return (
     <div>
+      <JsonLdScript id={`jsonld-journal-${locale}`} data={journalJsonLd} />
       <header style={{ marginBottom: "2rem" }}>
         <h1 className="display-title">
           {t(UI_COPY.home.journalTitle, locale)}

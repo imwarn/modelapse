@@ -1,13 +1,14 @@
 /**
- * [INPUT]: 依赖 react、@modelapse/domain 的 MuseumExhibit 与 Locale，依赖 ../lib/i18n 与 ../lib/theme
- * [OUTPUT]: 导出 ExhibitStageView 通用标本渲染组件，支持内联 SVG、零外联隔离 iframe 沙盒、文学/对话排版卡与代码 Diff 高亮
- * [POS]: apps/web/src/components 的核心展品画框，被首页演化舞台、模型纪念碑墙、展品详情页与跨代对决台复用
+ * [INPUT]: depends on react, @modelapse/domain Locale, ../lib/i18n, ../lib/museum-types ExhibitPreviewDTO, and ../lib/theme
+ * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG, zero-network isolated iframe sandbox, literary/dialogue text, and syntax-highlighted code diff
+ * [POS]: apps/web/src/components core specimen canvas reused by EvolutionStage, ExhibitCard, ModelMonumentPage, ExhibitDetailPage, and CompareStagePage
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
-import type { Locale, MuseumExhibit } from "@modelapse/domain";
+import type { Locale } from "@modelapse/domain";
 import { useEffect, useState } from "react";
 import { UI_COPY, t } from "../lib/i18n";
+import type { ExhibitPreviewDTO } from "../lib/museum-types";
 import {
   getResolvedTheme,
   subscribeThemeChange,
@@ -15,7 +16,7 @@ import {
 } from "../lib/theme";
 
 export interface ExhibitStageViewProps {
-  readonly exhibit: MuseumExhibit;
+  readonly exhibit: ExhibitPreviewDTO;
   readonly locale: Locale;
   readonly size?: "compact" | "default" | "tall";
   readonly autoLaunchSandbox?: boolean;
@@ -80,10 +81,12 @@ export function ExhibitStageView({
               loading="lazy"
             />
             <div className="sandbox-bar">
-              <span>{t(UI_COPY.stage.sandboxNotice, locale)}</span>
+              <span className="sandbox-bar__notice">
+                {t(UI_COPY.stage.sandboxNotice, locale)}
+              </span>
               <button
                 type="button"
-                className="ctrl-btn"
+                className="ctrl-btn sandbox-bar__reload"
                 onClick={() => setReloadNonce((n) => n + 1)}
               >
                 <span>{t(UI_COPY.stage.reloadSandbox, locale)}</span>
@@ -92,11 +95,11 @@ export function ExhibitStageView({
           </>
         ) : (
           <div key={`${exhibit.id}-curtain`} className="sandbox-curtain">
-            <span className="mono-stamp" translate="no">
+            <span className="mono-stamp sandbox-curtain__meta" translate="no">
               {`HTML · ${(exhibit.proof.sizeBytes / 1024).toFixed(1)} KB`}
             </span>
             <p className="plate-title">{t(exhibit.title, locale)}</p>
-            <p className="lead-copy" style={{ marginTop: 0, fontSize: "0.9rem" }}>
+            <p className="lead-copy sandbox-curtain__excerpt">
               {t(exhibit.excerpt, locale)}
             </p>
             <button
@@ -106,7 +109,7 @@ export function ExhibitStageView({
             >
               <span>{t(UI_COPY.stage.launchSandbox, locale)}</span>
             </button>
-            <span className="mono-stamp">
+            <span className="mono-stamp sandbox-curtain__notice">
               {t(UI_COPY.stage.sandboxNotice, locale)}
             </span>
           </div>

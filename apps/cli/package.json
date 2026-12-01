@@ -28,6 +28,7 @@
     "@modelapse/provider-openai": "*",
     "@modelapse/runner": "*",
     "@modelapse/testpack-sdk": "*",
+    "@resvg/resvg-js": "^2.6.2",
     "zod": "3.24.2"
   },
   "devDependencies": {

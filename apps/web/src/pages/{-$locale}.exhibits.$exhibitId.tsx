@@ -1,12 +1,13 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、../components/ExhibitStageView、../components/ProofDrawer、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 @tanstack/react-router、../components/ExhibitStageView、../components/JsonLdScript、../components/ProofDrawer、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出单件展品沉浸鉴赏页路由 /{-$locale}/exhibits/$exhibitId
- * [POS]: apps/web/src/pages 的展品细节鉴赏台，通过 createServerFn 按展品 ID 加载单件标本与存证信息，复用对应模型 OG 海报
+ * [POS]: apps/web/src/pages 的展品细节鉴赏台，通过 createServerFn 按展品 ID 加载单件标本与存证信息，在正文内注入 CreativeWork+BreadcrumbList JSON-LD 并复用对应模型 PNG OG 海报
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ExhibitStageView } from "../components/ExhibitStageView";
+import { JsonLdScript } from "../components/JsonLdScript";
 import { ProofDrawer } from "../components/ProofDrawer";
 import {
   LifecycleBadge,
@@ -22,7 +23,13 @@ import {
   t,
 } from "../lib/i18n";
 import { getExhibitDetailDataFn } from "../lib/museum-server";
-import { buildRouteHead } from "../lib/seo";
+import {
+  NOINDEX_ROBOTS,
+  buildBreadcrumbJsonLd,
+  buildExhibitJsonLd,
+  buildGraphJsonLd,
+  buildRouteHead,
+} from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/exhibits/$exhibitId")({
   loader: async ({ params }) => {
@@ -43,16 +50,19 @@ export const Route = createFileRoute("/{-$locale}/exhibits/$exhibitId")({
         path: `/exhibits/${params.exhibitId}`,
         title: t(UI_COPY.notFound.title, locale),
         description: t(UI_COPY.notFound.body, locale),
-        ogImagePath: `/og/home-${locale}.svg`,
+        ogImagePath: `/og/home-${locale}.png`,
+        robots: NOINDEX_ROBOTS,
       });
     }
     const model = loaderData.model;
+    const title = `${t(exhibit.title, locale)} — ${model?.name ?? exhibit.modelSlug}`;
     return buildRouteHead({
       locale,
       path: `/exhibits/${exhibit.id}`,
-      title: `${t(exhibit.title, locale)} — ${model?.name ?? exhibit.modelSlug}`,
+      title,
       description: t(exhibit.curatorNote, locale),
-      ogImagePath: `/og/models/${exhibit.modelSlug}-${locale}.svg`,
+      ogImagePath: `/og/models/${exhibit.modelSlug}-${locale}.png`,
+      ogImageAlt: `${title} · Modelapse`,
     });
   },
   component: ExhibitDetailPage,
@@ -61,9 +71,38 @@ export const Route = createFileRoute("/{-$locale}/exhibits/$exhibitId")({
 function ExhibitDetailPage() {
   const { locale } = Route.useParams();
   const { exhibit, model, template } = Route.useLoaderData();
+  const ogImagePath = `/og/models/${exhibit.modelSlug}-${locale}.png`;
+  const exhibitJsonLd = buildGraphJsonLd(
+    buildExhibitJsonLd({
+      locale,
+      id: exhibit.id,
+      title: t(exhibit.title, locale),
+      description: t(exhibit.curatorNote, locale),
+      capturedAt: exhibit.capturedAt,
+      modelName: model?.name ?? exhibit.modelSlug,
+      modelSlug: exhibit.modelSlug,
+      providerName: model?.provider.name ?? null,
+      templateTitle: template ? t(template.title, locale) : null,
+      templateSlug: exhibit.templateSlug,
+      sha256: exhibit.proof.payloadSha256,
+      ogImagePath,
+    }),
+    buildBreadcrumbJsonLd(locale, [
+      { name: t(UI_COPY.nav.hall, locale), path: "/" },
+      {
+        name: model?.name ?? exhibit.modelSlug,
+        path: `/models/${exhibit.modelSlug}`,
+      },
+      { name: t(exhibit.title, locale), path: `/exhibits/${exhibit.id}` },
+    ]),
+  );
 
   return (
     <div key={exhibit.id}>
+      <JsonLdScript
+        id={`jsonld-exhibit-${exhibit.id}-${locale}`}
+        data={exhibitJsonLd}
+      />
       <header style={{ marginBottom: "1.5rem" }}>
         <div className="badge-row">
           <VerdictBadge verdict={exhibit.verdict} locale={locale} />
@@ -122,7 +161,7 @@ function ExhibitDetailPage() {
       <section
         className="plate-card"
         style={{ marginTop: "1.5rem" }}
-        aria-label="Curatorial commentary"
+        aria-label={locale === "en" ? "Curatorial commentary" : "策展人评注"}
       >
         <div className="plate-card__body">
           <p style={{ margin: 0, fontSize: "1rem", lineHeight: 1.75 }}>

@@ -1,0 +1,17 @@
+Build-time OFL / Apache 2.0 Font Subsets for Modelapse OG PNG Rasterization
+===========================================================================
+
+These font subsets are used strictly at build time by @modelapse/cli
+(`apps/cli/src/og-png.ts`) with `@resvg/resvg-js` (`loadSystemFonts: false`)
+so 1200x630 Open Graph PNG posters render identically across macOS developer
+machines and Linux Cloudflare Workers Builds containers with zero external
+network calls and zero missing CJK glyphs.
+
+They are NOT deployed to `apps/web/public/` or served to browser clients.
+
+Included subsets (ASCII + Latin-1 + Punctuation/Arrows/Symbols + GB2312 Level-1
+Simplified Chinese + all characters present in Modelapse curatorial content):
+
+- NotoSerifSC-Bold.otf: Derived from Noto Serif CJK SC (SIL Open Font License 1.1)
+- NotoSansSC-Regular.otf / NotoSansSC-Bold.otf: Derived from Noto Sans CJK SC / Noto Sans Hans (Apache License 2.0 / SIL OFL 1.1)
+- JetBrainsMono-Regular.ttf / JetBrainsMono-Bold.ttf: Derived from JetBrains Mono NL (SIL Open Font License 1.1)

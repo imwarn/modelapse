@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain 的 EXHIBIT_HALL_LABELS，依赖 ../components/EvolutionStage、../components/ExhibitCard、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain 的 EXHIBIT_HALL_LABELS，依赖 ../components/EvolutionStage、../components/ExhibitCard、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出单套母版一题跨代画廊路由 /{-$locale}/templates/$templateSlug
- * [POS]: apps/web/src/pages 的母版专题展厅，通过 createServerFn 按母版加载单题全模型标本墙并配置专属 OG 海报
+ * [POS]: apps/web/src/pages 的母版专题展厅，通过 createServerFn 按母版加载单题全模型标本墙，在正文内注入 Dataset+BreadcrumbList JSON-LD 并配置专属 PNG OG 海报
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -9,11 +9,18 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { EXHIBIT_HALL_LABELS } from "@modelapse/domain";
 import { EvolutionStage } from "../components/EvolutionStage";
 import { ExhibitCard } from "../components/ExhibitCard";
+import { JsonLdScript } from "../components/JsonLdScript";
 import { VersionBadge } from "../components/SpecimenBadges";
 import { UI_COPY, resolveLocale, t } from "../lib/i18n";
 import { getTemplateDetailDataFn } from "../lib/museum-server";
 import type { TemplateBrief } from "../lib/museum-types";
-import { buildRouteHead } from "../lib/seo";
+import {
+  NOINDEX_ROBOTS,
+  buildBreadcrumbJsonLd,
+  buildGraphJsonLd,
+  buildRouteHead,
+  buildTemplateJsonLd,
+} from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/templates/$templateSlug")({
   loader: async ({ params }) => {
@@ -34,15 +41,18 @@ export const Route = createFileRoute("/{-$locale}/templates/$templateSlug")({
         path: `/templates/${params.templateSlug}`,
         title: t(UI_COPY.notFound.title, locale),
         description: t(UI_COPY.notFound.body, locale),
-        ogImagePath: `/og/templates-${locale}.svg`,
+        ogImagePath: `/og/templates-${locale}.png`,
+        robots: NOINDEX_ROBOTS,
       });
     }
+    const title = t(template.title, locale);
     return buildRouteHead({
       locale,
       path: `/templates/${template.slug}`,
-      title: t(template.title, locale),
+      title,
       description: t(template.curatorialNote, locale),
-      ogImagePath: `/og/templates/${template.slug}-${locale}.svg`,
+      ogImagePath: `/og/templates/${template.slug}-${locale}.png`,
+      ogImageAlt: `${title} · Modelapse`,
     });
   },
   component: TemplateGalleryPage,
@@ -65,8 +75,32 @@ function TemplateGalleryPage() {
     prompt: template.prompt,
   };
 
+  const ogImagePath = `/og/templates/${template.slug}-${locale}.png`;
+  const templateJsonLd = buildGraphJsonLd(
+    buildTemplateJsonLd({
+      locale,
+      slug: template.slug,
+      title: t(template.title, locale),
+      description: t(template.curatorialNote, locale),
+      prompt: template.prompt,
+      version: template.version,
+      exhibitCount: exhibits.length,
+      originAuthor: template.origin.author,
+      ogImagePath,
+    }),
+    buildBreadcrumbJsonLd(locale, [
+      { name: t(UI_COPY.nav.hall, locale), path: "/" },
+      { name: t(UI_COPY.nav.templates, locale), path: "/templates" },
+      { name: t(template.title, locale), path: `/templates/${template.slug}` },
+    ]),
+  );
+
   return (
     <div key={template.slug}>
+      <JsonLdScript
+        id={`jsonld-template-${template.slug}-${locale}`}
+        data={templateJsonLd}
+      />
       <header style={{ marginBottom: "1.75rem" }}>
         <div className="badge-row">
           <span className="mono-stamp" translate="no">

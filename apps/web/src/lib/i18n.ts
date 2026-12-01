@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @modelapse/domain 的 Locale、LocalizedText、MonumentLifecycleStatus、ModelRelationType、JournalCategory、computeLifespanDays 与 pickLocale
- * [OUTPUT]: 导出路由双语前缀解析、路径切换、规范 URL 生成、日期/存续刻度格式化、无邮箱混淆版本号徽章与全站双语文案字典
- * [POS]: apps/web/src/lib 的中英双语核心层，服务全部路由、SEO 元信息与导航组件
+ * [OUTPUT]: 导出站点品牌常量（SITE_NAME/SITE_ORIGIN/REPOSITORY_URL/SITE_DESCRIPTION）、双语路由与规范 URL 工具、日期/存续/馆藏统计格式化函数（含 formatCatalogStats）、无邮箱混淆版本徽章与全站双语文案字典 UI_COPY（含 a11y 与延时播放控制键）
+ * [POS]: apps/web/src/lib 的品牌文案与中英双语核心层，服务全部公开路由、SEO/GEO 元信息、页脚统计与无障碍导航组件
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -17,6 +17,18 @@ import {
 
 export const SITE_ORIGIN = "https://modelapse.com";
 export const SITE_NAME = "Modelapse";
+export const REPOSITORY_URL = "https://github.com/imwarn/modelapse";
+
+export const SITE_DESCRIPTION: LocalizedText = {
+  zh: "Modelapse 是 AI 模型演化与经典实测数字博物馆，用同一套测试母版延时记录 2022—2026 年间各代前沿与退役模型的可运行、可验真数字标本。",
+  en: "Modelapse is the time-lapse museum of AI models and signature tests, preserving runnable, verifiable specimens across flagship and retired eras (2022–2026).",
+};
+
+export interface CatalogStatsSummary {
+  readonly monumentCount: number;
+  readonly templateCount: number;
+  readonly exhibitCount: number;
+}
 
 export function resolveLocale(param: string | undefined): Locale {
   return param === "en" ? "en" : "zh";
@@ -79,6 +91,16 @@ export function formatLifespanDuration(
   return locale === "en" ? `Active ${days} days` : `已亮起 ${days} 天`;
 }
 
+export function formatCatalogStats(
+  stats: CatalogStatsSummary,
+  locale: Locale,
+): string {
+  if (locale === "en") {
+    return `${stats.monumentCount} Models · ${stats.templateCount} Templates · ${stats.exhibitCount} Specimens`;
+  }
+  return `${stats.monumentCount} 座模型 · ${stats.templateCount} 套母版 · ${stats.exhibitCount} 件标本`;
+}
+
 /**
  * Formats a template version cleanly as a standalone badge (e.g. "v1.0.0"),
  * strictly avoiding "slug@version" strings that trigger Cloudflare Email Obfuscation.
@@ -114,16 +136,28 @@ export const JOURNAL_CATEGORY_LABELS: Record<JournalCategory, LocalizedText> = {
 
 export const UI_COPY = {
   siteTagline: {
-    zh: "AI 烟花模型与经典模板测试数字博物馆",
-    en: "A Digital Museum of Ephemeral AI Models & Signature Tests",
+    zh: "AI 模型演化与经典实测数字博物馆",
+    en: "The Time-Lapse Museum of AI Models & Signature Tests",
+  },
+  siteTaglineShort: {
+    zh: "AI 模型演化数字博物馆",
+    en: "Time-Lapse AI Museum",
   },
   nav: {
     hall: { zh: "展厅大厅", en: "Hall" },
     eras: { zh: "断代史", en: "Eras" },
-    models: { zh: "烟花纪念碑", en: "Monuments" },
+    models: { zh: "模型档案", en: "Models" },
     templates: { zh: "经典母版", en: "Templates" },
     compare: { zh: "跨代对决", en: "Compare" },
     journal: { zh: "策展志", en: "Journal" },
+  },
+  a11y: {
+    skipToMain: { zh: "跳至主要内容", en: "Skip to main content" },
+    primaryNav: { zh: "主导航", en: "Primary navigation" },
+    toggleTheme: { zh: "切换明暗主题", en: "Toggle light and dark theme" },
+    switchLanguage: { zh: "切换至英文版", en: "Switch to Chinese" },
+    breadcrumb: { zh: "面包屑导航", en: "Breadcrumb" },
+    mobileMenu: { zh: "展开或收起导航菜单", en: "Toggle navigation menu" },
   },
   theme: {
     toLight: { zh: "纸本模式", en: "Paper" },
@@ -131,28 +165,28 @@ export const UI_COPY = {
   },
   home: {
     headline: {
-      zh: "有些模型如烟花升空，照亮一个季节，又在静默中下线。",
-      en: "Some AI models rise like fireworks, light a season, and vanish in silence.",
+      zh: "延时见证 AI 模型的代际跃迁，为每一代高光与谢幕留痕。",
+      en: "Watch AI models evolve in time-lapse—from early sparks to quiet sunsets.",
     },
     lead: {
-      zh: "我们用同一套经典测试母版，为 2022 至 2026 年间每一次横空出世与悄然谢幕留存可运行、可验真的数字标本。",
-      en: "Using shared signature test templates, we preserve runnable, verifiable specimens for every frontier rise and quiet sunset from 2022 to 2026.",
+      zh: "我们用同一套版本化经典测试母版，为 2022 至 2026 年间每一次能力跃迁与 API 下线封存可运行、可验真的数字标本。",
+      en: "Using shared, versioned signature test templates, we preserve runnable, cryptographically verifiable specimens for every leap and sunset from 2022 to 2026.",
     },
     stageTitle: {
       zh: "一题观四年",
       en: "One Prompt, Four Years",
     },
     stageHint: {
-      zh: "拖动时光标尺或点选年代节点，直视同一道测试题跨越代际的蜕变。",
-      en: "Scrub the timeline or pick a checkpoint to watch one prompt evolve across eras.",
+      zh: "播放延时胶片或点选年代帧，直视同一道经典测试母版跨越代际的真实蜕变。",
+      en: "Play the time-lapse filmstrip or pick any release frame to watch one signature prompt evolve across eras.",
     },
     sunsetTitle: {
       zh: "已谢幕的烟花",
       en: "Sunset Monuments",
     },
     sunsetLead: {
-      zh: "官方 API 已停止响应，但它们当年的高光、稚拙与时代遗言仍在此陈列。",
-      en: "Their APIs have gone dark, yet their highlights, quirks, and final notes remain on display.",
+      zh: "有些模型如烟花升空，照亮一个季节便静默下线——官方 API 已停止响应，但它们当年的高光、稚拙与时代遗言仍在此陈列。",
+      en: "Some models rise like fireworks, light a season, and vanish in silence. Their APIs have gone dark, yet their highlights, quirks, and final notes remain on display.",
     },
     templatesTitle: {
       zh: "经典测试母版走廊",
@@ -166,7 +200,7 @@ export const UI_COPY = {
       zh: "策展志与悼念特展",
       en: "Curatorial Journal & Obituaries",
     },
-    viewAllModels: { zh: "浏览全部纪念碑", en: "Browse All Monuments" },
+    viewAllModels: { zh: "浏览全部模型档案", en: "Browse All Models" },
     viewAllTemplates: { zh: "进入全部母版展厅", en: "Explore All Templates" },
     viewAllEras: { zh: "阅读完整断代史", en: "Read Full Chronology" },
     viewAllJournal: { zh: "阅读全部策展志", en: "Read All Essays" },
@@ -179,10 +213,15 @@ export const UI_COPY = {
       zh: "隔离 iframe · 禁用一切网络请求与表单提交",
       en: "Isolated iframe · zero network egress",
     },
-    inspectMonument: { zh: "瞻仰模型纪念碑", en: "View Monument" },
+    inspectMonument: { zh: "查看模型档案", en: "View Model Monument" },
     inspectExhibit: { zh: "鉴赏展品与存证", en: "Inspect Specimen & Proof" },
     compareTemplate: { zh: "同题跨代对决", en: "Compare Across Eras" },
     sliderLabel: { zh: "按发布年代切换模型标本", en: "Scrub specimens by release era" },
+    playTimelapse: { zh: "播放延时", en: "Play Time-Lapse" },
+    pauseTimelapse: { zh: "暂停延时", en: "Pause Time-Lapse" },
+    prevSpecimen: { zh: "上一帧", en: "Previous Frame" },
+    nextSpecimen: { zh: "下一帧", en: "Next Frame" },
+    filmstripLabel: { zh: "按发布年代浏览标本胶片条", en: "Specimen time-lapse filmstrip" },
   },
   filters: {
     all: { zh: "全部", en: "All" },
@@ -199,7 +238,7 @@ export const UI_COPY = {
     sunsetNote: { zh: "谢幕注记", en: "Sunset Record" },
     specimensWall: { zh: "代表作与翻车标本墙", en: "Specimens & Quirk Wall" },
     lineageTitle: { zh: "血脉谱系关联", en: "Model Lineage" },
-    archiveDetails: { zh: "纪念碑档案参数", en: "Monument Archival Specs" },
+    archiveDetails: { zh: "模型档案参数", en: "Model Archival Specs" },
     paramsScale: { zh: "参数规模", en: "Parameter Scale" },
     contextWindow: { zh: "上下文窗口", en: "Context Window" },
     weightsPolicy: { zh: "权重开放性", en: "Weights Availability" },
@@ -316,16 +355,19 @@ export const UI_COPY = {
   },
   footer: {
     colophon: {
-      zh: "Modelapse 是一座零追踪、零外联沙盒隔离的开源 AI 演化数字博物馆。所有标本以内容寻址封存，献给每一场短暂却滚烫的技术烟花。",
-      en: "Modelapse is a zero-tracker, zero-network-sandbox digital museum of AI evolution. Every specimen is content-addressed in tribute to brief, luminous checkpoints.",
+      zh: "Modelapse 是一座零追踪、零外联沙盒隔离的开源 AI 模型演化与经典实测数字博物馆。所有标本以内容寻址与加密签名封存，记录每一代模型的跃迁高光与静默谢幕。",
+      en: "Modelapse is a zero-tracker, zero-network-sandbox digital museum of AI model evolution and signature tests. Every specimen is content-addressed and cryptographically archived across frontier leaps and quiet sunsets.",
     },
     compiledAt: { zh: "馆藏编译于", en: "Catalog compiled" },
+    quickLinks: { zh: "馆藏导览", en: "Explore" },
+    llmsGuide: { zh: "AI 索引 (llms.txt)", en: "AI Index (llms.txt)" },
+    githubRepo: { zh: "GitHub 开源仓库", en: "GitHub Repository" },
   },
   notFound: {
     title: { zh: "此展位尚未归档", en: "Specimen Not Found" },
     body: {
-      zh: "你访问的模型纪念碑、母版或展品编号不存在于当前馆藏快照中。",
-      en: "The requested monument, template, or exhibit ID does not exist in the current archival snapshot.",
+      zh: "你访问的模型档案、母版或展品编号不存在于当前馆藏快照中。",
+      en: "The requested model monument, template, or exhibit ID does not exist in the current archival snapshot.",
     },
     backHome: { zh: "返回博物馆大厅", en: "Return to Museum Hall" },
   },
