@@ -1,0 +1,41 @@
+{
+  "id": "kimi-moonshot-v1--literary-persona",
+  "modelSlug": "kimi-moonshot-v1",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2024-03-18T14:35:00Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "《冷茶与小钮》——既要醒目又要克制的荒诞拉锯",
+    "en": "Cold Coffee and the Button — 'Bold Yet Restrained' Satire"
+  },
+  "curatorNote": {
+    "zh": "2024 年春大众爱上 Kimi 不只是因为二十万字长窗口，更因为它的中文语感带着极稀缺的松弛与冷幽默。半杯凉透的苦水、一句“既要醒目，又要克制”的矛盾谕旨，短短数行就把写字楼深夜里那场认真演给彼此看的哑剧写活了。",
+    "en": "Kimi won readers in spring 2024 not just for long context, but for rare, unforced Chinese wit: a half-cup of stone-cold black coffee and an edict demanding a color 'both striking and restrained', capturing midnight office theater with quiet amusement."
+  },
+  "excerpt": {
+    "zh": "“桌角那半杯苦咖啡早凉透了，他却仍精神得很，只嘱咐这一枚小钮：既要醒目，又要克制。”",
+    "en": "'The half-cup of bitter coffee at the desk corner has gone stone cold, yet he stays brisk, ordering that the tiny button be both striking and restrained.'"
+  },
+  "thinkingExcerpt": null,
+  "payload": "钟指向十一点，桌角那半杯美式早凉透了，水面浮着一层薄油。\n\n他却仍精神得很，背着手立在椅后，已是第十三回端详屏幕上的那枚小钮。大红嫌张扬，靛蓝又嫌晦气；临了只吐出八个字：“既要醒目，又要克制。”\n\n坐着的那位便在色盘里打起太极，深一分则躁，浅一分则弱，直把指尖点得发木。原来这楼里最耗人的差事，从来不是移山倒海，而是替一句自相矛盾的话，找一块肯背锅的颜色。",
+  "proof": {
+    "payloadSha256": "a4f0a14ade37f98b6d98f75c3f14d7a4967016f0e42fc643b10b4cc61243b0c5",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 526,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/a4/f0/a4f0a14ade37f98b6d98f75c3f14d7a4967016f0e42fc643b10b4cc61243b0c5",
+    "requestedModel": "moonshot-v1-8k",
+    "returnedModel": "moonshot-v1-8k",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2310,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

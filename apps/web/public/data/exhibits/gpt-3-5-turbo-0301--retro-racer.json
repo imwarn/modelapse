@@ -1,0 +1,41 @@
+{
+  "id": "gpt-3-5-turbo-0301--retro-racer",
+  "modelSlug": "gpt-3-5-turbo-0301",
+  "templateSlug": "retro-racer",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-03-25T16:40:00Z",
+  "renderMode": "html_sandbox",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "蓝色小方块与双车道黄护栏（2023 质朴俯视角）",
+    "en": "Blue Block & Yellow Guardrail 2-Lane Racer (2023)"
+  },
+  "curatorNote": {
+    "zh": "2023 年春天国民引擎交出的第一份“能玩就行”答卷：纯俯视角两条直车道、一只蓝方块小车、两排滚动的黄色长方形计分护栏，加上朴素线性递增的车速。虽然完全没有透视和弯道，却凭借干脆的左右换道与清晰重开循环，成为许多人第一次用聊天框写出的小游戏。",
+    "en": "Spring-2023's humble crowd-pleaser: a flat top-down two-lane highway with a blue blocky car, scrolling yellow rectangular guardrail markers, and steady speed ramp-up. Zero perspective tricks, yet immediately playable via arrow keys or left/right taps."
+  },
+  "excerpt": {
+    "zh": "2023 质朴俯视角双车道，蓝色小方块车配黄色长方形计分护栏与渐进加速。",
+    "en": "Humble 2023 top-down 2-lane racer: blue block car, yellow guardrail strips, and gradual speed ramp."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>2-Lane Block Racer — GPT-3.5-Turbo-0301</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#1e293b;color:#f8fafc;font-family:monospace}\n  canvas{display:block;width:100%;height:100%;touch-action:none}\n  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}\n  .pill{background:rgba(15,23,42,.86);border:2px solid #facc15;border-radius:6px;padding:5px 10px;font-size:12px;color:#fef08a}\n  .btn{pointer-events:auto;cursor:pointer;background:#3b82f6;color:#fff;border:2px solid #bfdbfe;border-radius:6px;padding:5px 12px;font-family:monospace;font-weight:700;font-size:12px}\n  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#cbd5e1;background:rgba(15,23,42,.75);padding:4px 10px;border-radius:6px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"scoreEl\" class=\"pill\">SCORE: 0 · SPD: 1.0x</div>\n  <button id=\"restartBtn\" class=\"btn\" type=\"button\">RESTART</button>\n</div>\n<div class=\"hint\">← / → or Tap Left / Right Lane to Dodge</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const scoreEl = document.getElementById(\"scoreEl\");\n  const restartBtn = document.getElementById(\"restartBtn\");\n\n  let w = 480, h = 360, roadW = 200, roadL = 140;\n  let lane = 0;\n  let carX = 0;\n  let scrollY = 0;\n  let speed = 210;\n  let score = 0;\n  let spawnTimer = 0;\n  let enemies = [];\n  let gameOver = false;\n\n  function laneCenter(l) {\n    return roadL + (l === 0 ? roadW * 0.27 : roadW * 0.73);\n  }\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth;\n    h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    roadW = Math.min(240, Math.max(170, w * 0.44));\n    roadL = (w - roadW) / 2;\n    carX = laneCenter(lane);\n  }\n\n  function reset() {\n    lane = 0;\n    carX = laneCenter(0);\n    scrollY = 0;\n    speed = 210;\n    score = 0;\n    spawnTimer = 0;\n    enemies = [];\n    gameOver = false;\n    scoreEl.textContent = \"SCORE: 0 · SPD: 1.0x\";\n  }\n\n  function step(dt) {\n    if (gameOver) return;\n    speed = Math.min(460, speed + dt * 9);\n    scrollY = (scrollY + speed * dt) % 44;\n    score += dt * 25;\n    const targetX = laneCenter(lane);\n    carX += (targetX - carX) * Math.min(1, dt * 16);\n\n    spawnTimer += dt;\n    const gap = Math.max(0.55, 1.05 - (speed - 210) / 700);\n    if (spawnTimer > gap) {\n      spawnTimer = 0;\n      const el = Math.random() < 0.5 ? 0 : 1;\n      enemies.push({\n        lane: el,\n        x: laneCenter(el),\n        y: -52,\n        w: 32,\n        h: 46,\n        color: el === 0 ? \"#ef4444\" : \"#f97316\"\n      });\n    }\n\n    const py = h - 78;\n    for (let i = enemies.length - 1; i >= 0; i--) {\n      const e = enemies[i];\n      e.x = laneCenter(e.lane);\n      e.y += speed * dt;\n      if (Math.abs(e.x - carX) < 28 && Math.abs(e.y - py) < 42) {\n        gameOver = true;\n      }\n      if (e.y > h + 60) {\n        enemies.splice(i, 1);\n        score += 20;\n      }\n    }\n    scoreEl.textContent = \"SCORE: \" + Math.floor(score) + \" · SPD: \" + (speed / 210).toFixed(1) + \"x\";\n  }\n\n  function draw() {\n    ctx.fillStyle = \"#166534\";\n    ctx.fillRect(0, 0, w, h);\n\n    ctx.fillStyle = \"#334155\";\n    ctx.fillRect(roadL, 0, roadW, h);\n\n    for (let y = scrollY - 44; y < h; y += 44) {\n      ctx.fillStyle = \"#facc15\";\n      ctx.fillRect(roadL - 12, y, 10, 26);\n      ctx.fillRect(roadL + roadW + 2, y, 10, 26);\n      ctx.fillStyle = \"#f8fafc\";\n      ctx.fillRect(roadL + roadW / 2 - 2, y + 6, 4, 22);\n    }\n\n    for (const e of enemies) {\n      ctx.fillStyle = e.color;\n      ctx.fillRect(e.x - e.w / 2, e.y - e.h / 2, e.w, e.h);\n      ctx.fillStyle = \"#1e293b\";\n      ctx.fillRect(e.x - 10, e.y - 12, 20, 10);\n    }\n\n    const py = h - 78;\n    ctx.fillStyle = \"#0f172a\";\n    ctx.fillRect(carX - 18, py - 18, 4, 12);\n    ctx.fillRect(carX + 14, py - 18, 4, 12);\n    ctx.fillRect(carX - 18, py + 8, 4, 12);\n    ctx.fillRect(carX + 14, py + 8, 4, 12);\n    ctx.fillStyle = \"#3b82f6\";\n    ctx.fillRect(carX - 15, py - 23, 30, 46);\n    ctx.fillStyle = \"#bae6fd\";\n    ctx.fillRect(carX - 10, py - 14, 20, 11);\n\n    if (gameOver) {\n      ctx.fillStyle = \"rgba(15,23,42,0.82)\";\n      ctx.fillRect(w / 2 - 120, h / 2 - 44, 240, 88);\n      ctx.strokeStyle = \"#facc15\";\n      ctx.lineWidth = 2;\n      ctx.strokeRect(w / 2 - 120, h / 2 - 44, 240, 88);\n      ctx.fillStyle = \"#ffffff\";\n      ctx.font = \"bold 18px monospace\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(\"GAME OVER\", w / 2, h / 2 - 8);\n      ctx.fillStyle = \"#fef08a\";\n      ctx.font = \"12px monospace\";\n      ctx.fillText(\"SCORE \" + Math.floor(score) + \" · TAP OR SPACE\", w / 2, h / 2 + 18);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") lane = 0;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") lane = 1;\n    if (gameOver && (e.code === \"Space\" || e.code === \"Enter\")) reset();\n  });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    if (gameOver) { reset(); return; }\n    const rect = canvas.getBoundingClientRect();\n    lane = e.clientX - rect.left < w / 2 ? 0 : 1;\n  });\n  restartBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  window.addEventListener(\"resize\", resize);\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "00af429e260f47136ef4063171a472f429e6b75f392b8fe478ec8e939eb507ae",
+    "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+    "sizeBytes": 5963,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/00/af/00af429e260f47136ef4063171a472f429e6b75f392b8fe478ec8e939eb507ae",
+    "requestedModel": "gpt-3.5-turbo-0301",
+    "returnedModel": "gpt-3.5-turbo-0301",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5410,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

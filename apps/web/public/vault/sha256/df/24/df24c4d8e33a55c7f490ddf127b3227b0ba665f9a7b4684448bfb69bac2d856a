@@ -1,0 +1,26 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="420" fill="#f5f8fb"/>
+  <rect x="0" y="358" width="640" height="62" fill="#e8eef4"/>
+  <line x1="40" y1="358" x2="600" y2="358" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Flat gray wheels -->
+  <circle cx="196" cy="304" r="52" fill="#ffffff" stroke="#64748b" stroke-width="10"/>
+  <circle cx="196" cy="304" r="10" fill="#94a3b8"/>
+  <circle cx="444" cy="304" r="52" fill="#ffffff" stroke="#64748b" stroke-width="10"/>
+  <circle cx="444" cy="304" r="10" fill="#94a3b8"/>
+  <!-- Single clean crossbar and forks (no handlebars, no pedals) -->
+  <line x1="196" y1="304" x2="196" y2="244" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+  <line x1="444" y1="304" x2="444" y2="244" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+  <line x1="196" y1="244" x2="444" y2="244" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+  <!-- Round-bellied white pelican perched squarely on the crossbar -->
+  <ellipse cx="320" cy="184" rx="64" ry="56" fill="#ffffff" stroke="#334155" stroke-width="3.5"/>
+  <path d="M 272 184 Q 318 164 356 196 Q 312 214 270 198 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+  <circle cx="354" cy="112" r="30" fill="#ffffff" stroke="#334155" stroke-width="3.5"/>
+  <circle cx="364" cy="106" r="5.5" fill="#0f172a"/>
+  <circle cx="365.5" cy="104.5" r="1.8" fill="#ffffff"/>
+  <!-- Oversized flat orange beak and pouch -->
+  <path d="M 382 104 L 486 116 L 382 124 Z" fill="#f97316" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M 382 122 C 398 164 456 160 476 118 Z" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+  <!-- Short flat feet gripping the crossbar -->
+  <rect x="302" y="236" width="12" height="14" rx="3" fill="#f97316"/>
+  <rect x="326" y="236" width="12" height="14" rx="3" fill="#f97316"/>
+</svg>

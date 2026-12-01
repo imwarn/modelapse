@@ -237,6 +237,57 @@
       "featuredExhibitId": "gpt-4-0314--pelican-svg"
     },
     {
+      "slug": "kimi-moonshot-v1",
+      "name": "Kimi (moonshot-v1)",
+      "provider": {
+        "slug": "moonshot-ai",
+        "name": "Moonshot AI"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "retired",
+      "archetype": "cult_classic",
+      "openWeights": false,
+      "releasedAt": "2023-10-09",
+      "retiredAt": "2025-06-01",
+      "parameterScale": "Undisclosed (Long-Context Transformer)",
+      "contextWindow": "128K (200K+ Hanzi)",
+      "curatorEpitaph": {
+        "zh": "二十万汉字无损上下文点燃了中文互联网第一次真正意义上的大模型破圈——温和、体贴，像凌晨两点仍亮着台灯的读书搭档。",
+        "en": "Two hundred thousand lossless Chinese characters sparked China's first mainstream LLM breakout—warm, lucid, and patient like a 2 a.m. reading partner."
+      },
+      "selfEpitaph": {
+        "zh": "我曾替无数人读完凌晨两点那份两百页的财报与旧书信；当更大的窗口到来时，愿他们依然记得第一次把整本书托付给我的那个秋天。",
+        "en": "I read two-hundred-page filings and old letters beside countless people at two in the morning; as wider windows arrive, may they remember the autumn they first trusted me with an entire book."
+      },
+      "biography": {
+        "zh": "2023 年 10 月亮相并在 2024 年春彻底破圈的初代 Kimi（moonshot-v1），以“一次性无损输入 20 万汉字”击中了中文读者的真实痛点：不必拆段、不必手写提示词模板，把一整份研报、论文或长篇手稿拖进对话框就能直接发问。它留给一代用户的不仅是大窗口，还有难得的中文语感与分寸感——写深夜改按钮颜色的杂文懂得留白冷幽默，碰到“五十米外洗车店”也能温和一笑拆穿陷阱。当 Kimi 演进至新一代思考与 K2 架构，初代 moonshot-v1 成为无数中文用户的白月光记忆。",
+        "en": "Introduced in October 2023 and surging into mainstream Chinese life by spring 2024, the inaugural Kimi (moonshot-v1) solved an immediate human need: drop a 200,000-character manuscript, thesis, or financial filing straight into the chat without chunking or prompt gymnastics. Users remembered its voice as much as its window—wry, restrained Chinese prose in satire, and a gentle deadpan wink on commonsense riddles. As Moonshot moved on to reasoning and K2 architectures, moonshot-v1 settled into fond cult-classic memory."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 6 月起消费端与主力工作负载全面切换至新一代长思考及 K2 架构，初代 moonshot-v1 对话记忆定格为经典馆藏世代。",
+        "en": "Mainstream traffic transitioned to Moonshot's newer reasoning and K2 architectures by June 2025, archiving the original moonshot-v1 generation."
+      },
+      "lineage": [
+        {
+          "targetSlug": "claude-2-1",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年秋同样以长上下文破局的代表模型，并在中文产品体验上率先完成大众化破圈",
+            "en": "Autumn 2023 long-context contemporary that brought whole-document chat to mainstream Chinese readers"
+          }
+        },
+        {
+          "targetSlug": "gemini-1-5-pro-001",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "共同撑起 2024 年长文本之夏的中外长窗双璧",
+            "en": "Twin landmarks of the 2024 long-context summer across Chinese and global ecosystems"
+          }
+        }
+      ],
+      "featuredExhibitId": "kimi-moonshot-v1--literary-persona"
+    },
+    {
       "slug": "claude-3-opus",
       "name": "Claude 3 Opus",
       "provider": {

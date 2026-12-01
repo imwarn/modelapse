@@ -1,0 +1,41 @@
+{
+  "id": "gpt-4o-2024-05-13--pelican-svg",
+  "modelSlug": "gpt-4o-2024-05-13",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-11-26T09:40:00Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "晴空草地欢快骑行鹈鹕（初代 Omni 明快画风）",
+    "en": "Sunny Meadow Cheerful Pelican (Original GPT-4o Omni)"
+  },
+  "curatorNote": {
+    "zh": "2024 年 5 月初代 Omni 快照的鲜活视觉气质：明快饱满的晴空、白云与起伏草地，搭配前后叉、挡泥板与完整链条护罩俱全的蓝红单车；张开大嘴欢快高歌的鹈鹕令整个画面充满阳光感，如今正值退役倒计时抢救窗口，得以直连封存。",
+    "en": "The bright, saturated charm of May 2024's original GPT-4o snapshot: crisp blue sky, layered clouds, rolling green hills, a fully equipped bicycle with forks and chain guard, and a cheerful pelican pedaling open-beaked in the sun."
+  },
+  "excerpt": {
+    "zh": "明快草地白云背景、清晰前后叉与链条护罩，张嘴欢快骑行的饱满色彩鹈鹕。",
+    "en": "Bright clouds and green meadow, distinct forks and chain guard, and a joyful open-beaked pelican pedaling forward."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"g4oPel_sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#38bdf8\"/>\n      <stop offset=\"100%\" stop-color=\"#bae6fd\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"640\" height=\"320\" fill=\"url(#g4oPel_sky)\"/>\n  <!-- Bright sun and fluffy clouds -->\n  <circle cx=\"554\" cy=\"68\" r=\"30\" fill=\"#fde047\"/>\n  <g fill=\"#ffffff\" opacity=\"0.92\">\n    <circle cx=\"98\" cy=\"78\" r=\"20\"/><circle cx=\"120\" cy=\"72\" r=\"24\"/><circle cx=\"144\" cy=\"80\" r=\"18\"/>\n    <circle cx=\"338\" cy=\"62\" r=\"16\"/><circle cx=\"358\" cy=\"58\" r=\"20\"/><circle cx=\"378\" cy=\"64\" r=\"15\"/>\n  </g>\n  <!-- Layered green meadow hills and bike path -->\n  <path d=\"M 0 310 Q 150 246 310 294 T 640 278 L 640 358 L 0 358 Z\" fill=\"#4ade80\"/>\n  <path d=\"M 0 330 Q 210 288 420 322 T 640 308 L 640 358 L 0 358 Z\" fill=\"#22c55e\"/>\n  <rect x=\"0\" y=\"354\" width=\"640\" height=\"66\" fill=\"#94a3b8\"/>\n  <line x1=\"0\" y1=\"354\" x2=\"640\" y2=\"354\" stroke=\"#64748b\" stroke-width=\"3\"/>\n  <line x1=\"24\" y1=\"388\" x2=\"616\" y2=\"388\" stroke=\"#f8fafc\" stroke-width=\"3\" stroke-dasharray=\"24 18\"/>\n  <!-- Rear Wheel (184, 300) -->\n  <g transform=\"translate(184,300)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"9\"/>\n    <circle r=\"45\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n    <g stroke=\"#cbd5e1\" stroke-width=\"1.4\">\n      <line x1=\"0\" y1=\"-44\" x2=\"0\" y2=\"44\"/><line x1=\"-44\" y1=\"0\" x2=\"44\" y2=\"0\"/>\n      <line x1=\"-31\" y1=\"-31\" x2=\"31\" y2=\"31\"/><line x1=\"31\" y1=\"-31\" x2=\"-31\" y2=\"31\"/>\n    </g>\n    <circle r=\"8\" fill=\"#ef4444\"/>\n  </g>\n  <!-- Front Wheel (454, 300) -->\n  <g transform=\"translate(454,300)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"9\"/>\n    <circle r=\"45\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n    <g stroke=\"#cbd5e1\" stroke-width=\"1.4\">\n      <line x1=\"0\" y1=\"-44\" x2=\"0\" y2=\"44\"/><line x1=\"-44\" y1=\"0\" x2=\"44\" y2=\"0\"/>\n      <line x1=\"-31\" y1=\"-31\" x2=\"31\" y2=\"31\"/><line x1=\"31\" y1=\"-31\" x2=\"-31\" y2=\"31\"/>\n    </g>\n    <circle r=\"8\" fill=\"#ef4444\"/>\n  </g>\n  <!-- Fenders -->\n  <path d=\"M 134 282 A 56 56 0 0 1 232 270\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <path d=\"M 404 274 A 56 56 0 0 1 504 282\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <!-- Clear Rear and Front Forks + Frame -->\n  <path d=\"M 184 300 L 266 206 L 408 198 L 308 300 Z\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n  <line x1=\"184\" y1=\"300\" x2=\"308\" y2=\"300\" stroke=\"#dc2626\" stroke-width=\"7\"/>\n  <line x1=\"266\" y1=\"206\" x2=\"308\" y2=\"300\" stroke=\"#ef4444\" stroke-width=\"8\"/>\n  <line x1=\"408\" y1=\"198\" x2=\"454\" y2=\"300\" stroke=\"#dc2626\" stroke-width=\"7.5\" stroke-linecap=\"round\"/>\n  <!-- Full Chain Guard -->\n  <path d=\"M 184 290 L 308 280 A 20 20 0 1 1 308 320 L 184 310 A 10 10 0 1 1 184 290 Z\" fill=\"#2563eb\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/>\n  <circle cx=\"308\" cy=\"300\" r=\"8\" fill=\"#f8fafc\"/>\n  <!-- Upright Cruiser Bars and Saddle -->\n  <line x1=\"408\" y1=\"198\" x2=\"402\" y2=\"164\" stroke=\"#334155\" stroke-width=\"5.5\"/>\n  <path d=\"M 384 162 Q 406 156 424 166\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <line x1=\"266\" y1=\"206\" x2=\"260\" y2=\"184\" stroke=\"#334155\" stroke-width=\"5.5\"/>\n  <ellipse cx=\"260\" cy=\"182\" rx=\"26\" ry=\"7\" fill=\"#1e293b\"/>\n  <!-- Pelican Body -->\n  <path d=\"M 212 162 C 228 118 306 112 346 146 C 354 176 308 194 252 184 C 226 178 214 172 212 162 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.6\"/>\n  <path d=\"M 218 156 L 188 142 L 208 170 Z\" fill=\"#e2e8f0\" stroke=\"#1e293b\" stroke-width=\"2.2\"/>\n  <!-- Neck and Happy Head -->\n  <path d=\"M 332 144 C 352 122 356 88 372 74 C 388 62 406 70 406 86 C 394 104 374 126 352 152 Z\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2.6\"/>\n  <circle cx=\"388\" cy=\"80\" r=\"5.5\" fill=\"#0f172a\"/>\n  <circle cx=\"390\" cy=\"78\" r=\"1.8\" fill=\"#ffffff\"/>\n  <!-- Cheerful Open Beak and Glowing Pouch -->\n  <path d=\"M 404 78 L 496 76 C 500 80 494 86 486 86 L 404 90 Z\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <path d=\"M 404 92 L 484 108 C 464 138 418 134 402 98 Z\" fill=\"#fb923c\" stroke=\"#b45309\" stroke-width=\"2\"/>\n  <path d=\"M 406 90 L 466 96\" stroke=\"#dc2626\" stroke-width=\"2.5\" opacity=\"0.65\"/>\n  <!-- Wing Reaching Bars and Pedaling Leg -->\n  <path d=\"M 254 148 C 304 134 358 144 402 162 C 374 178 310 180 256 168 Z\" fill=\"#f1f5f9\" stroke=\"#1e293b\" stroke-width=\"2.4\"/>\n  <line x1=\"308\" y1=\"300\" x2=\"334\" y2=\"276\" stroke=\"#1e293b\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <path d=\"M 288 184 L 316 226 L 334 274\" fill=\"none\" stroke=\"#f97316\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"322\" y=\"273\" width=\"24\" height=\"6\" rx=\"3\" fill=\"#1e293b\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "76f88351cf31c3f0f8b0c01b01df88de9c9d92ae7d15ea1baba2ffc0899992f0",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 4768,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/76/f8/76f88351cf31c3f0f8b0c01b01df88de9c9d92ae7d15ea1baba2ffc0899992f0",
+    "requestedModel": "gpt-4o-2024-05-13",
+    "returnedModel": "gpt-4o-2024-05-13",
+    "collector": "modelapse-cli-direct",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5420,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

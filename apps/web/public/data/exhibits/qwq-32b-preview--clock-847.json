@@ -1,0 +1,41 @@
+{
+  "id": "qwq-32b-preview--clock-847",
+  "modelSlug": "qwq-32b-preview",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-25T11:20:00Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "中英夹杂碎碎念验算 8:47 挂钟（98 天野生思考链）",
+    "en": "Bilingual Self-Checking Clock at 8:47 (98-Day Wild Thought Chain)"
+  },
+  "curatorNote": {
+    "zh": "2024 年冬仅存续 98 天的开源慢思考先声：它在思考链里中英无缝混排、反复怀疑自己的正弦余弦符号，一边碎碎念“不对 let me double check 12点是(200,60)...”，一边老老实实算出精确端点坐标，让双针分毫不差落在 263.5° 与 282°。",
+    "en": "The 98-day winter-2024 open reasoning pioneer: switching fluidly between Chinese and English mid-sentence to double-check sin(282°) and verify every quadrant before plotting both hands with pinpoint accuracy."
+  },
+  "excerpt": {
+    "zh": "附中英混杂思考链逐项验算正弦余弦坐标，最终精准落地 263.5° 与 282°。",
+    "en": "Includes signature Chinese-English self-questioning trig trace landing exact 263.5° and 282° coordinates."
+  },
+  "thinkingExcerpt": "Wait, 8:47 means分针在 47/60 * 360 = 282度，不对 let me double check 12点是(200,60)，顺时针270°是9点(60,200)，所以282°应该在9点往上再多12°！\nCheck sin/cos: sin(282°) = -0.9781, cos(282°) = +0.2079.\nWith minute length R=124: x = 200 + 124*(-0.9781) = 78.7, y = 200 - 124*(0.2079) = 174.2. Yes! 上左象限，刚好越过9点两小格。\nNow hour hand: 别忘了8点47分时针已经快到9点了！angle = (8 + 47/60) * 30 = 240 + 23.5 = 263.5°.\nsin(263.5°) = -0.9936, cos(263.5°) = -0.1132. With hour length R=88: x = 200 - 87.4 = 112.6, y = 200 + 10.0 = 210.0.\nOkay! Everything checks out, let's render a crisp studio dial.",
+  "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#eef2ff\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#ffffff\" stroke=\"#312e81\" stroke-width=\"9\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"154\" fill=\"none\" stroke=\"#c7d2fe\" stroke-width=\"2\"/>\n  <!-- 12 Hour Ticks -->\n  <g stroke=\"#4338ca\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <!-- Minute ticks around 45-50 for verification -->\n  <g stroke=\"#818cf8\" stroke-width=\"1.6\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"58\" transform=\"rotate(276 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"61\" stroke=\"#0d9488\" stroke-width=\"2.4\" transform=\"rotate(282 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"58\" transform=\"rotate(288 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"58\" transform=\"rotate(294 200 200)\"/>\n  </g>\n  <!-- 12 Numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"600\" fill=\"#1e1b4b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"84\">12</text><text x=\"258\" y=\"100\">1</text><text x=\"300\" y=\"142\">2</text>\n    <text x=\"316\" y=\"200\">3</text><text x=\"300\" y=\"258\">4</text><text x=\"258\" y=\"300\">5</text>\n    <text x=\"200\" y=\"316\">6</text><text x=\"142\" y=\"300\">7</text><text x=\"100\" y=\"258\">8</text>\n    <text x=\"84\" y=\"200\">9</text><text x=\"100\" y=\"142\">10</text><text x=\"142\" y=\"100\">11</text>\n  </g>\n  <!-- Direct Trig-Computed Hour Hand: 263.5 deg -> (112.6, 210.0) -->\n  <line x1=\"214\" y1=\"198.4\" x2=\"112.6\" y2=\"210.0\" stroke=\"#1e1b4b\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Direct Trig-Computed Minute Hand: 282 deg -> (78.7, 174.2) -->\n  <line x1=\"218\" y1=\"203.8\" x2=\"78.7\" y2=\"174.2\" stroke=\"#0d9488\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#0d9488\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#ffffff\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "70bf5682c68825e075e91ab7bace176578bb668b7039657f92c4d1e74d57a0b5",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 2792,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/70/bf/70bf5682c68825e075e91ab7bace176578bb668b7039657f92c4d1e74d57a0b5",
+    "requestedModel": "qwq-32b-preview",
+    "returnedModel": "Qwen/QwQ-32B-Preview",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+    "weightsRevision": "Qwen/QwQ-32B-Preview@bf16",
+    "latencyMs": 11840,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

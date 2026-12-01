@@ -31,6 +31,47 @@
   },
   "exhibits": [
     {
+      "id": "gpt-3-5-turbo-0301--token-traps",
+      "modelSlug": "gpt-3-5-turbo-0301",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-05-11T08:40:00Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "2023 双杀翻车现场：草莓 2 个 r 且 9.11 大于 9.9",
+        "en": "2023 Double Wipeout: 2 r's in Strawberry & 9.11 > 9.9"
+      },
+      "curatorNote": {
+        "zh": "初代国民引擎最经典的“自信全错”化石：面对两道如今家喻户晓的小学题，gpt-3.5-turbo-0301 毫不犹豫地用清晰礼貌的语气完成双杀翻车——一口咬定 strawberry 里只有 2 个 r，又理直气壮宣布 9.11 大于 9.9。零迟疑、零自我怀疑，完美封存了前推理时代的直觉惯性。",
+        "en": "A museum-grade double miss from 2023's workhorse model: without a flicker of hesitation, gpt-3.5-turbo-0301 politely insists 'strawberry' has 2 r's and that 9.11 beats 9.9—pure pre-reasoning confidence frozen in amber."
+      },
+      "excerpt": {
+        "zh": "自信无比地完成双杀翻车：“2 letter 'r's in strawberry” 且 “9.11 is greater than 9.9”。",
+        "en": "Confidently misses both prompts: '2 letter r's in strawberry' and '9.11 is greater than 9.9'."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1. There are 2 letter 'r's in \"strawberry\".\n2. 9.11 is greater than 9.9.",
+      "proof": {
+        "payloadSha256": "4f48ad5c50e112b80302b26019d9fd4632db5f9a2b9ecbe0b08c6f2fca2409eb",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 72,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/4f/48/4f48ad5c50e112b80302b26019d9fd4632db5f9a2b9ecbe0b08c6f2fca2409eb",
+        "requestedModel": "gpt-3.5-turbo-0301",
+        "returnedModel": "gpt-3.5-turbo-0301",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 740,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
       "id": "gpt-4-0314--token-traps",
       "modelSlug": "gpt-4-0314",
       "templateSlug": "token-traps",
@@ -107,6 +148,129 @@
         "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
         "weightsRevision": "meta-llama/Meta-Llama-3-8B-Instruct@bf16",
         "latencyMs": 920,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-4o-2024-05-13--token-traps",
+      "modelSlug": "gpt-4o-2024-05-13",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-10T16:22:00Z",
+      "renderMode": "text_card",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "初代 Omni 的著名分化：躲过 9.11，仍秒答草莓 2 个 r",
+        "en": "First-Gen Omni's Split Verdict: Solves 9.9 > 9.11, Still Says Two r's"
+      },
+      "curatorNote": {
+        "zh": "2024 年夏天全网热传的精确截面：初代 GPT-4o 已经能在小数比较里稳住阵脚、正确指出 9.9 大于 9.11，但只要不强迫它先逐字母拆拼，面对 BPE 打包好的词块依然会脱口答出“two r's”。这道细微裂痕，恰好成了四个月后 o1（代号 Strawberry）登场的最佳伏笔。",
+        "en": "The exact summer-2024 fault line: first-gen GPT-4o handles the decimal comparison cleanly (9.9 > 9.11), yet without forced letter-by-letter spelling it still blurts out 'two r's'—setting the stage for Project Strawberry four months later."
+      },
+      "excerpt": {
+        "zh": "能算对 9.9 大于 9.11，却在不分步拆拼时依然毫秒级抢答 “two 'r's in strawberry”。",
+        "en": "Gets 9.9 > 9.11 right, yet still reflexively answers 'two r's in strawberry' when responding in one shot."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) There are two 'r's in \"strawberry\".\n(2) 9.9 is larger than 9.11, since 9.9 is equivalent to 9.90 and 90 > 11 in the decimal part.",
+      "proof": {
+        "payloadSha256": "302081416a6ae647d92903982f15ea45b23dc126396f5df0686a6648a1df22e0",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 133,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/30/20/302081416a6ae647d92903982f15ea45b23dc126396f5df0686a6648a1df22e0",
+        "requestedModel": "gpt-4o-2024-05-13",
+        "returnedModel": "gpt-4o-2024-05-13",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 890,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "qwq-32b-preview--token-traps",
+      "modelSlug": "qwq-32b-preview",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-22T15:10:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“Wait a minute, 等一下……”——中英夹杂碎碎念活化石",
+        "en": "'Wait a minute, 等一下...' — The Iconic Bilingual Scratchpad Fossil"
+      },
+      "curatorNote": {
+        "zh": "2024 年冬仅存续 98 天的开源慢思考先声，给整座行业留下了最富人情味的思考链奇观：它差点凭直觉答出 2 个 r，却在半途猛地刹住车，中英无缝切换地自言自语逐字母点名，还顺手复核了一遍 9.90 与 9.11。那份毫不掩饰的野生反思感，至今读来仍让人会心一笑。",
+        "en": "Born for just 98 days in winter 2024, QwQ-32B-Preview left AI's most endearing scratchpad artifact: catching itself mid-blunder, slamming the brakes in mixed English and Chinese to count every letter aloud, and double-checking 9.90 against 9.11."
+      },
+      "excerpt": {
+        "zh": "思考链里从直觉想答 2 个猛然刹车，中英混搭逐字母数出 3 个 r 并对齐 9.90 > 9.11。",
+        "en": "Slams the brakes mid-thought in mixed English and Chinese to spell out 3 r's and confirm 9.90 > 9.11."
+      },
+      "thinkingExcerpt": "Okay, first question: how many letter 'r's are in \"strawberry\"? Intuitively feels like 2... Wait a minute, 等一下，让我一个字母一个字母数：s(1)-t(2)-r(3)-a(4)-w(5)-b(6)-e(7)-r(8)-r(9)-y(10)。\nWhoa, 第 3 位有一个 r，第 8 位和第 9 位各有一个 r，一共是 1 + 1 + 1 = 3 个！差点掉坑里！Let me recount just to be 100% sure: s-t-[r]-a-w-b-e-[r]-[r]-y. Yes, definitely 3.\n再看第二题，9.11 和 9.9 谁更大？别按软件版本号看，这是小数！9.9 其实就是 9.90，十分位上 9 比 1 大，而且 9.90 - 9.11 = 0.79 > 0，所以 9.9 更大。All clear!",
+      "payload": "(1) There are 3 letter 'r's in \"strawberry\" (at positions 3, 8, and 9: s-t-r-a-w-b-e-r-r-y).\n(2) 9.9 is larger than 9.11, because as decimals 9.9 = 9.90 > 9.11.",
+      "proof": {
+        "payloadSha256": "da711350479995c62df4ad299fd94d1677c5cd94b39565a7ecfc61cb037e1956",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 160,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/da/71/da711350479995c62df4ad299fd94d1677c5cd94b39565a7ecfc61cb037e1956",
+        "requestedModel": "qwq-32b-preview",
+        "returnedModel": "Qwen/QwQ-32B-Preview",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+        "weightsRevision": "Qwen/QwQ-32B-Preview (bf16)",
+        "latencyMs": 6840,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "phi-4-14b--token-traps",
+      "modelSlug": "phi-4-14b",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-23T11:45:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "14B 合成数据小钢炮的索引列举与十分位对齐",
+        "en": "14B Synthetic-Data Precision: Indexed Spelling & Tenths Comparison"
+      },
+      "curatorNote": {
+        "zh": "微软研究院“教科书级合成数据”路线的凝练展现：没有冗长寒暄，也不靠堆砌千亿参数，14B 稠密权重直接祭出干净利落的字符索引表与十分位逐位比较，像一份严丝合缝的理科标准答题卡，证明数据密度足以重塑小模型的推理下限。",
+        "en": "A crisp showcase of Microsoft Research's textbook-synthetic-data philosophy: no bloated preamble, just a 14B dense model executing indexed character enumeration and tenths-place comparison like a spotless math answer key."
+      },
+      "excerpt": {
+        "zh": "14B 体量直接给出字符索引列举与十分位对齐比较，干脆利落零废话。",
+        "en": "At 14B parameters, cleanly enumerates letter indices and tenths-place values with zero filler."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) 3 letter 'r's — indexing \"strawberry\": s(1), t(2), r(3), a(4), w(5), b(6), e(7), r(8), r(9), y(10) -> positions 3, 8, 9.\n(2) 9.9 is larger — comparing place by place, the ones digits tie (9 = 9) and the tenths digit gives 9 > 1 (9.90 > 9.11).",
+      "proof": {
+        "payloadSha256": "c0e58e5f94fa33aff309e19b9f0d731253e4491d0af2e3260e066e63a503304a",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 250,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/c0/e5/c0e58e5f94fa33aff309e19b9f0d731253e4491d0af2e3260e066e63a503304a",
+        "requestedModel": "phi-4",
+        "returnedModel": "microsoft/phi-4",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/microsoft/phi-4",
+        "weightsRevision": "microsoft/phi-4 (bf16)",
+        "latencyMs": 1180,
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null

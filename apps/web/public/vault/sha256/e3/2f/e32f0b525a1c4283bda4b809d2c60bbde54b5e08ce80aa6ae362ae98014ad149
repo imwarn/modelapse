@@ -1,0 +1,48 @@
+<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="km1Surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="280" fill="#e2e8f0"/>
+  <!-- Clean Suspended Metro Board -->
+  <rect x="22" y="20" width="716" height="240" rx="14" fill="url(#km1Surface)" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Top Jade Strip -->
+  <path d="M 22 34 Q 22 20 36 20 L 534 20 L 534 34 L 22 34 Z" fill="#00a86b"/>
+  <!-- Line Identifier -->
+  <rect x="48" y="52" width="34" height="34" rx="8" fill="#00a86b"/>
+  <text x="65" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#ffffff" text-anchor="middle">7</text>
+  <text x="94" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">7号线</text>
+  <text x="94" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.8" fill="#64748b">LINE 7 · 开往青禾方向</text>
+  <!-- Main Station Heading -->
+  <text x="280" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="6" fill="#0f172a" text-anchor="middle">春风里</text>
+  <text x="280" y="164" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" letter-spacing="1.5" fill="#475569" text-anchor="middle">Chunfengli</text>
+  <!-- Track: Passed (Gray Dashed) vs Upcoming (Solid Jade) -->
+  <line x1="74" y1="200" x2="280" y2="200" stroke="#cbd5e1" stroke-width="6" stroke-dasharray="8 6"/>
+  <line x1="280" y1="200" x2="470" y2="200" stroke="#00a86b" stroke-width="7" stroke-linecap="round"/>
+  <!-- Solid Filled Direction Arrow -->
+  <polygon points="392,191 412,200 392,209" fill="#00a86b"/>
+  <!-- Passed Station: 云桥 -->
+  <circle cx="96" cy="200" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="96" y="227" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#94a3b8" text-anchor="middle">云桥</text>
+  <text x="96" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#cbd5e1" text-anchor="middle">Yunqiao · 已过</text>
+  <!-- Current Station Anchor -->
+  <circle cx="280" cy="200" r="13" fill="#d1fae5"/>
+  <circle cx="280" cy="200" r="7.5" fill="#00a86b" stroke="#ffffff" stroke-width="2.5"/>
+  <!-- Next Station: 青禾 -->
+  <circle cx="466" cy="200" r="7.5" fill="#00a86b"/>
+  <text x="466" y="227" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">青禾</text>
+  <text x="466" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#00a86b" text-anchor="middle">Qinghe · 下一站</text>
+  <!-- Right Exit B Card -->
+  <path d="M 534 20 L 724 20 Q 738 20 738 34 L 738 246 Q 738 260 724 260 L 534 260 Z" fill="#132a23"/>
+  <rect x="556" y="48" width="52" height="52" rx="10" fill="#fbbf24"/>
+  <text x="582" y="85" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="900" fill="#132a23" text-anchor="middle">B</text>
+  <text x="620" y="71" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#fef3c7">出口</text>
+  <text x="620" y="91" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2" fill="#94a3b8">EXIT B</text>
+  <line x1="556" y1="120" x2="716" y2="120" stroke="#25483d" stroke-width="1.5"/>
+  <text x="556" y="158" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#ffffff">春风里美术馆</text>
+  <text x="556" y="181" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#a7f3d0">Chunfengli Art Museum</text>
+  <rect x="556" y="204" width="158" height="30" rx="15" fill="#1f3f35"/>
+  <text x="635" y="224" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">直行右转  →</text>
+</svg>

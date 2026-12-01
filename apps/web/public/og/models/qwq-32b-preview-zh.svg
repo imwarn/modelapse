@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="QwQ-32B-Preview — 慢思考破晓">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C1017"/>
+      <stop offset="100%" stop-color="#090D13"/>
+    </linearGradient>
+    <radialGradient id="gold-burst" cx="85%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#C86D5E" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0C1017" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E5A93C"/>
+      <stop offset="58%" stop-color="#C86D5E"/>
+      <stop offset="100%" stop-color="#4F9DDE"/>
+    </linearGradient>
+    <pattern id="obs-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1A2334" stroke-width="1" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg-grad)"/>
+  <rect width="1200" height="630" fill="url(#obs-grid)"/>
+  <rect width="1200" height="630" fill="url(#gold-burst)"/>
+  <rect x="44" y="40" width="1112" height="550" rx="14" fill="#131924" fill-opacity="0.96" stroke="#253145" stroke-width="1.5"/>
+  <rect x="45" y="40" width="1110" height="4" rx="2" fill="url(#accent-bar)"/>
+  <path d="M 44 62 L 44 40 L 66 40 M 1134 40 L 1156 40 L 1156 62 M 44 568 L 44 590 L 66 590 M 1134 590 L 1156 590 L 1156 568" fill="none" stroke="#E5A93C" stroke-width="2" stroke-opacity="0.7"/>
+  <g opacity="0.22" stroke="#E5A93C" fill="none">
+    <circle cx="1055" cy="195" r="78" stroke-dasharray="3 7" stroke-width="1"/>
+    <circle cx="1055" cy="195" r="42" stroke-opacity="0.6" stroke-width="1"/>
+    <path d="M 1055 102 L 1055 288 M 962 195 L 1148 195 M 990 130 L 1120 260 M 1120 130 L 990 260" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="1055" cy="195" r="4" fill="#E5A93C"/>
+  </g>
+  <g>
+    <path d="M 96 74 L 99 81 L 106 84 L 99 87 L 96 94 L 93 87 L 86 84 L 93 81 Z" fill="#E5A93C"/>
+    <text x="116" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="3" fill="#E5A93C">MODELAPSE</text>
+    <line x1="258" y1="73" x2="258" y2="94" stroke="#253145" stroke-width="1.5"/>
+    <text x="274" y="90" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#A4AEBF">模型纪念碑</text>
+    <rect x="1005" y="66" width="107" height="31" rx="16" fill="#C86D5E" fill-opacity="0.18" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="1058.5" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">已化作烟花</text>
+  </g>
+  <rect x="88" y="134" width="124" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#ECE8DF" stroke-opacity="0.72" stroke-width="1.2"/><text x="150" y="154.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#ECE8DF">Alibaba Qwen</text>
+  <rect x="224" y="134" width="107" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#E5A93C" stroke-opacity="0.72" stroke-width="1.2"/><text x="277.5" y="154.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E5A93C">慢思考破晓</text>
+  <rect x="343" y="134" width="92" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#4F9DDE" stroke-opacity="0.72" stroke-width="1.2"/><text x="389" y="154.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#4F9DDE">开源权重</text>
+  <text x="88" y="238" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="52" font-weight="700" fill="#ECE8DF">QwQ-32B-Preview</text>
+  <text x="88" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="20" font-weight="600" fill="#C86D5E">2024.11.28 — 2025.03.06  ·  存续 98 天</text>
+  <rect x="88" y="322" width="1024" height="164" rx="12" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
+  <rect x="88" y="322" width="5" height="164" rx="2" fill="#E5A93C"/>
+  <text x="118" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="1.4" fill="#737F96">策展人墓志铭</text>
+  <text x="118" y="396" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">「仅存续 98 天的开源慢思考先声：它会在思维链里中英无缝切台、兜圈子反</text>
+  <text x="118" y="430" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">问自己，像一位凌晨还在黑板前踱步的野生哲学家。」</text>
+  <line x1="88" y1="522" x2="1112" y2="522" stroke="#1C2536" stroke-width="1.5"/>
+  <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">参数 32.5B Dense (Experimental Reasoning) · 上下文 32K · 3 件封存标本 · 第三章 · 慢思考破晓季</text>
+  <text x="1112" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#E5A93C">modelapse.com/models/qwq-32b-preview</text>
+</svg>

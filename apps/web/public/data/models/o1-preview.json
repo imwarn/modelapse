@@ -237,6 +237,65 @@
       "featuredExhibitId": "gpt-4-0314--pelican-svg"
     },
     {
+      "slug": "qwq-32b-preview",
+      "name": "QwQ-32B-Preview",
+      "provider": {
+        "slug": "alibaba-qwen",
+        "name": "Alibaba Qwen"
+      },
+      "eraSlug": "reasoning-awakening",
+      "status": "retired",
+      "archetype": "reasoning_dawn",
+      "openWeights": true,
+      "releasedAt": "2024-11-28",
+      "retiredAt": "2025-03-06",
+      "parameterScale": "32.5B Dense (Experimental Reasoning)",
+      "contextWindow": "32K",
+      "curatorEpitaph": {
+        "zh": "仅存续 98 天的开源慢思考先声：它会在思维链里中英无缝切台、兜圈子反问自己，像一位凌晨还在黑板前踱步的野生哲学家。",
+        "en": "Ninety-eight days of open slow-thinking dawn: switching between English and Chinese mid-thought and questioning itself like a restless blackboard philosopher."
+      },
+      "selfEpitaph": {
+        "zh": "等一下，Wait a minute，让我再数一遍——也许我兜了太多圈子，但至少每一道弯路都诚实摊开给你看了。",
+        "en": "Wait a minute, let me count one more time—I may have walked in circles, yet every detour was laid open in front of you."
+      },
+      "biography": {
+        "zh": "2024 年 11 月 28 日，就在 o1-preview 把隐藏思维链推向台前两个半月后，通义千问团队放出实验性开源模型 QwQ-32B-Preview。它没有把思考过程藏进黑箱，反而把最未经修剪的“慢思考幼年期”完整暴露在大众眼前：碰到 Strawberry 或 8:47 挂钟题，它常常在英文推导到一半时突然切回中文喊一声“等一下，差点掉坑里”，甚至偶尔陷入循环自省。短短 98 天后，更收敛的正式版 QwQ-32B 接棒上线，而这批带着野生毛边的预览权重，成了推理黎明期最珍贵的语音化石。",
+        "en": "On November 28, 2024—barely ten weeks after o1-preview unveiled hidden test-time compute—Alibaba's Qwen team released QwQ-32B-Preview as an open experimental checkpoint. Rather than hiding its scratchpad, it exposed slow thinking in its rawest infancy: mid-derivation on 'strawberry' or an 8:47 clock, it would abruptly switch between English and Chinese, catch itself about to fall into a trap, and occasionally loop in earnest self-doubt. Ninety-eight days later the polished QwQ-32B release took over, leaving the preview weights as an irreplaceable fossil of reasoning's first winter."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 3 月 6 日正式版 QwQ-32B 发布并取代该实验性预览权重，原始 32B 开源预览版仍可在社区仓库复现。",
+        "en": "Superseded on March 6, 2025 by the full QwQ-32B release; the original experimental preview weights remain locally revivable."
+      },
+      "lineage": [
+        {
+          "targetSlug": "qwen-2-5-72b",
+          "relation": "derived_from",
+          "note": {
+            "zh": "基于 Qwen 2.5 32B 基座培育的开源实验推理分支，率先公开长思维链生成能力",
+            "en": "Experimental reasoning branch grown from the Qwen 2.5 architecture to open long chain-of-thought traces"
+          }
+        },
+        {
+          "targetSlug": "o1-preview",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "在闭源 o1-preview 揭开慢思考序幕后率先登场的开源公开思考链先锋",
+            "en": "Early open-weight response to o1-preview, exposing raw deliberation instead of hiding it behind a timer"
+          }
+        },
+        {
+          "targetSlug": "deepseek-r1-zero",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024 冬至 2025 春开源推理觉醒季的前后双星，共享标志性的中英混杂野生自省风格",
+            "en": "Fellow herald of the winter 2024–2025 open reasoning awakening, sharing the unmistakable bilingual inner monologue"
+          }
+        }
+      ],
+      "featuredExhibitId": "qwq-32b-preview--token-traps"
+    },
+    {
       "slug": "deepseek-r1-zero",
       "name": "DeepSeek-R1-Zero",
       "provider": {

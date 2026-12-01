@@ -1,0 +1,103 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="c37Pel_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#f5f2eb"/>
+      <stop offset="100%" stop-color="#ede6d6"/>
+    </linearGradient>
+    <linearGradient id="c37Pel_frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+    <linearGradient id="c37Pel_pouch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#c37Pel_bg)"/>
+  <!-- Subtle architectural studio light beam -->
+  <polygon points="370,0 640,0 520,354 250,354" fill="#ffffff" opacity="0.38"/>
+  <rect x="0" y="354" width="640" height="66" fill="#e2ddd3"/>
+  <line x1="0" y1="354" x2="640" y2="354" stroke="#94a3b8" stroke-width="2"/>
+  <ellipse cx="322" cy="364" rx="186" ry="9" fill="#94a3b8" opacity="0.42"/>
+  <!-- Rear Wheel with Disc Brake Rotor and Caliper (184, 300) -->
+  <g transform="translate(184,300)">
+    <circle r="53" fill="none" stroke="#18181b" stroke-width="9"/>
+    <circle r="45" fill="none" stroke="#d4a359" stroke-width="2"/>
+    <g stroke="#71717a" stroke-width="1.1">
+      <line x1="0" y1="-45" x2="0" y2="45"/><line x1="-45" y1="0" x2="45" y2="0"/>
+      <line x1="-32" y1="-32" x2="32" y2="32"/><line x1="32" y1="-32" x2="-32" y2="32"/>
+      <line x1="-17" y1="-42" x2="17" y2="42"/><line x1="42" y1="-17" x2="-42" y2="17"/>
+      <line x1="17" y1="-42" x2="-17" y2="42"/><line x1="-42" y1="-17" x2="42" y2="17"/>
+    </g>
+    <circle r="17" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-dasharray="5 3"/>
+    <circle r="9" fill="#27272a" stroke="#a1a1aa" stroke-width="1.5"/>
+    <rect x="-20" y="-14" width="9" height="12" rx="2" fill="#dc2626"/>
+  </g>
+  <!-- Front Wheel with Disc Brake Rotor and Caliper (458, 300) -->
+  <g transform="translate(458,300)">
+    <circle r="53" fill="none" stroke="#18181b" stroke-width="9"/>
+    <circle r="45" fill="none" stroke="#d4a359" stroke-width="2"/>
+    <g stroke="#71717a" stroke-width="1.1">
+      <line x1="0" y1="-45" x2="0" y2="45"/><line x1="-45" y1="0" x2="45" y2="0"/>
+      <line x1="-32" y1="-32" x2="32" y2="32"/><line x1="32" y1="-32" x2="-32" y2="32"/>
+      <line x1="-17" y1="-42" x2="17" y2="42"/><line x1="42" y1="-17" x2="-42" y2="17"/>
+      <line x1="17" y1="-42" x2="-17" y2="42"/><line x1="-42" y1="-17" x2="42" y2="17"/>
+    </g>
+    <circle r="17" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-dasharray="5 3"/>
+    <circle r="9" fill="#27272a" stroke="#a1a1aa" stroke-width="1.5"/>
+    <rect x="-21" y="-6" width="9" height="12" rx="2" fill="#dc2626"/>
+  </g>
+  <!-- Dynamic Cadence Motion-Blur Arcs around Bottom Bracket -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 272 288 A 38 38 0 0 1 324 266" stroke="#f59e0b" stroke-width="4" opacity="0.3"/>
+    <path d="M 342 318 A 38 38 0 0 1 286 334" stroke="#0f766e" stroke-width="3.5" opacity="0.24"/>
+  </g>
+  <!-- Drivetrain and Golden-Ratio Aero Frame -->
+  <line x1="184" y1="291" x2="308" y2="281" stroke="#3f3f46" stroke-width="2.2" stroke-dasharray="4 2"/>
+  <line x1="184" y1="309" x2="308" y2="321" stroke="#3f3f46" stroke-width="2.2" stroke-dasharray="4 2"/>
+  <!-- Water Bottle and Cage on Downtube -->
+  <g transform="translate(348,246) rotate(-46)">
+    <rect x="-18" y="-16" width="34" height="14" rx="4" fill="#fef3c7" stroke="#78716c" stroke-width="1.6"/>
+    <rect x="16" y="-12" width="6" height="6" rx="1" fill="#0f766e"/>
+    <path d="M -20 -2 L 18 -2 M -14 -16 L -14 -2 M 6 -16 L 6 -2" stroke="#27272a" stroke-width="2"/>
+  </g>
+  <path d="M 184 300 L 262 198 L 414 192 L 308 302 Z" fill="none" stroke="url(#c37Pel_frame)" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="184" y1="300" x2="308" y2="302" stroke="url(#c37Pel_frame)" stroke-width="6"/>
+  <line x1="262" y1="198" x2="308" y2="302" stroke="url(#c37Pel_frame)" stroke-width="7.5"/>
+  <line x1="414" y1="192" x2="458" y2="300" stroke="#115e59" stroke-width="7.5" stroke-linecap="round"/>
+  <!-- Integrated Cockpit and Saddle -->
+  <line x1="414" y1="192" x2="406" y2="164" stroke="#27272a" stroke-width="5"/>
+  <path d="M 406 164 L 438 164 C 454 164 454 194 430 196" fill="none" stroke="#18181b" stroke-width="5.5" stroke-linecap="round"/>
+  <line x1="262" y1="198" x2="254" y2="176" stroke="#27272a" stroke-width="5"/>
+  <path d="M 226 176 Q 254 168 286 176 Q 264 184 232 182 Z" fill="#18181b"/>
+  <!-- Far Crank and Leg -->
+  <line x1="308" y1="302" x2="280" y2="326" stroke="#71717a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 272 184 L 278 256 L 280 324" fill="none" stroke="#c2410c" stroke-width="5.5" stroke-linecap="round"/>
+  <rect x="270" y="324" width="22" height="5" rx="2" fill="#18181b"/>
+  <!-- Machined Chainring -->
+  <circle cx="308" cy="302" r="21" fill="#fafaf9" stroke="#27272a" stroke-width="3.5"/>
+  <circle cx="308" cy="302" r="7" fill="#d4a359"/>
+  <!-- Articulated Pelican with Specular Plumage Highlights -->
+  <path d="M 204 160 C 226 112 308 106 348 144 C 354 176 306 194 250 184 C 224 178 210 172 204 160 Z" fill="#ffffff" stroke="#27272a" stroke-width="2.4"/>
+  <path d="M 210 156 L 178 142 L 202 170 Z" fill="#e2e8f0" stroke="#27272a" stroke-width="2"/>
+  <path d="M 232 128 C 272 114 318 120 340 144" fill="none" stroke="#ffffff" stroke-width="3.5" opacity="0.9"/>
+  <!-- S-Curve Neck and Crest -->
+  <path d="M 332 142 C 354 120 356 84 374 70 C 390 60 408 68 410 84 C 394 104 374 126 354 150 Z" fill="#ffffff" stroke="#27272a" stroke-width="2.4"/>
+  <path d="M 370 68 C 354 56 338 60 348 72 C 336 70 330 78 346 82" fill="#f1f5f9" stroke="#52525b" stroke-width="1.8"/>
+  <circle cx="392" cy="78" r="5" fill="#09090b"/>
+  <circle cx="393.8" cy="76.4" r="1.6" fill="#ffffff"/>
+  <!-- Highlighted Beak and Pouch -->
+  <path d="M 408 76 L 506 90 C 510 94 504 98 496 97 L 406 91 Z" fill="#f59e0b" stroke="#9a3412" stroke-width="2"/>
+  <path d="M 406 90 C 424 132 470 130 498 96 Z" fill="url(#c37Pel_pouch)" stroke="#9a3412" stroke-width="2"/>
+  <path d="M 422 98 C 438 118 466 118 484 100" fill="none" stroke="#fef3c7" stroke-width="2.4" opacity="0.85"/>
+  <!-- Sculpted Layered Wing Gripping Aero Hood -->
+  <path d="M 250 146 C 304 132 372 142 432 164 C 394 180 318 182 254 168 Z" fill="#f4f4f5" stroke="#27272a" stroke-width="2.2"/>
+  <path d="M 268 152 C 314 146 364 152 412 164" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+  <path d="M 264 162 C 306 158 350 162 388 170" fill="none" stroke="#a1a1aa" stroke-width="1.6"/>
+  <!-- Near Crank and Pedaling Leg -->
+  <line x1="308" y1="302" x2="338" y2="274" stroke="#18181b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 288 182 L 320 226 L 338 272" fill="none" stroke="#ea580c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 326 270 L 354 272 L 348 278 L 324 276 Z" fill="#f97316"/>
+  <rect x="326" y="272" width="24" height="5.5" rx="2.5" fill="#18181b"/>
+</svg>

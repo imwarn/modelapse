@@ -7,11 +7,26 @@
     "sunsetDate": "2026-12-31",
     "sourceUrl": "https://platform.openai.com/docs/deprecations",
     "targetTemplatesCount": 10,
-    "capturedTemplatesCount": 0,
-    "linkedModelSlug": null,
+    "capturedTemplatesCount": 4,
+    "linkedModelSlug": "gpt-4o-2024-05-13",
     "note": {
-      "zh": "初代 Omni 多模态旗舰的 2024 年 5 月历史快照，正处于停服前重点监控窗口；计划在端点关闭前通过 CLI 完成全部 10 道经典母版的 Tier 1 实时封存。",
-      "en": "Inaugural May 2024 Omni snapshot under active sunset watch; scheduled for full 10-template Tier 1 live capture before endpoint shutdown."
+      "zh": "初代 Omni 多模态旗舰的 2024 年 5 月历史快照，已正式立碑入馆并在停服前完成视觉空间与交互沙盒核心 4 道母版抢救封存，其余母版持续补采中。",
+      "en": "Inaugural May 2024 Omni snapshot now monumented in the archive; four core visual and interactive-sandbox templates are sealed ahead of shutdown while remaining prompts continue."
+    }
+  },
+  {
+    "id": "claude-3-7-sonnet",
+    "modelName": "Claude 3.7 Sonnet",
+    "providerName": "Anthropic",
+    "status": "counting_down",
+    "sunsetDate": "2027-02-24",
+    "sourceUrl": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 4,
+    "linkedModelSlug": "claude-3-7-sonnet",
+    "note": {
+      "zh": "首款混合扩展思考编码旗舰已列入 2027 年初退役倒计时监控，已完成视觉空间、单文件交互沙盒与工程克制 4 道核心母版抢救，其余母版按计划补齐。",
+      "en": "First hybrid extended-thinking coding flagship on the early-2027 deprecation radar; four core visual, interactive-sandbox, and restraint templates are sealed with the rest queued."
     }
   },
   {
@@ -22,11 +37,11 @@
     "sunsetDate": "2027-03-25",
     "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
     "targetTemplatesCount": 10,
-    "capturedTemplatesCount": 4,
+    "capturedTemplatesCount": 5,
     "linkedModelSlug": "gemini-2-5-pro",
     "note": {
-      "zh": "已完成视觉空间与单文件沙盒厅 4 道母版实时采样，其余 6 道中文语境、逻辑化石与灵魂厅母版列入本轮抢救队列，赶在 2.5 世代步入停服窗口前补齐。",
-      "en": "Four visual and interactive-sandbox templates sealed live; the remaining six Chinese, logic-fossil, and craft-soul prompts are queued ahead of the 2.5 series deprecation window."
+      "zh": "已完成视觉空间、单文件沙盒与春风里中文地铁灯箱共 5 道母版实时采样，其余 5 道文学、逻辑化石与灵魂厅母版列入本轮抢救队列，赶在 2.5 世代停服前补齐。",
+      "en": "Five visual, interactive-sandbox, and Chinese metro-sign templates sealed live; the remaining five literary, logic-fossil, and craft-soul prompts are queued ahead of the 2.5 deprecation window."
     }
   },
   {

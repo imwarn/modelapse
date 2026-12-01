@@ -1,0 +1,52 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g4oClk_wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c98a55"/>
+      <stop offset="50%" stop-color="#9b5c2e"/>
+      <stop offset="100%" stop-color="#76411d"/>
+    </linearGradient>
+    <radialGradient id="g4oClk_face" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#f5efe2"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="#f3ede4"/>
+  <!-- Warm Wood-Grain Outer Rim -->
+  <circle cx="200" cy="200" r="178" fill="url(#g4oClk_wood)" stroke="#5c3114" stroke-width="2"/>
+  <circle cx="200" cy="200" r="169" fill="none" stroke="#b67641" stroke-width="2.5" opacity="0.55"/>
+  <circle cx="200" cy="200" r="162" fill="none" stroke="#6c3a18" stroke-width="1.5" opacity="0.45"/>
+  <circle cx="200" cy="200" r="156" fill="url(#g4oClk_face)" stroke="#d6c7b2" stroke-width="2"/>
+  <!-- 60 Minute Dot Ticks (grouped 15x4) -->
+  <g id="g4oClk_q15">
+    <circle cx="200" cy="62" r="4.5" fill="#76411d"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(6 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(12 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(18 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(24 200 200)"/>
+    <circle cx="200" cy="62" r="3.2" fill="#9b5c2e" transform="rotate(30 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(36 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(42 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(48 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(54 200 200)"/>
+    <circle cx="200" cy="62" r="3.2" fill="#9b5c2e" transform="rotate(60 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(66 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(72 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(78 200 200)"/>
+    <circle cx="200" cy="62" r="1.8" fill="#a89984" transform="rotate(84 200 200)"/>
+  </g>
+  <use href="#g4oClk_q15" transform="rotate(90 200 200)"/>
+  <use href="#g4oClk_q15" transform="rotate(180 200 200)"/>
+  <use href="#g4oClk_q15" transform="rotate(270 200 200)"/>
+  <!-- Numerals -->
+  <g font-family="Georgia, serif" font-size="22" font-weight="600" fill="#4a3222" text-anchor="middle" dominant-baseline="central">
+    <text x="200" y="88">12</text><text x="312" y="200">3</text>
+    <text x="200" y="312">6</text><text x="88" y="200">9</text>
+  </g>
+  <!-- Thick Short Hour Hand (263.5 deg) -->
+  <line x1="200" y1="214" x2="200" y2="116" stroke="#3b2618" stroke-width="10" stroke-linecap="round" transform="rotate(263.5 200 200)"/>
+  <!-- Slender Long Minute Hand (282 deg) -->
+  <line x1="200" y1="220" x2="200" y2="74" stroke="#6c3a18" stroke-width="4.8" stroke-linecap="round" transform="rotate(282 200 200)"/>
+  <!-- Brass Cap -->
+  <circle cx="200" cy="200" r="9" fill="#b45309" stroke="#3b2618" stroke-width="2"/>
+  <circle cx="200" cy="200" r="3" fill="#fef3c7"/>
+</svg>

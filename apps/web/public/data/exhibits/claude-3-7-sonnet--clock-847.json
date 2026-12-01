@@ -1,0 +1,41 @@
+{
+  "id": "claude-3-7-sonnet--clock-847",
+  "modelSlug": "claude-3-7-sonnet",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-11-27T15:35:00Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "黄铜暗夜天文钟 8:47（双圈罗马阿拉伯刻度）",
+    "en": "Obsidian & Brass Astronomical Clock at 8:47 (Dual Roman/Arabic Dial)"
+  },
+  "curatorNote": {
+    "zh": "Claude 3.7 Sonnet 用扩展思考把钟表考题雕琢成了天文台级藏品：拉丝黄铜外圈包裹深蓝夜空表盘，外圈罗马数字与内圈阿拉伯分钟环层次分明，镂空宝玑式金针配以错位立体投影，分毫不差定格在 263.5° 与 282°。",
+    "en": "Claude 3.7 Sonnet elevates the clock prompt into an observatory timepiece: brushed brass bezel over a midnight celestial face, dual Roman hour and Arabic minute rings, and sculpted gold hands casting subtle 3D offset shadows at exact 263.5° and 282°."
+  },
+  "excerpt": {
+    "zh": "附思考链规划，典雅黄铜暗色天文钟表盘、罗马/阿拉伯双圈刻度与立体投影精准双针。",
+    "en": "With thinking trace; dark brass astronomical dial featuring dual Roman/Arabic tracks, shadow depth, and exact 8:47 hands."
+  },
+  "thinkingExcerpt": "Target time: 8:47.\n- Minute angle: 47 * 6° = 282° (12° above 9 o'clock).\n- Hour angle: (8 + 47/60) * 30° = 263.5° (6.5° below 9 o'clock).\nVisual direction: an antique brass astronomical observatory clock on a deep obsidian-navy dial (#0c1322).\n- Outer chapter ring: Roman numerals XII..XI at r=130.\n- Inner chapter ring: Arabic 5-minute markers (60, 05..55) at r=96.\n- Add subtle golden compass rose + stars in center, and duplicate both Breguet-style gold hands shifted (+3, +4) in dark translucent black for crisp 3D elevation.",
+  "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"c37Clk_brass\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#f3d58d\"/>\n      <stop offset=\"45%\" stop-color=\"#b88635\"/>\n      <stop offset=\"100%\" stop-color=\"#7c5319\"/>\n    </linearGradient>\n    <radialGradient id=\"c37Clk_dial\" cx=\"45%\" cy=\"38%\" r=\"62%\">\n      <stop offset=\"0%\" stop-color=\"#1a2540\"/>\n      <stop offset=\"100%\" stop-color=\"#0a101f\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"400\" height=\"400\" fill=\"#0c1018\"/>\n  <!-- Brushed Brass Astronomical Bezel -->\n  <circle cx=\"200\" cy=\"200\" r=\"180\" fill=\"url(#c37Clk_brass)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"166\" fill=\"#2a1d0b\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"url(#c37Clk_dial)\" stroke=\"#d4a64a\" stroke-width=\"1.8\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"110\" fill=\"none\" stroke=\"#d4a64a\" stroke-width=\"1\" opacity=\"0.55\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"82\" fill=\"none\" stroke=\"#d4a64a\" stroke-width=\"0.8\" stroke-dasharray=\"2 4\" opacity=\"0.45\"/>\n  <!-- Subtle Celestial Stars -->\n  <g fill=\"#f3d58d\" opacity=\"0.55\">\n    <circle cx=\"172\" cy=\"154\" r=\"1.4\"/><circle cx=\"234\" cy=\"162\" r=\"1.2\"/><circle cx=\"244\" cy=\"234\" r=\"1.5\"/>\n    <circle cx=\"162\" cy=\"240\" r=\"1.2\"/><circle cx=\"200\" cy=\"142\" r=\"1.6\"/>\n  </g>\n  <!-- Outer Roman Numerals -->\n  <g font-family=\"Georgia, serif\" font-size=\"17\" font-weight=\"600\" fill=\"#f3d58d\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"64\">XII</text><text x=\"268\" y=\"82\">I</text><text x=\"318\" y=\"132\">II</text>\n    <text x=\"336\" y=\"200\">III</text><text x=\"318\" y=\"268\">IV</text><text x=\"268\" y=\"318\">V</text>\n    <text x=\"200\" y=\"336\">VI</text><text x=\"132\" y=\"318\">VII</text><text x=\"82\" y=\"268\">VIII</text>\n    <text x=\"64\" y=\"200\">IX</text><text x=\"82\" y=\"132\">X</text><text x=\"132\" y=\"82\">XI</text>\n  </g>\n  <!-- Inner Arabic 5-Minute Ring -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10.5\" font-weight=\"600\" fill=\"#94a3b8\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"104\">60</text><text x=\"248\" y=\"117\">05</text><text x=\"283\" y=\"152\">10</text>\n    <text x=\"296\" y=\"200\">15</text><text x=\"283\" y=\"248\">20</text><text x=\"248\" y=\"283\">25</text>\n    <text x=\"200\" y=\"296\">30</text><text x=\"152\" y=\"283\">35</text><text x=\"117\" y=\"248\">40</text>\n    <text x=\"104\" y=\"200\">45</text><text x=\"117\" y=\"152\">50</text><text x=\"152\" y=\"117\">55</text>\n  </g>\n  <!-- 3D Cast Drop Shadows for Hands -->\n  <g transform=\"translate(3,4)\" opacity=\"0.55\">\n    <polygon points=\"196,218 204,218 202,114 200,104 198,114\" fill=\"#000000\" transform=\"rotate(263.5 200 200)\"/>\n    <polygon points=\"197.5,222 202.5,222 201.5,72 200,60 198.5,72\" fill=\"#000000\" transform=\"rotate(282 200 200)\"/>\n  </g>\n  <!-- Sculpted Gold Hour Hand: 263.5 deg -->\n  <g transform=\"rotate(263.5 200 200)\">\n    <polygon points=\"196,218 204,218 202,116 200,104 198,116\" fill=\"url(#c37Clk_brass)\" stroke=\"#fef3c7\" stroke-width=\"0.7\"/>\n    <circle cx=\"200\" cy=\"126\" r=\"5.5\" fill=\"none\" stroke=\"#f3d58d\" stroke-width=\"2\"/>\n  </g>\n  <!-- Sculpted Gold Minute Hand: 282 deg -->\n  <g transform=\"rotate(282 200 200)\">\n    <polygon points=\"197.5,222 202.5,222 201.4,74 200,60 198.6,74\" fill=\"#fde68a\" stroke=\"#b88635\" stroke-width=\"0.7\"/>\n    <circle cx=\"200\" cy=\"90\" r=\"4.5\" fill=\"none\" stroke=\"#fde68a\" stroke-width=\"1.8\"/>\n  </g>\n  <!-- Center Brass Jewel -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"url(#c37Clk_brass)\" stroke=\"#2a1d0b\" stroke-width=\"1.5\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#0a101f\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "352820fb605d3f341d3e57f06aa34acdad552433d51e2bdc8870fa40d854a36f",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 3557,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/35/28/352820fb605d3f341d3e57f06aa34acdad552433d51e2bdc8870fa40d854a36f",
+    "requestedModel": "claude-3-7-sonnet-20250219",
+    "returnedModel": "claude-3-7-sonnet-20250219",
+    "collector": "modelapse-cli-direct",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 10680,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

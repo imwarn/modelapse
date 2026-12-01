@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spinning Hexagon — GPT-4o (2024-05-13)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#090d16;color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif}
+  canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
+  .hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .pill{background:rgba(15,23,42,.82);border:1px solid rgba(16,163,127,.45);border-radius:999px;padding:6px 13px;font-size:12px;color:#a7f3d0;font-variant-numeric:tabular-nums}
+  .actions{display:flex;gap:8px;pointer-events:auto}
+  .btn{cursor:pointer;background:#10a37f;color:#042f2e;border:none;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700}
+  .btn:hover{background:#34d399}
+  .btn.alt{background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,.35)}
+  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#94a3b8;background:rgba(15,23,42,.76);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="info" class="pill">ω = +1.05 rad/s · Rebounds: 0</div>
+  <div class="actions">
+    <button id="revBtn" class="btn" type="button">⇄ 反转角速度 / Reverse Spin</button>
+    <button id="resetBtn" class="btn alt" type="button">Reset</button>
+  </div>
+</div>
+<div class="foot">Click/Tap to nudge orb · Space: Reverse Spin · R: Reset</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const infoEl = document.getElementById("info");
+  const revBtn = document.getElementById("revBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  let w = 600, h = 420, cx = 300, cy = 210, R = 148;
+  let angle = 0;
+  let omega = 1.05;
+  let targetOmega = 1.05;
+  let rebounds = 0;
+  let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 13 };
+  let trail = [];
+  let ripples = [];
+  let edgeGlow = [0, 0, 0, 0, 0, 0];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2;
+    cy = h / 2 + 6;
+    R = Math.min(w, h) * 0.35;
+    ball.r = Math.max(10, R * 0.082);
+  }
+
+  function updateHud() {
+    const sign = omega >= 0 ? "+" : "";
+    infoEl.textContent = "ω = " + sign + omega.toFixed(2) + " rad/s · Rebounds: " + rebounds;
+  }
+
+  function reset() {
+    angle = 0;
+    omega = 1.05;
+    targetOmega = 1.05;
+    rebounds = 0;
+    trail = [];
+    ripples = [];
+    edgeGlow = [0, 0, 0, 0, 0, 0];
+    ball = {
+      x: cx - R * 0.16,
+      y: cy - R * 0.34,
+      vx: 130,
+      vy: -30,
+      r: Math.max(10, R * 0.082)
+    };
+    updateHud();
+  }
+
+  function reverseSpin() {
+    targetOmega = -targetOmega;
+    ripples.push({ x: cx, y: cy, r: R * 0.2, maxR: R * 1.15, a: 0.45, color: "#38bdf8" });
+  }
+
+  function subStep(dt) {
+    omega += (targetOmega - omega) * Math.min(1, dt * 6);
+    angle += omega * dt;
+
+    const drag = Math.exp(-0.14 * dt);
+    ball.vx *= drag;
+    ball.vy = ball.vy * drag + 580 * dt;
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+
+    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);
+    const cosW = Math.cos(angle), sinW = Math.sin(angle);
+    const rx = ball.x - cx, ry = ball.y - cy;
+    let lx = rx * cosN - ry * sinN;
+    let ly = rx * sinN + ry * cosN;
+    const apothem = R * Math.cos(Math.PI / 6);
+
+    for (let i = 0; i < 6; i++) {
+      const th = (i + 0.5) * (Math.PI / 3);
+      const nx = Math.cos(th), ny = Math.sin(th);
+      const proj = lx * nx + ly * ny;
+      const limit = apothem - ball.r;
+      if (proj > limit) {
+        lx -= nx * (proj - limit);
+        ly -= ny * (proj - limit);
+
+        const wx = lx * cosW - ly * sinW;
+        const wy = lx * sinW + ly * cosW;
+        ball.x = cx + wx;
+        ball.y = cy + wy;
+
+        const wnx = nx * cosW - ny * sinW;
+        const wny = nx * sinW + ny * cosW;
+        const vWallX = -omega * wy;
+        const vWallY = omega * wx;
+        const rvx = ball.vx - vWallX;
+        const rvy = ball.vy - vWallY;
+        const vn = rvx * wnx + rvy * wny;
+
+        if (vn > 0) {
+          const tx = -wny, ty = wnx;
+          const vt = rvx * tx + rvy * ty;
+          ball.vx = vWallX + (-0.88 * vn) * wnx + (vt * 0.94) * tx;
+          ball.vy = vWallY + (-0.88 * vn) * wny + (vt * 0.94) * ty;
+          if (vn > 36) {
+            rebounds++;
+            edgeGlow[i] = 1;
+            const cxHit = ball.x + wnx * ball.r;
+            const cyHit = ball.y + wny * ball.r;
+            ripples.push({ x: cxHit, y: cyHit, r: 5, maxR: 48 + Math.min(45, vn * 0.12), a: 0.9, color: "#10b981" });
+            ripples.push({ x: cxHit, y: cyHit, r: 2, maxR: 28, a: 0.75, color: "#e0f2fe" });
+          }
+        }
+      }
+    }
+  }
+
+  function draw() {
+    const bg = ctx.createRadialGradient(cx, cy, 12, cx, cy, Math.max(w, h) * 0.72);
+    bg.addColorStop(0, "#101b2d");
+    bg.addColorStop(1, "#070b13");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(16,185,129,0.22)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 16, angle, angle + (omega >= 0 ? 1.5 : -1.5), omega < 0);
+    ctx.strokeStyle = "#34d399";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const th = angle + (i * Math.PI) / 3;
+      pts.push({ x: cx + R * Math.cos(th), y: cy + R * Math.sin(th) });
+    }
+
+    for (let i = 0; i < 6; i++) {
+      const a = pts[i], b = pts[(i + 1) % 6];
+      const g = edgeGlow[i];
+      edgeGlow[i] = Math.max(0, g - 0.045);
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = g > 0.05 ? "rgba(110,231,183," + (0.65 + g * 0.35) + ")" : "#10a37f";
+      ctx.lineWidth = 3.5 + g * 3.5;
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += (rp.maxR - rp.r) * 0.14 + 0.9;
+      rp.a -= 0.032;
+      if (rp.a <= 0) { ripples.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = rp.color;
+      ctx.globalAlpha = rp.a;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    for (let i = 0; i < trail.length; i++) {
+      const p = trail[i];
+      const frac = i / trail.length;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, ball.r * (0.22 + 0.62 * frac), 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(56,189,248," + (0.04 + 0.24 * frac) + ")";
+      ctx.fill();
+    }
+
+    const orbGrad = ctx.createRadialGradient(ball.x - ball.r * 0.3, ball.y - ball.r * 0.3, 2, ball.x, ball.y, ball.r);
+    orbGrad.addColorStop(0, "#ffffff");
+    orbGrad.addColorStop(0.45, "#67e8f9");
+    orbGrad.addColorStop(1, "#0284c7");
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fillStyle = orbGrad;
+    ctx.fill();
+    ctx.strokeStyle = "#e0f2fe";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    for (let s = 0; s < 4; s++) subStep(dt / 4);
+    trail.push({ x: ball.x, y: ball.y });
+    if (trail.length > 26) trail.shift();
+    updateHud();
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  revBtn.addEventListener("click", (e) => { e.stopPropagation(); reverseSpin(); });
+  resetBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  canvas.addEventListener("pointerdown", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const dx = mx - ball.x, dy = my - ball.y;
+    const d = Math.hypot(dx, dy) || 1;
+    ball.vx += (dx / d) * 240;
+    ball.vy += (dy / d) * 240 - 60;
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space") { e.preventDefault(); reverseSpin(); }
+    if (e.code === "KeyR") { e.preventDefault(); reset(); }
+  });
+  window.addEventListener("resize", () => { resize(); reset(); });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

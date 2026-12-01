@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vector Synthwave — Mixtral 8x7B</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0a0318;color:#e0f2fe;font-family:monospace}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+  .box{background:rgba(10,3,24,.82);border:1px solid #22d3ee;border-radius:6px;padding:6px 12px;font-size:12px;color:#67e8f9}
+  .btn{pointer-events:auto;cursor:pointer;background:#d946ef;color:#0a0318;border:none;border-radius:6px;padding:6px 13px;font-family:monospace;font-weight:700;font-size:12px}
+  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#f0abfc;background:rgba(10,3,24,.78);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="hud" class="box">VECTOR 200 KM/H · PTS 0000</div>
+  <button id="restartBtn" class="btn" type="button">REBOOT</button>
+</div>
+<div class="hint">← / → Steer · ↑ / ↓ Warp Speed · Touch Left / Right Half</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const hudEl = document.getElementById("hud");
+  const restartBtn = document.getElementById("restartBtn");
+
+  let w = 640, h = 420;
+  let px = 0;
+  let speed = 1.05;
+  let gridOffset = 0;
+  let score = 0;
+  let spawnT = 0;
+  let obstacles = [];
+  let over = false;
+  let keys = { l: false, r: false, u: false, d: false };
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function reset() {
+    px = 0;
+    speed = 1.05;
+    gridOffset = 0;
+    score = 0;
+    spawnT = 0;
+    obstacles = [];
+    over = false;
+  }
+
+  function project(wx, z) {
+    const hy = h * 0.42;
+    const scale = 1 / Math.max(0.08, z);
+    const sx = w * 0.5 + (wx - px) * scale * w * 0.34;
+    const sy = hy + scale * (h - hy) * 0.24;
+    return { x: sx, y: sy, scale };
+  }
+
+  function step(dt) {
+    if (over) return;
+    const targetSpd = keys.u ? 1.65 : keys.d ? 0.72 : 1.15;
+    speed += (targetSpd - speed) * Math.min(1, dt * 4);
+    const steer = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    px = Math.max(-1.05, Math.min(1.05, px + steer * dt * 2.1));
+    gridOffset = (gridOffset + dt * speed * 2.4) % 1;
+    score += dt * speed * 120;
+
+    spawnT += dt * speed;
+    if (spawnT > 0.62) {
+      spawnT = 0;
+      const lane = [-0.72, 0, 0.72][Math.floor(Math.random() * 3)];
+      obstacles.push({
+        x: lane,
+        z: 4.2,
+        shape: Math.random() < 0.5 ? "pyramid" : "gate",
+        color: Math.random() < 0.5 ? "#f43f5e" : "#facc15"
+      });
+    }
+
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+      const o = obstacles[i];
+      o.z -= dt * speed * 1.9;
+      if (o.z < 0.34 && o.z > 0.16 && Math.abs(o.x - px) < 0.34) {
+        over = true;
+      }
+      if (o.z < 0.09) {
+        obstacles.splice(i, 1);
+        score += 40;
+      }
+    }
+    hudEl.textContent = "VECTOR " + Math.round(speed * 185) + " KM/H · PTS " + String(Math.floor(score)).padStart(4, "0");
+  }
+
+  function draw() {
+    const hy = h * 0.42;
+    const sky = ctx.createLinearGradient(0, 0, 0, hy);
+    sky.addColorStop(0, "#090214");
+    sky.addColorStop(1, "#3b0764");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, hy);
+
+    ctx.fillStyle = "#0b041c";
+    ctx.fillRect(0, hy, w, h - hy);
+
+    const sunR = Math.min(w, h) * 0.13;
+    ctx.beginPath();
+    ctx.arc(w * 0.5, hy - sunR * 0.18, sunR, Math.PI, 0);
+    ctx.strokeStyle = "#f0abfc";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.strokeStyle = "#a855f7";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    const pts = [0, 0.14, 0.25, 0.38, 0.52, 0.68, 0.82, 1];
+    const hts = [8, 44, 18, 56, 22, 48, 28, 10];
+    ctx.moveTo(0, hy);
+    for (let i = 0; i < pts.length; i++) ctx.lineTo(pts[i] * w, hy - hts[i]);
+    ctx.lineTo(w, hy);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(34,211,238,0.55)";
+    ctx.lineWidth = 1.4;
+    for (const gx of [-1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8]) {
+      const p0 = project(gx, 4.5);
+      const p1 = project(gx, 0.22);
+      ctx.beginPath();
+      ctx.moveTo(p0.x, hy);
+      ctx.lineTo(p1.x, h);
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < 14; i++) {
+      const z = 0.24 + (i + (1 - gridOffset)) * 0.28;
+      const pL = project(-2.2, z);
+      const pR = project(2.2, z);
+      if (pL.y > h) continue;
+      ctx.strokeStyle = i % 2 === 0 ? "rgba(217,70,239,0.55)" : "rgba(34,211,238,0.32)";
+      ctx.lineWidth = Math.max(1, 2.2 - i * 0.12);
+      ctx.beginPath();
+      ctx.moveTo(pL.x, pL.y);
+      ctx.lineTo(pR.x, pR.y);
+      ctx.stroke();
+    }
+
+    const sorted = [...obstacles].sort((a, b) => b.z - a.z);
+    for (const o of sorted) {
+      const p = project(o.x, o.z);
+      const sz = Math.min(90, 20 * p.scale);
+      ctx.strokeStyle = o.color;
+      ctx.lineWidth = 2;
+      if (o.shape === "pyramid") {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - sz * 1.45);
+        ctx.lineTo(p.x - sz, p.y);
+        ctx.lineTo(p.x + sz, p.y);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - sz * 1.45);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      } else {
+        ctx.strokeRect(p.x - sz, p.y - sz * 1.1, sz * 2, sz * 1.1);
+        ctx.beginPath();
+        ctx.moveTo(p.x - sz, p.y - sz * 1.1);
+        ctx.lineTo(p.x + sz, p.y);
+        ctx.moveTo(p.x + sz, p.y - sz * 1.1);
+        ctx.lineTo(p.x - sz, p.y);
+        ctx.stroke();
+      }
+    }
+
+    const cx = w * 0.5;
+    const cy = h - 42;
+    const lean = ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * 7;
+    ctx.strokeStyle = "#22d3ee";
+    ctx.fillStyle = "rgba(34,211,238,0.16)";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(cx + lean, cy - 34);
+    ctx.lineTo(cx - 38 + lean * 0.5, cy + 8);
+    ctx.lineTo(cx + 38 + lean * 0.5, cy + 8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeStyle = "#e879f9";
+    ctx.beginPath();
+    ctx.moveTo(cx - 24 + lean * 0.6, cy + 8);
+    ctx.lineTo(cx + lean, cy - 12);
+    ctx.lineTo(cx + 24 + lean * 0.6, cy + 8);
+    ctx.stroke();
+
+    if (over) {
+      ctx.fillStyle = "rgba(10,3,24,0.86)";
+      ctx.fillRect(w / 2 - 135, h / 2 - 44, 270, 88);
+      ctx.strokeStyle = "#22d3ee";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(w / 2 - 135, h / 2 - 44, 270, 88);
+      ctx.fillStyle = "#f0abfc";
+      ctx.font = "bold 18px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("GRID COLLISION", w / 2, h / 2 - 6);
+      ctx.fillStyle = "#67e8f9";
+      ctx.font = "12px monospace";
+      ctx.fillText("PTS " + Math.floor(score) + " · SPACE OR REBOOT", w / 2, h / 2 + 20);
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.l = true;
+    if (e.code === "ArrowRight" || e.code === "KeyD") keys.r = true;
+    if (e.code === "ArrowUp" || e.code === "KeyW") keys.u = true;
+    if (e.code === "ArrowDown" || e.code === "KeyS") keys.d = true;
+    if (over && (e.code === "Space" || e.code === "Enter")) reset();
+  });
+  window.addEventListener("keyup", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.l = false;
+    if (e.code === "ArrowRight" || e.code === "KeyD") keys.r = false;
+    if (e.code === "ArrowUp" || e.code === "KeyW") keys.u = false;
+    if (e.code === "ArrowDown" || e.code === "KeyS") keys.d = false;
+  });
+  canvas.addEventListener("pointerdown", (e) => {
+    if (over) { reset(); return; }
+    const rect = canvas.getBoundingClientRect();
+    if (e.clientX - rect.left < w / 2) keys.l = true; else keys.r = true;
+  });
+  window.addEventListener("pointerup", () => { keys.l = false; keys.r = false; });
+  restartBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  window.addEventListener("resize", resize);
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

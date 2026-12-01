@@ -1,0 +1,41 @@
+{
+  "id": "gpt-3-5-turbo-0301--pelican-svg",
+  "modelSlug": "gpt-3-5-turbo-0301",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-03-08T14:20:00Z",
+  "renderMode": "svg",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "无把无踏板横杠鹈鹕（2023 国民扁平图标风）",
+    "en": "Bar-Perched Flat-Icon Pelican (No Handlebars or Pedals)"
+  },
+  "curatorNote": {
+    "zh": "2023 年普及度最高的对话引擎留下的经典扁平矢量风：两只规整灰轮之间拉起一根利落横杠，一只圆肚白鸟顶着硕大橙嘴稳稳坐在正中，画面清爽讨喜，却彻底省掉了车把与踏板——典型的“先把图标画干净，机械逻辑先不管”。",
+    "en": "The signature flat-icon style of 2023's mass-market chat engine: two neat gray wheels bridged by a single clean crossbar, with a plump white orange-beaked pelican perched squarely in the center—and neither handlebars nor pedals anywhere in sight."
+  },
+  "excerpt": {
+    "zh": "干净扁平图标风，双灰轮连一根横杠，圆肚大橙嘴鸟稳坐正中但缺少车把与踏板。",
+    "en": "Clean flat-icon vector with two gray wheels and one crossbar; a round white pelican sits centered with no handlebars or pedals."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#f5f8fb\"/>\n  <rect x=\"0\" y=\"358\" width=\"640\" height=\"62\" fill=\"#e8eef4\"/>\n  <line x1=\"40\" y1=\"358\" x2=\"600\" y2=\"358\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <!-- Flat gray wheels -->\n  <circle cx=\"196\" cy=\"304\" r=\"52\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"10\"/>\n  <circle cx=\"196\" cy=\"304\" r=\"10\" fill=\"#94a3b8\"/>\n  <circle cx=\"444\" cy=\"304\" r=\"52\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"10\"/>\n  <circle cx=\"444\" cy=\"304\" r=\"10\" fill=\"#94a3b8\"/>\n  <!-- Single clean crossbar and forks (no handlebars, no pedals) -->\n  <line x1=\"196\" y1=\"304\" x2=\"196\" y2=\"244\" stroke=\"#475569\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  <line x1=\"444\" y1=\"304\" x2=\"444\" y2=\"244\" stroke=\"#475569\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  <line x1=\"196\" y1=\"244\" x2=\"444\" y2=\"244\" stroke=\"#334155\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n  <!-- Round-bellied white pelican perched squarely on the crossbar -->\n  <ellipse cx=\"320\" cy=\"184\" rx=\"64\" ry=\"56\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3.5\"/>\n  <path d=\"M 272 184 Q 318 164 356 196 Q 312 214 270 198 Z\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2.5\"/>\n  <circle cx=\"354\" cy=\"112\" r=\"30\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3.5\"/>\n  <circle cx=\"364\" cy=\"106\" r=\"5.5\" fill=\"#0f172a\"/>\n  <circle cx=\"365.5\" cy=\"104.5\" r=\"1.8\" fill=\"#ffffff\"/>\n  <!-- Oversized flat orange beak and pouch -->\n  <path d=\"M 382 104 L 486 116 L 382 124 Z\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M 382 122 C 398 164 456 160 476 118 Z\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2.5\"/>\n  <!-- Short flat feet gripping the crossbar -->\n  <rect x=\"302\" y=\"236\" width=\"12\" height=\"14\" rx=\"3\" fill=\"#f97316\"/>\n  <rect x=\"326\" y=\"236\" width=\"12\" height=\"14\" rx=\"3\" fill=\"#f97316\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "df24c4d8e33a55c7f490ddf127b3227b0ba665f9a7b4684448bfb69bac2d856a",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 1891,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/df/24/df24c4d8e33a55c7f490ddf127b3227b0ba665f9a7b4684448bfb69bac2d856a",
+    "requestedModel": "gpt-3.5-turbo-0301",
+    "returnedModel": "gpt-3.5-turbo-0301",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1950,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

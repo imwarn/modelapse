@@ -1,0 +1,47 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="420" fill="#fdf6ec"/>
+  <!-- Dynamic European poster diagonal stripes -->
+  <g opacity="0.22">
+    <polygon points="0,90 210,0 260,0 0,130" fill="#f97316"/>
+    <polygon points="0,180 340,0 410,0 0,235" fill="#fb923c"/>
+    <polygon points="240,420 640,180 640,240 320,420" fill="#f59e0b"/>
+  </g>
+  <line x1="36" y1="356" x2="604" y2="356" stroke="#292524" stroke-width="3"/>
+  <!-- Rear Wheel (188, 302) -->
+  <g transform="translate(188,302)">
+    <circle r="52" fill="none" stroke="#1c1917" stroke-width="7.5"/>
+    <polygon points="0,-44 38,22 -38,22" fill="none" stroke="#d97706" stroke-width="1.8"/>
+    <polygon points="0,44 38,-22 -38,-22" fill="none" stroke="#78716c" stroke-width="1.5"/>
+    <circle r="7" fill="#ea580c"/>
+  </g>
+  <!-- Front Wheel (452, 302) -->
+  <g transform="translate(452,302)">
+    <circle r="52" fill="none" stroke="#1c1917" stroke-width="7.5"/>
+    <polygon points="0,-44 38,22 -38,22" fill="none" stroke="#d97706" stroke-width="1.8"/>
+    <polygon points="0,44 38,-22 -38,-22" fill="none" stroke="#78716c" stroke-width="1.5"/>
+    <circle r="7" fill="#ea580c"/>
+  </g>
+  <!-- Angular Polyline Road Frame -->
+  <polyline points="188,302 266,204 412,196 312,302 188,302" fill="none" stroke="#ea580c" stroke-width="7" stroke-linejoin="miter"/>
+  <line x1="266" y1="204" x2="312" y2="302" stroke="#ea580c" stroke-width="7"/>
+  <line x1="412" y1="196" x2="452" y2="302" stroke="#c2410c" stroke-width="6.5"/>
+  <!-- Sharp Aero Bars and Saddle -->
+  <polyline points="412,196 406,166 444,166 436,192" fill="none" stroke="#1c1917" stroke-width="5.5" stroke-linejoin="miter"/>
+  <line x1="266" y1="204" x2="258" y2="184" stroke="#1c1917" stroke-width="5"/>
+  <polygon points="234,182 284,180 272,188 238,188" fill="#1c1917"/>
+  <!-- Crankset -->
+  <circle cx="312" cy="302" r="16" fill="#fff7ed" stroke="#1c1917" stroke-width="3.5"/>
+  <!-- Polyline Legs Connected to Bottom Bracket -->
+  <polyline points="274,186 286,246 298,302" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="miter"/>
+  <polyline points="292,184 324,236 322,292" fill="none" stroke="#f97316" stroke-width="5.5" stroke-linejoin="miter"/>
+  <rect x="312" y="290" width="20" height="5" fill="#1c1917"/>
+  <!-- Faceted Geometric Pelican -->
+  <polygon points="204,166 244,126 332,124 358,158 318,188 242,186" fill="#ffffff" stroke="#1c1917" stroke-width="2.8" stroke-linejoin="miter"/>
+  <polygon points="204,166 176,148 198,176" fill="#fed7aa" stroke="#1c1917" stroke-width="2.2"/>
+  <polygon points="254,146 336,140 422,166 352,178 262,168" fill="#ffedd5" stroke="#1c1917" stroke-width="2.4"/>
+  <polygon points="332,126 364,74 396,74 402,94 358,156" fill="#ffffff" stroke="#1c1917" stroke-width="2.8" stroke-linejoin="miter"/>
+  <rect x="380" y="81" width="8" height="8" fill="#1c1917"/>
+  <!-- Geometric Orange Throat Pouch -->
+  <polygon points="400,82 504,94 400,98" fill="#f59e0b" stroke="#9a3412" stroke-width="2.2"/>
+  <polygon points="400,98 492,96 456,134 416,130" fill="#f97316" stroke="#9a3412" stroke-width="2.2"/>
+</svg>

@@ -49,6 +49,6 @@
   <text x="118" y="396" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">“Zero human-written reasoning demos—pure reinforcement learning taught it to pause, doubt itself, and</text>
   <text x="118" y="430" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">shout an open-source &#39;aha moment&#39;.”</text>
   <line x1="88" y1="522" x2="1112" y2="522" stroke="#1C2536" stroke-width="1.5"/>
-  <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">671B Total / 37B Active (Pure RL MoE) · 128K · 4 sealed specimens · Chapter III: Awakening of Slow Thinking</text>
+  <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">671B Total / 37B Active (Pure RL MoE) · 128K · 7 sealed specimens · Chapter III: Awakening of Slow Thinking</text>
   <text x="1112" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#E5A93C">modelapse.com/en/models/deepseek-r1-zero</text>
 </svg>

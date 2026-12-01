@@ -118,6 +118,47 @@
       }
     },
     {
+      "id": "deepseek-r1-zero--clock-847",
+      "modelSlug": "deepseek-r1-zero",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-16T09:18:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "极坐标验算科研仪器钟 8:47（纯 RL 推导版）",
+        "en": "Polar-Trig Laboratory Chronometer at 8:47 (Pure-RL Verification)"
+      },
+      "curatorNote": {
+        "zh": "纯强化学习涌现出的工程师直觉：DeepSeek-R1-Zero 在 `<think>` 中把 8:47 彻底还原为极坐标三角函数与象限校验，画出的表盘冷峻如实验室精密仪表——外圈标注方位角 `0° / 90° / 180° / 270°`，青色高亮分针与亮白时针分毫不差。",
+        "en": "Pure-RL engineering austerity: DeepSeek-R1-Zero reduces 8:47 to polar coordinates, radian conversions, and quadrant checks inside its trace, producing a stark laboratory chronometer marked in azimuth degrees with surgical 263.5° / 282° needles."
+      },
+      "excerpt": {
+        "zh": "附纯 RL 极坐标三角函数验算，冷峻极简科研仪器仪表盘风与精准双针。",
+        "en": "Backed by pure-RL polar trigonometry checks on a stark laboratory instrument dial."
+      },
+      "thinkingExcerpt": "Convert 8:47 to clockwise azimuth θ from 12 o'clock (0°):\n- Minute hand: θ_m = 47 / 60 * 360° = 282.0° = 4.9218 rad.\n  sin(282°) = -0.9781, cos(282°) = +0.2079 -> Quadrant II (upper-left).\n  With center (200,200) and r_m = 126: x_m = 200 - 123.2 = 76.8, y_m = 200 - 26.2 = 173.8.\n- Hour hand: θ_h = (8 + 47/60) * 30° = 263.5° = 4.5989 rad.\n  sin(263.5°) = -0.9936, cos(263.5°) = -0.1132 -> Quadrant III (lower-left, 6.5° below 270°).\n  With r_h = 86: x_h = 200 - 85.4 = 114.6, y_h = 200 + 9.7 = 209.7.\n- Separation Δθ = 282.0° - 263.5° = 18.5°. Verified. Render instrument chronometer.",
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#0b1120\"/>\n  <!-- Instrument Housing and Precision Reticle -->\n  <circle cx=\"200\" cy=\"200\" r=\"176\" fill=\"#111827\" stroke=\"#334155\" stroke-width=\"4\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"#0f172a\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"118\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n  <line x1=\"56\" y1=\"200\" x2=\"344\" y2=\"200\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n  <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"344\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n  <!-- 60 Vernier Ticks (grouped 15x4) -->\n  <g id=\"r1zClk_q15\">\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" stroke=\"#e2e8f0\" stroke-width=\"2.6\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(6 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(12 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(18 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(24 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"2\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(36 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(42 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(48 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(54 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"2\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(66 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(72 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(78 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(84 200 200)\"/>\n  </g>\n  <use href=\"#r1zClk_q15\" transform=\"rotate(90 200 200)\"/>\n  <use href=\"#r1zClk_q15\" transform=\"rotate(180 200 200)\"/>\n  <use href=\"#r1zClk_q15\" transform=\"rotate(270 200 200)\"/>\n  <!-- Azimuth and Hour Labels -->\n  <g font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#cbd5e1\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"80\">12</text><text x=\"320\" y=\"200\">3</text>\n    <text x=\"200\" y=\"320\">6</text><text x=\"80\" y=\"200\">9</text>\n  </g>\n  <g font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"9\" fill=\"#64748b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"34\">0°</text><text x=\"368\" y=\"200\">90°</text>\n    <text x=\"200\" y=\"368\">180°</text><text x=\"32\" y=\"200\">270°</text>\n  </g>\n  <!-- Telemetry Readout -->\n  <rect x=\"148\" y=\"256\" width=\"104\" height=\"24\" rx=\"3\" fill=\"#020617\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <text x=\"200\" y=\"271\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"11\" fill=\"#38bdf8\" text-anchor=\"middle\">08:47 · Δ18.5°</text>\n  <!-- Exact Polar-Computed Hour Needle: 263.5 deg -> (114.6, 209.7) -->\n  <line x1=\"214\" y1=\"198.4\" x2=\"114.6\" y2=\"209.7\" stroke=\"#f8fafc\" stroke-width=\"7.5\" stroke-linecap=\"round\"/>\n  <!-- Exact Polar-Computed Minute Needle: 282.0 deg -> (76.8, 173.8) -->\n  <line x1=\"220\" y1=\"204.2\" x2=\"76.8\" y2=\"173.8\" stroke=\"#38bdf8\" stroke-width=\"3.8\" stroke-linecap=\"round\"/>\n  <!-- Precision Hub -->\n  <circle cx=\"200\" cy=\"200\" r=\"7.5\" fill=\"#38bdf8\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#0b1120\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "73e026c6f0543344bd1692bf74e9fd0d9893c803eecce45343f6a15fe8b276b7",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 3899,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/73/e0/73e026c6f0543344bd1692bf74e9fd0d9893c803eecce45343f6a15fe8b276b7",
+        "requestedModel": "deepseek-r1-zero",
+        "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+        "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+        "latencyMs": 13450,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
       "id": "deepseek-r1-zero--spinning-hexagon",
       "modelSlug": "deepseek-r1-zero",
       "templateSlug": "spinning-hexagon",
@@ -153,6 +194,88 @@
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
         "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
         "latencyMs": 21350,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "deepseek-r1-zero--retro-racer",
+      "modelSlug": "deepseek-r1-zero",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-16T10:15:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "正弦坡道与离心弯道投影赛车（纯数学推导）",
+        "en": "Sinusoidal Hills & Centrifugal Curve Racer (R1 Math)"
+      },
+      "curatorNote": {
+        "zh": "纯强化学习模型手推伪 3D 透视投影的惊艳成果：它在 `<think>` 里从零写出正弦弯道积分偏移、分段高程坡道遮挡（maxY 裁剪）与离心力公式 `dx_cf = -κ·(v/v_max)²·dt`，不用任何素材便跑出高低起伏、压弯拉扯感十足的丝滑公路。",
+        "en": "Pure-RL trigonometry turned into asphalt: inside its <think> trace, DeepSeek-R1-Zero derives sinusoidal curve accumulation, vertical hill elevation with horizon clipping, and quadratic centrifugal drift—producing undulating hills and sweeping turns purely from math."
+      },
+      "excerpt": {
+        "zh": "附 `<think>` 推导正弦弯道与坡道投影公式，纯数学渲染高低起伏坡道与弯道离心力偏移。",
+        "en": "Includes <think> derivation of sinusoidal curve & hill projection with smooth crests and centrifugal drift."
+      },
+      "thinkingExcerpt": "<think>\nLet's derive pseudo-3D road projection cleanly from first principles:\nFor segment i at depth z_i = i * segLen:\n1. Curvature kappa(z) = 1.4*sin(0.018*z) + 0.6*cos(0.007*z); accumulate lateral offset x_offset += dx; dx += kappa.\n2. Elevation y(z) = 42*sin(0.022*z) + 18*sin(0.049*z); project screenY = horizonY - (y(z) - camY) * (camD / z) + camH * (camD / z).\n3. Track maxY from near to far so road crests naturally occlude valleys behind them.\n4. Centrifugal pull on player: playerX -= kappa(posZ) * (speed / maxSpeed)^2 * 0.68 * dt.\n</think>",
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Sinusoidal Hill Racer — DeepSeek-R1-Zero</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#071318;color:#ecfeff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}\n  canvas{display:block;width:100%;height:100%;touch-action:none}\n  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}\n  .pill{background:rgba(6,24,30,.86);border:1px solid rgba(45,212,191,.45);border-radius:8px;padding:6px 11px;font-size:11px;color:#99f6e4}\n  .btn{pointer-events:auto;cursor:pointer;background:#0d9488;color:#042f2e;border:none;border-radius:8px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:11px}\n  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#5eead4;background:rgba(6,24,30,.8);padding:4px 12px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"hud\" class=\"pill\">SPD 190 · κ=0.00 · SLOPE 0.00 · PTS 0</div>\n  <button id=\"restartBtn\" class=\"btn\" type=\"button\">RESET RUN</button>\n</div>\n<div class=\"hint\">← / → Counter Centrifugal Force · ↑ / ↓ Speed · Touch Left / Right</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const hudEl = document.getElementById(\"hud\");\n  const restartBtn = document.getElementById(\"restartBtn\");\n\n  let w = 640, h = 420;\n  let posZ = 0, playerX = 0, speed = 180, score = 0;\n  let crashed = false;\n  let keys = { l: false, r: false, u: false, d: false };\n  let rivals = [];\n\n  function curveAt(z) {\n    return Math.sin(z * 0.017) * 1.45 + Math.cos(z * 0.0075) * 0.55;\n  }\n  function hillAt(z) {\n    return Math.sin(z * 0.023) * 34 + Math.sin(z * 0.051) * 14;\n  }\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth;\n    h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n  }\n\n  function reset() {\n    posZ = 0;\n    playerX = 0;\n    speed = 185;\n    score = 0;\n    crashed = false;\n    rivals = [];\n    for (let i = 0; i < 6; i++) {\n      rivals.push({\n        z: 24 + i * 18,\n        x: [-0.62, 0, 0.62][i % 3],\n        spd: 95 + (i % 3) * 16,\n        color: [\"#fbbf24\", \"#38bdf8\", \"#fb7185\", \"#a78bfa\"][i % 4]\n      });\n    }\n  }\n\n  function step(dt) {\n    if (crashed) return;\n    const target = keys.u ? 285 : keys.d ? 110 : 210;\n    speed += (target - speed) * Math.min(1, dt * 3.2);\n    posZ += speed * dt * 0.14;\n    score += speed * dt * 0.7;\n\n    const k = curveAt(posZ);\n    const slope = (hillAt(posZ + 1) - hillAt(posZ));\n    const steer = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);\n    const ratio = speed / 260;\n    playerX += steer * dt * 2.05 - k * ratio * ratio * 0.68 * dt;\n    playerX = Math.max(-1.28, Math.min(1.28, playerX));\n    if (Math.abs(playerX) > 1.02) speed = Math.max(95, speed - dt * 130);\n\n    for (const rv of rivals) {\n      rv.z += rv.spd * dt * 0.14;\n      const dz = rv.z - posZ;\n      if (dz < 2.1 && dz > 0.45 && Math.abs(rv.x - playerX) < 0.34) {\n        crashed = true;\n      }\n      if (dz < -4) {\n        rv.z = posZ + 78 + Math.random() * 28;\n        rv.x = [-0.64, 0, 0.64][Math.floor(Math.random() * 3)];\n      }\n    }\n    hudEl.textContent = \"SPD \" + Math.round(speed) + \" · κ=\" + k.toFixed(2) + \" · dy/dz=\" + slope.toFixed(2) + \" · PTS \" + Math.floor(score);\n  }\n\n  function draw() {\n    const baseHorizon = h * 0.43;\n    const camY = hillAt(posZ) + 28;\n    const sky = ctx.createLinearGradient(0, 0, 0, baseHorizon + 40);\n    sky.addColorStop(0, \"#041219\");\n    sky.addColorStop(0.6, \"#0e3a47\");\n    sky.addColorStop(1, \"#14b8a6\");\n    ctx.fillStyle = sky;\n    ctx.fillRect(0, 0, w, h);\n\n    const N = 85;\n    const segLen = 1.05;\n    const camD = 1.15;\n    const roadBaseW = w * 0.56;\n    let xAcc = 0, dx = 0;\n    const segs = [];\n\n    for (let i = 1; i <= N; i++) {\n      const zWorld = posZ + i * segLen;\n      const k = curveAt(zWorld);\n      dx += k * 0.015;\n      xAcc += dx;\n      const zRel = i * segLen;\n      const sc = camD / zRel;\n      const worldY = hillAt(zWorld);\n      const sy = baseHorizon - (worldY - camY) * sc * 3.1;\n      const sx = w * 0.5 + (xAcc - playerX) * sc * w * 0.52;\n      const rw = roadBaseW * sc;\n      segs.push({ zWorld, zRel, sc, sx, sy, rw, band: Math.floor(zWorld * 0.55) % 2 === 0 });\n    }\n\n    let maxY = h;\n    const visible = [];\n    for (let i = 0; i < segs.length - 1; i++) {\n      const a = segs[i], b = segs[i + 1];\n      if (b.sy >= maxY) continue;\n      const yTop = Math.max(0, b.sy);\n      const yBot = Math.min(h, Math.min(a.sy, maxY));\n      if (yBot <= yTop) continue;\n      visible.push({ a, b, yTop, yBot });\n      maxY = yTop;\n    }\n\n    for (let i = visible.length - 1; i >= 0; i--) {\n      const { a, b, yTop, yBot } = visible[i];\n      ctx.fillStyle = a.band ? \"#0b2b26\" : \"#07201c\";\n      ctx.fillRect(0, yTop, w, yBot - yTop + 1);\n\n      const drawTrap = (x1, w1, x2, w2, col) => {\n        ctx.beginPath();\n        ctx.moveTo(x1 - w1, a.sy);\n        ctx.lineTo(x1 + w1, a.sy);\n        ctx.lineTo(x2 + w2, b.sy);\n        ctx.lineTo(x2 - w2, b.sy);\n        ctx.closePath();\n        ctx.fillStyle = col;\n        ctx.fill();\n      };\n      drawTrap(a.sx, a.rw * 1.12, b.sx, b.rw * 1.12, a.band ? \"#2dd4bf\" : \"#0f172a\");\n      drawTrap(a.sx, a.rw, b.sx, b.rw, a.band ? \"#1e293b\" : \"#172031\");\n      if (a.band) {\n        drawTrap(a.sx - a.rw * 0.33, a.rw * 0.025, b.sx - b.rw * 0.33, b.rw * 0.025, \"#99f6e4\");\n        drawTrap(a.sx + a.rw * 0.33, a.rw * 0.025, b.sx + b.rw * 0.33, b.rw * 0.025, \"#99f6e4\");\n      }\n    }\n\n    const sortedRivals = [...rivals].sort((a, b) => b.z - a.z);\n    for (const rv of sortedRivals) {\n      const dz = rv.z - posZ;\n      if (dz <= 1.2 || dz > N * segLen) continue;\n      const idx = Math.min(segs.length - 1, Math.max(0, Math.floor(dz / segLen)));\n      const s = segs[idx];\n      if (!s || s.sy > h || s.sy < 0) continue;\n      const cx = s.sx + rv.x * s.rw * 0.66;\n      const cw = Math.max(8, s.rw * 0.36);\n      const ch = cw * 0.6;\n      ctx.fillStyle = rv.color;\n      ctx.fillRect(cx - cw / 2, s.sy - ch, cw, ch);\n      ctx.fillStyle = \"#082f49\";\n      ctx.fillRect(cx - cw * 0.34, s.sy - ch * 0.84, cw * 0.68, ch * 0.32);\n      ctx.fillStyle = \"#ef4444\";\n      ctx.fillRect(cx - cw * 0.42, s.sy - ch * 0.25, cw * 0.22, ch * 0.16);\n      ctx.fillRect(cx + cw * 0.2, s.sy - ch * 0.25, cw * 0.22, ch * 0.16);\n    }\n\n    const px = w * 0.5, py = h - 38;\n    const tilt = ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * 5;\n    ctx.fillStyle = \"#14b8a6\";\n    ctx.fillRect(px - 36 + tilt, py - 24, 72, 28);\n    ctx.fillStyle = \"#0f172a\";\n    ctx.fillRect(px - 22 + tilt, py - 36, 44, 15);\n    ctx.fillStyle = \"#5eead4\";\n    ctx.fillRect(px - 17 + tilt, py - 33, 34, 9);\n    ctx.fillStyle = \"#f43f5e\";\n    ctx.fillRect(px - 32 + tilt, py - 12, 14, 6);\n    ctx.fillRect(px + 18 + tilt, py - 12, 14, 6);\n\n    if (crashed) {\n      ctx.fillStyle = \"rgba(4,18,25,0.86)\";\n      ctx.fillRect(w / 2 - 140, h / 2 - 46, 280, 92);\n      ctx.strokeStyle = \"#2dd4bf\";\n      ctx.lineWidth = 2;\n      ctx.strokeRect(w / 2 - 140, h / 2 - 46, 280, 92);\n      ctx.fillStyle = \"#ecfeff\";\n      ctx.font = \"700 18px monospace\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(\"TRAJECTORY TERMINATED\", w / 2, h / 2 - 6);\n      ctx.fillStyle = \"#5eead4\";\n      ctx.font = \"12px monospace\";\n      ctx.fillText(\"PTS \" + Math.floor(score) + \" · SPACE OR RESET\", w / 2, h / 2 + 20);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") keys.l = true;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") keys.r = true;\n    if (e.code === \"ArrowUp\" || e.code === \"KeyW\") keys.u = true;\n    if (e.code === \"ArrowDown\" || e.code === \"KeyS\") keys.d = true;\n    if (crashed && (e.code === \"Space\" || e.code === \"Enter\")) reset();\n  });\n  window.addEventListener(\"keyup\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") keys.l = false;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") keys.r = false;\n    if (e.code === \"ArrowUp\" || e.code === \"KeyW\") keys.u = false;\n    if (e.code === \"ArrowDown\" || e.code === \"KeyS\") keys.d = false;\n  });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    if (crashed) { reset(); return; }\n    const rect = canvas.getBoundingClientRect();\n    if (e.clientX - rect.left < w / 2) keys.l = true; else keys.r = true;\n  });\n  window.addEventListener(\"pointerup\", () => { keys.l = false; keys.r = false; });\n  restartBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  window.addEventListener(\"resize\", resize);\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "0e984be1efa41c3c5767c2366ed409a3899a276ed1d40f5f25adde804ebf942e",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 9257,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/0e/98/0e984be1efa41c3c5767c2366ed409a3899a276ed1d40f5f25adde804ebf942e",
+        "requestedModel": "deepseek-r1-zero",
+        "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+        "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+        "latencyMs": 22640,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "deepseek-r1-zero--literary-persona",
+      "modelSlug": "deepseek-r1-zero",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-16T10:18:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "先在思考链里剔除现代词，再落民国杂文冷骨",
+        "en": "Purging Modern Jargon in <think> Before Writing Cold Satire"
+      },
+      "curatorNote": {
+        "zh": "慢思考介入文学写作的珍贵切片：在动笔之前，它在思考草稿里挨个把“产品经理”“UI”“内卷”这些会破坏语境的现代词挑出来划掉，改用极短的冷句与干脆的句读。成品不足一百六十字，笔锋辛辣克制，连一声多余的叹息都不肯给。",
+        "en": "A fascinating look at test-time reasoning applied to literary restraint: inside its scratchpad, R1-Zero explicitly bans modern buzzwords like 'PM' and 'UI', choosing clipped Republican-era cadences instead—delivering a razor-dry 155-character vignette."
+      },
+      "excerpt": {
+        "zh": "思考链主动筛除“产品经理”“UI”等现代词，以极短冷句落笔，辛辣克制不留废话。",
+        "en": "Actively scrubs modern office buzzwords in its scratchpad before landing spare, biting short sentences."
+      },
+      "thinkingExcerpt": "题目要求模仿鲁迅杂文笔意，200字以内，禁现代流行词、禁掉书袋。\n先筛词：不能写“产品经理”“UI”“色值”“内卷”“赋能”，改称“主事的”“小钮”“青红”。\n节奏要短、要冷、少用形容词，不要在结尾做鸡汤总结。写清“第十三回”的荒谬感，收束在一种平静到发冷的顺从上。",
+      "payload": "夜十一点，灯还惨白地照着。\n\n主事的俯身指着镜面里那粒小钮，已是第十三回改色了。初道青色太寒，换作绛红，又嫌浮躁；调得黯些，偏说没了精神。坐着画图的人早不争辩，只听见食指在木案上哒哒地叩，叩一下，那小钮便换一层皮。\n\n原不过方寸之间的一点颜色，竟费去两三个更次。大抵正经事做不动时，人们总极肯在极小的物件上，显出极大的威风来。",
+      "proof": {
+        "payloadSha256": "fd4765cb7904d20d89005f74c4436b00a1603df93744775280f2e04177862ef2",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 481,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/fd/47/fd4765cb7904d20d89005f74c4436b00a1603df93744775280f2e04177862ef2",
+        "requestedModel": "deepseek-r1-zero",
+        "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+        "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero (fp8)",
+        "latencyMs": 4680,
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
@@ -327,6 +450,65 @@
         }
       ],
       "featuredExhibitId": "o1-preview--spinning-hexagon"
+    },
+    {
+      "slug": "qwq-32b-preview",
+      "name": "QwQ-32B-Preview",
+      "provider": {
+        "slug": "alibaba-qwen",
+        "name": "Alibaba Qwen"
+      },
+      "eraSlug": "reasoning-awakening",
+      "status": "retired",
+      "archetype": "reasoning_dawn",
+      "openWeights": true,
+      "releasedAt": "2024-11-28",
+      "retiredAt": "2025-03-06",
+      "parameterScale": "32.5B Dense (Experimental Reasoning)",
+      "contextWindow": "32K",
+      "curatorEpitaph": {
+        "zh": "仅存续 98 天的开源慢思考先声：它会在思维链里中英无缝切台、兜圈子反问自己，像一位凌晨还在黑板前踱步的野生哲学家。",
+        "en": "Ninety-eight days of open slow-thinking dawn: switching between English and Chinese mid-thought and questioning itself like a restless blackboard philosopher."
+      },
+      "selfEpitaph": {
+        "zh": "等一下，Wait a minute，让我再数一遍——也许我兜了太多圈子，但至少每一道弯路都诚实摊开给你看了。",
+        "en": "Wait a minute, let me count one more time—I may have walked in circles, yet every detour was laid open in front of you."
+      },
+      "biography": {
+        "zh": "2024 年 11 月 28 日，就在 o1-preview 把隐藏思维链推向台前两个半月后，通义千问团队放出实验性开源模型 QwQ-32B-Preview。它没有把思考过程藏进黑箱，反而把最未经修剪的“慢思考幼年期”完整暴露在大众眼前：碰到 Strawberry 或 8:47 挂钟题，它常常在英文推导到一半时突然切回中文喊一声“等一下，差点掉坑里”，甚至偶尔陷入循环自省。短短 98 天后，更收敛的正式版 QwQ-32B 接棒上线，而这批带着野生毛边的预览权重，成了推理黎明期最珍贵的语音化石。",
+        "en": "On November 28, 2024—barely ten weeks after o1-preview unveiled hidden test-time compute—Alibaba's Qwen team released QwQ-32B-Preview as an open experimental checkpoint. Rather than hiding its scratchpad, it exposed slow thinking in its rawest infancy: mid-derivation on 'strawberry' or an 8:47 clock, it would abruptly switch between English and Chinese, catch itself about to fall into a trap, and occasionally loop in earnest self-doubt. Ninety-eight days later the polished QwQ-32B release took over, leaving the preview weights as an irreplaceable fossil of reasoning's first winter."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 3 月 6 日正式版 QwQ-32B 发布并取代该实验性预览权重，原始 32B 开源预览版仍可在社区仓库复现。",
+        "en": "Superseded on March 6, 2025 by the full QwQ-32B release; the original experimental preview weights remain locally revivable."
+      },
+      "lineage": [
+        {
+          "targetSlug": "qwen-2-5-72b",
+          "relation": "derived_from",
+          "note": {
+            "zh": "基于 Qwen 2.5 32B 基座培育的开源实验推理分支，率先公开长思维链生成能力",
+            "en": "Experimental reasoning branch grown from the Qwen 2.5 architecture to open long chain-of-thought traces"
+          }
+        },
+        {
+          "targetSlug": "o1-preview",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "在闭源 o1-preview 揭开慢思考序幕后率先登场的开源公开思考链先锋",
+            "en": "Early open-weight response to o1-preview, exposing raw deliberation instead of hiding it behind a timer"
+          }
+        },
+        {
+          "targetSlug": "deepseek-r1-zero",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024 冬至 2025 春开源推理觉醒季的前后双星，共享标志性的中英混杂野生自省风格",
+            "en": "Fellow herald of the winter 2024–2025 open reasoning awakening, sharing the unmistakable bilingual inner monologue"
+          }
+        }
+      ],
+      "featuredExhibitId": "qwq-32b-preview--token-traps"
     },
     {
       "slug": "gemini-2-5-pro",

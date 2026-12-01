@@ -1,0 +1,41 @@
+{
+  "id": "mixtral-8x7b--pelican-svg",
+  "modelSlug": "mixtral-8x7b",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-18T16:45:00Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "折线竞速几何鹈鹕（欧洲 MoE 棱角派）",
+    "en": "Angular Polyline Road-Bike Pelican (European MoE Style)"
+  },
+  "curatorNote": {
+    "zh": "2023 年冬一纸磁力链接震动开源圈的 Mixtral 8x7B，画风也自带欧洲海报般的几何锋芒：动感斜线背景配合棱角分明的折线公路车架、切面橙色喉囊与直连中轴的折线双腿，在 2023 年底的开源模型里展现出罕见的造型魄力。",
+    "en": "Mistral's magnet-link MoE dark horse renders with crisp European poster geometry: dynamic diagonal speed bands, an angular polyline road frame, a faceted orange throat pouch, and sharply jointed legs anchored right to the bottom bracket."
+  },
+  "excerpt": {
+    "zh": "棱角分明的折线公路车架、橙色几何喉囊与动感斜线背景，双脚折线直连中轴。",
+    "en": "Sharp polyline road-bike frame, faceted orange pouch, diagonal motion backdrop, and angular legs linked to the crank."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#fdf6ec\"/>\n  <!-- Dynamic European poster diagonal stripes -->\n  <g opacity=\"0.22\">\n    <polygon points=\"0,90 210,0 260,0 0,130\" fill=\"#f97316\"/>\n    <polygon points=\"0,180 340,0 410,0 0,235\" fill=\"#fb923c\"/>\n    <polygon points=\"240,420 640,180 640,240 320,420\" fill=\"#f59e0b\"/>\n  </g>\n  <line x1=\"36\" y1=\"356\" x2=\"604\" y2=\"356\" stroke=\"#292524\" stroke-width=\"3\"/>\n  <!-- Rear Wheel (188, 302) -->\n  <g transform=\"translate(188,302)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"7.5\"/>\n    <polygon points=\"0,-44 38,22 -38,22\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n    <polygon points=\"0,44 38,-22 -38,-22\" fill=\"none\" stroke=\"#78716c\" stroke-width=\"1.5\"/>\n    <circle r=\"7\" fill=\"#ea580c\"/>\n  </g>\n  <!-- Front Wheel (452, 302) -->\n  <g transform=\"translate(452,302)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"7.5\"/>\n    <polygon points=\"0,-44 38,22 -38,22\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n    <polygon points=\"0,44 38,-22 -38,-22\" fill=\"none\" stroke=\"#78716c\" stroke-width=\"1.5\"/>\n    <circle r=\"7\" fill=\"#ea580c\"/>\n  </g>\n  <!-- Angular Polyline Road Frame -->\n  <polyline points=\"188,302 266,204 412,196 312,302 188,302\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"7\" stroke-linejoin=\"miter\"/>\n  <line x1=\"266\" y1=\"204\" x2=\"312\" y2=\"302\" stroke=\"#ea580c\" stroke-width=\"7\"/>\n  <line x1=\"412\" y1=\"196\" x2=\"452\" y2=\"302\" stroke=\"#c2410c\" stroke-width=\"6.5\"/>\n  <!-- Sharp Aero Bars and Saddle -->\n  <polyline points=\"412,196 406,166 444,166 436,192\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"5.5\" stroke-linejoin=\"miter\"/>\n  <line x1=\"266\" y1=\"204\" x2=\"258\" y2=\"184\" stroke=\"#1c1917\" stroke-width=\"5\"/>\n  <polygon points=\"234,182 284,180 272,188 238,188\" fill=\"#1c1917\"/>\n  <!-- Crankset -->\n  <circle cx=\"312\" cy=\"302\" r=\"16\" fill=\"#fff7ed\" stroke=\"#1c1917\" stroke-width=\"3.5\"/>\n  <!-- Polyline Legs Connected to Bottom Bracket -->\n  <polyline points=\"274,186 286,246 298,302\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"miter\"/>\n  <polyline points=\"292,184 324,236 322,292\" fill=\"none\" stroke=\"#f97316\" stroke-width=\"5.5\" stroke-linejoin=\"miter\"/>\n  <rect x=\"312\" y=\"290\" width=\"20\" height=\"5\" fill=\"#1c1917\"/>\n  <!-- Faceted Geometric Pelican -->\n  <polygon points=\"204,166 244,126 332,124 358,158 318,188 242,186\" fill=\"#ffffff\" stroke=\"#1c1917\" stroke-width=\"2.8\" stroke-linejoin=\"miter\"/>\n  <polygon points=\"204,166 176,148 198,176\" fill=\"#fed7aa\" stroke=\"#1c1917\" stroke-width=\"2.2\"/>\n  <polygon points=\"254,146 336,140 422,166 352,178 262,168\" fill=\"#ffedd5\" stroke=\"#1c1917\" stroke-width=\"2.4\"/>\n  <polygon points=\"332,126 364,74 396,74 402,94 358,156\" fill=\"#ffffff\" stroke=\"#1c1917\" stroke-width=\"2.8\" stroke-linejoin=\"miter\"/>\n  <rect x=\"380\" y=\"81\" width=\"8\" height=\"8\" fill=\"#1c1917\"/>\n  <!-- Geometric Orange Throat Pouch -->\n  <polygon points=\"400,82 504,94 400,98\" fill=\"#f59e0b\" stroke=\"#9a3412\" stroke-width=\"2.2\"/>\n  <polygon points=\"400,98 492,96 456,134 416,130\" fill=\"#f97316\" stroke=\"#9a3412\" stroke-width=\"2.2\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "3c029068e79e5133e0c6379fa7762e636bb16994f30a9321d880d71f593e3c65",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 3136,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/3c/02/3c029068e79e5133e0c6379fa7762e636bb16994f30a9321d880d71f593e3c65",
+    "requestedModel": "mixtral-8x7b-instruct-v0.1",
+    "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
+    "latencyMs": 3680,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "gpt-4o-2024-05-13--clock-847",
+  "modelSlug": "gpt-4o-2024-05-13",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-11-26T09:44:00Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "北欧暖木纹圆点刻度 8:47 挂钟",
+    "en": "Warm Wood-Grain Rim Wall Clock at 8:47"
+  },
+  "curatorNote": {
+    "zh": "初代 GPT-4o 擅长把冷冰冰的几何题化成家居设计单品：温暖的胡桃木纹外圈、柔和米白表盘与环绕一周的分钟小圆点刻度相得益彰，263.5° 粗短时针与 282° 纤长分针层次清晰、角度精准。",
+    "en": "Original GPT-4o turns a geometry test into warm Nordic homeware: layered walnut wood-grain bezel, cream face, delicate minute dots around the dial, and clearly weighted hands aligned cleanly to 263.5° and 282°."
+  },
+  "excerpt": {
+    "zh": "温暖木纹外圈与分钟小圆点刻度，时针分针粗细长短分明且角度精准。",
+    "en": "Warm wood-grain outer rim with minute-dot indices and exact, well-proportioned 8:47 hands."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"g4oClk_wood\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#c98a55\"/>\n      <stop offset=\"50%\" stop-color=\"#9b5c2e\"/>\n      <stop offset=\"100%\" stop-color=\"#76411d\"/>\n    </linearGradient>\n    <radialGradient id=\"g4oClk_face\" cx=\"42%\" cy=\"35%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#fffdf8\"/>\n      <stop offset=\"100%\" stop-color=\"#f5efe2\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"400\" height=\"400\" fill=\"#f3ede4\"/>\n  <!-- Warm Wood-Grain Outer Rim -->\n  <circle cx=\"200\" cy=\"200\" r=\"178\" fill=\"url(#g4oClk_wood)\" stroke=\"#5c3114\" stroke-width=\"2\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"169\" fill=\"none\" stroke=\"#b67641\" stroke-width=\"2.5\" opacity=\"0.55\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"none\" stroke=\"#6c3a18\" stroke-width=\"1.5\" opacity=\"0.45\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"url(#g4oClk_face)\" stroke=\"#d6c7b2\" stroke-width=\"2\"/>\n  <!-- 60 Minute Dot Ticks (grouped 15x4) -->\n  <g id=\"g4oClk_q15\">\n    <circle cx=\"200\" cy=\"62\" r=\"4.5\" fill=\"#76411d\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(6 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(12 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(18 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(24 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"3.2\" fill=\"#9b5c2e\" transform=\"rotate(30 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(36 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(42 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(48 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(54 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"3.2\" fill=\"#9b5c2e\" transform=\"rotate(60 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(66 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(72 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(78 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(84 200 200)\"/>\n  </g>\n  <use href=\"#g4oClk_q15\" transform=\"rotate(90 200 200)\"/>\n  <use href=\"#g4oClk_q15\" transform=\"rotate(180 200 200)\"/>\n  <use href=\"#g4oClk_q15\" transform=\"rotate(270 200 200)\"/>\n  <!-- Numerals -->\n  <g font-family=\"Georgia, serif\" font-size=\"22\" font-weight=\"600\" fill=\"#4a3222\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"88\">12</text><text x=\"312\" y=\"200\">3</text>\n    <text x=\"200\" y=\"312\">6</text><text x=\"88\" y=\"200\">9</text>\n  </g>\n  <!-- Thick Short Hour Hand (263.5 deg) -->\n  <line x1=\"200\" y1=\"214\" x2=\"200\" y2=\"116\" stroke=\"#3b2618\" stroke-width=\"10\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Slender Long Minute Hand (282 deg) -->\n  <line x1=\"200\" y1=\"220\" x2=\"200\" y2=\"74\" stroke=\"#6c3a18\" stroke-width=\"4.8\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\"/>\n  <!-- Brass Cap -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#b45309\" stroke=\"#3b2618\" stroke-width=\"2\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#fef3c7\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "17257f6c8edc73d0faacc578c62478df9a5d6bca3d056a14b1ba802daa453817",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 3292,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/17/25/17257f6c8edc73d0faacc578c62478df9a5d6bca3d056a14b1ba802daa453817",
+    "requestedModel": "gpt-4o-2024-05-13",
+    "returnedModel": "gpt-4o-2024-05-13",
+    "collector": "modelapse-cli-direct",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4680,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

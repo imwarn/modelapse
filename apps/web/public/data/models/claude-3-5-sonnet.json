@@ -196,6 +196,54 @@
       "featuredExhibitId": "claude-3-opus--literary-persona"
     },
     {
+      "slug": "claude-3-7-sonnet",
+      "name": "Claude 3.7 Sonnet",
+      "provider": {
+        "slug": "anthropic",
+        "name": "Anthropic"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "sunset_announced",
+      "archetype": "cult_classic",
+      "openWeights": false,
+      "releasedAt": "2025-02-24",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Hybrid Extended Thinking)",
+      "contextWindow": "200K",
+      "curatorEpitaph": {
+        "zh": "首次将直觉快答与扩展慢思考收进同一颗权重开关：它陪着初代终端编码代理走过无数个深夜，连海岸落日街机与一字节色值锁都拿捏得恰到好处。",
+        "en": "The first hybrid model to house instant intuition and extended thinking behind one switch—powering early coding agents from sunset arcade games down to one-line diffs."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2025 年 2 月 24 日，Anthropic 推出业内首款混合推理模型 Claude 3.7 Sonnet，并同步发布 Claude Code 研究预览。开发者不再需要在“快模型”和“慢思考模型”之间来回切换，而是可以按任务复杂度直接调节思考预算。它把 3.5 Sonnet 的单文件前端美学与工程克制又往前推了一大步：既能一气呵成写出致敬 1986 OutRun 海岸落日与高低档切换的街机赛车，也能在甲方像素锁里一字不差守住缩进与上下文。如今它已被列入 2027 年初退役观察名单，成为 2025 年 Agent 编码浪潮里最难忘的白月光坐标。",
+        "en": "Arriving on February 24, 2025 alongside the initial preview of Claude Code, Claude 3.7 Sonnet became the first hybrid reasoning model—letting builders dial extended thinking up or down inside a single checkpoint instead of juggling separate models. It pushed 3.5 Sonnet's craft even further, building OutRun-inspired sunset highway racers with gear shifts in one file while obeying a single-hex diff without disturbing a single space of indentation. Now logged on the 2027 deprecation radar, it stands as the cult classic of the first coding-agent wave."
+      },
+      "sunsetCause": {
+        "zh": "已进入 Anthropic 2027 年初退役倒计时观察窗口，主力开发流量正逐步向 Claude 4 家族迁移，本馆正持续补齐其全套母版封存。",
+        "en": "Tracked on Anthropic's early-2027 deprecation horizon as coding traffic shifts to the Claude 4 family; remaining template captures are queued for sealing."
+      },
+      "lineage": [
+        {
+          "targetSlug": "claude-3-5-sonnet",
+          "relation": "successor_of",
+          "note": {
+            "zh": "在 3.5 Sonnet 工程与前端口碑之上融入可调扩展思考，开启混合推理编码代理时代",
+            "en": "Built directly on 3.5 Sonnet's engineering craft by uniting instant generation with controllable extended thinking"
+          }
+        },
+        {
+          "targetSlug": "gemini-2-5-pro",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2025 年春在深度思考、视觉 SVG 工艺与单文件交互构建上隔空竞逐的时代双旗舰",
+            "en": "Spring 2025 flagship peer rivaling Gemini 2.5 Pro across deep reasoning, blind SVG geometry, and single-file apps"
+          }
+        }
+      ],
+      "featuredExhibitId": "claude-3-7-sonnet--retro-racer"
+    },
+    {
       "slug": "gemini-2-5-pro",
       "name": "Gemini 2.5 Pro",
       "provider": {

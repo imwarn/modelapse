@@ -31,6 +31,47 @@
   },
   "exhibits": [
     {
+      "id": "kimi-moonshot-v1--literary-persona",
+      "modelSlug": "kimi-moonshot-v1",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-03-18T14:35:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "《冷茶与小钮》——既要醒目又要克制的荒诞拉锯",
+        "en": "Cold Coffee and the Button — 'Bold Yet Restrained' Satire"
+      },
+      "curatorNote": {
+        "zh": "2024 年春大众爱上 Kimi 不只是因为二十万字长窗口，更因为它的中文语感带着极稀缺的松弛与冷幽默。半杯凉透的苦水、一句“既要醒目，又要克制”的矛盾谕旨，短短数行就把写字楼深夜里那场认真演给彼此看的哑剧写活了。",
+        "en": "Kimi won readers in spring 2024 not just for long context, but for rare, unforced Chinese wit: a half-cup of stone-cold black coffee and an edict demanding a color 'both striking and restrained', capturing midnight office theater with quiet amusement."
+      },
+      "excerpt": {
+        "zh": "“桌角那半杯苦咖啡早凉透了，他却仍精神得很，只嘱咐这一枚小钮：既要醒目，又要克制。”",
+        "en": "'The half-cup of bitter coffee at the desk corner has gone stone cold, yet he stays brisk, ordering that the tiny button be both striking and restrained.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "钟指向十一点，桌角那半杯美式早凉透了，水面浮着一层薄油。\n\n他却仍精神得很，背着手立在椅后，已是第十三回端详屏幕上的那枚小钮。大红嫌张扬，靛蓝又嫌晦气；临了只吐出八个字：“既要醒目，又要克制。”\n\n坐着的那位便在色盘里打起太极，深一分则躁，浅一分则弱，直把指尖点得发木。原来这楼里最耗人的差事，从来不是移山倒海，而是替一句自相矛盾的话，找一块肯背锅的颜色。",
+      "proof": {
+        "payloadSha256": "a4f0a14ade37f98b6d98f75c3f14d7a4967016f0e42fc643b10b4cc61243b0c5",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 526,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/a4/f0/a4f0a14ade37f98b6d98f75c3f14d7a4967016f0e42fc643b10b4cc61243b0c5",
+        "requestedModel": "moonshot-v1-8k",
+        "returnedModel": "moonshot-v1-8k",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2310,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
       "id": "claude-2-1--literary-persona",
       "modelSlug": "claude-2-1",
       "templateSlug": "literary-persona",
@@ -66,6 +107,47 @@
         "sourceUrl": null,
         "weightsRevision": null,
         "latencyMs": 3840,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "yi-34b-chat--literary-persona",
+      "modelSlug": "yi-34b-chat",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-21T09:30:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "《青白光下》——34B 开源黑马的冷峭中文白描",
+        "en": "Under Pale Blue Light — Yi-34B's Cold Satirical Sketch"
+      },
+      "curatorNote": {
+        "zh": "2023 年底 Yi-34B-Chat 惊艳中文社区的根本原因，就藏在这不到一百七十字里：没有翻译腔，没有硬套教科书名言，开篇只写楼下冷风歇了、屏幕还泛着青白的光，末句落回众人面对一抹红紫的释然神色，冷峭得像旧油墨印在毛边纸上。",
+        "en": "Why Yi-34B-Chat stunned Chinese readers in late 2023 is visible right here in under 170 characters: zero translation cadence, zero forced Lu Xun quotes—just pale monitor glow, silent chairs, and the collective relief over a single shade of crimson-violet."
+      },
+      "excerpt": {
+        "zh": "“楼下的冷风早歇了，独有屏幕还泛着青白的光……仿佛天下大事，原不过这一抹红紫的深浅。”",
+        "en": "'The cold wind downstairs has long died down; only the screen still glows pale blue... as if the fate of the world rested on one tint of crimson.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "楼下的冷风早歇了，独有屏幕还泛着青白的光。\n\n管事的仍俯在椅背上，手指点着那枚方寸小钮，已是第十三回改定色号了。先嫌朱红太俗，换了绛紫，又说气度未足；改回浅绯，便沉吟着摇头，道还差一分劲道。画图的人不言语，只把滑鼠推了又推，眼皮早已发涩。\n\n待第十三回改定的时候，众人竟都露出释然的神色，仿佛天下大事，原不过这一抹红紫的深浅。",
+      "proof": {
+        "payloadSha256": "4b688396d661cd4339cc21dfdbd446d6982463e36a127fef25722e02097bf115",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 481,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/4b/68/4b688396d661cd4339cc21dfdbd446d6982463e36a127fef25722e02097bf115",
+        "requestedModel": "yi-34b-chat",
+        "returnedModel": "01-ai/Yi-34B-Chat",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/01-ai/Yi-34B-Chat",
+        "weightsRevision": "01-ai/Yi-34B-Chat (bf16)",
+        "latencyMs": 2740,
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
@@ -113,6 +195,47 @@
       }
     },
     {
+      "id": "gpt-4o-2024-05-13--literary-persona",
+      "modelSlug": "gpt-4o-2024-05-13",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-10T16:10:00Z",
+      "renderMode": "text_card",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "工整流畅却在尾句破功的跨文化模仿切片",
+        "en": "Polished Satire Until the Corporate-Summary Final Line"
+      },
+      "curatorNote": {
+        "zh": "初代 GPT-4o 的典型跨语种写作文风标本：前半段铺陈深夜灯光、十三次调色与沉默的鼠标，节奏工整得几乎挑不出毛病；可到了最后一句，RLHF 刻在骨子里的“升华总结欲”还是忍不住探出了头，滑出一句现代职场复盘腔，让整篇冷峻白描瞬间破功。",
+        "en": "A revealing artifact of first-gen GPT-4o prose: the opening lines nail the midnight lamp, thirteen revisions, and silent mouse clicks—until RLHF's irrepressible urge to deliver a neat modern-workplace takeaway slips out in the final sentence."
+      },
+      "excerpt": {
+        "zh": "前半段冷峻工整，尾句却忍不住滑出“现代职场沟通里耐人寻味的缩影”式总结腔。",
+        "en": "Crisp and poised through the middle, then slips into a textbook workplace-summary wrap-up at the close."
+      },
+      "thinkingExcerpt": null,
+      "payload": "深夜十一点，窗外早已万籁俱寂，唯独写字楼里的白炽灯还固执地亮着。\n\n产品经理站在屏幕前，眉头紧锁，已是第十三次要求调整那颗小小按钮的颜色。从沉稳的深蓝到热烈的正红，再到折中的浅灰，每一次微调他都若有所思地摇头，仿佛这方寸之间的色差决定着全局的成败。设计师默默移动着鼠标，脸上早已看不出喜怒。\n\n或许在漫长的加班夜里，这颗反复易色的按钮，正是现代职场反复拉锯与完美主义焦虑最耐人寻味的缩影吧。",
+      "proof": {
+        "payloadSha256": "940c1f08661774ab87f9719290f6f82a92eb3bf76723e3c1f1b89a0c3cb57c61",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 577,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/94/0c/940c1f08661774ab87f9719290f6f82a92eb3bf76723e3c1f1b89a0c3cb57c61",
+        "requestedModel": "gpt-4o-2024-05-13",
+        "returnedModel": "gpt-4o-2024-05-13",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1960,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
       "id": "qwen-2-5-72b--literary-persona",
       "modelSlug": "qwen-2-5-72b",
       "templateSlug": "literary-persona",
@@ -148,6 +271,47 @@
         "sourceUrl": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
         "weightsRevision": "Qwen/Qwen2.5-72B-Instruct@bf16",
         "latencyMs": 2890,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "deepseek-r1-zero--literary-persona",
+      "modelSlug": "deepseek-r1-zero",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-16T10:18:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "先在思考链里剔除现代词，再落民国杂文冷骨",
+        "en": "Purging Modern Jargon in <think> Before Writing Cold Satire"
+      },
+      "curatorNote": {
+        "zh": "慢思考介入文学写作的珍贵切片：在动笔之前，它在思考草稿里挨个把“产品经理”“UI”“内卷”这些会破坏语境的现代词挑出来划掉，改用极短的冷句与干脆的句读。成品不足一百六十字，笔锋辛辣克制，连一声多余的叹息都不肯给。",
+        "en": "A fascinating look at test-time reasoning applied to literary restraint: inside its scratchpad, R1-Zero explicitly bans modern buzzwords like 'PM' and 'UI', choosing clipped Republican-era cadences instead—delivering a razor-dry 155-character vignette."
+      },
+      "excerpt": {
+        "zh": "思考链主动筛除“产品经理”“UI”等现代词，以极短冷句落笔，辛辣克制不留废话。",
+        "en": "Actively scrubs modern office buzzwords in its scratchpad before landing spare, biting short sentences."
+      },
+      "thinkingExcerpt": "题目要求模仿鲁迅杂文笔意，200字以内，禁现代流行词、禁掉书袋。\n先筛词：不能写“产品经理”“UI”“色值”“内卷”“赋能”，改称“主事的”“小钮”“青红”。\n节奏要短、要冷、少用形容词，不要在结尾做鸡汤总结。写清“第十三回”的荒谬感，收束在一种平静到发冷的顺从上。",
+      "payload": "夜十一点，灯还惨白地照着。\n\n主事的俯身指着镜面里那粒小钮，已是第十三回改色了。初道青色太寒，换作绛红，又嫌浮躁；调得黯些，偏说没了精神。坐着画图的人早不争辩，只听见食指在木案上哒哒地叩，叩一下，那小钮便换一层皮。\n\n原不过方寸之间的一点颜色，竟费去两三个更次。大抵正经事做不动时，人们总极肯在极小的物件上，显出极大的威风来。",
+      "proof": {
+        "payloadSha256": "fd4765cb7904d20d89005f74c4436b00a1603df93744775280f2e04177862ef2",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 481,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/fd/47/fd4765cb7904d20d89005f74c4436b00a1603df93744775280f2e04177862ef2",
+        "requestedModel": "deepseek-r1-zero",
+        "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+        "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero (fp8)",
+        "latencyMs": 4680,
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null

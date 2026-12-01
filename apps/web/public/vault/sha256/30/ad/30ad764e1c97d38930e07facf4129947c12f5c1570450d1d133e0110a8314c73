@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spinning Hexagon — Phi-4 14B</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0d1520;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
+  .hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .pill{background:rgba(13,21,32,.9);border:1px solid rgba(74,222,128,.45);border-radius:8px;padding:6px 11px;font-size:11px;color:#bbf7d0}
+  .actions{display:flex;gap:6px;pointer-events:auto}
+  .btn{cursor:pointer;background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,.4);border-radius:8px;padding:6px 11px;font-family:inherit;font-size:11px;font-weight:700}
+  .btn.active{background:#166534;border-color:#4ade80;color:#f0fdf4}
+  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#94a3b8;background:rgba(13,21,32,.84);padding:4px 12px;border-radius:8px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="readout" class="pill">n̂: GREEN · vₜ: AMBER · |v|=0</div>
+  <div class="actions">
+    <button id="vecBtn" class="btn active" type="button">Vectors: ON</button>
+    <button id="pauseBtn" class="btn" type="button">Pause</button>
+    <button id="resetBtn" class="btn" type="button">Reset</button>
+  </div>
+</div>
+<div class="foot">Click to apply impulse · V: Toggle Vectors · Space: Pause · R: Reset</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const readout = document.getElementById("readout");
+  const vecBtn = document.getElementById("vecBtn");
+  const pauseBtn = document.getElementById("pauseBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  let w = 600, h = 420, cx = 300, cy = 210, R = 148;
+  let angle = 0;
+  const omega = 0.88;
+  let showVectors = true;
+  let paused = false;
+  let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 12 };
+  let contacts = [];
+  let lastVn = 0, lastVt = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2;
+    cy = h / 2 + 8;
+    R = Math.min(w, h) * 0.35;
+    ball.r = Math.max(9, R * 0.08);
+  }
+
+  function reset() {
+    angle = 0;
+    paused = false;
+    pauseBtn.textContent = "Pause";
+    contacts = [];
+    lastVn = 0;
+    lastVt = 0;
+    ball = { x: cx - R * 0.16, y: cy - R * 0.32, vx: 128, vy: -24, r: Math.max(9, R * 0.08) };
+  }
+
+  function drawArrow(x1, y1, x2, y2, color, width, label) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 4) return;
+    const ang = Math.atan2(dy, dx);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 8 * Math.cos(ang - 0.45), y2 - 8 * Math.sin(ang - 0.45));
+    ctx.lineTo(x2 - 8 * Math.cos(ang + 0.45), y2 - 8 * Math.sin(ang + 0.45));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+
+    if (label) {
+      ctx.fillStyle = color;
+      ctx.font = "700 11px ui-monospace,monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(label, x2 + Math.cos(ang) * 11, y2 + Math.sin(ang) * 11 + 3);
+    }
+  }
+
+  function subStep(dt) {
+    angle += omega * dt;
+    ball.vy += 540 * dt;
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+
+    const apothem = R * Math.cos(Math.PI / 6);
+    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);
+    const cosW = Math.cos(angle), sinW = Math.sin(angle);
+    const rx = ball.x - cx, ry = ball.y - cy;
+    let lx = rx * cosN - ry * sinN;
+    let ly = rx * sinN + ry * cosN;
+
+    for (let i = 0; i < 6; i++) {
+      const th = (i + 0.5) * (Math.PI / 3);
+      const nx = Math.cos(th), ny = Math.sin(th);
+      const proj = lx * nx + ly * ny;
+      const limit = apothem - ball.r;
+      if (proj > limit) {
+        lx -= nx * (proj - limit);
+        ly -= ny * (proj - limit);
+        const wx = lx * cosW - ly * sinW;
+        const wy = lx * sinW + ly * cosW;
+        ball.x = cx + wx;
+        ball.y = cy + wy;
+
+        const wnx = nx * cosW - ny * sinW;
+        const wny = nx * sinW + ny * cosW;
+        const vwx = -omega * wy, vwy = omega * wx;
+        const rvx = ball.vx - vwx, rvy = ball.vy - vwy;
+        const vn = rvx * wnx + rvy * wny;
+        if (vn > 0) {
+          const tx = -wny, ty = wnx;
+          const vt = rvx * tx + rvy * ty;
+          ball.vx = vwx + (-0.87 * vn) * wnx + (vt * 0.94) * tx;
+          ball.vy = vwy + (-0.87 * vn) * wny + (vt * 0.94) * ty;
+          lastVn = Math.round(vn);
+          lastVt = Math.round(vt);
+          if (vn > 28) {
+            contacts.push({
+              x: ball.x + wnx * ball.r,
+              y: ball.y + wny * ball.r,
+              inx: -wnx,
+              iny: -wny,
+              tx,
+              ty,
+              vt,
+              life: 1
+            });
+            if (contacts.length > 6) contacts.shift();
+          }
+        }
+      }
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = "#0d1520";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(148,163,184,0.07)";
+    ctx.lineWidth = 1;
+    for (let x = cx % 28; x < w; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = cy % 28; y < h; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.setLineDash([4, 4]);
+    ctx.arc(cx, cy, R * Math.cos(Math.PI / 6), 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(148,163,184,0.18)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const th = angle + (i * Math.PI) / 3;
+      const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    if (showVectors) {
+      for (let i = contacts.length - 1; i >= 0; i--) {
+        const c = contacts[i];
+        c.life -= paused ? 0 : 0.018;
+        if (c.life <= 0) { contacts.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, c.life * 1.25);
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#4ade80";
+        ctx.fill();
+        drawArrow(c.x, c.y, c.x + c.inx * 52, c.y + c.iny * 52, "#4ade80", 2.4, "n̂");
+        const tLen = Math.max(-68, Math.min(68, c.vt * 0.24));
+        if (Math.abs(tLen) > 6) {
+          drawArrow(c.x, c.y, c.x + c.tx * tLen, c.y + c.ty * tLen, "#fbbf24", 2.2, "vₜ");
+        }
+        ctx.restore();
+      }
+      drawArrow(ball.x, ball.y, ball.x + ball.vx * 0.14, ball.y + ball.vy * 0.14, "#38bdf8", 2, "v");
+    }
+
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fillStyle = "#f8fafc";
+    ctx.fill();
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    const spd = Math.round(Math.hypot(ball.vx, ball.vy));
+    readout.textContent = "n̂: GREEN · vₜ=" + lastVt + " · vₙ=" + lastVn + " · |v|=" + spd;
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    if (!paused) {
+      for (let s = 0; s < 4; s++) subStep(dt / 4);
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  vecBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    showVectors = !showVectors;
+    vecBtn.classList.toggle("active", showVectors);
+    vecBtn.textContent = showVectors ? "Vectors: ON" : "Vectors: OFF";
+  });
+  pauseBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    paused = !paused;
+    pauseBtn.textContent = paused ? "Resume" : "Pause";
+  });
+  resetBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  canvas.addEventListener("pointerdown", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const dx = mx - ball.x, dy = my - ball.y;
+    const d = Math.hypot(dx, dy) || 1;
+    ball.vx += (dx / d) * 240;
+    ball.vy += (dy / d) * 240 - 60;
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "KeyV") vecBtn.click();
+    if (e.code === "Space") { e.preventDefault(); pauseBtn.click(); }
+    if (e.code === "KeyR") { e.preventDefault(); reset(); }
+  });
+  window.addEventListener("resize", () => { resize(); reset(); });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

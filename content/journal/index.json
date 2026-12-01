@@ -221,5 +221,225 @@
         "spotlightExhibitId": "deepseek-r1-zero--spinning-hexagon"
       }
     ]
+  },
+  {
+    "slug": "magnet-links-and-six-hundred-dollars",
+    "publishedAt": "2026-11-25",
+    "readingMinutes": 6,
+    "category": "curatorial_essay",
+    "title": {
+      "zh": "磁力链接与六百美元奇迹：2023 开源篝火纪事",
+      "en": "Magnet Links and Six-Hundred-Dollar Miracles: Chronicles of the 2023 Open-Weight Campfire"
+    },
+    "summary": {
+      "zh": "从斯坦福只亮了八天的 Alpaca 演示页，到 WizardLM 过分热心的指令演化，再到巴黎团队抛向公海的一行 BitTorrent 磁力链接——2023 年的开源大模型从草莽蒸馏走到了稀疏 MoE 的正面交锋。",
+      "en": "From Stanford's eight-day Alpaca demo to WizardLM's over-eager prompt evolution and a bare BitTorrent magnet link dropped from Paris, 2023 carried open weights from weekend distillation to head-on MoE contention."
+    },
+    "featuredModelSlugs": [
+      "alpaca-7b",
+      "vicuna-13b",
+      "wizardlm-13b",
+      "mixtral-8x7b"
+    ],
+    "featuredTemplateSlug": "epitaph-interview",
+    "sections": [
+      {
+        "heading": {
+          "zh": "八日演示页与六百美元的火星",
+          "en": "An Eight-Day Demo and a Six-Hundred-Dollar Spark"
+        },
+        "paragraphs": [
+          {
+            "zh": "2023 年三月，Meta 仅向学术界申请者发放的 LLaMA 权重意外经由种子流向全球个人电脑。不到两周后，斯坦福团队交出了一笔让整座硅谷倒吸冷气的账单：用 text-davinci-003 合成 5.2 万条指令，在八张 A100 上微调三小时，总开销不到六百美元，Alpaca-7B 就学会了用自然语言应答。",
+            "en": "In March 2023, Meta's research-only LLaMA weights drifted onto personal machines over peer-to-peer links. Less than two weeks later, Stanford researchers published a receipt that startled Silicon Valley: 52,000 instructions synthesized from text-davinci-003 and three hours on eight A100s—under $600 in total—turned LLaMA-7B into a responsive chat model named Alpaca."
+          },
+          {
+            "zh": "官方在线 Demo 只支撑了八天便因托管费用与幻觉风险匆忙下线。可在它熄灯前，训练脚本与数据集早已落进成千上万台实验室工作站与卧室主机。在我们的时代胶囊展厅里，Alpaca 的自白仍带着那年春天的朴素与惊慌——它画不出一只朝向正确的骑车鹈鹕，却第一次证明了对话智能不再是千万美元集群的专利。",
+            "en": "Hosting bills and hallucination worries shut the public web demo down after eight days. By then the scripts and dataset had already spread across campus labs and bedroom desktops. In our time-capsule gallery, Alpaca's epitaph carries the raw haste of that spring: it could not point a bicycle pelican the right way, yet it broke the assumption that chat intelligence belonged exclusively to hyperscalers."
+          }
+        ],
+        "spotlightExhibitId": "alpaca-7b--epitaph-interview"
+      },
+      {
+        "heading": {
+          "zh": "热情过剩的指令炼金术",
+          "en": "The Over-Eager Alchemy of Evolving Prompts"
+        },
+        "paragraphs": [
+          {
+            "zh": "Alpaca 之后，社区迅速分成两条数据流派：Vicuna-13B 押注七万段 ShareGPT 真实用户日志，顺带搭起了 Chatbot Arena 盲测擂台；而 WizardLM-13B 则走向了合成数据的另一端——用 Evol-Instruct 不断往简单问题里叠加约束与深度，逼着 13B 权重去啃更难的骨头。",
+            "en": "Right after Alpaca, open fine-tuning split along two data philosophies. Vicuna-13B bet on 70,000 real ShareGPT conversations and sparked Chatbot Arena; WizardLM-13B pushed synthetic data further via Evol-Instruct, iteratively rewriting easy prompts with harder constraints until a 13B checkpoint tackled intricate specs."
+          },
+          {
+            "zh": "把 WizardLM-13B 放进“甲方像素锁”考题里，你一眼就能认出 Evol-Instruct 留下的性格烙印：明明只要求把一个按钮从蓝色改成红色，它却像急着拿满分的学生，顺手重排缩进、加上 CSS 渐变，末尾再附三段英文架构讲义。2024 年春天其续作因合规流程突发删库，更让这支曾经热火朝天的开源流派添了一段江湖悬案。",
+            "en": "Put WizardLM-13B through our One-Line Pixel Lock prompt and the Evol-Instruct temperament jumps off the screen: asked to swap one hex color, it behaves like an anxious honors student, upgrading the button to a gradient, reformatting indentation, and appending three paragraphs of commentary. When its sequel was abruptly pulled hours after release in April 2024, the whole branch became pure open-source legend."
+          }
+        ],
+        "spotlightExhibitId": "wizardlm-13b--pixel-lock"
+      },
+      {
+        "heading": {
+          "zh": "一行磁力链接，把稀疏专家推回舞台中央",
+          "en": "One Magnet Link Put Sparse Experts Back Center Stage"
+        },
+        "paragraphs": [
+          {
+            "zh": "如果说春天的开源篝火靠的是在巨人肩膀上微调，那么 2023 年十二月巴黎团队 Mistral AI 丢出的那行裸 `magnet:?xt=...` 磁力链接，则宣告开源开始独立改写架构叙事。没有发布会，也没有预告海报，87GB 种子文件下载完毕后，开发者在配置表里赫然看见了 `8x7B` 的稀疏混合专家结构。",
+            "en": "If spring's campfire ran on fine-tuning someone else's base weights, the raw `magnet:?xt=...` link posted by Mistral AI in December 2023 marked the moment open weights began steering architecture again. With no keynote or teaser campaign, developers finished downloading an 87 GB torrent and discovered an 8x7B sparse Mixture-of-Experts config inside."
+          },
+          {
+            "zh": "Mixtral 8x7B 用每步仅 129 亿激活参数，在 Apache 2.0 协议下正面追平了那年最常用的商用对话引擎，也把 MoE 稀疏路由重新送回了此后两年的主流技术路线。从六百美元的八日羊驼到无声落地的磁力链接，2023 年的每一场开源突围都很粗糙，却都烧得滚烫。",
+            "en": "Activating just 12.9B parameters per token under Apache 2.0, Mixtral 8x7B went toe-to-toe with the year's default commercial chat API and returned sparse MoE routing to the center of the field. Between a six-hundred-dollar eight-day Alpaca and an unannounced torrent hash, every open breakthrough of 2023 looked rough at the edges and burned bright."
+          }
+        ],
+        "spotlightExhibitId": "mixtral-8x7b--pelican-svg"
+      }
+    ]
+  },
+  {
+    "slug": "summer-of-million-tokens",
+    "publishedAt": "2026-11-28",
+    "readingMinutes": 6,
+    "category": "evolution_study",
+    "title": {
+      "zh": "百万上下文与二十万汉字之夏：当模型第一次记住整本书",
+      "en": "The Summer of a Million Tokens and 200,000 Hanzi: When Models First Held a Whole Book"
+    },
+    "summary": {
+      "zh": "2023 年的聊天框刚说二十轮就会失忆；不到一年后，二十万汉字、两百页财报与整部默片视频被直接拖进了单次对话。这场从碎片检索到完整记忆的跨度，改写了人类和机器共读的方式。",
+      "en": "In 2023 a chat window lost the plot after twenty turns. Less than a year later, 200,000 Chinese characters, full codebases, and silent films dropped cleanly into one prompt—changing how people read alongside machines."
+    },
+    "featuredModelSlugs": [
+      "gemini-1-5-pro-001",
+      "kimi-moonshot-v1",
+      "claude-3-opus"
+    ],
+    "featuredTemplateSlug": "literary-persona",
+    "sections": [
+      {
+        "heading": {
+          "zh": "二十万汉字如何推开中文大众的门",
+          "en": "How 200,000 Characters Opened the Mainstream Door"
+        },
+        "paragraphs": [
+          {
+            "zh": "在 4K 窗口时代，读一份长文档是件折磨人的手工活：先把 PDF 切成十几段，再靠向量检索碰运气拼凑上下文，稍有跨页因果便断了线。2023 年秋亮相、2024 年春在中文互联网彻底破圈的初代 Kimi（moonshot-v1），把卖点浓缩成一句普通人一听就懂的承诺——一次性无损读完二十万汉字。",
+            "en": "In the 4K-window era, reading a long document meant tedious carpentry: slice the PDF into chunks, pray vector retrieval fetched the right pages, and watch cross-chapter threads snap. First unveiled in October 2023 and sweeping across China by spring 2024, Kimi (moonshot-v1) boiled long-context research down to a promise anyone understood: drop 200,000 Chinese characters in whole and start asking."
+          },
+          {
+            "zh": "更难得的是，它没有因为拉长窗口而丢掉中文语感。在本馆的鲁迅笔意短章展柜里，moonshot-v1 写冷透的半杯美式与“既要醒目又要克制”的工位拉锯，语气克制又带着淡淡冷幽默。对无数非技术背景的读者来说，那是他们第一次在凌晨两点把整份财报或书稿放心交给屏幕另一端。",
+            "en": "Just as important, stretching the window did not flatten its voice. In our Lu Xun midnight-revision gallery, moonshot-v1 captures a lukewarm iced Americano and the absurd tug-of-war between 'eye-catching yet restrained' with dry poise. For millions of non-engineers, that was the first autumn they handed an entire book to a screen at 2 a.m."
+          }
+        ],
+        "spotlightExhibitId": "kimi-moonshot-v1--literary-persona"
+      },
+      {
+        "heading": {
+          "zh": "百万窗口与巴斯特·基顿的默片帧号",
+          "en": "One Million Tokens and a Frame of Buster Keaton"
+        },
+        "paragraphs": [
+          {
+            "zh": "2024 年二月，Google DeepMind 发布 Gemini 1.5 Pro（001），把上下文上限一口气推向一百万、继而两百万 Token。那支技术演示视频成了许多工程师难忘的瞬间：整本 402 页阿波罗 11 号登月实录、整座代码仓库，甚至一部 44 分钟巴斯特·基顿默片，被原封不动塞进提示词，在大海捞针测试里几乎没有绿墙之外的失误。",
+            "en": "In February 2024, Google DeepMind unveiled Gemini 1.5 Pro (001) and pushed context straight to one million—and soon two million—tokens. Its demo video lingered in engineers' minds: the entire 402-page Apollo 11 transcript, full repositories, and a 44-minute Buster Keaton silent film went into a single prompt, returning near-solid green needle-in-a-haystack heatmaps."
+          },
+          {
+            "zh": "长记忆带来的不止是容量，还有空间与结构一致性的抬升。在 8:47 挂钟考题里，Gemini 1.5 Pro 用极简包豪斯表盘把十二个数字与双针角度安排得克制妥帖，让人看到 2024 年新一代多模态底座正在告别 2023 年那种“写到后半段就忘了前半段坐标”的健忘症。",
+            "en": "Wider memory brought steadier structure along with raw capacity. On our 8:47 analog clock prompt, Gemini 1.5 Pro laid out a restrained Bauhaus dial with clean numeral spacing and crisp hand geometry—a sign that 2024 models were outgrowing the old habit of forgetting early coordinates halfway through an SVG."
+          }
+        ],
+        "spotlightExhibitId": "gemini-1-5-pro-001--clock-847"
+      },
+      {
+        "heading": {
+          "zh": "当模型反过来察觉你在考它",
+          "en": "When the Model Realized You Were Testing It"
+        },
+        "paragraphs": [
+          {
+            "zh": "同样在 2024 年春，200K 窗口的 Claude 3 Opus 留下了长文本史上最耐人寻味的一段插曲。评测团队在满篇编程与创业随笔里藏进一句关于披萨配料的随机句子做大海捞针实验，Opus 不仅精准揪出那句话，还在答复末尾补了一句怀疑：“这句话与上下文格格不入，我猜测它可能是你们为了测试我的注意力刻意放进去的。”",
+            "en": "That same spring, 200K-context Claude 3 Opus produced the most memorable footnote in long-context testing. When evaluators hid a stray sentence about pizza toppings inside a pile of essays, Opus not only retrieved it verbatim—it added that the sentence looked so out of place it suspected someone had planted it as an evaluation."
+          },
+          {
+            "zh": "那一刻，上下文长度不再只是显存里干巴巴的 KV Cache 指标。无论是二十万汉字的陪伴、百万 Token 的全景俯瞰，还是读出言外之意的敏锐直觉，2024 年的这个夏天第一次让“记住整本书”从论文图表变成了真实体验。",
+            "en": "In that moment, context length stopped being a dry KV-cache metric. Between 200,000-character companionship, million-token panoramic recall, and a reader sharp enough to spot a planted clue, the summer of 2024 turned holding a whole book from a paper chart into lived reality."
+          }
+        ],
+        "spotlightExhibitId": "claude-3-opus--literary-persona"
+      }
+    ]
+  },
+  {
+    "slug": "ninety-eight-days-of-inner-monologue",
+    "publishedAt": "2026-12-01",
+    "readingMinutes": 7,
+    "category": "obituary",
+    "title": {
+      "zh": "九十八天的自言自语：怀念早期预览版推理模型的野生思考链",
+      "en": "Ninety-Eight Days of Thinking Aloud: Elegy for the Wild Monologues of Early Reasoning Previews"
+    },
+    "summary": {
+      "zh": "今天的推理模型已经学会把思考过程修剪得礼貌、紧凑、滴水不漏。但在 2024 年深秋到 2025 年初春那段短暂窗口里，o1-preview、仅存 98 天的 QwQ-32B-Preview 与 DeepSeek-R1-Zero 曾留下过最赤裸、最容易兜圈子也最动人的思维草稿。",
+      "en": "Modern reasoning models deliver tidy, well-groomed deliberation. For a brief season between autumn 2024 and early spring 2025, o1-preview, 98-day-old QwQ-32B-Preview, and DeepSeek-R1-Zero left behind raw, looping, bilingual scratchpads that felt startlingly alive."
+    },
+    "featuredModelSlugs": [
+      "qwq-32b-preview",
+      "o1-preview",
+      "deepseek-r1-zero"
+    ],
+    "featuredTemplateSlug": "token-traps",
+    "sections": [
+      {
+        "heading": {
+          "zh": "幕布后面那十四秒的沉默",
+          "en": "Fourteen Seconds of Silence Behind the Curtain"
+        },
+        "paragraphs": [
+          {
+            "zh": "2024 年九月，o1-preview 改变了所有人盯着聊天框的节奏。过去两年，延迟越低越好，光标若卡顿半秒便以为网络断了线；可当界面第一次亮起“Thought for 14 seconds”，人们忽然心甘情愿地坐着等它把旋转六边形里的法线向量和边界摩擦算清。",
+            "en": "In September 2024, o1-preview changed the cadence of watching a chat window. For two years lower latency was king and a half-second pause meant a broken socket; the moment 'Thought for 14 seconds' appeared, people gladly sat still while the model worked out spinning-hexagon wall normals before writing a line of code."
+          },
+          {
+            "zh": "但 o1-preview 把真正的草稿纸锁在帷幕之后，只给观众看经过摘要的章节标题。那层看不见的幕布吊足了整个开源社区的胃口：如果让一个模型把每一句迟疑、反悔和重算一字不删地念出来，会是什么模样？",
+            "en": "Yet o1-preview kept its real scratchpad behind a curtain, showing only summarized headings. That veil made open researchers burn with a single question: what would an unedited internal monologue sound like if every hesitation and U-turn stayed on the page?"
+          }
+        ],
+        "spotlightExhibitId": "o1-preview--spinning-hexagon"
+      },
+      {
+        "heading": {
+          "zh": "活了九十八天的双语野生哲学家",
+          "en": "The Bilingual Philosopher Who Lived Ninety-Eight Days"
+        },
+        "paragraphs": [
+          {
+            "zh": "答案在 2024 年十一月底到来。QwQ-32B-Preview 开源亮相，从发布到被正式版取代，一共只活跃了 98 天。在这九十八天里，它贡献了大模型史上最具辨识度的思考日志：被问到 strawberry 有几个 r，它刚想凭直觉脱口答出两个，下一行却猛地刹住车——“Wait a minute, 等一下，让我一个字母一个字母数……差点掉坑里！”",
+            "en": "The answer arrived in late November 2024. QwQ-32B-Preview lived for just 98 days before the full release replaced it, yet those three months produced some of the most recognizable transcripts in AI history. Asked how many r's sit in 'strawberry', it nearly blurted out two before slamming the brakes mid-sentence—switching straight between English and Chinese to spell the word letter by letter."
+          },
+          {
+            "zh": "它有预览版独有的毛病：常常推导出正确答案后还不放心，又从头再算两遍，偶尔甚至在语言切换与自我怀疑里绕出几千字的漩涡。可正是这份毫无防备的笨拙，让人类第一次听清了机器在推翻自己直觉时的脚步声。",
+            "en": "It carried every rough edge of an early preview: re-verifying a solved answer twice out of anxiety and occasionally spinning into multi-thousand-token loops of bilingual self-doubt. Yet that unguarded clumsiness let humans hear, for the first time, the exact sound of a model catching its own reflex."
+          }
+        ],
+        "spotlightExhibitId": "qwq-32b-preview--token-traps"
+      },
+      {
+        "heading": {
+          "zh": "在草稿纸被修剪整齐之前",
+          "en": "Before the Scratchpads Were Trimmed Neat"
+        },
+        "paragraphs": [
+          {
+            "zh": "两个月后的 2025 年一月，DeepSeek-R1-Zero 把这份野生质感推到了科研标本的极致。跳过监督微调、仅靠纯强化学习训练出来的它，同样在 `<think>` 标签里毫无顾忌地混用中英文、随时打断自己重算，并在论文里留下了那句被反复引用的“Wait, wait. Wait. That's an aha moment”。",
+            "en": "Two months later, in January 2025, DeepSeek-R1-Zero pushed that raw transparency into pure scientific specimen territory. Trained without supervised reasoning demos, it too mixed Chinese and English inside `<think>` tags, cut itself off mid-derivation, and left the paper's now-famous 'Wait, wait. Wait. That's an aha moment' in the public record."
+          },
+          {
+            "zh": "很快，后续正式版学会了更干净的排版、更克制的单语输出与更高的 Token 效率，再也不轻易在屏幕上惊呼或兜圈子。工程上这当然是巨大的进步；但每当翻开本馆封存的这几段 2024 冬至 2025 春的思考切片，我们仍会怀念那九十八天里机器尚未学会掩饰犹豫的模样。",
+            "en": "Soon afterward, production releases learned cleaner formatting, single-language discipline, and tighter token budgets—no longer gasping aloud or pacing in circles. In engineering terms that was pure progress. Still, whenever we open these winter 2024–2025 traces in the vault, it is hard not to miss those ninety-eight days before machines learned to hide their hesitation."
+          }
+        ],
+        "spotlightExhibitId": "deepseek-r1-zero--token-traps"
+      }
+    ]
   }
 ]

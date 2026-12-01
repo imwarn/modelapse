@@ -233,6 +233,51 @@
         }
       ],
       "featuredExhibitId": "qwen-2-5-72b--metro-sign-zh"
+    },
+    {
+      "slug": "phi-4-14b",
+      "name": "Phi-4 (14B)",
+      "provider": {
+        "slug": "microsoft-research",
+        "name": "Microsoft Research"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "active",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2024-12-12",
+      "retiredAt": null,
+      "parameterScale": "14B Dense (Synthetic Textbook Curated)",
+      "contextWindow": "16K",
+      "curatorEpitaph": {
+        "zh": "“教科书就是全部所需”学派的 140 亿参数结晶：不靠堆砌千亿体量，用高度提纯的合成教材跑出了令大象侧目的数理几何严密性。",
+        "en": "The 14B distillation of the 'textbooks are all you need' school: disciplined synthetic curricula yielding geometry and math precision far above its weight."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2024 年 12 月 12 日，微软研究院推出 MIT 许可的 Phi-4（14B），将“高质量合成教材数据”路线推向成熟顶点。它只有 140 亿参数，单张消费级高端显卡即可流畅运行，却在竞赛数学、物理推导与几何作图上频频越级挑战大它数倍的商用旗舰。在博物馆的 8:47 挂钟、旋转六边形与 Strawberry 双联考里，它像一本排版严整的理科讲义：先标清圆心角与碰撞法向量，再把答案干脆利落递到眼前。至今，它仍是端侧与离线科研工具链里最受偏爱的小钢炮权重之一。",
+        "en": "Released on December 12, 2024 by Microsoft Research under the MIT license, Phi-4 (14B) brought the synthetic-textbook school to full maturity. Compact enough for a single high-end consumer GPU, it routinely punched alongside models many times its size on competition math, physics, and structured geometry. Across our 8:47 clock, spinning hexagon, and tokenizer-trap exhibits, it reads like a clean STEM monograph—marking angles and collision normals with zero fluff—and remains a staple open checkpoint for local edge workflows."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "llama-3-8b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "与 Llama 3 海量自然语料预训练路径形成对照，验证精炼合成数据在小参数区间的越级能力",
+            "en": "Contrasted synthetic textbook curation against Llama 3's massive web-scale pretraining in the compact open tier"
+          }
+        },
+        {
+          "targetSlug": "qwen-2-5-72b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "在 2025 年端侧与开源代理工具链里与 Qwen 2.5 家族并肩服役的轻量数理强手",
+            "en": "Compact STEM specialist serving alongside the Qwen 2.5 family across 2025 open edge and agent stacks"
+          }
+        }
+      ],
+      "featuredExhibitId": "phi-4-14b--clock-847"
     }
   ]
 }

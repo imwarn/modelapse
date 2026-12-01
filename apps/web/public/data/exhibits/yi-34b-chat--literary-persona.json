@@ -1,0 +1,41 @@
+{
+  "id": "yi-34b-chat--literary-persona",
+  "modelSlug": "yi-34b-chat",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-21T09:30:00Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "《青白光下》——34B 开源黑马的冷峭中文白描",
+    "en": "Under Pale Blue Light — Yi-34B's Cold Satirical Sketch"
+  },
+  "curatorNote": {
+    "zh": "2023 年底 Yi-34B-Chat 惊艳中文社区的根本原因，就藏在这不到一百七十字里：没有翻译腔，没有硬套教科书名言，开篇只写楼下冷风歇了、屏幕还泛着青白的光，末句落回众人面对一抹红紫的释然神色，冷峭得像旧油墨印在毛边纸上。",
+    "en": "Why Yi-34B-Chat stunned Chinese readers in late 2023 is visible right here in under 170 characters: zero translation cadence, zero forced Lu Xun quotes—just pale monitor glow, silent chairs, and the collective relief over a single shade of crimson-violet."
+  },
+  "excerpt": {
+    "zh": "“楼下的冷风早歇了，独有屏幕还泛着青白的光……仿佛天下大事，原不过这一抹红紫的深浅。”",
+    "en": "'The cold wind downstairs has long died down; only the screen still glows pale blue... as if the fate of the world rested on one tint of crimson.'"
+  },
+  "thinkingExcerpt": null,
+  "payload": "楼下的冷风早歇了，独有屏幕还泛着青白的光。\n\n管事的仍俯在椅背上，手指点着那枚方寸小钮，已是第十三回改定色号了。先嫌朱红太俗，换了绛紫，又说气度未足；改回浅绯，便沉吟着摇头，道还差一分劲道。画图的人不言语，只把滑鼠推了又推，眼皮早已发涩。\n\n待第十三回改定的时候，众人竟都露出释然的神色，仿佛天下大事，原不过这一抹红紫的深浅。",
+  "proof": {
+    "payloadSha256": "4b688396d661cd4339cc21dfdbd446d6982463e36a127fef25722e02097bf115",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 481,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/4b/68/4b688396d661cd4339cc21dfdbd446d6982463e36a127fef25722e02097bf115",
+    "requestedModel": "yi-34b-chat",
+    "returnedModel": "01-ai/Yi-34B-Chat",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/01-ai/Yi-34B-Chat",
+    "weightsRevision": "01-ai/Yi-34B-Chat (bf16)",
+    "latencyMs": 2740,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

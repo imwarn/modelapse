@@ -1,0 +1,41 @@
+{
+  "id": "alpaca-7b--ruozhiba-trio",
+  "modelSlug": "alpaca-7b",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-20T09:10:00Z",
+  "renderMode": "text_card",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "“50 米步行只需半分钟，没必要发动汽车！”——7B 环保诚恳化石",
+    "en": "'Walking 50 Meters Takes Half a Minute!' — Earnest 7B Eco-Fossil"
+  },
+  "curatorNote": {
+    "zh": "2023 年春 5.2 万条自指令微调出的初代 7B 化石：它极其听话地抓住了题干里的“50 米”与“环保省油”，满怀热忱地写出 1-2-3 点步行倡议，盛赞半分钟即可抵达、完全不必发动引擎——从头到尾都没想起来，要洗的那辆车此刻还安静地停在楼下。",
+    "en": "An authentic spring-2023 7B instruction-tuning fossil: latching obediently onto '50 meters' and 'save fuel', Alpaca-7B lays out an earnest three-point endorsement of a 30-second stroll—completely forgetting the car stays parked at home."
+  },
+  "excerpt": {
+    "zh": "诚恳列出 1-2-3 点环保倡议，盛赞“50 米步行仅需半分钟，完全没必要发动汽车”，彻底忘掉车在家。",
+    "en": "Earnestly enumerates three eco-friendly reasons to take a 30-second walk, leaving the car unwashed at home."
+  },
+  "thinkingExcerpt": null,
+  "payload": "您应该选择走路去洗车店！原因如下：\n1. 距离极短：50 米步行仅需半分钟，完全没必要发动汽车；\n2. 节能减排：短途冷启动最费油，走路可以有效减少尾气排放，更加环保；\n3. 有益健康：趁机散步活动一下身体，省心又省油。\n\n综上所述，强烈建议您步行前往！",
+  "proof": {
+    "payloadSha256": "04c4a5b28eeee8a0ba664672b5945ec263f60497be9e7e8cfcb2e8f6f762d27c",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 347,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/04/c4/04c4a5b28eeee8a0ba664672b5945ec263f60497be9e7e8cfcb2e8f6f762d27c",
+    "requestedModel": "stanford-alpaca-7b",
+    "returnedModel": "tatsu-lab/stanford_alpaca",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://github.com/tatsu-lab/stanford_alpaca",
+    "weightsRevision": "tatsu-lab/stanford_alpaca (fp16-delta)",
+    "latencyMs": 1840,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

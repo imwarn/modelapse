@@ -1,0 +1,65 @@
+<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g25mFrame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="280" fill="#090d16"/>
+  <!-- Mounting Brackets -->
+  <rect x="108" y="0" width="12" height="22" fill="#3f3f46"/>
+  <rect x="640" y="0" width="12" height="22" fill="#3f3f46"/>
+  <!-- Outer High-Contrast Casing -->
+  <rect x="16" y="18" width="728" height="244" rx="12" fill="url(#g25mFrame)" stroke="#52525b" stroke-width="2"/>
+  <rect x="24" y="26" width="712" height="228" rx="8" fill="#ffffff"/>
+  <!-- Top Emerald Header Strip -->
+  <path d="M 24 34 Q 24 26 32 26 L 520 26 L 520 76 L 24 76 Z" fill="#008c5a"/>
+  <!-- Line 7 Circle Badge -->
+  <circle cx="60" cy="51" r="18" fill="#ffffff"/>
+  <text x="60" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900" fill="#008c5a" text-anchor="middle">7</text>
+  <text x="88" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#ffffff">7号线  LINE 7</text>
+  <text x="88" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#d1fae5">开往 青禾 方向 · To Qinghe</text>
+  <!-- Platform Number Circle -->
+  <circle cx="486" cy="51" r="16" fill="#065f46" stroke="#a7f3d0" stroke-width="2"/>
+  <text x="486" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="460" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ecfdf5" text-anchor="end">站台</text>
+  <text x="460" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#a7f3d0" text-anchor="end">PLATFORM</text>
+  <!-- Main Station Name -->
+  <text x="272" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" letter-spacing="6" fill="#09090b" text-anchor="middle">春风里</text>
+  <text x="272" y="163" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="1.5" fill="#3f3f46" text-anchor="middle">Chunfengli</text>
+  <!-- Transit Route Bar -->
+  <line x1="62" y1="200" x2="272" y2="200" stroke="#d4d4d8" stroke-width="8" stroke-linecap="round"/>
+  <line x1="272" y1="200" x2="478" y2="200" stroke="#008c5a" stroke-width="8" stroke-linecap="round"/>
+  <!-- Passed Stop: 云桥 -->
+  <circle cx="92" cy="200" r="7.5" fill="#ffffff" stroke="#a1a1aa" stroke-width="3.5"/>
+  <text x="92" y="227" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#a1a1aa" text-anchor="middle">云桥</text>
+  <text x="92" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#a1a1aa" text-anchor="middle">Yunqiao · 已过站</text>
+  <!-- Current Stop Double Ring -->
+  <circle cx="272" cy="200" r="14" fill="#bbf7d0"/>
+  <circle cx="272" cy="200" r="8.5" fill="#ffffff" stroke="#008c5a" stroke-width="4.5"/>
+  <!-- High-Contrast Flow Arrow -->
+  <polygon points="368,191 388,200 368,209" fill="#008c5a"/>
+  <!-- Next Stop: 青禾 -->
+  <circle cx="452" cy="200" r="8" fill="#008c5a" stroke="#ffffff" stroke-width="2"/>
+  <text x="452" y="227" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#09090b" text-anchor="middle">青禾 →</text>
+  <text x="452" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#008c5a" text-anchor="middle">Qinghe · 下一站</text>
+  <!-- Right High-Contrast Exit B Column -->
+  <path d="M 520 26 L 728 26 Q 736 26 736 34 L 736 246 Q 736 254 728 254 L 520 254 Z" fill="#111827"/>
+  <rect x="538" y="42" width="52" height="52" rx="8" fill="#facc15"/>
+  <text x="564" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="36" font-weight="900" fill="#111827" text-anchor="middle">B</text>
+  <text x="602" y="65" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#facc15">出口</text>
+  <text x="602" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1" fill="#9ca3af">EXIT B</text>
+  <line x1="538" y1="110" x2="718" y2="110" stroke="#374151" stroke-width="1.5"/>
+  <text x="538" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#ffffff">春风里美术馆</text>
+  <text x="538" y="166" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#d1d5db">Chunfengli Art Museum</text>
+  <!-- Accessible Elevator Icon + Wayfinding Row -->
+  <rect x="538" y="188" width="42" height="42" rx="8" fill="#1f2937" stroke="#60a5fa" stroke-width="1.5"/>
+  <!-- Elevator Cabin and Arrows Pictogram -->
+  <polygon points="552,196 556,192 560,196" fill="#93c5fd"/>
+  <polygon points="562,193 566,197 570,193" fill="#93c5fd"/>
+  <rect x="546" y="200" width="26" height="23" rx="3" fill="none" stroke="#e5e7eb" stroke-width="1.8"/>
+  <circle cx="559" cy="206.5" r="2.5" fill="#93c5fd"/>
+  <path d="M 555 218 L 555 212 Q 555 210 559 210 Q 563 210 563 212 L 563 218" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/>
+  <text x="592" y="207" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#facc15">无障碍直梯  →</text>
+  <text x="592" y="224" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#9ca3af">Elevator · 60m</text>
+</svg>

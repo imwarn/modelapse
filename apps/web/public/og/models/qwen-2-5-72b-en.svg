@@ -49,6 +49,6 @@
   <text x="118" y="396" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">“No longer a runner-up alternative: a multilingual open backbone equally at home with Chinese civic signage,</text>
   <text x="118" y="430" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">satire, and tool calls.”</text>
   <line x1="88" y1="522" x2="1112" y2="522" stroke="#1C2536" stroke-width="1.5"/>
-  <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">72B Dense (18T Tokens Pretrained) · 128K · 2 sealed specimens · Chapter IV: Open Parity &amp; Agentic Craft</text>
+  <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">72B Dense (18T Tokens Pretrained) · 128K · 4 sealed specimens · Chapter IV: Open Parity &amp; Agentic Craft</text>
   <text x="1112" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#E5A93C">modelapse.com/en/models/qwen-2-5-72b</text>
 </svg>

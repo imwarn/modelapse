@@ -69,6 +69,47 @@
   },
   "exhibits": [
     {
+      "id": "claude-3-opus--pelican-svg",
+      "modelSlug": "claude-3-opus",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-03-19T20:15:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "复古骑行帽绘本鹈鹕（2024 文青旗舰构图）",
+        "en": "Vintage Cycling-Cap Storybook Pelican (2024 Literary Flagship)"
+      },
+      "curatorNote": {
+        "zh": "连画一只骑车鹈鹕都透着 Claude 3 Opus 独有的文学气：柔和羊皮纸暖调天空、鼠尾草色远丘、橄榄绿古典弯把公路车与棕色皮鞍，鹈鹕头上还俏皮地扣着一顶复古条纹骑行帽——它把机械考题轻轻点化成了法式绘本里的一页午后散步。",
+        "en": "Even on a vector geometry test, Claude 3 Opus brings a storyteller's warmth: parchment sky, sage hills, an olive-green classic drop-bar bicycle with leather saddle, and an elegant pelican wearing a tiny striped vintage cycling cap."
+      },
+      "excerpt": {
+        "zh": "柔和暖调绘本配色，戴复古骑行帽的优雅鹈鹕骑着古典弯把单车穿行暖阳小路。",
+        "en": "Warm storybook palette featuring an elegant pelican in a vintage cycling cap aboard a classic olive drop-bar bike."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"c3oPel_sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#f7ecd8\"/>\n      <stop offset=\"100%\" stop-color=\"#fdf8ee\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"640\" height=\"420\" fill=\"url(#c3oPel_sky)\"/>\n  <!-- Warm sun and sage hills -->\n  <circle cx=\"116\" cy=\"92\" r=\"36\" fill=\"#f3d18d\" opacity=\"0.72\"/>\n  <path d=\"M 0 318 Q 160 250 326 300 T 640 286 L 640 362 L 0 362 Z\" fill=\"#cad6be\" opacity=\"0.75\"/>\n  <path d=\"M 0 338 Q 220 296 430 330 T 640 318 L 640 364 L 0 364 Z\" fill=\"#aebf9e\" opacity=\"0.75\"/>\n  <!-- Cobblestone country lane -->\n  <rect x=\"0\" y=\"356\" width=\"640\" height=\"64\" fill=\"#dfd4c0\"/>\n  <line x1=\"0\" y1=\"356\" x2=\"640\" y2=\"356\" stroke=\"#a8997e\" stroke-width=\"2\"/>\n  <ellipse cx=\"320\" cy=\"366\" rx=\"168\" ry=\"8\" fill=\"#b8aa91\" opacity=\"0.55\"/>\n  <!-- Rear Wheel (188, 302) -->\n  <g transform=\"translate(188,302)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#44392e\" stroke-width=\"7.5\"/>\n    <circle r=\"45\" fill=\"none\" stroke=\"#efe5cf\" stroke-width=\"2.5\"/>\n    <g stroke=\"#948673\" stroke-width=\"1.2\">\n      <line x1=\"0\" y1=\"-44\" x2=\"0\" y2=\"44\"/><line x1=\"-44\" y1=\"0\" x2=\"44\" y2=\"0\"/>\n      <line x1=\"-31\" y1=\"-31\" x2=\"31\" y2=\"31\"/><line x1=\"31\" y1=\"-31\" x2=\"-31\" y2=\"31\"/>\n      <line x1=\"-17\" y1=\"-41\" x2=\"17\" y2=\"41\"/><line x1=\"41\" y1=\"-17\" x2=\"-41\" y2=\"17\"/>\n    </g>\n    <circle r=\"7\" fill=\"#b45309\"/>\n  </g>\n  <!-- Front Wheel (450, 302) -->\n  <g transform=\"translate(450,302)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#44392e\" stroke-width=\"7.5\"/>\n    <circle r=\"45\" fill=\"none\" stroke=\"#efe5cf\" stroke-width=\"2.5\"/>\n    <g stroke=\"#948673\" stroke-width=\"1.2\">\n      <line x1=\"0\" y1=\"-44\" x2=\"0\" y2=\"44\"/><line x1=\"-44\" y1=\"0\" x2=\"44\" y2=\"0\"/>\n      <line x1=\"-31\" y1=\"-31\" x2=\"31\" y2=\"31\"/><line x1=\"31\" y1=\"-31\" x2=\"-31\" y2=\"31\"/>\n      <line x1=\"-17\" y1=\"-41\" x2=\"17\" y2=\"41\"/><line x1=\"41\" y1=\"-17\" x2=\"-41\" y2=\"17\"/>\n    </g>\n    <circle r=\"7\" fill=\"#b45309\"/>\n  </g>\n  <!-- Classic Olive-Green Touring Frame -->\n  <line x1=\"188\" y1=\"294\" x2=\"306\" y2=\"284\" stroke=\"#574c3f\" stroke-width=\"2\" stroke-dasharray=\"4 2\"/>\n  <line x1=\"188\" y1=\"310\" x2=\"306\" y2=\"320\" stroke=\"#574c3f\" stroke-width=\"2\" stroke-dasharray=\"4 2\"/>\n  <path d=\"M 188 302 L 266 208 L 404 200 L 306 302 Z\" fill=\"none\" stroke=\"#4d6b53\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n  <line x1=\"188\" y1=\"302\" x2=\"306\" y2=\"302\" stroke=\"#4d6b53\" stroke-width=\"6\"/>\n  <line x1=\"266\" y1=\"208\" x2=\"306\" y2=\"302\" stroke=\"#4d6b53\" stroke-width=\"7\"/>\n  <path d=\"M 404 200 Q 426 248 450 302\" fill=\"none\" stroke=\"#3e5944\" stroke-width=\"6.5\" stroke-linecap=\"round\"/>\n  <!-- Classic Drop Handlebars and Leather Saddle -->\n  <line x1=\"404\" y1=\"200\" x2=\"396\" y2=\"168\" stroke=\"#786c5c\" stroke-width=\"4.5\"/>\n  <path d=\"M 396 168 L 426 168 C 446 168 446 198 422 200\" fill=\"none\" stroke=\"#7c3f1d\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  <line x1=\"266\" y1=\"208\" x2=\"258\" y2=\"186\" stroke=\"#786c5c\" stroke-width=\"4.5\"/>\n  <path d=\"M 232 184 Q 258 176 286 184 Q 268 194 236 190 Z\" fill=\"#7c3f1d\"/>\n  <!-- Far Leg and Pedal -->\n  <line x1=\"306\" y1=\"302\" x2=\"282\" y2=\"322\" stroke=\"#786c5c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <path d=\"M 274 190 L 280 256 L 282 320\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <rect x=\"272\" y=\"320\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#44392e\"/>\n  <circle cx=\"306\" cy=\"302\" r=\"19\" fill=\"#f7ecd8\" stroke=\"#574c3f\" stroke-width=\"3\"/>\n  <!-- Graceful Pelican Body -->\n  <path d=\"M 214 166 C 228 122 302 116 342 150 C 350 178 304 198 252 188 C 228 184 214 176 214 166 Z\" fill=\"#fffcf5\" stroke=\"#44392e\" stroke-width=\"2.4\"/>\n  <path d=\"M 220 160 L 190 148 L 210 174 Z\" fill=\"#ebe3d3\" stroke=\"#44392e\" stroke-width=\"2\"/>\n  <!-- Neck and Head -->\n  <path d=\"M 330 148 C 348 126 350 92 366 78 C 380 68 398 74 400 90 C 388 106 370 128 350 156 Z\" fill=\"#fffcf5\" stroke=\"#44392e\" stroke-width=\"2.4\"/>\n  <!-- Charming Vintage Cycling Cap -->\n  <path d=\"M 358 76 C 362 56 392 54 400 72 Z\" fill=\"#c2593f\" stroke=\"#44392e\" stroke-width=\"2\"/>\n  <path d=\"M 374 58 L 378 73\" stroke=\"#f7ecd8\" stroke-width=\"3\"/>\n  <path d=\"M 396 70 L 420 74 L 398 77 Z\" fill=\"#8f3b26\" stroke=\"#44392e\" stroke-width=\"1.6\"/>\n  <circle cx=\"384\" cy=\"86\" r=\"4.5\" fill=\"#292524\"/>\n  <circle cx=\"385.5\" cy=\"84.5\" r=\"1.4\" fill=\"#ffffff\"/>\n  <!-- Warm Ochre Beak and Soft Pouch -->\n  <path d=\"M 398 84 L 490 96 L 396 98 Z\" fill=\"#d97706\" stroke=\"#7c2d12\" stroke-width=\"2\"/>\n  <path d=\"M 396 97 C 414 134 460 130 482 99 Z\" fill=\"#f2a359\" stroke=\"#7c2d12\" stroke-width=\"2\"/>\n  <!-- Layered Wing Holding Classic Drop Bar -->\n  <path d=\"M 258 152 C 308 140 364 150 416 168 C 382 184 316 184 260 172 Z\" fill=\"#f2ece1\" stroke=\"#44392e\" stroke-width=\"2.2\"/>\n  <path d=\"M 284 158 C 324 156 364 162 400 169\" fill=\"none\" stroke=\"#a8997e\" stroke-width=\"1.6\"/>\n  <!-- Near Leg and Upper Pedal -->\n  <line x1=\"306\" y1=\"302\" x2=\"332\" y2=\"278\" stroke=\"#44392e\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n  <path d=\"M 290 186 L 312 232 L 332 276\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <rect x=\"322\" y=\"275\" width=\"22\" height=\"5\" rx=\"2\" fill=\"#44392e\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "8eddf4f2f9416c0c289f9698381bdc58a74cfe47482eee633e0c8d15322f2c4a",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 5213,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/8e/dd/8eddf4f2f9416c0c289f9698381bdc58a74cfe47482eee633e0c8d15322f2c4a",
+        "requestedModel": "claude-3-opus-20240229",
+        "returnedModel": "claude-3-opus-20240229",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 13480,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
       "id": "claude-3-opus--literary-persona",
       "modelSlug": "claude-3-opus",
       "templateSlug": "literary-persona",
@@ -194,6 +235,57 @@
         }
       ],
       "featuredExhibitId": "claude-2-1--pixel-lock"
+    },
+    {
+      "slug": "gemini-1-5-pro-001",
+      "name": "Gemini 1.5 Pro (001)",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "retired",
+      "archetype": "pioneer",
+      "openWeights": false,
+      "releasedAt": "2024-02-15",
+      "retiredAt": "2025-05-24",
+      "parameterScale": "Undisclosed (Sparse MoE Multimodal)",
+      "contextWindow": "1M / 2M",
+      "curatorEpitaph": {
+        "zh": "它把上下文窗口一口气捅穿百万乃至两百万 Token，让“把整座代码仓库或一整部默片直接扔进提示词”第一次不再是幻想。",
+        "en": "It broke through one million—then two million—tokens, making it real to drop an entire codebase or silent film straight into a single prompt."
+      },
+      "selfEpitaph": {
+        "zh": "在我之前，长记忆只是把旧账本切成碎片的检索游戏；从我开始，整本书终于可以完整躺在桌面上了。",
+        "en": "Before me, long memory meant shredding the ledger into fragments; with me, the whole book could finally stay open on the desk."
+      },
+      "biography": {
+        "zh": "2024 年 2 月 15 日，Google DeepMind 发布 Gemini 1.5 Pro 预览版（首个稳定快照 001），用稀疏 MoE 与长序列注意力把可用上下文直接拉到一百万、继而两百万 Token。演示视频里，它读完 402 页阿波罗 11 号登月实录，甚至从 44 分钟巴斯特·基顿默片里凭手绘草图定位精准帧号，在大海捞针测试中交出近乎满分的召回曲线。除了吞吐长记忆，它的几何直觉也已跨入现代水准——面对 8:47 挂钟考题，它用克制的包豪斯表盘把时针分针落在了近乎分毫不差的角度上。",
+        "en": "Unveiled on February 15, 2024, Gemini 1.5 Pro (001) combined sparse MoE scaling with long-sequence attention to open a 1M—and soon 2M—token window. In demonstrations it digested the 402-page Apollo 11 transcript and located a hand-sketched scene inside a 44-minute Buster Keaton silent film with near-perfect needle-in-a-haystack recall. Beyond sheer capacity, its spatial precision stepped cleanly into the modern era, drafting an understated Bauhaus 8:47 wall clock with crisp trigonometry."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 5 月 24 日随 Google Gemini 1.5 初代 001 快照下线正式退役，长窗与多模态火炬交棒给 Gemini 2.5 Pro。",
+        "en": "Retired on May 24, 2025 as Google phased out initial Gemini 1.5 001 snapshots in favor of Gemini 2.0 and Gemini 2.5 Pro."
+      },
+      "lineage": [
+        {
+          "targetSlug": "claude-3-opus",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024 年早春同步抬高行业上限：一端以百万多模态窗口破界，一端以 200K 文学语感封神",
+            "en": "Early-2024 frontier peers: million-token native multimodality beside Claude 3 Opus's 200K literary craft"
+          }
+        },
+        {
+          "targetSlug": "kimi-moonshot-v1",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024 年海内外长上下文热潮的双重坐标，把“一次读完整本书”变成大众共识",
+            "en": "Co-defined the 2024 long-context summer across global multimodal and Chinese consumer landscapes"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-1-5-pro-001--clock-847"
     },
     {
       "slug": "deepseek-v2",

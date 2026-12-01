@@ -155,6 +155,57 @@
       "featuredExhibitId": "vicuna-13b--epitaph-interview"
     },
     {
+      "slug": "yi-34b-chat",
+      "name": "Yi-34B-Chat",
+      "provider": {
+        "slug": "01-ai",
+        "name": "01.AI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "meteor",
+      "openWeights": true,
+      "releasedAt": "2023-11-23",
+      "retiredAt": "2024-11-30",
+      "parameterScale": "34B Dense (3T Bilingual Pretrained)",
+      "contextWindow": "4K / 200K",
+      "curatorEpitaph": {
+        "zh": "340 亿参数的黄金切面：它曾凭从头预训练的双语底座登顶 HuggingFace 开源榜，也写出了 2023 年冬最具冷骨的中文短章。",
+        "en": "The 34B sweet spot: trained from scratch to top the HuggingFace open leaderboard while keeping crisp literary bone in its Chinese prose."
+      },
+      "selfEpitaph": {
+        "zh": "在所有人都只盯着 7B 与 70B 两端奔跑的冬天，我用中间那道 34B 的刻度，替中文长文留住了一夜清光。",
+        "en": "While everyone sprinted between 7B and 70B, my 34B midpoint held a quiet, lucid lantern for Chinese prose."
+      },
+      "biography": {
+        "zh": "2023 年 11 月，零一万物推出的 Yi-34B-Chat 选择了当时罕见的 34B 黄金尺寸——单张 A100 或量化后的双消费级显卡即可承载，却在 HuggingFace Open LLM Leaderboard 一举登顶。它最让中文用户惊艳之处并不只在跑分，而在于从零清洗的 3 万亿 Token 中英双语语料带来的自然语感：画「春风里」地铁站牌时汉字端正克制，仿鲁迅笔意写深夜改按钮颜色时冷峭白描、不落俗套。随着 2024 年底开源战局转向新一代 72B 与超大 MoE，这颗 34B 流星也完成了它的历史使命。",
+        "en": "Released in November 2023 by 01.AI, Yi-34B-Chat chose an uncommon 34B sweet spot—light enough for a single A100 or quantized dual consumer GPUs yet strong enough to claim the top of the HuggingFace Open LLM Leaderboard. What stayed with Chinese readers went beyond scores: 3 trillion tokens of clean bilingual pretraining gave it a spare, unhurried literary voice and tidy civic typography. As open weights moved toward 72B dense and giant MoE fleets by late 2024, Yi-34B-Chat stepped back into the archive."
+      },
+      "sunsetCause": {
+        "zh": "2024 年 11 月随 01.AI 全面转向 Yi-1.5 与 Yi-Lightning 商业模型路线退居归档，原始 34B 开源权重仍可供本地复现。",
+        "en": "Moved into archival status in November 2024 as 01.AI shifted focus to Yi-1.5 and Yi-Lightning; original 34B open weights remain revivable."
+      },
+      "lineage": [
+        {
+          "targetSlug": "chatglm-6b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "接力 2023 年中文开源热潮，从单卡启蒙迈向全球榜单登顶的 34B 双语从头预训练底座",
+            "en": "Extended 2023's Chinese open-weight wave from single-GPU beginnings to a leaderboard-topping 34B bilingual base"
+          }
+        },
+        {
+          "targetSlug": "mixtral-8x7b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年岁末震撼开源界的中欧双峰：一侧以 34B 稠密双语取胜，一侧以稀疏 MoE 破局",
+            "en": "Late-2023 open-weight counterparts pairing 34B bilingual density against European sparse MoE"
+          }
+        }
+      ],
+      "featuredExhibitId": "yi-34b-chat--literary-persona"
+    },
+    {
       "slug": "qwen-2-5-72b",
       "name": "Qwen 2.5 72B",
       "provider": {

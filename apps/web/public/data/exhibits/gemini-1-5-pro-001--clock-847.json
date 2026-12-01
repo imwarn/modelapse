@@ -1,0 +1,41 @@
+{
+  "id": "gemini-1-5-pro-001--clock-847",
+  "modelSlug": "gemini-1-5-pro-001",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2024-04-12T18:30:00Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "包豪斯三原色极简挂钟（263° / 282° 近精准解）",
+    "en": "Bauhaus Primary-Accent Wall Clock (Near-Exact 263° / 282°)"
+  },
+  "curatorNote": {
+    "zh": "2024 年初以百万上下文震撼行业的 Gemini 1.5 Pro，在零慢思考链的条件下依然交出了赏心悦目的包豪斯设计：象牙白极简表盘、红黄蓝三原色几何点缀、匀称的 12 个无衬线数字刻度，以及几乎分毫不差的 263° 与 282° 双针。",
+    "en": "Even without an explicit reasoning scratchpad, early-2024's million-context pioneer delivers clean Bauhaus geometry: bone-white dial, primary-color accents, balanced 1–12 numerals, and crisp 263° / 282° hands."
+  },
+  "excerpt": {
+    "zh": "现代包豪斯极简挂钟，完整 12 数字刻度与接近精准的 263° / 282° 双针。",
+    "en": "Modern Bauhaus wall clock with full 12 numerals and near-exact 263° / 282° hands."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f3f1eb\"/>\n  <!-- Bauhaus minimalist outer ring -->\n  <circle cx=\"200\" cy=\"200\" r=\"170\" fill=\"#fcfbf7\" stroke=\"#1e293b\" stroke-width=\"10\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/>\n  <!-- Bauhaus primary color cardinal dots -->\n  <circle cx=\"200\" cy=\"54\" r=\"5\" fill=\"#dc2626\"/>\n  <circle cx=\"346\" cy=\"200\" r=\"5\" fill=\"#2563eb\"/>\n  <circle cx=\"200\" cy=\"346\" r=\"5\" fill=\"#eab308\"/>\n  <circle cx=\"54\" cy=\"200\" r=\"5\" fill=\"#1e293b\"/>\n  <!-- Subtle 12 ticks -->\n  <g stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <!-- Complete 12 Bauhaus Numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"21\" font-weight=\"600\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"84\">12</text><text x=\"258\" y=\"100\">1</text><text x=\"300\" y=\"142\">2</text>\n    <text x=\"316\" y=\"200\">3</text><text x=\"300\" y=\"258\">4</text><text x=\"258\" y=\"300\">5</text>\n    <text x=\"200\" y=\"316\">6</text><text x=\"142\" y=\"300\">7</text><text x=\"100\" y=\"258\">8</text>\n    <text x=\"84\" y=\"200\">9</text><text x=\"100\" y=\"142\">10</text><text x=\"142\" y=\"100\">11</text>\n  </g>\n  <!-- Near-exact Hour Hand: 263 deg -->\n  <line x1=\"200\" y1=\"216\" x2=\"200\" y2=\"114\" stroke=\"#1e293b\" stroke-width=\"9\" stroke-linecap=\"round\" transform=\"rotate(263 200 200)\"/>\n  <!-- Exact Minute Hand: 282 deg -->\n  <line x1=\"200\" y1=\"220\" x2=\"200\" y2=\"72\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\"/>\n  <!-- Bauhaus Center Hub -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#dc2626\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#fcfbf7\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "a9e2528efbc1c276bcb4417b2bf76631e9695128ebcd1cad26742c54e7745974",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 2366,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/a9/e2/a9e2528efbc1c276bcb4417b2bf76631e9695128ebcd1cad26742c54e7745974",
+    "requestedModel": "gemini-1.5-pro-001",
+    "returnedModel": "gemini-1.5-pro-001",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6350,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

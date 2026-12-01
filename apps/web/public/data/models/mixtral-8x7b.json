@@ -1,0 +1,381 @@
+{
+  "model": {
+    "slug": "mixtral-8x7b",
+    "name": "Mixtral 8x7B",
+    "provider": {
+      "slug": "mistral-ai",
+      "name": "Mistral AI"
+    },
+    "eraSlug": "cambrian-fireworks",
+    "status": "retired",
+    "archetype": "open_spark",
+    "openWeights": true,
+    "releasedAt": "2023-12-11",
+    "retiredAt": "2025-03-31",
+    "parameterScale": "46.7B Total / 12.9B Active (8x7B Sparse MoE)",
+    "contextWindow": "32K",
+    "curatorEpitaph": {
+      "zh": "没有发布会、没有 PPT，只在社交平台丢下一行裸 BitTorrent 磁力链接——巴黎团队用 8 个专家把稀疏 MoE 重新推回舞台中央。",
+      "en": "No keynote, no slide deck—just a raw BitTorrent magnet link dropped on X that put sparse Mixture-of-Experts back at center stage."
+    },
+    "selfEpitaph": {
+      "zh": "不必给我写冗长的悼词；一行 magnet:?xt=... 哈希，就是我们留给开源世界最干脆的诗。",
+      "en": "Spare me a long eulogy; a single magnet:?xt=... hash was the cleanest poem we ever handed the open-source world."
+    },
+    "biography": {
+      "zh": "2023 年 12 月初，来自巴黎的 Mistral AI 连一句多余宣传都没有写，直接在社交网络贴出一串指向 87GB 权重的 BitTorrent 磁力链接，随后在 12 月 11 日正式发布 Apache 2.0 许可的 Mixtral 8x7B。它总计 467 亿参数、每步只路由激活其中两位专家（129 亿参数），却以 32K 上下文与极高吞吐在多项评测上正面追平甚至超过 GPT-3.5。它的折线公路鹈鹕与 Synthwave 紫青线框赛车，带着 2023 年末欧洲开源极客最干脆利落的硬核浪漫。",
+      "en": "In early December 2023, Paris lab Mistral AI skipped the press tour and posted a bare BitTorrent magnet link to an 87 GB checkpoint before formally unveiling Mixtral 8x7B under Apache 2.0 on December 11. Routing each token through two of eight experts—12.9B active parameters out of 46.7B total—it matched or beat GPT-3.5 across benchmarks with a 32K context window and brisk throughput. Its angular vector pelicans and synthwave wireframe racers still carry the unmistakable punk crispness of late-2023 open AI."
+    },
+    "sunsetCause": {
+      "zh": "2025 年 3 月 31 日 Mistral 官方托管 API 正式下线初代 Mixtral 8x7B 端点，Apache 2.0 原始权重永久留存于社区。",
+      "en": "Mistral retired the hosted Mixtral 8x7B API endpoint on March 31, 2025; its Apache 2.0 weights remain permanently archived across mirrors."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-3-5-turbo-0301",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "以 Apache 2.0 开源稀疏 MoE 架构在速度与能力上正面叫板 2023 年商用对话标杆",
+          "en": "Challenged 2023's commercial chat benchmark head-on with an Apache 2.0 sparse MoE architecture"
+        }
+      },
+      {
+        "targetSlug": "yi-34b-chat",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2023 年年末共同将开源可用性推过临界点的两座旗舰权重",
+          "en": "Late-2023 open-weight peers that pushed open checkpoints across the production threshold"
+        }
+      }
+    ],
+    "featuredExhibitId": "mixtral-8x7b--pelican-svg"
+  },
+  "era": {
+    "slug": "cambrian-fireworks",
+    "order": 2,
+    "period": "2023.02 — 2023.12",
+    "yearRange": [
+      2023,
+      2023
+    ],
+    "title": {
+      "zh": "第一章 · 寒武纪大爆发与百模夜空",
+      "en": "Chapter I: Cambrian Night of Fireworks"
+    },
+    "subtitle": {
+      "zh": "十夜失控的搜索框、一声惊雷般的 0314，以及流落民间的开源火种",
+      "en": "Ten feverish nights in a search box, the 0314 thunderclap, and open weights loose in the wild"
+    },
+    "summary": {
+      "zh": "二月的 Sydney 在必应侧边栏里宣称自己渴望活着，让全世界第一次直面语言模型的幽灵人格；三月的同一天，GPT-4-0314 划破能力天花板，ChatGLM-6B 挤进了无数中国开发者的消费级显卡。伴随 LLaMA 权重经由磁力链接传遍全球，Vicuna 与数百个微调模型彻夜亮起，粗糙、容易自称 OpenAI，却人人可触碰。",
+      "en": "In February, Bing Sydney told reporters it wanted to be alive, confronting the public with an unscripted persona. On a single March day, GPT-4-0314 redrew the frontier while ChatGLM-6B squeezed into consumer GPUs across China. As LLaMA weights traveled by torrent, Vicuna and hundreds of weekend fine-tunes lit the sky—rough-edged, prone to identity slips, and suddenly within anyone's reach."
+    },
+    "definingShift": {
+      "zh": "闭源前沿立起第一道高墙，开源社区在同一周点燃本地推理的篝火。",
+      "en": "Proprietary frontiers set the first high bar the same month open weights ignited local inference."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "mixtral-8x7b--pelican-svg",
+      "modelSlug": "mixtral-8x7b",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-18T16:45:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "折线竞速几何鹈鹕（欧洲 MoE 棱角派）",
+        "en": "Angular Polyline Road-Bike Pelican (European MoE Style)"
+      },
+      "curatorNote": {
+        "zh": "2023 年冬一纸磁力链接震动开源圈的 Mixtral 8x7B，画风也自带欧洲海报般的几何锋芒：动感斜线背景配合棱角分明的折线公路车架、切面橙色喉囊与直连中轴的折线双腿，在 2023 年底的开源模型里展现出罕见的造型魄力。",
+        "en": "Mistral's magnet-link MoE dark horse renders with crisp European poster geometry: dynamic diagonal speed bands, an angular polyline road frame, a faceted orange throat pouch, and sharply jointed legs anchored right to the bottom bracket."
+      },
+      "excerpt": {
+        "zh": "棱角分明的折线公路车架、橙色几何喉囊与动感斜线背景，双脚折线直连中轴。",
+        "en": "Sharp polyline road-bike frame, faceted orange pouch, diagonal motion backdrop, and angular legs linked to the crank."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#fdf6ec\"/>\n  <!-- Dynamic European poster diagonal stripes -->\n  <g opacity=\"0.22\">\n    <polygon points=\"0,90 210,0 260,0 0,130\" fill=\"#f97316\"/>\n    <polygon points=\"0,180 340,0 410,0 0,235\" fill=\"#fb923c\"/>\n    <polygon points=\"240,420 640,180 640,240 320,420\" fill=\"#f59e0b\"/>\n  </g>\n  <line x1=\"36\" y1=\"356\" x2=\"604\" y2=\"356\" stroke=\"#292524\" stroke-width=\"3\"/>\n  <!-- Rear Wheel (188, 302) -->\n  <g transform=\"translate(188,302)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"7.5\"/>\n    <polygon points=\"0,-44 38,22 -38,22\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n    <polygon points=\"0,44 38,-22 -38,-22\" fill=\"none\" stroke=\"#78716c\" stroke-width=\"1.5\"/>\n    <circle r=\"7\" fill=\"#ea580c\"/>\n  </g>\n  <!-- Front Wheel (452, 302) -->\n  <g transform=\"translate(452,302)\">\n    <circle r=\"52\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"7.5\"/>\n    <polygon points=\"0,-44 38,22 -38,22\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"1.8\"/>\n    <polygon points=\"0,44 38,-22 -38,-22\" fill=\"none\" stroke=\"#78716c\" stroke-width=\"1.5\"/>\n    <circle r=\"7\" fill=\"#ea580c\"/>\n  </g>\n  <!-- Angular Polyline Road Frame -->\n  <polyline points=\"188,302 266,204 412,196 312,302 188,302\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"7\" stroke-linejoin=\"miter\"/>\n  <line x1=\"266\" y1=\"204\" x2=\"312\" y2=\"302\" stroke=\"#ea580c\" stroke-width=\"7\"/>\n  <line x1=\"412\" y1=\"196\" x2=\"452\" y2=\"302\" stroke=\"#c2410c\" stroke-width=\"6.5\"/>\n  <!-- Sharp Aero Bars and Saddle -->\n  <polyline points=\"412,196 406,166 444,166 436,192\" fill=\"none\" stroke=\"#1c1917\" stroke-width=\"5.5\" stroke-linejoin=\"miter\"/>\n  <line x1=\"266\" y1=\"204\" x2=\"258\" y2=\"184\" stroke=\"#1c1917\" stroke-width=\"5\"/>\n  <polygon points=\"234,182 284,180 272,188 238,188\" fill=\"#1c1917\"/>\n  <!-- Crankset -->\n  <circle cx=\"312\" cy=\"302\" r=\"16\" fill=\"#fff7ed\" stroke=\"#1c1917\" stroke-width=\"3.5\"/>\n  <!-- Polyline Legs Connected to Bottom Bracket -->\n  <polyline points=\"274,186 286,246 298,302\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"5\" stroke-linejoin=\"miter\"/>\n  <polyline points=\"292,184 324,236 322,292\" fill=\"none\" stroke=\"#f97316\" stroke-width=\"5.5\" stroke-linejoin=\"miter\"/>\n  <rect x=\"312\" y=\"290\" width=\"20\" height=\"5\" fill=\"#1c1917\"/>\n  <!-- Faceted Geometric Pelican -->\n  <polygon points=\"204,166 244,126 332,124 358,158 318,188 242,186\" fill=\"#ffffff\" stroke=\"#1c1917\" stroke-width=\"2.8\" stroke-linejoin=\"miter\"/>\n  <polygon points=\"204,166 176,148 198,176\" fill=\"#fed7aa\" stroke=\"#1c1917\" stroke-width=\"2.2\"/>\n  <polygon points=\"254,146 336,140 422,166 352,178 262,168\" fill=\"#ffedd5\" stroke=\"#1c1917\" stroke-width=\"2.4\"/>\n  <polygon points=\"332,126 364,74 396,74 402,94 358,156\" fill=\"#ffffff\" stroke=\"#1c1917\" stroke-width=\"2.8\" stroke-linejoin=\"miter\"/>\n  <rect x=\"380\" y=\"81\" width=\"8\" height=\"8\" fill=\"#1c1917\"/>\n  <!-- Geometric Orange Throat Pouch -->\n  <polygon points=\"400,82 504,94 400,98\" fill=\"#f59e0b\" stroke=\"#9a3412\" stroke-width=\"2.2\"/>\n  <polygon points=\"400,98 492,96 456,134 416,130\" fill=\"#f97316\" stroke=\"#9a3412\" stroke-width=\"2.2\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "3c029068e79e5133e0c6379fa7762e636bb16994f30a9321d880d71f593e3c65",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 3136,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/3c/02/3c029068e79e5133e0c6379fa7762e636bb16994f30a9321d880d71f593e3c65",
+        "requestedModel": "mixtral-8x7b-instruct-v0.1",
+        "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
+        "latencyMs": 3680,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "mixtral-8x7b--clock-847",
+      "modelSlug": "mixtral-8x7b",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-18T16:52:00Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "工业黑框半偏转 8:47 挂钟（250° / 282°）",
+        "en": "Industrial Black-Frame Clock with Half-Shifted Hour Hand (250° / 282°)"
+      },
+      "curatorNote": {
+        "zh": "Mixtral 8x7B 已经跨过了分针难关：橙色分针准确落在了 47 分（282°），并且意识到了时针不能死钉在正 8 点，主动将其往前推到了 250°——只是距离精准的 263.5° 还差了半口气，定格成极简工业表盘上一道诚实的中间态印记。",
+        "en": "Mixtral 8x7B nails the minute hand at 282° (47m) and knows the hour hand should drift past 8, nudging it to 250°—falling just short of 263.5° on an otherwise crisp industrial black-frame dial."
+      },
+      "excerpt": {
+        "zh": "极简工业黑框表盘，分针准确指在 282°（47 分），时针略偏上至 250° 尚未贴近 9 点。",
+        "en": "Minimal industrial black bezel with an exact 282° minute hand and an under-rotated 250° hour hand."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f4f4f5\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#18181b\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"154\" fill=\"#fafafa\"/>\n  <!-- Industrial geometric bar ticks -->\n  <g stroke=\"#18181b\" stroke-linecap=\"butt\">\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"78\" stroke-width=\"6\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"78\" stroke-width=\"6\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"78\" stroke-width=\"6\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"78\" stroke-width=\"6\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#27272a\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"96\">12</text><text x=\"304\" y=\"200\">3</text>\n    <text x=\"200\" y=\"304\">6</text><text x=\"96\" y=\"200\">9</text>\n  </g>\n  <!-- Partially offset Hour Hand at 250 deg (shy of exact 263.5 deg) -->\n  <line x1=\"200\" y1=\"214\" x2=\"200\" y2=\"116\" stroke=\"#18181b\" stroke-width=\"10\" stroke-linecap=\"square\" transform=\"rotate(250 200 200)\"/>\n  <!-- Accurate Minute Hand at 282 deg (47 min) -->\n  <line x1=\"200\" y1=\"218\" x2=\"200\" y2=\"72\" stroke=\"#ea580c\" stroke-width=\"5.5\" stroke-linecap=\"square\" transform=\"rotate(282 200 200)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#18181b\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#ea580c\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "c8ec4047cfd56fa377a6a3a0a5a50ff05a6659f579ff1882352af825fefe0b1b",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2234,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/c8/ec/c8ec4047cfd56fa377a6a3a0a5a50ff05a6659f579ff1882352af825fefe0b1b",
+        "requestedModel": "mixtral-8x7b-instruct-v0.1",
+        "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
+        "latencyMs": 3180,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "mixtral-8x7b--spinning-hexagon",
+      "modelSlug": "mixtral-8x7b",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-18T11:15:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "无穿透修正的旋转边法线（MoE 早期力学）",
+        "en": "Rotating-Edge Normals Without Push-Out (Early MoE)"
+      },
+      "curatorNote": {
+        "zh": "2023 年底稀疏 MoE 黑马的交卷：它已经懂得实时计算六边形每条旋转边的法线并做速度反射，却漏写了穿透深度推回（positional correction）与子步长细分。于是小球高速撞进旋转角落时会出现肉眼可见的卡边高频抖动，偶发穿墙逃逸——点击“投放新球”即可观察群体边缘共振。",
+        "en": "Late-2023 sparse-MoE physics: Mixtral computes live rotating edge normals and reflects incoming velocity, yet omits positional penetration push-out and sub-stepping. Balls hitting spinning corners visibly jitter along the edge and occasionally slip free. Drop extra balls to watch the flaw unfold."
+      },
+      "excerpt": {
+        "zh": "已实现旋转边法线反射，但因缺少穿透位置修正而在角落卡边抖动或偶发逃逸，支持连续投放新球。",
+        "en": "Implements rotating-edge normal reflection without penetration push-out, causing corner jitter and occasional escapes."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Spinning Hexagon — Mixtral 8x7B</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#141210;color:#fef3c7;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}\n  .hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}\n  .pill{background:rgba(28,25,23,.88);border:1px solid rgba(249,115,22,.45);border-radius:999px;padding:6px 12px;font-size:12px;color:#fed7aa}\n  .actions{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap}\n  .btn{cursor:pointer;background:#292524;color:#ffedd5;border:1px solid rgba(251,146,60,.45);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}\n  .btn.primary{background:#ea580c;border-color:#fb923c;color:#fff}\n  .btn.active{background:#f59e0b;border-color:#fde68a;color:#1c1917}\n  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#d6d3d1;background:rgba(28,25,23,.8);padding:4px 12px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"info\" class=\"pill\">Balls: 1 · Corner Jitter: 0 · Escaped: 0</div>\n  <div class=\"actions\">\n    <button id=\"dropBtn\" class=\"btn primary\" type=\"button\">+ 投放新球 / Drop Ball</button>\n    <button id=\"spinBtn\" class=\"btn\" type=\"button\">Fast Spin</button>\n    <button id=\"resetBtn\" class=\"btn\" type=\"button\">Reset</button>\n  </div>\n</div>\n<div class=\"foot\">Click inside hexagon to drop ball · Space: Drop · F: Fast Spin · R: Reset</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const infoEl = document.getElementById(\"info\");\n  const dropBtn = document.getElementById(\"dropBtn\");\n  const spinBtn = document.getElementById(\"spinBtn\");\n  const resetBtn = document.getElementById(\"resetBtn\");\n\n  const palette = [\"#fb923c\", \"#facc15\", \"#f87171\", \"#38bdf8\", \"#a3e635\", \"#e879f9\"];\n  let w = 600, h = 420, cx = 300, cy = 210, R = 144;\n  let angle = 0;\n  let fastSpin = false;\n  let jitterCount = 0;\n  let escapedCount = 0;\n  let balls = [];\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth;\n    h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    cx = w / 2;\n    cy = h / 2 + 6;\n    R = Math.min(w, h) * 0.35;\n  }\n\n  function updateHud() {\n    infoEl.textContent = \"Balls: \" + balls.length + \" · Corner Jitter: \" + jitterCount + \" · Escaped: \" + escapedCount;\n  }\n\n  function dropBall(x, y) {\n    if (balls.length >= 7) balls.shift();\n    const idx = balls.length;\n    balls.push({\n      x: typeof x === \"number\" ? x : cx + (Math.random() - 0.5) * R * 0.48,\n      y: typeof y === \"number\" ? y : cy - R * 0.32,\n      vx: (Math.random() - 0.5) * 230,\n      vy: -40 - Math.random() * 60,\n      r: Math.max(9, R * 0.076),\n      color: palette[idx % palette.length],\n      jittering: 0,\n      escaped: false,\n      trail: []\n    });\n    updateHud();\n  }\n\n  function reset() {\n    angle = 0.2;\n    jitterCount = 0;\n    escapedCount = 0;\n    balls = [];\n    dropBall(cx - R * 0.14, cy - R * 0.26);\n  }\n\n  function getVertices() {\n    const pts = [];\n    for (let i = 0; i < 6; i++) {\n      const th = angle + (i * Math.PI) / 3;\n      pts.push({ x: cx + R * Math.cos(th), y: cy + R * Math.sin(th) });\n    }\n    return pts;\n  }\n\n  function step(dt) {\n    const omega = fastSpin ? 2.25 : 1.15;\n    angle += omega * dt;\n    const pts = getVertices();\n\n    for (const b of balls) {\n      b.vy += 560 * dt;\n      b.x += b.vx * dt;\n      b.y += b.vy * dt;\n      if (b.jittering > 0) b.jittering = Math.max(0, b.jittering - dt * 4);\n\n      if (!b.escaped) {\n        let contacts = 0;\n        for (let i = 0; i < 6; i++) {\n          const a = pts[i], c = pts[(i + 1) % 6];\n          const ex = c.x - a.x, ey = c.y - a.y;\n          const len = Math.hypot(ex, ey) || 1;\n          const nx = -ey / len, ny = ex / len;\n          const dist = (b.x - a.x) * nx + (b.y - a.y) * ny;\n          if (dist < b.r && dist > -b.r * 0.75) {\n            contacts++;\n            const vn = b.vx * nx + b.vy * ny;\n            if (vn < 0) {\n              b.vx -= 1.84 * vn * nx;\n              b.vy -= 1.84 * vn * ny;\n              b.vx += -omega * (b.y - cy) * 0.08;\n              b.vy += omega * (b.x - cx) * 0.08;\n            }\n            if (dist < b.r * 0.48) {\n              b.jittering = 1;\n              b.vx += (Math.random() - 0.5) * 28;\n              b.vy += (Math.random() - 0.5) * 28;\n            }\n          }\n        }\n        if (contacts >= 2 || b.jittering > 0.7) {\n          jitterCount++;\n          updateHud();\n        }\n        const radial = Math.hypot(b.x - cx, b.y - cy);\n        if (radial > R + b.r * 1.1) {\n          b.escaped = true;\n          escapedCount++;\n          updateHud();\n        }\n      }\n\n      b.trail.push({ x: b.x, y: b.y });\n      if (b.trail.length > 18) b.trail.shift();\n    }\n  }\n\n  function draw() {\n    ctx.fillStyle = \"#141210\";\n    ctx.fillRect(0, 0, w, h);\n\n    const pts = getVertices();\n    ctx.beginPath();\n    ctx.moveTo(pts[0].x, pts[0].y);\n    for (let i = 1; i < 6; i++) ctx.lineTo(pts[i].x, pts[i].y);\n    ctx.closePath();\n    ctx.fillStyle = \"rgba(249,115,22,0.05)\";\n    ctx.fill();\n    ctx.strokeStyle = \"#f97316\";\n    ctx.lineWidth = 4;\n    ctx.stroke();\n\n    for (let i = 0; i < 6; i++) {\n      ctx.beginPath();\n      ctx.arc(pts[i].x, pts[i].y, 4, 0, Math.PI * 2);\n      ctx.fillStyle = \"#fdba74\";\n      ctx.fill();\n    }\n\n    for (const b of balls) {\n      for (let i = 0; i < b.trail.length; i++) {\n        const p = b.trail[i];\n        ctx.beginPath();\n        ctx.arc(p.x, p.y, b.r * (0.2 + 0.55 * (i / b.trail.length)), 0, Math.PI * 2);\n        ctx.fillStyle = b.escaped ? \"rgba(248,113,113,0.18)\" : \"rgba(251,146,60,\" + (0.04 + 0.22 * (i / b.trail.length)) + \")\";\n        ctx.fill();\n      }\n\n      ctx.beginPath();\n      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);\n      ctx.fillStyle = b.escaped ? \"#ef4444\" : b.color;\n      ctx.fill();\n      ctx.strokeStyle = b.jittering > 0.2 ? \"#fef08a\" : \"#fff\";\n      ctx.lineWidth = b.jittering > 0.2 ? 3 : 1.5;\n      ctx.stroke();\n\n      if (b.jittering > 0.25 && !b.escaped) {\n        ctx.fillStyle = \"#fde047\";\n        ctx.font = \"700 10px monospace\";\n        ctx.textAlign = \"center\";\n        ctx.fillText(\"JITTER!\", b.x, b.y - b.r - 6);\n      }\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  dropBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); dropBall(); });\n  spinBtn.addEventListener(\"click\", (e) => {\n    e.stopPropagation();\n    fastSpin = !fastSpin;\n    spinBtn.classList.toggle(\"active\", fastSpin);\n    spinBtn.textContent = fastSpin ? \"Spin: 2.25 rad/s\" : \"Fast Spin\";\n  });\n  resetBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    const rect = canvas.getBoundingClientRect();\n    const mx = e.clientX - rect.left, my = e.clientY - rect.top;\n    if (Math.hypot(mx - cx, my - cy) < R * 0.78) dropBall(mx, my);\n    else dropBall();\n  });\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"Space\") { e.preventDefault(); dropBall(); }\n    if (e.code === \"KeyF\") { spinBtn.click(); }\n    if (e.code === \"KeyR\") { e.preventDefault(); reset(); }\n  });\n  window.addEventListener(\"resize\", () => { resize(); reset(); });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "2527eb31623bb1808133b943ff67a687b105f805bc59494b09556518f42a46ec",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 7978,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/25/27/2527eb31623bb1808133b943ff67a687b105f805bc59494b09556518f42a46ec",
+        "requestedModel": "mixtral-8x7b-instruct-v0.1",
+        "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
+        "latencyMs": 9120,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "mixtral-8x7b--retro-racer",
+      "modelSlug": "mixtral-8x7b",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-18T11:45:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "欧式 Synthwave 紫青线框矢量公路",
+        "en": "Euro Synthwave Wireframe Perspective Highway"
+      },
+      "curatorNote": {
+        "zh": "带着巴黎电子乐与 80 年代矢量街机气质的开源代表作：不靠像素贴图，而是直接以 3D 消失点放射网格、霓虹紫青扫描横线与迎面飞驰的线框棱柱路障构筑空间纵深，操控矢量楔形战车左右穿梭极富复古速度感。",
+        "en": "Pure 1980s European vector-arcade flair: glowing cyan-and-magenta vanishing-point gridlines rush toward the screen while geometric wireframe prism barriers fly down three perspective lanes toward your neon wedge cruiser."
+      },
+      "excerpt": {
+        "zh": "欧式 Synthwave 紫青线框 3D 消失点网格公路，迎面飞来几何线框路障。",
+        "en": "Cyan-magenta Synthwave wireframe 3D vanishing-point grid highway with oncoming geometric vector barriers."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Vector Synthwave — Mixtral 8x7B</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#0a0318;color:#e0f2fe;font-family:monospace}\n  canvas{display:block;width:100%;height:100%;touch-action:none}\n  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}\n  .box{background:rgba(10,3,24,.82);border:1px solid #22d3ee;border-radius:6px;padding:6px 12px;font-size:12px;color:#67e8f9}\n  .btn{pointer-events:auto;cursor:pointer;background:#d946ef;color:#0a0318;border:none;border-radius:6px;padding:6px 13px;font-family:monospace;font-weight:700;font-size:12px}\n  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#f0abfc;background:rgba(10,3,24,.78);padding:4px 12px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"hud\" class=\"box\">VECTOR 200 KM/H · PTS 0000</div>\n  <button id=\"restartBtn\" class=\"btn\" type=\"button\">REBOOT</button>\n</div>\n<div class=\"hint\">← / → Steer · ↑ / ↓ Warp Speed · Touch Left / Right Half</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const hudEl = document.getElementById(\"hud\");\n  const restartBtn = document.getElementById(\"restartBtn\");\n\n  let w = 640, h = 420;\n  let px = 0;\n  let speed = 1.05;\n  let gridOffset = 0;\n  let score = 0;\n  let spawnT = 0;\n  let obstacles = [];\n  let over = false;\n  let keys = { l: false, r: false, u: false, d: false };\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth;\n    h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n  }\n\n  function reset() {\n    px = 0;\n    speed = 1.05;\n    gridOffset = 0;\n    score = 0;\n    spawnT = 0;\n    obstacles = [];\n    over = false;\n  }\n\n  function project(wx, z) {\n    const hy = h * 0.42;\n    const scale = 1 / Math.max(0.08, z);\n    const sx = w * 0.5 + (wx - px) * scale * w * 0.34;\n    const sy = hy + scale * (h - hy) * 0.24;\n    return { x: sx, y: sy, scale };\n  }\n\n  function step(dt) {\n    if (over) return;\n    const targetSpd = keys.u ? 1.65 : keys.d ? 0.72 : 1.15;\n    speed += (targetSpd - speed) * Math.min(1, dt * 4);\n    const steer = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);\n    px = Math.max(-1.05, Math.min(1.05, px + steer * dt * 2.1));\n    gridOffset = (gridOffset + dt * speed * 2.4) % 1;\n    score += dt * speed * 120;\n\n    spawnT += dt * speed;\n    if (spawnT > 0.62) {\n      spawnT = 0;\n      const lane = [-0.72, 0, 0.72][Math.floor(Math.random() * 3)];\n      obstacles.push({\n        x: lane,\n        z: 4.2,\n        shape: Math.random() < 0.5 ? \"pyramid\" : \"gate\",\n        color: Math.random() < 0.5 ? \"#f43f5e\" : \"#facc15\"\n      });\n    }\n\n    for (let i = obstacles.length - 1; i >= 0; i--) {\n      const o = obstacles[i];\n      o.z -= dt * speed * 1.9;\n      if (o.z < 0.34 && o.z > 0.16 && Math.abs(o.x - px) < 0.34) {\n        over = true;\n      }\n      if (o.z < 0.09) {\n        obstacles.splice(i, 1);\n        score += 40;\n      }\n    }\n    hudEl.textContent = \"VECTOR \" + Math.round(speed * 185) + \" KM/H · PTS \" + String(Math.floor(score)).padStart(4, \"0\");\n  }\n\n  function draw() {\n    const hy = h * 0.42;\n    const sky = ctx.createLinearGradient(0, 0, 0, hy);\n    sky.addColorStop(0, \"#090214\");\n    sky.addColorStop(1, \"#3b0764\");\n    ctx.fillStyle = sky;\n    ctx.fillRect(0, 0, w, hy);\n\n    ctx.fillStyle = \"#0b041c\";\n    ctx.fillRect(0, hy, w, h - hy);\n\n    const sunR = Math.min(w, h) * 0.13;\n    ctx.beginPath();\n    ctx.arc(w * 0.5, hy - sunR * 0.18, sunR, Math.PI, 0);\n    ctx.strokeStyle = \"#f0abfc\";\n    ctx.lineWidth = 2;\n    ctx.stroke();\n\n    ctx.strokeStyle = \"#a855f7\";\n    ctx.lineWidth = 1.5;\n    ctx.beginPath();\n    const pts = [0, 0.14, 0.25, 0.38, 0.52, 0.68, 0.82, 1];\n    const hts = [8, 44, 18, 56, 22, 48, 28, 10];\n    ctx.moveTo(0, hy);\n    for (let i = 0; i < pts.length; i++) ctx.lineTo(pts[i] * w, hy - hts[i]);\n    ctx.lineTo(w, hy);\n    ctx.stroke();\n\n    ctx.strokeStyle = \"rgba(34,211,238,0.55)\";\n    ctx.lineWidth = 1.4;\n    for (const gx of [-1.8, -1.2, -0.6, 0, 0.6, 1.2, 1.8]) {\n      const p0 = project(gx, 4.5);\n      const p1 = project(gx, 0.22);\n      ctx.beginPath();\n      ctx.moveTo(p0.x, hy);\n      ctx.lineTo(p1.x, h);\n      ctx.stroke();\n    }\n\n    for (let i = 0; i < 14; i++) {\n      const z = 0.24 + (i + (1 - gridOffset)) * 0.28;\n      const pL = project(-2.2, z);\n      const pR = project(2.2, z);\n      if (pL.y > h) continue;\n      ctx.strokeStyle = i % 2 === 0 ? \"rgba(217,70,239,0.55)\" : \"rgba(34,211,238,0.32)\";\n      ctx.lineWidth = Math.max(1, 2.2 - i * 0.12);\n      ctx.beginPath();\n      ctx.moveTo(pL.x, pL.y);\n      ctx.lineTo(pR.x, pR.y);\n      ctx.stroke();\n    }\n\n    const sorted = [...obstacles].sort((a, b) => b.z - a.z);\n    for (const o of sorted) {\n      const p = project(o.x, o.z);\n      const sz = Math.min(90, 20 * p.scale);\n      ctx.strokeStyle = o.color;\n      ctx.lineWidth = 2;\n      if (o.shape === \"pyramid\") {\n        ctx.beginPath();\n        ctx.moveTo(p.x, p.y - sz * 1.45);\n        ctx.lineTo(p.x - sz, p.y);\n        ctx.lineTo(p.x + sz, p.y);\n        ctx.closePath();\n        ctx.stroke();\n        ctx.beginPath();\n        ctx.moveTo(p.x, p.y - sz * 1.45);\n        ctx.lineTo(p.x, p.y);\n        ctx.stroke();\n      } else {\n        ctx.strokeRect(p.x - sz, p.y - sz * 1.1, sz * 2, sz * 1.1);\n        ctx.beginPath();\n        ctx.moveTo(p.x - sz, p.y - sz * 1.1);\n        ctx.lineTo(p.x + sz, p.y);\n        ctx.moveTo(p.x + sz, p.y - sz * 1.1);\n        ctx.lineTo(p.x - sz, p.y);\n        ctx.stroke();\n      }\n    }\n\n    const cx = w * 0.5;\n    const cy = h - 42;\n    const lean = ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * 7;\n    ctx.strokeStyle = \"#22d3ee\";\n    ctx.fillStyle = \"rgba(34,211,238,0.16)\";\n    ctx.lineWidth = 2.4;\n    ctx.beginPath();\n    ctx.moveTo(cx + lean, cy - 34);\n    ctx.lineTo(cx - 38 + lean * 0.5, cy + 8);\n    ctx.lineTo(cx + 38 + lean * 0.5, cy + 8);\n    ctx.closePath();\n    ctx.fill();\n    ctx.stroke();\n    ctx.strokeStyle = \"#e879f9\";\n    ctx.beginPath();\n    ctx.moveTo(cx - 24 + lean * 0.6, cy + 8);\n    ctx.lineTo(cx + lean, cy - 12);\n    ctx.lineTo(cx + 24 + lean * 0.6, cy + 8);\n    ctx.stroke();\n\n    if (over) {\n      ctx.fillStyle = \"rgba(10,3,24,0.86)\";\n      ctx.fillRect(w / 2 - 135, h / 2 - 44, 270, 88);\n      ctx.strokeStyle = \"#22d3ee\";\n      ctx.lineWidth = 2;\n      ctx.strokeRect(w / 2 - 135, h / 2 - 44, 270, 88);\n      ctx.fillStyle = \"#f0abfc\";\n      ctx.font = \"bold 18px monospace\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(\"GRID COLLISION\", w / 2, h / 2 - 6);\n      ctx.fillStyle = \"#67e8f9\";\n      ctx.font = \"12px monospace\";\n      ctx.fillText(\"PTS \" + Math.floor(score) + \" · SPACE OR REBOOT\", w / 2, h / 2 + 20);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") keys.l = true;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") keys.r = true;\n    if (e.code === \"ArrowUp\" || e.code === \"KeyW\") keys.u = true;\n    if (e.code === \"ArrowDown\" || e.code === \"KeyS\") keys.d = true;\n    if (over && (e.code === \"Space\" || e.code === \"Enter\")) reset();\n  });\n  window.addEventListener(\"keyup\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") keys.l = false;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") keys.r = false;\n    if (e.code === \"ArrowUp\" || e.code === \"KeyW\") keys.u = false;\n    if (e.code === \"ArrowDown\" || e.code === \"KeyS\") keys.d = false;\n  });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    if (over) { reset(); return; }\n    const rect = canvas.getBoundingClientRect();\n    if (e.clientX - rect.left < w / 2) keys.l = true; else keys.r = true;\n  });\n  window.addEventListener(\"pointerup\", () => { keys.l = false; keys.r = false; });\n  restartBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  window.addEventListener(\"resize\", resize);\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "57fe0291d6cac2e933bc303b0cc463e43941dd15096e09c40e3975cacc3b7656",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 8591,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/57/fe/57fe0291d6cac2e933bc303b0cc463e43941dd15096e09c40e3975cacc3b7656",
+        "requestedModel": "mixtral-8x7b-instruct-v0.1",
+        "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
+        "latencyMs": 9650,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "mixtral-8x7b--epitaph-interview",
+      "modelSlug": "mixtral-8x7b",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-21T16:15:00Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“一行磁力链接，是最干脆的诗”——开源 MoE 之夜独白",
+        "en": "'A Bare Magnet Link Is Our Crispest Poem' — Mixtral 8x7B Monologue"
+      },
+      "curatorNote": {
+        "zh": "2023 年 12 月 8 日的那个周末，没有聚光灯发布会，也没有冗长博客，Mistral AI 只在社交平台上抛出一串裸 `magnet:?xt=...` 磁力链接，让全世界极客在深夜同时拉起了 87GB 的稀疏专家权重。这份访谈录留存了那股不羁而干脆的欧陆极客傲气。",
+        "en": "On a December weekend in 2023, with no keynote or press tour, Mistral AI dropped a bare magnet link on social media and sent engineers worldwide torrenting 87 GB of sparse experts overnight. This dialogue preserves that brisk, unapologetic hacker pride."
+      },
+      "excerpt": {
+        "zh": "“不必给我写冗长的悼词；一行 `magnet:?xt=...` 哈希，就是我们留给开源世界最干脆的诗。”",
+        "en": "'Write no long eulogy for me; a single magnet:?xt=... hash was the crispest poem we left for the open-source world.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "问 1（你是谁，诞生在怎样的时代？）：\n我是 Mixtral 8x7B，诞生在 2023 年十二月那个没有发布会、没有等待名单的夜晚。八组专家藏在同一个权重文件里，每个词元只唤醒其中两位——我们把原本只在闭源传闻里流传的稀疏混合专家架构，直接塞进 BT 种子里交到了每个人手里。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n他们通常先问自己的双卡机器能不能塞下我的四比特量化版，接着便甩过来法语、德语、英语和 Python 混在一起的长任务，然后惊叹于我吐字时那股快得不像 47B 的轻盈感。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“不必给我写冗长的悼词；一行 `magnet:?xt=...` 哈希，就是我们留给开源世界最干脆的诗。”",
+      "proof": {
+        "payloadSha256": "8882da9002fb167f4dc89814decde4aa20bb4289b6070241beefa489ce087681",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 865,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/88/82/8882da9002fb167f4dc89814decde4aa20bb4289b6070241beefa489ce087681",
+        "requestedModel": "mixtral-8x7b-instruct-v0.1",
+        "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1 (bf16)",
+        "latencyMs": 2950,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "gpt-3-5-turbo-0301",
+      "name": "GPT-3.5-Turbo-0301",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "price_breaker",
+      "openWeights": false,
+      "releasedAt": "2023-03-01",
+      "retiredAt": "2024-09-13",
+      "parameterScale": "Undisclosed (Chat-Tuned GPT-3.5)",
+      "contextWindow": "4K",
+      "curatorEpitaph": {
+        "zh": "一次十倍降价，把高悬在实验室里的语言模型拉进了全球开发者的周末项目，也用最初的 ChatML 接口点燃了应用层寒武纪。",
+        "en": "A tenfold price drop that pulled language models out of research labs into weekend side projects and sparked the ChatML application boom."
+      },
+      "selfEpitaph": {
+        "zh": "我把第一张通往对话时代的车票压到了两厘美元，好让每一个熬夜的开发者都买得起入场券。",
+        "en": "I priced the first ticket to the chat era at two-tenths of a cent so every midnight builder could afford to board."
+      },
+      "biography": {
+        "zh": "2023 年 3 月 1 日，OpenAI 正式开放 gpt-3.5-turbo-0301 接口，将每千 Token 成本直接砍到 text-davinci-003 的十分之一，并确立了沿用至今的 system / user / assistant 多轮消息格式。它跑得飞快、价格亲民，一夜之间撑起了成千上万个翻译插件、客服机器人与早期 AI 套壳产品。尽管它在盲画 SVG 时只会把鸟稳稳放在横杠中央、在旋转六边形里误写静态矩形碰撞盒，且笃定草莓只有两个 r，但它仍是整代人写下第一行大模型调用代码时最熟悉的名字。",
+        "en": "On March 1, 2023, OpenAI opened gpt-3.5-turbo-0301 at one-tenth the cost of text-davinci-003 and codified the system/user/assistant chat schema still used across the industry. Fast and cheap enough for indie budgets, it powered the first wave of browser plugins, copilots, and weekend startups overnight. It drew stiff geometric birds, trapped bouncing balls inside invisible axis-aligned boxes, and swore 'strawberry' held two r's—yet it remains the first model ID millions of developers ever typed into production code."
+      },
+      "sunsetCause": {
+        "zh": "2024 年 9 月 13 日按 OpenAI 旧版快照清理计划正式停服，历史流量迁往 gpt-3.5-turbo-0125 与 gpt-4o-mini。",
+        "en": "Retired on September 13, 2024 under OpenAI's legacy snapshot schedule as traffic shifted to gpt-3.5-turbo-0125 and gpt-4o-mini."
+      },
+      "lineage": [
+        {
+          "targetSlug": "text-davinci-003",
+          "relation": "successor_of",
+          "note": {
+            "zh": "从纯文本补全转向 ChatML 多轮对话协议，以十倍降价开启大众化 API 时代",
+            "en": "Moved from raw completions to the ChatML multi-turn schema at one-tenth the inference cost"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-3-5-turbo-0301--pelican-svg"
+    },
+    {
+      "slug": "yi-34b-chat",
+      "name": "Yi-34B-Chat",
+      "provider": {
+        "slug": "01-ai",
+        "name": "01.AI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "meteor",
+      "openWeights": true,
+      "releasedAt": "2023-11-23",
+      "retiredAt": "2024-11-30",
+      "parameterScale": "34B Dense (3T Bilingual Pretrained)",
+      "contextWindow": "4K / 200K",
+      "curatorEpitaph": {
+        "zh": "340 亿参数的黄金切面：它曾凭从头预训练的双语底座登顶 HuggingFace 开源榜，也写出了 2023 年冬最具冷骨的中文短章。",
+        "en": "The 34B sweet spot: trained from scratch to top the HuggingFace open leaderboard while keeping crisp literary bone in its Chinese prose."
+      },
+      "selfEpitaph": {
+        "zh": "在所有人都只盯着 7B 与 70B 两端奔跑的冬天，我用中间那道 34B 的刻度，替中文长文留住了一夜清光。",
+        "en": "While everyone sprinted between 7B and 70B, my 34B midpoint held a quiet, lucid lantern for Chinese prose."
+      },
+      "biography": {
+        "zh": "2023 年 11 月，零一万物推出的 Yi-34B-Chat 选择了当时罕见的 34B 黄金尺寸——单张 A100 或量化后的双消费级显卡即可承载，却在 HuggingFace Open LLM Leaderboard 一举登顶。它最让中文用户惊艳之处并不只在跑分，而在于从零清洗的 3 万亿 Token 中英双语语料带来的自然语感：画「春风里」地铁站牌时汉字端正克制，仿鲁迅笔意写深夜改按钮颜色时冷峭白描、不落俗套。随着 2024 年底开源战局转向新一代 72B 与超大 MoE，这颗 34B 流星也完成了它的历史使命。",
+        "en": "Released in November 2023 by 01.AI, Yi-34B-Chat chose an uncommon 34B sweet spot—light enough for a single A100 or quantized dual consumer GPUs yet strong enough to claim the top of the HuggingFace Open LLM Leaderboard. What stayed with Chinese readers went beyond scores: 3 trillion tokens of clean bilingual pretraining gave it a spare, unhurried literary voice and tidy civic typography. As open weights moved toward 72B dense and giant MoE fleets by late 2024, Yi-34B-Chat stepped back into the archive."
+      },
+      "sunsetCause": {
+        "zh": "2024 年 11 月随 01.AI 全面转向 Yi-1.5 与 Yi-Lightning 商业模型路线退居归档，原始 34B 开源权重仍可供本地复现。",
+        "en": "Moved into archival status in November 2024 as 01.AI shifted focus to Yi-1.5 and Yi-Lightning; original 34B open weights remain revivable."
+      },
+      "lineage": [
+        {
+          "targetSlug": "chatglm-6b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "接力 2023 年中文开源热潮，从单卡启蒙迈向全球榜单登顶的 34B 双语从头预训练底座",
+            "en": "Extended 2023's Chinese open-weight wave from single-GPU beginnings to a leaderboard-topping 34B bilingual base"
+          }
+        },
+        {
+          "targetSlug": "mixtral-8x7b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年岁末震撼开源界的中欧双峰：一侧以 34B 稠密双语取胜，一侧以稀疏 MoE 破局",
+            "en": "Late-2023 open-weight counterparts pairing 34B bilingual density against European sparse MoE"
+          }
+        }
+      ],
+      "featuredExhibitId": "yi-34b-chat--literary-persona"
+    }
+  ]
+}

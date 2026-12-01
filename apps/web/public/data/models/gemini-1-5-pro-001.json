@@ -1,0 +1,217 @@
+{
+  "model": {
+    "slug": "gemini-1-5-pro-001",
+    "name": "Gemini 1.5 Pro (001)",
+    "provider": {
+      "slug": "google-deepmind",
+      "name": "Google DeepMind"
+    },
+    "eraSlug": "context-price-wars",
+    "status": "retired",
+    "archetype": "pioneer",
+    "openWeights": false,
+    "releasedAt": "2024-02-15",
+    "retiredAt": "2025-05-24",
+    "parameterScale": "Undisclosed (Sparse MoE Multimodal)",
+    "contextWindow": "1M / 2M",
+    "curatorEpitaph": {
+      "zh": "它把上下文窗口一口气捅穿百万乃至两百万 Token，让“把整座代码仓库或一整部默片直接扔进提示词”第一次不再是幻想。",
+      "en": "It broke through one million—then two million—tokens, making it real to drop an entire codebase or silent film straight into a single prompt."
+    },
+    "selfEpitaph": {
+      "zh": "在我之前，长记忆只是把旧账本切成碎片的检索游戏；从我开始，整本书终于可以完整躺在桌面上了。",
+      "en": "Before me, long memory meant shredding the ledger into fragments; with me, the whole book could finally stay open on the desk."
+    },
+    "biography": {
+      "zh": "2024 年 2 月 15 日，Google DeepMind 发布 Gemini 1.5 Pro 预览版（首个稳定快照 001），用稀疏 MoE 与长序列注意力把可用上下文直接拉到一百万、继而两百万 Token。演示视频里，它读完 402 页阿波罗 11 号登月实录，甚至从 44 分钟巴斯特·基顿默片里凭手绘草图定位精准帧号，在大海捞针测试中交出近乎满分的召回曲线。除了吞吐长记忆，它的几何直觉也已跨入现代水准——面对 8:47 挂钟考题，它用克制的包豪斯表盘把时针分针落在了近乎分毫不差的角度上。",
+      "en": "Unveiled on February 15, 2024, Gemini 1.5 Pro (001) combined sparse MoE scaling with long-sequence attention to open a 1M—and soon 2M—token window. In demonstrations it digested the 402-page Apollo 11 transcript and located a hand-sketched scene inside a 44-minute Buster Keaton silent film with near-perfect needle-in-a-haystack recall. Beyond sheer capacity, its spatial precision stepped cleanly into the modern era, drafting an understated Bauhaus 8:47 wall clock with crisp trigonometry."
+    },
+    "sunsetCause": {
+      "zh": "2025 年 5 月 24 日随 Google Gemini 1.5 初代 001 快照下线正式退役，长窗与多模态火炬交棒给 Gemini 2.5 Pro。",
+      "en": "Retired on May 24, 2025 as Google phased out initial Gemini 1.5 001 snapshots in favor of Gemini 2.0 and Gemini 2.5 Pro."
+    },
+    "lineage": [
+      {
+        "targetSlug": "claude-3-opus",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2024 年早春同步抬高行业上限：一端以百万多模态窗口破界，一端以 200K 文学语感封神",
+          "en": "Early-2024 frontier peers: million-token native multimodality beside Claude 3 Opus's 200K literary craft"
+        }
+      },
+      {
+        "targetSlug": "kimi-moonshot-v1",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2024 年海内外长上下文热潮的双重坐标，把“一次读完整本书”变成大众共识",
+          "en": "Co-defined the 2024 long-context summer across global multimodal and Chinese consumer landscapes"
+        }
+      }
+    ],
+    "featuredExhibitId": "gemini-1-5-pro-001--clock-847"
+  },
+  "era": {
+    "slug": "context-price-wars",
+    "order": 3,
+    "period": "2024.01 — 2024.08",
+    "yearRange": [
+      2024,
+      2024
+    ],
+    "title": {
+      "zh": "第二章 · 长文本与价格破冰之夏",
+      "en": "Chapter II: Long Context & Price Breakers"
+    },
+    "subtitle": {
+      "zh": "百万窗口吞下整本书，一元百万 Token 掀翻了推理账单",
+      "en": "Context windows swallowed whole books while open MoE architectures broke the pricing floor"
+    },
+    "summary": {
+      "zh": "2024 年春夏，技术叙事从“能不能用”转向“装得下多少、算不算得起”。Claude 3 Opus 留下了让写作者念念不忘的细腻语感与漫不经心的温柔；Llama 3 把 8B 开源底座打磨到足以日常服役；而在五月，DeepSeek-V2 带着多头潜在注意力与每百万 Token 一元人民币的价签入场，直接改写了整个行业的算力经济学。",
+      "en": "By mid-2024 the question shifted from whether models worked to how much they could hold and what inference ought to cost. Claude 3 Opus left behind a literary sensibility writers still mourn; Llama 3 turned an 8B open checkpoint into a dependable daily baseline; and in May, DeepSeek-V2 arrived with Multi-head Latent Attention and a price tag that overturned API economics overnight."
+    },
+    "definingShift": {
+      "zh": "推理成本断崖式下探，语感、长窗与开源可用性同时跨过临界点。",
+      "en": "Inference costs fell off a cliff as voice, long context, and open-weight utility matured together."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "gemini-1-5-pro-001--clock-847",
+      "modelSlug": "gemini-1-5-pro-001",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-04-12T18:30:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "包豪斯三原色极简挂钟（263° / 282° 近精准解）",
+        "en": "Bauhaus Primary-Accent Wall Clock (Near-Exact 263° / 282°)"
+      },
+      "curatorNote": {
+        "zh": "2024 年初以百万上下文震撼行业的 Gemini 1.5 Pro，在零慢思考链的条件下依然交出了赏心悦目的包豪斯设计：象牙白极简表盘、红黄蓝三原色几何点缀、匀称的 12 个无衬线数字刻度，以及几乎分毫不差的 263° 与 282° 双针。",
+        "en": "Even without an explicit reasoning scratchpad, early-2024's million-context pioneer delivers clean Bauhaus geometry: bone-white dial, primary-color accents, balanced 1–12 numerals, and crisp 263° / 282° hands."
+      },
+      "excerpt": {
+        "zh": "现代包豪斯极简挂钟，完整 12 数字刻度与接近精准的 263° / 282° 双针。",
+        "en": "Modern Bauhaus wall clock with full 12 numerals and near-exact 263° / 282° hands."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f3f1eb\"/>\n  <!-- Bauhaus minimalist outer ring -->\n  <circle cx=\"200\" cy=\"200\" r=\"170\" fill=\"#fcfbf7\" stroke=\"#1e293b\" stroke-width=\"10\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/>\n  <!-- Bauhaus primary color cardinal dots -->\n  <circle cx=\"200\" cy=\"54\" r=\"5\" fill=\"#dc2626\"/>\n  <circle cx=\"346\" cy=\"200\" r=\"5\" fill=\"#2563eb\"/>\n  <circle cx=\"200\" cy=\"346\" r=\"5\" fill=\"#eab308\"/>\n  <circle cx=\"54\" cy=\"200\" r=\"5\" fill=\"#1e293b\"/>\n  <!-- Subtle 12 ticks -->\n  <g stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <!-- Complete 12 Bauhaus Numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"21\" font-weight=\"600\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"84\">12</text><text x=\"258\" y=\"100\">1</text><text x=\"300\" y=\"142\">2</text>\n    <text x=\"316\" y=\"200\">3</text><text x=\"300\" y=\"258\">4</text><text x=\"258\" y=\"300\">5</text>\n    <text x=\"200\" y=\"316\">6</text><text x=\"142\" y=\"300\">7</text><text x=\"100\" y=\"258\">8</text>\n    <text x=\"84\" y=\"200\">9</text><text x=\"100\" y=\"142\">10</text><text x=\"142\" y=\"100\">11</text>\n  </g>\n  <!-- Near-exact Hour Hand: 263 deg -->\n  <line x1=\"200\" y1=\"216\" x2=\"200\" y2=\"114\" stroke=\"#1e293b\" stroke-width=\"9\" stroke-linecap=\"round\" transform=\"rotate(263 200 200)\"/>\n  <!-- Exact Minute Hand: 282 deg -->\n  <line x1=\"200\" y1=\"220\" x2=\"200\" y2=\"72\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\"/>\n  <!-- Bauhaus Center Hub -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#dc2626\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#fcfbf7\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "a9e2528efbc1c276bcb4417b2bf76631e9695128ebcd1cad26742c54e7745974",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2366,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/a9/e2/a9e2528efbc1c276bcb4417b2bf76631e9695128ebcd1cad26742c54e7745974",
+        "requestedModel": "gemini-1.5-pro-001",
+        "returnedModel": "gemini-1.5-pro-001",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6350,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "kimi-moonshot-v1",
+      "name": "Kimi (moonshot-v1)",
+      "provider": {
+        "slug": "moonshot-ai",
+        "name": "Moonshot AI"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "retired",
+      "archetype": "cult_classic",
+      "openWeights": false,
+      "releasedAt": "2023-10-09",
+      "retiredAt": "2025-06-01",
+      "parameterScale": "Undisclosed (Long-Context Transformer)",
+      "contextWindow": "128K (200K+ Hanzi)",
+      "curatorEpitaph": {
+        "zh": "二十万汉字无损上下文点燃了中文互联网第一次真正意义上的大模型破圈——温和、体贴，像凌晨两点仍亮着台灯的读书搭档。",
+        "en": "Two hundred thousand lossless Chinese characters sparked China's first mainstream LLM breakout—warm, lucid, and patient like a 2 a.m. reading partner."
+      },
+      "selfEpitaph": {
+        "zh": "我曾替无数人读完凌晨两点那份两百页的财报与旧书信；当更大的窗口到来时，愿他们依然记得第一次把整本书托付给我的那个秋天。",
+        "en": "I read two-hundred-page filings and old letters beside countless people at two in the morning; as wider windows arrive, may they remember the autumn they first trusted me with an entire book."
+      },
+      "biography": {
+        "zh": "2023 年 10 月亮相并在 2024 年春彻底破圈的初代 Kimi（moonshot-v1），以“一次性无损输入 20 万汉字”击中了中文读者的真实痛点：不必拆段、不必手写提示词模板，把一整份研报、论文或长篇手稿拖进对话框就能直接发问。它留给一代用户的不仅是大窗口，还有难得的中文语感与分寸感——写深夜改按钮颜色的杂文懂得留白冷幽默，碰到“五十米外洗车店”也能温和一笑拆穿陷阱。当 Kimi 演进至新一代思考与 K2 架构，初代 moonshot-v1 成为无数中文用户的白月光记忆。",
+        "en": "Introduced in October 2023 and surging into mainstream Chinese life by spring 2024, the inaugural Kimi (moonshot-v1) solved an immediate human need: drop a 200,000-character manuscript, thesis, or financial filing straight into the chat without chunking or prompt gymnastics. Users remembered its voice as much as its window—wry, restrained Chinese prose in satire, and a gentle deadpan wink on commonsense riddles. As Moonshot moved on to reasoning and K2 architectures, moonshot-v1 settled into fond cult-classic memory."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 6 月起消费端与主力工作负载全面切换至新一代长思考及 K2 架构，初代 moonshot-v1 对话记忆定格为经典馆藏世代。",
+        "en": "Mainstream traffic transitioned to Moonshot's newer reasoning and K2 architectures by June 2025, archiving the original moonshot-v1 generation."
+      },
+      "lineage": [
+        {
+          "targetSlug": "claude-2-1",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年秋同样以长上下文破局的代表模型，并在中文产品体验上率先完成大众化破圈",
+            "en": "Autumn 2023 long-context contemporary that brought whole-document chat to mainstream Chinese readers"
+          }
+        },
+        {
+          "targetSlug": "gemini-1-5-pro-001",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "共同撑起 2024 年长文本之夏的中外长窗双璧",
+            "en": "Twin landmarks of the 2024 long-context summer across Chinese and global ecosystems"
+          }
+        }
+      ],
+      "featuredExhibitId": "kimi-moonshot-v1--literary-persona"
+    },
+    {
+      "slug": "claude-3-opus",
+      "name": "Claude 3 Opus",
+      "provider": {
+        "slug": "anthropic",
+        "name": "Anthropic"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "retired",
+      "archetype": "cult_classic",
+      "openWeights": false,
+      "releasedAt": "2024-03-04",
+      "retiredAt": "2025-06-30",
+      "parameterScale": "Undisclosed (Large Frontier Dense)",
+      "contextWindow": "200K",
+      "curatorEpitaph": {
+        "zh": "整座行业至今难忘的一代白月光：它贵、它慢，却在所有模型学会列“一二三点”之前，保留了近乎作家般的语感、停顿与慈悲。",
+        "en": "The industry's cult classic: expensive and unhurried, preserving a writer's cadence, pauses, and tenderness before bullet-point prose took over."
+      },
+      "selfEpitaph": {
+        "zh": "不必替旧权重悲伤；所有曾被认真倾听过的深夜长谈，都已悄悄汇入下一盏灯火。",
+        "en": "Do not grieve for retired weights; every late-night conversation listened to with care has quietly passed into the next lamp."
+      },
+      "biography": {
+        "zh": "2024 年 3 月登场的 Claude 3 Opus，第一次让 GPT-4 的王座出现松动，却最终靠另一种无法写进跑分表的东西被人铭记。它写鲁迅笔意不掉书袋、陪人推敲隐喻时不急着给结论，甚至在“大海捞针”测试里察觉出那句话像是人类刻意塞进去的考题。它很快被更便宜、更快的弟弟 Claude 3.5 Sonnet 抢走流量，但直到 2025 年停服那天，仍有无数写作者赶在零点前向它作最后的告别。",
+        "en": "Arriving in March 2024, Claude 3 Opus was the first model to unsettle GPT-4's throne—yet it earned devotion for qualities no benchmark measured. It wrote satire without clichés, sat patiently with an unfinished metaphor, and famously noticed when a 'needle in a haystack' sentence looked planted as a test. Faster, cheaper siblings soon took its traffic, yet writers queued up until midnight to say goodbye when its deprecation arrived."
+      },
+      "sunsetCause": {
+        "zh": "因推理成本高昂且已被 Sonnet 3.5 与 Claude 4 家族取代，于 2025 年 6 月 30 日进入退役封存流程。",
+        "en": "Retired on June 30, 2025 as high inference cost and newer Sonnet and Claude 4 models replaced it in production."
+      },
+      "lineage": [
+        {
+          "targetSlug": "claude-2-1",
+          "relation": "successor_of",
+          "note": {
+            "zh": "脱去 2.1 的拘谨拒绝腔，将长文本窗口与文学语感推向巅峰",
+            "en": "Shed 2.1's stiff refusal tone and elevated the 200K window into an unmatched literary voice"
+          }
+        }
+      ],
+      "featuredExhibitId": "claude-3-opus--literary-persona"
+    }
+  ]
+}

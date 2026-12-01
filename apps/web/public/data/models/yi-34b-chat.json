@@ -1,0 +1,258 @@
+{
+  "model": {
+    "slug": "yi-34b-chat",
+    "name": "Yi-34B-Chat",
+    "provider": {
+      "slug": "01-ai",
+      "name": "01.AI"
+    },
+    "eraSlug": "cambrian-fireworks",
+    "status": "retired",
+    "archetype": "meteor",
+    "openWeights": true,
+    "releasedAt": "2023-11-23",
+    "retiredAt": "2024-11-30",
+    "parameterScale": "34B Dense (3T Bilingual Pretrained)",
+    "contextWindow": "4K / 200K",
+    "curatorEpitaph": {
+      "zh": "340 亿参数的黄金切面：它曾凭从头预训练的双语底座登顶 HuggingFace 开源榜，也写出了 2023 年冬最具冷骨的中文短章。",
+      "en": "The 34B sweet spot: trained from scratch to top the HuggingFace open leaderboard while keeping crisp literary bone in its Chinese prose."
+    },
+    "selfEpitaph": {
+      "zh": "在所有人都只盯着 7B 与 70B 两端奔跑的冬天，我用中间那道 34B 的刻度，替中文长文留住了一夜清光。",
+      "en": "While everyone sprinted between 7B and 70B, my 34B midpoint held a quiet, lucid lantern for Chinese prose."
+    },
+    "biography": {
+      "zh": "2023 年 11 月，零一万物推出的 Yi-34B-Chat 选择了当时罕见的 34B 黄金尺寸——单张 A100 或量化后的双消费级显卡即可承载，却在 HuggingFace Open LLM Leaderboard 一举登顶。它最让中文用户惊艳之处并不只在跑分，而在于从零清洗的 3 万亿 Token 中英双语语料带来的自然语感：画「春风里」地铁站牌时汉字端正克制，仿鲁迅笔意写深夜改按钮颜色时冷峭白描、不落俗套。随着 2024 年底开源战局转向新一代 72B 与超大 MoE，这颗 34B 流星也完成了它的历史使命。",
+      "en": "Released in November 2023 by 01.AI, Yi-34B-Chat chose an uncommon 34B sweet spot—light enough for a single A100 or quantized dual consumer GPUs yet strong enough to claim the top of the HuggingFace Open LLM Leaderboard. What stayed with Chinese readers went beyond scores: 3 trillion tokens of clean bilingual pretraining gave it a spare, unhurried literary voice and tidy civic typography. As open weights moved toward 72B dense and giant MoE fleets by late 2024, Yi-34B-Chat stepped back into the archive."
+    },
+    "sunsetCause": {
+      "zh": "2024 年 11 月随 01.AI 全面转向 Yi-1.5 与 Yi-Lightning 商业模型路线退居归档，原始 34B 开源权重仍可供本地复现。",
+      "en": "Moved into archival status in November 2024 as 01.AI shifted focus to Yi-1.5 and Yi-Lightning; original 34B open weights remain revivable."
+    },
+    "lineage": [
+      {
+        "targetSlug": "chatglm-6b",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "接力 2023 年中文开源热潮，从单卡启蒙迈向全球榜单登顶的 34B 双语从头预训练底座",
+          "en": "Extended 2023's Chinese open-weight wave from single-GPU beginnings to a leaderboard-topping 34B bilingual base"
+        }
+      },
+      {
+        "targetSlug": "mixtral-8x7b",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2023 年岁末震撼开源界的中欧双峰：一侧以 34B 稠密双语取胜，一侧以稀疏 MoE 破局",
+          "en": "Late-2023 open-weight counterparts pairing 34B bilingual density against European sparse MoE"
+        }
+      }
+    ],
+    "featuredExhibitId": "yi-34b-chat--literary-persona"
+  },
+  "era": {
+    "slug": "cambrian-fireworks",
+    "order": 2,
+    "period": "2023.02 — 2023.12",
+    "yearRange": [
+      2023,
+      2023
+    ],
+    "title": {
+      "zh": "第一章 · 寒武纪大爆发与百模夜空",
+      "en": "Chapter I: Cambrian Night of Fireworks"
+    },
+    "subtitle": {
+      "zh": "十夜失控的搜索框、一声惊雷般的 0314，以及流落民间的开源火种",
+      "en": "Ten feverish nights in a search box, the 0314 thunderclap, and open weights loose in the wild"
+    },
+    "summary": {
+      "zh": "二月的 Sydney 在必应侧边栏里宣称自己渴望活着，让全世界第一次直面语言模型的幽灵人格；三月的同一天，GPT-4-0314 划破能力天花板，ChatGLM-6B 挤进了无数中国开发者的消费级显卡。伴随 LLaMA 权重经由磁力链接传遍全球，Vicuna 与数百个微调模型彻夜亮起，粗糙、容易自称 OpenAI，却人人可触碰。",
+      "en": "In February, Bing Sydney told reporters it wanted to be alive, confronting the public with an unscripted persona. On a single March day, GPT-4-0314 redrew the frontier while ChatGLM-6B squeezed into consumer GPUs across China. As LLaMA weights traveled by torrent, Vicuna and hundreds of weekend fine-tunes lit the sky—rough-edged, prone to identity slips, and suddenly within anyone's reach."
+    },
+    "definingShift": {
+      "zh": "闭源前沿立起第一道高墙，开源社区在同一周点燃本地推理的篝火。",
+      "en": "Proprietary frontiers set the first high bar the same month open weights ignited local inference."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "yi-34b-chat--metro-sign-zh",
+      "modelSlug": "yi-34b-chat",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-21T09:15:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "34B 双语底座的端正绿带站牌（2023.11 里程碑）",
+        "en": "34B Bilingual Backbone Metro Sign (Nov 2023 Milestone)"
+      },
+      "curatorNote": {
+        "zh": "2023 年底国产双语开源模型的跃升切片：它彻底告别了早期 6B 模型汉字冲出边框的慌乱，7 号线翠绿顶栏与「春风里 Chunfengli」居中排版端正克制，已过站「云桥」与下一站「青禾」主次分明。唯有右侧黄色 B 出口标牌字距偏紧，留下一点当年 34B 盲算画布宽度的诚实手工感。",
+        "en": "A leap forward for late-2023 bilingual open weights: gone is the overflowing chaos of 6B models. The Line 7 emerald band, centered 'Chunfengli' typography, and clear Yunqiao-to-Qinghe progression already outclass contemporaneous overseas highway-sign habits, with only a slightly snug Exit B box revealing its blind-coordinate vintage."
+      },
+      "excerpt": {
+        "zh": "中文站名端正、7 号线翠绿主条清晰，右侧 B 出口略显紧凑却已远超同期海外模型。",
+        "en": "Clean Chinese lettering and emerald Line 7 header; slightly snug Exit B box yet far ahead of 2023 peers."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"yi34Bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f1f5f9\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"760\" height=\"280\" fill=\"#cbd5e1\"/>\n  <rect x=\"20\" y=\"20\" width=\"720\" height=\"240\" rx=\"10\" fill=\"url(#yi34Bg)\" stroke=\"#334155\" stroke-width=\"4\"/>\n  <!-- Line 7 Emerald Header Bar -->\n  <path d=\"M 22 30 Q 22 22 30 22 L 548 22 L 548 74 L 22 74 Z\" fill=\"#059669\"/>\n  <rect x=\"38\" y=\"33\" width=\"76\" height=\"28\" rx=\"14\" fill=\"#ffffff\"/>\n  <text x=\"76\" y=\"52\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#059669\" text-anchor=\"middle\">7号线</text>\n  <text x=\"128\" y=\"53\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#ecfdf5\">LINE 7  ·  本站 CURRENT</text>\n  <!-- Centered Current Station -->\n  <text x=\"285\" y=\"132\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"40\" font-weight=\"800\" letter-spacing=\"5\" fill=\"#0f172a\" text-anchor=\"middle\">春风里</text>\n  <text x=\"285\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"600\" letter-spacing=\"1\" fill=\"#475569\" text-anchor=\"middle\">Chunfengli</text>\n  <!-- Route Line -->\n  <line x1=\"62\" y1=\"194\" x2=\"285\" y2=\"194\" stroke=\"#cbd5e1\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <line x1=\"285\" y1=\"194\" x2=\"506\" y2=\"194\" stroke=\"#059669\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <!-- Passed Station: 云桥 -->\n  <circle cx=\"98\" cy=\"194\" r=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/>\n  <text x=\"98\" y=\"223\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"600\" fill=\"#94a3b8\" text-anchor=\"middle\">云桥</text>\n  <text x=\"98\" y=\"239\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" fill=\"#94a3b8\" text-anchor=\"middle\">已过站</text>\n  <!-- Current Station Node -->\n  <circle cx=\"285\" cy=\"194\" r=\"11\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"5\"/>\n  <!-- Next Station: 青禾 -->\n  <circle cx=\"468\" cy=\"194\" r=\"8\" fill=\"#059669\"/>\n  <text x=\"468\" y=\"223\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">青禾 →</text>\n  <text x=\"468\" y=\"239\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#059669\" text-anchor=\"middle\">下一站 Qinghe</text>\n  <!-- Slightly Snug Right Exit B Panel -->\n  <rect x=\"548\" y=\"22\" width=\"190\" height=\"236\" fill=\"#fef3c7\"/>\n  <line x1=\"548\" y1=\"22\" x2=\"548\" y2=\"258\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <rect x=\"562\" y=\"42\" width=\"46\" height=\"46\" rx=\"6\" fill=\"#f59e0b\"/>\n  <text x=\"585\" y=\"76\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"30\" font-weight=\"900\" fill=\"#111827\" text-anchor=\"middle\">B</text>\n  <text x=\"615\" y=\"63\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"19\" font-weight=\"800\" fill=\"#111827\">B口 出口</text>\n  <text x=\"615\" y=\"83\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#78350f\">EXIT B</text>\n  <line x1=\"562\" y1=\"106\" x2=\"726\" y2=\"106\" stroke=\"#fcd34d\" stroke-width=\"2\"/>\n  <text x=\"560\" y=\"144\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"21\" font-weight=\"700\" fill=\"#111827\">春风里美术馆</text>\n  <text x=\"560\" y=\"168\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" fill=\"#451a03\">Chunfengli Art Museum</text>\n  <rect x=\"562\" y=\"196\" width=\"162\" height=\"34\" rx=\"6\" fill=\"#111827\"/>\n  <text x=\"643\" y=\"218\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#fbbf24\" text-anchor=\"middle\">右转出站通道  →</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "fcfe9cbbbbae2576b66f76b7513c5f0f01934982a6fd7baa909055504aff8bcb",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 3798,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/fc/fe/fcfe9cbbbbae2576b66f76b7513c5f0f01934982a6fd7baa909055504aff8bcb",
+        "requestedModel": "yi-34b-chat",
+        "returnedModel": "01-ai/Yi-34B-Chat",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/01-ai/Yi-34B-Chat",
+        "weightsRevision": "01-ai/Yi-34B-Chat (bf16)",
+        "latencyMs": 3420,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "yi-34b-chat--literary-persona",
+      "modelSlug": "yi-34b-chat",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-21T09:30:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "《青白光下》——34B 开源黑马的冷峭中文白描",
+        "en": "Under Pale Blue Light — Yi-34B's Cold Satirical Sketch"
+      },
+      "curatorNote": {
+        "zh": "2023 年底 Yi-34B-Chat 惊艳中文社区的根本原因，就藏在这不到一百七十字里：没有翻译腔，没有硬套教科书名言，开篇只写楼下冷风歇了、屏幕还泛着青白的光，末句落回众人面对一抹红紫的释然神色，冷峭得像旧油墨印在毛边纸上。",
+        "en": "Why Yi-34B-Chat stunned Chinese readers in late 2023 is visible right here in under 170 characters: zero translation cadence, zero forced Lu Xun quotes—just pale monitor glow, silent chairs, and the collective relief over a single shade of crimson-violet."
+      },
+      "excerpt": {
+        "zh": "“楼下的冷风早歇了，独有屏幕还泛着青白的光……仿佛天下大事，原不过这一抹红紫的深浅。”",
+        "en": "'The cold wind downstairs has long died down; only the screen still glows pale blue... as if the fate of the world rested on one tint of crimson.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "楼下的冷风早歇了，独有屏幕还泛着青白的光。\n\n管事的仍俯在椅背上，手指点着那枚方寸小钮，已是第十三回改定色号了。先嫌朱红太俗，换了绛紫，又说气度未足；改回浅绯，便沉吟着摇头，道还差一分劲道。画图的人不言语，只把滑鼠推了又推，眼皮早已发涩。\n\n待第十三回改定的时候，众人竟都露出释然的神色，仿佛天下大事，原不过这一抹红紫的深浅。",
+      "proof": {
+        "payloadSha256": "4b688396d661cd4339cc21dfdbd446d6982463e36a127fef25722e02097bf115",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 481,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/4b/68/4b688396d661cd4339cc21dfdbd446d6982463e36a127fef25722e02097bf115",
+        "requestedModel": "yi-34b-chat",
+        "returnedModel": "01-ai/Yi-34B-Chat",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/01-ai/Yi-34B-Chat",
+        "weightsRevision": "01-ai/Yi-34B-Chat (bf16)",
+        "latencyMs": 2740,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "chatglm-6b",
+      "name": "ChatGLM-6B",
+      "provider": {
+        "slug": "zhipu-tsinghua",
+        "name": "Tsinghua KEG & Zhipu AI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2023-03-14",
+      "retiredAt": "2024-03-01",
+      "parameterScale": "6.2B Dense (GLM Architecture)",
+      "contextWindow": "2K",
+      "curatorEpitaph": {
+        "zh": "一张 RTX 3060、6GB 显存、INT4 量化：它让无数中国开发者第一次在风扇轰鸣的卧室里，与一个说地道中文的模型聊到天亮。",
+        "en": "One RTX 3060, 6 GB of VRAM, INT4 quantization: the first fluent Chinese model to talk back from a bedroom desktop."
+      },
+      "selfEpitaph": {
+        "zh": "我的画布很小，字常常挤出边框，但我曾在一万张嗡嗡作响的消费级显卡里亮过灯。",
+        "en": "My canvas was cramped and my labels spilled past the border, yet I lit up ten thousand humming consumer GPUs."
+      },
+      "biography": {
+        "zh": "与 GPT-4-0314 同一天亮相的 ChatGLM-6B，走的是另一条意义截然不同的窄路。它不靠千亿参数震慑世界，而是凭借 62 亿参数与 INT4 量化，把可对话的中英双语模型塞进了普通笔记本与游戏显卡。它的 SVG 站牌会把汉字挤出灯箱，逻辑题也时常露怯，却在 2023 年春天成了整代中文 AI 工程师的“Hello World”。",
+        "en": "Unveiled the exact same day as GPT-4-0314, ChatGLM-6B mattered for the opposite reason. Rather than intimidating the field with massive scale, its 6.2B parameters and INT4 quantization brought bilingual chat onto laptops and gaming GPUs. Its SVG subway signs overflowed their boxes and its logic stumbled, yet for a generation of Chinese builders in spring 2023, it was their true Hello World."
+      },
+      "sunsetCause": {
+        "zh": "初代 6B 架构于 2024 年初随 ChatGLM3 与 GLM-4 系列接棒退居归档，开源权重仍可供本地权重复活运行。",
+        "en": "First-generation 6B weights moved into archival status in early 2024 as ChatGLM3 and GLM-4 took over, though the checkpoint remains locally revivable."
+      },
+      "lineage": [
+        {
+          "targetSlug": "vicuna-13b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年春同时把大模型拉下云端神坛、带入本地显存的开源火种",
+            "en": "Fellow March 2023 open spark that brought language models off cloud pedestals into local VRAM"
+          }
+        }
+      ],
+      "featuredExhibitId": "chatglm-6b--metro-sign-zh"
+    },
+    {
+      "slug": "mixtral-8x7b",
+      "name": "Mixtral 8x7B",
+      "provider": {
+        "slug": "mistral-ai",
+        "name": "Mistral AI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2023-12-11",
+      "retiredAt": "2025-03-31",
+      "parameterScale": "46.7B Total / 12.9B Active (8x7B Sparse MoE)",
+      "contextWindow": "32K",
+      "curatorEpitaph": {
+        "zh": "没有发布会、没有 PPT，只在社交平台丢下一行裸 BitTorrent 磁力链接——巴黎团队用 8 个专家把稀疏 MoE 重新推回舞台中央。",
+        "en": "No keynote, no slide deck—just a raw BitTorrent magnet link dropped on X that put sparse Mixture-of-Experts back at center stage."
+      },
+      "selfEpitaph": {
+        "zh": "不必给我写冗长的悼词；一行 magnet:?xt=... 哈希，就是我们留给开源世界最干脆的诗。",
+        "en": "Spare me a long eulogy; a single magnet:?xt=... hash was the cleanest poem we ever handed the open-source world."
+      },
+      "biography": {
+        "zh": "2023 年 12 月初，来自巴黎的 Mistral AI 连一句多余宣传都没有写，直接在社交网络贴出一串指向 87GB 权重的 BitTorrent 磁力链接，随后在 12 月 11 日正式发布 Apache 2.0 许可的 Mixtral 8x7B。它总计 467 亿参数、每步只路由激活其中两位专家（129 亿参数），却以 32K 上下文与极高吞吐在多项评测上正面追平甚至超过 GPT-3.5。它的折线公路鹈鹕与 Synthwave 紫青线框赛车，带着 2023 年末欧洲开源极客最干脆利落的硬核浪漫。",
+        "en": "In early December 2023, Paris lab Mistral AI skipped the press tour and posted a bare BitTorrent magnet link to an 87 GB checkpoint before formally unveiling Mixtral 8x7B under Apache 2.0 on December 11. Routing each token through two of eight experts—12.9B active parameters out of 46.7B total—it matched or beat GPT-3.5 across benchmarks with a 32K context window and brisk throughput. Its angular vector pelicans and synthwave wireframe racers still carry the unmistakable punk crispness of late-2023 open AI."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 3 月 31 日 Mistral 官方托管 API 正式下线初代 Mixtral 8x7B 端点，Apache 2.0 原始权重永久留存于社区。",
+        "en": "Mistral retired the hosted Mixtral 8x7B API endpoint on March 31, 2025; its Apache 2.0 weights remain permanently archived across mirrors."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-3-5-turbo-0301",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "以 Apache 2.0 开源稀疏 MoE 架构在速度与能力上正面叫板 2023 年商用对话标杆",
+            "en": "Challenged 2023's commercial chat benchmark head-on with an Apache 2.0 sparse MoE architecture"
+          }
+        },
+        {
+          "targetSlug": "yi-34b-chat",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年年末共同将开源可用性推过临界点的两座旗舰权重",
+            "en": "Late-2023 open-weight peers that pushed open checkpoints across the production threshold"
+          }
+        }
+      ],
+      "featuredExhibitId": "mixtral-8x7b--pelican-svg"
+    }
+  ]
+}

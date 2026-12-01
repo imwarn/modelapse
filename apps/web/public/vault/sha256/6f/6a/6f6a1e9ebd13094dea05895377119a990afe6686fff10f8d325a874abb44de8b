@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#f8fafc"/>
+  <circle cx="200" cy="200" r="164" fill="#ffffff" stroke="#334155" stroke-width="9"/>
+  <circle cx="200" cy="200" r="152" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <!-- Basic 12 numerals -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="23" font-weight="600" fill="#1e293b" text-anchor="middle" dominant-baseline="central">
+    <text x="200" y="78">12</text><text x="261" y="94">1</text><text x="306" y="139">2</text>
+    <text x="322" y="200">3</text><text x="306" y="261">4</text><text x="261" y="306">5</text>
+    <text x="200" y="322">6</text><text x="139" y="306">7</text><text x="94" y="261">8</text>
+    <text x="78" y="200">9</text><text x="94" y="139">10</text><text x="139" y="94">11</text>
+  </g>
+  <!-- Literal digit-mapping bug: Hour hand straight at 8 (240 deg) -->
+  <line x1="200" y1="200" x2="128" y2="241.5" stroke="#0f172a" stroke-width="9" stroke-linecap="round"/>
+  <!-- Minute hand mistakenly aimed at numeral 7 (210 deg = 35 min) -->
+  <line x1="200" y1="200" x2="139" y2="305.6" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="200" cy="200" r="8" fill="#0f172a"/>
+</svg>

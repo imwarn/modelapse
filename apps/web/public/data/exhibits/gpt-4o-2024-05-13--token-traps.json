@@ -1,0 +1,41 @@
+{
+  "id": "gpt-4o-2024-05-13--token-traps",
+  "modelSlug": "gpt-4o-2024-05-13",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-11-10T16:22:00Z",
+  "renderMode": "text_card",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "初代 Omni 的著名分化：躲过 9.11，仍秒答草莓 2 个 r",
+    "en": "First-Gen Omni's Split Verdict: Solves 9.9 > 9.11, Still Says Two r's"
+  },
+  "curatorNote": {
+    "zh": "2024 年夏天全网热传的精确截面：初代 GPT-4o 已经能在小数比较里稳住阵脚、正确指出 9.9 大于 9.11，但只要不强迫它先逐字母拆拼，面对 BPE 打包好的词块依然会脱口答出“two r's”。这道细微裂痕，恰好成了四个月后 o1（代号 Strawberry）登场的最佳伏笔。",
+    "en": "The exact summer-2024 fault line: first-gen GPT-4o handles the decimal comparison cleanly (9.9 > 9.11), yet without forced letter-by-letter spelling it still blurts out 'two r's'—setting the stage for Project Strawberry four months later."
+  },
+  "excerpt": {
+    "zh": "能算对 9.9 大于 9.11，却在不分步拆拼时依然毫秒级抢答 “two 'r's in strawberry”。",
+    "en": "Gets 9.9 > 9.11 right, yet still reflexively answers 'two r's in strawberry' when responding in one shot."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) There are two 'r's in \"strawberry\".\n(2) 9.9 is larger than 9.11, since 9.9 is equivalent to 9.90 and 90 > 11 in the decimal part.",
+  "proof": {
+    "payloadSha256": "302081416a6ae647d92903982f15ea45b23dc126396f5df0686a6648a1df22e0",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 133,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/30/20/302081416a6ae647d92903982f15ea45b23dc126396f5df0686a6648a1df22e0",
+    "requestedModel": "gpt-4o-2024-05-13",
+    "returnedModel": "gpt-4o-2024-05-13",
+    "collector": "modelapse-cli-direct",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 890,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

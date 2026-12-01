@@ -1,0 +1,41 @@
+{
+  "id": "alpaca-7b--pelican-svg",
+  "modelSlug": "alpaca-7b",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-12T09:30:00Z",
+  "renderMode": "svg",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "反方向呆萌椭圆鹈鹕（7B 蒸馏原始火种）",
+    "en": "Backwards Geometric Oval Pelican (7B Distillation Spark)"
+  },
+  "curatorNote": {
+    "zh": "2023 年春六百美元蒸馏出的 7B 开源火种：它勉强画出了两个高低不一的圆轮和两条斜线车架，却把鸟头与大嘴朝左安放，而简陋车把明明指向右侧。整幅画就像一场可爱的小型拓扑车祸，忠实记录了 7B 初代指令微调模型对二维朝向概念的懵懂。",
+    "en": "The spring-2023 $600 7B distillation spark: two uneven circles and two diagonal frame strokes face right, while the minimalist oval bird stares stubbornly left. A charming miniature topology wreck capturing early 7B models struggling with 2D orientation."
+  },
+  "excerpt": {
+    "zh": "极简几何椭圆加两条斜线车架，鸟头朝左、车把朝右的反方向呆萌翻车。",
+    "en": "Minimalist oval bird facing left atop two uneven wheels and a right-facing two-line frame."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#faf8f2\"/>\n  <line x1=\"54\" y1=\"364\" x2=\"586\" y2=\"364\" stroke=\"#d6d1c4\" stroke-width=\"2\"/>\n  <!-- Uneven wheels -->\n  <circle cx=\"196\" cy=\"316\" r=\"46\" fill=\"none\" stroke=\"#2c2c2c\" stroke-width=\"5\"/>\n  <circle cx=\"196\" cy=\"316\" r=\"4\" fill=\"#2c2c2c\"/>\n  <circle cx=\"436\" cy=\"310\" r=\"42\" fill=\"none\" stroke=\"#2c2c2c\" stroke-width=\"5\"/>\n  <circle cx=\"436\" cy=\"310\" r=\"4\" fill=\"#2c2c2c\"/>\n  <!-- Two crude diagonal frame lines facing right -->\n  <line x1=\"196\" y1=\"316\" x2=\"318\" y2=\"242\" stroke=\"#57534e\" stroke-width=\"4.5\"/>\n  <line x1=\"318\" y1=\"242\" x2=\"436\" y2=\"310\" stroke=\"#57534e\" stroke-width=\"4.5\"/>\n  <line x1=\"414\" y1=\"236\" x2=\"436\" y2=\"310\" stroke=\"#57534e\" stroke-width=\"4\"/>\n  <line x1=\"414\" y1=\"236\" x2=\"454\" y2=\"226\" stroke=\"#2c2c2c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <!-- Minimal geometric oval pelican facing LEFT (opposite direction of bike!) -->\n  <ellipse cx=\"316\" cy=\"184\" rx=\"66\" ry=\"36\" fill=\"#ffffff\" stroke=\"#2c2c2c\" stroke-width=\"3\"/>\n  <circle cx=\"244\" cy=\"138\" r=\"24\" fill=\"#ffffff\" stroke=\"#2c2c2c\" stroke-width=\"3\"/>\n  <circle cx=\"236\" cy=\"134\" r=\"4\" fill=\"#111111\"/>\n  <!-- Left-pointing beak -->\n  <polygon points=\"222,134 152,148 224,152\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n  <path d=\"M 222 148 Q 186 174 162 150\" fill=\"#fdba74\" stroke=\"#c2410c\" stroke-width=\"2\"/>\n  <!-- Tiny stick legs dangling nowhere near hub -->\n  <line x1=\"300\" y1=\"220\" x2=\"292\" y2=\"254\" stroke=\"#ea580c\" stroke-width=\"3.5\"/>\n  <line x1=\"330\" y1=\"220\" x2=\"340\" y2=\"252\" stroke=\"#ea580c\" stroke-width=\"3.5\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "8641067d2c64c986e613c3c94502a3ea0ed0072f787d9af653a5ea0d41293ce6",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 1643,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/86/41/8641067d2c64c986e613c3c94502a3ea0ed0072f787d9af653a5ea0d41293ce6",
+    "requestedModel": "alpaca-7b",
+    "returnedModel": "tatsu-lab/alpaca-7b",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/tatsu-lab/alpaca-7b",
+    "weightsRevision": "tatsu-lab/alpaca-7b@fp16",
+    "latencyMs": 2940,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sinusoidal Hill Racer — DeepSeek-R1-Zero</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#071318;color:#ecfeff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .pill{background:rgba(6,24,30,.86);border:1px solid rgba(45,212,191,.45);border-radius:8px;padding:6px 11px;font-size:11px;color:#99f6e4}
+  .btn{pointer-events:auto;cursor:pointer;background:#0d9488;color:#042f2e;border:none;border-radius:8px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:11px}
+  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#5eead4;background:rgba(6,24,30,.8);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="hud" class="pill">SPD 190 · κ=0.00 · SLOPE 0.00 · PTS 0</div>
+  <button id="restartBtn" class="btn" type="button">RESET RUN</button>
+</div>
+<div class="hint">← / → Counter Centrifugal Force · ↑ / ↓ Speed · Touch Left / Right</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const hudEl = document.getElementById("hud");
+  const restartBtn = document.getElementById("restartBtn");
+
+  let w = 640, h = 420;
+  let posZ = 0, playerX = 0, speed = 180, score = 0;
+  let crashed = false;
+  let keys = { l: false, r: false, u: false, d: false };
+  let rivals = [];
+
+  function curveAt(z) {
+    return Math.sin(z * 0.017) * 1.45 + Math.cos(z * 0.0075) * 0.55;
+  }
+  function hillAt(z) {
+    return Math.sin(z * 0.023) * 34 + Math.sin(z * 0.051) * 14;
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function reset() {
+    posZ = 0;
+    playerX = 0;
+    speed = 185;
+    score = 0;
+    crashed = false;
+    rivals = [];
+    for (let i = 0; i < 6; i++) {
+      rivals.push({
+        z: 24 + i * 18,
+        x: [-0.62, 0, 0.62][i % 3],
+        spd: 95 + (i % 3) * 16,
+        color: ["#fbbf24", "#38bdf8", "#fb7185", "#a78bfa"][i % 4]
+      });
+    }
+  }
+
+  function step(dt) {
+    if (crashed) return;
+    const target = keys.u ? 285 : keys.d ? 110 : 210;
+    speed += (target - speed) * Math.min(1, dt * 3.2);
+    posZ += speed * dt * 0.14;
+    score += speed * dt * 0.7;
+
+    const k = curveAt(posZ);
+    const slope = (hillAt(posZ + 1) - hillAt(posZ));
+    const steer = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    const ratio = speed / 260;
+    playerX += steer * dt * 2.05 - k * ratio * ratio * 0.68 * dt;
+    playerX = Math.max(-1.28, Math.min(1.28, playerX));
+    if (Math.abs(playerX) > 1.02) speed = Math.max(95, speed - dt * 130);
+
+    for (const rv of rivals) {
+      rv.z += rv.spd * dt * 0.14;
+      const dz = rv.z - posZ;
+      if (dz < 2.1 && dz > 0.45 && Math.abs(rv.x - playerX) < 0.34) {
+        crashed = true;
+      }
+      if (dz < -4) {
+        rv.z = posZ + 78 + Math.random() * 28;
+        rv.x = [-0.64, 0, 0.64][Math.floor(Math.random() * 3)];
+      }
+    }
+    hudEl.textContent = "SPD " + Math.round(speed) + " · κ=" + k.toFixed(2) + " · dy/dz=" + slope.toFixed(2) + " · PTS " + Math.floor(score);
+  }
+
+  function draw() {
+    const baseHorizon = h * 0.43;
+    const camY = hillAt(posZ) + 28;
+    const sky = ctx.createLinearGradient(0, 0, 0, baseHorizon + 40);
+    sky.addColorStop(0, "#041219");
+    sky.addColorStop(0.6, "#0e3a47");
+    sky.addColorStop(1, "#14b8a6");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    const N = 85;
+    const segLen = 1.05;
+    const camD = 1.15;
+    const roadBaseW = w * 0.56;
+    let xAcc = 0, dx = 0;
+    const segs = [];
+
+    for (let i = 1; i <= N; i++) {
+      const zWorld = posZ + i * segLen;
+      const k = curveAt(zWorld);
+      dx += k * 0.015;
+      xAcc += dx;
+      const zRel = i * segLen;
+      const sc = camD / zRel;
+      const worldY = hillAt(zWorld);
+      const sy = baseHorizon - (worldY - camY) * sc * 3.1;
+      const sx = w * 0.5 + (xAcc - playerX) * sc * w * 0.52;
+      const rw = roadBaseW * sc;
+      segs.push({ zWorld, zRel, sc, sx, sy, rw, band: Math.floor(zWorld * 0.55) % 2 === 0 });
+    }
+
+    let maxY = h;
+    const visible = [];
+    for (let i = 0; i < segs.length - 1; i++) {
+      const a = segs[i], b = segs[i + 1];
+      if (b.sy >= maxY) continue;
+      const yTop = Math.max(0, b.sy);
+      const yBot = Math.min(h, Math.min(a.sy, maxY));
+      if (yBot <= yTop) continue;
+      visible.push({ a, b, yTop, yBot });
+      maxY = yTop;
+    }
+
+    for (let i = visible.length - 1; i >= 0; i--) {
+      const { a, b, yTop, yBot } = visible[i];
+      ctx.fillStyle = a.band ? "#0b2b26" : "#07201c";
+      ctx.fillRect(0, yTop, w, yBot - yTop + 1);
+
+      const drawTrap = (x1, w1, x2, w2, col) => {
+        ctx.beginPath();
+        ctx.moveTo(x1 - w1, a.sy);
+        ctx.lineTo(x1 + w1, a.sy);
+        ctx.lineTo(x2 + w2, b.sy);
+        ctx.lineTo(x2 - w2, b.sy);
+        ctx.closePath();
+        ctx.fillStyle = col;
+        ctx.fill();
+      };
+      drawTrap(a.sx, a.rw * 1.12, b.sx, b.rw * 1.12, a.band ? "#2dd4bf" : "#0f172a");
+      drawTrap(a.sx, a.rw, b.sx, b.rw, a.band ? "#1e293b" : "#172031");
+      if (a.band) {
+        drawTrap(a.sx - a.rw * 0.33, a.rw * 0.025, b.sx - b.rw * 0.33, b.rw * 0.025, "#99f6e4");
+        drawTrap(a.sx + a.rw * 0.33, a.rw * 0.025, b.sx + b.rw * 0.33, b.rw * 0.025, "#99f6e4");
+      }
+    }
+
+    const sortedRivals = [...rivals].sort((a, b) => b.z - a.z);
+    for (const rv of sortedRivals) {
+      const dz = rv.z - posZ;
+      if (dz <= 1.2 || dz > N * segLen) continue;
+      const idx = Math.min(segs.length - 1, Math.max(0, Math.floor(dz / segLen)));
+      const s = segs[idx];
+      if (!s || s.sy > h || s.sy < 0) continue;
+      const cx = s.sx + rv.x * s.rw * 0.66;
+      const cw = Math.max(8, s.rw * 0.36);
+      const ch = cw * 0.6;
+      ctx.fillStyle = rv.color;
+      ctx.fillRect(cx - cw / 2, s.sy - ch, cw, ch);
+      ctx.fillStyle = "#082f49";
+      ctx.fillRect(cx - cw * 0.34, s.sy - ch * 0.84, cw * 0.68, ch * 0.32);
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(cx - cw * 0.42, s.sy - ch * 0.25, cw * 0.22, ch * 0.16);
+      ctx.fillRect(cx + cw * 0.2, s.sy - ch * 0.25, cw * 0.22, ch * 0.16);
+    }
+
+    const px = w * 0.5, py = h - 38;
+    const tilt = ((keys.r ? 1 : 0) - (keys.l ? 1 : 0)) * 5;
+    ctx.fillStyle = "#14b8a6";
+    ctx.fillRect(px - 36 + tilt, py - 24, 72, 28);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(px - 22 + tilt, py - 36, 44, 15);
+    ctx.fillStyle = "#5eead4";
+    ctx.fillRect(px - 17 + tilt, py - 33, 34, 9);
+    ctx.fillStyle = "#f43f5e";
+    ctx.fillRect(px - 32 + tilt, py - 12, 14, 6);
+    ctx.fillRect(px + 18 + tilt, py - 12, 14, 6);
+
+    if (crashed) {
+      ctx.fillStyle = "rgba(4,18,25,0.86)";
+      ctx.fillRect(w / 2 - 140, h / 2 - 46, 280, 92);
+      ctx.strokeStyle = "#2dd4bf";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(w / 2 - 140, h / 2 - 46, 280, 92);
+      ctx.fillStyle = "#ecfeff";
+      ctx.font = "700 18px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("TRAJECTORY TERMINATED", w / 2, h / 2 - 6);
+      ctx.fillStyle = "#5eead4";
+      ctx.font = "12px monospace";
+      ctx.fillText("PTS " + Math.floor(score) + " · SPACE OR RESET", w / 2, h / 2 + 20);
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.l = true;
+    if (e.code === "ArrowRight" || e.code === "KeyD") keys.r = true;
+    if (e.code === "ArrowUp" || e.code === "KeyW") keys.u = true;
+    if (e.code === "ArrowDown" || e.code === "KeyS") keys.d = true;
+    if (crashed && (e.code === "Space" || e.code === "Enter")) reset();
+  });
+  window.addEventListener("keyup", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") keys.l = false;
+    if (e.code === "ArrowRight" || e.code === "KeyD") keys.r = false;
+    if (e.code === "ArrowUp" || e.code === "KeyW") keys.u = false;
+    if (e.code === "ArrowDown" || e.code === "KeyS") keys.d = false;
+  });
+  canvas.addEventListener("pointerdown", (e) => {
+    if (crashed) { reset(); return; }
+    const rect = canvas.getBoundingClientRect();
+    if (e.clientX - rect.left < w / 2) keys.l = true; else keys.r = true;
+  });
+  window.addEventListener("pointerup", () => { keys.l = false; keys.r = false; });
+  restartBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  window.addEventListener("resize", resize);
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

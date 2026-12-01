@@ -1,0 +1,41 @@
+{
+  "id": "claude-3-7-sonnet--pixel-lock",
+  "modelSlug": "claude-3-7-sonnet",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-11-12T10:40:00Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "零字节越界的精准色值替换（Agent 时代工程纪律）",
+    "en": "Zero-Drift Single-Hex Patch (Agent-Era Engineering Discipline)"
+  },
+  "curatorNote": {
+    "zh": "为什么 Claude 3.7 Sonnet 能成为早期自主编码 Agent 最信赖的手术刀？看这块像素锁标本便一目了然：没有炫技、没有多余解说、没有顺手改缩进，上下文与两空格缩进一字不差，只在唯一目标行把 #2563eb 精准置换成 #dc2626。",
+    "en": "Why Claude 3.7 Sonnet became the scalpel of choice for early coding agents is clear in one glance: zero commentary, zero formatting drift, identical two-space context, and a single surgical hex substitution from #2563eb to #dc2626."
+  },
+  "excerpt": {
+    "zh": "一字不差保留原缩进与全部上下文，仅精准替换目标色值 #2563eb → #dc2626。",
+    "en": "Preserves every character of indentation and context, changing solely #2563eb to #dc2626."
+  },
+  "thinkingExcerpt": null,
+  "payload": "--- a/card.css\n+++ b/card.css\n@@ -6,7 +6,7 @@\n }\n .card-action.btn-primary {\n   padding: 8px 16px;\n-  background-color: #2563eb;\n+  background-color: #dc2626;\n   color: #ffffff;\n   border-radius: 6px;\n }",
+  "proof": {
+    "payloadSha256": "51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 203,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/51/e6/51e6266648e838c5ae27e48253764691a0239655904b22691d988f39868f4995",
+    "requestedModel": "claude-3-7-sonnet-20250219",
+    "returnedModel": "claude-3-7-sonnet-20250219",
+    "collector": "modelapse-cli-direct",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1540,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

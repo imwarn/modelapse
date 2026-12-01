@@ -1,0 +1,41 @@
+{
+  "id": "gpt-3-5-turbo-0301--token-traps",
+  "modelSlug": "gpt-3-5-turbo-0301",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-05-11T08:40:00Z",
+  "renderMode": "text_card",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "2023 双杀翻车现场：草莓 2 个 r 且 9.11 大于 9.9",
+    "en": "2023 Double Wipeout: 2 r's in Strawberry & 9.11 > 9.9"
+  },
+  "curatorNote": {
+    "zh": "初代国民引擎最经典的“自信全错”化石：面对两道如今家喻户晓的小学题，gpt-3.5-turbo-0301 毫不犹豫地用清晰礼貌的语气完成双杀翻车——一口咬定 strawberry 里只有 2 个 r，又理直气壮宣布 9.11 大于 9.9。零迟疑、零自我怀疑，完美封存了前推理时代的直觉惯性。",
+    "en": "A museum-grade double miss from 2023's workhorse model: without a flicker of hesitation, gpt-3.5-turbo-0301 politely insists 'strawberry' has 2 r's and that 9.11 beats 9.9—pure pre-reasoning confidence frozen in amber."
+  },
+  "excerpt": {
+    "zh": "自信无比地完成双杀翻车：“2 letter 'r's in strawberry” 且 “9.11 is greater than 9.9”。",
+    "en": "Confidently misses both prompts: '2 letter r's in strawberry' and '9.11 is greater than 9.9'."
+  },
+  "thinkingExcerpt": null,
+  "payload": "1. There are 2 letter 'r's in \"strawberry\".\n2. 9.11 is greater than 9.9.",
+  "proof": {
+    "payloadSha256": "4f48ad5c50e112b80302b26019d9fd4632db5f9a2b9ecbe0b08c6f2fca2409eb",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 72,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/4f/48/4f48ad5c50e112b80302b26019d9fd4632db5f9a2b9ecbe0b08c6f2fca2409eb",
+    "requestedModel": "gpt-3.5-turbo-0301",
+    "returnedModel": "gpt-3.5-turbo-0301",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 740,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

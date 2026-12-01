@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spinning Polygon Observatory — Claude 3.7 Sonnet</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0b0907;color:#f5ebd6;font-family:system-ui,-apple-system,sans-serif}
+  canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+  .hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .group{pointer-events:auto;display:flex;align-items:center;gap:6px;background:rgba(20,16,11,.88);border:1px solid rgba(212,168,83,.38);border-radius:999px;padding:4px 8px}
+  .tag{font-size:11px;color:#d4a853;padding:0 6px;letter-spacing:.04em;font-weight:700}
+  .btn{cursor:pointer;background:transparent;color:#e7dcc4;border:1px solid rgba(212,168,83,.32);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700}
+  .btn.active{background:#d4a853;color:#14100b;border-color:#f3d285}
+  .btn:hover{border-color:#f3d285}
+  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#c9b894;background:rgba(20,16,11,.82);border:1px solid rgba(212,168,83,.25);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div class="group">
+    <span class="tag">CHAMBER</span>
+    <button class="btn" data-sides="5" type="button">5-Gon</button>
+    <button class="btn active" data-sides="6" type="button">6-Gon</button>
+    <button class="btn" data-sides="8" type="button">8-Gon</button>
+  </div>
+  <div class="group">
+    <button id="addBtn" class="btn" type="button">+ Orb</button>
+    <button id="slowBtn" class="btn" type="button">Slow-Mo 0.25x</button>
+    <button id="resetBtn" class="btn" type="button">Reset</button>
+  </div>
+</div>
+<div class="foot">Click inside chamber to spawn orb · Keys 5/6/8: Sides · Space: Slow-Mo · R: Reset</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const sideBtns = Array.from(document.querySelectorAll("[data-sides]"));
+  const addBtn = document.getElementById("addBtn");
+  const slowBtn = document.getElementById("slowBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const orbColors = ["#f3d285", "#fb923c", "#38bdf8", "#f472b6", "#a7f3d0", "#c4b5fd", "#fde047", "#fca5a5"];
+  let w = 600, h = 420, cx = 300, cy = 210, R = 152;
+  let sides = 6;
+  let angle = 0;
+  const omega = 0.84;
+  let slowMo = false;
+  let balls = [];
+  let sparks = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2;
+    cy = h / 2 + 6;
+    R = Math.min(w, h) * 0.36;
+  }
+
+  function addOrb(x, y) {
+    if (balls.length >= 8) balls.shift();
+    const r = Math.max(8, R * 0.064);
+    const px = typeof x === "number" ? x : cx + (Math.random() - 0.5) * R * 0.52;
+    const py = typeof y === "number" ? y : cy - R * 0.24 + (Math.random() - 0.5) * R * 0.25;
+    balls.push({
+      x: px,
+      y: py,
+      vx: (Math.random() - 0.5) * 210,
+      vy: -55 - Math.random() * 65,
+      r,
+      color: orbColors[balls.length % orbColors.length],
+      trail: []
+    });
+  }
+
+  function setSides(n) {
+    sides = n;
+    sideBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.sides) === n));
+  }
+
+  function reset() {
+    angle = 0;
+    slowMo = false;
+    slowBtn.classList.remove("active");
+    balls = [];
+    sparks = [];
+    addOrb(cx - R * 0.18, cy - R * 0.26);
+    addOrb(cx + R * 0.16, cy - R * 0.18);
+    addOrb(cx, cy - R * 0.36);
+  }
+
+  function burst(x, y, color) {
+    for (let i = 0; i < 6; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 40 + Math.random() * 110;
+      sparks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, a: 0.9, color });
+    }
+  }
+
+  function subStep(dt) {
+    angle += omega * dt;
+    const apothem = R * Math.cos(Math.PI / sides);
+    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);
+    const cosW = Math.cos(angle), sinW = Math.sin(angle);
+    const stepAng = (Math.PI * 2) / sides;
+
+    for (const b of balls) {
+      b.vy += 520 * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+
+      const rx = b.x - cx, ry = b.y - cy;
+      let lx = rx * cosN - ry * sinN;
+      let ly = rx * sinN + ry * cosN;
+
+      for (let i = 0; i < sides; i++) {
+        const th = (i + 0.5) * stepAng;
+        const nx = Math.cos(th), ny = Math.sin(th);
+        const proj = lx * nx + ly * ny;
+        const limit = apothem - b.r;
+        if (proj > limit) {
+          lx -= nx * (proj - limit);
+          ly -= ny * (proj - limit);
+          const wx = lx * cosW - ly * sinW;
+          const wy = lx * sinW + ly * cosW;
+          b.x = cx + wx;
+          b.y = cy + wy;
+
+          const wnx = nx * cosW - ny * sinW;
+          const wny = nx * sinW + ny * cosW;
+          const vwx = -omega * wy, vwy = omega * wx;
+          const rvx = b.vx - vwx, rvy = b.vy - vwy;
+          const vn = rvx * wnx + rvy * wny;
+          if (vn > 0) {
+            const tx = -wny, ty = wnx;
+            const vt = rvx * tx + rvy * ty;
+            b.vx = vwx + (-0.89 * vn) * wnx + (vt * 0.95) * tx;
+            b.vy = vwy + (-0.89 * vn) * wny + (vt * 0.95) * ty;
+            if (vn > 75) burst(b.x + wnx * b.r, b.y + wny * b.r, b.color);
+          }
+        }
+      }
+    }
+
+    for (let i = 0; i < balls.length; i++) {
+      for (let j = i + 1; j < balls.length; j++) {
+        const a = balls[i], b = balls[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 0.001;
+        const minD = a.r + b.r;
+        if (d < minD) {
+          const nx = dx / d, ny = dy / d;
+          const ov = (minD - d) * 0.5;
+          a.x -= nx * ov; a.y -= ny * ov;
+          b.x += nx * ov; b.y += ny * ov;
+          const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          if (vn < 0) {
+            const imp = -0.95 * vn;
+            a.vx -= imp * nx; a.vy -= imp * ny;
+            b.vx += imp * nx; b.vy += imp * ny;
+            if (-vn > 70) burst((a.x + b.x) * 0.5, (a.y + b.y) * 0.5, "#f3d285");
+          }
+        }
+      }
+    }
+  }
+
+  function draw() {
+    const bg = ctx.createRadialGradient(cx, cy, 18, cx, cy, Math.max(w, h) * 0.72);
+    bg.addColorStop(0, "#1c160e");
+    bg.addColorStop(1, "#090705");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 1.12, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(212,168,83,0.12)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    const stepAng = (Math.PI * 2) / sides;
+    ctx.beginPath();
+    for (let i = 0; i < sides; i++) {
+      const th = angle + i * stepAng;
+      const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = "rgba(212,168,83,0.035)";
+    ctx.fill();
+    ctx.strokeStyle = "#d4a853";
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    for (let i = 0; i < sides; i++) {
+      const th = angle + i * stepAng;
+      ctx.beginPath();
+      ctx.arc(cx + R * Math.cos(th), cy + R * Math.sin(th), 4, 0, Math.PI * 2);
+      ctx.fillStyle = "#f3d285";
+      ctx.fill();
+    }
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const sp = sparks[i];
+      sp.x += sp.vx * (slowMo ? 0.004 : 0.016);
+      sp.y += sp.vy * (slowMo ? 0.004 : 0.016);
+      sp.a -= slowMo ? 0.012 : 0.036;
+      if (sp.a <= 0) { sparks.splice(i, 1); continue; }
+      ctx.fillStyle = sp.color;
+      ctx.globalAlpha = sp.a;
+      ctx.fillRect(sp.x - 1.4, sp.y - 1.4, 2.8, 2.8);
+      ctx.globalAlpha = 1;
+    }
+
+    for (const b of balls) {
+      for (let i = 1; i < b.trail.length; i++) {
+        const p0 = b.trail[i - 1], p1 = b.trail[i];
+        const frac = i / b.trail.length;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = b.color;
+        ctx.globalAlpha = frac * 0.55;
+        ctx.lineWidth = b.r * (0.25 + 0.85 * frac);
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      const glow = ctx.createRadialGradient(b.x, b.y, b.r * 0.2, b.x, b.y, b.r * 2.1);
+      glow.addColorStop(0, b.color);
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow;
+      ctx.globalAlpha = 0.28;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r * 2.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = b.color;
+      ctx.fill();
+      ctx.strokeStyle = "#fffbeb";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const rawDt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    const dt = rawDt * (slowMo ? 0.25 : 1);
+    for (let s = 0; s < 5; s++) subStep(dt / 5);
+    for (const b of balls) {
+      b.trail.push({ x: b.x, y: b.y });
+      if (b.trail.length > 28) b.trail.shift();
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  sideBtns.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setSides(Number(btn.dataset.sides));
+    });
+  });
+  addBtn.addEventListener("click", (e) => { e.stopPropagation(); addOrb(); });
+  slowBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    slowMo = !slowMo;
+    slowBtn.classList.toggle("active", slowMo);
+  });
+  resetBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  canvas.addEventListener("pointerdown", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    if (Math.hypot(mx - cx, my - cy) < R * 0.72) addOrb(mx, my);
+    else addOrb();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "5") setSides(5);
+    if (e.key === "6") setSides(6);
+    if (e.key === "8") setSides(8);
+    if (e.code === "Space") { e.preventDefault(); slowBtn.click(); }
+    if (e.code === "KeyR") { e.preventDefault(); reset(); }
+  });
+  window.addEventListener("resize", () => { resize(); reset(); });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

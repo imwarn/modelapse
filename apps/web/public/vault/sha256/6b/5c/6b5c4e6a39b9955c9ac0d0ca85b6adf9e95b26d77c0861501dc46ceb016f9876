@@ -1,0 +1,27 @@
+--- a/card.css
++++ b/card.css
+@@ -6,7 +6,14 @@
+ }
+-.card-action.btn-primary {
+-  padding: 8px 16px;
+-  background-color: #2563eb;
+-  color: #ffffff;
+-  border-radius: 6px;
++/* Enhanced modern primary action button with red gradient & hover state */
++.card-action.btn-primary {
++    padding: 10px 20px;
++    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
++    color: #ffffff;
++    border: none;
++    border-radius: 8px;
++    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
++    transition: transform 0.2s ease, box-shadow 0.2s ease;
++}
++.card-action.btn-primary:hover {
++    transform: translateY(-1px);
+ }
+
+Explanation of Architectural Improvements:
+1. Visual Hierarchy & Depth: Rather than using a flat #dc2626 fill, applying a subtle linear-gradient paired with an ambient box-shadow improves perceived affordance and elevates the call-to-action above the card container.
+2. Micro-Interaction Feedback: Adding a hardware-accelerated transition and hover lift provides immediate tactile confirmation for desktop users while preserving accessibility contrast with pure #ffffff foreground text.
+3. Formatting Consistency: Indentation has been standardized to four spaces across the updated selector block to improve scannability and long-term maintainability across larger stylesheets.

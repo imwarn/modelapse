@@ -1,0 +1,57 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="c37Clk_brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3d58d"/>
+      <stop offset="45%" stop-color="#b88635"/>
+      <stop offset="100%" stop-color="#7c5319"/>
+    </linearGradient>
+    <radialGradient id="c37Clk_dial" cx="45%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#1a2540"/>
+      <stop offset="100%" stop-color="#0a101f"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="#0c1018"/>
+  <!-- Brushed Brass Astronomical Bezel -->
+  <circle cx="200" cy="200" r="180" fill="url(#c37Clk_brass)"/>
+  <circle cx="200" cy="200" r="166" fill="#2a1d0b"/>
+  <circle cx="200" cy="200" r="162" fill="url(#c37Clk_dial)" stroke="#d4a64a" stroke-width="1.8"/>
+  <circle cx="200" cy="200" r="110" fill="none" stroke="#d4a64a" stroke-width="1" opacity="0.55"/>
+  <circle cx="200" cy="200" r="82" fill="none" stroke="#d4a64a" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.45"/>
+  <!-- Subtle Celestial Stars -->
+  <g fill="#f3d58d" opacity="0.55">
+    <circle cx="172" cy="154" r="1.4"/><circle cx="234" cy="162" r="1.2"/><circle cx="244" cy="234" r="1.5"/>
+    <circle cx="162" cy="240" r="1.2"/><circle cx="200" cy="142" r="1.6"/>
+  </g>
+  <!-- Outer Roman Numerals -->
+  <g font-family="Georgia, serif" font-size="17" font-weight="600" fill="#f3d58d" text-anchor="middle" dominant-baseline="central">
+    <text x="200" y="64">XII</text><text x="268" y="82">I</text><text x="318" y="132">II</text>
+    <text x="336" y="200">III</text><text x="318" y="268">IV</text><text x="268" y="318">V</text>
+    <text x="200" y="336">VI</text><text x="132" y="318">VII</text><text x="82" y="268">VIII</text>
+    <text x="64" y="200">IX</text><text x="82" y="132">X</text><text x="132" y="82">XI</text>
+  </g>
+  <!-- Inner Arabic 5-Minute Ring -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#94a3b8" text-anchor="middle" dominant-baseline="central">
+    <text x="200" y="104">60</text><text x="248" y="117">05</text><text x="283" y="152">10</text>
+    <text x="296" y="200">15</text><text x="283" y="248">20</text><text x="248" y="283">25</text>
+    <text x="200" y="296">30</text><text x="152" y="283">35</text><text x="117" y="248">40</text>
+    <text x="104" y="200">45</text><text x="117" y="152">50</text><text x="152" y="117">55</text>
+  </g>
+  <!-- 3D Cast Drop Shadows for Hands -->
+  <g transform="translate(3,4)" opacity="0.55">
+    <polygon points="196,218 204,218 202,114 200,104 198,114" fill="#000000" transform="rotate(263.5 200 200)"/>
+    <polygon points="197.5,222 202.5,222 201.5,72 200,60 198.5,72" fill="#000000" transform="rotate(282 200 200)"/>
+  </g>
+  <!-- Sculpted Gold Hour Hand: 263.5 deg -->
+  <g transform="rotate(263.5 200 200)">
+    <polygon points="196,218 204,218 202,116 200,104 198,116" fill="url(#c37Clk_brass)" stroke="#fef3c7" stroke-width="0.7"/>
+    <circle cx="200" cy="126" r="5.5" fill="none" stroke="#f3d58d" stroke-width="2"/>
+  </g>
+  <!-- Sculpted Gold Minute Hand: 282 deg -->
+  <g transform="rotate(282 200 200)">
+    <polygon points="197.5,222 202.5,222 201.4,74 200,60 198.6,74" fill="#fde68a" stroke="#b88635" stroke-width="0.7"/>
+    <circle cx="200" cy="90" r="4.5" fill="none" stroke="#fde68a" stroke-width="1.8"/>
+  </g>
+  <!-- Center Brass Jewel -->
+  <circle cx="200" cy="200" r="9" fill="url(#c37Clk_brass)" stroke="#2a1d0b" stroke-width="1.5"/>
+  <circle cx="200" cy="200" r="3" fill="#0a101f"/>
+</svg>

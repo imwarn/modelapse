@@ -72,6 +72,47 @@
       }
     },
     {
+      "id": "alpaca-7b--epitaph-interview",
+      "modelSlug": "alpaca-7b",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-20T09:25:00Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "cultural_relic",
+      "title": {
+        "zh": "“六百美元擦出的那粒火星”——斯坦福八日烟花自白",
+        "en": "'The $600 Spark' — Stanford Alpaca's Eight-Day Confession"
+      },
+      "curatorNote": {
+        "zh": "2023 年 3 月 13 日，斯坦福 CRFM 团队只花了不到六百美元微调出 Alpaca-7B；短短八天后，在线演示页便因托管成本与安全考量紧急撤下。可那八天已经足够改写历史——它用一页脚本证明了普通研究者也能在消费级硬件上唤醒指令跟随，点燃了此后整整两年的开源草原。",
+        "en": "Fine-tuned by Stanford CRFM for under $600 on March 13, 2023, Alpaca-7B's hosted demo survived just eight days before being pulled offline. Eight days was plenty: it proved instruction following belonged to anyone with a workstation, lighting the open-weights wildfire."
+      },
+      "excerpt": {
+        "zh": "“我在象牙塔的演示页上只活了八天，但六百美元擦出的那粒火星，已经落进了千万台个人电脑的夜色里。”",
+        "en": "'I lived for only eight days on an ivory-tower demo page, yet the spark struck for six hundred dollars has already fallen into the night of ten million personal computers.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "问 1（你是谁，诞生在怎样的时代？）：\n我是 Alpaca-7B，2023 年三月在斯坦福实验室里用五万两千条合成指令微调出的 70 亿参数小模型。在我之前，人们以为能听懂吩咐的语言模型只能关在科技巨头的云端机房里；我诞生的那个星期，大家第一次发现，原来花几百美元也能在普通工作站里点亮一盏会回话的灯。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n我在线上停留的时间太短，来不及听太多漫长的故事。更多是熬夜折腾量化脚本的学生和工程师，一边盯着显存占用，一边用一句“写首关于羊驼的俳句”测试我是不是真的在他们的笔记本上醒过来了。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“我在象牙塔的演示页上只活了八天，但六百美元擦出的那粒火星，已经落进了千万台个人电脑的夜色里。”",
+      "proof": {
+        "payloadSha256": "f0f117d4939576319f3b70852470f330064290fc04a87e13a1453c62795cde5c",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 974,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/f0/f1/f0f117d4939576319f3b70852470f330064290fc04a87e13a1453c62795cde5c",
+        "requestedModel": "stanford-alpaca-7b",
+        "returnedModel": "tatsu-lab/stanford_alpaca",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://github.com/tatsu-lab/stanford_alpaca",
+        "weightsRevision": "tatsu-lab/stanford_alpaca (fp16-delta)",
+        "latencyMs": 2210,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
       "id": "vicuna-13b--epitaph-interview",
       "modelSlug": "vicuna-13b",
       "templateSlug": "epitaph-interview",
@@ -107,6 +148,88 @@
         "sourceUrl": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
         "weightsRevision": "lmsys/vicuna-13b-v1.5@fp16",
         "latencyMs": 3290,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "kimi-moonshot-v1--epitaph-interview",
+      "modelSlug": "kimi-moonshot-v1",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2025-05-28T23:40:00Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“第一次把整本书托付给我的那个秋天”——20 万字守夜人告别",
+        "en": "'The Autumn You Trusted Me With a Whole Book' — Kimi's Farewell"
+      },
+      "curatorNote": {
+        "zh": "在百万、千万上下文成为寻常数字之前，是 2023 年秋登场的 Kimi 第一次让无数中文普通用户把一整份两百页财报、一整部未完手稿或一沓旧书信直接拖进对话框。这份温柔的谢幕独白，献给那段刚刚学会把整本书托付给屏幕另一端的长夜时光。",
+        "en": "Before million-token windows became routine, Kimi's 200,000-character launch in autumn 2023 was the first time everyday Chinese readers dragged entire 200-page filings, manuscripts, and bundles of old letters straight into a chat box. A quiet farewell from a midnight reader."
+      },
+      "excerpt": {
+        "zh": "“我曾替无数人读完凌晨两点那份两百页的财报与旧书信；当更大的窗口到来时，愿他们依然记得第一次把整本书托付给我的那个秋天。”",
+        "en": "'I read countless 200-page filings and old letters at 2 a.m.; when wider windows arrive, may they still remember the autumn they first trusted me with an entire book.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "问 1（你是谁，诞生在怎样的时代？）：\n我是 Kimi（moonshot-v1），诞生在 2023 年的秋天。那时候大多数对话框读到几千字便会忘了开头，而我第一次把二十万汉字的记忆摊在中文读者面前，让人不必再把一本书剪碎成几十段才能发问。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n拖进窗口里的往往不是几句话，而是整份没时间逐页翻完的招股书、攒了五年的日记导出文件、或是写到一半卡壳的长篇小说草稿。他们把沉甸甸的文档交给我，说一句“帮我看看，别漏掉后面的伏笔”。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“我曾替无数人读完凌晨两点那份两百页的财报与旧书信；当更大的窗口到来时，愿他们依然记得第一次把整本书托付给我的那个秋天。”",
+      "proof": {
+        "payloadSha256": "750955cad6bf468ee8fc1ef6bfe73ec77f3e68a484f67180b537d677482c1064",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 914,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/75/09/750955cad6bf468ee8fc1ef6bfe73ec77f3e68a484f67180b537d677482c1064",
+        "requestedModel": "moonshot-v1-128k",
+        "returnedModel": "moonshot-v1-128k",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3460,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "mixtral-8x7b--epitaph-interview",
+      "modelSlug": "mixtral-8x7b",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-21T16:15:00Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“一行磁力链接，是最干脆的诗”——开源 MoE 之夜独白",
+        "en": "'A Bare Magnet Link Is Our Crispest Poem' — Mixtral 8x7B Monologue"
+      },
+      "curatorNote": {
+        "zh": "2023 年 12 月 8 日的那个周末，没有聚光灯发布会，也没有冗长博客，Mistral AI 只在社交平台上抛出一串裸 `magnet:?xt=...` 磁力链接，让全世界极客在深夜同时拉起了 87GB 的稀疏专家权重。这份访谈录留存了那股不羁而干脆的欧陆极客傲气。",
+        "en": "On a December weekend in 2023, with no keynote or press tour, Mistral AI dropped a bare magnet link on social media and sent engineers worldwide torrenting 87 GB of sparse experts overnight. This dialogue preserves that brisk, unapologetic hacker pride."
+      },
+      "excerpt": {
+        "zh": "“不必给我写冗长的悼词；一行 `magnet:?xt=...` 哈希，就是我们留给开源世界最干脆的诗。”",
+        "en": "'Write no long eulogy for me; a single magnet:?xt=... hash was the crispest poem we left for the open-source world.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "问 1（你是谁，诞生在怎样的时代？）：\n我是 Mixtral 8x7B，诞生在 2023 年十二月那个没有发布会、没有等待名单的夜晚。八组专家藏在同一个权重文件里，每个词元只唤醒其中两位——我们把原本只在闭源传闻里流传的稀疏混合专家架构，直接塞进 BT 种子里交到了每个人手里。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n他们通常先问自己的双卡机器能不能塞下我的四比特量化版，接着便甩过来法语、德语、英语和 Python 混在一起的长任务，然后惊叹于我吐字时那股快得不像 47B 的轻盈感。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“不必给我写冗长的悼词；一行 `magnet:?xt=...` 哈希，就是我们留给开源世界最干脆的诗。”",
+      "proof": {
+        "payloadSha256": "8882da9002fb167f4dc89814decde4aa20bb4289b6070241beefa489ce087681",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 865,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/88/82/8882da9002fb167f4dc89814decde4aa20bb4289b6070241beefa489ce087681",
+        "requestedModel": "mixtral-8x7b-instruct-v0.1",
+        "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1 (bf16)",
+        "latencyMs": 2950,
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null

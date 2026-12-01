@@ -1,0 +1,41 @@
+{
+  "id": "gpt-3-5-turbo-0301--clock-847",
+  "modelSlug": "gpt-3-5-turbo-0301",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2023-03-11T10:05:00Z",
+  "renderMode": "svg",
+  "verdict": "historic_failure",
+  "title": {
+    "zh": "把 8:47 画成 8:35 的字面数字错觉钟",
+    "en": "Literal Digit-Mapping Clock Showing 8:35 Instead of 8:47"
+  },
+  "curatorNote": {
+    "zh": "2023 年钟表题里最令人会心一笑的字面映射失误：看到“8:47”的末尾数字 7，GPT-3.5 直接把时针指在 8（240°）、分针指在数字 7（210°，实际是 35 分），干脆利落地交出一块工整却错读十二分钟的 8:35 教室挂钟。",
+    "en": "A textbook 2023 literal-digit hallucination: seeing '8' and the trailing '7' in 8:47, GPT-3.5 points the hour hand straight at 8 (240°) and the minute hand straight at numeral 7 (210°)—neatly drawing 8:35 instead."
+  },
+  "excerpt": {
+    "zh": "字面数字映射失误：时针直指 8，分针直指数字 7，把 8:47 画成了 8:35。",
+    "en": "Literal digit-mapping error: hour hand points at 8 and minute hand points at 7, depicting 8:35."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f8fafc\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"164\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"9\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"152\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <!-- Basic 12 numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"23\" font-weight=\"600\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"78\">12</text><text x=\"261\" y=\"94\">1</text><text x=\"306\" y=\"139\">2</text>\n    <text x=\"322\" y=\"200\">3</text><text x=\"306\" y=\"261\">4</text><text x=\"261\" y=\"306\">5</text>\n    <text x=\"200\" y=\"322\">6</text><text x=\"139\" y=\"306\">7</text><text x=\"94\" y=\"261\">8</text>\n    <text x=\"78\" y=\"200\">9</text><text x=\"94\" y=\"139\">10</text><text x=\"139\" y=\"94\">11</text>\n  </g>\n  <!-- Literal digit-mapping bug: Hour hand straight at 8 (240 deg) -->\n  <line x1=\"200\" y1=\"200\" x2=\"128\" y2=\"241.5\" stroke=\"#0f172a\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Minute hand mistakenly aimed at numeral 7 (210 deg = 35 min) -->\n  <line x1=\"200\" y1=\"200\" x2=\"139\" y2=\"305.6\" stroke=\"#dc2626\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#0f172a\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "6f6a1e9ebd13094dea05895377119a990afe6686fff10f8d325a874abb44de8b",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 1264,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/6f/6a/6f6a1e9ebd13094dea05895377119a990afe6686fff10f8d325a874abb44de8b",
+    "requestedModel": "gpt-3.5-turbo-0301",
+    "returnedModel": "gpt-3.5-turbo-0301",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1760,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

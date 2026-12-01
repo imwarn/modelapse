@@ -155,6 +155,54 @@
       "featuredExhibitId": "claude-3-opus--literary-persona"
     },
     {
+      "slug": "gpt-4o-2024-05-13",
+      "name": "GPT-4o (2024-05-13)",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "sunset_announced",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2024-05-13",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Native Omni Multimodal)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "端到端原生多模态之夜的初代 Omni 快照：它跑得比 GPT-4 快上一倍，能在单文件里稳住六边形弹球，却偶尔仍会在草莓里少算一个 r。",
+        "en": "The inaugural Omni snapshot from the native-voice spring keynote: twice as brisk as GPT-4, fluent in canvas physics, yet still prone to miscounting the r's in strawberry."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2024 年 5 月 13 日，OpenAI 在春季演示中端出首个字母带 o（Omni）的原生多模态模型 gpt-4o-2024-05-13，让文本、图像与低延迟实时语音在同一套权重里合流，并将旗舰能力首次免费开放给大众。作为 2024 年整年的时代坐标，它身上保留着直觉式旗舰最鲜明的双面性：前端单文件物理与赛车沙盒信手拈来、盲画 SVG 色彩饱满明快，却在不分步拆拼时依然会条件反射般漏掉草莓里的第三个 r。如今这枚最初的 2024-05-13 快照已步入退役倒计时观察窗，本馆正趁端点仍在应答时抢救全套经典切片。",
+        "en": "Unveiled on May 13, 2024, gpt-4o-2024-05-13 fused text, vision, and low-latency voice inside a single Omni architecture and put flagship intelligence in front of free-tier users worldwide. As 2024's defining anchor, it captured the exact duality of pre-reasoning flagships: crisp 60fps canvas physics and lively vector scenes, paired with an instinctive slip when asked to count the letters in 'strawberry' without spelling aloud. With the original May 2024 snapshot now on deprecation watch, our vault is sealing its full template suite before the endpoint goes silent."
+      },
+      "sunsetCause": {
+        "zh": "已纳入 OpenAI 历史快照退役倒计时监控清单，流量陆续迁往后续更新快照及新一代旗舰，本馆正在端点下线前持续完成 10 道母版抢救封存。",
+        "en": "Listed on OpenAI's historical snapshot deprecation watch as workloads migrate to newer snapshots and successor flagships; full 10-template archival capture is in progress."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4-0314",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承接 GPT-4 旗舰衣钵，以原生 Omni 多模态架构将推理速度与性价比推上新台阶",
+            "en": "Carried forward the GPT-4 flagship line into a unified native-multimodal Omni architecture"
+          }
+        },
+        {
+          "targetSlug": "deepseek-v2",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024 年五月同一周震动行业的双焦点：一侧定义原生多模态实时交互，一侧击穿推理定价底线",
+            "en": "May 2024 contemporaries that reshaped opposite axes of the field in the same week"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon"
+    },
+    {
       "slug": "deepseek-r1-zero",
       "name": "DeepSeek-R1-Zero",
       "provider": {

@@ -1,0 +1,41 @@
+{
+  "id": "deepseek-r1-zero--clock-847",
+  "modelSlug": "deepseek-r1-zero",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-16T09:18:00Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "极坐标验算科研仪器钟 8:47（纯 RL 推导版）",
+    "en": "Polar-Trig Laboratory Chronometer at 8:47 (Pure-RL Verification)"
+  },
+  "curatorNote": {
+    "zh": "纯强化学习涌现出的工程师直觉：DeepSeek-R1-Zero 在 `<think>` 中把 8:47 彻底还原为极坐标三角函数与象限校验，画出的表盘冷峻如实验室精密仪表——外圈标注方位角 `0° / 90° / 180° / 270°`，青色高亮分针与亮白时针分毫不差。",
+    "en": "Pure-RL engineering austerity: DeepSeek-R1-Zero reduces 8:47 to polar coordinates, radian conversions, and quadrant checks inside its trace, producing a stark laboratory chronometer marked in azimuth degrees with surgical 263.5° / 282° needles."
+  },
+  "excerpt": {
+    "zh": "附纯 RL 极坐标三角函数验算，冷峻极简科研仪器仪表盘风与精准双针。",
+    "en": "Backed by pure-RL polar trigonometry checks on a stark laboratory instrument dial."
+  },
+  "thinkingExcerpt": "Convert 8:47 to clockwise azimuth θ from 12 o'clock (0°):\n- Minute hand: θ_m = 47 / 60 * 360° = 282.0° = 4.9218 rad.\n  sin(282°) = -0.9781, cos(282°) = +0.2079 -> Quadrant II (upper-left).\n  With center (200,200) and r_m = 126: x_m = 200 - 123.2 = 76.8, y_m = 200 - 26.2 = 173.8.\n- Hour hand: θ_h = (8 + 47/60) * 30° = 263.5° = 4.5989 rad.\n  sin(263.5°) = -0.9936, cos(263.5°) = -0.1132 -> Quadrant III (lower-left, 6.5° below 270°).\n  With r_h = 86: x_h = 200 - 85.4 = 114.6, y_h = 200 + 9.7 = 209.7.\n- Separation Δθ = 282.0° - 263.5° = 18.5°. Verified. Render instrument chronometer.",
+  "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#0b1120\"/>\n  <!-- Instrument Housing and Precision Reticle -->\n  <circle cx=\"200\" cy=\"200\" r=\"176\" fill=\"#111827\" stroke=\"#334155\" stroke-width=\"4\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"#0f172a\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"118\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n  <line x1=\"56\" y1=\"200\" x2=\"344\" y2=\"200\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n  <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"344\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n  <!-- 60 Vernier Ticks (grouped 15x4) -->\n  <g id=\"r1zClk_q15\">\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" stroke=\"#e2e8f0\" stroke-width=\"2.6\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(6 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(12 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(18 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(24 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"2\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(36 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(42 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(48 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(54 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"2\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(66 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(72 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(78 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(84 200 200)\"/>\n  </g>\n  <use href=\"#r1zClk_q15\" transform=\"rotate(90 200 200)\"/>\n  <use href=\"#r1zClk_q15\" transform=\"rotate(180 200 200)\"/>\n  <use href=\"#r1zClk_q15\" transform=\"rotate(270 200 200)\"/>\n  <!-- Azimuth and Hour Labels -->\n  <g font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#cbd5e1\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"80\">12</text><text x=\"320\" y=\"200\">3</text>\n    <text x=\"200\" y=\"320\">6</text><text x=\"80\" y=\"200\">9</text>\n  </g>\n  <g font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"9\" fill=\"#64748b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"34\">0°</text><text x=\"368\" y=\"200\">90°</text>\n    <text x=\"200\" y=\"368\">180°</text><text x=\"32\" y=\"200\">270°</text>\n  </g>\n  <!-- Telemetry Readout -->\n  <rect x=\"148\" y=\"256\" width=\"104\" height=\"24\" rx=\"3\" fill=\"#020617\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <text x=\"200\" y=\"271\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"11\" fill=\"#38bdf8\" text-anchor=\"middle\">08:47 · Δ18.5°</text>\n  <!-- Exact Polar-Computed Hour Needle: 263.5 deg -> (114.6, 209.7) -->\n  <line x1=\"214\" y1=\"198.4\" x2=\"114.6\" y2=\"209.7\" stroke=\"#f8fafc\" stroke-width=\"7.5\" stroke-linecap=\"round\"/>\n  <!-- Exact Polar-Computed Minute Needle: 282.0 deg -> (76.8, 173.8) -->\n  <line x1=\"220\" y1=\"204.2\" x2=\"76.8\" y2=\"173.8\" stroke=\"#38bdf8\" stroke-width=\"3.8\" stroke-linecap=\"round\"/>\n  <!-- Precision Hub -->\n  <circle cx=\"200\" cy=\"200\" r=\"7.5\" fill=\"#38bdf8\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#0b1120\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "73e026c6f0543344bd1692bf74e9fd0d9893c803eecce45343f6a15fe8b276b7",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 3899,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/73/e0/73e026c6f0543344bd1692bf74e9fd0d9893c803eecce45343f6a15fe8b276b7",
+    "requestedModel": "deepseek-r1-zero",
+    "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+    "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+    "latencyMs": 13450,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

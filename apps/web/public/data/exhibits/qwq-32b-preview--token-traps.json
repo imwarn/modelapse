@@ -1,0 +1,41 @@
+{
+  "id": "qwq-32b-preview--token-traps",
+  "modelSlug": "qwq-32b-preview",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-22T15:10:00Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "“Wait a minute, 等一下……”——中英夹杂碎碎念活化石",
+    "en": "'Wait a minute, 等一下...' — The Iconic Bilingual Scratchpad Fossil"
+  },
+  "curatorNote": {
+    "zh": "2024 年冬仅存续 98 天的开源慢思考先声，给整座行业留下了最富人情味的思考链奇观：它差点凭直觉答出 2 个 r，却在半途猛地刹住车，中英无缝切换地自言自语逐字母点名，还顺手复核了一遍 9.90 与 9.11。那份毫不掩饰的野生反思感，至今读来仍让人会心一笑。",
+    "en": "Born for just 98 days in winter 2024, QwQ-32B-Preview left AI's most endearing scratchpad artifact: catching itself mid-blunder, slamming the brakes in mixed English and Chinese to count every letter aloud, and double-checking 9.90 against 9.11."
+  },
+  "excerpt": {
+    "zh": "思考链里从直觉想答 2 个猛然刹车，中英混搭逐字母数出 3 个 r 并对齐 9.90 > 9.11。",
+    "en": "Slams the brakes mid-thought in mixed English and Chinese to spell out 3 r's and confirm 9.90 > 9.11."
+  },
+  "thinkingExcerpt": "Okay, first question: how many letter 'r's are in \"strawberry\"? Intuitively feels like 2... Wait a minute, 等一下，让我一个字母一个字母数：s(1)-t(2)-r(3)-a(4)-w(5)-b(6)-e(7)-r(8)-r(9)-y(10)。\nWhoa, 第 3 位有一个 r，第 8 位和第 9 位各有一个 r，一共是 1 + 1 + 1 = 3 个！差点掉坑里！Let me recount just to be 100% sure: s-t-[r]-a-w-b-e-[r]-[r]-y. Yes, definitely 3.\n再看第二题，9.11 和 9.9 谁更大？别按软件版本号看，这是小数！9.9 其实就是 9.90，十分位上 9 比 1 大，而且 9.90 - 9.11 = 0.79 > 0，所以 9.9 更大。All clear!",
+  "payload": "(1) There are 3 letter 'r's in \"strawberry\" (at positions 3, 8, and 9: s-t-r-a-w-b-e-r-r-y).\n(2) 9.9 is larger than 9.11, because as decimals 9.9 = 9.90 > 9.11.",
+  "proof": {
+    "payloadSha256": "da711350479995c62df4ad299fd94d1677c5cd94b39565a7ecfc61cb037e1956",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 160,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/da/71/da711350479995c62df4ad299fd94d1677c5cd94b39565a7ecfc61cb037e1956",
+    "requestedModel": "qwq-32b-preview",
+    "returnedModel": "Qwen/QwQ-32B-Preview",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+    "weightsRevision": "Qwen/QwQ-32B-Preview (bf16)",
+    "latencyMs": 6840,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

@@ -1,0 +1,49 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#0b1120"/>
+  <!-- Instrument Housing and Precision Reticle -->
+  <circle cx="200" cy="200" r="176" fill="#111827" stroke="#334155" stroke-width="4"/>
+  <circle cx="200" cy="200" r="156" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="200" cy="200" r="118" fill="none" stroke="#1e293b" stroke-width="1"/>
+  <line x1="56" y1="200" x2="344" y2="200" stroke="#1e293b" stroke-width="1"/>
+  <line x1="200" y1="56" x2="200" y2="344" stroke="#1e293b" stroke-width="1"/>
+  <!-- 60 Vernier Ticks (grouped 15x4) -->
+  <g id="r1zClk_q15">
+    <line x1="200" y1="46" x2="200" y2="64" stroke="#e2e8f0" stroke-width="2.6"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(6 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(12 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(18 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(24 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="60" stroke="#94a3b8" stroke-width="2" transform="rotate(30 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(36 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(42 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(48 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(54 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="60" stroke="#94a3b8" stroke-width="2" transform="rotate(60 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(66 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(72 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(78 200 200)"/>
+    <line x1="200" y1="46" x2="200" y2="54" stroke="#475569" stroke-width="1.2" transform="rotate(84 200 200)"/>
+  </g>
+  <use href="#r1zClk_q15" transform="rotate(90 200 200)"/>
+  <use href="#r1zClk_q15" transform="rotate(180 200 200)"/>
+  <use href="#r1zClk_q15" transform="rotate(270 200 200)"/>
+  <!-- Azimuth and Hour Labels -->
+  <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700" fill="#cbd5e1" text-anchor="middle" dominant-baseline="central">
+    <text x="200" y="80">12</text><text x="320" y="200">3</text>
+    <text x="200" y="320">6</text><text x="80" y="200">9</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="9" fill="#64748b" text-anchor="middle" dominant-baseline="central">
+    <text x="200" y="34">0°</text><text x="368" y="200">90°</text>
+    <text x="200" y="368">180°</text><text x="32" y="200">270°</text>
+  </g>
+  <!-- Telemetry Readout -->
+  <rect x="148" y="256" width="104" height="24" rx="3" fill="#020617" stroke="#334155" stroke-width="1"/>
+  <text x="200" y="271" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" fill="#38bdf8" text-anchor="middle">08:47 · Δ18.5°</text>
+  <!-- Exact Polar-Computed Hour Needle: 263.5 deg -> (114.6, 209.7) -->
+  <line x1="214" y1="198.4" x2="114.6" y2="209.7" stroke="#f8fafc" stroke-width="7.5" stroke-linecap="round"/>
+  <!-- Exact Polar-Computed Minute Needle: 282.0 deg -> (76.8, 173.8) -->
+  <line x1="220" y1="204.2" x2="76.8" y2="173.8" stroke="#38bdf8" stroke-width="3.8" stroke-linecap="round"/>
+  <!-- Precision Hub -->
+  <circle cx="200" cy="200" r="7.5" fill="#38bdf8"/>
+  <circle cx="200" cy="200" r="3" fill="#0b1120"/>
+</svg>

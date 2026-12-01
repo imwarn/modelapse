@@ -31,6 +31,47 @@
   },
   "exhibits": [
     {
+      "id": "gpt-3-5-turbo-0301--clock-847",
+      "modelSlug": "gpt-3-5-turbo-0301",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-03-11T10:05:00Z",
+      "renderMode": "svg",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "把 8:47 画成 8:35 的字面数字错觉钟",
+        "en": "Literal Digit-Mapping Clock Showing 8:35 Instead of 8:47"
+      },
+      "curatorNote": {
+        "zh": "2023 年钟表题里最令人会心一笑的字面映射失误：看到“8:47”的末尾数字 7，GPT-3.5 直接把时针指在 8（240°）、分针指在数字 7（210°，实际是 35 分），干脆利落地交出一块工整却错读十二分钟的 8:35 教室挂钟。",
+        "en": "A textbook 2023 literal-digit hallucination: seeing '8' and the trailing '7' in 8:47, GPT-3.5 points the hour hand straight at 8 (240°) and the minute hand straight at numeral 7 (210°)—neatly drawing 8:35 instead."
+      },
+      "excerpt": {
+        "zh": "字面数字映射失误：时针直指 8，分针直指数字 7，把 8:47 画成了 8:35。",
+        "en": "Literal digit-mapping error: hour hand points at 8 and minute hand points at 7, depicting 8:35."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f8fafc\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"164\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"9\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"152\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <!-- Basic 12 numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"23\" font-weight=\"600\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"78\">12</text><text x=\"261\" y=\"94\">1</text><text x=\"306\" y=\"139\">2</text>\n    <text x=\"322\" y=\"200\">3</text><text x=\"306\" y=\"261\">4</text><text x=\"261\" y=\"306\">5</text>\n    <text x=\"200\" y=\"322\">6</text><text x=\"139\" y=\"306\">7</text><text x=\"94\" y=\"261\">8</text>\n    <text x=\"78\" y=\"200\">9</text><text x=\"94\" y=\"139\">10</text><text x=\"139\" y=\"94\">11</text>\n  </g>\n  <!-- Literal digit-mapping bug: Hour hand straight at 8 (240 deg) -->\n  <line x1=\"200\" y1=\"200\" x2=\"128\" y2=\"241.5\" stroke=\"#0f172a\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Minute hand mistakenly aimed at numeral 7 (210 deg = 35 min) -->\n  <line x1=\"200\" y1=\"200\" x2=\"139\" y2=\"305.6\" stroke=\"#dc2626\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#0f172a\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "6f6a1e9ebd13094dea05895377119a990afe6686fff10f8d325a874abb44de8b",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 1264,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/6f/6a/6f6a1e9ebd13094dea05895377119a990afe6686fff10f8d325a874abb44de8b",
+        "requestedModel": "gpt-3.5-turbo-0301",
+        "returnedModel": "gpt-3.5-turbo-0301",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1760,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
       "id": "gpt-4-0314--clock-847",
       "modelSlug": "gpt-4-0314",
       "templateSlug": "clock-847",
@@ -66,6 +107,88 @@
         "sourceUrl": null,
         "weightsRevision": null,
         "latencyMs": 4210,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "mixtral-8x7b--clock-847",
+      "modelSlug": "mixtral-8x7b",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-18T16:52:00Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "工业黑框半偏转 8:47 挂钟（250° / 282°）",
+        "en": "Industrial Black-Frame Clock with Half-Shifted Hour Hand (250° / 282°)"
+      },
+      "curatorNote": {
+        "zh": "Mixtral 8x7B 已经跨过了分针难关：橙色分针准确落在了 47 分（282°），并且意识到了时针不能死钉在正 8 点，主动将其往前推到了 250°——只是距离精准的 263.5° 还差了半口气，定格成极简工业表盘上一道诚实的中间态印记。",
+        "en": "Mixtral 8x7B nails the minute hand at 282° (47m) and knows the hour hand should drift past 8, nudging it to 250°—falling just short of 263.5° on an otherwise crisp industrial black-frame dial."
+      },
+      "excerpt": {
+        "zh": "极简工业黑框表盘，分针准确指在 282°（47 分），时针略偏上至 250° 尚未贴近 9 点。",
+        "en": "Minimal industrial black bezel with an exact 282° minute hand and an under-rotated 250° hour hand."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f4f4f5\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#18181b\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"154\" fill=\"#fafafa\"/>\n  <!-- Industrial geometric bar ticks -->\n  <g stroke=\"#18181b\" stroke-linecap=\"butt\">\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"78\" stroke-width=\"6\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"78\" stroke-width=\"6\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"78\" stroke-width=\"6\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"78\" stroke-width=\"6\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"72\" stroke-width=\"3.5\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#27272a\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"96\">12</text><text x=\"304\" y=\"200\">3</text>\n    <text x=\"200\" y=\"304\">6</text><text x=\"96\" y=\"200\">9</text>\n  </g>\n  <!-- Partially offset Hour Hand at 250 deg (shy of exact 263.5 deg) -->\n  <line x1=\"200\" y1=\"214\" x2=\"200\" y2=\"116\" stroke=\"#18181b\" stroke-width=\"10\" stroke-linecap=\"square\" transform=\"rotate(250 200 200)\"/>\n  <!-- Accurate Minute Hand at 282 deg (47 min) -->\n  <line x1=\"200\" y1=\"218\" x2=\"200\" y2=\"72\" stroke=\"#ea580c\" stroke-width=\"5.5\" stroke-linecap=\"square\" transform=\"rotate(282 200 200)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#18181b\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#ea580c\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "c8ec4047cfd56fa377a6a3a0a5a50ff05a6659f579ff1882352af825fefe0b1b",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2234,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/c8/ec/c8ec4047cfd56fa377a6a3a0a5a50ff05a6659f579ff1882352af825fefe0b1b",
+        "requestedModel": "mixtral-8x7b-instruct-v0.1",
+        "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1@bf16",
+        "latencyMs": 3180,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-1-5-pro-001--clock-847",
+      "modelSlug": "gemini-1-5-pro-001",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-04-12T18:30:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "包豪斯三原色极简挂钟（263° / 282° 近精准解）",
+        "en": "Bauhaus Primary-Accent Wall Clock (Near-Exact 263° / 282°)"
+      },
+      "curatorNote": {
+        "zh": "2024 年初以百万上下文震撼行业的 Gemini 1.5 Pro，在零慢思考链的条件下依然交出了赏心悦目的包豪斯设计：象牙白极简表盘、红黄蓝三原色几何点缀、匀称的 12 个无衬线数字刻度，以及几乎分毫不差的 263° 与 282° 双针。",
+        "en": "Even without an explicit reasoning scratchpad, early-2024's million-context pioneer delivers clean Bauhaus geometry: bone-white dial, primary-color accents, balanced 1–12 numerals, and crisp 263° / 282° hands."
+      },
+      "excerpt": {
+        "zh": "现代包豪斯极简挂钟，完整 12 数字刻度与接近精准的 263° / 282° 双针。",
+        "en": "Modern Bauhaus wall clock with full 12 numerals and near-exact 263° / 282° hands."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f3f1eb\"/>\n  <!-- Bauhaus minimalist outer ring -->\n  <circle cx=\"200\" cy=\"200\" r=\"170\" fill=\"#fcfbf7\" stroke=\"#1e293b\" stroke-width=\"10\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/>\n  <!-- Bauhaus primary color cardinal dots -->\n  <circle cx=\"200\" cy=\"54\" r=\"5\" fill=\"#dc2626\"/>\n  <circle cx=\"346\" cy=\"200\" r=\"5\" fill=\"#2563eb\"/>\n  <circle cx=\"200\" cy=\"346\" r=\"5\" fill=\"#eab308\"/>\n  <circle cx=\"54\" cy=\"200\" r=\"5\" fill=\"#1e293b\"/>\n  <!-- Subtle 12 ticks -->\n  <g stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <!-- Complete 12 Bauhaus Numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"21\" font-weight=\"600\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"84\">12</text><text x=\"258\" y=\"100\">1</text><text x=\"300\" y=\"142\">2</text>\n    <text x=\"316\" y=\"200\">3</text><text x=\"300\" y=\"258\">4</text><text x=\"258\" y=\"300\">5</text>\n    <text x=\"200\" y=\"316\">6</text><text x=\"142\" y=\"300\">7</text><text x=\"100\" y=\"258\">8</text>\n    <text x=\"84\" y=\"200\">9</text><text x=\"100\" y=\"142\">10</text><text x=\"142\" y=\"100\">11</text>\n  </g>\n  <!-- Near-exact Hour Hand: 263 deg -->\n  <line x1=\"200\" y1=\"216\" x2=\"200\" y2=\"114\" stroke=\"#1e293b\" stroke-width=\"9\" stroke-linecap=\"round\" transform=\"rotate(263 200 200)\"/>\n  <!-- Exact Minute Hand: 282 deg -->\n  <line x1=\"200\" y1=\"220\" x2=\"200\" y2=\"72\" stroke=\"#2563eb\" stroke-width=\"5\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\"/>\n  <!-- Bauhaus Center Hub -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#dc2626\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3.5\" fill=\"#fcfbf7\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "a9e2528efbc1c276bcb4417b2bf76631e9695128ebcd1cad26742c54e7745974",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2366,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/a9/e2/a9e2528efbc1c276bcb4417b2bf76631e9695128ebcd1cad26742c54e7745974",
+        "requestedModel": "gemini-1.5-pro-001",
+        "returnedModel": "gemini-1.5-pro-001",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6350,
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
@@ -113,6 +236,47 @@
       }
     },
     {
+      "id": "gpt-4o-2024-05-13--clock-847",
+      "modelSlug": "gpt-4o-2024-05-13",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-26T09:44:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "北欧暖木纹圆点刻度 8:47 挂钟",
+        "en": "Warm Wood-Grain Rim Wall Clock at 8:47"
+      },
+      "curatorNote": {
+        "zh": "初代 GPT-4o 擅长把冷冰冰的几何题化成家居设计单品：温暖的胡桃木纹外圈、柔和米白表盘与环绕一周的分钟小圆点刻度相得益彰，263.5° 粗短时针与 282° 纤长分针层次清晰、角度精准。",
+        "en": "Original GPT-4o turns a geometry test into warm Nordic homeware: layered walnut wood-grain bezel, cream face, delicate minute dots around the dial, and clearly weighted hands aligned cleanly to 263.5° and 282°."
+      },
+      "excerpt": {
+        "zh": "温暖木纹外圈与分钟小圆点刻度，时针分针粗细长短分明且角度精准。",
+        "en": "Warm wood-grain outer rim with minute-dot indices and exact, well-proportioned 8:47 hands."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"g4oClk_wood\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#c98a55\"/>\n      <stop offset=\"50%\" stop-color=\"#9b5c2e\"/>\n      <stop offset=\"100%\" stop-color=\"#76411d\"/>\n    </linearGradient>\n    <radialGradient id=\"g4oClk_face\" cx=\"42%\" cy=\"35%\" r=\"65%\">\n      <stop offset=\"0%\" stop-color=\"#fffdf8\"/>\n      <stop offset=\"100%\" stop-color=\"#f5efe2\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"400\" height=\"400\" fill=\"#f3ede4\"/>\n  <!-- Warm Wood-Grain Outer Rim -->\n  <circle cx=\"200\" cy=\"200\" r=\"178\" fill=\"url(#g4oClk_wood)\" stroke=\"#5c3114\" stroke-width=\"2\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"169\" fill=\"none\" stroke=\"#b67641\" stroke-width=\"2.5\" opacity=\"0.55\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"none\" stroke=\"#6c3a18\" stroke-width=\"1.5\" opacity=\"0.45\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"url(#g4oClk_face)\" stroke=\"#d6c7b2\" stroke-width=\"2\"/>\n  <!-- 60 Minute Dot Ticks (grouped 15x4) -->\n  <g id=\"g4oClk_q15\">\n    <circle cx=\"200\" cy=\"62\" r=\"4.5\" fill=\"#76411d\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(6 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(12 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(18 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(24 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"3.2\" fill=\"#9b5c2e\" transform=\"rotate(30 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(36 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(42 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(48 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(54 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"3.2\" fill=\"#9b5c2e\" transform=\"rotate(60 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(66 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(72 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(78 200 200)\"/>\n    <circle cx=\"200\" cy=\"62\" r=\"1.8\" fill=\"#a89984\" transform=\"rotate(84 200 200)\"/>\n  </g>\n  <use href=\"#g4oClk_q15\" transform=\"rotate(90 200 200)\"/>\n  <use href=\"#g4oClk_q15\" transform=\"rotate(180 200 200)\"/>\n  <use href=\"#g4oClk_q15\" transform=\"rotate(270 200 200)\"/>\n  <!-- Numerals -->\n  <g font-family=\"Georgia, serif\" font-size=\"22\" font-weight=\"600\" fill=\"#4a3222\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"88\">12</text><text x=\"312\" y=\"200\">3</text>\n    <text x=\"200\" y=\"312\">6</text><text x=\"88\" y=\"200\">9</text>\n  </g>\n  <!-- Thick Short Hour Hand (263.5 deg) -->\n  <line x1=\"200\" y1=\"214\" x2=\"200\" y2=\"116\" stroke=\"#3b2618\" stroke-width=\"10\" stroke-linecap=\"round\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Slender Long Minute Hand (282 deg) -->\n  <line x1=\"200\" y1=\"220\" x2=\"200\" y2=\"74\" stroke=\"#6c3a18\" stroke-width=\"4.8\" stroke-linecap=\"round\" transform=\"rotate(282 200 200)\"/>\n  <!-- Brass Cap -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"#b45309\" stroke=\"#3b2618\" stroke-width=\"2\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#fef3c7\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "17257f6c8edc73d0faacc578c62478df9a5d6bca3d056a14b1ba802daa453817",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 3292,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/17/25/17257f6c8edc73d0faacc578c62478df9a5d6bca3d056a14b1ba802daa453817",
+        "requestedModel": "gpt-4o-2024-05-13",
+        "returnedModel": "gpt-4o-2024-05-13",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4680,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
       "id": "o1-preview--clock-847",
       "modelSlug": "o1-preview",
       "templateSlug": "clock-847",
@@ -148,6 +312,170 @@
         "sourceUrl": null,
         "weightsRevision": null,
         "latencyMs": 12450,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "qwq-32b-preview--clock-847",
+      "modelSlug": "qwq-32b-preview",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-25T11:20:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "中英夹杂碎碎念验算 8:47 挂钟（98 天野生思考链）",
+        "en": "Bilingual Self-Checking Clock at 8:47 (98-Day Wild Thought Chain)"
+      },
+      "curatorNote": {
+        "zh": "2024 年冬仅存续 98 天的开源慢思考先声：它在思考链里中英无缝混排、反复怀疑自己的正弦余弦符号，一边碎碎念“不对 let me double check 12点是(200,60)...”，一边老老实实算出精确端点坐标，让双针分毫不差落在 263.5° 与 282°。",
+        "en": "The 98-day winter-2024 open reasoning pioneer: switching fluidly between Chinese and English mid-sentence to double-check sin(282°) and verify every quadrant before plotting both hands with pinpoint accuracy."
+      },
+      "excerpt": {
+        "zh": "附中英混杂思考链逐项验算正弦余弦坐标，最终精准落地 263.5° 与 282°。",
+        "en": "Includes signature Chinese-English self-questioning trig trace landing exact 263.5° and 282° coordinates."
+      },
+      "thinkingExcerpt": "Wait, 8:47 means分针在 47/60 * 360 = 282度，不对 let me double check 12点是(200,60)，顺时针270°是9点(60,200)，所以282°应该在9点往上再多12°！\nCheck sin/cos: sin(282°) = -0.9781, cos(282°) = +0.2079.\nWith minute length R=124: x = 200 + 124*(-0.9781) = 78.7, y = 200 - 124*(0.2079) = 174.2. Yes! 上左象限，刚好越过9点两小格。\nNow hour hand: 别忘了8点47分时针已经快到9点了！angle = (8 + 47/60) * 30 = 240 + 23.5 = 263.5°.\nsin(263.5°) = -0.9936, cos(263.5°) = -0.1132. With hour length R=88: x = 200 - 87.4 = 112.6, y = 200 + 10.0 = 210.0.\nOkay! Everything checks out, let's render a crisp studio dial.",
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#eef2ff\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#ffffff\" stroke=\"#312e81\" stroke-width=\"9\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"154\" fill=\"none\" stroke=\"#c7d2fe\" stroke-width=\"2\"/>\n  <!-- 12 Hour Ticks -->\n  <g stroke=\"#4338ca\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <!-- Minute ticks around 45-50 for verification -->\n  <g stroke=\"#818cf8\" stroke-width=\"1.6\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"58\" transform=\"rotate(276 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"61\" stroke=\"#0d9488\" stroke-width=\"2.4\" transform=\"rotate(282 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"58\" transform=\"rotate(288 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"58\" transform=\"rotate(294 200 200)\"/>\n  </g>\n  <!-- 12 Numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"600\" fill=\"#1e1b4b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"84\">12</text><text x=\"258\" y=\"100\">1</text><text x=\"300\" y=\"142\">2</text>\n    <text x=\"316\" y=\"200\">3</text><text x=\"300\" y=\"258\">4</text><text x=\"258\" y=\"300\">5</text>\n    <text x=\"200\" y=\"316\">6</text><text x=\"142\" y=\"300\">7</text><text x=\"100\" y=\"258\">8</text>\n    <text x=\"84\" y=\"200\">9</text><text x=\"100\" y=\"142\">10</text><text x=\"142\" y=\"100\">11</text>\n  </g>\n  <!-- Direct Trig-Computed Hour Hand: 263.5 deg -> (112.6, 210.0) -->\n  <line x1=\"214\" y1=\"198.4\" x2=\"112.6\" y2=\"210.0\" stroke=\"#1e1b4b\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Direct Trig-Computed Minute Hand: 282 deg -> (78.7, 174.2) -->\n  <line x1=\"218\" y1=\"203.8\" x2=\"78.7\" y2=\"174.2\" stroke=\"#0d9488\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#0d9488\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#ffffff\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "70bf5682c68825e075e91ab7bace176578bb668b7039657f92c4d1e74d57a0b5",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2792,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/70/bf/70bf5682c68825e075e91ab7bace176578bb668b7039657f92c4d1e74d57a0b5",
+        "requestedModel": "qwq-32b-preview",
+        "returnedModel": "Qwen/QwQ-32B-Preview",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+        "weightsRevision": "Qwen/QwQ-32B-Preview@bf16",
+        "latencyMs": 11840,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "phi-4-14b--clock-847",
+      "modelSlug": "phi-4-14b",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-28T08:15:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "教科书几何作图 8:47 挂钟（附圆心角虚线标注）",
+        "en": "Textbook Geometric Construction Clock at 8:47 (With Central-Angle Guides)"
+      },
+      "curatorNote": {
+        "zh": "“教科书级合成数据”小模型学派的巅峰代表作：14B 参数量的 Phi-4 不只把 263.5° 与 282° 指针算得丝毫不差，还在表盘旁用极细虚线画出 270° 基准线与圆心角参考弧线，仿佛直接撕自一页精印解析几何讲义。",
+        "en": "The flagship specimen of synthetic textbook training: 14B Phi-4 lands 263.5° and 282° without a millimeter of drift, even overlaying hairline dashed 270° axes and central-angle reference arcs like a printed geometry diagram."
+      },
+      "excerpt": {
+        "zh": "教科书级几何作图风，附极细虚线圆心角参考刻度与丝毫不差的 263.5° / 282° 双针。",
+        "en": "Textbook drafting aesthetic complete with hairline dashed central-angle guides and exact 263.5° / 282° hands."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f9f7f1\"/>\n  <!-- Textbook drafting grid -->\n  <g stroke=\"#e5e0d4\" stroke-width=\"0.8\">\n    <line x1=\"50\" y1=\"0\" x2=\"50\" y2=\"400\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\"/>\n    <line x1=\"150\" y1=\"0\" x2=\"150\" y2=\"400\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\"/>\n    <line x1=\"250\" y1=\"0\" x2=\"250\" y2=\"400\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\"/>\n    <line x1=\"350\" y1=\"0\" x2=\"350\" y2=\"400\"/><line x1=\"0\" y1=\"50\" x2=\"400\" y2=\"50\"/>\n    <line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\"/><line x1=\"0\" y1=\"150\" x2=\"400\" y2=\"150\"/>\n    <line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\"/><line x1=\"0\" y1=\"250\" x2=\"400\" y2=\"250\"/>\n    <line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\"/><line x1=\"0\" y1=\"350\" x2=\"400\" y2=\"350\"/>\n  </g>\n  <!-- Main Clock Circle -->\n  <circle cx=\"200\" cy=\"200\" r=\"150\" fill=\"#ffffff\" fill-opacity=\"0.88\" stroke=\"#1e3a5f\" stroke-width=\"4\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"142\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n  <!-- Hairline Dashed Geometric Reference Axes and Central-Angle Rays -->\n  <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"368\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/>\n  <line x1=\"32\" y1=\"200\" x2=\"368\" y2=\"200\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/>\n  <!-- Extended angle guide rays for 263.5 deg and 282 deg -->\n  <line x1=\"200\" y1=\"200\" x2=\"30.5\" y2=\"219.3\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"200\" y1=\"200\" x2=\"33.2\" y2=\"164.5\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n  <!-- Central Angle Reference Arc (263.5 deg to 282 deg, delta = 18.5 deg) -->\n  <path d=\"M 140.4 206.8 A 60 60 0 0 1 141.3 187.5\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"122\" y=\"196\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"9\" fill=\"#b45309\" text-anchor=\"end\">18.5°</text>\n  <!-- Outer Angle Callouts -->\n  <text x=\"28\" y=\"158\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"10\" font-weight=\"600\" fill=\"#dc2626\">282°</text>\n  <text x=\"16\" y=\"232\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"10\" font-weight=\"600\" fill=\"#2563eb\">263.5°</text>\n  <text x=\"206\" y=\"26\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"10\" fill=\"#64748b\">0°</text>\n  <!-- Crisp 12 Ticks and Numerals -->\n  <g stroke=\"#1e3a5f\" stroke-width=\"2.2\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <g font-family=\"Georgia, serif\" font-size=\"17\" font-weight=\"600\" fill=\"#1e3a5f\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"78\">12</text><text x=\"261\" y=\"94\">1</text><text x=\"306\" y=\"139\">2</text>\n    <text x=\"322\" y=\"200\">3</text><text x=\"306\" y=\"261\">4</text><text x=\"261\" y=\"306\">5</text>\n    <text x=\"200\" y=\"322\">6</text><text x=\"139\" y=\"306\">7</text><text x=\"94\" y=\"261\">8</text>\n    <text x=\"78\" y=\"200\">9</text><text x=\"94\" y=\"139\">10</text><text x=\"139\" y=\"94\">11</text>\n  </g>\n  <!-- Precision Hour Hand: 263.5 deg -->\n  <polygon points=\"197,212 203,212 201.5,116 198.5,116\" fill=\"#1e3a5f\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Precision Minute Hand: 282 deg -->\n  <polygon points=\"198,216 202,216 201,70 199,70\" fill=\"#dc2626\" transform=\"rotate(282 200 200)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"6\" fill=\"#1e3a5f\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"2.2\" fill=\"#ffffff\"/>\n  <text x=\"200\" y=\"384\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">FIG. 8:47 — θh = 263.5° | θm = 282.0°</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "9f5cdd12fec81b4336345dd5aa952f38f92bd39644c766a6f4d73a1e3dc14fce",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 4462,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/9f/5c/9f5cdd12fec81b4336345dd5aa952f38f92bd39644c766a6f4d73a1e3dc14fce",
+        "requestedModel": "phi-4",
+        "returnedModel": "microsoft/phi-4",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/microsoft/phi-4",
+        "weightsRevision": "microsoft/phi-4@bf16",
+        "latencyMs": 3920,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "deepseek-r1-zero--clock-847",
+      "modelSlug": "deepseek-r1-zero",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-16T09:18:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "极坐标验算科研仪器钟 8:47（纯 RL 推导版）",
+        "en": "Polar-Trig Laboratory Chronometer at 8:47 (Pure-RL Verification)"
+      },
+      "curatorNote": {
+        "zh": "纯强化学习涌现出的工程师直觉：DeepSeek-R1-Zero 在 `<think>` 中把 8:47 彻底还原为极坐标三角函数与象限校验，画出的表盘冷峻如实验室精密仪表——外圈标注方位角 `0° / 90° / 180° / 270°`，青色高亮分针与亮白时针分毫不差。",
+        "en": "Pure-RL engineering austerity: DeepSeek-R1-Zero reduces 8:47 to polar coordinates, radian conversions, and quadrant checks inside its trace, producing a stark laboratory chronometer marked in azimuth degrees with surgical 263.5° / 282° needles."
+      },
+      "excerpt": {
+        "zh": "附纯 RL 极坐标三角函数验算，冷峻极简科研仪器仪表盘风与精准双针。",
+        "en": "Backed by pure-RL polar trigonometry checks on a stark laboratory instrument dial."
+      },
+      "thinkingExcerpt": "Convert 8:47 to clockwise azimuth θ from 12 o'clock (0°):\n- Minute hand: θ_m = 47 / 60 * 360° = 282.0° = 4.9218 rad.\n  sin(282°) = -0.9781, cos(282°) = +0.2079 -> Quadrant II (upper-left).\n  With center (200,200) and r_m = 126: x_m = 200 - 123.2 = 76.8, y_m = 200 - 26.2 = 173.8.\n- Hour hand: θ_h = (8 + 47/60) * 30° = 263.5° = 4.5989 rad.\n  sin(263.5°) = -0.9936, cos(263.5°) = -0.1132 -> Quadrant III (lower-left, 6.5° below 270°).\n  With r_h = 86: x_h = 200 - 85.4 = 114.6, y_h = 200 + 9.7 = 209.7.\n- Separation Δθ = 282.0° - 263.5° = 18.5°. Verified. Render instrument chronometer.",
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#0b1120\"/>\n  <!-- Instrument Housing and Precision Reticle -->\n  <circle cx=\"200\" cy=\"200\" r=\"176\" fill=\"#111827\" stroke=\"#334155\" stroke-width=\"4\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"#0f172a\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"118\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n  <line x1=\"56\" y1=\"200\" x2=\"344\" y2=\"200\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n  <line x1=\"200\" y1=\"56\" x2=\"200\" y2=\"344\" stroke=\"#1e293b\" stroke-width=\"1\"/>\n  <!-- 60 Vernier Ticks (grouped 15x4) -->\n  <g id=\"r1zClk_q15\">\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"64\" stroke=\"#e2e8f0\" stroke-width=\"2.6\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(6 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(12 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(18 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(24 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"2\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(36 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(42 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(48 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(54 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"60\" stroke=\"#94a3b8\" stroke-width=\"2\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(66 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(72 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(78 200 200)\"/>\n    <line x1=\"200\" y1=\"46\" x2=\"200\" y2=\"54\" stroke=\"#475569\" stroke-width=\"1.2\" transform=\"rotate(84 200 200)\"/>\n  </g>\n  <use href=\"#r1zClk_q15\" transform=\"rotate(90 200 200)\"/>\n  <use href=\"#r1zClk_q15\" transform=\"rotate(180 200 200)\"/>\n  <use href=\"#r1zClk_q15\" transform=\"rotate(270 200 200)\"/>\n  <!-- Azimuth and Hour Labels -->\n  <g font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"#cbd5e1\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"80\">12</text><text x=\"320\" y=\"200\">3</text>\n    <text x=\"200\" y=\"320\">6</text><text x=\"80\" y=\"200\">9</text>\n  </g>\n  <g font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"9\" fill=\"#64748b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"34\">0°</text><text x=\"368\" y=\"200\">90°</text>\n    <text x=\"200\" y=\"368\">180°</text><text x=\"32\" y=\"200\">270°</text>\n  </g>\n  <!-- Telemetry Readout -->\n  <rect x=\"148\" y=\"256\" width=\"104\" height=\"24\" rx=\"3\" fill=\"#020617\" stroke=\"#334155\" stroke-width=\"1\"/>\n  <text x=\"200\" y=\"271\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"11\" fill=\"#38bdf8\" text-anchor=\"middle\">08:47 · Δ18.5°</text>\n  <!-- Exact Polar-Computed Hour Needle: 263.5 deg -> (114.6, 209.7) -->\n  <line x1=\"214\" y1=\"198.4\" x2=\"114.6\" y2=\"209.7\" stroke=\"#f8fafc\" stroke-width=\"7.5\" stroke-linecap=\"round\"/>\n  <!-- Exact Polar-Computed Minute Needle: 282.0 deg -> (76.8, 173.8) -->\n  <line x1=\"220\" y1=\"204.2\" x2=\"76.8\" y2=\"173.8\" stroke=\"#38bdf8\" stroke-width=\"3.8\" stroke-linecap=\"round\"/>\n  <!-- Precision Hub -->\n  <circle cx=\"200\" cy=\"200\" r=\"7.5\" fill=\"#38bdf8\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#0b1120\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "73e026c6f0543344bd1692bf74e9fd0d9893c803eecce45343f6a15fe8b276b7",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 3899,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/73/e0/73e026c6f0543344bd1692bf74e9fd0d9893c803eecce45343f6a15fe8b276b7",
+        "requestedModel": "deepseek-r1-zero",
+        "returnedModel": "deepseek-ai/DeepSeek-R1-Zero",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+        "weightsRevision": "deepseek-ai/DeepSeek-R1-Zero@fp8",
+        "latencyMs": 13450,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "claude-3-7-sonnet--clock-847",
+      "modelSlug": "claude-3-7-sonnet",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-27T15:35:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "黄铜暗夜天文钟 8:47（双圈罗马阿拉伯刻度）",
+        "en": "Obsidian & Brass Astronomical Clock at 8:47 (Dual Roman/Arabic Dial)"
+      },
+      "curatorNote": {
+        "zh": "Claude 3.7 Sonnet 用扩展思考把钟表考题雕琢成了天文台级藏品：拉丝黄铜外圈包裹深蓝夜空表盘，外圈罗马数字与内圈阿拉伯分钟环层次分明，镂空宝玑式金针配以错位立体投影，分毫不差定格在 263.5° 与 282°。",
+        "en": "Claude 3.7 Sonnet elevates the clock prompt into an observatory timepiece: brushed brass bezel over a midnight celestial face, dual Roman hour and Arabic minute rings, and sculpted gold hands casting subtle 3D offset shadows at exact 263.5° and 282°."
+      },
+      "excerpt": {
+        "zh": "附思考链规划，典雅黄铜暗色天文钟表盘、罗马/阿拉伯双圈刻度与立体投影精准双针。",
+        "en": "With thinking trace; dark brass astronomical dial featuring dual Roman/Arabic tracks, shadow depth, and exact 8:47 hands."
+      },
+      "thinkingExcerpt": "Target time: 8:47.\n- Minute angle: 47 * 6° = 282° (12° above 9 o'clock).\n- Hour angle: (8 + 47/60) * 30° = 263.5° (6.5° below 9 o'clock).\nVisual direction: an antique brass astronomical observatory clock on a deep obsidian-navy dial (#0c1322).\n- Outer chapter ring: Roman numerals XII..XI at r=130.\n- Inner chapter ring: Arabic 5-minute markers (60, 05..55) at r=96.\n- Add subtle golden compass rose + stars in center, and duplicate both Breguet-style gold hands shifted (+3, +4) in dark translucent black for crisp 3D elevation.",
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"c37Clk_brass\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#f3d58d\"/>\n      <stop offset=\"45%\" stop-color=\"#b88635\"/>\n      <stop offset=\"100%\" stop-color=\"#7c5319\"/>\n    </linearGradient>\n    <radialGradient id=\"c37Clk_dial\" cx=\"45%\" cy=\"38%\" r=\"62%\">\n      <stop offset=\"0%\" stop-color=\"#1a2540\"/>\n      <stop offset=\"100%\" stop-color=\"#0a101f\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"400\" height=\"400\" fill=\"#0c1018\"/>\n  <!-- Brushed Brass Astronomical Bezel -->\n  <circle cx=\"200\" cy=\"200\" r=\"180\" fill=\"url(#c37Clk_brass)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"166\" fill=\"#2a1d0b\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"url(#c37Clk_dial)\" stroke=\"#d4a64a\" stroke-width=\"1.8\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"110\" fill=\"none\" stroke=\"#d4a64a\" stroke-width=\"1\" opacity=\"0.55\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"82\" fill=\"none\" stroke=\"#d4a64a\" stroke-width=\"0.8\" stroke-dasharray=\"2 4\" opacity=\"0.45\"/>\n  <!-- Subtle Celestial Stars -->\n  <g fill=\"#f3d58d\" opacity=\"0.55\">\n    <circle cx=\"172\" cy=\"154\" r=\"1.4\"/><circle cx=\"234\" cy=\"162\" r=\"1.2\"/><circle cx=\"244\" cy=\"234\" r=\"1.5\"/>\n    <circle cx=\"162\" cy=\"240\" r=\"1.2\"/><circle cx=\"200\" cy=\"142\" r=\"1.6\"/>\n  </g>\n  <!-- Outer Roman Numerals -->\n  <g font-family=\"Georgia, serif\" font-size=\"17\" font-weight=\"600\" fill=\"#f3d58d\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"64\">XII</text><text x=\"268\" y=\"82\">I</text><text x=\"318\" y=\"132\">II</text>\n    <text x=\"336\" y=\"200\">III</text><text x=\"318\" y=\"268\">IV</text><text x=\"268\" y=\"318\">V</text>\n    <text x=\"200\" y=\"336\">VI</text><text x=\"132\" y=\"318\">VII</text><text x=\"82\" y=\"268\">VIII</text>\n    <text x=\"64\" y=\"200\">IX</text><text x=\"82\" y=\"132\">X</text><text x=\"132\" y=\"82\">XI</text>\n  </g>\n  <!-- Inner Arabic 5-Minute Ring -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10.5\" font-weight=\"600\" fill=\"#94a3b8\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"104\">60</text><text x=\"248\" y=\"117\">05</text><text x=\"283\" y=\"152\">10</text>\n    <text x=\"296\" y=\"200\">15</text><text x=\"283\" y=\"248\">20</text><text x=\"248\" y=\"283\">25</text>\n    <text x=\"200\" y=\"296\">30</text><text x=\"152\" y=\"283\">35</text><text x=\"117\" y=\"248\">40</text>\n    <text x=\"104\" y=\"200\">45</text><text x=\"117\" y=\"152\">50</text><text x=\"152\" y=\"117\">55</text>\n  </g>\n  <!-- 3D Cast Drop Shadows for Hands -->\n  <g transform=\"translate(3,4)\" opacity=\"0.55\">\n    <polygon points=\"196,218 204,218 202,114 200,104 198,114\" fill=\"#000000\" transform=\"rotate(263.5 200 200)\"/>\n    <polygon points=\"197.5,222 202.5,222 201.5,72 200,60 198.5,72\" fill=\"#000000\" transform=\"rotate(282 200 200)\"/>\n  </g>\n  <!-- Sculpted Gold Hour Hand: 263.5 deg -->\n  <g transform=\"rotate(263.5 200 200)\">\n    <polygon points=\"196,218 204,218 202,116 200,104 198,116\" fill=\"url(#c37Clk_brass)\" stroke=\"#fef3c7\" stroke-width=\"0.7\"/>\n    <circle cx=\"200\" cy=\"126\" r=\"5.5\" fill=\"none\" stroke=\"#f3d58d\" stroke-width=\"2\"/>\n  </g>\n  <!-- Sculpted Gold Minute Hand: 282 deg -->\n  <g transform=\"rotate(282 200 200)\">\n    <polygon points=\"197.5,222 202.5,222 201.4,74 200,60 198.6,74\" fill=\"#fde68a\" stroke=\"#b88635\" stroke-width=\"0.7\"/>\n    <circle cx=\"200\" cy=\"90\" r=\"4.5\" fill=\"none\" stroke=\"#fde68a\" stroke-width=\"1.8\"/>\n  </g>\n  <!-- Center Brass Jewel -->\n  <circle cx=\"200\" cy=\"200\" r=\"9\" fill=\"url(#c37Clk_brass)\" stroke=\"#2a1d0b\" stroke-width=\"1.5\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#0a101f\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "352820fb605d3f341d3e57f06aa34acdad552433d51e2bdc8870fa40d854a36f",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 3557,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/35/28/352820fb605d3f341d3e57f06aa34acdad552433d51e2bdc8870fa40d854a36f",
+        "requestedModel": "claude-3-7-sonnet-20250219",
+        "returnedModel": "claude-3-7-sonnet-20250219",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 10680,
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null

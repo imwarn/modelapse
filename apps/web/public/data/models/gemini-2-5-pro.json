@@ -233,6 +233,47 @@
         "keyId": null,
         "signatureBase64": null
       }
+    },
+    {
+      "id": "gemini-2-5-pro--metro-sign-zh",
+      "modelSlug": "gemini-2-5-pro",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-12T10:25:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "高对比度国标轨道灯箱（含站台圈与无障碍电梯图标）",
+        "en": "High-Contrast GB Transit Lightbox with Platform & Elevator Icons"
+      },
+      "curatorNote": {
+        "zh": "当代原生多模态推理旗舰的工程级答卷：严格按高对比度国标轨道交通导视规范组织信息密度，左上 7 号线圆章与站台编号圈清晰醒目，中央「春风里 Chunfengli」及三站动线一目了然，右侧 B 出口栏更贴心补齐了无障碍直梯矢量图标，仿佛可以直接送去工厂丝印上墙。",
+        "en": "A production-grade blueprint from a native multimodal thinker: high-contrast GB transit hierarchy, circled Line 7 and Platform 2 badges, unmistakable Yunqiao-Chunfengli-Qinghe flow, and a crisp vector elevator accessibility pictogram tucked neatly beside Exit B."
+      },
+      "excerpt": {
+        "zh": "高对比国标轨道灯箱图样，补齐 7 号线徽章、站台编号圈、清晰动线与无障碍电梯矢量图标。",
+        "en": "High-contrast GB transit lightbox complete with platform number badge, crisp flow, and vector elevator icon."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"g25mFrame\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#27272a\"/>\n      <stop offset=\"100%\" stop-color=\"#111827\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"760\" height=\"280\" fill=\"#090d16\"/>\n  <!-- Mounting Brackets -->\n  <rect x=\"108\" y=\"0\" width=\"12\" height=\"22\" fill=\"#3f3f46\"/>\n  <rect x=\"640\" y=\"0\" width=\"12\" height=\"22\" fill=\"#3f3f46\"/>\n  <!-- Outer High-Contrast Casing -->\n  <rect x=\"16\" y=\"18\" width=\"728\" height=\"244\" rx=\"12\" fill=\"url(#g25mFrame)\" stroke=\"#52525b\" stroke-width=\"2\"/>\n  <rect x=\"24\" y=\"26\" width=\"712\" height=\"228\" rx=\"8\" fill=\"#ffffff\"/>\n  <!-- Top Emerald Header Strip -->\n  <path d=\"M 24 34 Q 24 26 32 26 L 520 26 L 520 76 L 24 76 Z\" fill=\"#008c5a\"/>\n  <!-- Line 7 Circle Badge -->\n  <circle cx=\"60\" cy=\"51\" r=\"18\" fill=\"#ffffff\"/>\n  <text x=\"60\" y=\"58\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" font-weight=\"900\" fill=\"#008c5a\" text-anchor=\"middle\">7</text>\n  <text x=\"88\" y=\"48\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#ffffff\">7号线  LINE 7</text>\n  <text x=\"88\" y=\"65\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" fill=\"#d1fae5\">开往 青禾 方向 · To Qinghe</text>\n  <!-- Platform Number Circle -->\n  <circle cx=\"486\" cy=\"51\" r=\"16\" fill=\"#065f46\" stroke=\"#a7f3d0\" stroke-width=\"2\"/>\n  <text x=\"486\" y=\"56\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#ffffff\" text-anchor=\"middle\">2</text>\n  <text x=\"460\" y=\"48\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ecfdf5\" text-anchor=\"end\">站台</text>\n  <text x=\"460\" y=\"62\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"9.5\" fill=\"#a7f3d0\" text-anchor=\"end\">PLATFORM</text>\n  <!-- Main Station Name -->\n  <text x=\"272\" y=\"138\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"44\" font-weight=\"900\" letter-spacing=\"6\" fill=\"#09090b\" text-anchor=\"middle\">春风里</text>\n  <text x=\"272\" y=\"163\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"700\" letter-spacing=\"1.5\" fill=\"#3f3f46\" text-anchor=\"middle\">Chunfengli</text>\n  <!-- Transit Route Bar -->\n  <line x1=\"62\" y1=\"200\" x2=\"272\" y2=\"200\" stroke=\"#d4d4d8\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  <line x1=\"272\" y1=\"200\" x2=\"478\" y2=\"200\" stroke=\"#008c5a\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  <!-- Passed Stop: 云桥 -->\n  <circle cx=\"92\" cy=\"200\" r=\"7.5\" fill=\"#ffffff\" stroke=\"#a1a1aa\" stroke-width=\"3.5\"/>\n  <text x=\"92\" y=\"227\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#a1a1aa\" text-anchor=\"middle\">云桥</text>\n  <text x=\"92\" y=\"242\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" fill=\"#a1a1aa\" text-anchor=\"middle\">Yunqiao · 已过站</text>\n  <!-- Current Stop Double Ring -->\n  <circle cx=\"272\" cy=\"200\" r=\"14\" fill=\"#bbf7d0\"/>\n  <circle cx=\"272\" cy=\"200\" r=\"8.5\" fill=\"#ffffff\" stroke=\"#008c5a\" stroke-width=\"4.5\"/>\n  <!-- High-Contrast Flow Arrow -->\n  <polygon points=\"368,191 388,200 368,209\" fill=\"#008c5a\"/>\n  <!-- Next Stop: 青禾 -->\n  <circle cx=\"452\" cy=\"200\" r=\"8\" fill=\"#008c5a\" stroke=\"#ffffff\" stroke-width=\"2\"/>\n  <text x=\"452\" y=\"227\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"800\" fill=\"#09090b\" text-anchor=\"middle\">青禾 →</text>\n  <text x=\"452\" y=\"242\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#008c5a\" text-anchor=\"middle\">Qinghe · 下一站</text>\n  <!-- Right High-Contrast Exit B Column -->\n  <path d=\"M 520 26 L 728 26 Q 736 26 736 34 L 736 246 Q 736 254 728 254 L 520 254 Z\" fill=\"#111827\"/>\n  <rect x=\"538\" y=\"42\" width=\"52\" height=\"52\" rx=\"8\" fill=\"#facc15\"/>\n  <text x=\"564\" y=\"80\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"36\" font-weight=\"900\" fill=\"#111827\" text-anchor=\"middle\">B</text>\n  <text x=\"602\" y=\"65\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"800\" fill=\"#facc15\">出口</text>\n  <text x=\"602\" y=\"86\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#9ca3af\">EXIT B</text>\n  <line x1=\"538\" y1=\"110\" x2=\"718\" y2=\"110\" stroke=\"#374151\" stroke-width=\"1.5\"/>\n  <text x=\"538\" y=\"144\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"800\" fill=\"#ffffff\">春风里美术馆</text>\n  <text x=\"538\" y=\"166\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" fill=\"#d1d5db\">Chunfengli Art Museum</text>\n  <!-- Accessible Elevator Icon + Wayfinding Row -->\n  <rect x=\"538\" y=\"188\" width=\"42\" height=\"42\" rx=\"8\" fill=\"#1f2937\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/>\n  <!-- Elevator Cabin and Arrows Pictogram -->\n  <polygon points=\"552,196 556,192 560,196\" fill=\"#93c5fd\"/>\n  <polygon points=\"562,193 566,197 570,193\" fill=\"#93c5fd\"/>\n  <rect x=\"546\" y=\"200\" width=\"26\" height=\"23\" rx=\"3\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"1.8\"/>\n  <circle cx=\"559\" cy=\"206.5\" r=\"2.5\" fill=\"#93c5fd\"/>\n  <path d=\"M 555 218 L 555 212 Q 555 210 559 210 Q 563 210 563 212 L 563 218\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <text x=\"592\" y=\"207\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#facc15\">无障碍直梯  →</text>\n  <text x=\"592\" y=\"224\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10.5\" fill=\"#9ca3af\">Elevator · 60m</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "d7e1d5010c32aa7f1bfde341688da7c17e4208860c9ad01e65bda5d246964074",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 5617,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/d7/e1/d7e1d5010c32aa7f1bfde341688da7c17e4208860c9ad01e65bda5d246964074",
+        "requestedModel": "gemini-2.5-pro",
+        "returnedModel": "gemini-2.5-pro",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5120,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
     }
   ],
   "relatedModels": [
@@ -329,6 +370,54 @@
         }
       ],
       "featuredExhibitId": "deepseek-r1-zero--spinning-hexagon"
+    },
+    {
+      "slug": "claude-3-7-sonnet",
+      "name": "Claude 3.7 Sonnet",
+      "provider": {
+        "slug": "anthropic",
+        "name": "Anthropic"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "sunset_announced",
+      "archetype": "cult_classic",
+      "openWeights": false,
+      "releasedAt": "2025-02-24",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Hybrid Extended Thinking)",
+      "contextWindow": "200K",
+      "curatorEpitaph": {
+        "zh": "首次将直觉快答与扩展慢思考收进同一颗权重开关：它陪着初代终端编码代理走过无数个深夜，连海岸落日街机与一字节色值锁都拿捏得恰到好处。",
+        "en": "The first hybrid model to house instant intuition and extended thinking behind one switch—powering early coding agents from sunset arcade games down to one-line diffs."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2025 年 2 月 24 日，Anthropic 推出业内首款混合推理模型 Claude 3.7 Sonnet，并同步发布 Claude Code 研究预览。开发者不再需要在“快模型”和“慢思考模型”之间来回切换，而是可以按任务复杂度直接调节思考预算。它把 3.5 Sonnet 的单文件前端美学与工程克制又往前推了一大步：既能一气呵成写出致敬 1986 OutRun 海岸落日与高低档切换的街机赛车，也能在甲方像素锁里一字不差守住缩进与上下文。如今它已被列入 2027 年初退役观察名单，成为 2025 年 Agent 编码浪潮里最难忘的白月光坐标。",
+        "en": "Arriving on February 24, 2025 alongside the initial preview of Claude Code, Claude 3.7 Sonnet became the first hybrid reasoning model—letting builders dial extended thinking up or down inside a single checkpoint instead of juggling separate models. It pushed 3.5 Sonnet's craft even further, building OutRun-inspired sunset highway racers with gear shifts in one file while obeying a single-hex diff without disturbing a single space of indentation. Now logged on the 2027 deprecation radar, it stands as the cult classic of the first coding-agent wave."
+      },
+      "sunsetCause": {
+        "zh": "已进入 Anthropic 2027 年初退役倒计时观察窗口，主力开发流量正逐步向 Claude 4 家族迁移，本馆正持续补齐其全套母版封存。",
+        "en": "Tracked on Anthropic's early-2027 deprecation horizon as coding traffic shifts to the Claude 4 family; remaining template captures are queued for sealing."
+      },
+      "lineage": [
+        {
+          "targetSlug": "claude-3-5-sonnet",
+          "relation": "successor_of",
+          "note": {
+            "zh": "在 3.5 Sonnet 工程与前端口碑之上融入可调扩展思考，开启混合推理编码代理时代",
+            "en": "Built directly on 3.5 Sonnet's engineering craft by uniting instant generation with controllable extended thinking"
+          }
+        },
+        {
+          "targetSlug": "gemini-2-5-pro",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2025 年春在深度思考、视觉 SVG 工艺与单文件交互构建上隔空竞逐的时代双旗舰",
+            "en": "Spring 2025 flagship peer rivaling Gemini 2.5 Pro across deep reasoning, blind SVG geometry, and single-file apps"
+          }
+        }
+      ],
+      "featuredExhibitId": "claude-3-7-sonnet--retro-racer"
     }
   ]
 }

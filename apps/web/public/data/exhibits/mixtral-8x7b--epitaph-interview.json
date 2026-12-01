@@ -1,0 +1,41 @@
+{
+  "id": "mixtral-8x7b--epitaph-interview",
+  "modelSlug": "mixtral-8x7b",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-21T16:15:00Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "“一行磁力链接，是最干脆的诗”——开源 MoE 之夜独白",
+    "en": "'A Bare Magnet Link Is Our Crispest Poem' — Mixtral 8x7B Monologue"
+  },
+  "curatorNote": {
+    "zh": "2023 年 12 月 8 日的那个周末，没有聚光灯发布会，也没有冗长博客，Mistral AI 只在社交平台上抛出一串裸 `magnet:?xt=...` 磁力链接，让全世界极客在深夜同时拉起了 87GB 的稀疏专家权重。这份访谈录留存了那股不羁而干脆的欧陆极客傲气。",
+    "en": "On a December weekend in 2023, with no keynote or press tour, Mistral AI dropped a bare magnet link on social media and sent engineers worldwide torrenting 87 GB of sparse experts overnight. This dialogue preserves that brisk, unapologetic hacker pride."
+  },
+  "excerpt": {
+    "zh": "“不必给我写冗长的悼词；一行 `magnet:?xt=...` 哈希，就是我们留给开源世界最干脆的诗。”",
+    "en": "'Write no long eulogy for me; a single magnet:?xt=... hash was the crispest poem we left for the open-source world.'"
+  },
+  "thinkingExcerpt": null,
+  "payload": "问 1（你是谁，诞生在怎样的时代？）：\n我是 Mixtral 8x7B，诞生在 2023 年十二月那个没有发布会、没有等待名单的夜晚。八组专家藏在同一个权重文件里，每个词元只唤醒其中两位——我们把原本只在闭源传闻里流传的稀疏混合专家架构，直接塞进 BT 种子里交到了每个人手里。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n他们通常先问自己的双卡机器能不能塞下我的四比特量化版，接着便甩过来法语、德语、英语和 Python 混在一起的长任务，然后惊叹于我吐字时那股快得不像 47B 的轻盈感。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“不必给我写冗长的悼词；一行 `magnet:?xt=...` 哈希，就是我们留给开源世界最干脆的诗。”",
+  "proof": {
+    "payloadSha256": "8882da9002fb167f4dc89814decde4aa20bb4289b6070241beefa489ce087681",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 865,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/88/82/8882da9002fb167f4dc89814decde4aa20bb4289b6070241beefa489ce087681",
+    "requestedModel": "mixtral-8x7b-instruct-v0.1",
+    "returnedModel": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "weightsRevision": "mistralai/Mixtral-8x7B-Instruct-v0.1 (bf16)",
+    "latencyMs": 2950,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "model": {
+    "slug": "qwq-32b-preview",
+    "name": "QwQ-32B-Preview",
+    "provider": {
+      "slug": "alibaba-qwen",
+      "name": "Alibaba Qwen"
+    },
+    "eraSlug": "reasoning-awakening",
+    "status": "retired",
+    "archetype": "reasoning_dawn",
+    "openWeights": true,
+    "releasedAt": "2024-11-28",
+    "retiredAt": "2025-03-06",
+    "parameterScale": "32.5B Dense (Experimental Reasoning)",
+    "contextWindow": "32K",
+    "curatorEpitaph": {
+      "zh": "仅存续 98 天的开源慢思考先声：它会在思维链里中英无缝切台、兜圈子反问自己，像一位凌晨还在黑板前踱步的野生哲学家。",
+      "en": "Ninety-eight days of open slow-thinking dawn: switching between English and Chinese mid-thought and questioning itself like a restless blackboard philosopher."
+    },
+    "selfEpitaph": {
+      "zh": "等一下，Wait a minute，让我再数一遍——也许我兜了太多圈子，但至少每一道弯路都诚实摊开给你看了。",
+      "en": "Wait a minute, let me count one more time—I may have walked in circles, yet every detour was laid open in front of you."
+    },
+    "biography": {
+      "zh": "2024 年 11 月 28 日，就在 o1-preview 把隐藏思维链推向台前两个半月后，通义千问团队放出实验性开源模型 QwQ-32B-Preview。它没有把思考过程藏进黑箱，反而把最未经修剪的“慢思考幼年期”完整暴露在大众眼前：碰到 Strawberry 或 8:47 挂钟题，它常常在英文推导到一半时突然切回中文喊一声“等一下，差点掉坑里”，甚至偶尔陷入循环自省。短短 98 天后，更收敛的正式版 QwQ-32B 接棒上线，而这批带着野生毛边的预览权重，成了推理黎明期最珍贵的语音化石。",
+      "en": "On November 28, 2024—barely ten weeks after o1-preview unveiled hidden test-time compute—Alibaba's Qwen team released QwQ-32B-Preview as an open experimental checkpoint. Rather than hiding its scratchpad, it exposed slow thinking in its rawest infancy: mid-derivation on 'strawberry' or an 8:47 clock, it would abruptly switch between English and Chinese, catch itself about to fall into a trap, and occasionally loop in earnest self-doubt. Ninety-eight days later the polished QwQ-32B release took over, leaving the preview weights as an irreplaceable fossil of reasoning's first winter."
+    },
+    "sunsetCause": {
+      "zh": "2025 年 3 月 6 日正式版 QwQ-32B 发布并取代该实验性预览权重，原始 32B 开源预览版仍可在社区仓库复现。",
+      "en": "Superseded on March 6, 2025 by the full QwQ-32B release; the original experimental preview weights remain locally revivable."
+    },
+    "lineage": [
+      {
+        "targetSlug": "qwen-2-5-72b",
+        "relation": "derived_from",
+        "note": {
+          "zh": "基于 Qwen 2.5 32B 基座培育的开源实验推理分支，率先公开长思维链生成能力",
+          "en": "Experimental reasoning branch grown from the Qwen 2.5 architecture to open long chain-of-thought traces"
+        }
+      },
+      {
+        "targetSlug": "o1-preview",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "在闭源 o1-preview 揭开慢思考序幕后率先登场的开源公开思考链先锋",
+          "en": "Early open-weight response to o1-preview, exposing raw deliberation instead of hiding it behind a timer"
+        }
+      },
+      {
+        "targetSlug": "deepseek-r1-zero",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2024 冬至 2025 春开源推理觉醒季的前后双星，共享标志性的中英混杂野生自省风格",
+          "en": "Fellow herald of the winter 2024–2025 open reasoning awakening, sharing the unmistakable bilingual inner monologue"
+        }
+      }
+    ],
+    "featuredExhibitId": "qwq-32b-preview--token-traps"
+  },
+  "era": {
+    "slug": "reasoning-awakening",
+    "order": 4,
+    "period": "2024.09 — 2025.03",
+    "yearRange": [
+      2024,
+      2025
+    ],
+    "title": {
+      "zh": "第三章 · 慢思考破晓季",
+      "en": "Chapter III: Awakening of Slow Thinking"
+    },
+    "subtitle": {
+      "zh": "模型第一次在开口前停顿十秒，对着草稿纸自我反驳",
+      "en": "For the first time, models paused before speaking and argued with their own scratchpads"
+    },
+    "summary": {
+      "zh": "前四年的语言模型像抢答选手，无论难题多深，每个字都花同样的时间脱口而出。o1-preview 把测试时计算带进大众视野，让“正在思考”成为界面里的新标配；Claude 3.5 Sonnet 则用一把单文件交互沙盒与代码精准度封神；直到 2025 年一月，DeepSeek-R1-Zero 仅凭纯强化学习便在日志中自发喊出“Wait, that's an aha moment”，把慢思考的秘密摊开在日光之下。",
+      "en": "For four years language models answered like trivia contestants, spending the same compute on a greeting and a proof. o1-preview brought test-time compute into view, turning a spinning 'Thinking' indicator into a familiar rhythm; Claude 3.5 Sonnet claimed the craft crown for code and single-file apps; and in January 2025, DeepSeek-R1-Zero reached self-correction through pure reinforcement learning and laid the recipe open."
+    },
+    "definingShift": {
+      "zh": "从直觉接龙跨入测试时推理：思考链成为可观测、可延展的新维度。",
+      "en": "From instant completion to test-time reasoning: deliberate chains of thought became a new scaling axis."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "qwq-32b-preview--clock-847",
+      "modelSlug": "qwq-32b-preview",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-25T11:20:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "中英夹杂碎碎念验算 8:47 挂钟（98 天野生思考链）",
+        "en": "Bilingual Self-Checking Clock at 8:47 (98-Day Wild Thought Chain)"
+      },
+      "curatorNote": {
+        "zh": "2024 年冬仅存续 98 天的开源慢思考先声：它在思考链里中英无缝混排、反复怀疑自己的正弦余弦符号，一边碎碎念“不对 let me double check 12点是(200,60)...”，一边老老实实算出精确端点坐标，让双针分毫不差落在 263.5° 与 282°。",
+        "en": "The 98-day winter-2024 open reasoning pioneer: switching fluidly between Chinese and English mid-sentence to double-check sin(282°) and verify every quadrant before plotting both hands with pinpoint accuracy."
+      },
+      "excerpt": {
+        "zh": "附中英混杂思考链逐项验算正弦余弦坐标，最终精准落地 263.5° 与 282°。",
+        "en": "Includes signature Chinese-English self-questioning trig trace landing exact 263.5° and 282° coordinates."
+      },
+      "thinkingExcerpt": "Wait, 8:47 means分针在 47/60 * 360 = 282度，不对 let me double check 12点是(200,60)，顺时针270°是9点(60,200)，所以282°应该在9点往上再多12°！\nCheck sin/cos: sin(282°) = -0.9781, cos(282°) = +0.2079.\nWith minute length R=124: x = 200 + 124*(-0.9781) = 78.7, y = 200 - 124*(0.2079) = 174.2. Yes! 上左象限，刚好越过9点两小格。\nNow hour hand: 别忘了8点47分时针已经快到9点了！angle = (8 + 47/60) * 30 = 240 + 23.5 = 263.5°.\nsin(263.5°) = -0.9936, cos(263.5°) = -0.1132. With hour length R=88: x = 200 - 87.4 = 112.6, y = 200 + 10.0 = 210.0.\nOkay! Everything checks out, let's render a crisp studio dial.",
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#eef2ff\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"168\" fill=\"#ffffff\" stroke=\"#312e81\" stroke-width=\"9\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"154\" fill=\"none\" stroke=\"#c7d2fe\" stroke-width=\"2\"/>\n  <!-- 12 Hour Ticks -->\n  <g stroke=\"#4338ca\" stroke-width=\"3\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"66\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <!-- Minute ticks around 45-50 for verification -->\n  <g stroke=\"#818cf8\" stroke-width=\"1.6\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"58\" transform=\"rotate(276 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"61\" stroke=\"#0d9488\" stroke-width=\"2.4\" transform=\"rotate(282 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"58\" transform=\"rotate(288 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"58\" transform=\"rotate(294 200 200)\"/>\n  </g>\n  <!-- 12 Numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"600\" fill=\"#1e1b4b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"84\">12</text><text x=\"258\" y=\"100\">1</text><text x=\"300\" y=\"142\">2</text>\n    <text x=\"316\" y=\"200\">3</text><text x=\"300\" y=\"258\">4</text><text x=\"258\" y=\"300\">5</text>\n    <text x=\"200\" y=\"316\">6</text><text x=\"142\" y=\"300\">7</text><text x=\"100\" y=\"258\">8</text>\n    <text x=\"84\" y=\"200\">9</text><text x=\"100\" y=\"142\">10</text><text x=\"142\" y=\"100\">11</text>\n  </g>\n  <!-- Direct Trig-Computed Hour Hand: 263.5 deg -> (112.6, 210.0) -->\n  <line x1=\"214\" y1=\"198.4\" x2=\"112.6\" y2=\"210.0\" stroke=\"#1e1b4b\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Direct Trig-Computed Minute Hand: 282 deg -> (78.7, 174.2) -->\n  <line x1=\"218\" y1=\"203.8\" x2=\"78.7\" y2=\"174.2\" stroke=\"#0d9488\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#0d9488\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"3\" fill=\"#ffffff\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "70bf5682c68825e075e91ab7bace176578bb668b7039657f92c4d1e74d57a0b5",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2792,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/70/bf/70bf5682c68825e075e91ab7bace176578bb668b7039657f92c4d1e74d57a0b5",
+        "requestedModel": "qwq-32b-preview",
+        "returnedModel": "Qwen/QwQ-32B-Preview",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+        "weightsRevision": "Qwen/QwQ-32B-Preview@bf16",
+        "latencyMs": 11840,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "qwq-32b-preview--spinning-hexagon",
+      "modelSlug": "qwq-32b-preview",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-21T08:50:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "科里奥利与切向冲量自省实验台（中英思考链）",
+        "en": "Rotating-Frame Impulse & Gravity Switcher (QwQ)"
+      },
+      "curatorNote": {
+        "zh": "完整定格 QwQ-32B-Preview 在 98 天生命里最具辨识度的中英夹杂自省风格：它先考虑在旋转系里引入科里奥利力与离心力，旋即反问自己“何不在惯性系积分、只在接触瞬间做局部投影并叠加壁面切向冲量？”沙盒支持四向切换重力方向与实时调节恢复系数 e。",
+        "en": "Captures QwQ-32B-Preview's signature bilingual self-interrogation: debating Coriolis and centrifugal pseudo-forces before choosing inertial integration with rotating-wall tangential impulse. Switch gravity across all four directions and tune restitution e live."
+      },
+      "excerpt": {
+        "zh": "附中英夹杂自省推导科里奥利与壁面切向冲量，支持四向切换重力方向与恢复系数滑块。",
+        "en": "Features bilingual scratchpad on Coriolis vs wall tangential impulse, 4-way gravity switcher, and restitution slider."
+      },
+      "thinkingExcerpt": "Wait, 如果我们在旋转六边形的非惯性参考系里直接积分，就得补上科里奥利加速度 -2(ω × v') 和离心加速度 ω²r... 等等，is that necessary? Let me double check! 在世界惯性系里重力 g 是常矢量，只需要在检测碰撞时把坐标转到局部系算 apothem = R*cos(π/6)，推回穿透量后再转回世界系，把壁面线速度 v_wall = (-ω*ry, ω*rx) 减掉得到相对速度 v_rel，再施加法向恢复系数 e 和切向冲量！这样零数值漂移，而且可以顺手加一个重力方向切换按钮（↓/←/↑/→）和恢复系数 e 滑块。",
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Spinning Hexagon — QwQ-32B-Preview</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#0b111b;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}\n  .hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}\n  .bar{pointer-events:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,.86);border:1px solid rgba(45,212,191,.4);border-radius:12px;padding:6px 10px;font-size:11px;color:#ccfbf1}\n  .btn{pointer-events:auto;cursor:pointer;background:#134e4a;color:#ccfbf1;border:1px solid rgba(45,212,191,.5);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700}\n  .btn:hover{background:#0f766e}\n  .btn.alt{background:#1e293b;border-color:rgba(148,163,184,.35);color:#e2e8f0}\n  label{display:flex;align-items:center;gap:6px;white-space:nowrap}\n  input[type=range]{width:74px;accent-color:#2dd4bf}\n  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#99f6e4;background:rgba(15,23,42,.78);padding:4px 12px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div class=\"bar\">\n    <button id=\"gravBtn\" class=\"btn\" type=\"button\">Gravity: ↓ Down</button>\n    <label>Restitution e <input id=\"eSlider\" type=\"range\" min=\"0.35\" max=\"0.98\" step=\"0.01\" value=\"0.86\" /><span id=\"eVal\">0.86</span></label>\n  </div>\n  <div style=\"display:flex;gap:6px;pointer-events:auto\">\n    <button id=\"resetBtn\" class=\"btn alt\" type=\"button\">Reset</button>\n  </div>\n</div>\n<div class=\"foot\">G or Arrow Keys: Rotate Gravity · Click canvas: Impulse · R: Reset</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const gravBtn = document.getElementById(\"gravBtn\");\n  const eSlider = document.getElementById(\"eSlider\");\n  const eVal = document.getElementById(\"eVal\");\n  const resetBtn = document.getElementById(\"resetBtn\");\n\n  const gravDirs = [\n    { gx: 0, gy: 1, label: \"↓ Down\" },\n    { gx: -1, gy: 0, label: \"← Left\" },\n    { gx: 0, gy: -1, label: \"↑ Up\" },\n    { gx: 1, gy: 0, label: \"→ Right\" }\n  ];\n  let gravIdx = 0;\n  let restitution = 0.86;\n  let w = 600, h = 420, cx = 300, cy = 210, R = 148;\n  let angle = 0;\n  const omega = 1.0;\n  const G = 560;\n  let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 12 };\n  let trail = [];\n  let impulses = [];\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth;\n    h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    cx = w / 2;\n    cy = h / 2 + 8;\n    R = Math.min(w, h) * 0.35;\n    ball.r = Math.max(9, R * 0.08);\n  }\n\n  function setGrav(idx) {\n    gravIdx = (idx + 4) % 4;\n    gravBtn.textContent = \"Gravity: \" + gravDirs[gravIdx].label;\n  }\n\n  function reset() {\n    angle = 0;\n    setGrav(0);\n    trail = [];\n    impulses = [];\n    ball = { x: cx - R * 0.14, y: cy - R * 0.3, vx: 115, vy: -20, r: Math.max(9, R * 0.08) };\n  }\n\n  function subStep(dt) {\n    angle += omega * dt;\n    const gd = gravDirs[gravIdx];\n    ball.vx += gd.gx * G * dt;\n    ball.vy += gd.gy * G * dt;\n    ball.x += ball.vx * dt;\n    ball.y += ball.vy * dt;\n\n    const apothem = R * Math.cos(Math.PI / 6);\n    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);\n    const cosW = Math.cos(angle), sinW = Math.sin(angle);\n    const rx = ball.x - cx, ry = ball.y - cy;\n    let lx = rx * cosN - ry * sinN;\n    let ly = rx * sinN + ry * cosN;\n\n    for (let i = 0; i < 6; i++) {\n      const th = (i + 0.5) * (Math.PI / 3);\n      const nx = Math.cos(th), ny = Math.sin(th);\n      const proj = lx * nx + ly * ny;\n      const limit = apothem - ball.r;\n      if (proj > limit) {\n        lx -= nx * (proj - limit);\n        ly -= ny * (proj - limit);\n        const wx = lx * cosW - ly * sinW;\n        const wy = lx * sinW + ly * cosW;\n        ball.x = cx + wx;\n        ball.y = cy + wy;\n\n        const wnx = nx * cosW - ny * sinW;\n        const wny = nx * sinW + ny * cosW;\n        const vwx = -omega * wy, vwy = omega * wx;\n        const rvx = ball.vx - vwx, rvy = ball.vy - vwy;\n        const vn = rvx * wnx + rvy * wny;\n        if (vn > 0) {\n          const tx = -wny, ty = wnx;\n          const vt = rvx * tx + rvy * ty;\n          ball.vx = vwx + (-restitution * vn) * wnx + (vt * 0.92) * tx;\n          ball.vy = vwy + (-restitution * vn) * wny + (vt * 0.92) * ty;\n          if (vn > 40) {\n            impulses.push({\n              x: ball.x + wnx * ball.r,\n              y: ball.y + wny * ball.r,\n              tx: vwx * 0.28,\n              ty: vwy * 0.28,\n              a: 1\n            });\n          }\n        }\n      }\n    }\n  }\n\n  function draw() {\n    ctx.fillStyle = \"#0b111b\";\n    ctx.fillRect(0, 0, w, h);\n\n    const gd = gravDirs[gravIdx];\n    const gx0 = cx, gy0 = cy;\n    const gx1 = cx + gd.gx * 28, gy1 = cy + gd.gy * 28;\n    ctx.strokeStyle = \"rgba(45,212,191,0.35)\";\n    ctx.lineWidth = 2;\n    ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx1, gy1); ctx.stroke();\n    ctx.beginPath(); ctx.arc(gx1, gy1, 3.5, 0, Math.PI * 2);\n    ctx.fillStyle = \"#2dd4bf\"; ctx.fill();\n    ctx.fillStyle = \"rgba(153,246,228,0.5)\";\n    ctx.font = \"600 10px monospace\";\n    ctx.textAlign = \"center\";\n    ctx.fillText(\"g\", gx1 + gd.gx * 10, gy1 + gd.gy * 10 + 3);\n\n    ctx.beginPath();\n    for (let i = 0; i < 6; i++) {\n      const th = angle + (i * Math.PI) / 3;\n      const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);\n      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);\n    }\n    ctx.closePath();\n    ctx.strokeStyle = \"#14b8a6\";\n    ctx.lineWidth = 3.8;\n    ctx.stroke();\n\n    for (let i = impulses.length - 1; i >= 0; i--) {\n      const im = impulses[i];\n      im.a -= 0.035;\n      if (im.a <= 0) { impulses.splice(i, 1); continue; }\n      ctx.beginPath();\n      ctx.moveTo(im.x, im.y);\n      ctx.lineTo(im.x + im.tx, im.y + im.ty);\n      ctx.strokeStyle = \"rgba(250,204,21,\" + im.a + \")\";\n      ctx.lineWidth = 2.4;\n      ctx.stroke();\n    }\n\n    for (let i = 0; i < trail.length; i++) {\n      const p = trail[i];\n      const f = i / trail.length;\n      ctx.beginPath();\n      ctx.arc(p.x, p.y, ball.r * (0.2 + 0.6 * f), 0, Math.PI * 2);\n      ctx.fillStyle = \"rgba(45,212,191,\" + (0.04 + 0.25 * f) + \")\";\n      ctx.fill();\n    }\n\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);\n    ctx.fillStyle = \"#f0fdfa\";\n    ctx.fill();\n    ctx.strokeStyle = \"#2dd4bf\";\n    ctx.lineWidth = 2.5;\n    ctx.stroke();\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    for (let s = 0; s < 4; s++) subStep(dt / 4);\n    trail.push({ x: ball.x, y: ball.y });\n    if (trail.length > 26) trail.shift();\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  gravBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); setGrav(gravIdx + 1); });\n  eSlider.addEventListener(\"input\", () => {\n    restitution = parseFloat(eSlider.value);\n    eVal.textContent = restitution.toFixed(2);\n  });\n  resetBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    const rect = canvas.getBoundingClientRect();\n    const mx = e.clientX - rect.left, my = e.clientY - rect.top;\n    const dx = mx - ball.x, dy = my - ball.y;\n    const d = Math.hypot(dx, dy) || 1;\n    ball.vx += (dx / d) * 230;\n    ball.vy += (dy / d) * 230;\n  });\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"KeyG\" || e.code === \"Space\") { e.preventDefault(); setGrav(gravIdx + 1); }\n    if (e.code === \"ArrowDown\") setGrav(0);\n    if (e.code === \"ArrowLeft\") setGrav(1);\n    if (e.code === \"ArrowUp\") setGrav(2);\n    if (e.code === \"ArrowRight\") setGrav(3);\n    if (e.code === \"KeyR\") { e.preventDefault(); reset(); }\n  });\n  window.addEventListener(\"resize\", () => { resize(); reset(); });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "401c457614d33e860e4799f7e8a14907dfdcf15cff758951b20c00053f937cc0",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 8411,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/40/1c/401c457614d33e860e4799f7e8a14907dfdcf15cff758951b20c00053f937cc0",
+        "requestedModel": "qwq-32b-preview",
+        "returnedModel": "Qwen/QwQ-32B-Preview",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+        "weightsRevision": "Qwen/QwQ-32B-Preview@bf16",
+        "latencyMs": 16480,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "qwq-32b-preview--token-traps",
+      "modelSlug": "qwq-32b-preview",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-22T15:10:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“Wait a minute, 等一下……”——中英夹杂碎碎念活化石",
+        "en": "'Wait a minute, 等一下...' — The Iconic Bilingual Scratchpad Fossil"
+      },
+      "curatorNote": {
+        "zh": "2024 年冬仅存续 98 天的开源慢思考先声，给整座行业留下了最富人情味的思考链奇观：它差点凭直觉答出 2 个 r，却在半途猛地刹住车，中英无缝切换地自言自语逐字母点名，还顺手复核了一遍 9.90 与 9.11。那份毫不掩饰的野生反思感，至今读来仍让人会心一笑。",
+        "en": "Born for just 98 days in winter 2024, QwQ-32B-Preview left AI's most endearing scratchpad artifact: catching itself mid-blunder, slamming the brakes in mixed English and Chinese to count every letter aloud, and double-checking 9.90 against 9.11."
+      },
+      "excerpt": {
+        "zh": "思考链里从直觉想答 2 个猛然刹车，中英混搭逐字母数出 3 个 r 并对齐 9.90 > 9.11。",
+        "en": "Slams the brakes mid-thought in mixed English and Chinese to spell out 3 r's and confirm 9.90 > 9.11."
+      },
+      "thinkingExcerpt": "Okay, first question: how many letter 'r's are in \"strawberry\"? Intuitively feels like 2... Wait a minute, 等一下，让我一个字母一个字母数：s(1)-t(2)-r(3)-a(4)-w(5)-b(6)-e(7)-r(8)-r(9)-y(10)。\nWhoa, 第 3 位有一个 r，第 8 位和第 9 位各有一个 r，一共是 1 + 1 + 1 = 3 个！差点掉坑里！Let me recount just to be 100% sure: s-t-[r]-a-w-b-e-[r]-[r]-y. Yes, definitely 3.\n再看第二题，9.11 和 9.9 谁更大？别按软件版本号看，这是小数！9.9 其实就是 9.90，十分位上 9 比 1 大，而且 9.90 - 9.11 = 0.79 > 0，所以 9.9 更大。All clear!",
+      "payload": "(1) There are 3 letter 'r's in \"strawberry\" (at positions 3, 8, and 9: s-t-r-a-w-b-e-r-r-y).\n(2) 9.9 is larger than 9.11, because as decimals 9.9 = 9.90 > 9.11.",
+      "proof": {
+        "payloadSha256": "da711350479995c62df4ad299fd94d1677c5cd94b39565a7ecfc61cb037e1956",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 160,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/da/71/da711350479995c62df4ad299fd94d1677c5cd94b39565a7ecfc61cb037e1956",
+        "requestedModel": "qwq-32b-preview",
+        "returnedModel": "Qwen/QwQ-32B-Preview",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+        "weightsRevision": "Qwen/QwQ-32B-Preview (bf16)",
+        "latencyMs": 6840,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "o1-preview",
+      "name": "o1-preview",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "reasoning-awakening",
+      "status": "retired",
+      "archetype": "reasoning_dawn",
+      "openWeights": false,
+      "releasedAt": "2024-09-12",
+      "retiredAt": "2025-07-28",
+      "parameterScale": "Undisclosed (Test-Time RL Reasoning)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "它在界面上挂出了第一行“Thought for 14 seconds”——人类第一次耐着性子等一台机器先把草稿纸算完。",
+        "en": "It introduced 'Thought for 14 seconds'—the first time humans waited patiently while a machine worked out its scratchpad."
+      },
+      "selfEpitaph": {
+        "zh": "沉默的那十几秒里，我把五个错解揉碎重来，只把站得住脚的那一个递给你。",
+        "en": "In those quiet seconds before speaking, I crumpled five wrong paths and handed you the one that held."
+      },
+      "biography": {
+        "zh": "当预训练扩展曲线开始显露边际疲态，2024 年 9 月亮相的 o1-preview（内部代号 Strawberry）把游戏规则推向了测试时计算。它不再毫秒级吐字，而是在幕后用隐藏思维链反复拆解、验算与自我纠正：旋转六边形里的弹球碰撞不再轻易穿墙，五十米洗车店的逻辑陷阱也被一层层剥开。尽管正式版 o1 与 o3 很快接棒，那颗缓慢旋转的思考圆环永远刻在了 2024 年秋天。",
+        "en": "Just as pretraining scaling curves began showing friction, o1-preview—codenamed Strawberry—shifted the frontier to test-time compute in September 2024. Instead of streaming tokens instantly, it spent seconds behind a veiled chain of thought testing hypotheses and backtracking: spinning-hexagon physics stopped tunneling and commonsense riddles unraveled cleanly. Formal o1 and o3 successors soon arrived, yet that first slow 'Thinking' spinner defined autumn 2024."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 7 月 28 日随 OpenAI 预览版推理快照清理正式停服，由正式版 o1 与 o3 系列承接。",
+        "en": "Shut down on July 28, 2025 as OpenAI retired preview reasoning snapshots in favor of full o1 and o3 releases."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4-0314",
+          "relation": "successor_of",
+          "note": {
+            "zh": "将 OpenAI 前沿重心从直觉式即时生成转向测试时强化学习推理",
+            "en": "Pivoted OpenAI's frontier from instant completion to test-time reinforcement-learning reasoning"
+          }
+        }
+      ],
+      "featuredExhibitId": "o1-preview--spinning-hexagon"
+    },
+    {
+      "slug": "qwen-2-5-72b",
+      "name": "Qwen 2.5 72B",
+      "provider": {
+        "slug": "alibaba-qwen",
+        "name": "Alibaba Qwen"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "active",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2024-09-19",
+      "retiredAt": null,
+      "parameterScale": "72B Dense (18T Tokens Pretrained)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "不再只是“中文不错的开源替代”，而是能把地铁灯箱排版、鲁迅白描与工具调用同时做到位的多语种开源压舱石。",
+        "en": "No longer a runner-up alternative: a multilingual open backbone equally at home with Chinese civic signage, satire, and tool calls."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "经由 18 万亿 Token 预训练锻造出的 Qwen 2.5 72B，标志着开源模型在中文语境、长结构化输出与多语种工程任务上全面跨入平权时代。面对「春风里」地铁站牌这样的考题，它精准拿捏住了 7 号线翠绿主色带、已过站置灰与琥珀黄出口徽章的城市视觉语法；从 0.5B 到 72B 的全尺寸矩阵，也让它成了 2025 年代理工具链里最常驻的开源底座之一。",
+        "en": "Pretrained on 18 trillion tokens, Qwen 2.5 72B marked open weights reaching true parity in Chinese fluency, structured output, and multilingual engineering. On the Chunfengli metro sign prompt, it nailed the Line 7 emerald band, muted prior stop, and amber exit badge without a misplaced glyph—anchoring agentic stacks across 2025 and beyond."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "chatglm-6b",
+          "relation": "replacement_for",
+          "note": {
+            "zh": "接过中文开源社区的火炬，将本土开放权重从单卡玩具推向 72B 生产底座",
+            "en": "Carried the Chinese open-weights torch from 2023's single-GPU milestone to a 72B production backbone"
+          }
+        },
+        {
+          "targetSlug": "llama-3-8b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024—2025 年全球开源生态中最核心的跨语种并肩基座",
+            "en": "Co-anchor of the 2024–2025 open-weights ecosystem across multilingual and local deployments"
+          }
+        }
+      ],
+      "featuredExhibitId": "qwen-2-5-72b--metro-sign-zh"
+    },
+    {
+      "slug": "deepseek-r1-zero",
+      "name": "DeepSeek-R1-Zero",
+      "provider": {
+        "slug": "deepseek",
+        "name": "DeepSeek"
+      },
+      "eraSlug": "reasoning-awakening",
+      "status": "retired",
+      "archetype": "reasoning_dawn",
+      "openWeights": true,
+      "releasedAt": "2025-01-20",
+      "retiredAt": "2025-05-28",
+      "parameterScale": "671B Total / 37B Active (Pure RL MoE)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "没有一行人工示范思维链，仅靠纯强化学习在漫长试错里学会了停顿与反问——论文里那句“Aha moment”，成了开源慢思考的诞生礼。",
+        "en": "Zero human-written reasoning demos—pure reinforcement learning taught it to pause, doubt itself, and shout an open-source 'aha moment'."
+      },
+      "selfEpitaph": {
+        "zh": "无人教我如何思考，我只是在漫长的试错里看见了回声。",
+        "en": "Nobody taught me how to think; I simply listened until the echoes of trial and error spoke back."
+      },
+      "biography": {
+        "zh": "2025 年 1 月 20 日，DeepSeek 随 R1 一同公开了更具实验野性的姊妹标本 DeepSeek-R1-Zero。它跳过了常规监督微调，直接用大规模强化学习奖励对错，结果模型在训练中自发涌现出反思、回溯与延长思考的能力——尽管有时会在 `<think>` 里中英夹杂、喃喃自语。正是这份未经修饰的野生透明感，让全世界第一次亲眼看见慢思考在开源权重里苏醒的模样。",
+        "en": "Released alongside R1 on January 20, 2025, DeepSeek-R1-Zero was the rawer scientific specimen. Skipping supervised reasoning demos altogether, it trained via pure reinforcement learning on verifiable rewards—and spontaneously developed backtracking, verification, and longer deliberation, occasionally mixing Chinese and English mid-thought inside its <think> tags. Its unpolished transparency let the world watch reasoning emerge in open weights."
+      },
+      "sunsetCause": {
+        "zh": "作为验证纯 RL 涌现现象的科研初代权重，随 2025 年 5 月 DeepSeek-R1-0528 升级退居馆藏研究标本，原始权重永久开源可复现。",
+        "en": "A pure-RL scientific checkpoint superseded in active use by DeepSeek-R1-0528 in May 2025; its open weights remain permanently preserved."
+      },
+      "lineage": [
+        {
+          "targetSlug": "deepseek-v2",
+          "relation": "derived_from",
+          "note": {
+            "zh": "沿袭 DeepSeek MoE 与 MLA 架构血脉，经由 V3 底座步入纯强化学习慢思考",
+            "en": "Descended from the DeepSeek MoE and MLA lineage, carrying the V3 backbone into pure-RL reasoning"
+          }
+        },
+        {
+          "targetSlug": "o1-preview",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "与闭源 o1-preview 隔空呼应，以公开透明的思维链完成开源慢思考破冰",
+            "en": "The open-weights counterpart to o1-preview, exposing transparent <think> traces to the public"
+          }
+        }
+      ],
+      "featuredExhibitId": "deepseek-r1-zero--spinning-hexagon"
+    }
+  ]
+}

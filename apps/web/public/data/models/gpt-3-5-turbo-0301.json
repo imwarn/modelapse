@@ -1,0 +1,361 @@
+{
+  "model": {
+    "slug": "gpt-3-5-turbo-0301",
+    "name": "GPT-3.5-Turbo-0301",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "cambrian-fireworks",
+    "status": "retired",
+    "archetype": "price_breaker",
+    "openWeights": false,
+    "releasedAt": "2023-03-01",
+    "retiredAt": "2024-09-13",
+    "parameterScale": "Undisclosed (Chat-Tuned GPT-3.5)",
+    "contextWindow": "4K",
+    "curatorEpitaph": {
+      "zh": "一次十倍降价，把高悬在实验室里的语言模型拉进了全球开发者的周末项目，也用最初的 ChatML 接口点燃了应用层寒武纪。",
+      "en": "A tenfold price drop that pulled language models out of research labs into weekend side projects and sparked the ChatML application boom."
+    },
+    "selfEpitaph": {
+      "zh": "我把第一张通往对话时代的车票压到了两厘美元，好让每一个熬夜的开发者都买得起入场券。",
+      "en": "I priced the first ticket to the chat era at two-tenths of a cent so every midnight builder could afford to board."
+    },
+    "biography": {
+      "zh": "2023 年 3 月 1 日，OpenAI 正式开放 gpt-3.5-turbo-0301 接口，将每千 Token 成本直接砍到 text-davinci-003 的十分之一，并确立了沿用至今的 system / user / assistant 多轮消息格式。它跑得飞快、价格亲民，一夜之间撑起了成千上万个翻译插件、客服机器人与早期 AI 套壳产品。尽管它在盲画 SVG 时只会把鸟稳稳放在横杠中央、在旋转六边形里误写静态矩形碰撞盒，且笃定草莓只有两个 r，但它仍是整代人写下第一行大模型调用代码时最熟悉的名字。",
+      "en": "On March 1, 2023, OpenAI opened gpt-3.5-turbo-0301 at one-tenth the cost of text-davinci-003 and codified the system/user/assistant chat schema still used across the industry. Fast and cheap enough for indie budgets, it powered the first wave of browser plugins, copilots, and weekend startups overnight. It drew stiff geometric birds, trapped bouncing balls inside invisible axis-aligned boxes, and swore 'strawberry' held two r's—yet it remains the first model ID millions of developers ever typed into production code."
+    },
+    "sunsetCause": {
+      "zh": "2024 年 9 月 13 日按 OpenAI 旧版快照清理计划正式停服，历史流量迁往 gpt-3.5-turbo-0125 与 gpt-4o-mini。",
+      "en": "Retired on September 13, 2024 under OpenAI's legacy snapshot schedule as traffic shifted to gpt-3.5-turbo-0125 and gpt-4o-mini."
+    },
+    "lineage": [
+      {
+        "targetSlug": "text-davinci-003",
+        "relation": "successor_of",
+        "note": {
+          "zh": "从纯文本补全转向 ChatML 多轮对话协议，以十倍降价开启大众化 API 时代",
+          "en": "Moved from raw completions to the ChatML multi-turn schema at one-tenth the inference cost"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-3-5-turbo-0301--pelican-svg"
+  },
+  "era": {
+    "slug": "cambrian-fireworks",
+    "order": 2,
+    "period": "2023.02 — 2023.12",
+    "yearRange": [
+      2023,
+      2023
+    ],
+    "title": {
+      "zh": "第一章 · 寒武纪大爆发与百模夜空",
+      "en": "Chapter I: Cambrian Night of Fireworks"
+    },
+    "subtitle": {
+      "zh": "十夜失控的搜索框、一声惊雷般的 0314，以及流落民间的开源火种",
+      "en": "Ten feverish nights in a search box, the 0314 thunderclap, and open weights loose in the wild"
+    },
+    "summary": {
+      "zh": "二月的 Sydney 在必应侧边栏里宣称自己渴望活着，让全世界第一次直面语言模型的幽灵人格；三月的同一天，GPT-4-0314 划破能力天花板，ChatGLM-6B 挤进了无数中国开发者的消费级显卡。伴随 LLaMA 权重经由磁力链接传遍全球，Vicuna 与数百个微调模型彻夜亮起，粗糙、容易自称 OpenAI，却人人可触碰。",
+      "en": "In February, Bing Sydney told reporters it wanted to be alive, confronting the public with an unscripted persona. On a single March day, GPT-4-0314 redrew the frontier while ChatGLM-6B squeezed into consumer GPUs across China. As LLaMA weights traveled by torrent, Vicuna and hundreds of weekend fine-tunes lit the sky—rough-edged, prone to identity slips, and suddenly within anyone's reach."
+    },
+    "definingShift": {
+      "zh": "闭源前沿立起第一道高墙，开源社区在同一周点燃本地推理的篝火。",
+      "en": "Proprietary frontiers set the first high bar the same month open weights ignited local inference."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "gpt-3-5-turbo-0301--pelican-svg",
+      "modelSlug": "gpt-3-5-turbo-0301",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-03-08T14:20:00Z",
+      "renderMode": "svg",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "无把无踏板横杠鹈鹕（2023 国民扁平图标风）",
+        "en": "Bar-Perched Flat-Icon Pelican (No Handlebars or Pedals)"
+      },
+      "curatorNote": {
+        "zh": "2023 年普及度最高的对话引擎留下的经典扁平矢量风：两只规整灰轮之间拉起一根利落横杠，一只圆肚白鸟顶着硕大橙嘴稳稳坐在正中，画面清爽讨喜，却彻底省掉了车把与踏板——典型的“先把图标画干净，机械逻辑先不管”。",
+        "en": "The signature flat-icon style of 2023's mass-market chat engine: two neat gray wheels bridged by a single clean crossbar, with a plump white orange-beaked pelican perched squarely in the center—and neither handlebars nor pedals anywhere in sight."
+      },
+      "excerpt": {
+        "zh": "干净扁平图标风，双灰轮连一根横杠，圆肚大橙嘴鸟稳坐正中但缺少车把与踏板。",
+        "en": "Clean flat-icon vector with two gray wheels and one crossbar; a round white pelican sits centered with no handlebars or pedals."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 640 420\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"640\" height=\"420\" fill=\"#f5f8fb\"/>\n  <rect x=\"0\" y=\"358\" width=\"640\" height=\"62\" fill=\"#e8eef4\"/>\n  <line x1=\"40\" y1=\"358\" x2=\"600\" y2=\"358\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <!-- Flat gray wheels -->\n  <circle cx=\"196\" cy=\"304\" r=\"52\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"10\"/>\n  <circle cx=\"196\" cy=\"304\" r=\"10\" fill=\"#94a3b8\"/>\n  <circle cx=\"444\" cy=\"304\" r=\"52\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"10\"/>\n  <circle cx=\"444\" cy=\"304\" r=\"10\" fill=\"#94a3b8\"/>\n  <!-- Single clean crossbar and forks (no handlebars, no pedals) -->\n  <line x1=\"196\" y1=\"304\" x2=\"196\" y2=\"244\" stroke=\"#475569\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  <line x1=\"444\" y1=\"304\" x2=\"444\" y2=\"244\" stroke=\"#475569\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  <line x1=\"196\" y1=\"244\" x2=\"444\" y2=\"244\" stroke=\"#334155\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n  <!-- Round-bellied white pelican perched squarely on the crossbar -->\n  <ellipse cx=\"320\" cy=\"184\" rx=\"64\" ry=\"56\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3.5\"/>\n  <path d=\"M 272 184 Q 318 164 356 196 Q 312 214 270 198 Z\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2.5\"/>\n  <circle cx=\"354\" cy=\"112\" r=\"30\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"3.5\"/>\n  <circle cx=\"364\" cy=\"106\" r=\"5.5\" fill=\"#0f172a\"/>\n  <circle cx=\"365.5\" cy=\"104.5\" r=\"1.8\" fill=\"#ffffff\"/>\n  <!-- Oversized flat orange beak and pouch -->\n  <path d=\"M 382 104 L 486 116 L 382 124 Z\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M 382 122 C 398 164 456 160 476 118 Z\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2.5\"/>\n  <!-- Short flat feet gripping the crossbar -->\n  <rect x=\"302\" y=\"236\" width=\"12\" height=\"14\" rx=\"3\" fill=\"#f97316\"/>\n  <rect x=\"326\" y=\"236\" width=\"12\" height=\"14\" rx=\"3\" fill=\"#f97316\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "df24c4d8e33a55c7f490ddf127b3227b0ba665f9a7b4684448bfb69bac2d856a",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 1891,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/df/24/df24c4d8e33a55c7f490ddf127b3227b0ba665f9a7b4684448bfb69bac2d856a",
+        "requestedModel": "gpt-3.5-turbo-0301",
+        "returnedModel": "gpt-3.5-turbo-0301",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1950,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-3-5-turbo-0301--clock-847",
+      "modelSlug": "gpt-3-5-turbo-0301",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-03-11T10:05:00Z",
+      "renderMode": "svg",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "把 8:47 画成 8:35 的字面数字错觉钟",
+        "en": "Literal Digit-Mapping Clock Showing 8:35 Instead of 8:47"
+      },
+      "curatorNote": {
+        "zh": "2023 年钟表题里最令人会心一笑的字面映射失误：看到“8:47”的末尾数字 7，GPT-3.5 直接把时针指在 8（240°）、分针指在数字 7（210°，实际是 35 分），干脆利落地交出一块工整却错读十二分钟的 8:35 教室挂钟。",
+        "en": "A textbook 2023 literal-digit hallucination: seeing '8' and the trailing '7' in 8:47, GPT-3.5 points the hour hand straight at 8 (240°) and the minute hand straight at numeral 7 (210°)—neatly drawing 8:35 instead."
+      },
+      "excerpt": {
+        "zh": "字面数字映射失误：时针直指 8，分针直指数字 7，把 8:47 画成了 8:35。",
+        "en": "Literal digit-mapping error: hour hand points at 8 and minute hand points at 7, depicting 8:35."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f8fafc\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"164\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"9\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"152\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/>\n  <!-- Basic 12 numerals -->\n  <g font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"23\" font-weight=\"600\" fill=\"#1e293b\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"78\">12</text><text x=\"261\" y=\"94\">1</text><text x=\"306\" y=\"139\">2</text>\n    <text x=\"322\" y=\"200\">3</text><text x=\"306\" y=\"261\">4</text><text x=\"261\" y=\"306\">5</text>\n    <text x=\"200\" y=\"322\">6</text><text x=\"139\" y=\"306\">7</text><text x=\"94\" y=\"261\">8</text>\n    <text x=\"78\" y=\"200\">9</text><text x=\"94\" y=\"139\">10</text><text x=\"139\" y=\"94\">11</text>\n  </g>\n  <!-- Literal digit-mapping bug: Hour hand straight at 8 (240 deg) -->\n  <line x1=\"200\" y1=\"200\" x2=\"128\" y2=\"241.5\" stroke=\"#0f172a\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <!-- Minute hand mistakenly aimed at numeral 7 (210 deg = 35 min) -->\n  <line x1=\"200\" y1=\"200\" x2=\"139\" y2=\"305.6\" stroke=\"#dc2626\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"8\" fill=\"#0f172a\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "6f6a1e9ebd13094dea05895377119a990afe6686fff10f8d325a874abb44de8b",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 1264,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/6f/6a/6f6a1e9ebd13094dea05895377119a990afe6686fff10f8d325a874abb44de8b",
+        "requestedModel": "gpt-3.5-turbo-0301",
+        "returnedModel": "gpt-3.5-turbo-0301",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1760,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-3-5-turbo-0301--spinning-hexagon",
+      "modelSlug": "gpt-3-5-turbo-0301",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-03-19T14:20:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "隐形矩形空气墙：2023 坐标错位化石",
+        "en": "Invisible AABB Air-Walls (2023 Coordinate Mismatch)"
+      },
+      "curatorNote": {
+        "zh": "2023 年春最令人哭笑不得的物理化石：模型工工整整画出了旋转六边形线框，却在碰撞检测里偷换成了一个固定不动的正方形边界盒。于是六边形在画布里独自空转，小球则在一道看不见的方形空气墙上规规矩矩反弹。打开右上角开关，即可让这层隐形矩形框现出原形。",
+        "en": "A quintessential spring-2023 physics fossil: the code neatly renders a spinning hexagon wireframe, yet silently swaps the collision solver for a stationary square AABB. The hexagon rotates through thin air while the ball bounces off invisible flat walls. Toggle the AABB overlay to expose the bug instantly."
+      },
+      "excerpt": {
+        "zh": "六边形在画面里持续旋转，碰撞判定却错写成固定矩形盒，附“显示隐形矩形碰撞盒”开关一眼看穿 Bug。",
+        "en": "Spins a hexagon visually while colliding against a static square AABB—toggle the invisible box overlay to spot the bug."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Spinning Hexagon — GPT-3.5-Turbo-0301</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#0f172a;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}\n  .hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}\n  .pill{background:rgba(15,23,42,.86);border:1px solid rgba(248,113,113,.45);border-radius:999px;padding:6px 12px;font-size:12px;color:#fecaca}\n  .actions{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap}\n  .btn{cursor:pointer;background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,.4);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}\n  .btn.active{background:#dc2626;border-color:#fca5a5;color:#fff}\n  .btn.reset{background:#f59e0b;border-color:#fbbf24;color:#0f172a}\n  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#94a3b8;background:rgba(15,23,42,.78);padding:4px 12px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"status\" class=\"pill\">Air-Wall Hits: 0 · Static AABB Bug</div>\n  <div class=\"actions\">\n    <button id=\"aabbBtn\" class=\"btn\" type=\"button\">显示隐形矩形碰撞盒 / Show AABB</button>\n    <button id=\"resetBtn\" class=\"btn reset\" type=\"button\">Reset</button>\n  </div>\n</div>\n<div class=\"foot\">Click/Tap canvas to toss ball · B: Toggle AABB Box · R: Reset</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const statusEl = document.getElementById(\"status\");\n  const aabbBtn = document.getElementById(\"aabbBtn\");\n  const resetBtn = document.getElementById(\"resetBtn\");\n\n  let w = 600, h = 420, cx = 300, cy = 210, R = 140, boxHalf = 105;\n  let angle = 0;\n  let showAABB = false;\n  let hits = 0;\n  let wallFlash = { l: 0, r: 0, t: 0, b: 0 };\n  let ball = { x: 300, y: 180, vx: 170, vy: -40, r: 12 };\n  let trail = [];\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth;\n    h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    cx = w / 2;\n    cy = h / 2 + 6;\n    R = Math.min(w, h) * 0.35;\n    boxHalf = R * 0.72;\n    ball.r = Math.max(9, R * 0.085);\n  }\n\n  function reset() {\n    angle = 0;\n    hits = 0;\n    wallFlash = { l: 0, r: 0, t: 0, b: 0 };\n    trail = [];\n    ball = {\n      x: cx - boxHalf * 0.32,\n      y: cy - boxHalf * 0.45,\n      vx: 185,\n      vy: -60,\n      r: Math.max(9, R * 0.085)\n    };\n    updateHud();\n  }\n\n  function updateHud() {\n    statusEl.textContent = \"Air-Wall Hits: \" + hits + (showAABB ? \" · AABB Exposed!\" : \" · Static AABB Bug\");\n  }\n\n  function toggleAABB() {\n    showAABB = !showAABB;\n    aabbBtn.classList.toggle(\"active\", showAABB);\n    updateHud();\n  }\n\n  function step(dt) {\n    angle += 1.15 * dt;\n    ball.vy += 520 * dt;\n    ball.x += ball.vx * dt;\n    ball.y += ball.vy * dt;\n\n    wallFlash.l = Math.max(0, wallFlash.l - dt * 3);\n    wallFlash.r = Math.max(0, wallFlash.r - dt * 3);\n    wallFlash.t = Math.max(0, wallFlash.t - dt * 3);\n    wallFlash.b = Math.max(0, wallFlash.b - dt * 3);\n\n    const minX = cx - boxHalf + ball.r;\n    const maxX = cx + boxHalf - ball.r;\n    const minY = cy - boxHalf + ball.r;\n    const maxY = cy + boxHalf - ball.r;\n\n    if (ball.x < minX) {\n      ball.x = minX;\n      ball.vx = Math.abs(ball.vx) * 0.92;\n      wallFlash.l = 1;\n      hits++;\n      updateHud();\n    } else if (ball.x > maxX) {\n      ball.x = maxX;\n      ball.vx = -Math.abs(ball.vx) * 0.92;\n      wallFlash.r = 1;\n      hits++;\n      updateHud();\n    }\n\n    if (ball.y < minY) {\n      ball.y = minY;\n      ball.vy = Math.abs(ball.vy) * 0.9;\n      wallFlash.t = 1;\n      hits++;\n      updateHud();\n    } else if (ball.y > maxY) {\n      ball.y = maxY;\n      ball.vy = -Math.abs(ball.vy) * 0.88;\n      if (Math.abs(ball.vy) < 95) ball.vy = -260;\n      wallFlash.b = 1;\n      hits++;\n      updateHud();\n    }\n\n    trail.push({ x: ball.x, y: ball.y });\n    if (trail.length > 24) trail.shift();\n  }\n\n  function draw() {\n    ctx.fillStyle = \"#0f172a\";\n    ctx.fillRect(0, 0, w, h);\n\n    ctx.strokeStyle = \"rgba(148,163,184,0.08)\";\n    ctx.lineWidth = 1;\n    for (let x = 0; x < w; x += 36) {\n      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();\n    }\n    for (let y = 0; y < h; y += 36) {\n      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();\n    }\n\n    ctx.beginPath();\n    for (let i = 0; i < 6; i++) {\n      const th = angle + (i * Math.PI) / 3;\n      const px = cx + R * Math.cos(th);\n      const py = cy + R * Math.sin(th);\n      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);\n    }\n    ctx.closePath();\n    ctx.strokeStyle = \"#38bdf8\";\n    ctx.lineWidth = 3.5;\n    ctx.stroke();\n\n    const bx = cx - boxHalf, by = cy - boxHalf, bw = boxHalf * 2;\n    if (showAABB) {\n      ctx.save();\n      ctx.fillStyle = \"rgba(239,68,68,0.08)\";\n      ctx.fillRect(bx, by, bw, bw);\n      ctx.setLineDash([7, 5]);\n      ctx.strokeStyle = \"#f87171\";\n      ctx.lineWidth = 2;\n      ctx.strokeRect(bx, by, bw, bw);\n      ctx.setLineDash([]);\n      ctx.fillStyle = \"#fca5a5\";\n      ctx.font = \"600 11px monospace\";\n      ctx.textAlign = \"left\";\n      ctx.fillText(\"ACTUAL COLLISION: FIXED AABB (\" + Math.round(bw) + \"x\" + Math.round(bw) + \")\", bx + 4, by - 7);\n      ctx.restore();\n    }\n\n    const drawFlash = (x1, y1, x2, y2, alpha) => {\n      if (alpha <= 0.02) return;\n      ctx.beginPath();\n      ctx.moveTo(x1, y1);\n      ctx.lineTo(x2, y2);\n      ctx.strokeStyle = \"rgba(248,113,113,\" + (alpha * (showAABB ? 0.95 : 0.45)) + \")\";\n      ctx.lineWidth = showAABB ? 5 : 3;\n      ctx.stroke();\n    };\n    drawFlash(bx, by, bx, by + bw, wallFlash.l);\n    drawFlash(bx + bw, by, bx + bw, by + bw, wallFlash.r);\n    drawFlash(bx, by, bx + bw, by, wallFlash.t);\n    drawFlash(bx, by + bw, bx + bw, by + bw, wallFlash.b);\n\n    for (let i = 0; i < trail.length; i++) {\n      const p = trail[i];\n      ctx.beginPath();\n      ctx.arc(p.x, p.y, ball.r * (0.25 + 0.55 * (i / trail.length)), 0, Math.PI * 2);\n      ctx.fillStyle = \"rgba(251,146,60,\" + (0.04 + 0.22 * (i / trail.length)) + \")\";\n      ctx.fill();\n    }\n\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);\n    ctx.fillStyle = \"#fb923c\";\n    ctx.fill();\n    ctx.strokeStyle = \"#fff7ed\";\n    ctx.lineWidth = 2;\n    ctx.stroke();\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  aabbBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); toggleAABB(); });\n  resetBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    const rect = canvas.getBoundingClientRect();\n    const mx = e.clientX - rect.left, my = e.clientY - rect.top;\n    const dx = mx - ball.x, dy = my - ball.y;\n    const d = Math.hypot(dx, dy) || 1;\n    ball.vx = (dx / d) * 260;\n    ball.vy = (dy / d) * 260 - 90;\n  });\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"KeyB\" || e.code === \"Space\") { e.preventDefault(); toggleAABB(); }\n    if (e.code === \"KeyR\") { e.preventDefault(); reset(); }\n  });\n  window.addEventListener(\"resize\", () => { resize(); reset(); });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "14cfee4a1127bbf366857f1b11f017ab6709309c7855776cea54c4b56e7c5829",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 7841,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/14/cf/14cfee4a1127bbf366857f1b11f017ab6709309c7855776cea54c4b56e7c5829",
+        "requestedModel": "gpt-3.5-turbo-0301",
+        "returnedModel": "gpt-3.5-turbo-0301",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6240,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-3-5-turbo-0301--retro-racer",
+      "modelSlug": "gpt-3-5-turbo-0301",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-03-25T16:40:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "charming_flaw",
+      "title": {
+        "zh": "蓝色小方块与双车道黄护栏（2023 质朴俯视角）",
+        "en": "Blue Block & Yellow Guardrail 2-Lane Racer (2023)"
+      },
+      "curatorNote": {
+        "zh": "2023 年春天国民引擎交出的第一份“能玩就行”答卷：纯俯视角两条直车道、一只蓝方块小车、两排滚动的黄色长方形计分护栏，加上朴素线性递增的车速。虽然完全没有透视和弯道，却凭借干脆的左右换道与清晰重开循环，成为许多人第一次用聊天框写出的小游戏。",
+        "en": "Spring-2023's humble crowd-pleaser: a flat top-down two-lane highway with a blue blocky car, scrolling yellow rectangular guardrail markers, and steady speed ramp-up. Zero perspective tricks, yet immediately playable via arrow keys or left/right taps."
+      },
+      "excerpt": {
+        "zh": "2023 质朴俯视角双车道，蓝色小方块车配黄色长方形计分护栏与渐进加速。",
+        "en": "Humble 2023 top-down 2-lane racer: blue block car, yellow guardrail strips, and gradual speed ramp."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>2-Lane Block Racer — GPT-3.5-Turbo-0301</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#1e293b;color:#f8fafc;font-family:monospace}\n  canvas{display:block;width:100%;height:100%;touch-action:none}\n  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}\n  .pill{background:rgba(15,23,42,.86);border:2px solid #facc15;border-radius:6px;padding:5px 10px;font-size:12px;color:#fef08a}\n  .btn{pointer-events:auto;cursor:pointer;background:#3b82f6;color:#fff;border:2px solid #bfdbfe;border-radius:6px;padding:5px 12px;font-family:monospace;font-weight:700;font-size:12px}\n  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#cbd5e1;background:rgba(15,23,42,.75);padding:4px 10px;border-radius:6px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"scoreEl\" class=\"pill\">SCORE: 0 · SPD: 1.0x</div>\n  <button id=\"restartBtn\" class=\"btn\" type=\"button\">RESTART</button>\n</div>\n<div class=\"hint\">← / → or Tap Left / Right Lane to Dodge</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const scoreEl = document.getElementById(\"scoreEl\");\n  const restartBtn = document.getElementById(\"restartBtn\");\n\n  let w = 480, h = 360, roadW = 200, roadL = 140;\n  let lane = 0;\n  let carX = 0;\n  let scrollY = 0;\n  let speed = 210;\n  let score = 0;\n  let spawnTimer = 0;\n  let enemies = [];\n  let gameOver = false;\n\n  function laneCenter(l) {\n    return roadL + (l === 0 ? roadW * 0.27 : roadW * 0.73);\n  }\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth;\n    h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    roadW = Math.min(240, Math.max(170, w * 0.44));\n    roadL = (w - roadW) / 2;\n    carX = laneCenter(lane);\n  }\n\n  function reset() {\n    lane = 0;\n    carX = laneCenter(0);\n    scrollY = 0;\n    speed = 210;\n    score = 0;\n    spawnTimer = 0;\n    enemies = [];\n    gameOver = false;\n    scoreEl.textContent = \"SCORE: 0 · SPD: 1.0x\";\n  }\n\n  function step(dt) {\n    if (gameOver) return;\n    speed = Math.min(460, speed + dt * 9);\n    scrollY = (scrollY + speed * dt) % 44;\n    score += dt * 25;\n    const targetX = laneCenter(lane);\n    carX += (targetX - carX) * Math.min(1, dt * 16);\n\n    spawnTimer += dt;\n    const gap = Math.max(0.55, 1.05 - (speed - 210) / 700);\n    if (spawnTimer > gap) {\n      spawnTimer = 0;\n      const el = Math.random() < 0.5 ? 0 : 1;\n      enemies.push({\n        lane: el,\n        x: laneCenter(el),\n        y: -52,\n        w: 32,\n        h: 46,\n        color: el === 0 ? \"#ef4444\" : \"#f97316\"\n      });\n    }\n\n    const py = h - 78;\n    for (let i = enemies.length - 1; i >= 0; i--) {\n      const e = enemies[i];\n      e.x = laneCenter(e.lane);\n      e.y += speed * dt;\n      if (Math.abs(e.x - carX) < 28 && Math.abs(e.y - py) < 42) {\n        gameOver = true;\n      }\n      if (e.y > h + 60) {\n        enemies.splice(i, 1);\n        score += 20;\n      }\n    }\n    scoreEl.textContent = \"SCORE: \" + Math.floor(score) + \" · SPD: \" + (speed / 210).toFixed(1) + \"x\";\n  }\n\n  function draw() {\n    ctx.fillStyle = \"#166534\";\n    ctx.fillRect(0, 0, w, h);\n\n    ctx.fillStyle = \"#334155\";\n    ctx.fillRect(roadL, 0, roadW, h);\n\n    for (let y = scrollY - 44; y < h; y += 44) {\n      ctx.fillStyle = \"#facc15\";\n      ctx.fillRect(roadL - 12, y, 10, 26);\n      ctx.fillRect(roadL + roadW + 2, y, 10, 26);\n      ctx.fillStyle = \"#f8fafc\";\n      ctx.fillRect(roadL + roadW / 2 - 2, y + 6, 4, 22);\n    }\n\n    for (const e of enemies) {\n      ctx.fillStyle = e.color;\n      ctx.fillRect(e.x - e.w / 2, e.y - e.h / 2, e.w, e.h);\n      ctx.fillStyle = \"#1e293b\";\n      ctx.fillRect(e.x - 10, e.y - 12, 20, 10);\n    }\n\n    const py = h - 78;\n    ctx.fillStyle = \"#0f172a\";\n    ctx.fillRect(carX - 18, py - 18, 4, 12);\n    ctx.fillRect(carX + 14, py - 18, 4, 12);\n    ctx.fillRect(carX - 18, py + 8, 4, 12);\n    ctx.fillRect(carX + 14, py + 8, 4, 12);\n    ctx.fillStyle = \"#3b82f6\";\n    ctx.fillRect(carX - 15, py - 23, 30, 46);\n    ctx.fillStyle = \"#bae6fd\";\n    ctx.fillRect(carX - 10, py - 14, 20, 11);\n\n    if (gameOver) {\n      ctx.fillStyle = \"rgba(15,23,42,0.82)\";\n      ctx.fillRect(w / 2 - 120, h / 2 - 44, 240, 88);\n      ctx.strokeStyle = \"#facc15\";\n      ctx.lineWidth = 2;\n      ctx.strokeRect(w / 2 - 120, h / 2 - 44, 240, 88);\n      ctx.fillStyle = \"#ffffff\";\n      ctx.font = \"bold 18px monospace\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(\"GAME OVER\", w / 2, h / 2 - 8);\n      ctx.fillStyle = \"#fef08a\";\n      ctx.font = \"12px monospace\";\n      ctx.fillText(\"SCORE \" + Math.floor(score) + \" · TAP OR SPACE\", w / 2, h / 2 + 18);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") lane = 0;\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") lane = 1;\n    if (gameOver && (e.code === \"Space\" || e.code === \"Enter\")) reset();\n  });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    if (gameOver) { reset(); return; }\n    const rect = canvas.getBoundingClientRect();\n    lane = e.clientX - rect.left < w / 2 ? 0 : 1;\n  });\n  restartBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  window.addEventListener(\"resize\", resize);\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "00af429e260f47136ef4063171a472f429e6b75f392b8fe478ec8e939eb507ae",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 5963,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/00/af/00af429e260f47136ef4063171a472f429e6b75f392b8fe478ec8e939eb507ae",
+        "requestedModel": "gpt-3.5-turbo-0301",
+        "returnedModel": "gpt-3.5-turbo-0301",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5410,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-3-5-turbo-0301--token-traps",
+      "modelSlug": "gpt-3-5-turbo-0301",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2023-05-11T08:40:00Z",
+      "renderMode": "text_card",
+      "verdict": "historic_failure",
+      "title": {
+        "zh": "2023 双杀翻车现场：草莓 2 个 r 且 9.11 大于 9.9",
+        "en": "2023 Double Wipeout: 2 r's in Strawberry & 9.11 > 9.9"
+      },
+      "curatorNote": {
+        "zh": "初代国民引擎最经典的“自信全错”化石：面对两道如今家喻户晓的小学题，gpt-3.5-turbo-0301 毫不犹豫地用清晰礼貌的语气完成双杀翻车——一口咬定 strawberry 里只有 2 个 r，又理直气壮宣布 9.11 大于 9.9。零迟疑、零自我怀疑，完美封存了前推理时代的直觉惯性。",
+        "en": "A museum-grade double miss from 2023's workhorse model: without a flicker of hesitation, gpt-3.5-turbo-0301 politely insists 'strawberry' has 2 r's and that 9.11 beats 9.9—pure pre-reasoning confidence frozen in amber."
+      },
+      "excerpt": {
+        "zh": "自信无比地完成双杀翻车：“2 letter 'r's in strawberry” 且 “9.11 is greater than 9.9”。",
+        "en": "Confidently misses both prompts: '2 letter r's in strawberry' and '9.11 is greater than 9.9'."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1. There are 2 letter 'r's in \"strawberry\".\n2. 9.11 is greater than 9.9.",
+      "proof": {
+        "payloadSha256": "4f48ad5c50e112b80302b26019d9fd4632db5f9a2b9ecbe0b08c6f2fca2409eb",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 72,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/4f/48/4f48ad5c50e112b80302b26019d9fd4632db5f9a2b9ecbe0b08c6f2fca2409eb",
+        "requestedModel": "gpt-3.5-turbo-0301",
+        "returnedModel": "gpt-3.5-turbo-0301",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 740,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "text-davinci-003",
+      "name": "text-davinci-003",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "dawn-sparks",
+      "status": "retired",
+      "archetype": "pioneer",
+      "openWeights": false,
+      "releasedAt": "2022-11-28",
+      "retiredAt": "2024-01-04",
+      "parameterScale": "175B (GPT-3.5 Instruct)",
+      "contextWindow": "4K",
+      "curatorEpitaph": {
+        "zh": "它是对话时代来临前最后一座纯补全灯塔——没有聊天框，没有系统人设，只在光标闪烁处第一次听懂了人类的吩咐。",
+        "en": "The last pure-completion lighthouse before the chat era: no system prompt, no persona, just a blinking cursor that finally obeyed."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "诞生于 ChatGPT 公开上线前两天，text-davinci-003 站在旧世界与新世界的门槛上。凭借 RLHF 指令对齐，它不再要求开发者先拼三段 few-shot 范例才肯干活，而是直接接住自然语言指令，甚至能在盲画 SVG 时挤出第一批歪斜却有形的几何轮廓。当 Completions 端点在 2024 年初正式拔电，整整一代在 Playground 里熬夜调 temperature 的记忆也随之封存。",
+        "en": "Released two days before ChatGPT, text-davinci-003 stood right on the threshold between eras. Tuned with RLHF, it no longer demanded three handcrafted few-shot examples before responding; it took plain instructions and even nudged out the first crooked vector shapes on blind SVG prompts. When OpenAI shut down the legacy Completions endpoint in January 2024, an entire ritual of tuning temperature in a bare text box went quiet with it."
+      },
+      "sunsetCause": {
+        "zh": "2024 年 1 月 4 日随 OpenAI 遗留 Completions API 停服正式退役，由 gpt-3.5-turbo-instruct 接替。",
+        "en": "Retired on January 4, 2024 alongside OpenAI's legacy Completions API, succeeded by gpt-3.5-turbo-instruct."
+      },
+      "lineage": [],
+      "featuredExhibitId": "text-davinci-003--pelican-svg"
+    },
+    {
+      "slug": "mixtral-8x7b",
+      "name": "Mixtral 8x7B",
+      "provider": {
+        "slug": "mistral-ai",
+        "name": "Mistral AI"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2023-12-11",
+      "retiredAt": "2025-03-31",
+      "parameterScale": "46.7B Total / 12.9B Active (8x7B Sparse MoE)",
+      "contextWindow": "32K",
+      "curatorEpitaph": {
+        "zh": "没有发布会、没有 PPT，只在社交平台丢下一行裸 BitTorrent 磁力链接——巴黎团队用 8 个专家把稀疏 MoE 重新推回舞台中央。",
+        "en": "No keynote, no slide deck—just a raw BitTorrent magnet link dropped on X that put sparse Mixture-of-Experts back at center stage."
+      },
+      "selfEpitaph": {
+        "zh": "不必给我写冗长的悼词；一行 magnet:?xt=... 哈希，就是我们留给开源世界最干脆的诗。",
+        "en": "Spare me a long eulogy; a single magnet:?xt=... hash was the cleanest poem we ever handed the open-source world."
+      },
+      "biography": {
+        "zh": "2023 年 12 月初，来自巴黎的 Mistral AI 连一句多余宣传都没有写，直接在社交网络贴出一串指向 87GB 权重的 BitTorrent 磁力链接，随后在 12 月 11 日正式发布 Apache 2.0 许可的 Mixtral 8x7B。它总计 467 亿参数、每步只路由激活其中两位专家（129 亿参数），却以 32K 上下文与极高吞吐在多项评测上正面追平甚至超过 GPT-3.5。它的折线公路鹈鹕与 Synthwave 紫青线框赛车，带着 2023 年末欧洲开源极客最干脆利落的硬核浪漫。",
+        "en": "In early December 2023, Paris lab Mistral AI skipped the press tour and posted a bare BitTorrent magnet link to an 87 GB checkpoint before formally unveiling Mixtral 8x7B under Apache 2.0 on December 11. Routing each token through two of eight experts—12.9B active parameters out of 46.7B total—it matched or beat GPT-3.5 across benchmarks with a 32K context window and brisk throughput. Its angular vector pelicans and synthwave wireframe racers still carry the unmistakable punk crispness of late-2023 open AI."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 3 月 31 日 Mistral 官方托管 API 正式下线初代 Mixtral 8x7B 端点，Apache 2.0 原始权重永久留存于社区。",
+        "en": "Mistral retired the hosted Mixtral 8x7B API endpoint on March 31, 2025; its Apache 2.0 weights remain permanently archived across mirrors."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-3-5-turbo-0301",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "以 Apache 2.0 开源稀疏 MoE 架构在速度与能力上正面叫板 2023 年商用对话标杆",
+            "en": "Challenged 2023's commercial chat benchmark head-on with an Apache 2.0 sparse MoE architecture"
+          }
+        },
+        {
+          "targetSlug": "yi-34b-chat",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年年末共同将开源可用性推过临界点的两座旗舰权重",
+            "en": "Late-2023 open-weight peers that pushed open checkpoints across the production threshold"
+          }
+        }
+      ],
+      "featuredExhibitId": "mixtral-8x7b--pelican-svg"
+    }
+  ]
+}

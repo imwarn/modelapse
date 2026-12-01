@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spinning Hexagon — Mixtral 8x7B</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#141210;color:#fef3c7;font-family:system-ui,-apple-system,sans-serif}
+  canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+  .hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .pill{background:rgba(28,25,23,.88);border:1px solid rgba(249,115,22,.45);border-radius:999px;padding:6px 12px;font-size:12px;color:#fed7aa}
+  .actions{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap}
+  .btn{cursor:pointer;background:#292524;color:#ffedd5;border:1px solid rgba(251,146,60,.45);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+  .btn.primary{background:#ea580c;border-color:#fb923c;color:#fff}
+  .btn.active{background:#f59e0b;border-color:#fde68a;color:#1c1917}
+  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#d6d3d1;background:rgba(28,25,23,.8);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="info" class="pill">Balls: 1 · Corner Jitter: 0 · Escaped: 0</div>
+  <div class="actions">
+    <button id="dropBtn" class="btn primary" type="button">+ 投放新球 / Drop Ball</button>
+    <button id="spinBtn" class="btn" type="button">Fast Spin</button>
+    <button id="resetBtn" class="btn" type="button">Reset</button>
+  </div>
+</div>
+<div class="foot">Click inside hexagon to drop ball · Space: Drop · F: Fast Spin · R: Reset</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const infoEl = document.getElementById("info");
+  const dropBtn = document.getElementById("dropBtn");
+  const spinBtn = document.getElementById("spinBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const palette = ["#fb923c", "#facc15", "#f87171", "#38bdf8", "#a3e635", "#e879f9"];
+  let w = 600, h = 420, cx = 300, cy = 210, R = 144;
+  let angle = 0;
+  let fastSpin = false;
+  let jitterCount = 0;
+  let escapedCount = 0;
+  let balls = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2;
+    cy = h / 2 + 6;
+    R = Math.min(w, h) * 0.35;
+  }
+
+  function updateHud() {
+    infoEl.textContent = "Balls: " + balls.length + " · Corner Jitter: " + jitterCount + " · Escaped: " + escapedCount;
+  }
+
+  function dropBall(x, y) {
+    if (balls.length >= 7) balls.shift();
+    const idx = balls.length;
+    balls.push({
+      x: typeof x === "number" ? x : cx + (Math.random() - 0.5) * R * 0.48,
+      y: typeof y === "number" ? y : cy - R * 0.32,
+      vx: (Math.random() - 0.5) * 230,
+      vy: -40 - Math.random() * 60,
+      r: Math.max(9, R * 0.076),
+      color: palette[idx % palette.length],
+      jittering: 0,
+      escaped: false,
+      trail: []
+    });
+    updateHud();
+  }
+
+  function reset() {
+    angle = 0.2;
+    jitterCount = 0;
+    escapedCount = 0;
+    balls = [];
+    dropBall(cx - R * 0.14, cy - R * 0.26);
+  }
+
+  function getVertices() {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const th = angle + (i * Math.PI) / 3;
+      pts.push({ x: cx + R * Math.cos(th), y: cy + R * Math.sin(th) });
+    }
+    return pts;
+  }
+
+  function step(dt) {
+    const omega = fastSpin ? 2.25 : 1.15;
+    angle += omega * dt;
+    const pts = getVertices();
+
+    for (const b of balls) {
+      b.vy += 560 * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      if (b.jittering > 0) b.jittering = Math.max(0, b.jittering - dt * 4);
+
+      if (!b.escaped) {
+        let contacts = 0;
+        for (let i = 0; i < 6; i++) {
+          const a = pts[i], c = pts[(i + 1) % 6];
+          const ex = c.x - a.x, ey = c.y - a.y;
+          const len = Math.hypot(ex, ey) || 1;
+          const nx = -ey / len, ny = ex / len;
+          const dist = (b.x - a.x) * nx + (b.y - a.y) * ny;
+          if (dist < b.r && dist > -b.r * 0.75) {
+            contacts++;
+            const vn = b.vx * nx + b.vy * ny;
+            if (vn < 0) {
+              b.vx -= 1.84 * vn * nx;
+              b.vy -= 1.84 * vn * ny;
+              b.vx += -omega * (b.y - cy) * 0.08;
+              b.vy += omega * (b.x - cx) * 0.08;
+            }
+            if (dist < b.r * 0.48) {
+              b.jittering = 1;
+              b.vx += (Math.random() - 0.5) * 28;
+              b.vy += (Math.random() - 0.5) * 28;
+            }
+          }
+        }
+        if (contacts >= 2 || b.jittering > 0.7) {
+          jitterCount++;
+          updateHud();
+        }
+        const radial = Math.hypot(b.x - cx, b.y - cy);
+        if (radial > R + b.r * 1.1) {
+          b.escaped = true;
+          escapedCount++;
+          updateHud();
+        }
+      }
+
+      b.trail.push({ x: b.x, y: b.y });
+      if (b.trail.length > 18) b.trail.shift();
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = "#141210";
+    ctx.fillRect(0, 0, w, h);
+
+    const pts = getVertices();
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < 6; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(249,115,22,0.05)";
+    ctx.fill();
+    ctx.strokeStyle = "#f97316";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.arc(pts[i].x, pts[i].y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = "#fdba74";
+      ctx.fill();
+    }
+
+    for (const b of balls) {
+      for (let i = 0; i < b.trail.length; i++) {
+        const p = b.trail[i];
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, b.r * (0.2 + 0.55 * (i / b.trail.length)), 0, Math.PI * 2);
+        ctx.fillStyle = b.escaped ? "rgba(248,113,113,0.18)" : "rgba(251,146,60," + (0.04 + 0.22 * (i / b.trail.length)) + ")";
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = b.escaped ? "#ef4444" : b.color;
+      ctx.fill();
+      ctx.strokeStyle = b.jittering > 0.2 ? "#fef08a" : "#fff";
+      ctx.lineWidth = b.jittering > 0.2 ? 3 : 1.5;
+      ctx.stroke();
+
+      if (b.jittering > 0.25 && !b.escaped) {
+        ctx.fillStyle = "#fde047";
+        ctx.font = "700 10px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("JITTER!", b.x, b.y - b.r - 6);
+      }
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  dropBtn.addEventListener("click", (e) => { e.stopPropagation(); dropBall(); });
+  spinBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    fastSpin = !fastSpin;
+    spinBtn.classList.toggle("active", fastSpin);
+    spinBtn.textContent = fastSpin ? "Spin: 2.25 rad/s" : "Fast Spin";
+  });
+  resetBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  canvas.addEventListener("pointerdown", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    if (Math.hypot(mx - cx, my - cy) < R * 0.78) dropBall(mx, my);
+    else dropBall();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space") { e.preventDefault(); dropBall(); }
+    if (e.code === "KeyF") { spinBtn.click(); }
+    if (e.code === "KeyR") { e.preventDefault(); reset(); }
+  });
+  window.addEventListener("resize", () => { resize(); reset(); });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

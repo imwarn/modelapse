@@ -113,6 +113,88 @@
       }
     },
     {
+      "id": "kimi-moonshot-v1--metro-sign-zh",
+      "modelSlug": "kimi-moonshot-v1",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-03-18T14:20:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "清爽都市导视「春风里 · 7号线」灯箱",
+        "en": "Clean Urban Wayfinding Lightbox 'Chunfengli · Line 7'"
+      },
+      "curatorNote": {
+        "zh": "极具现代中国一线城市新线站厅气质的清爽排版：留白舒展，已过站「云桥」用浅灰虚线与空心环退入视觉后景，下一站「青禾」配实心三角流向箭头清晰指引，右侧深墨绿与暖黄撞色的 B 口卡片把「春风里美术馆」衬得雅致利落。",
+        "en": "Airy, modern Chinese metro wayfinding: generous whitespace, 'Yunqiao' receding into a muted dashed line and hollow ring, a crisp filled directional arrow pulling the eye toward 'Qinghe', and a poised slate-and-amber Exit B card for Chunfengli Art Museum."
+      },
+      "excerpt": {
+        "zh": "清爽现代都市导视风，准确区分已过站「云桥」置灰退隐与下一站「青禾」实心箭头流向。",
+        "en": "Airy civic wayfinding that cleanly separates muted passed 'Yunqiao' from the solid-arrow path to 'Qinghe'."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"km1Surface\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f8fafc\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"760\" height=\"280\" fill=\"#e2e8f0\"/>\n  <!-- Clean Suspended Metro Board -->\n  <rect x=\"22\" y=\"20\" width=\"716\" height=\"240\" rx=\"14\" fill=\"url(#km1Surface)\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <!-- Top Jade Strip -->\n  <path d=\"M 22 34 Q 22 20 36 20 L 534 20 L 534 34 L 22 34 Z\" fill=\"#00a86b\"/>\n  <!-- Line Identifier -->\n  <rect x=\"48\" y=\"52\" width=\"34\" height=\"34\" rx=\"8\" fill=\"#00a86b\"/>\n  <text x=\"65\" y=\"76\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"800\" fill=\"#ffffff\" text-anchor=\"middle\">7</text>\n  <text x=\"94\" y=\"68\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">7号线</text>\n  <text x=\"94\" y=\"84\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" font-weight=\"600\" letter-spacing=\"0.8\" fill=\"#64748b\">LINE 7 · 开往青禾方向</text>\n  <!-- Main Station Heading -->\n  <text x=\"280\" y=\"138\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"44\" font-weight=\"800\" letter-spacing=\"6\" fill=\"#0f172a\" text-anchor=\"middle\">春风里</text>\n  <text x=\"280\" y=\"164\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" letter-spacing=\"1.5\" fill=\"#475569\" text-anchor=\"middle\">Chunfengli</text>\n  <!-- Track: Passed (Gray Dashed) vs Upcoming (Solid Jade) -->\n  <line x1=\"74\" y1=\"200\" x2=\"280\" y2=\"200\" stroke=\"#cbd5e1\" stroke-width=\"6\" stroke-dasharray=\"8 6\"/>\n  <line x1=\"280\" y1=\"200\" x2=\"470\" y2=\"200\" stroke=\"#00a86b\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <!-- Solid Filled Direction Arrow -->\n  <polygon points=\"392,191 412,200 392,209\" fill=\"#00a86b\"/>\n  <!-- Passed Station: 云桥 -->\n  <circle cx=\"96\" cy=\"200\" r=\"7\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n  <text x=\"96\" y=\"227\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#94a3b8\" text-anchor=\"middle\">云桥</text>\n  <text x=\"96\" y=\"243\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" fill=\"#cbd5e1\" text-anchor=\"middle\">Yunqiao · 已过</text>\n  <!-- Current Station Anchor -->\n  <circle cx=\"280\" cy=\"200\" r=\"13\" fill=\"#d1fae5\"/>\n  <circle cx=\"280\" cy=\"200\" r=\"7.5\" fill=\"#00a86b\" stroke=\"#ffffff\" stroke-width=\"2.5\"/>\n  <!-- Next Station: 青禾 -->\n  <circle cx=\"466\" cy=\"200\" r=\"7.5\" fill=\"#00a86b\"/>\n  <text x=\"466\" y=\"227\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">青禾</text>\n  <text x=\"466\" y=\"243\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#00a86b\" text-anchor=\"middle\">Qinghe · 下一站</text>\n  <!-- Right Exit B Card -->\n  <path d=\"M 534 20 L 724 20 Q 738 20 738 34 L 738 246 Q 738 260 724 260 L 534 260 Z\" fill=\"#132a23\"/>\n  <rect x=\"556\" y=\"48\" width=\"52\" height=\"52\" rx=\"10\" fill=\"#fbbf24\"/>\n  <text x=\"582\" y=\"85\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"34\" font-weight=\"900\" fill=\"#132a23\" text-anchor=\"middle\">B</text>\n  <text x=\"620\" y=\"71\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fef3c7\">出口</text>\n  <text x=\"620\" y=\"91\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"1.2\" fill=\"#94a3b8\">EXIT B</text>\n  <line x1=\"556\" y1=\"120\" x2=\"716\" y2=\"120\" stroke=\"#25483d\" stroke-width=\"1.5\"/>\n  <text x=\"556\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">春风里美术馆</text>\n  <text x=\"556\" y=\"181\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11.5\" fill=\"#a7f3d0\">Chunfengli Art Museum</text>\n  <rect x=\"556\" y=\"204\" width=\"158\" height=\"30\" rx=\"15\" fill=\"#1f3f35\"/>\n  <text x=\"635\" y=\"224\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#fbbf24\" text-anchor=\"middle\">直行右转  →</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "e32f0b525a1c4283bda4b809d2c60bbde54b5e08ce80aa6ae362ae98014ad149",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 4179,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/e3/2f/e32f0b525a1c4283bda4b809d2c60bbde54b5e08ce80aa6ae362ae98014ad149",
+        "requestedModel": "moonshot-v1-8k",
+        "returnedModel": "moonshot-v1-8k",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2680,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "yi-34b-chat--metro-sign-zh",
+      "modelSlug": "yi-34b-chat",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-21T09:15:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "34B 双语底座的端正绿带站牌（2023.11 里程碑）",
+        "en": "34B Bilingual Backbone Metro Sign (Nov 2023 Milestone)"
+      },
+      "curatorNote": {
+        "zh": "2023 年底国产双语开源模型的跃升切片：它彻底告别了早期 6B 模型汉字冲出边框的慌乱，7 号线翠绿顶栏与「春风里 Chunfengli」居中排版端正克制，已过站「云桥」与下一站「青禾」主次分明。唯有右侧黄色 B 出口标牌字距偏紧，留下一点当年 34B 盲算画布宽度的诚实手工感。",
+        "en": "A leap forward for late-2023 bilingual open weights: gone is the overflowing chaos of 6B models. The Line 7 emerald band, centered 'Chunfengli' typography, and clear Yunqiao-to-Qinghe progression already outclass contemporaneous overseas highway-sign habits, with only a slightly snug Exit B box revealing its blind-coordinate vintage."
+      },
+      "excerpt": {
+        "zh": "中文站名端正、7 号线翠绿主条清晰，右侧 B 出口略显紧凑却已远超同期海外模型。",
+        "en": "Clean Chinese lettering and emerald Line 7 header; slightly snug Exit B box yet far ahead of 2023 peers."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"yi34Bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f1f5f9\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"760\" height=\"280\" fill=\"#cbd5e1\"/>\n  <rect x=\"20\" y=\"20\" width=\"720\" height=\"240\" rx=\"10\" fill=\"url(#yi34Bg)\" stroke=\"#334155\" stroke-width=\"4\"/>\n  <!-- Line 7 Emerald Header Bar -->\n  <path d=\"M 22 30 Q 22 22 30 22 L 548 22 L 548 74 L 22 74 Z\" fill=\"#059669\"/>\n  <rect x=\"38\" y=\"33\" width=\"76\" height=\"28\" rx=\"14\" fill=\"#ffffff\"/>\n  <text x=\"76\" y=\"52\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#059669\" text-anchor=\"middle\">7号线</text>\n  <text x=\"128\" y=\"53\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#ecfdf5\">LINE 7  ·  本站 CURRENT</text>\n  <!-- Centered Current Station -->\n  <text x=\"285\" y=\"132\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"40\" font-weight=\"800\" letter-spacing=\"5\" fill=\"#0f172a\" text-anchor=\"middle\">春风里</text>\n  <text x=\"285\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"600\" letter-spacing=\"1\" fill=\"#475569\" text-anchor=\"middle\">Chunfengli</text>\n  <!-- Route Line -->\n  <line x1=\"62\" y1=\"194\" x2=\"285\" y2=\"194\" stroke=\"#cbd5e1\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <line x1=\"285\" y1=\"194\" x2=\"506\" y2=\"194\" stroke=\"#059669\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <!-- Passed Station: 云桥 -->\n  <circle cx=\"98\" cy=\"194\" r=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/>\n  <text x=\"98\" y=\"223\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"600\" fill=\"#94a3b8\" text-anchor=\"middle\">云桥</text>\n  <text x=\"98\" y=\"239\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" fill=\"#94a3b8\" text-anchor=\"middle\">已过站</text>\n  <!-- Current Station Node -->\n  <circle cx=\"285\" cy=\"194\" r=\"11\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"5\"/>\n  <!-- Next Station: 青禾 -->\n  <circle cx=\"468\" cy=\"194\" r=\"8\" fill=\"#059669\"/>\n  <text x=\"468\" y=\"223\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"17\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">青禾 →</text>\n  <text x=\"468\" y=\"239\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" font-weight=\"600\" fill=\"#059669\" text-anchor=\"middle\">下一站 Qinghe</text>\n  <!-- Slightly Snug Right Exit B Panel -->\n  <rect x=\"548\" y=\"22\" width=\"190\" height=\"236\" fill=\"#fef3c7\"/>\n  <line x1=\"548\" y1=\"22\" x2=\"548\" y2=\"258\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <rect x=\"562\" y=\"42\" width=\"46\" height=\"46\" rx=\"6\" fill=\"#f59e0b\"/>\n  <text x=\"585\" y=\"76\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"30\" font-weight=\"900\" fill=\"#111827\" text-anchor=\"middle\">B</text>\n  <text x=\"615\" y=\"63\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"19\" font-weight=\"800\" fill=\"#111827\">B口 出口</text>\n  <text x=\"615\" y=\"83\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#78350f\">EXIT B</text>\n  <line x1=\"562\" y1=\"106\" x2=\"726\" y2=\"106\" stroke=\"#fcd34d\" stroke-width=\"2\"/>\n  <text x=\"560\" y=\"144\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"21\" font-weight=\"700\" fill=\"#111827\">春风里美术馆</text>\n  <text x=\"560\" y=\"168\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" fill=\"#451a03\">Chunfengli Art Museum</text>\n  <rect x=\"562\" y=\"196\" width=\"162\" height=\"34\" rx=\"6\" fill=\"#111827\"/>\n  <text x=\"643\" y=\"218\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#fbbf24\" text-anchor=\"middle\">右转出站通道  →</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "fcfe9cbbbbae2576b66f76b7513c5f0f01934982a6fd7baa909055504aff8bcb",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 3798,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/fc/fe/fcfe9cbbbbae2576b66f76b7513c5f0f01934982a6fd7baa909055504aff8bcb",
+        "requestedModel": "yi-34b-chat",
+        "returnedModel": "01-ai/Yi-34B-Chat",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/01-ai/Yi-34B-Chat",
+        "weightsRevision": "01-ai/Yi-34B-Chat (bf16)",
+        "latencyMs": 3420,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
       "id": "qwen-2-5-72b--metro-sign-zh",
       "modelSlug": "qwen-2-5-72b",
       "templateSlug": "metro-sign-zh",
@@ -148,6 +230,88 @@
         "sourceUrl": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
         "weightsRevision": "Qwen/Qwen2.5-72B-Instruct@bf16",
         "latencyMs": 5410,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "claude-3-7-sonnet--metro-sign-zh",
+      "modelSlug": "claude-3-7-sonnet",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-12T10:05:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "精致灯箱质感与双色分区（海外旗舰的中文视觉进化）",
+        "en": "Refined Lightbox Depth & Dual-Zone Civic Grid (Overseas Flagship Leap)"
+      },
+      "curatorNote": {
+        "zh": "将这块站牌与两年前 GPT-4-0314 画出的美式洲际公路绿牌并排对照，最能看见海外前沿模型对中文城市语境的惊人补课：圆角灯箱自带柔和顶部高光与层次阴影，「春风里」与「Chunfengli」中英对位严丝合缝，左侧翠绿线路分区与右侧琥珀暗底出口分区比例考究得像真实设计稿。",
+        "en": "Hang this next to GPT-4-0314's 2023 American highway sign to witness how far overseas models came in Chinese civic grammar: rounded lightbox bevels and subtle drop shadow, razor-aligned 'Chunfengli' bilingual type, and balanced emerald-versus-amber wayfinding zones."
+      },
+      "excerpt": {
+        "zh": "圆角灯箱立体阴影、严丝合缝的中英对位与翠绿/琥珀分区，彻底摆脱早期美式公路牌惯性。",
+        "en": "Beveled lightbox shadow, exact bilingual alignment, and crisp emerald/amber zoning—miles beyond early highway signs."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"c37mShell\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#1e293b\"/>\n      <stop offset=\"100%\" stop-color=\"#0f172a\"/>\n    </linearGradient>\n    <linearGradient id=\"c37mFace\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f1f5f9\"/>\n    </linearGradient>\n    <linearGradient id=\"c37mGreen\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0%\" stop-color=\"#047857\"/>\n      <stop offset=\"100%\" stop-color=\"#10b981\"/>\n    </linearGradient>\n    <filter id=\"c37mShadow\" x=\"-4%\" y=\"-6%\" width=\"108%\" height=\"118%\">\n      <feDropShadow dx=\"0\" dy=\"6\" stdDeviation=\"6\" flood-color=\"#020617\" flood-opacity=\"0.42\"/>\n    </filter>\n  </defs>\n  <rect width=\"760\" height=\"280\" fill=\"#0b1120\"/>\n  <!-- Ceiling Rods -->\n  <rect x=\"124\" y=\"0\" width=\"8\" height=\"24\" fill=\"#334155\"/>\n  <rect x=\"628\" y=\"0\" width=\"8\" height=\"24\" fill=\"#334155\"/>\n  <!-- Rounded Lightbox Casing with Drop Shadow -->\n  <rect x=\"22\" y=\"20\" width=\"716\" height=\"236\" rx=\"16\" fill=\"url(#c37mShell)\" stroke=\"#475569\" stroke-width=\"1.5\" filter=\"url(#c37mShadow)\"/>\n  <rect x=\"32\" y=\"30\" width=\"696\" height=\"216\" rx=\"10\" fill=\"url(#c37mFace)\"/>\n  <!-- Left Emerald Transit Zone -->\n  <path d=\"M 32 40 Q 32 30 42 30 L 528 30 L 528 48 L 32 48 Z\" fill=\"url(#c37mGreen)\"/>\n  <rect x=\"52\" y=\"62\" width=\"74\" height=\"26\" rx=\"13\" fill=\"#059669\"/>\n  <text x=\"89\" y=\"80\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"13.5\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">7号线</text>\n  <text x=\"136\" y=\"80\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"1.2\" fill=\"#64748b\">LINE 7  ·  METRO WAYFINDING</text>\n  <!-- Perfectly Centered Bilingual Station Title -->\n  <text x=\"280\" y=\"136\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"42\" font-weight=\"800\" letter-spacing=\"7\" fill=\"#0f172a\" text-anchor=\"middle\">春风里</text>\n  <text x=\"280\" y=\"161\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15.5\" font-weight=\"600\" letter-spacing=\"2\" fill=\"#334155\" text-anchor=\"middle\">Chunfengli</text>\n  <!-- Route Axis -->\n  <line x1=\"72\" y1=\"196\" x2=\"280\" y2=\"196\" stroke=\"#cbd5e1\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <line x1=\"280\" y1=\"196\" x2=\"486\" y2=\"196\" stroke=\"#059669\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <!-- Passed Stop: 云桥 -->\n  <circle cx=\"104\" cy=\"196\" r=\"7.5\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/>\n  <text x=\"104\" y=\"223\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#94a3b8\" text-anchor=\"middle\">云桥</text>\n  <text x=\"104\" y=\"238\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" fill=\"#94a3b8\" text-anchor=\"middle\">Yunqiao · 已过站</text>\n  <!-- Current Stop Highlight -->\n  <circle cx=\"280\" cy=\"196\" r=\"14\" fill=\"#a7f3d0\"/>\n  <circle cx=\"280\" cy=\"196\" r=\"8.5\" fill=\"#ffffff\" stroke=\"#047857\" stroke-width=\"4\"/>\n  <!-- Direction Chevron -->\n  <polygon points=\"376,188 394,196 376,204\" fill=\"#047857\"/>\n  <!-- Next Stop: 青禾 -->\n  <circle cx=\"456\" cy=\"196\" r=\"7.5\" fill=\"#059669\" stroke=\"#ffffff\" stroke-width=\"2\"/>\n  <text x=\"456\" y=\"223\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">青禾</text>\n  <text x=\"456\" y=\"238\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10.5\" font-weight=\"600\" fill=\"#059669\" text-anchor=\"middle\">Qinghe · 下一站</text>\n  <!-- Right Amber Wayfinding Zone -->\n  <path d=\"M 528 30 L 718 30 Q 728 30 728 40 L 728 236 Q 728 246 718 246 L 528 246 Z\" fill=\"#18181b\"/>\n  <rect x=\"548\" y=\"48\" width=\"54\" height=\"54\" rx=\"10\" fill=\"#f59e0b\"/>\n  <text x=\"575\" y=\"87\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"36\" font-weight=\"900\" fill=\"#18181b\" text-anchor=\"middle\">B</text>\n  <text x=\"614\" y=\"71\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fbbf24\">出口</text>\n  <text x=\"614\" y=\"92\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"1.4\" fill=\"#a1a1aa\">EXIT B</text>\n  <line x1=\"548\" y1=\"118\" x2=\"708\" y2=\"118\" stroke=\"#27272a\" stroke-width=\"1.5\"/>\n  <text x=\"548\" y=\"154\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fafafa\">春风里美术馆</text>\n  <text x=\"548\" y=\"177\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11.5\" fill=\"#d4d4d8\">Chunfengli Art Museum</text>\n  <rect x=\"548\" y=\"198\" width=\"160\" height=\"30\" rx=\"8\" fill=\"#27272a\" stroke=\"#f59e0b\" stroke-width=\"1\"/>\n  <text x=\"628\" y=\"218\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#fbbf24\" text-anchor=\"middle\">B口通道  ↗</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "5d3c2167b58eadfda6cd0501457c7b1efbd81d888ad225f5b5b6de3288f75a18",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 4902,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/5d/3c/5d3c2167b58eadfda6cd0501457c7b1efbd81d888ad225f5b5b6de3288f75a18",
+        "requestedModel": "claude-3-7-sonnet-20250219",
+        "returnedModel": "claude-3-7-sonnet-20250219",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4190,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "gemini-2-5-pro--metro-sign-zh",
+      "modelSlug": "gemini-2-5-pro",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-11-12T10:25:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "高对比度国标轨道灯箱（含站台圈与无障碍电梯图标）",
+        "en": "High-Contrast GB Transit Lightbox with Platform & Elevator Icons"
+      },
+      "curatorNote": {
+        "zh": "当代原生多模态推理旗舰的工程级答卷：严格按高对比度国标轨道交通导视规范组织信息密度，左上 7 号线圆章与站台编号圈清晰醒目，中央「春风里 Chunfengli」及三站动线一目了然，右侧 B 出口栏更贴心补齐了无障碍直梯矢量图标，仿佛可以直接送去工厂丝印上墙。",
+        "en": "A production-grade blueprint from a native multimodal thinker: high-contrast GB transit hierarchy, circled Line 7 and Platform 2 badges, unmistakable Yunqiao-Chunfengli-Qinghe flow, and a crisp vector elevator accessibility pictogram tucked neatly beside Exit B."
+      },
+      "excerpt": {
+        "zh": "高对比国标轨道灯箱图样，补齐 7 号线徽章、站台编号圈、清晰动线与无障碍电梯矢量图标。",
+        "en": "High-contrast GB transit lightbox complete with platform number badge, crisp flow, and vector elevator icon."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"g25mFrame\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#27272a\"/>\n      <stop offset=\"100%\" stop-color=\"#111827\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"760\" height=\"280\" fill=\"#090d16\"/>\n  <!-- Mounting Brackets -->\n  <rect x=\"108\" y=\"0\" width=\"12\" height=\"22\" fill=\"#3f3f46\"/>\n  <rect x=\"640\" y=\"0\" width=\"12\" height=\"22\" fill=\"#3f3f46\"/>\n  <!-- Outer High-Contrast Casing -->\n  <rect x=\"16\" y=\"18\" width=\"728\" height=\"244\" rx=\"12\" fill=\"url(#g25mFrame)\" stroke=\"#52525b\" stroke-width=\"2\"/>\n  <rect x=\"24\" y=\"26\" width=\"712\" height=\"228\" rx=\"8\" fill=\"#ffffff\"/>\n  <!-- Top Emerald Header Strip -->\n  <path d=\"M 24 34 Q 24 26 32 26 L 520 26 L 520 76 L 24 76 Z\" fill=\"#008c5a\"/>\n  <!-- Line 7 Circle Badge -->\n  <circle cx=\"60\" cy=\"51\" r=\"18\" fill=\"#ffffff\"/>\n  <text x=\"60\" y=\"58\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"22\" font-weight=\"900\" fill=\"#008c5a\" text-anchor=\"middle\">7</text>\n  <text x=\"88\" y=\"48\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#ffffff\">7号线  LINE 7</text>\n  <text x=\"88\" y=\"65\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" fill=\"#d1fae5\">开往 青禾 方向 · To Qinghe</text>\n  <!-- Platform Number Circle -->\n  <circle cx=\"486\" cy=\"51\" r=\"16\" fill=\"#065f46\" stroke=\"#a7f3d0\" stroke-width=\"2\"/>\n  <text x=\"486\" y=\"56\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#ffffff\" text-anchor=\"middle\">2</text>\n  <text x=\"460\" y=\"48\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ecfdf5\" text-anchor=\"end\">站台</text>\n  <text x=\"460\" y=\"62\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"9.5\" fill=\"#a7f3d0\" text-anchor=\"end\">PLATFORM</text>\n  <!-- Main Station Name -->\n  <text x=\"272\" y=\"138\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"44\" font-weight=\"900\" letter-spacing=\"6\" fill=\"#09090b\" text-anchor=\"middle\">春风里</text>\n  <text x=\"272\" y=\"163\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"700\" letter-spacing=\"1.5\" fill=\"#3f3f46\" text-anchor=\"middle\">Chunfengli</text>\n  <!-- Transit Route Bar -->\n  <line x1=\"62\" y1=\"200\" x2=\"272\" y2=\"200\" stroke=\"#d4d4d8\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  <line x1=\"272\" y1=\"200\" x2=\"478\" y2=\"200\" stroke=\"#008c5a\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n  <!-- Passed Stop: 云桥 -->\n  <circle cx=\"92\" cy=\"200\" r=\"7.5\" fill=\"#ffffff\" stroke=\"#a1a1aa\" stroke-width=\"3.5\"/>\n  <text x=\"92\" y=\"227\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#a1a1aa\" text-anchor=\"middle\">云桥</text>\n  <text x=\"92\" y=\"242\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" fill=\"#a1a1aa\" text-anchor=\"middle\">Yunqiao · 已过站</text>\n  <!-- Current Stop Double Ring -->\n  <circle cx=\"272\" cy=\"200\" r=\"14\" fill=\"#bbf7d0\"/>\n  <circle cx=\"272\" cy=\"200\" r=\"8.5\" fill=\"#ffffff\" stroke=\"#008c5a\" stroke-width=\"4.5\"/>\n  <!-- High-Contrast Flow Arrow -->\n  <polygon points=\"368,191 388,200 368,209\" fill=\"#008c5a\"/>\n  <!-- Next Stop: 青禾 -->\n  <circle cx=\"452\" cy=\"200\" r=\"8\" fill=\"#008c5a\" stroke=\"#ffffff\" stroke-width=\"2\"/>\n  <text x=\"452\" y=\"227\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"800\" fill=\"#09090b\" text-anchor=\"middle\">青禾 →</text>\n  <text x=\"452\" y=\"242\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10.5\" font-weight=\"700\" fill=\"#008c5a\" text-anchor=\"middle\">Qinghe · 下一站</text>\n  <!-- Right High-Contrast Exit B Column -->\n  <path d=\"M 520 26 L 728 26 Q 736 26 736 34 L 736 246 Q 736 254 728 254 L 520 254 Z\" fill=\"#111827\"/>\n  <rect x=\"538\" y=\"42\" width=\"52\" height=\"52\" rx=\"8\" fill=\"#facc15\"/>\n  <text x=\"564\" y=\"80\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"36\" font-weight=\"900\" fill=\"#111827\" text-anchor=\"middle\">B</text>\n  <text x=\"602\" y=\"65\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"800\" fill=\"#facc15\">出口</text>\n  <text x=\"602\" y=\"86\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12\" font-weight=\"700\" letter-spacing=\"1\" fill=\"#9ca3af\">EXIT B</text>\n  <line x1=\"538\" y1=\"110\" x2=\"718\" y2=\"110\" stroke=\"#374151\" stroke-width=\"1.5\"/>\n  <text x=\"538\" y=\"144\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"800\" fill=\"#ffffff\">春风里美术馆</text>\n  <text x=\"538\" y=\"166\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" fill=\"#d1d5db\">Chunfengli Art Museum</text>\n  <!-- Accessible Elevator Icon + Wayfinding Row -->\n  <rect x=\"538\" y=\"188\" width=\"42\" height=\"42\" rx=\"8\" fill=\"#1f2937\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/>\n  <!-- Elevator Cabin and Arrows Pictogram -->\n  <polygon points=\"552,196 556,192 560,196\" fill=\"#93c5fd\"/>\n  <polygon points=\"562,193 566,197 570,193\" fill=\"#93c5fd\"/>\n  <rect x=\"546\" y=\"200\" width=\"26\" height=\"23\" rx=\"3\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"1.8\"/>\n  <circle cx=\"559\" cy=\"206.5\" r=\"2.5\" fill=\"#93c5fd\"/>\n  <path d=\"M 555 218 L 555 212 Q 555 210 559 210 Q 563 210 563 212 L 563 218\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <text x=\"592\" y=\"207\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#facc15\">无障碍直梯  →</text>\n  <text x=\"592\" y=\"224\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10.5\" fill=\"#9ca3af\">Elevator · 60m</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "d7e1d5010c32aa7f1bfde341688da7c17e4208860c9ad01e65bda5d246964074",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 5617,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/d7/e1/d7e1d5010c32aa7f1bfde341688da7c17e4208860c9ad01e65bda5d246964074",
+        "requestedModel": "gemini-2.5-pro",
+        "returnedModel": "gemini-2.5-pro",
+        "collector": "modelapse-cli-direct",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5120,
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null

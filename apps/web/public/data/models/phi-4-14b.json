@@ -1,0 +1,322 @@
+{
+  "model": {
+    "slug": "phi-4-14b",
+    "name": "Phi-4 (14B)",
+    "provider": {
+      "slug": "microsoft-research",
+      "name": "Microsoft Research"
+    },
+    "eraSlug": "edge-agent-wave",
+    "status": "active",
+    "archetype": "open_spark",
+    "openWeights": true,
+    "releasedAt": "2024-12-12",
+    "retiredAt": null,
+    "parameterScale": "14B Dense (Synthetic Textbook Curated)",
+    "contextWindow": "16K",
+    "curatorEpitaph": {
+      "zh": "“教科书就是全部所需”学派的 140 亿参数结晶：不靠堆砌千亿体量，用高度提纯的合成教材跑出了令大象侧目的数理几何严密性。",
+      "en": "The 14B distillation of the 'textbooks are all you need' school: disciplined synthetic curricula yielding geometry and math precision far above its weight."
+    },
+    "selfEpitaph": null,
+    "biography": {
+      "zh": "2024 年 12 月 12 日，微软研究院推出 MIT 许可的 Phi-4（14B），将“高质量合成教材数据”路线推向成熟顶点。它只有 140 亿参数，单张消费级高端显卡即可流畅运行，却在竞赛数学、物理推导与几何作图上频频越级挑战大它数倍的商用旗舰。在博物馆的 8:47 挂钟、旋转六边形与 Strawberry 双联考里，它像一本排版严整的理科讲义：先标清圆心角与碰撞法向量，再把答案干脆利落递到眼前。至今，它仍是端侧与离线科研工具链里最受偏爱的小钢炮权重之一。",
+      "en": "Released on December 12, 2024 by Microsoft Research under the MIT license, Phi-4 (14B) brought the synthetic-textbook school to full maturity. Compact enough for a single high-end consumer GPU, it routinely punched alongside models many times its size on competition math, physics, and structured geometry. Across our 8:47 clock, spinning hexagon, and tokenizer-trap exhibits, it reads like a clean STEM monograph—marking angles and collision normals with zero fluff—and remains a staple open checkpoint for local edge workflows."
+    },
+    "sunsetCause": null,
+    "lineage": [
+      {
+        "targetSlug": "llama-3-8b",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "与 Llama 3 海量自然语料预训练路径形成对照，验证精炼合成数据在小参数区间的越级能力",
+          "en": "Contrasted synthetic textbook curation against Llama 3's massive web-scale pretraining in the compact open tier"
+        }
+      },
+      {
+        "targetSlug": "qwen-2-5-72b",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "在 2025 年端侧与开源代理工具链里与 Qwen 2.5 家族并肩服役的轻量数理强手",
+          "en": "Compact STEM specialist serving alongside the Qwen 2.5 family across 2025 open edge and agent stacks"
+        }
+      }
+    ],
+    "featuredExhibitId": "phi-4-14b--clock-847"
+  },
+  "era": {
+    "slug": "edge-agent-wave",
+    "order": 5,
+    "period": "2025.04 — 2025.12",
+    "yearRange": [
+      2025,
+      2025
+    ],
+    "title": {
+      "zh": "第四章 · 开源平权与代理浪潮",
+      "en": "Chapter IV: Open Parity & Agentic Craft"
+    },
+    "subtitle": {
+      "zh": "多语种开源底座不再落后半代，模型开始真正接管工具与终端",
+      "en": "Multilingual open backbones closed the gap as models stepped out of chat into tools and terminals"
+    },
+    "summary": {
+      "zh": "当模型不再只会聊聊天，而是自己读代码库、跑测试、修补丁并排版海报，衡量好坏的尺子也换了一把。以 Qwen 2.5 为代表的开源家族把中文语义、结构化输出与多尺寸部署做成空气般的基础设施；开发者不再为一两句惊艳回答欢呼，而是关心它在第十二轮工具调用里会不会悄悄篡改不该动的行。",
+      "en": "Once models began reading repositories, running tests, patching files, and drafting clean layouts on their own, the yardstick changed. Open families led by Qwen 2.5 turned strong Chinese comprehension, structured output, and flexible sizing into quiet infrastructure; builders stopped cheering for a clever paragraph and started checking whether turn twelve still respected a one-line diff."
+    },
+    "definingShift": {
+      "zh": "模型从对话窗口走进真实执行环境，开源权重成为多语种生产底座。",
+      "en": "Models moved from chat panes into real tool loops, with open weights serving as multilingual production bedrock."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "phi-4-14b--clock-847",
+      "modelSlug": "phi-4-14b",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-28T08:15:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "教科书几何作图 8:47 挂钟（附圆心角虚线标注）",
+        "en": "Textbook Geometric Construction Clock at 8:47 (With Central-Angle Guides)"
+      },
+      "curatorNote": {
+        "zh": "“教科书级合成数据”小模型学派的巅峰代表作：14B 参数量的 Phi-4 不只把 263.5° 与 282° 指针算得丝毫不差，还在表盘旁用极细虚线画出 270° 基准线与圆心角参考弧线，仿佛直接撕自一页精印解析几何讲义。",
+        "en": "The flagship specimen of synthetic textbook training: 14B Phi-4 lands 263.5° and 282° without a millimeter of drift, even overlaying hairline dashed 270° axes and central-angle reference arcs like a printed geometry diagram."
+      },
+      "excerpt": {
+        "zh": "教科书级几何作图风，附极细虚线圆心角参考刻度与丝毫不差的 263.5° / 282° 双针。",
+        "en": "Textbook drafting aesthetic complete with hairline dashed central-angle guides and exact 263.5° / 282° hands."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"400\" height=\"400\" fill=\"#f9f7f1\"/>\n  <!-- Textbook drafting grid -->\n  <g stroke=\"#e5e0d4\" stroke-width=\"0.8\">\n    <line x1=\"50\" y1=\"0\" x2=\"50\" y2=\"400\"/><line x1=\"100\" y1=\"0\" x2=\"100\" y2=\"400\"/>\n    <line x1=\"150\" y1=\"0\" x2=\"150\" y2=\"400\"/><line x1=\"200\" y1=\"0\" x2=\"200\" y2=\"400\"/>\n    <line x1=\"250\" y1=\"0\" x2=\"250\" y2=\"400\"/><line x1=\"300\" y1=\"0\" x2=\"300\" y2=\"400\"/>\n    <line x1=\"350\" y1=\"0\" x2=\"350\" y2=\"400\"/><line x1=\"0\" y1=\"50\" x2=\"400\" y2=\"50\"/>\n    <line x1=\"0\" y1=\"100\" x2=\"400\" y2=\"100\"/><line x1=\"0\" y1=\"150\" x2=\"400\" y2=\"150\"/>\n    <line x1=\"0\" y1=\"200\" x2=\"400\" y2=\"200\"/><line x1=\"0\" y1=\"250\" x2=\"400\" y2=\"250\"/>\n    <line x1=\"0\" y1=\"300\" x2=\"400\" y2=\"300\"/><line x1=\"0\" y1=\"350\" x2=\"400\" y2=\"350\"/>\n  </g>\n  <!-- Main Clock Circle -->\n  <circle cx=\"200\" cy=\"200\" r=\"150\" fill=\"#ffffff\" fill-opacity=\"0.88\" stroke=\"#1e3a5f\" stroke-width=\"4\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"142\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n  <!-- Hairline Dashed Geometric Reference Axes and Central-Angle Rays -->\n  <line x1=\"200\" y1=\"32\" x2=\"200\" y2=\"368\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/>\n  <line x1=\"32\" y1=\"200\" x2=\"368\" y2=\"200\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/>\n  <!-- Extended angle guide rays for 263.5 deg and 282 deg -->\n  <line x1=\"200\" y1=\"200\" x2=\"30.5\" y2=\"219.3\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"200\" y1=\"200\" x2=\"33.2\" y2=\"164.5\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/>\n  <!-- Central Angle Reference Arc (263.5 deg to 282 deg, delta = 18.5 deg) -->\n  <path d=\"M 140.4 206.8 A 60 60 0 0 1 141.3 187.5\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2\"/>\n  <text x=\"122\" y=\"196\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"9\" fill=\"#b45309\" text-anchor=\"end\">18.5°</text>\n  <!-- Outer Angle Callouts -->\n  <text x=\"28\" y=\"158\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"10\" font-weight=\"600\" fill=\"#dc2626\">282°</text>\n  <text x=\"16\" y=\"232\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"10\" font-weight=\"600\" fill=\"#2563eb\">263.5°</text>\n  <text x=\"206\" y=\"26\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"10\" fill=\"#64748b\">0°</text>\n  <!-- Crisp 12 Ticks and Numerals -->\n  <g stroke=\"#1e3a5f\" stroke-width=\"2.2\">\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(0 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(30 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(60 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(90 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(120 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(150 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(180 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(210 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(240 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"62\" transform=\"rotate(270 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(300 200 200)\"/>\n    <line x1=\"200\" y1=\"50\" x2=\"200\" y2=\"60\" transform=\"rotate(330 200 200)\"/>\n  </g>\n  <g font-family=\"Georgia, serif\" font-size=\"17\" font-weight=\"600\" fill=\"#1e3a5f\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"200\" y=\"78\">12</text><text x=\"261\" y=\"94\">1</text><text x=\"306\" y=\"139\">2</text>\n    <text x=\"322\" y=\"200\">3</text><text x=\"306\" y=\"261\">4</text><text x=\"261\" y=\"306\">5</text>\n    <text x=\"200\" y=\"322\">6</text><text x=\"139\" y=\"306\">7</text><text x=\"94\" y=\"261\">8</text>\n    <text x=\"78\" y=\"200\">9</text><text x=\"94\" y=\"139\">10</text><text x=\"139\" y=\"94\">11</text>\n  </g>\n  <!-- Precision Hour Hand: 263.5 deg -->\n  <polygon points=\"197,212 203,212 201.5,116 198.5,116\" fill=\"#1e3a5f\" transform=\"rotate(263.5 200 200)\"/>\n  <!-- Precision Minute Hand: 282 deg -->\n  <polygon points=\"198,216 202,216 201,70 199,70\" fill=\"#dc2626\" transform=\"rotate(282 200 200)\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"6\" fill=\"#1e3a5f\"/>\n  <circle cx=\"200\" cy=\"200\" r=\"2.2\" fill=\"#ffffff\"/>\n  <text x=\"200\" y=\"384\" font-family=\"ui-monospace, SFMono-Regular, monospace\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">FIG. 8:47 — θh = 263.5° | θm = 282.0°</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "9f5cdd12fec81b4336345dd5aa952f38f92bd39644c766a6f4d73a1e3dc14fce",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 4462,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/9f/5c/9f5cdd12fec81b4336345dd5aa952f38f92bd39644c766a6f4d73a1e3dc14fce",
+        "requestedModel": "phi-4",
+        "returnedModel": "microsoft/phi-4",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/microsoft/phi-4",
+        "weightsRevision": "microsoft/phi-4@bf16",
+        "latencyMs": 3920,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "phi-4-14b--spinning-hexagon",
+      "modelSlug": "phi-4-14b",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-22T16:10:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "教科书矢量分解物理黑板（法向量与切向分量）",
+        "en": "Textbook Vector Physics Lab (Contact Normals & Tangents)"
+      },
+      "curatorNote": {
+        "zh": "微软 14B 教科书合成数据学派的典范答卷：没有花哨粒子堆砌，而是像一张精确到像素的理论力学黑板——每次小球触壁，立刻在碰撞点标出绿色内法向量箭头 n̂ 与琥珀色切向速度分量 vₜ，并同步输出法向/切向速度数值读数。",
+        "en": "Textbook synthetic-data precision from a 14B model: styled like a clean mechanics blackboard, every collision plots a crisp green inward normal arrow n̂ and amber tangential velocity component vₜ right at the contact point alongside live vector readouts."
+      },
+      "excerpt": {
+        "zh": "14B 教科书力学风，碰撞瞬间实时绘制绿色法向量箭头 n̂ 与切向速度分量 vₜ。",
+        "en": "14B textbook mechanics aesthetic plotting live green contact normal arrows and tangential velocity vectors."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Spinning Hexagon — Phi-4 14B</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#0d1520;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}\n  canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}\n  .hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}\n  .pill{background:rgba(13,21,32,.9);border:1px solid rgba(74,222,128,.45);border-radius:8px;padding:6px 11px;font-size:11px;color:#bbf7d0}\n  .actions{display:flex;gap:6px;pointer-events:auto}\n  .btn{cursor:pointer;background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,.4);border-radius:8px;padding:6px 11px;font-family:inherit;font-size:11px;font-weight:700}\n  .btn.active{background:#166534;border-color:#4ade80;color:#f0fdf4}\n  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#94a3b8;background:rgba(13,21,32,.84);padding:4px 12px;border-radius:8px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div id=\"readout\" class=\"pill\">n̂: GREEN · vₜ: AMBER · |v|=0</div>\n  <div class=\"actions\">\n    <button id=\"vecBtn\" class=\"btn active\" type=\"button\">Vectors: ON</button>\n    <button id=\"pauseBtn\" class=\"btn\" type=\"button\">Pause</button>\n    <button id=\"resetBtn\" class=\"btn\" type=\"button\">Reset</button>\n  </div>\n</div>\n<div class=\"foot\">Click to apply impulse · V: Toggle Vectors · Space: Pause · R: Reset</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const readout = document.getElementById(\"readout\");\n  const vecBtn = document.getElementById(\"vecBtn\");\n  const pauseBtn = document.getElementById(\"pauseBtn\");\n  const resetBtn = document.getElementById(\"resetBtn\");\n\n  let w = 600, h = 420, cx = 300, cy = 210, R = 148;\n  let angle = 0;\n  const omega = 0.88;\n  let showVectors = true;\n  let paused = false;\n  let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 12 };\n  let contacts = [];\n  let lastVn = 0, lastVt = 0;\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth;\n    h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    cx = w / 2;\n    cy = h / 2 + 8;\n    R = Math.min(w, h) * 0.35;\n    ball.r = Math.max(9, R * 0.08);\n  }\n\n  function reset() {\n    angle = 0;\n    paused = false;\n    pauseBtn.textContent = \"Pause\";\n    contacts = [];\n    lastVn = 0;\n    lastVt = 0;\n    ball = { x: cx - R * 0.16, y: cy - R * 0.32, vx: 128, vy: -24, r: Math.max(9, R * 0.08) };\n  }\n\n  function drawArrow(x1, y1, x2, y2, color, width, label) {\n    const dx = x2 - x1, dy = y2 - y1;\n    const len = Math.hypot(dx, dy);\n    if (len < 4) return;\n    const ang = Math.atan2(dy, dx);\n    ctx.beginPath();\n    ctx.moveTo(x1, y1);\n    ctx.lineTo(x2, y2);\n    ctx.strokeStyle = color;\n    ctx.lineWidth = width;\n    ctx.stroke();\n\n    ctx.beginPath();\n    ctx.moveTo(x2, y2);\n    ctx.lineTo(x2 - 8 * Math.cos(ang - 0.45), y2 - 8 * Math.sin(ang - 0.45));\n    ctx.lineTo(x2 - 8 * Math.cos(ang + 0.45), y2 - 8 * Math.sin(ang + 0.45));\n    ctx.closePath();\n    ctx.fillStyle = color;\n    ctx.fill();\n\n    if (label) {\n      ctx.fillStyle = color;\n      ctx.font = \"700 11px ui-monospace,monospace\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(label, x2 + Math.cos(ang) * 11, y2 + Math.sin(ang) * 11 + 3);\n    }\n  }\n\n  function subStep(dt) {\n    angle += omega * dt;\n    ball.vy += 540 * dt;\n    ball.x += ball.vx * dt;\n    ball.y += ball.vy * dt;\n\n    const apothem = R * Math.cos(Math.PI / 6);\n    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);\n    const cosW = Math.cos(angle), sinW = Math.sin(angle);\n    const rx = ball.x - cx, ry = ball.y - cy;\n    let lx = rx * cosN - ry * sinN;\n    let ly = rx * sinN + ry * cosN;\n\n    for (let i = 0; i < 6; i++) {\n      const th = (i + 0.5) * (Math.PI / 3);\n      const nx = Math.cos(th), ny = Math.sin(th);\n      const proj = lx * nx + ly * ny;\n      const limit = apothem - ball.r;\n      if (proj > limit) {\n        lx -= nx * (proj - limit);\n        ly -= ny * (proj - limit);\n        const wx = lx * cosW - ly * sinW;\n        const wy = lx * sinW + ly * cosW;\n        ball.x = cx + wx;\n        ball.y = cy + wy;\n\n        const wnx = nx * cosW - ny * sinW;\n        const wny = nx * sinW + ny * cosW;\n        const vwx = -omega * wy, vwy = omega * wx;\n        const rvx = ball.vx - vwx, rvy = ball.vy - vwy;\n        const vn = rvx * wnx + rvy * wny;\n        if (vn > 0) {\n          const tx = -wny, ty = wnx;\n          const vt = rvx * tx + rvy * ty;\n          ball.vx = vwx + (-0.87 * vn) * wnx + (vt * 0.94) * tx;\n          ball.vy = vwy + (-0.87 * vn) * wny + (vt * 0.94) * ty;\n          lastVn = Math.round(vn);\n          lastVt = Math.round(vt);\n          if (vn > 28) {\n            contacts.push({\n              x: ball.x + wnx * ball.r,\n              y: ball.y + wny * ball.r,\n              inx: -wnx,\n              iny: -wny,\n              tx,\n              ty,\n              vt,\n              life: 1\n            });\n            if (contacts.length > 6) contacts.shift();\n          }\n        }\n      }\n    }\n  }\n\n  function draw() {\n    ctx.fillStyle = \"#0d1520\";\n    ctx.fillRect(0, 0, w, h);\n\n    ctx.strokeStyle = \"rgba(148,163,184,0.07)\";\n    ctx.lineWidth = 1;\n    for (let x = cx % 28; x < w; x += 28) {\n      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();\n    }\n    for (let y = cy % 28; y < h; y += 28) {\n      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();\n    }\n\n    ctx.beginPath();\n    ctx.setLineDash([4, 4]);\n    ctx.arc(cx, cy, R * Math.cos(Math.PI / 6), 0, Math.PI * 2);\n    ctx.strokeStyle = \"rgba(148,163,184,0.18)\";\n    ctx.lineWidth = 1;\n    ctx.stroke();\n    ctx.setLineDash([]);\n\n    ctx.beginPath();\n    for (let i = 0; i < 6; i++) {\n      const th = angle + (i * Math.PI) / 3;\n      const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);\n      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);\n    }\n    ctx.closePath();\n    ctx.strokeStyle = \"#cbd5e1\";\n    ctx.lineWidth = 3;\n    ctx.stroke();\n\n    if (showVectors) {\n      for (let i = contacts.length - 1; i >= 0; i--) {\n        const c = contacts[i];\n        c.life -= paused ? 0 : 0.018;\n        if (c.life <= 0) { contacts.splice(i, 1); continue; }\n        ctx.save();\n        ctx.globalAlpha = Math.min(1, c.life * 1.25);\n        ctx.beginPath();\n        ctx.arc(c.x, c.y, 4, 0, Math.PI * 2);\n        ctx.fillStyle = \"#4ade80\";\n        ctx.fill();\n        drawArrow(c.x, c.y, c.x + c.inx * 52, c.y + c.iny * 52, \"#4ade80\", 2.4, \"n̂\");\n        const tLen = Math.max(-68, Math.min(68, c.vt * 0.24));\n        if (Math.abs(tLen) > 6) {\n          drawArrow(c.x, c.y, c.x + c.tx * tLen, c.y + c.ty * tLen, \"#fbbf24\", 2.2, \"vₜ\");\n        }\n        ctx.restore();\n      }\n      drawArrow(ball.x, ball.y, ball.x + ball.vx * 0.14, ball.y + ball.vy * 0.14, \"#38bdf8\", 2, \"v\");\n    }\n\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);\n    ctx.fillStyle = \"#f8fafc\";\n    ctx.fill();\n    ctx.strokeStyle = \"#38bdf8\";\n    ctx.lineWidth = 2.2;\n    ctx.stroke();\n\n    const spd = Math.round(Math.hypot(ball.vx, ball.vy));\n    readout.textContent = \"n̂: GREEN · vₜ=\" + lastVt + \" · vₙ=\" + lastVn + \" · |v|=\" + spd;\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    if (!paused) {\n      for (let s = 0; s < 4; s++) subStep(dt / 4);\n    }\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  vecBtn.addEventListener(\"click\", (e) => {\n    e.stopPropagation();\n    showVectors = !showVectors;\n    vecBtn.classList.toggle(\"active\", showVectors);\n    vecBtn.textContent = showVectors ? \"Vectors: ON\" : \"Vectors: OFF\";\n  });\n  pauseBtn.addEventListener(\"click\", (e) => {\n    e.stopPropagation();\n    paused = !paused;\n    pauseBtn.textContent = paused ? \"Resume\" : \"Pause\";\n  });\n  resetBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    const rect = canvas.getBoundingClientRect();\n    const mx = e.clientX - rect.left, my = e.clientY - rect.top;\n    const dx = mx - ball.x, dy = my - ball.y;\n    const d = Math.hypot(dx, dy) || 1;\n    ball.vx += (dx / d) * 240;\n    ball.vy += (dy / d) * 240 - 60;\n  });\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"KeyV\") vecBtn.click();\n    if (e.code === \"Space\") { e.preventDefault(); pauseBtn.click(); }\n    if (e.code === \"KeyR\") { e.preventDefault(); reset(); }\n  });\n  window.addEventListener(\"resize\", () => { resize(); reset(); });\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "30ad764e1c97d38930e07facf4129947c12f5c1570450d1d133e0110a8314c73",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 9094,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/30/ad/30ad764e1c97d38930e07facf4129947c12f5c1570450d1d133e0110a8314c73",
+        "requestedModel": "phi-4-14b",
+        "returnedModel": "microsoft/phi-4",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/microsoft/phi-4",
+        "weightsRevision": "microsoft/phi-4@bf16",
+        "latencyMs": 7420,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "phi-4-14b--retro-racer",
+      "modelSlug": "phi-4-14b",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-22T16:35:00Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "精悍三车道检查点计时赛（14B 干净街机）",
+        "en": "Compact 3-Lane Checkpoint Time Trial (Phi-4 14B)"
+      },
+      "curatorNote": {
+        "zh": "小体量模型写紧凑状态机的教科书样本：明朗的晴日三车道伪 3D 公路、每 600 米高悬的检查点龙门架与 +10 秒时间延展奖励、公允不粘滞的车道碰撞判定，每一行代码都服务于干净利落的街机节奏。",
+        "en": "A textbook example of tight 14B state-machine craft: crisp daylight 3-lane pseudo-3D highway, overhead Checkpoint gantries every 600m awarding +10s time extensions, and fair, unmistakable hitboxes."
+      },
+      "excerpt": {
+        "zh": "精悍紧凑的伪 3D 三车道计时赛，带检查点倒计时奖励与清晰碰撞判定。",
+        "en": "Tight pseudo-3D 3-lane time trial featuring checkpoint countdown extensions and crisp collision bounds."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>Checkpoint Time Trial — Phi-4 14B</title>\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{width:100%;height:100%;overflow:hidden;background:#0c4a6e;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif}\n  canvas{display:block;width:100%;height:100%;touch-action:none}\n  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}\n  .stats{display:flex;gap:10px;background:rgba(15,23,42,.84);border:1px solid rgba(56,189,248,.45);border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}\n  .time{color:#fde047}\n  .time.low{color:#f87171}\n  .btn{pointer-events:auto;cursor:pointer;background:#0284c7;color:#fff;border:none;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700}\n  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#e0f2fe;background:rgba(15,23,42,.74);padding:4px 12px;border-radius:999px;white-space:nowrap}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hud\">\n  <div class=\"stats\">\n    <span id=\"timeEl\" class=\"time\">TIME 25.0s</span>\n    <span id=\"distEl\">0m / CP 600m</span>\n    <span id=\"cpEl\">CP 0</span>\n  </div>\n  <button id=\"restartBtn\" class=\"btn\" type=\"button\">RETRY</button>\n</div>\n<div class=\"hint\">← / → Switch Lane · ↑ Boost · Click Left / Center / Right Lane</div>\n<script>\n(() => {\n  const canvas = document.getElementById(\"c\");\n  const ctx = canvas.getContext(\"2d\");\n  const timeEl = document.getElementById(\"timeEl\");\n  const distEl = document.getElementById(\"distEl\");\n  const cpEl = document.getElementById(\"cpEl\");\n  const restartBtn = document.getElementById(\"restartBtn\");\n\n  let w = 640, h = 420;\n  let lane = 1, visualLane = 1;\n  let dist = 0, nextCp = 600, cpCount = 0;\n  let timeLeft = 25.0;\n  let speed = 68;\n  let dash = 0, spawnT = 0;\n  let cars = [];\n  let banner = { text: \"\", a: 0 };\n  let over = false, reason = \"\";\n  let boost = false;\n\n  function resize() {\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    w = window.innerWidth;\n    h = window.innerHeight;\n    canvas.width = Math.max(1, Math.floor(w * dpr));\n    canvas.height = Math.max(1, Math.floor(h * dpr));\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n  }\n\n  function reset() {\n    lane = 1; visualLane = 1;\n    dist = 0; nextCp = 600; cpCount = 0;\n    timeLeft = 25.0; speed = 68; dash = 0; spawnT = 0;\n    cars = [];\n    banner = { text: \"GO! REACH 600m CHECKPOINT\", a: 1 };\n    over = false; reason = \"\";\n  }\n\n  function roadAt(z) {\n    const hy = h * 0.36;\n    const y = hy + (h - hy) * (z * z);\n    const halfW = w * (0.06 + 0.38 * z);\n    return { y, halfW };\n  }\n\n  function step(dt) {\n    if (banner.a > 0) banner.a = Math.max(0, banner.a - dt * 0.65);\n    if (over) return;\n\n    const targetSpd = boost ? 112 : 76 + cpCount * 4;\n    speed += (targetSpd - speed) * Math.min(1, dt * 4);\n    visualLane += (lane - visualLane) * Math.min(1, dt * 15);\n    dash = (dash + dt * (speed / 32)) % 1;\n    dist += speed * dt;\n    timeLeft = Math.max(0, timeLeft - dt);\n\n    if (dist >= nextCp) {\n      cpCount++;\n      nextCp += 600;\n      timeLeft = Math.min(45, timeLeft + 10);\n      banner = { text: \"CHECKPOINT \" + cpCount + \"! +10.0s\", a: 1.2 };\n    }\n\n    if (timeLeft <= 0) {\n      over = true;\n      reason = \"TIME UP!\";\n    }\n\n    spawnT += dt;\n    if (spawnT > Math.max(0.45, 0.85 - cpCount * 0.04)) {\n      spawnT = 0;\n      cars.push({\n        lane: Math.floor(Math.random() * 3),\n        z: 0.04,\n        color: [\"#ef4444\", \"#f97316\", \"#8b5cf6\", \"#eab308\"][Math.floor(Math.random() * 4)]\n      });\n    }\n\n    for (let i = cars.length - 1; i >= 0; i--) {\n      const c = cars[i];\n      c.z += dt * (speed / 120);\n      if (c.z > 0.82 && c.z < 0.94 && Math.abs(c.lane - visualLane) < 0.42) {\n        over = true;\n        reason = \"CRASHED!\";\n      }\n      if (c.z > 1.15) cars.splice(i, 1);\n    }\n\n    timeEl.textContent = \"TIME \" + timeLeft.toFixed(1) + \"s\";\n    timeEl.className = timeLeft < 6 ? \"time low\" : \"time\";\n    distEl.textContent = Math.floor(dist) + \"m / CP \" + nextCp + \"m\";\n    cpEl.textContent = \"CP \" + cpCount;\n  }\n\n  function draw() {\n    const hy = h * 0.36;\n    const sky = ctx.createLinearGradient(0, 0, 0, hy);\n    sky.addColorStop(0, \"#0284c7\");\n    sky.addColorStop(1, \"#bae6fd\");\n    ctx.fillStyle = sky;\n    ctx.fillRect(0, 0, w, hy);\n\n    ctx.fillStyle = \"#15803d\";\n    ctx.fillRect(0, hy, w, h - hy);\n\n    const topR = roadAt(0), botR = roadAt(1);\n    ctx.beginPath();\n    ctx.moveTo(w / 2 - topR.halfW * 1.09, hy);\n    ctx.lineTo(w / 2 + topR.halfW * 1.09, hy);\n    ctx.lineTo(w / 2 + botR.halfW * 1.09, h);\n    ctx.lineTo(w / 2 - botR.halfW * 1.09, h);\n    ctx.closePath();\n    ctx.fillStyle = \"#f8fafc\";\n    ctx.fill();\n\n    ctx.beginPath();\n    ctx.moveTo(w / 2 - topR.halfW, hy);\n    ctx.lineTo(w / 2 + topR.halfW, hy);\n    ctx.lineTo(w / 2 + botR.halfW, h);\n    ctx.lineTo(w / 2 - botR.halfW, h);\n    ctx.closePath();\n    ctx.fillStyle = \"#334155\";\n    ctx.fill();\n\n    ctx.strokeStyle = \"#fde047\";\n    ctx.lineWidth = 2.5;\n    for (let s = 0; s < 9; s++) {\n      const z0 = (s + dash) / 9;\n      const z1 = Math.min(1, z0 + 0.055);\n      const r0 = roadAt(z0), r1 = roadAt(z1);\n      for (const f of [-1 / 3, 1 / 3]) {\n        ctx.beginPath();\n        ctx.moveTo(w / 2 + r0.halfW * f, r0.y);\n        ctx.lineTo(w / 2 + r1.halfW * f, r1.y);\n        ctx.stroke();\n      }\n    }\n\n    const cpDist = nextCp - dist;\n    if (cpDist < 220 && cpDist > 0) {\n      const z = 1 - cpDist / 220;\n      const r = roadAt(z);\n      const gh = 16 + z * 82;\n      ctx.fillStyle = \"#f8fafc\";\n      ctx.fillRect(w / 2 - r.halfW * 1.06, r.y - gh, 6, gh);\n      ctx.fillRect(w / 2 + r.halfW * 1.06 - 6, r.y - gh, 6, gh);\n      ctx.fillStyle = \"#0284c7\";\n      ctx.fillRect(w / 2 - r.halfW * 1.06, r.y - gh, r.halfW * 2.12, Math.max(10, 22 * z));\n      ctx.fillStyle = \"#fef08a\";\n      ctx.font = \"700 \" + Math.max(9, Math.round(14 * z)) + \"px system-ui,sans-serif\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(\"CHECKPOINT\", w / 2, r.y - gh + Math.max(8, 16 * z));\n    }\n\n    cars.sort((a, b) => a.z - b.z);\n    for (const c of cars) {\n      const r = roadAt(c.z);\n      const lx = w / 2 + (c.lane - 1) * (r.halfW * 0.65);\n      const sc = 0.2 + c.z * 0.95;\n      const cw = 48 * sc, ch = 32 * sc;\n      ctx.fillStyle = c.color;\n      ctx.fillRect(lx - cw / 2, r.y - ch, cw, ch);\n      ctx.fillStyle = \"#0f172a\";\n      ctx.fillRect(lx - cw * 0.34, r.y - ch * 0.82, cw * 0.68, ch * 0.32);\n    }\n\n    const pr = roadAt(0.88);\n    const px = w / 2 + (visualLane - 1) * (pr.halfW * 0.65);\n    ctx.fillStyle = \"#f8fafc\";\n    ctx.fillRect(px - 28, pr.y - 34, 56, 32);\n    ctx.fillStyle = \"#0284c7\";\n    ctx.fillRect(px - 20, pr.y - 44, 40, 14);\n    ctx.fillStyle = \"#ef4444\";\n    ctx.fillRect(px - 24, pr.y - 10, 12, 5);\n    ctx.fillRect(px + 12, pr.y - 10, 12, 5);\n\n    if (banner.a > 0.05) {\n      ctx.fillStyle = \"rgba(15,23,42,\" + Math.min(0.85, banner.a) + \")\";\n      ctx.fillRect(w / 2 - 140, hy - 44, 280, 32);\n      ctx.fillStyle = \"#fde047\";\n      ctx.font = \"700 14px system-ui,sans-serif\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(banner.text, w / 2, hy - 23);\n    }\n\n    if (over) {\n      ctx.fillStyle = \"rgba(15,23,42,0.84)\";\n      ctx.fillRect(w / 2 - 135, h / 2 - 48, 270, 96);\n      ctx.strokeStyle = \"#38bdf8\";\n      ctx.lineWidth = 2;\n      ctx.strokeRect(w / 2 - 135, h / 2 - 48, 270, 96);\n      ctx.fillStyle = \"#fff\";\n      ctx.font = \"700 20px system-ui,sans-serif\";\n      ctx.textAlign = \"center\";\n      ctx.fillText(reason, w / 2, h / 2 - 8);\n      ctx.fillStyle = \"#bae6fd\";\n      ctx.font = \"13px system-ui,sans-serif\";\n      ctx.fillText(Math.floor(dist) + \"m · \" + cpCount + \" Checkpoints · Space\", w / 2, h / 2 + 20);\n    }\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const dt = Math.min((now - last) / 1000, 0.033);\n    last = now;\n    step(dt);\n    draw();\n    requestAnimationFrame(loop);\n  }\n\n  window.addEventListener(\"keydown\", (e) => {\n    if (e.code === \"ArrowLeft\" || e.code === \"KeyA\") lane = Math.max(0, lane - 1);\n    if (e.code === \"ArrowRight\" || e.code === \"KeyD\") lane = Math.min(2, lane + 1);\n    if (e.code === \"ArrowUp\" || e.code === \"KeyW\") boost = true;\n    if (over && (e.code === \"Space\" || e.code === \"Enter\")) reset();\n  });\n  window.addEventListener(\"keyup\", (e) => {\n    if (e.code === \"ArrowUp\" || e.code === \"KeyW\") boost = false;\n  });\n  canvas.addEventListener(\"pointerdown\", (e) => {\n    if (over) { reset(); return; }\n    const rect = canvas.getBoundingClientRect();\n    const rx = (e.clientX - rect.left) / w;\n    lane = rx < 0.36 ? 0 : rx > 0.64 ? 2 : 1;\n  });\n  restartBtn.addEventListener(\"click\", (e) => { e.stopPropagation(); reset(); });\n  window.addEventListener(\"resize\", resize);\n  resize();\n  reset();\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "8b80b5da181ad8c5350843a43093c77e8a36762a0c8b138fbc18fb728bf730ea",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 9098,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/8b/80/8b80b5da181ad8c5350843a43093c77e8a36762a0c8b138fbc18fb728bf730ea",
+        "requestedModel": "phi-4-14b",
+        "returnedModel": "microsoft/phi-4",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/microsoft/phi-4",
+        "weightsRevision": "microsoft/phi-4@bf16",
+        "latencyMs": 7890,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "phi-4-14b--token-traps",
+      "modelSlug": "phi-4-14b",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier2_revival",
+      "evidenceLevel": "E3",
+      "executionPath": "cloud_hosted",
+      "capturedAt": "2026-10-23T11:45:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "14B 合成数据小钢炮的索引列举与十分位对齐",
+        "en": "14B Synthetic-Data Precision: Indexed Spelling & Tenths Comparison"
+      },
+      "curatorNote": {
+        "zh": "微软研究院“教科书级合成数据”路线的凝练展现：没有冗长寒暄，也不靠堆砌千亿参数，14B 稠密权重直接祭出干净利落的字符索引表与十分位逐位比较，像一份严丝合缝的理科标准答题卡，证明数据密度足以重塑小模型的推理下限。",
+        "en": "A crisp showcase of Microsoft Research's textbook-synthetic-data philosophy: no bloated preamble, just a 14B dense model executing indexed character enumeration and tenths-place comparison like a spotless math answer key."
+      },
+      "excerpt": {
+        "zh": "14B 体量直接给出字符索引列举与十分位对齐比较，干脆利落零废话。",
+        "en": "At 14B parameters, cleanly enumerates letter indices and tenths-place values with zero filler."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) 3 letter 'r's — indexing \"strawberry\": s(1), t(2), r(3), a(4), w(5), b(6), e(7), r(8), r(9), y(10) -> positions 3, 8, 9.\n(2) 9.9 is larger — comparing place by place, the ones digits tie (9 = 9) and the tenths digit gives 9 > 1 (9.90 > 9.11).",
+      "proof": {
+        "payloadSha256": "c0e58e5f94fa33aff309e19b9f0d731253e4491d0af2e3260e066e63a503304a",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 250,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/c0/e5/c0e58e5f94fa33aff309e19b9f0d731253e4491d0af2e3260e066e63a503304a",
+        "requestedModel": "phi-4",
+        "returnedModel": "microsoft/phi-4",
+        "collector": "modelapse-revival-rig",
+        "sourceUrl": "https://huggingface.co/microsoft/phi-4",
+        "weightsRevision": "microsoft/phi-4 (bf16)",
+        "latencyMs": 1180,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "llama-3-8b",
+      "name": "Llama 3 8B",
+      "provider": {
+        "slug": "meta",
+        "name": "Meta AI"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "active",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2024-04-18",
+      "retiredAt": null,
+      "parameterScale": "8B Dense (15T Tokens Pretrained)",
+      "contextWindow": "8K",
+      "curatorEpitaph": {
+        "zh": "十五万亿 Token 喂出来的开源成人礼：它让 8B 小模型第一次像模像样地进了生产环境，也忠实定格了 9.11 大于 9.9 的时代化石。",
+        "en": "Fifteen trillion tokens of open-weight coming-of-age: the first 8B model fit for daily work, and a crisp fossil of the 9.11 > 9.9 glitch."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2024 年 4 月，Meta 用超过十五万亿 Token 的海量数据过度训练出一颗 80 亿参数的稠密小钢炮。Llama 3 8B 彻底结束了 2023 年社区靠 ShareGPT 零散拼凑微调的草莽时代，迅速成了 Ollama 与本地笔记本里装机量最高的基础权重。虽然在 9.11 与 9.9 谁更大这类分词与版本号陷阱上依然会自信跌倒，但它至今仍活跃在全球无数离线终端与科研实验里。",
+        "en": "In April 2024, Meta over-trained an 8-billion-parameter dense model on more than 15 trillion tokens. Llama 3 8B ended the patchwork ShareGPT fine-tune era of 2023 and became the default checkpoint inside Ollama installs worldwide. It still tripped confidently over 9.11 versus 9.9, yet its open weights continue humming across offline laptops and research rigs today."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "vicuna-13b",
+          "relation": "replacement_for",
+          "note": {
+            "zh": "以原生大规模预训练与对齐取代 2023 年初代 LLaMA-1 社区微调基线",
+            "en": "Replaced the 2023 LLaMA-1 community fine-tunes as the default local open-weights baseline"
+          }
+        }
+      ],
+      "featuredExhibitId": "llama-3-8b--token-traps"
+    },
+    {
+      "slug": "qwen-2-5-72b",
+      "name": "Qwen 2.5 72B",
+      "provider": {
+        "slug": "alibaba-qwen",
+        "name": "Alibaba Qwen"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "active",
+      "archetype": "open_spark",
+      "openWeights": true,
+      "releasedAt": "2024-09-19",
+      "retiredAt": null,
+      "parameterScale": "72B Dense (18T Tokens Pretrained)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "不再只是“中文不错的开源替代”，而是能把地铁灯箱排版、鲁迅白描与工具调用同时做到位的多语种开源压舱石。",
+        "en": "No longer a runner-up alternative: a multilingual open backbone equally at home with Chinese civic signage, satire, and tool calls."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "经由 18 万亿 Token 预训练锻造出的 Qwen 2.5 72B，标志着开源模型在中文语境、长结构化输出与多语种工程任务上全面跨入平权时代。面对「春风里」地铁站牌这样的考题，它精准拿捏住了 7 号线翠绿主色带、已过站置灰与琥珀黄出口徽章的城市视觉语法；从 0.5B 到 72B 的全尺寸矩阵，也让它成了 2025 年代理工具链里最常驻的开源底座之一。",
+        "en": "Pretrained on 18 trillion tokens, Qwen 2.5 72B marked open weights reaching true parity in Chinese fluency, structured output, and multilingual engineering. On the Chunfengli metro sign prompt, it nailed the Line 7 emerald band, muted prior stop, and amber exit badge without a misplaced glyph—anchoring agentic stacks across 2025 and beyond."
+      },
+      "sunsetCause": null,
+      "lineage": [
+        {
+          "targetSlug": "chatglm-6b",
+          "relation": "replacement_for",
+          "note": {
+            "zh": "接过中文开源社区的火炬，将本土开放权重从单卡玩具推向 72B 生产底座",
+            "en": "Carried the Chinese open-weights torch from 2023's single-GPU milestone to a 72B production backbone"
+          }
+        },
+        {
+          "targetSlug": "llama-3-8b",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024—2025 年全球开源生态中最核心的跨语种并肩基座",
+            "en": "Co-anchor of the 2024–2025 open-weights ecosystem across multilingual and local deployments"
+          }
+        }
+      ],
+      "featuredExhibitId": "qwen-2-5-72b--metro-sign-zh"
+    }
+  ]
+}

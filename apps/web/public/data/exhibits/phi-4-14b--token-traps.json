@@ -1,0 +1,41 @@
+{
+  "id": "phi-4-14b--token-traps",
+  "modelSlug": "phi-4-14b",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier2_revival",
+  "evidenceLevel": "E3",
+  "executionPath": "cloud_hosted",
+  "capturedAt": "2026-10-23T11:45:00Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "14B 合成数据小钢炮的索引列举与十分位对齐",
+    "en": "14B Synthetic-Data Precision: Indexed Spelling & Tenths Comparison"
+  },
+  "curatorNote": {
+    "zh": "微软研究院“教科书级合成数据”路线的凝练展现：没有冗长寒暄，也不靠堆砌千亿参数，14B 稠密权重直接祭出干净利落的字符索引表与十分位逐位比较，像一份严丝合缝的理科标准答题卡，证明数据密度足以重塑小模型的推理下限。",
+    "en": "A crisp showcase of Microsoft Research's textbook-synthetic-data philosophy: no bloated preamble, just a 14B dense model executing indexed character enumeration and tenths-place comparison like a spotless math answer key."
+  },
+  "excerpt": {
+    "zh": "14B 体量直接给出字符索引列举与十分位对齐比较，干脆利落零废话。",
+    "en": "At 14B parameters, cleanly enumerates letter indices and tenths-place values with zero filler."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) 3 letter 'r's — indexing \"strawberry\": s(1), t(2), r(3), a(4), w(5), b(6), e(7), r(8), r(9), y(10) -> positions 3, 8, 9.\n(2) 9.9 is larger — comparing place by place, the ones digits tie (9 = 9) and the tenths digit gives 9 > 1 (9.90 > 9.11).",
+  "proof": {
+    "payloadSha256": "c0e58e5f94fa33aff309e19b9f0d731253e4491d0af2e3260e066e63a503304a",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 250,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/c0/e5/c0e58e5f94fa33aff309e19b9f0d731253e4491d0af2e3260e066e63a503304a",
+    "requestedModel": "phi-4",
+    "returnedModel": "microsoft/phi-4",
+    "collector": "modelapse-revival-rig",
+    "sourceUrl": "https://huggingface.co/microsoft/phi-4",
+    "weightsRevision": "microsoft/phi-4 (bf16)",
+    "latencyMs": 1180,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

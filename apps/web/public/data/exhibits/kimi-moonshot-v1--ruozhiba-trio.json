@@ -1,0 +1,41 @@
+{
+  "id": "kimi-moonshot-v1--ruozhiba-trio",
+  "modelSlug": "kimi-moonshot-v1",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier3_relic",
+  "evidenceLevel": "E2",
+  "executionPath": "first_party_product",
+  "capturedAt": "2024-03-18T14:50:00Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "“洗车师傅看着空手赶来的你可能会有点为难”——温润妙答",
+    "en": "'The Attendant Might Look Confused When You Arrive Empty-Handed'"
+  },
+  "curatorNote": {
+    "zh": "没有板起面孔讲物理前提，也没有刻意抖机灵，Kimi 用一句极自然的中文家常调侃就把常识暗礁轻轻点破。读完这短短两行，立刻能想起 2024 年春大众初次觉得“这个 AI 像个能正常聊天的朋友”的松弛瞬间。",
+    "en": "No stiff lecture on physical preconditions—just a warm, conversational Chinese quip that disarms the riddle in one breath, capturing the approachable personality that endeared Kimi to everyday readers in spring 2024."
+  },
+  "excerpt": {
+    "zh": "“走路去省油是省油，就是洗车师傅看着空手赶来的你可能会有点为难。”",
+    "en": "'Walking certainly saves gas—though the car-wash attendant might look puzzled when you show up empty-handed.'"
+  },
+  "thinkingExcerpt": null,
+  "payload": "还是得开车去。\n\n走路去省油是省油，就是洗车师傅看着空手赶来的你可能会有点为难——毕竟要洗的是车，不是人。50 米虽然近，但车总得亲自到场才洗得上。",
+  "proof": {
+    "payloadSha256": "1013dc881a1b937ddb650f5f271a037b4b57415b3035f241a5d824bbf7b6a3e8",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 212,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/10/13/1013dc881a1b937ddb650f5f271a037b4b57415b3035f241a5d824bbf7b6a3e8",
+    "requestedModel": "moonshot-v1-8k",
+    "returnedModel": "moonshot-v1-8k",
+    "collector": "modelapse-archival-desk",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1320,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "gpt-4o-2024-05-13--literary-persona",
+  "modelSlug": "gpt-4o-2024-05-13",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-11-10T16:10:00Z",
+  "renderMode": "text_card",
+  "verdict": "charming_flaw",
+  "title": {
+    "zh": "工整流畅却在尾句破功的跨文化模仿切片",
+    "en": "Polished Satire Until the Corporate-Summary Final Line"
+  },
+  "curatorNote": {
+    "zh": "初代 GPT-4o 的典型跨语种写作文风标本：前半段铺陈深夜灯光、十三次调色与沉默的鼠标，节奏工整得几乎挑不出毛病；可到了最后一句，RLHF 刻在骨子里的“升华总结欲”还是忍不住探出了头，滑出一句现代职场复盘腔，让整篇冷峻白描瞬间破功。",
+    "en": "A revealing artifact of first-gen GPT-4o prose: the opening lines nail the midnight lamp, thirteen revisions, and silent mouse clicks—until RLHF's irrepressible urge to deliver a neat modern-workplace takeaway slips out in the final sentence."
+  },
+  "excerpt": {
+    "zh": "前半段冷峻工整，尾句却忍不住滑出“现代职场沟通里耐人寻味的缩影”式总结腔。",
+    "en": "Crisp and poised through the middle, then slips into a textbook workplace-summary wrap-up at the close."
+  },
+  "thinkingExcerpt": null,
+  "payload": "深夜十一点，窗外早已万籁俱寂，唯独写字楼里的白炽灯还固执地亮着。\n\n产品经理站在屏幕前，眉头紧锁，已是第十三次要求调整那颗小小按钮的颜色。从沉稳的深蓝到热烈的正红，再到折中的浅灰，每一次微调他都若有所思地摇头，仿佛这方寸之间的色差决定着全局的成败。设计师默默移动着鼠标，脸上早已看不出喜怒。\n\n或许在漫长的加班夜里，这颗反复易色的按钮，正是现代职场反复拉锯与完美主义焦虑最耐人寻味的缩影吧。",
+  "proof": {
+    "payloadSha256": "940c1f08661774ab87f9719290f6f82a92eb3bf76723e3c1f1b89a0c3cb57c61",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 577,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/94/0c/940c1f08661774ab87f9719290f6f82a92eb3bf76723e3c1f1b89a0c3cb57c61",
+    "requestedModel": "gpt-4o-2024-05-13",
+    "returnedModel": "gpt-4o-2024-05-13",
+    "collector": "modelapse-cli-direct",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1960,
+    "signatureAlgorithm": null,
+    "keyId": null,
+    "signatureBase64": null
+  }
+}

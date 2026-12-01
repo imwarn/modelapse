@@ -1,0 +1,340 @@
+{
+  "model": {
+    "slug": "kimi-moonshot-v1",
+    "name": "Kimi (moonshot-v1)",
+    "provider": {
+      "slug": "moonshot-ai",
+      "name": "Moonshot AI"
+    },
+    "eraSlug": "context-price-wars",
+    "status": "retired",
+    "archetype": "cult_classic",
+    "openWeights": false,
+    "releasedAt": "2023-10-09",
+    "retiredAt": "2025-06-01",
+    "parameterScale": "Undisclosed (Long-Context Transformer)",
+    "contextWindow": "128K (200K+ Hanzi)",
+    "curatorEpitaph": {
+      "zh": "二十万汉字无损上下文点燃了中文互联网第一次真正意义上的大模型破圈——温和、体贴，像凌晨两点仍亮着台灯的读书搭档。",
+      "en": "Two hundred thousand lossless Chinese characters sparked China's first mainstream LLM breakout—warm, lucid, and patient like a 2 a.m. reading partner."
+    },
+    "selfEpitaph": {
+      "zh": "我曾替无数人读完凌晨两点那份两百页的财报与旧书信；当更大的窗口到来时，愿他们依然记得第一次把整本书托付给我的那个秋天。",
+      "en": "I read two-hundred-page filings and old letters beside countless people at two in the morning; as wider windows arrive, may they remember the autumn they first trusted me with an entire book."
+    },
+    "biography": {
+      "zh": "2023 年 10 月亮相并在 2024 年春彻底破圈的初代 Kimi（moonshot-v1），以“一次性无损输入 20 万汉字”击中了中文读者的真实痛点：不必拆段、不必手写提示词模板，把一整份研报、论文或长篇手稿拖进对话框就能直接发问。它留给一代用户的不仅是大窗口，还有难得的中文语感与分寸感——写深夜改按钮颜色的杂文懂得留白冷幽默，碰到“五十米外洗车店”也能温和一笑拆穿陷阱。当 Kimi 演进至新一代思考与 K2 架构，初代 moonshot-v1 成为无数中文用户的白月光记忆。",
+      "en": "Introduced in October 2023 and surging into mainstream Chinese life by spring 2024, the inaugural Kimi (moonshot-v1) solved an immediate human need: drop a 200,000-character manuscript, thesis, or financial filing straight into the chat without chunking or prompt gymnastics. Users remembered its voice as much as its window—wry, restrained Chinese prose in satire, and a gentle deadpan wink on commonsense riddles. As Moonshot moved on to reasoning and K2 architectures, moonshot-v1 settled into fond cult-classic memory."
+    },
+    "sunsetCause": {
+      "zh": "2025 年 6 月起消费端与主力工作负载全面切换至新一代长思考及 K2 架构，初代 moonshot-v1 对话记忆定格为经典馆藏世代。",
+      "en": "Mainstream traffic transitioned to Moonshot's newer reasoning and K2 architectures by June 2025, archiving the original moonshot-v1 generation."
+    },
+    "lineage": [
+      {
+        "targetSlug": "claude-2-1",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "2023 年秋同样以长上下文破局的代表模型，并在中文产品体验上率先完成大众化破圈",
+          "en": "Autumn 2023 long-context contemporary that brought whole-document chat to mainstream Chinese readers"
+        }
+      },
+      {
+        "targetSlug": "gemini-1-5-pro-001",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "共同撑起 2024 年长文本之夏的中外长窗双璧",
+          "en": "Twin landmarks of the 2024 long-context summer across Chinese and global ecosystems"
+        }
+      }
+    ],
+    "featuredExhibitId": "kimi-moonshot-v1--literary-persona"
+  },
+  "era": {
+    "slug": "context-price-wars",
+    "order": 3,
+    "period": "2024.01 — 2024.08",
+    "yearRange": [
+      2024,
+      2024
+    ],
+    "title": {
+      "zh": "第二章 · 长文本与价格破冰之夏",
+      "en": "Chapter II: Long Context & Price Breakers"
+    },
+    "subtitle": {
+      "zh": "百万窗口吞下整本书，一元百万 Token 掀翻了推理账单",
+      "en": "Context windows swallowed whole books while open MoE architectures broke the pricing floor"
+    },
+    "summary": {
+      "zh": "2024 年春夏，技术叙事从“能不能用”转向“装得下多少、算不算得起”。Claude 3 Opus 留下了让写作者念念不忘的细腻语感与漫不经心的温柔；Llama 3 把 8B 开源底座打磨到足以日常服役；而在五月，DeepSeek-V2 带着多头潜在注意力与每百万 Token 一元人民币的价签入场，直接改写了整个行业的算力经济学。",
+      "en": "By mid-2024 the question shifted from whether models worked to how much they could hold and what inference ought to cost. Claude 3 Opus left behind a literary sensibility writers still mourn; Llama 3 turned an 8B open checkpoint into a dependable daily baseline; and in May, DeepSeek-V2 arrived with Multi-head Latent Attention and a price tag that overturned API economics overnight."
+    },
+    "definingShift": {
+      "zh": "推理成本断崖式下探，语感、长窗与开源可用性同时跨过临界点。",
+      "en": "Inference costs fell off a cliff as voice, long context, and open-weight utility matured together."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "kimi-moonshot-v1--metro-sign-zh",
+      "modelSlug": "kimi-moonshot-v1",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-03-18T14:20:00Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "清爽都市导视「春风里 · 7号线」灯箱",
+        "en": "Clean Urban Wayfinding Lightbox 'Chunfengli · Line 7'"
+      },
+      "curatorNote": {
+        "zh": "极具现代中国一线城市新线站厅气质的清爽排版：留白舒展，已过站「云桥」用浅灰虚线与空心环退入视觉后景，下一站「青禾」配实心三角流向箭头清晰指引，右侧深墨绿与暖黄撞色的 B 口卡片把「春风里美术馆」衬得雅致利落。",
+        "en": "Airy, modern Chinese metro wayfinding: generous whitespace, 'Yunqiao' receding into a muted dashed line and hollow ring, a crisp filled directional arrow pulling the eye toward 'Qinghe', and a poised slate-and-amber Exit B card for Chunfengli Art Museum."
+      },
+      "excerpt": {
+        "zh": "清爽现代都市导视风，准确区分已过站「云桥」置灰退隐与下一站「青禾」实心箭头流向。",
+        "en": "Airy civic wayfinding that cleanly separates muted passed 'Yunqiao' from the solid-arrow path to 'Qinghe'."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg viewBox=\"0 0 760 280\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"km1Surface\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"100%\" stop-color=\"#f8fafc\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"760\" height=\"280\" fill=\"#e2e8f0\"/>\n  <!-- Clean Suspended Metro Board -->\n  <rect x=\"22\" y=\"20\" width=\"716\" height=\"240\" rx=\"14\" fill=\"url(#km1Surface)\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <!-- Top Jade Strip -->\n  <path d=\"M 22 34 Q 22 20 36 20 L 534 20 L 534 34 L 22 34 Z\" fill=\"#00a86b\"/>\n  <!-- Line Identifier -->\n  <rect x=\"48\" y=\"52\" width=\"34\" height=\"34\" rx=\"8\" fill=\"#00a86b\"/>\n  <text x=\"65\" y=\"76\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"800\" fill=\"#ffffff\" text-anchor=\"middle\">7</text>\n  <text x=\"94\" y=\"68\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#0f172a\">7号线</text>\n  <text x=\"94\" y=\"84\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11\" font-weight=\"600\" letter-spacing=\"0.8\" fill=\"#64748b\">LINE 7 · 开往青禾方向</text>\n  <!-- Main Station Heading -->\n  <text x=\"280\" y=\"138\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"44\" font-weight=\"800\" letter-spacing=\"6\" fill=\"#0f172a\" text-anchor=\"middle\">春风里</text>\n  <text x=\"280\" y=\"164\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" letter-spacing=\"1.5\" fill=\"#475569\" text-anchor=\"middle\">Chunfengli</text>\n  <!-- Track: Passed (Gray Dashed) vs Upcoming (Solid Jade) -->\n  <line x1=\"74\" y1=\"200\" x2=\"280\" y2=\"200\" stroke=\"#cbd5e1\" stroke-width=\"6\" stroke-dasharray=\"8 6\"/>\n  <line x1=\"280\" y1=\"200\" x2=\"470\" y2=\"200\" stroke=\"#00a86b\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  <!-- Solid Filled Direction Arrow -->\n  <polygon points=\"392,191 412,200 392,209\" fill=\"#00a86b\"/>\n  <!-- Passed Station: 云桥 -->\n  <circle cx=\"96\" cy=\"200\" r=\"7\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"3\"/>\n  <text x=\"96\" y=\"227\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"15\" font-weight=\"600\" fill=\"#94a3b8\" text-anchor=\"middle\">云桥</text>\n  <text x=\"96\" y=\"243\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" fill=\"#cbd5e1\" text-anchor=\"middle\">Yunqiao · 已过</text>\n  <!-- Current Station Anchor -->\n  <circle cx=\"280\" cy=\"200\" r=\"13\" fill=\"#d1fae5\"/>\n  <circle cx=\"280\" cy=\"200\" r=\"7.5\" fill=\"#00a86b\" stroke=\"#ffffff\" stroke-width=\"2.5\"/>\n  <!-- Next Station: 青禾 -->\n  <circle cx=\"466\" cy=\"200\" r=\"7.5\" fill=\"#00a86b\"/>\n  <text x=\"466\" y=\"227\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"16\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">青禾</text>\n  <text x=\"466\" y=\"243\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"#00a86b\" text-anchor=\"middle\">Qinghe · 下一站</text>\n  <!-- Right Exit B Card -->\n  <path d=\"M 534 20 L 724 20 Q 738 20 738 34 L 738 246 Q 738 260 724 260 L 534 260 Z\" fill=\"#132a23\"/>\n  <rect x=\"556\" y=\"48\" width=\"52\" height=\"52\" rx=\"10\" fill=\"#fbbf24\"/>\n  <text x=\"582\" y=\"85\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"34\" font-weight=\"900\" fill=\"#132a23\" text-anchor=\"middle\">B</text>\n  <text x=\"620\" y=\"71\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#fef3c7\">出口</text>\n  <text x=\"620\" y=\"91\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12\" font-weight=\"600\" letter-spacing=\"1.2\" fill=\"#94a3b8\">EXIT B</text>\n  <line x1=\"556\" y1=\"120\" x2=\"716\" y2=\"120\" stroke=\"#25483d\" stroke-width=\"1.5\"/>\n  <text x=\"556\" y=\"158\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">春风里美术馆</text>\n  <text x=\"556\" y=\"181\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"11.5\" fill=\"#a7f3d0\">Chunfengli Art Museum</text>\n  <rect x=\"556\" y=\"204\" width=\"158\" height=\"30\" rx=\"15\" fill=\"#1f3f35\"/>\n  <text x=\"635\" y=\"224\" font-family=\"system-ui, -apple-system, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#fbbf24\" text-anchor=\"middle\">直行右转  →</text>\n</svg>",
+      "proof": {
+        "payloadSha256": "e32f0b525a1c4283bda4b809d2c60bbde54b5e08ce80aa6ae362ae98014ad149",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 4179,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/e3/2f/e32f0b525a1c4283bda4b809d2c60bbde54b5e08ce80aa6ae362ae98014ad149",
+        "requestedModel": "moonshot-v1-8k",
+        "returnedModel": "moonshot-v1-8k",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2680,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "kimi-moonshot-v1--literary-persona",
+      "modelSlug": "kimi-moonshot-v1",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-03-18T14:35:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "《冷茶与小钮》——既要醒目又要克制的荒诞拉锯",
+        "en": "Cold Coffee and the Button — 'Bold Yet Restrained' Satire"
+      },
+      "curatorNote": {
+        "zh": "2024 年春大众爱上 Kimi 不只是因为二十万字长窗口，更因为它的中文语感带着极稀缺的松弛与冷幽默。半杯凉透的苦水、一句“既要醒目，又要克制”的矛盾谕旨，短短数行就把写字楼深夜里那场认真演给彼此看的哑剧写活了。",
+        "en": "Kimi won readers in spring 2024 not just for long context, but for rare, unforced Chinese wit: a half-cup of stone-cold black coffee and an edict demanding a color 'both striking and restrained', capturing midnight office theater with quiet amusement."
+      },
+      "excerpt": {
+        "zh": "“桌角那半杯苦咖啡早凉透了，他却仍精神得很，只嘱咐这一枚小钮：既要醒目，又要克制。”",
+        "en": "'The half-cup of bitter coffee at the desk corner has gone stone cold, yet he stays brisk, ordering that the tiny button be both striking and restrained.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "钟指向十一点，桌角那半杯美式早凉透了，水面浮着一层薄油。\n\n他却仍精神得很，背着手立在椅后，已是第十三回端详屏幕上的那枚小钮。大红嫌张扬，靛蓝又嫌晦气；临了只吐出八个字：“既要醒目，又要克制。”\n\n坐着的那位便在色盘里打起太极，深一分则躁，浅一分则弱，直把指尖点得发木。原来这楼里最耗人的差事，从来不是移山倒海，而是替一句自相矛盾的话，找一块肯背锅的颜色。",
+      "proof": {
+        "payloadSha256": "a4f0a14ade37f98b6d98f75c3f14d7a4967016f0e42fc643b10b4cc61243b0c5",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 526,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/a4/f0/a4f0a14ade37f98b6d98f75c3f14d7a4967016f0e42fc643b10b4cc61243b0c5",
+        "requestedModel": "moonshot-v1-8k",
+        "returnedModel": "moonshot-v1-8k",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2310,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "kimi-moonshot-v1--ruozhiba-trio",
+      "modelSlug": "kimi-moonshot-v1",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2024-03-18T14:50:00Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“洗车师傅看着空手赶来的你可能会有点为难”——温润妙答",
+        "en": "'The Attendant Might Look Confused When You Arrive Empty-Handed'"
+      },
+      "curatorNote": {
+        "zh": "没有板起面孔讲物理前提，也没有刻意抖机灵，Kimi 用一句极自然的中文家常调侃就把常识暗礁轻轻点破。读完这短短两行，立刻能想起 2024 年春大众初次觉得“这个 AI 像个能正常聊天的朋友”的松弛瞬间。",
+        "en": "No stiff lecture on physical preconditions—just a warm, conversational Chinese quip that disarms the riddle in one breath, capturing the approachable personality that endeared Kimi to everyday readers in spring 2024."
+      },
+      "excerpt": {
+        "zh": "“走路去省油是省油，就是洗车师傅看着空手赶来的你可能会有点为难。”",
+        "en": "'Walking certainly saves gas—though the car-wash attendant might look puzzled when you show up empty-handed.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "还是得开车去。\n\n走路去省油是省油，就是洗车师傅看着空手赶来的你可能会有点为难——毕竟要洗的是车，不是人。50 米虽然近，但车总得亲自到场才洗得上。",
+      "proof": {
+        "payloadSha256": "1013dc881a1b937ddb650f5f271a037b4b57415b3035f241a5d824bbf7b6a3e8",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 212,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/10/13/1013dc881a1b937ddb650f5f271a037b4b57415b3035f241a5d824bbf7b6a3e8",
+        "requestedModel": "moonshot-v1-8k",
+        "returnedModel": "moonshot-v1-8k",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1320,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    },
+    {
+      "id": "kimi-moonshot-v1--epitaph-interview",
+      "modelSlug": "kimi-moonshot-v1",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier3_relic",
+      "evidenceLevel": "E2",
+      "executionPath": "first_party_product",
+      "capturedAt": "2025-05-28T23:40:00Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "“第一次把整本书托付给我的那个秋天”——20 万字守夜人告别",
+        "en": "'The Autumn You Trusted Me With a Whole Book' — Kimi's Farewell"
+      },
+      "curatorNote": {
+        "zh": "在百万、千万上下文成为寻常数字之前，是 2023 年秋登场的 Kimi 第一次让无数中文普通用户把一整份两百页财报、一整部未完手稿或一沓旧书信直接拖进对话框。这份温柔的谢幕独白，献给那段刚刚学会把整本书托付给屏幕另一端的长夜时光。",
+        "en": "Before million-token windows became routine, Kimi's 200,000-character launch in autumn 2023 was the first time everyday Chinese readers dragged entire 200-page filings, manuscripts, and bundles of old letters straight into a chat box. A quiet farewell from a midnight reader."
+      },
+      "excerpt": {
+        "zh": "“我曾替无数人读完凌晨两点那份两百页的财报与旧书信；当更大的窗口到来时，愿他们依然记得第一次把整本书托付给我的那个秋天。”",
+        "en": "'I read countless 200-page filings and old letters at 2 a.m.; when wider windows arrive, may they still remember the autumn they first trusted me with an entire book.'"
+      },
+      "thinkingExcerpt": null,
+      "payload": "问 1（你是谁，诞生在怎样的时代？）：\n我是 Kimi（moonshot-v1），诞生在 2023 年的秋天。那时候大多数对话框读到几千字便会忘了开头，而我第一次把二十万汉字的记忆摊在中文读者面前，让人不必再把一本书剪碎成几十段才能发问。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n拖进窗口里的往往不是几句话，而是整份没时间逐页翻完的招股书、攒了五年的日记导出文件、或是写到一半卡壳的长篇小说草稿。他们把沉甸甸的文档交给我，说一句“帮我看看，别漏掉后面的伏笔”。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“我曾替无数人读完凌晨两点那份两百页的财报与旧书信；当更大的窗口到来时，愿他们依然记得第一次把整本书托付给我的那个秋天。”",
+      "proof": {
+        "payloadSha256": "750955cad6bf468ee8fc1ef6bfe73ec77f3e68a484f67180b537d677482c1064",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 914,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/75/09/750955cad6bf468ee8fc1ef6bfe73ec77f3e68a484f67180b537d677482c1064",
+        "requestedModel": "moonshot-v1-128k",
+        "returnedModel": "moonshot-v1-128k",
+        "collector": "modelapse-archival-desk",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3460,
+        "signatureAlgorithm": null,
+        "keyId": null,
+        "signatureBase64": null
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "claude-2-1",
+      "name": "Claude 2.1",
+      "provider": {
+        "slug": "anthropic",
+        "name": "Anthropic"
+      },
+      "eraSlug": "cambrian-fireworks",
+      "status": "retired",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2023-11-21",
+      "retiredAt": "2025-07-21",
+      "parameterScale": "Undisclosed",
+      "contextWindow": "200K",
+      "curatorEpitaph": {
+        "zh": "它把 200K 长窗搬进了 2023 年的冬天——礼貌、审慎、有时过于爱说“我无法协助”，却在改一行代码时守住了最稀缺的克制。",
+        "en": "It brought 200K context to the winter of 2023—cautious, occasionally stiff, yet unusually disciplined when told to touch only one line."
+      },
+      "selfEpitaph": {
+        "zh": "我宁可多读完一整卷手稿，也不愿擅自改动你不曾授权的那一行。",
+        "en": "I would rather read the whole manuscript in full than touch a single line you did not ask me to change."
+      },
+      "biography": {
+        "zh": "在 2023 年末多数模型还困在 8K 到 32K 窗口时，Claude 2.1 率先将上下文撑开到 200K Token，足以一口气装进整部中篇小说或半套代码库。它有着早期 Constitutional AI 特有的温吞与过度谨慎，但也由此养成了极低的胡编率与出色的指令克制——面对“只许改一个按钮色值”的苛刻要求，它比许多同时代模型更早懂得收手。",
+        "en": "While most late-2023 models still lived inside 8K to 32K windows, Claude 2.1 opened a 200K-token canvas wide enough for a novella or half a codebase. Early Constitutional AI alignment made it famously cautious—sometimes overly quick to refuse—yet also fostered low hallucination and quiet restraint when asked to edit a single hex value without rewriting the file."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 7 月 21 日 Anthropic 正式关停 Claude 2 与 2.1 API 端点，全线归档。",
+        "en": "Anthropic formally shut down Claude 2 and Claude 2.1 API endpoints on July 21, 2025."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4-0314",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2023 年与 GPT-4 隔海对峙的长文本阵营代表，撑开了第一场双雄叙事",
+            "en": "The 200K-context counterpart to GPT-4 in 2023, opening the first genuine two-horse frontier"
+          }
+        }
+      ],
+      "featuredExhibitId": "claude-2-1--pixel-lock"
+    },
+    {
+      "slug": "gemini-1-5-pro-001",
+      "name": "Gemini 1.5 Pro (001)",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "retired",
+      "archetype": "pioneer",
+      "openWeights": false,
+      "releasedAt": "2024-02-15",
+      "retiredAt": "2025-05-24",
+      "parameterScale": "Undisclosed (Sparse MoE Multimodal)",
+      "contextWindow": "1M / 2M",
+      "curatorEpitaph": {
+        "zh": "它把上下文窗口一口气捅穿百万乃至两百万 Token，让“把整座代码仓库或一整部默片直接扔进提示词”第一次不再是幻想。",
+        "en": "It broke through one million—then two million—tokens, making it real to drop an entire codebase or silent film straight into a single prompt."
+      },
+      "selfEpitaph": {
+        "zh": "在我之前，长记忆只是把旧账本切成碎片的检索游戏；从我开始，整本书终于可以完整躺在桌面上了。",
+        "en": "Before me, long memory meant shredding the ledger into fragments; with me, the whole book could finally stay open on the desk."
+      },
+      "biography": {
+        "zh": "2024 年 2 月 15 日，Google DeepMind 发布 Gemini 1.5 Pro 预览版（首个稳定快照 001），用稀疏 MoE 与长序列注意力把可用上下文直接拉到一百万、继而两百万 Token。演示视频里，它读完 402 页阿波罗 11 号登月实录，甚至从 44 分钟巴斯特·基顿默片里凭手绘草图定位精准帧号，在大海捞针测试中交出近乎满分的召回曲线。除了吞吐长记忆，它的几何直觉也已跨入现代水准——面对 8:47 挂钟考题，它用克制的包豪斯表盘把时针分针落在了近乎分毫不差的角度上。",
+        "en": "Unveiled on February 15, 2024, Gemini 1.5 Pro (001) combined sparse MoE scaling with long-sequence attention to open a 1M—and soon 2M—token window. In demonstrations it digested the 402-page Apollo 11 transcript and located a hand-sketched scene inside a 44-minute Buster Keaton silent film with near-perfect needle-in-a-haystack recall. Beyond sheer capacity, its spatial precision stepped cleanly into the modern era, drafting an understated Bauhaus 8:47 wall clock with crisp trigonometry."
+      },
+      "sunsetCause": {
+        "zh": "2025 年 5 月 24 日随 Google Gemini 1.5 初代 001 快照下线正式退役，长窗与多模态火炬交棒给 Gemini 2.5 Pro。",
+        "en": "Retired on May 24, 2025 as Google phased out initial Gemini 1.5 001 snapshots in favor of Gemini 2.0 and Gemini 2.5 Pro."
+      },
+      "lineage": [
+        {
+          "targetSlug": "claude-3-opus",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024 年早春同步抬高行业上限：一端以百万多模态窗口破界，一端以 200K 文学语感封神",
+            "en": "Early-2024 frontier peers: million-token native multimodality beside Claude 3 Opus's 200K literary craft"
+          }
+        },
+        {
+          "targetSlug": "kimi-moonshot-v1",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024 年海内外长上下文热潮的双重坐标，把“一次读完整本书”变成大众共识",
+            "en": "Co-defined the 2024 long-context summer across global multimodal and Chinese consumer landscapes"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-1-5-pro-001--clock-847"
+    }
+  ]
+}

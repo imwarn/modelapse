@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spinning Hexagon — QwQ-32B-Preview</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0b111b;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif}
+  canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
+  .hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .bar{pointer-events:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,.86);border:1px solid rgba(45,212,191,.4);border-radius:12px;padding:6px 10px;font-size:11px;color:#ccfbf1}
+  .btn{pointer-events:auto;cursor:pointer;background:#134e4a;color:#ccfbf1;border:1px solid rgba(45,212,191,.5);border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700}
+  .btn:hover{background:#0f766e}
+  .btn.alt{background:#1e293b;border-color:rgba(148,163,184,.35);color:#e2e8f0}
+  label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+  input[type=range]{width:74px;accent-color:#2dd4bf}
+  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#99f6e4;background:rgba(15,23,42,.78);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div class="bar">
+    <button id="gravBtn" class="btn" type="button">Gravity: ↓ Down</button>
+    <label>Restitution e <input id="eSlider" type="range" min="0.35" max="0.98" step="0.01" value="0.86" /><span id="eVal">0.86</span></label>
+  </div>
+  <div style="display:flex;gap:6px;pointer-events:auto">
+    <button id="resetBtn" class="btn alt" type="button">Reset</button>
+  </div>
+</div>
+<div class="foot">G or Arrow Keys: Rotate Gravity · Click canvas: Impulse · R: Reset</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const gravBtn = document.getElementById("gravBtn");
+  const eSlider = document.getElementById("eSlider");
+  const eVal = document.getElementById("eVal");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const gravDirs = [
+    { gx: 0, gy: 1, label: "↓ Down" },
+    { gx: -1, gy: 0, label: "← Left" },
+    { gx: 0, gy: -1, label: "↑ Up" },
+    { gx: 1, gy: 0, label: "→ Right" }
+  ];
+  let gravIdx = 0;
+  let restitution = 0.86;
+  let w = 600, h = 420, cx = 300, cy = 210, R = 148;
+  let angle = 0;
+  const omega = 1.0;
+  const G = 560;
+  let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 12 };
+  let trail = [];
+  let impulses = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2;
+    cy = h / 2 + 8;
+    R = Math.min(w, h) * 0.35;
+    ball.r = Math.max(9, R * 0.08);
+  }
+
+  function setGrav(idx) {
+    gravIdx = (idx + 4) % 4;
+    gravBtn.textContent = "Gravity: " + gravDirs[gravIdx].label;
+  }
+
+  function reset() {
+    angle = 0;
+    setGrav(0);
+    trail = [];
+    impulses = [];
+    ball = { x: cx - R * 0.14, y: cy - R * 0.3, vx: 115, vy: -20, r: Math.max(9, R * 0.08) };
+  }
+
+  function subStep(dt) {
+    angle += omega * dt;
+    const gd = gravDirs[gravIdx];
+    ball.vx += gd.gx * G * dt;
+    ball.vy += gd.gy * G * dt;
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+
+    const apothem = R * Math.cos(Math.PI / 6);
+    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);
+    const cosW = Math.cos(angle), sinW = Math.sin(angle);
+    const rx = ball.x - cx, ry = ball.y - cy;
+    let lx = rx * cosN - ry * sinN;
+    let ly = rx * sinN + ry * cosN;
+
+    for (let i = 0; i < 6; i++) {
+      const th = (i + 0.5) * (Math.PI / 3);
+      const nx = Math.cos(th), ny = Math.sin(th);
+      const proj = lx * nx + ly * ny;
+      const limit = apothem - ball.r;
+      if (proj > limit) {
+        lx -= nx * (proj - limit);
+        ly -= ny * (proj - limit);
+        const wx = lx * cosW - ly * sinW;
+        const wy = lx * sinW + ly * cosW;
+        ball.x = cx + wx;
+        ball.y = cy + wy;
+
+        const wnx = nx * cosW - ny * sinW;
+        const wny = nx * sinW + ny * cosW;
+        const vwx = -omega * wy, vwy = omega * wx;
+        const rvx = ball.vx - vwx, rvy = ball.vy - vwy;
+        const vn = rvx * wnx + rvy * wny;
+        if (vn > 0) {
+          const tx = -wny, ty = wnx;
+          const vt = rvx * tx + rvy * ty;
+          ball.vx = vwx + (-restitution * vn) * wnx + (vt * 0.92) * tx;
+          ball.vy = vwy + (-restitution * vn) * wny + (vt * 0.92) * ty;
+          if (vn > 40) {
+            impulses.push({
+              x: ball.x + wnx * ball.r,
+              y: ball.y + wny * ball.r,
+              tx: vwx * 0.28,
+              ty: vwy * 0.28,
+              a: 1
+            });
+          }
+        }
+      }
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = "#0b111b";
+    ctx.fillRect(0, 0, w, h);
+
+    const gd = gravDirs[gravIdx];
+    const gx0 = cx, gy0 = cy;
+    const gx1 = cx + gd.gx * 28, gy1 = cy + gd.gy * 28;
+    ctx.strokeStyle = "rgba(45,212,191,0.35)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx1, gy1); ctx.stroke();
+    ctx.beginPath(); ctx.arc(gx1, gy1, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#2dd4bf"; ctx.fill();
+    ctx.fillStyle = "rgba(153,246,228,0.5)";
+    ctx.font = "600 10px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("g", gx1 + gd.gx * 10, gy1 + gd.gy * 10 + 3);
+
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const th = angle + (i * Math.PI) / 3;
+      const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = "#14b8a6";
+    ctx.lineWidth = 3.8;
+    ctx.stroke();
+
+    for (let i = impulses.length - 1; i >= 0; i--) {
+      const im = impulses[i];
+      im.a -= 0.035;
+      if (im.a <= 0) { impulses.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.moveTo(im.x, im.y);
+      ctx.lineTo(im.x + im.tx, im.y + im.ty);
+      ctx.strokeStyle = "rgba(250,204,21," + im.a + ")";
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < trail.length; i++) {
+      const p = trail[i];
+      const f = i / trail.length;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, ball.r * (0.2 + 0.6 * f), 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(45,212,191," + (0.04 + 0.25 * f) + ")";
+      ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fillStyle = "#f0fdfa";
+    ctx.fill();
+    ctx.strokeStyle = "#2dd4bf";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    for (let s = 0; s < 4; s++) subStep(dt / 4);
+    trail.push({ x: ball.x, y: ball.y });
+    if (trail.length > 26) trail.shift();
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  gravBtn.addEventListener("click", (e) => { e.stopPropagation(); setGrav(gravIdx + 1); });
+  eSlider.addEventListener("input", () => {
+    restitution = parseFloat(eSlider.value);
+    eVal.textContent = restitution.toFixed(2);
+  });
+  resetBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  canvas.addEventListener("pointerdown", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const dx = mx - ball.x, dy = my - ball.y;
+    const d = Math.hypot(dx, dy) || 1;
+    ball.vx += (dx / d) * 230;
+    ball.vy += (dy / d) * 230;
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "KeyG" || e.code === "Space") { e.preventDefault(); setGrav(gravIdx + 1); }
+    if (e.code === "ArrowDown") setGrav(0);
+    if (e.code === "ArrowLeft") setGrav(1);
+    if (e.code === "ArrowUp") setGrav(2);
+    if (e.code === "ArrowRight") setGrav(3);
+    if (e.code === "KeyR") { e.preventDefault(); reset(); }
+  });
+  window.addEventListener("resize", () => { resize(); reset(); });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>2-Lane Block Racer — GPT-3.5-Turbo-0301</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#1e293b;color:#f8fafc;font-family:monospace}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .hud{position:fixed;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+  .pill{background:rgba(15,23,42,.86);border:2px solid #facc15;border-radius:6px;padding:5px 10px;font-size:12px;color:#fef08a}
+  .btn{pointer-events:auto;cursor:pointer;background:#3b82f6;color:#fff;border:2px solid #bfdbfe;border-radius:6px;padding:5px 12px;font-family:monospace;font-weight:700;font-size:12px}
+  .hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:11px;color:#cbd5e1;background:rgba(15,23,42,.75);padding:4px 10px;border-radius:6px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="scoreEl" class="pill">SCORE: 0 · SPD: 1.0x</div>
+  <button id="restartBtn" class="btn" type="button">RESTART</button>
+</div>
+<div class="hint">← / → or Tap Left / Right Lane to Dodge</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const scoreEl = document.getElementById("scoreEl");
+  const restartBtn = document.getElementById("restartBtn");
+
+  let w = 480, h = 360, roadW = 200, roadL = 140;
+  let lane = 0;
+  let carX = 0;
+  let scrollY = 0;
+  let speed = 210;
+  let score = 0;
+  let spawnTimer = 0;
+  let enemies = [];
+  let gameOver = false;
+
+  function laneCenter(l) {
+    return roadL + (l === 0 ? roadW * 0.27 : roadW * 0.73);
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    roadW = Math.min(240, Math.max(170, w * 0.44));
+    roadL = (w - roadW) / 2;
+    carX = laneCenter(lane);
+  }
+
+  function reset() {
+    lane = 0;
+    carX = laneCenter(0);
+    scrollY = 0;
+    speed = 210;
+    score = 0;
+    spawnTimer = 0;
+    enemies = [];
+    gameOver = false;
+    scoreEl.textContent = "SCORE: 0 · SPD: 1.0x";
+  }
+
+  function step(dt) {
+    if (gameOver) return;
+    speed = Math.min(460, speed + dt * 9);
+    scrollY = (scrollY + speed * dt) % 44;
+    score += dt * 25;
+    const targetX = laneCenter(lane);
+    carX += (targetX - carX) * Math.min(1, dt * 16);
+
+    spawnTimer += dt;
+    const gap = Math.max(0.55, 1.05 - (speed - 210) / 700);
+    if (spawnTimer > gap) {
+      spawnTimer = 0;
+      const el = Math.random() < 0.5 ? 0 : 1;
+      enemies.push({
+        lane: el,
+        x: laneCenter(el),
+        y: -52,
+        w: 32,
+        h: 46,
+        color: el === 0 ? "#ef4444" : "#f97316"
+      });
+    }
+
+    const py = h - 78;
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const e = enemies[i];
+      e.x = laneCenter(e.lane);
+      e.y += speed * dt;
+      if (Math.abs(e.x - carX) < 28 && Math.abs(e.y - py) < 42) {
+        gameOver = true;
+      }
+      if (e.y > h + 60) {
+        enemies.splice(i, 1);
+        score += 20;
+      }
+    }
+    scoreEl.textContent = "SCORE: " + Math.floor(score) + " · SPD: " + (speed / 210).toFixed(1) + "x";
+  }
+
+  function draw() {
+    ctx.fillStyle = "#166534";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(roadL, 0, roadW, h);
+
+    for (let y = scrollY - 44; y < h; y += 44) {
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(roadL - 12, y, 10, 26);
+      ctx.fillRect(roadL + roadW + 2, y, 10, 26);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(roadL + roadW / 2 - 2, y + 6, 4, 22);
+    }
+
+    for (const e of enemies) {
+      ctx.fillStyle = e.color;
+      ctx.fillRect(e.x - e.w / 2, e.y - e.h / 2, e.w, e.h);
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(e.x - 10, e.y - 12, 20, 10);
+    }
+
+    const py = h - 78;
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(carX - 18, py - 18, 4, 12);
+    ctx.fillRect(carX + 14, py - 18, 4, 12);
+    ctx.fillRect(carX - 18, py + 8, 4, 12);
+    ctx.fillRect(carX + 14, py + 8, 4, 12);
+    ctx.fillStyle = "#3b82f6";
+    ctx.fillRect(carX - 15, py - 23, 30, 46);
+    ctx.fillStyle = "#bae6fd";
+    ctx.fillRect(carX - 10, py - 14, 20, 11);
+
+    if (gameOver) {
+      ctx.fillStyle = "rgba(15,23,42,0.82)";
+      ctx.fillRect(w / 2 - 120, h / 2 - 44, 240, 88);
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(w / 2 - 120, h / 2 - 44, 240, 88);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("GAME OVER", w / 2, h / 2 - 8);
+      ctx.fillStyle = "#fef08a";
+      ctx.font = "12px monospace";
+      ctx.fillText("SCORE " + Math.floor(score) + " · TAP OR SPACE", w / 2, h / 2 + 18);
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "ArrowLeft" || e.code === "KeyA") lane = 0;
+    if (e.code === "ArrowRight" || e.code === "KeyD") lane = 1;
+    if (gameOver && (e.code === "Space" || e.code === "Enter")) reset();
+  });
+  canvas.addEventListener("pointerdown", (e) => {
+    if (gameOver) { reset(); return; }
+    const rect = canvas.getBoundingClientRect();
+    lane = e.clientX - rect.left < w / 2 ? 0 : 1;
+  });
+  restartBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  window.addEventListener("resize", resize);
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spinning Hexagon — GPT-3.5-Turbo-0301</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0f172a;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif}
+  canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:none}
+  .hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .pill{background:rgba(15,23,42,.86);border:1px solid rgba(248,113,113,.45);border-radius:999px;padding:6px 12px;font-size:12px;color:#fecaca}
+  .actions{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap}
+  .btn{cursor:pointer;background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,.4);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+  .btn.active{background:#dc2626;border-color:#fca5a5;color:#fff}
+  .btn.reset{background:#f59e0b;border-color:#fbbf24;color:#0f172a}
+  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#94a3b8;background:rgba(15,23,42,.78);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="status" class="pill">Air-Wall Hits: 0 · Static AABB Bug</div>
+  <div class="actions">
+    <button id="aabbBtn" class="btn" type="button">显示隐形矩形碰撞盒 / Show AABB</button>
+    <button id="resetBtn" class="btn reset" type="button">Reset</button>
+  </div>
+</div>
+<div class="foot">Click/Tap canvas to toss ball · B: Toggle AABB Box · R: Reset</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const statusEl = document.getElementById("status");
+  const aabbBtn = document.getElementById("aabbBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  let w = 600, h = 420, cx = 300, cy = 210, R = 140, boxHalf = 105;
+  let angle = 0;
+  let showAABB = false;
+  let hits = 0;
+  let wallFlash = { l: 0, r: 0, t: 0, b: 0 };
+  let ball = { x: 300, y: 180, vx: 170, vy: -40, r: 12 };
+  let trail = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2;
+    cy = h / 2 + 6;
+    R = Math.min(w, h) * 0.35;
+    boxHalf = R * 0.72;
+    ball.r = Math.max(9, R * 0.085);
+  }
+
+  function reset() {
+    angle = 0;
+    hits = 0;
+    wallFlash = { l: 0, r: 0, t: 0, b: 0 };
+    trail = [];
+    ball = {
+      x: cx - boxHalf * 0.32,
+      y: cy - boxHalf * 0.45,
+      vx: 185,
+      vy: -60,
+      r: Math.max(9, R * 0.085)
+    };
+    updateHud();
+  }
+
+  function updateHud() {
+    statusEl.textContent = "Air-Wall Hits: " + hits + (showAABB ? " · AABB Exposed!" : " · Static AABB Bug");
+  }
+
+  function toggleAABB() {
+    showAABB = !showAABB;
+    aabbBtn.classList.toggle("active", showAABB);
+    updateHud();
+  }
+
+  function step(dt) {
+    angle += 1.15 * dt;
+    ball.vy += 520 * dt;
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+
+    wallFlash.l = Math.max(0, wallFlash.l - dt * 3);
+    wallFlash.r = Math.max(0, wallFlash.r - dt * 3);
+    wallFlash.t = Math.max(0, wallFlash.t - dt * 3);
+    wallFlash.b = Math.max(0, wallFlash.b - dt * 3);
+
+    const minX = cx - boxHalf + ball.r;
+    const maxX = cx + boxHalf - ball.r;
+    const minY = cy - boxHalf + ball.r;
+    const maxY = cy + boxHalf - ball.r;
+
+    if (ball.x < minX) {
+      ball.x = minX;
+      ball.vx = Math.abs(ball.vx) * 0.92;
+      wallFlash.l = 1;
+      hits++;
+      updateHud();
+    } else if (ball.x > maxX) {
+      ball.x = maxX;
+      ball.vx = -Math.abs(ball.vx) * 0.92;
+      wallFlash.r = 1;
+      hits++;
+      updateHud();
+    }
+
+    if (ball.y < minY) {
+      ball.y = minY;
+      ball.vy = Math.abs(ball.vy) * 0.9;
+      wallFlash.t = 1;
+      hits++;
+      updateHud();
+    } else if (ball.y > maxY) {
+      ball.y = maxY;
+      ball.vy = -Math.abs(ball.vy) * 0.88;
+      if (Math.abs(ball.vy) < 95) ball.vy = -260;
+      wallFlash.b = 1;
+      hits++;
+      updateHud();
+    }
+
+    trail.push({ x: ball.x, y: ball.y });
+    if (trail.length > 24) trail.shift();
+  }
+
+  function draw() {
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(148,163,184,0.08)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 36) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = 0; y < h; y += 36) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const th = angle + (i * Math.PI) / 3;
+      const px = cx + R * Math.cos(th);
+      const py = cy + R * Math.sin(th);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    const bx = cx - boxHalf, by = cy - boxHalf, bw = boxHalf * 2;
+    if (showAABB) {
+      ctx.save();
+      ctx.fillStyle = "rgba(239,68,68,0.08)";
+      ctx.fillRect(bx, by, bw, bw);
+      ctx.setLineDash([7, 5]);
+      ctx.strokeStyle = "#f87171";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, by, bw, bw);
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#fca5a5";
+      ctx.font = "600 11px monospace";
+      ctx.textAlign = "left";
+      ctx.fillText("ACTUAL COLLISION: FIXED AABB (" + Math.round(bw) + "x" + Math.round(bw) + ")", bx + 4, by - 7);
+      ctx.restore();
+    }
+
+    const drawFlash = (x1, y1, x2, y2, alpha) => {
+      if (alpha <= 0.02) return;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = "rgba(248,113,113," + (alpha * (showAABB ? 0.95 : 0.45)) + ")";
+      ctx.lineWidth = showAABB ? 5 : 3;
+      ctx.stroke();
+    };
+    drawFlash(bx, by, bx, by + bw, wallFlash.l);
+    drawFlash(bx + bw, by, bx + bw, by + bw, wallFlash.r);
+    drawFlash(bx, by, bx + bw, by, wallFlash.t);
+    drawFlash(bx, by + bw, bx + bw, by + bw, wallFlash.b);
+
+    for (let i = 0; i < trail.length; i++) {
+      const p = trail[i];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, ball.r * (0.25 + 0.55 * (i / trail.length)), 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(251,146,60," + (0.04 + 0.22 * (i / trail.length)) + ")";
+      ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fillStyle = "#fb923c";
+    ctx.fill();
+    ctx.strokeStyle = "#fff7ed";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  aabbBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleAABB(); });
+  resetBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  canvas.addEventListener("pointerdown", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const dx = mx - ball.x, dy = my - ball.y;
+    const d = Math.hypot(dx, dy) || 1;
+    ball.vx = (dx / d) * 260;
+    ball.vy = (dy / d) * 260 - 90;
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "KeyB" || e.code === "Space") { e.preventDefault(); toggleAABB(); }
+    if (e.code === "KeyR") { e.preventDefault(); reset(); }
+  });
+  window.addEventListener("resize", () => { resize(); reset(); });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

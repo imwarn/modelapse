@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spinning Hexagon — Qwen 2.5 72B</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0c0f1d;color:#eef2ff;font-family:system-ui,-apple-system,sans-serif}
+  canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+  .hud{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+  .meter{background:rgba(15,23,42,.86);border:1px solid rgba(129,140,248,.4);border-radius:12px;padding:6px 12px;font-size:11px;display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+  .ebar{width:84px;height:8px;background:#1e1b4b;border-radius:99px;overflow:hidden;display:flex}
+  .eke{height:100%;background:#38bdf8;width:50%}
+  .epe{height:100%;background:#a855f7;width:30%}
+  .actions{display:flex;gap:6px;pointer-events:auto}
+  .btn{cursor:pointer;background:#4f46e5;color:#fff;border:none;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:700}
+  .btn.alt{background:#1e293b;border:1px solid rgba(148,163,184,.35);color:#cbd5e1}
+  .foot{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:#a5b4fc;background:rgba(15,23,42,.78);padding:4px 12px;border-radius:999px;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div class="meter">
+    <span id="fpsEl">60 FPS</span>
+    <span id="cntEl">Balls: 1/10</span>
+    <span>E(KE+PE)</span>
+    <div class="ebar"><div id="keBar" class="eke"></div><div id="peBar" class="epe"></div></div>
+  </div>
+  <div class="actions">
+    <button id="pauseBtn" class="btn alt" type="button">Pause</button>
+    <button id="resetBtn" class="btn" type="button">Reset</button>
+  </div>
+</div>
+<div class="foot">Click or Drag anywhere to launch colored ball · Space: Pause · R: Reset</div>
+<script>
+(() => {
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const fpsEl = document.getElementById("fpsEl");
+  const cntEl = document.getElementById("cntEl");
+  const keBar = document.getElementById("keBar");
+  const peBar = document.getElementById("peBar");
+  const pauseBtn = document.getElementById("pauseBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const colors = ["#60a5fa", "#a78bfa", "#34d399", "#fbbf24", "#f472b6", "#22d3ee", "#fb7185", "#a3e635"];
+  let w = 600, h = 420, cx = 300, cy = 210, R = 148;
+  let angle = 0;
+  const omega = 0.92;
+  const gravity = 550;
+  let paused = false;
+  let balls = [];
+  let drag = null;
+  let frames = 0, fpsTimer = 0, fps = 60;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2;
+    cy = h / 2 + 8;
+    R = Math.min(w, h) * 0.35;
+  }
+
+  function clampInside(x, y, rad) {
+    const dx = x - cx, dy = y - cy;
+    const maxD = R * Math.cos(Math.PI / 6) - rad - 4;
+    const d = Math.hypot(dx, dy);
+    if (d <= maxD || d === 0) return { x, y };
+    return { x: cx + (dx / d) * maxD, y: cy + (dy / d) * maxD };
+  }
+
+  function spawnBall(x, y, vx, vy) {
+    if (balls.length >= 10) balls.shift();
+    const r = Math.max(8, R * 0.068);
+    const p = clampInside(x, y, r);
+    balls.push({
+      x: p.x,
+      y: p.y,
+      vx,
+      vy,
+      r,
+      color: colors[balls.length % colors.length],
+      trail: []
+    });
+    cntEl.textContent = "Balls: " + balls.length + "/10";
+  }
+
+  function reset() {
+    angle = 0;
+    paused = false;
+    pauseBtn.textContent = "Pause";
+    balls = [];
+    spawnBall(cx - R * 0.15, cy - R * 0.3, 145, -45);
+  }
+
+  function subStep(dt) {
+    angle += omega * dt;
+    const apothem = R * Math.cos(Math.PI / 6);
+    const cosN = Math.cos(-angle), sinN = Math.sin(-angle);
+    const cosW = Math.cos(angle), sinW = Math.sin(angle);
+
+    for (const b of balls) {
+      b.vy += gravity * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+
+      const rx = b.x - cx, ry = b.y - cy;
+      let lx = rx * cosN - ry * sinN;
+      let ly = rx * sinN + ry * cosN;
+
+      for (let i = 0; i < 6; i++) {
+        const th = (i + 0.5) * (Math.PI / 3);
+        const nx = Math.cos(th), ny = Math.sin(th);
+        const proj = lx * nx + ly * ny;
+        const limit = apothem - b.r;
+        if (proj > limit) {
+          lx -= nx * (proj - limit);
+          ly -= ny * (proj - limit);
+          const wx = lx * cosW - ly * sinW;
+          const wy = lx * sinW + ly * cosW;
+          b.x = cx + wx;
+          b.y = cy + wy;
+
+          const wnx = nx * cosW - ny * sinW;
+          const wny = nx * sinW + ny * cosW;
+          const vwx = -omega * wy, vwy = omega * wx;
+          const rvx = b.vx - vwx, rvy = b.vy - vwy;
+          const vn = rvx * wnx + rvy * wny;
+          if (vn > 0) {
+            const tx = -wny, ty = wnx;
+            const vt = rvx * tx + rvy * ty;
+            b.vx = vwx + (-0.86 * vn) * wnx + (vt * 0.94) * tx;
+            b.vy = vwy + (-0.86 * vn) * wny + (vt * 0.94) * ty;
+          }
+        }
+      }
+    }
+
+    for (let i = 0; i < balls.length; i++) {
+      for (let j = i + 1; j < balls.length; j++) {
+        const a = balls[i], b = balls[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 0.001;
+        const minD = a.r + b.r;
+        if (d < minD) {
+          const nx = dx / d, ny = dy / d;
+          const ov = (minD - d) * 0.5;
+          a.x -= nx * ov; a.y -= ny * ov;
+          b.x += nx * ov; b.y += ny * ov;
+          const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          if (vn < 0) {
+            const imp = -0.92 * vn;
+            a.vx -= imp * nx; a.vy -= imp * ny;
+            b.vx += imp * nx; b.vy += imp * ny;
+          }
+        }
+      }
+    }
+  }
+
+  function updateEnergy() {
+    let ke = 0, pe = 0;
+    const floorY = cy + R;
+    for (const b of balls) {
+      ke += 0.5 * (b.vx * b.vx + b.vy * b.vy);
+      pe += gravity * Math.max(0, floorY - b.y);
+    }
+    const scale = Math.max(1, balls.length * 260000);
+    const kePct = Math.min(70, (ke / scale) * 100);
+    const pePct = Math.min(100 - kePct, (pe / scale) * 100);
+    keBar.style.width = kePct.toFixed(1) + "%";
+    peBar.style.width = pePct.toFixed(1) + "%";
+  }
+
+  function draw() {
+    ctx.fillStyle = "#0c0f1d";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const th = angle + (i * Math.PI) / 3;
+      const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = "rgba(99,102,241,0.06)";
+    ctx.fill();
+    ctx.strokeStyle = "#818cf8";
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    if (drag) {
+      ctx.beginPath();
+      ctx.moveTo(drag.x0, drag.y0);
+      ctx.lineTo(drag.x1, drag.y1);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(drag.x0, drag.y0, 6, 0, Math.PI * 2);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fill();
+    }
+
+    for (const b of balls) {
+      if (b.trail.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(b.trail[0].x, b.trail[0].y);
+        for (let i = 1; i < b.trail.length; i++) ctx.lineTo(b.trail[i].x, b.trail[i].y);
+        ctx.strokeStyle = b.color;
+        ctx.globalAlpha = 0.32;
+        ctx.lineWidth = b.r * 0.65;
+        ctx.lineCap = "round";
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = b.color;
+      ctx.fill();
+      ctx.strokeStyle = "#f8fafc";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min((now - last) / 1000, 0.033);
+    last = now;
+    frames++;
+    fpsTimer += dt;
+    if (fpsTimer >= 0.4) {
+      fps = Math.round(frames / fpsTimer);
+      fpsEl.textContent = fps + " FPS";
+      frames = 0;
+      fpsTimer = 0;
+    }
+    if (!paused) {
+      for (let s = 0; s < 4; s++) subStep(dt / 4);
+      for (const b of balls) {
+        b.trail.push({ x: b.x, y: b.y });
+        if (b.trail.length > 18) b.trail.shift();
+      }
+      updateEnergy();
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  canvas.addEventListener("pointerdown", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    drag = { x0: x, y0: y, x1: x, y1: y };
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const rect = canvas.getBoundingClientRect();
+    drag.x1 = e.clientX - rect.left;
+    drag.y1 = e.clientY - rect.top;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!drag) return;
+    const dx = drag.x1 - drag.x0, dy = drag.y1 - drag.y0;
+    const dist = Math.hypot(dx, dy);
+    const vx = dist > 10 ? Math.max(-420, Math.min(420, dx * 2.8)) : (Math.random() - 0.5) * 260;
+    const vy = dist > 10 ? Math.max(-420, Math.min(420, dy * 2.8)) : -140 - Math.random() * 80;
+    spawnBall(drag.x0, drag.y0, vx, vy);
+    drag = null;
+  });
+
+  pauseBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    paused = !paused;
+    pauseBtn.textContent = paused ? "Resume" : "Pause";
+  });
+  resetBtn.addEventListener("click", (e) => { e.stopPropagation(); reset(); });
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space") { e.preventDefault(); pauseBtn.click(); }
+    if (e.code === "KeyR") { e.preventDefault(); reset(); }
+  });
+  window.addEventListener("resize", () => { resize(); reset(); });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
