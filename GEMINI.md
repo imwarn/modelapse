@@ -12,6 +12,7 @@ schemas/ - 测试母版、封存清单与证据契约的 JSON Schema
 
 <config>
 .node-version - Workers Builds 与本地开发的 Node.js 22 版本锁定文件
+wrangler.jsonc - 仓库根级 Cloudflare Workers 部署入口，对齐 apps/web 预渲染产物并支持根目录直接执行 npx wrangler deploy
 package.json - 工作区定义、核心包构建、内容编译与全量测试流水线
 tsconfig.base.json - 全局严格 TypeScript 编译基线配置
 apps/web/vite.config.ts - TanStack Start、Cloudflare Workers 插件与静态预渲染配置

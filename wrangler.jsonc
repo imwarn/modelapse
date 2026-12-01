@@ -1,0 +1,35 @@
+{
+  "$schema": "apps/web/node_modules/wrangler/config-schema.json",
+  "name": "modelapse",
+  "main": "apps/web/dist/server/index.js",
+  "no_bundle": true,
+  "find_additional_modules": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": ["**/*.js", "**/*.mjs"]
+    }
+  ],
+  "build": {
+    "command": "npm run build"
+  },
+  "workers_dev": true,
+  "assets": {
+    "html_handling": "drop-trailing-slash",
+    "directory": "apps/web/dist/client"
+  },
+  "compatibility_date": "2026-07-07",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "head_sampling_rate": 1
+    }
+  },
+  "cache": {
+    "enabled": true,
+    "cross_version_cache": false
+  }
+}
