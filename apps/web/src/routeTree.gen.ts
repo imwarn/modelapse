@@ -13,6 +13,7 @@ import { Route as RobotsDottxtRouteImport } from './pages/robots[.]txt'
 import { Route as Char123LocaleChar125RouteImport } from './pages/{-$locale}'
 import { Route as Char123LocaleChar125IndexRouteImport } from './pages/{-$locale}.index'
 import { Route as Char123LocaleChar125CompareRouteImport } from './pages/{-$locale}.compare'
+import { Route as Char123LocaleChar125CuratorsRouteImport } from './pages/{-$locale}.curators'
 import { Route as Char123LocaleChar125ErasRouteImport } from './pages/{-$locale}.eras'
 import { Route as Char123LocaleChar125ExhibitsExhibitIdRouteImport } from './pages/{-$locale}.exhibits.$exhibitId'
 import { Route as Char123LocaleChar125JournalIndexRouteImport } from './pages/{-$locale}.journal.index'
@@ -42,6 +43,12 @@ const Char123LocaleChar125CompareRoute =
   Char123LocaleChar125CompareRouteImport.update({
     id: '/compare',
     path: '/compare',
+    getParentRoute: () => Char123LocaleChar125Route,
+  } as any)
+const Char123LocaleChar125CuratorsRoute =
+  Char123LocaleChar125CuratorsRouteImport.update({
+    id: '/curators',
+    path: '/curators',
     getParentRoute: () => Char123LocaleChar125Route,
   } as any)
 const Char123LocaleChar125ErasRoute =
@@ -97,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/{-$locale}': typeof Char123LocaleChar125RouteWithChildren
   '/{-$locale}/compare': typeof Char123LocaleChar125CompareRoute
+  '/{-$locale}/curators': typeof Char123LocaleChar125CuratorsRoute
   '/{-$locale}/eras': typeof Char123LocaleChar125ErasRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/exhibits/$exhibitId': typeof Char123LocaleChar125ExhibitsExhibitIdRoute
@@ -110,6 +118,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/{-$locale}/compare': typeof Char123LocaleChar125CompareRoute
+  '/{-$locale}/curators': typeof Char123LocaleChar125CuratorsRoute
   '/{-$locale}/eras': typeof Char123LocaleChar125ErasRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/exhibits/$exhibitId': typeof Char123LocaleChar125ExhibitsExhibitIdRoute
@@ -125,6 +134,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/{-$locale}': typeof Char123LocaleChar125RouteWithChildren
   '/{-$locale}/compare': typeof Char123LocaleChar125CompareRoute
+  '/{-$locale}/curators': typeof Char123LocaleChar125CuratorsRoute
   '/{-$locale}/eras': typeof Char123LocaleChar125ErasRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/exhibits/$exhibitId': typeof Char123LocaleChar125ExhibitsExhibitIdRoute
@@ -141,6 +151,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/{-$locale}'
     | '/{-$locale}/compare'
+    | '/{-$locale}/curators'
     | '/{-$locale}/eras'
     | '/{-$locale}/'
     | '/{-$locale}/exhibits/$exhibitId'
@@ -154,6 +165,7 @@ export interface FileRouteTypes {
   to:
     | '/robots.txt'
     | '/{-$locale}/compare'
+    | '/{-$locale}/curators'
     | '/{-$locale}/eras'
     | '/{-$locale}'
     | '/{-$locale}/exhibits/$exhibitId'
@@ -168,6 +180,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/{-$locale}'
     | '/{-$locale}/compare'
+    | '/{-$locale}/curators'
     | '/{-$locale}/eras'
     | '/{-$locale}/'
     | '/{-$locale}/exhibits/$exhibitId'
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       path: '/compare'
       fullPath: '/{-$locale}/compare'
       preLoaderRoute: typeof Char123LocaleChar125CompareRouteImport
+      parentRoute: typeof Char123LocaleChar125Route
+    }
+    '/{-$locale}/curators': {
+      id: '/{-$locale}/curators'
+      path: '/curators'
+      fullPath: '/{-$locale}/curators'
+      preLoaderRoute: typeof Char123LocaleChar125CuratorsRouteImport
       parentRoute: typeof Char123LocaleChar125Route
     }
     '/{-$locale}/eras': {
@@ -275,6 +295,7 @@ declare module '@tanstack/react-router' {
 
 interface Char123LocaleChar125RouteChildren {
   Char123LocaleChar125CompareRoute: typeof Char123LocaleChar125CompareRoute
+  Char123LocaleChar125CuratorsRoute: typeof Char123LocaleChar125CuratorsRoute
   Char123LocaleChar125ErasRoute: typeof Char123LocaleChar125ErasRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
   Char123LocaleChar125ExhibitsExhibitIdRoute: typeof Char123LocaleChar125ExhibitsExhibitIdRoute
@@ -288,6 +309,7 @@ interface Char123LocaleChar125RouteChildren {
 
 const Char123LocaleChar125RouteChildren: Char123LocaleChar125RouteChildren = {
   Char123LocaleChar125CompareRoute: Char123LocaleChar125CompareRoute,
+  Char123LocaleChar125CuratorsRoute: Char123LocaleChar125CuratorsRoute,
   Char123LocaleChar125ErasRoute: Char123LocaleChar125ErasRoute,
   Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
   Char123LocaleChar125ExhibitsExhibitIdRoute:

@@ -21,6 +21,7 @@ export interface ExhibitStageViewProps {
   readonly size?: "compact" | "default" | "tall";
   readonly autoLaunchSandbox?: boolean;
   readonly revealOnChange?: boolean;
+  readonly blindLabel?: string | undefined;
 }
 
 export function ExhibitStageView({
@@ -29,6 +30,7 @@ export function ExhibitStageView({
   size = "default",
   autoLaunchSandbox = false,
   revealOnChange = false,
+  blindLabel,
 }: ExhibitStageViewProps) {
   const [sandboxActive, setSandboxActive] = useState(autoLaunchSandbox);
   const [reloadNonce, setReloadNonce] = useState(0);
@@ -51,6 +53,7 @@ export function ExhibitStageView({
         ? "specimen-frame specimen-frame--tall"
         : "specimen-frame";
   const revealSuffix = revealOnChange ? " specimen-reveal" : "";
+  const accessibleTitle = blindLabel ?? t(exhibit.title, locale);
 
   if (exhibit.renderMode === "svg") {
     return (
@@ -59,7 +62,7 @@ export function ExhibitStageView({
           key={exhibit.id}
           className={`svg-plate${revealSuffix}`}
           role="img"
-          aria-label={t(exhibit.title, locale)}
+          aria-label={accessibleTitle}
           translate="no"
           dangerouslySetInnerHTML={{ __html: exhibit.payload }}
         />
@@ -77,7 +80,7 @@ export function ExhibitStageView({
             <iframe
               key={`${exhibit.id}-${reloadNonce}`}
               className="sandbox-iframe"
-              title={t(exhibit.title, locale)}
+              title={accessibleTitle}
               src={sandboxSrc}
               sandbox="allow-scripts"
               referrerPolicy="no-referrer"
@@ -101,10 +104,12 @@ export function ExhibitStageView({
             <span className="mono-stamp sandbox-curtain__meta" translate="no">
               {`HTML · ${(exhibit.proof.sizeBytes / 1024).toFixed(1)} KB`}
             </span>
-            <p className="plate-title">{t(exhibit.title, locale)}</p>
-            <p className="lead-copy sandbox-curtain__excerpt">
-              {t(exhibit.excerpt, locale)}
-            </p>
+            <p className="plate-title">{accessibleTitle}</p>
+            {!blindLabel ? (
+              <p className="lead-copy sandbox-curtain__excerpt">
+                {t(exhibit.excerpt, locale)}
+              </p>
+            ) : null}
             <button
               type="button"
               className="action-btn"

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 react、@tanstack/react-router、../components/ExhibitStageView、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server、../lib/museum-types、../lib/template-shard-client 与 ../lib/seo
  * [OUTPUT]: 导出跨代同题双栏/三栏对决台路由 /{-$locale}/compare
- * [POS]: apps/web/src/pages 的横向对比展厅，支持精选对决预设一键切换、按需拉取 /data/templates/:slug.json 静态分片（含锁高骨架加载态）、一键复制永久分享链接确认反馈及正文内 CollectionPage+BreadcrumbList JSON-LD
+ * [POS]: apps/web/src/pages 的横向对比展厅，支持精选对决预设一键切换、纯前端随机洗牌盲测模式、按需拉取 /data/templates/:slug.json 静态分片（含锁高骨架加载态）、一键复制永久分享链接确认反馈及正文内 CollectionPage+BreadcrumbList JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -29,6 +29,7 @@ import {
   COMPARE_PRESETS,
   filterAvailableComparePresets,
   selectCompareExhibits,
+  shuffleBlindOrder,
 } from "../lib/museum-types";
 import {
   buildBreadcrumbJsonLd,
@@ -155,6 +156,8 @@ function CompareStagePage() {
   );
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [blindOrder, setBlindOrder] = useState<readonly string[] | null>(null);
+  const [blindRevealed, setBlindRevealed] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -249,6 +252,41 @@ function CompareStagePage() {
     [availableExhibits, requestedModels],
   );
   const selectedModelSlugs = selectedExhibits.map((item) => item.modelSlug);
+
+  useEffect(() => {
+    setBlindOrder(null);
+    setBlindRevealed(false);
+  }, [activeTemplateSlug, search.models]);
+
+  const isBlindActive = blindOrder !== null && selectedExhibits.length >= 2;
+  const isMasking = isBlindActive && !blindRevealed;
+
+  const displayedExhibits = useMemo(() => {
+    if (!isBlindActive || !blindOrder) {
+      return selectedExhibits;
+    }
+    const byId = new Map(selectedExhibits.map((item) => [item.id, item]));
+    const ordered = blindOrder
+      .map((id) => byId.get(id))
+      .filter((item): item is MuseumExhibit => item !== undefined);
+    return ordered.length === selectedExhibits.length
+      ? ordered
+      : selectedExhibits;
+  }, [blindOrder, isBlindActive, selectedExhibits]);
+
+  function startBlindMode() {
+    if (selectedExhibits.length < 2) {
+      return;
+    }
+    const ids = selectedExhibits.map((item) => item.id);
+    setBlindOrder(shuffleBlindOrder(ids));
+    setBlindRevealed(false);
+  }
+
+  function exitBlindMode() {
+    setBlindOrder(null);
+    setBlindRevealed(false);
+  }
 
   const availablePresets = useMemo(
     () => filterAvailableComparePresets(COMPARE_PRESETS, templateModelIndex),
@@ -348,7 +386,7 @@ function CompareStagePage() {
         className="filter-bar"
         style={{ flexDirection: "column", alignItems: "stretch" }}
       >
-        {availablePresets.length > 0 ? (
+        {availablePresets.length > 0 && !isMasking ? (
           <div
             style={{
               paddingBottom: "0.95rem",
@@ -415,61 +453,123 @@ function CompareStagePage() {
               borderTop: "1px solid var(--border)",
             }}
           >
-            <div className="mono-stamp" style={{ marginBottom: "0.5rem" }}>
-              {t(UI_COPY.compare.selectModels, locale)}
-            </div>
-            <div className="timeline-nodes">
-              {availableExhibits.map((exhibit) => {
-                const model = modelsBySlug[exhibit.modelSlug];
-                const isSelected = selectedModelSlugs.includes(
-                  exhibit.modelSlug,
-                );
-                const year = (model?.releasedAt ?? exhibit.capturedAt).slice(
-                  0,
-                  4,
-                );
-                return (
+            {isMasking ? (
+              <div className="compare-blind-bar" role="status">
+                <p className="compare-blind-bar__copy">
+                  {t(UI_COPY.compare.blindActiveBanner, locale)}
+                </p>
+                <div className="compare-blind-bar__actions">
                   <button
-                    key={exhibit.id}
                     type="button"
-                    className={`node-pill ${isSelected ? "is-active" : ""}`}
-                    aria-pressed={isSelected}
-                    onClick={() => toggleModel(exhibit.modelSlug)}
+                    className="action-btn"
+                    onClick={() => setBlindRevealed(true)}
                   >
-                    <span className="node-year">{year}</span>
-                    <span>{model ? model.name : exhibit.modelSlug}</span>
+                    <span>{t(UI_COPY.compare.blindReveal, locale)}</span>
                   </button>
-                );
-              })}
-            </div>
-            <div className="compare-actions-row">
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: "0.82rem",
-                  color: "var(--ink-muted)",
-                }}
-              >
-                {t(UI_COPY.compare.autoPairNote, locale)}
-              </p>
-              <button
-                type="button"
-                className={`action-btn ${copied ? "action-btn--confirmed" : ""}`}
-                onClick={() => {
-                  void handleCopyPermalink();
-                }}
-              >
-                {copied ? <CheckIcon /> : <LinkIcon />}
-                <span>
-                  {copied
-                    ? t(UI_COPY.compare.permalinkCopied, locale)
-                    : t(UI_COPY.compare.copyPermalink, locale)}
-                </span>
-              </button>
-              <span className="sr-only" role="status" aria-live="polite">
-                {copied ? t(UI_COPY.compare.permalinkCopied, locale) : ""}
-              </span>
-            </div>
+                  <button
+                    type="button"
+                    className="action-btn action-btn--subtle"
+                    onClick={exitBlindMode}
+                  >
+                    <span>{t(UI_COPY.compare.blindExit, locale)}</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                {isBlindActive && blindRevealed ? (
+                  <div className="compare-blind-bar is-revealed" role="status">
+                    <p className="compare-blind-bar__copy">
+                      {t(UI_COPY.compare.blindRevealedBanner, locale)}
+                    </p>
+                    <div className="compare-blind-bar__actions">
+                      <button
+                        type="button"
+                        className="action-btn"
+                        onClick={startBlindMode}
+                      >
+                        <span>{t(UI_COPY.compare.blindReshuffle, locale)}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="action-btn action-btn--subtle"
+                        onClick={exitBlindMode}
+                      >
+                        <span>{t(UI_COPY.compare.blindExit, locale)}</span>
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="mono-stamp" style={{ marginBottom: "0.5rem" }}>
+                  {t(UI_COPY.compare.selectModels, locale)}
+                </div>
+                <div className="timeline-nodes">
+                  {availableExhibits.map((exhibit) => {
+                    const model = modelsBySlug[exhibit.modelSlug];
+                    const isSelected = selectedModelSlugs.includes(
+                      exhibit.modelSlug,
+                    );
+                    const year = (model?.releasedAt ?? exhibit.capturedAt).slice(
+                      0,
+                      4,
+                    );
+                    return (
+                      <button
+                        key={exhibit.id}
+                        type="button"
+                        className={`node-pill ${isSelected ? "is-active" : ""}`}
+                        aria-pressed={isSelected}
+                        onClick={() => toggleModel(exhibit.modelSlug)}
+                      >
+                        <span className="node-year">{year}</span>
+                        <span>{model ? model.name : exhibit.modelSlug}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="compare-actions-row">
+                  <p
+                    style={{
+                      margin: 0,
+                      fontSize: "0.82rem",
+                      color: "var(--ink-muted)",
+                    }}
+                  >
+                    {t(UI_COPY.compare.autoPairNote, locale)}
+                  </p>
+                  <div className="compare-actions-row__buttons">
+                    {selectedExhibits.length >= 2 ? (
+                      <button
+                        type="button"
+                        className="action-btn action-btn--subtle"
+                        aria-pressed={isBlindActive}
+                        onClick={startBlindMode}
+                      >
+                        <span>{t(UI_COPY.compare.blindStart, locale)}</span>
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      className={`action-btn ${copied ? "action-btn--confirmed" : ""}`}
+                      onClick={() => {
+                        void handleCopyPermalink();
+                      }}
+                    >
+                      {copied ? <CheckIcon /> : <LinkIcon />}
+                      <span>
+                        {copied
+                          ? t(UI_COPY.compare.permalinkCopied, locale)
+                          : t(UI_COPY.compare.copyPermalink, locale)}
+                      </span>
+                    </button>
+                  </div>
+                  <span className="sr-only" role="status" aria-live="polite">
+                    {copied ? t(UI_COPY.compare.permalinkCopied, locale) : ""}
+                  </span>
+                </div>
+              </>
+            )}
           </div>
         ) : null}
       </section>
@@ -522,102 +622,157 @@ function CompareStagePage() {
           ))}
         </section>
       ) : (
-        <section
-          className={gridClass}
-          aria-label={
-            locale === "en" ? "Side-by-side specimens" : "同题并置标本"
-          }
-        >
-          {selectedExhibits.map((exhibit) => {
-            const model = modelsBySlug[exhibit.modelSlug];
-            return (
-              <article key={exhibit.id} className="plate-card">
-                <div
-                  style={{
-                    padding: "0.95rem 1.15rem",
-                    borderBottom: "1px solid var(--border)",
-                    background: "var(--surface-alt)",
-                  }}
+        <>
+          <section
+            className={gridClass}
+            aria-label={
+              locale === "en" ? "Side-by-side specimens" : "同题并置标本"
+            }
+          >
+            {displayedExhibits.map((exhibit, idx) => {
+              const model = modelsBySlug[exhibit.modelSlug];
+              const slotLetter = String.fromCharCode(65 + idx);
+              const slotLabel = `${t(UI_COPY.compare.blindSpecimenLabel, locale)} ${slotLetter}`;
+
+              return (
+                <article
+                  key={exhibit.id}
+                  className={`plate-card ${isMasking ? "compare-blind-card" : ""}`}
                 >
-                  <div className="badge-row">
-                    {model ? (
-                      <LifecycleBadge status={model.status} locale={locale} />
-                    ) : null}
-                    <VerdictBadge verdict={exhibit.verdict} locale={locale} />
-                    <ProvenanceBadge
-                      tier={exhibit.provenanceTier}
-                      evidenceLevel={exhibit.evidenceLevel}
-                      locale={locale}
-                    />
-                  </div>
-                  <h2
-                    className="section-title"
-                    style={{ fontSize: "1.45rem", marginTop: "0.55rem" }}
-                  >
-                    {model ? (
-                      <Link
-                        to="/{-$locale}/models/$modelSlug"
-                        params={{ locale, modelSlug: model.slug }}
-                      >
-                        <span translate="no">{model.name}</span>
-                      </Link>
+                  <div className="compare-card__head">
+                    {isMasking ? (
+                      <>
+                        <div className="badge-row">
+                          <span className="badge badge--mono badge--amber">
+                            {slotLabel}
+                          </span>
+                        </div>
+                        <h2 className="section-title compare-card__title">
+                          {slotLabel}
+                        </h2>
+                        <div className="mono-stamp">
+                          {t(UI_COPY.compare.blindSealedStamp, locale)}
+                        </div>
+                      </>
                     ) : (
-                      <span translate="no">{exhibit.modelSlug}</span>
+                      <>
+                        <div className="badge-row">
+                          {isBlindActive ? (
+                            <span className="badge badge--mono badge--amber">
+                              {slotLabel}
+                            </span>
+                          ) : null}
+                          {model ? (
+                            <LifecycleBadge
+                              status={model.status}
+                              locale={locale}
+                            />
+                          ) : null}
+                          <VerdictBadge
+                            verdict={exhibit.verdict}
+                            locale={locale}
+                          />
+                          <ProvenanceBadge
+                            tier={exhibit.provenanceTier}
+                            evidenceLevel={exhibit.evidenceLevel}
+                            locale={locale}
+                          />
+                        </div>
+                        <h2 className="section-title compare-card__title">
+                          {model ? (
+                            <Link
+                              to="/{-$locale}/models/$modelSlug"
+                              params={{ locale, modelSlug: model.slug }}
+                            >
+                              <span translate="no">{model.name}</span>
+                            </Link>
+                          ) : (
+                            <span translate="no">{exhibit.modelSlug}</span>
+                          )}
+                        </h2>
+                        {model ? (
+                          <div className="mono-stamp">
+                            <span translate="no">{model.providerName}</span>
+                            {" · "}
+                            <span>
+                              {formatLifespanStamp(
+                                model.releasedAt,
+                                model.retiredAt,
+                                locale,
+                              )}
+                            </span>
+                          </div>
+                        ) : null}
+                      </>
                     )}
-                  </h2>
-                  {model ? (
-                    <div className="mono-stamp">
-                      <span translate="no">{model.providerName}</span>
-                      {" · "}
-                      <span>
-                        {formatLifespanStamp(
-                          model.releasedAt,
-                          model.retiredAt,
-                          locale,
-                        )}
+                  </div>
+
+                  <ExhibitStageView
+                    exhibit={exhibit}
+                    locale={locale}
+                    size="default"
+                    autoLaunchSandbox={exhibit.renderMode === "html_sandbox"}
+                    blindLabel={isMasking ? slotLabel : undefined}
+                  />
+
+                  {isMasking ? (
+                    <div className="plate-card__footer">
+                      <span className="mono-stamp">
+                        {t(UI_COPY.compare.blindSealedStamp, locale)}
+                      </span>
+                      <span className="mono-stamp" translate="no">
+                        {slotLetter}
                       </span>
                     </div>
-                  ) : null}
-                </div>
+                  ) : (
+                    <>
+                      <div className="plate-card__body">
+                        <p className="compare-card__exhibit-title">
+                          {t(exhibit.title, locale)}
+                        </p>
+                        <p className="compare-card__exhibit-note">
+                          {t(exhibit.curatorNote, locale)}
+                        </p>
+                      </div>
 
-                <ExhibitStageView
-                  exhibit={exhibit}
-                  locale={locale}
-                  size="default"
-                  autoLaunchSandbox={exhibit.renderMode === "html_sandbox"}
-                />
+                      <div className="plate-card__footer">
+                        <Link
+                          to="/{-$locale}/exhibits/$exhibitId"
+                          params={{ locale, exhibitId: exhibit.id }}
+                          className="text-link"
+                        >
+                          {t(UI_COPY.stage.inspectExhibit, locale)}
+                        </Link>
+                        <span className="mono-stamp">
+                          {exhibit.proof.payloadSha256.slice(0, 10)}
+                        </span>
+                      </div>
+                    </>
+                  )}
+                </article>
+              );
+            })}
+          </section>
 
-                <div className="plate-card__body">
-                  <p style={{ margin: 0, fontWeight: 500, fontSize: "0.92rem" }}>
-                    {t(exhibit.title, locale)}
-                  </p>
-                  <p
-                    style={{
-                      margin: 0,
-                      fontSize: "0.86rem",
-                      color: "var(--ink-muted)",
-                    }}
-                  >
-                    {t(exhibit.curatorNote, locale)}
-                  </p>
-                </div>
-
-                <div className="plate-card__footer">
-                  <Link
-                    to="/{-$locale}/exhibits/$exhibitId"
-                    params={{ locale, exhibitId: exhibit.id }}
-                    className="text-link"
-                  >
-                    {t(UI_COPY.stage.inspectExhibit, locale)}
-                  </Link>
-                  <span className="mono-stamp">
-                    {exhibit.proof.payloadSha256.slice(0, 10)}
-                  </span>
-                </div>
-              </article>
-            );
-          })}
-        </section>
+          {isMasking ? (
+            <div className="compare-blind-reveal-bar">
+              <button
+                type="button"
+                className="action-btn"
+                onClick={() => setBlindRevealed(true)}
+              >
+                <span>{t(UI_COPY.compare.blindReveal, locale)}</span>
+              </button>
+              <button
+                type="button"
+                className="action-btn action-btn--subtle"
+                onClick={startBlindMode}
+              >
+                <span>{t(UI_COPY.compare.blindReshuffle, locale)}</span>
+              </button>
+            </div>
+          ) : null}
+        </>
       )}
     </div>
   );

@@ -698,7 +698,7 @@ svg {
   }
 }
 
-@media (max-width: 1160px) {
+@media (max-width: 1240px) {
   .brand-sub {
     display: none;
   }
@@ -722,8 +722,8 @@ svg {
   }
 }
 
-/* Single-row compact sticky header + collapsible drawer below 860px */
-@media (max-width: 859px) {
+/* Single-row compact sticky header + collapsible drawer below 960px for 7-item nav */
+@media (max-width: 959px) {
   .header-inner {
     position: relative;
     padding: 0.52rem 1rem;
@@ -786,7 +786,7 @@ svg {
   }
 }
 
-@media (max-width: 859px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 959px) and (prefers-reduced-motion: no-preference) {
   .site-nav {
     translate: 0 -6px;
     transition:

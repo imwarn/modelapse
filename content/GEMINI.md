@@ -18,5 +18,6 @@ exhibits/wave3-gemini-gemma-scaling.json: 收录第三辑 Gemini 3.8 Flash / 3.5
 journal/index.json: 收录 8 篇中英双语博物馆策展志、退役模型悼念特展、元素周期表真机抢救志与浮动 API 别名考古长文
 sunset-watch.json: 收录 9 条退役倒计时监控与已抢救/开源封存模型的雷达清单（含 gemini-2-5-pro、gemini-4-argon 与 gemini-3-flash-preview 抢救记录），供编译期校验并透传至前端抢救雷达组件
 signing-keys.json: 收录馆方 Ed25519 公开验签密钥注册表（含 modelapse-curator-2026-v1 SPKI 公钥），供编译期校验并透传至 apps/web/public/data/signing-keys.json
+curators.json: 收录人类馆长 Warn 与历代参与搭建 Modelapse 的 AI 建筑师接力清单（GPT-6.1-Sol、Gemini 4 Neon 等），供编译期透传至 apps/web/public/data/curators.json 并驱动 /curators 建馆录页面
 
 [PROTOCOL]: Update this header on change, then check GEMINI.md

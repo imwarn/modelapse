@@ -436,6 +436,73 @@ function renderJournalIndexPoster(
   });
 }
 
+function renderCuratorsPoster(
+  catalog: MuseumCatalogIndex,
+  locale: Locale,
+): string {
+  const title =
+    locale === "en"
+      ? "Curators & AI Build Colophon"
+      : "策展人与建馆模型接力史";
+  const lead =
+    locale === "en"
+      ? "A museum archiving the lifespans of AI models also preserves the human curator and successive frontier models that built it."
+      : "记录 AI 模型诞生与谢幕的数字博物馆，也忠实封存人类馆长 Warn 与历代接力建馆的 AI 架构师档案。";
+
+  const relayCards = [
+    {
+      baton: locale === "en" ? "FOUNDER · HUMAN" : "创馆馆长 · 人类",
+      name: "Warn",
+      meta: locale === "en" ? "Chief Archivist · Since 2026.09" : "总策展人 · 2026.09 起",
+      accent: PALETTE.ink,
+    },
+    {
+      baton: locale === "en" ? "BATON 01 · OPENAI" : "接力 01 · OPENAI",
+      name: "GPT-6.1-Sol",
+      meta: locale === "en" ? "Founding Architect · Waves 1–3" : "奠基建筑师 · 首三辑封存",
+      accent: PALETTE.gold,
+    },
+    {
+      baton: locale === "en" ? "BATON 02 · DEEPMIND" : "接力 02 · DEEPMIND",
+      name: "Gemini 4 Neon",
+      meta: locale === "en" ? "Motion, Lineage DAG & Colophon" : "动效宪法 · 血缘图谱 · 建馆录",
+      accent: PALETTE.blue,
+    },
+  ]
+    .map((card, idx) => {
+      const x = 88 + idx * 348;
+      return [
+        `<rect x="${x}" y="308" width="328" height="170" rx="12" fill="${PALETTE.inset}" stroke="${card.accent}" stroke-opacity="0.65" stroke-width="1.4"/>`,
+        `<text x="${x + 22}" y="346" font-family="${FONT_MONO}" font-size="13" letter-spacing="1.2" fill="${card.accent}">${escapeXml(card.baton)}</text>`,
+        `<text x="${x + 22}" y="400" font-family="${FONT_SERIF}" font-size="30" font-weight="700" fill="${PALETTE.ink}">${escapeXml(card.name)}</text>`,
+        `<text x="${x + 22}" y="446" font-family="${FONT_SANS}" font-size="15" fill="${PALETTE.muted}">${escapeXml(card.meta)}</text>`,
+      ].join("\n  ");
+    })
+    .join("\n  ");
+
+  const bodySvg = [
+    renderHeadingBlock({ title, lead, isEn: locale === "en", titleFontSize: 42 }),
+    relayCards,
+  ].join("\n  ");
+
+  return renderPosterShell({
+    ariaLabel: title,
+    eyebrow: locale === "en" ? "BUILD COLOPHON" : "建馆录",
+    topBadgeLabel:
+      locale === "en"
+        ? `${catalog.stats.monumentCount} MONUMENTS ARCHIVED`
+        : `${catalog.stats.monumentCount} 座在展纪念碑`,
+    topBadgeColor: PALETTE.gold,
+    bodySvg,
+    footerLeft:
+      locale === "en"
+        ? "Human curation × multi-generation AI model relay"
+        : "人类策展 × 历代前沿 AI 模型接力共建",
+    footerRight:
+      locale === "en" ? "modelapse.com/en/curators" : "modelapse.com/curators",
+  });
+}
+
 /* ========================================================================== */
 /* Entity Detail Posters (Model Monument / Template / Journal)                */
 /* ========================================================================== */
@@ -694,6 +761,7 @@ export function buildMuseumOgCards(input: BuildOgCardsInput): OgCardArtifact[] {
       { relativePath: `models-${locale}.svg`, svg: renderModelsIndexPoster(catalog, locale) },
       { relativePath: `templates-${locale}.svg`, svg: renderTemplatesIndexPoster(catalog, locale) },
       { relativePath: `journal-${locale}.svg`, svg: renderJournalIndexPoster(catalog, locale) },
+      { relativePath: `curators-${locale}.svg`, svg: renderCuratorsPoster(catalog, locale) },
     );
 
     for (const model of catalog.models) {

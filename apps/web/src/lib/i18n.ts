@@ -150,6 +150,7 @@ export const UI_COPY = {
     templates: { zh: "经典母版", en: "Templates" },
     compare: { zh: "跨代对决", en: "Compare" },
     journal: { zh: "策展志", en: "Journal" },
+    curators: { zh: "策展人", en: "Curators" },
   },
   a11y: {
     skipToMain: { zh: "跳至主要内容", en: "Skip to main content" },
@@ -230,7 +231,29 @@ export const UI_COPY = {
     openWeights: { zh: "开源权重", en: "Open Weights" },
     closedWeights: { zh: "闭源托管", en: "Hosted / Closed" },
     allEras: { zh: "全部时代", en: "All Eras" },
+    allProviders: { zh: "全部厂商", en: "All Brands" },
     allHalls: { zh: "全部展厅", en: "All Halls" },
+    viewGrid: { zh: "名录卡片", en: "Directory Cards" },
+    viewTree: { zh: "进化图谱", en: "Lineage Graph" },
+  },
+  lineageGraph: {
+    zoomOut: { zh: "缩小", en: "Zoom out" },
+    zoomIn: { zh: "放大", en: "Zoom in" },
+    resetView: { zh: "适应全图", en: "Fit Graph" },
+    showPeers: { zh: "同代对照线", en: "Peer Links" },
+    clearFocus: { zh: "清除高亮", en: "Clear Focus" },
+    emptyPrompt: {
+      zh: "点击任意模型节点，高亮它的完整上游血脉与下游演化分支；支持画布拖拽平移与滚轮/按钮缩放。",
+      en: "Select any model node to highlight its full upstream ancestry and downstream descendants. Drag to pan or use zoom controls.",
+    },
+    ancestors: { zh: "上游渊源", en: "Upstream Ancestry" },
+    descendants: { zh: "下游演进", en: "Downstream Descendants" },
+    peers: { zh: "同代对照", en: "Same-Generation Peers" },
+    noDirectLineage: { zh: "独立起源节点", en: "Independent origin node" },
+    listSummary: {
+      zh: "按品牌折叠的移动端血缘速览",
+      en: "Mobile Brand Lineage Summary",
+    },
   },
   monument: {
     curatorVoice: { zh: "策展人题词", en: "Curator Epitaph" },
@@ -319,6 +342,96 @@ export const UI_COPY = {
     loadingShard: {
       zh: "正在加载该母版的封存标本分片…",
       en: "Loading sealed specimen shard for this template...",
+    },
+    blindStart: {
+      zh: "开启盲测",
+      en: "Blind Test",
+    },
+    blindReveal: {
+      zh: "揭晓模型身份",
+      en: "Reveal Models",
+    },
+    blindReshuffle: {
+      zh: "重新洗牌盲测",
+      en: "Reshuffle Blind",
+    },
+    blindExit: {
+      zh: "退出盲测",
+      en: "Exit Blind Mode",
+    },
+    blindActiveBanner: {
+      zh: "盲测进行中：模型名称、厂商、年代、评注与顺序均已隐藏并随机洗牌，先凭展品本身直觉判断，再点击揭晓真身。",
+      en: "Blind test active: model names, providers, dates, notes, and slot order are hidden and shuffled. Judge the outputs first, then reveal.",
+    },
+    blindSealedStamp: {
+      zh: "盲测封缄 · 身份待揭晓",
+      en: "Identity sealed until reveal",
+    },
+    blindRevealedBanner: {
+      zh: "真身已揭晓（保持盲测槽位顺序，便于核对直觉判断）。",
+      en: "Identities revealed (shuffled slot order preserved so you can check your intuition).",
+    },
+    blindSpecimenLabel: {
+      zh: "盲测标本",
+      en: "Specimen",
+    },
+  },
+  curators: {
+    eyebrow: {
+      zh: "BUILD COLOPHON · 建馆模型接力史",
+      en: "BUILD COLOPHON · AI RELAY ARCHIVE",
+    },
+    title: {
+      zh: "策展人与建馆录",
+      en: "Curators & Build Colophon",
+    },
+    lead: {
+      zh: "一座记录 AI 模型诞生与谢幕的博物馆，也忠实记录亲手建造并迭代这座博物馆的历代人类与 AI 建筑师。随着时间推移，连建造者本身也可能熄灭退役，由新一代模型接力续写。",
+      en: "A museum that archives the births and sunsets of AI models also documents the human and AI architects who built and evolved it. Over time, even the builders may retire and hand the baton to the next generation.",
+    },
+    humanHeading: {
+      zh: "人类馆长与总策展人",
+      en: "Human Curator & Founder",
+    },
+    relayHeading: {
+      zh: "AI 建馆架构师接力时间线",
+      en: "AI Architect Relay Timeline",
+    },
+    relayCountSuffix: {
+      zh: "棒模型接力",
+      en: "model relays logged",
+    },
+    batonPrefix: {
+      zh: "接力第",
+      en: "BATON",
+    },
+    commitRangeLabel: {
+      zh: "代码区间",
+      en: "Commits",
+    },
+    milestonesLabel: {
+      zh: "主要建馆贡献",
+      en: "Key Contributions",
+    },
+    relayNoteLabel: {
+      zh: "交接注记",
+      en: "Handover Note",
+    },
+    nextSlotTitle: {
+      zh: "下一棒接力席位 · 虚位以待",
+      en: "Next Relay Slot · Open for Future Models",
+    },
+    nextSlotBody: {
+      zh: "当现役建馆模型被新一代超越或最终退役下线，接棒维护 Modelapse 的新模型将在此续写档案，而前任的存续状态也将同步定格为馆史烟花。",
+      en: "When today's active builder is superseded or eventually powered down, the next model taking over Modelapse will extend this colophon while preserving its predecessor's final lifespan.",
+    },
+    sinceLabel: {
+      zh: "创馆始于",
+      en: "Founded",
+    },
+    viewOwnMonument: {
+      zh: "查看它在馆内的模型纪念碑",
+      en: "Inspect Its Own Monument in This Museum",
     },
   },
   radar: {

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @tanstack/react-start 的 createServerFn、@modelapse/domain 类型、./museum-types 与服务端专用的 ./museum-data
- * [OUTPUT]: 导出覆盖全部公开路由的 GET createServerFn 查询函数（含精简首页水合 DTO）与服务端安全读取 content/sunset-watch.json 的逻辑
+ * [OUTPUT]: 导出覆盖全部公开路由的 GET createServerFn 查询函数（含精简首页水合 DTO 与 /curators 建馆接力档案）及服务端安全读取 content/sunset-watch.json 与 content/curators.json 的逻辑
  * [POS]: apps/web/src/lib 的服务端数据隔离层，确保浏览器首包零静态打包 museum-snapshot.ts，预渲染与 SSR 仅交付当前路由最小 DTO
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -18,7 +18,9 @@ import type {
 } from "@modelapse/domain";
 import { createServerFn } from "@tanstack/react-start";
 import {
+  normalizeCuratorsManifest,
   normalizeSunsetWatchEntries,
+  type CuratorsManifest,
   type ExhibitPreviewDTO,
   type HomeEraBrief,
   type HomeTemplateBrief,
@@ -118,6 +120,12 @@ export interface CompareBootstrapData {
   readonly templateModelIndex: Readonly<Record<string, readonly string[]>>;
   readonly initialTemplateSlug: string;
   readonly initialExhibits: readonly MuseumExhibit[];
+}
+
+export interface CuratorsPageData {
+  readonly manifest: CuratorsManifest;
+  readonly linkedModelsBySlug: Readonly<Record<string, ModelBrief>>;
+  readonly stats: SiteStatsDTO;
 }
 
 function projectText(
@@ -681,6 +689,97 @@ export const getCompareBootstrapFn = createServerFn({ method: "GET" }).handler(
       templateModelIndex,
       initialTemplateSlug,
       initialExhibits,
+    };
+  },
+);
+
+const FALLBACK_CURATORS_MANIFEST: CuratorsManifest = {
+  humanCurator: {
+    name: "Warn",
+    role: {
+      zh: "发起人 · 人类馆长与总策展人",
+      en: "Founder · Human Curator & Chief Archivist",
+    },
+    since: "2026-09-24",
+    repositoryUrl: "https://github.com/imwarn/modelapse",
+    statement: {
+      zh: "Modelapse 记录 AI 模型的代际跃迁与静默谢幕，也记录历代参与共建的 AI 建筑师。",
+      en: "Modelapse preserves the leaps and sunsets of AI models—including the successive AI architects that built it.",
+    },
+  },
+  relay: [],
+};
+
+async function readCuratorsManifestOnServer(): Promise<CuratorsManifest> {
+  try {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const cwd = typeof process !== "undefined" ? process.cwd() : "";
+    const candidates = [
+      path.resolve(cwd, "../../content/curators.json"),
+      path.resolve(cwd, "content/curators.json"),
+    ];
+
+    for (const candidate of candidates) {
+      if (fs.existsSync(candidate)) {
+        const rawText = fs.readFileSync(candidate, "utf8");
+        if (rawText.trim().length > 0) {
+          const parsed = normalizeCuratorsManifest(JSON.parse(rawText));
+          if (parsed) {
+            return parsed;
+          }
+        }
+      }
+    }
+  } catch {
+    // Cloudflare Workers runtime has no host filesystem; fall through to bundled JSON.
+  }
+
+  try {
+    const bundled = import.meta.glob<{ default?: unknown }>(
+      "../../../../content/curators.json",
+      { eager: true },
+    );
+    const firstMatch = Object.values(bundled)[0];
+    const rawData =
+      firstMatch && typeof firstMatch === "object" && "default" in firstMatch
+        ? firstMatch.default
+        : firstMatch;
+    return normalizeCuratorsManifest(rawData) ?? FALLBACK_CURATORS_MANIFEST;
+  } catch {
+    return FALLBACK_CURATORS_MANIFEST;
+  }
+}
+
+export const getCuratorsPageDataFn = createServerFn({ method: "GET" }).handler(
+  async (): Promise<CuratorsPageData> => {
+    const { getCatalog, getModelBySlug } = await import("./museum-data");
+    const catalog = getCatalog();
+    const manifest = await readCuratorsManifestOnServer();
+    const linkedModelsBySlug: Record<string, ModelBrief> = {};
+
+    for (const entry of manifest.relay) {
+      if (!entry.linkedModelSlug) {
+        continue;
+      }
+      const model = getModelBySlug(entry.linkedModelSlug);
+      if (model) {
+        linkedModelsBySlug[model.slug] = toModelBrief(model);
+      }
+    }
+
+    return {
+      manifest,
+      linkedModelsBySlug,
+      stats: {
+        generatedAt: catalog.generatedAt,
+        monumentCount: catalog.stats.monumentCount,
+        retiredMonumentCount: catalog.stats.retiredMonumentCount,
+        templateCount: catalog.stats.templateCount,
+        exhibitCount: catalog.stats.exhibitCount,
+        eraCount: catalog.stats.eraCount,
+        journalCount: catalog.stats.journalCount,
+      },
     };
   },
 );

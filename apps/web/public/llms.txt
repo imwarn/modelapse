@@ -15,6 +15,7 @@ Every specimen is content-addressed by SHA-256, isolated inside zero-network san
 - [Signature Test Templates](https://modelapse.com/en/templates): All 10 locked benchmark prompts across five exhibition halls (中文: https://modelapse.com/templates)
 - [Cross-Era Side-by-Side Compare](https://modelapse.com/en/compare): Compare 2–3 models from different eras on the exact same prompt (中文: https://modelapse.com/compare)
 - [Curatorial Journal & Obituaries](https://modelapse.com/en/journal): Long-form model obituaries, alias-drift studies, and curatorial essays (中文: https://modelapse.com/journal)
+- [Curators & AI Build Colophon](https://modelapse.com/en/curators): Living relay archive of human curator Warn and the successive AI models that built Modelapse (中文: https://modelapse.com/curators)
 
 ## Six-Chapter AI Chronology
 
@@ -97,5 +98,6 @@ Every specimen is content-addressed by SHA-256, isolated inside zero-network san
 - [Ed25519 Signing Public Keys](https://modelapse.com/data/signing-keys.json): Active cryptographic verification keys for Tier 1 Direct Seal specimens
 - [Static Catalog JSON](https://modelapse.com/data/catalog.json): Machine-readable index of eras, models, templates, exhibit cards, and journals
 - [Sunset Rescue Watchlist JSON](https://modelapse.com/data/sunset-watch.json): Active countdown and archival rescue progress for retiring models
+- [Curators & AI Build Colophon JSON](https://modelapse.com/data/curators.json): Structured relay archive of human curator Warn and the AI models that built Modelapse
 - [XML Sitemap](https://modelapse.com/sitemap.xml): Canonical bilingual page index
 - [Source Repository](https://github.com/imwarn/modelapse): Open-source code, CLI, and curatorial dataset

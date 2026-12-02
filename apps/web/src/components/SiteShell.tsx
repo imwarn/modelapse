@@ -137,7 +137,7 @@ export function SiteShell({
     if (typeof window === "undefined" || !window.matchMedia) {
       return;
     }
-    const mq = window.matchMedia("(max-width: 859px)");
+    const mq = window.matchMedia("(max-width: 959px)");
     const syncCompact = () => {
       setIsCompactViewport(mq.matches);
       if (!mq.matches) {
@@ -221,6 +221,12 @@ export function SiteShell({
       to: "/{-$locale}/journal" as const,
       exact: false,
       label: t(UI_COPY.nav.journal, locale),
+    },
+    {
+      key: "curators",
+      to: "/{-$locale}/curators" as const,
+      exact: false,
+      label: t(UI_COPY.nav.curators, locale),
     },
   ];
 
@@ -396,6 +402,15 @@ export function SiteShell({
                   className="footer-link"
                 >
                   {t(UI_COPY.nav.journal, locale)}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/{-$locale}/curators"
+                  params={{ locale }}
+                  className="footer-link"
+                >
+                  {t(UI_COPY.nav.curators, locale)}
                 </Link>
               </li>
               <li>

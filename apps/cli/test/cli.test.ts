@@ -580,9 +580,9 @@ describe("OG poster generation & optional sunset-watch.json pass-through", () =>
       writeGeneratedTs: false,
     });
 
-    // 6 section pages + 2 models + 3 templates + 1 journal = 12 per locale => 24 total
-    expect(compiled.ogCardCount).toBe(24);
-    expect(compiled.ogPngCount).toBe(24);
+    // 7 section pages (including /curators) + 2 models + 3 templates + 1 journal = 13 per locale => 26 total
+    expect(compiled.ogCardCount).toBe(26);
+    expect(compiled.ogPngCount).toBe(26);
     expect(compiled.llmsTxtPath).toContain("llms.txt");
     expect(compiled.llmsFullTxtPath).toContain("llms-full.txt");
     expect(compiled.sunsetWatchCount).toBe(0);
@@ -606,6 +606,8 @@ describe("OG poster generation & optional sunset-watch.json pass-through", () =>
       "templates-en.svg",
       "journal-zh.svg",
       "journal-en.svg",
+      "curators-zh.svg",
+      "curators-en.svg",
       "models/gpt-4-0314-zh.svg",
       "models/gpt-4-0314-en.svg",
       "models/deepseek-r1-zh.svg",

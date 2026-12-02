@@ -76,7 +76,7 @@ describe("OG PNG rasterizer & GEO llms*.txt compilation", () => {
     });
 
     expect(compiled.ogPngCount).toBe(compiled.ogCardCount);
-    expect(compiled.ogPngCount).toBe(24);
+    expect(compiled.ogPngCount).toBe(26);
 
     // Check Time-Lapse Frames brand mark & new brand copy in SVG, plus valid 1200x630 PNG binary
     const homeZhSvg = await readFile(join(compiled.ogDir, "home-zh.svg"), "utf8");
@@ -87,6 +87,8 @@ describe("OG PNG rasterizer & GEO llms*.txt compilation", () => {
     const samplePngs = [
       "home-zh.png",
       "home-en.png",
+      "curators-zh.png",
+      "curators-en.png",
       "models/gpt-4-0314-zh.png",
       "templates/pelican-svg-en.png",
       "journal/farewell-gpt4-0314-en.png",
@@ -141,16 +143,16 @@ describe("OG PNG rasterizer & GEO llms*.txt compilation", () => {
     expect(homeZhSvg).toContain("为每一代高光与谢幕留痕。</text>");
 
     // Incremental recompilation skips re-rasterizing unchanged PNG cards
-    expect(compiled.ogPngRasterizedCount).toBe(24);
+    expect(compiled.ogPngRasterizedCount).toBe(26);
     expect(compiled.ogPngSkippedCount).toBe(0);
 
     const incremental = await compileMuseumSiteData({
       repoRoot,
       writeGeneratedTs: false,
     });
-    expect(incremental.ogPngCount).toBe(24);
+    expect(incremental.ogPngCount).toBe(26);
     expect(incremental.ogPngRasterizedCount).toBe(0);
-    expect(incremental.ogPngSkippedCount).toBe(24);
+    expect(incremental.ogPngSkippedCount).toBe(26);
 
     // Explicit forceOgPng re-rasterizes all cards even when SVGs are unchanged
     const forced = await compileMuseumSiteData({
@@ -158,7 +160,7 @@ describe("OG PNG rasterizer & GEO llms*.txt compilation", () => {
       writeGeneratedTs: false,
       forceOgPng: true,
     });
-    expect(forced.ogPngRasterizedCount).toBe(24);
+    expect(forced.ogPngRasterizedCount).toBe(26);
     expect(forced.ogPngSkippedCount).toBe(0);
   });
 });

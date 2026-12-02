@@ -95,6 +95,9 @@ export function buildLlmsTxt(input: BuildLlmsTxtInput): string {
   lines.push(
     `- [Curatorial Journal & Obituaries](${SITE_ORIGIN}/en/journal): Long-form model obituaries, alias-drift studies, and curatorial essays (中文: ${SITE_ORIGIN}/journal)`,
   );
+  lines.push(
+    `- [Curators & AI Build Colophon](${SITE_ORIGIN}/en/curators): Living relay archive of human curator Warn and the successive AI models that built Modelapse (中文: ${SITE_ORIGIN}/curators)`,
+  );
   lines.push("");
 
   lines.push("## Six-Chapter AI Chronology");
@@ -153,6 +156,9 @@ export function buildLlmsTxt(input: BuildLlmsTxtInput): string {
   );
   lines.push(
     `- [Sunset Rescue Watchlist JSON](${SITE_ORIGIN}/data/sunset-watch.json): Active countdown and archival rescue progress for retiring models`,
+  );
+  lines.push(
+    `- [Curators & AI Build Colophon JSON](${SITE_ORIGIN}/data/curators.json): Structured relay archive of human curator Warn and the AI models that built Modelapse`,
   );
   lines.push(`- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml): Canonical bilingual page index`);
   lines.push(`- [Source Repository](${REPOSITORY_URL}): Open-source code, CLI, and curatorial dataset`);

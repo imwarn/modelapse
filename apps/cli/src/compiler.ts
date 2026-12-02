@@ -265,11 +265,13 @@ function compareDateAsc(a: string, b: string): number {
 export async function compileMuseumSiteData(
   options: CompileMuseumSiteOptions,
 ): Promise<CompileMuseumSiteResult> {
-  const [raw, sunsetWatchSource, signingKeysSource] = await Promise.all([
-    loadRawMuseumContent(options.repoRoot),
-    readOptionalContentJson(options.repoRoot, "sunset-watch.json"),
-    readOptionalContentJson(options.repoRoot, "signing-keys.json"),
-  ]);
+  const [raw, sunsetWatchSource, signingKeysSource, curatorsSource] =
+    await Promise.all([
+      loadRawMuseumContent(options.repoRoot),
+      readOptionalContentJson(options.repoRoot, "sunset-watch.json"),
+      readOptionalContentJson(options.repoRoot, "signing-keys.json"),
+      readOptionalContentJson(options.repoRoot, "curators.json"),
+    ]);
   const bundle = assertValidMuseumContent(raw);
 
   const eras: readonly EraChapter[] = [...bundle.eras].sort(
@@ -481,6 +483,18 @@ export async function compileMuseumSiteData(
     writeTasks.push(
       mkdir(dirname(signingKeysPath), { recursive: true }).then(() =>
         writeFile(signingKeysPath, signingKeysPayload, "utf8"),
+      ),
+    );
+  }
+
+  if (curatorsSource.present && curatorsSource.rawText !== null) {
+    const curatorsPath = join(dataDir, "curators.json");
+    const curatorsPayload = curatorsSource.rawText.endsWith("\n")
+      ? curatorsSource.rawText
+      : `${curatorsSource.rawText}\n`;
+    writeTasks.push(
+      mkdir(dirname(curatorsPath), { recursive: true }).then(() =>
+        writeFile(curatorsPath, curatorsPayload, "utf8"),
       ),
     );
   }

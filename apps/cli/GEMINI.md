@@ -7,11 +7,11 @@ src/openai-compatible.ts: 基于 @modelapse/provider-adapter 实现通用 OpenAI
 src/capture-guard.ts: 提供 <think>/<thought> 与围栏提取、SVG XML 与 HTML 闭合完整性校验、HTTP 429/5xx 瞬态分类、Gemini 思考参数 400 兼容回退与防截断升档配置纯函数
 src/capture.ts: 串联 @modelapse/runner、NodeEvidenceTransport 与 Ed25519 签名实现实时展品采编封存（含防截断/防坏包/限流自动重试与厂商追踪 ID 留痕），并提供 Tier 3/4 考古原件封存辅助函数
 src/og-svg.ts: 提供暗夜天文台配色与排版常量、光栅版本指纹 OG_RASTER_VERSION、严格 XML 转义器 escapeXml、支持中文标点优先断行的 wrapDisplayLines、延时叠影切片品牌徽标 renderBrandMark 及零外联 1200×630 SVG 标本框原语
-src/og-cards.ts: 编译期生成全站中英双语 1200×630 SVG 社交分享海报（首页/断代史/对决台/模型列表与详情/母版列表与详情/策展志列表与详情）并按字节比对跳过未变写入至 apps/web/public/og/
+src/og-cards.ts: 编译期生成全站中英双语 1200×630 SVG 社交分享海报（首页/断代史/对决台/模型列表与详情/母版列表与详情/策展志列表与详情/策展人建馆录）并按字节比对跳过未变写入至 apps/web/public/og/
 src/og-png.ts: 基于 @resvg/resvg-js 与内嵌 OFL 构建期字体（assets/fonts/，强制 loadSystemFonts=false）将 OG SVG 确定性光栅化为 1200×630 真 PNG，并校验磁盘现有合法 PNG 实现未变卡片增量跳过，保证 macOS 与 Linux Cloudflare Workers Builds 零豆腐块一致输出
-src/llms-txt.ts: 编译期生成符合 llmstxt.org 规范的 apps/web/public/llms.txt 与全量结构化馆藏档案 apps/web/public/llms-full.txt（含锁定快照 checkpointId、API 别名漂移考据、经典母版原文与 Ed25519 公钥验真入口）
+src/llms-txt.ts: 编译期生成符合 llmstxt.org 规范的 apps/web/public/llms.txt 与全量结构化馆藏档案 apps/web/public/llms-full.txt（含锁定快照 checkpointId、API 别名漂移考据、经典母版原文、建馆接力索引与 Ed25519 公钥验真入口）
 assets/fonts/: 构建期专用 SIL OFL 1.1 / Apache 2.0 字体子集（NotoSerifSC-Bold.otf、NotoSansSC-Regular/Bold.otf、JetBrainsMono-Regular/Bold.ttf 及 NOTICE.txt），仅用于编译期 OG PNG 光栅化，不部署至公开静态资源
-src/compiler.ts: 将 content/ 策展源编译为 CAS 展品库（apps/web/public/vault）、静态 JSON 分片（含可选 sunset-watch.json 与 signing-keys.json 透传）、双语 OG SVG+PNG 海报（apps/web/public/og/）、GEO 索引（llms.txt / llms-full.txt）与 TypeScript 静态快照（apps/web/src/generated/museum-snapshot.ts）
+src/compiler.ts: 将 content/ 策展源编译为 CAS 展品库（apps/web/public/vault）、静态 JSON 分片（含可选 sunset-watch.json、signing-keys.json 与 curators.json 透传）、双语 OG SVG+PNG 海报（apps/web/public/og/）、GEO 索引（llms.txt / llms-full.txt）与 TypeScript 静态快照（apps/web/src/generated/museum-snapshot.ts）
 src/bin.ts: 提供 modelapse 命令行入口（validate、build-site、capture、import-relic、--help）与可测试的 runCli 调度函数
 src/index.ts: 聚合导出 @modelapse/cli 的校验、适配器、采编封存、OG SVG/PNG 海报生成、GEO llms.txt 生成与离线编译公开接口
 test/fixtures.ts: 构造隔离临时目录的博物馆测试夹具数据与落盘工具，避免污染仓库真实 content/ 目录

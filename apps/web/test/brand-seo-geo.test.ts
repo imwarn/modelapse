@@ -19,6 +19,7 @@ import {
 } from "../src/components/EvolutionStage";
 import { ExhibitStageView } from "../src/components/ExhibitStageView";
 import { SunsetRadar } from "../src/components/SunsetRadar";
+import { MUSEUM_CATALOG } from "../src/generated/museum-snapshot";
 import {
   REPOSITORY_URL,
   SITE_DESCRIPTION,
@@ -26,6 +27,17 @@ import {
   UI_COPY,
   formatCatalogStats,
 } from "../src/lib/i18n";
+import {
+  DAG_NODE_HEIGHT,
+  DAG_NODE_WIDTH,
+  buildLineageGraph,
+  computeLineageHighlight,
+  getProviderFilterOptions,
+} from "../src/lib/lineage-graph";
+import {
+  normalizeCuratorsManifest,
+  shuffleBlindOrder,
+} from "../src/lib/museum-types";
 import {
   DEFAULT_ROBOTS,
   NOINDEX_ROBOTS,
@@ -546,5 +558,106 @@ describe("Archival Precision motion tokens, beat sync & UI a11y contracts", () =
     // Proof summary must keep ::before chevron and title left-aligned (push only optional badge right).
     expect(exhibitsCss).not.toMatch(/\.proof-summary\s*\{[^}]*justify-content:\s*space-between/);
     expect(exhibitsCss).toContain(".proof-summary > .badge--sealed");
+  });
+});
+
+describe("Phase 1 & Phase 2: /curators colophon, /compare blind test & /models SVG lineage DAG", () => {
+  it("normalizes content/curators.json, ships public/data/curators.json + curators PNG OG posters, and indexes /curators in llms.txt", () => {
+    const rawCurators = JSON.parse(
+      readFileSync(resolve(PUBLIC_DIR, "data", "curators.json"), "utf8"),
+    ) as unknown;
+    const manifest = normalizeCuratorsManifest(rawCurators);
+    expect(manifest).not.toBeNull();
+    expect(manifest!.humanCurator.name).toBe("Warn");
+    expect(manifest!.relay.map((item) => item.id)).toEqual([
+      "gpt-6-1-sol",
+      "gemini-4-neon",
+    ]);
+    expect(manifest!.relay[1]?.linkedModelSlug).toBe("gemini-4-neon");
+    expect(normalizeCuratorsManifest(null)).toBeNull();
+
+    for (const ogFile of ["curators-zh.png", "curators-en.png"]) {
+      expect(readPngDimensions(resolve(PUBLIC_DIR, "og", ogFile))).toEqual({
+        validPng: true,
+        width: 1200,
+        height: 630,
+      });
+    }
+
+    const llms = readFileSync(resolve(PUBLIC_DIR, "llms.txt"), "utf8");
+    expect(llms).toContain("https://modelapse.com/en/curators");
+    expect(llms).toContain("https://modelapse.com/data/curators.json");
+  });
+
+  it("shuffles Blind Test slots without mutating input and masks exhibit titles/excerpts via blindLabel", () => {
+    const input = ["a", "b", "c"] as const;
+    const shuffled = shuffleBlindOrder(input, () => 0);
+    expect(input).toEqual(["a", "b", "c"]);
+    expect(shuffled).toEqual(["b", "c", "a"]);
+
+    const maskedSandboxHtml = renderToStaticMarkup(
+      createElement(ExhibitStageView, {
+        exhibit: {
+          id: "gpt-4-0314--retro-racer",
+          modelSlug: "gpt-4-0314",
+          templateSlug: "retro-racer",
+          renderMode: "html_sandbox",
+          title: { zh: "GPT-4 原始标题", en: "GPT-4 Secret Title" },
+          excerpt: { zh: "包含模型名剧透", en: "Spoiler with GPT-4" },
+          payload: "",
+          proof: { payloadSha256: "b".repeat(64), sizeBytes: 512 },
+        },
+        locale: "en",
+        autoLaunchSandbox: false,
+        blindLabel: "Specimen A",
+      }),
+    );
+    expect(maskedSandboxHtml).toContain("Specimen A");
+    expect(maskedSandboxHtml).not.toContain("GPT-4 Secret Title");
+    expect(maskedSandboxHtml).not.toContain("Spoiler with GPT-4");
+  });
+
+  it("lays out all 39 monuments in a collision-free SVG lineage DAG and traces ancestors/descendants accurately", () => {
+    const rows = MUSEUM_CATALOG.models.map((model) => ({
+      model,
+      eraPeriod: null,
+      specimenCount: 1,
+    }));
+
+    const providers = getProviderFilterOptions(rows);
+    expect(providers.length).toBeGreaterThanOrEqual(15);
+    expect(providers[0]?.name).toBe("Google DeepMind");
+    expect(providers[0]?.count).toBe(13);
+
+    const graph = buildLineageGraph(rows);
+    expect(graph.nodes).toHaveLength(rows.length);
+    expect(graph.evolutionEdges.length).toBeGreaterThan(20);
+    expect(graph.peerEdges.length).toBeGreaterThan(15);
+
+    // Ensure zero bounding-box collisions across all 39 placed nodes.
+    for (let i = 0; i < graph.nodes.length; i += 1) {
+      for (let j = i + 1; j < graph.nodes.length; j += 1) {
+        const a = graph.nodes[i]!;
+        const b = graph.nodes[j]!;
+        const overlapsX =
+          a.x < b.x + DAG_NODE_WIDTH && a.x + DAG_NODE_WIDTH > b.x;
+        const overlapsY =
+          a.y < b.y + DAG_NODE_HEIGHT && a.y + DAG_NODE_HEIGHT > b.y;
+        expect(
+          overlapsX && overlapsY,
+          `Overlap detected between ${a.slug} and ${b.slug}`,
+        ).toBe(false);
+      }
+    }
+
+    const gpt4Path = computeLineageHighlight(graph, "gpt-4-0314", false);
+    expect(gpt4Path.ancestorSlugs.has("text-davinci-003")).toBe(true);
+    expect(gpt4Path.descendantSlugs.has("gpt-4o-2024-05-13")).toBe(true);
+    expect(gpt4Path.descendantSlugs.has("o1-preview")).toBe(true);
+
+    const argonPath = computeLineageHighlight(graph, "gemini-4-argon", false);
+    expect(argonPath.ancestorSlugs.has("gemini-3-1-pro-preview")).toBe(true);
+    expect(argonPath.ancestorSlugs.has("gemini-2-5-pro")).toBe(true);
+    expect(argonPath.descendantSlugs.has("gemini-4-carbon")).toBe(true);
   });
 });

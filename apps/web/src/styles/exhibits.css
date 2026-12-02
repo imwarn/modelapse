@@ -1,11 +1,12 @@
 /**
- * [INPUT]: imports ./stage.css and depends on CSS custom properties declared in ./tokens.css and shell primitives in ./museum.css
+ * [INPUT]: imports ./stage.css and ./features.css and depends on CSS custom properties declared in ./tokens.css and shell primitives in ./museum.css
  * [OUTPUT]: provides gallery grids, specimen plate cards, signature template ledger, chronology sticky rail with scroll-spy, monument header & checkpoint flow, native searchable proof drawer, compare stage presets & loading skeleton, sunset rescue radar with countdown dot, and gallery responsive rules
  * [POS]: apps/web/src/styles exhibition page layouts stylesheet loaded after museum.css in __root.tsx
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 @import "./stage.css";
+@import "./features.css";
 
 /* ========================================================================== */
 /* Grids, Ledgers, Monument Cards & Epitaphs                                  */

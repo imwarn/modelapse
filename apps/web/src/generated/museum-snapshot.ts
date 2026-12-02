@@ -10,7 +10,7 @@
 import type { MuseumCatalogIndex, MuseumExhibit } from "@modelapse/domain";
 
 export const MUSEUM_CATALOG: MuseumCatalogIndex = {
-  "generatedAt": "2026-12-02T04:06:23.393Z",
+  "generatedAt": "2026-12-02T06:36:15.564Z",
   "stats": {
     "eraCount": 6,
     "monumentCount": 39,

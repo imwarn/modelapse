@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @modelapse/domain 的馆藏类型定义（EvidenceLevel、ExhibitHall、ExhibitRenderMode、ExhibitVerdict、FireworkArchetype、JournalCategory、LocalizedText、MonumentLifecycleStatus、MuseumExhibit、ProvenanceTier）
- * [OUTPUT]: 导出客户端安全的轻量 DTO 类型（含首页精简契约 StageCheckpointBrief、ExhibitPreviewDTO、StageExhibitDTO、HomeTemplateBrief、HomeEraBrief）、退役抢救雷达条目模型与解析器、经典对决预设清单及纯函数展品筛选器
+ * [OUTPUT]: 导出客户端安全的轻量 DTO 类型（含首页精简契约 StageCheckpointBrief、ExhibitPreviewDTO、StageExhibitDTO、HomeTemplateBrief、HomeEraBrief）、退役抢救雷达与建馆策展接力模型及解析器、经典对决预设清单、纯函数盲测洗牌与展品筛选器
  * [POS]: apps/web/src/lib 的纯类型与客户端安全工具层，严禁导入 museum-snapshot.ts 以保障首包零静态快照体积
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -301,4 +301,146 @@ export function normalizeSunsetWatchEntries(
   }
 
   return entries;
+}
+
+export interface HumanCuratorProfile {
+  readonly name: string;
+  readonly role: LocalizedText;
+  readonly since: string;
+  readonly repositoryUrl: string;
+  readonly statement: LocalizedText;
+}
+
+export interface CuratorRelayEntry {
+  readonly id: string;
+  readonly baton: number;
+  readonly modelName: string;
+  readonly providerName: string;
+  readonly role: LocalizedText;
+  readonly activePeriod: string;
+  readonly status: MonumentLifecycleStatus;
+  readonly retiredAt: string | null;
+  readonly linkedModelSlug: string | null;
+  readonly commitRange: string;
+  readonly milestones: {
+    readonly zh: readonly string[];
+    readonly en: readonly string[];
+  };
+  readonly relayNote: LocalizedText;
+}
+
+export interface CuratorsManifest {
+  readonly humanCurator: HumanCuratorProfile;
+  readonly relay: readonly CuratorRelayEntry[];
+}
+
+function isMonumentLifecycleStatus(
+  value: unknown,
+): value is MonumentLifecycleStatus {
+  return (
+    value === "active" || value === "sunset_announced" || value === "retired"
+  );
+}
+
+function isStringArray(value: unknown): value is readonly string[] {
+  return (
+    Array.isArray(value) && value.every((item) => typeof item === "string")
+  );
+}
+
+export function normalizeCuratorsManifest(raw: unknown): CuratorsManifest | null {
+  if (typeof raw !== "object" || raw === null) {
+    return null;
+  }
+  const obj = raw as Record<string, unknown>;
+  const humanRaw = obj.humanCurator;
+  if (typeof humanRaw !== "object" || humanRaw === null) {
+    return null;
+  }
+  const human = humanRaw as Record<string, unknown>;
+  if (
+    typeof human.name !== "string" ||
+    !isLocalizedText(human.role) ||
+    typeof human.since !== "string" ||
+    typeof human.repositoryUrl !== "string" ||
+    !isLocalizedText(human.statement) ||
+    !Array.isArray(obj.relay)
+  ) {
+    return null;
+  }
+
+  const relay: CuratorRelayEntry[] = [];
+  for (const item of obj.relay) {
+    if (typeof item !== "object" || item === null) {
+      continue;
+    }
+    const row = item as Record<string, unknown>;
+    const milestonesRaw = row.milestones as Record<string, unknown> | undefined;
+    if (
+      typeof row.id !== "string" ||
+      typeof row.baton !== "number" ||
+      typeof row.modelName !== "string" ||
+      typeof row.providerName !== "string" ||
+      !isLocalizedText(row.role) ||
+      typeof row.activePeriod !== "string" ||
+      !isMonumentLifecycleStatus(row.status) ||
+      typeof row.commitRange !== "string" ||
+      !milestonesRaw ||
+      !isStringArray(milestonesRaw.zh) ||
+      !isStringArray(milestonesRaw.en) ||
+      !isLocalizedText(row.relayNote)
+    ) {
+      continue;
+    }
+
+    relay.push({
+      id: row.id,
+      baton: Math.max(1, Math.round(row.baton)),
+      modelName: row.modelName,
+      providerName: row.providerName,
+      role: row.role,
+      activePeriod: row.activePeriod,
+      status: row.status,
+      retiredAt: typeof row.retiredAt === "string" ? row.retiredAt : null,
+      linkedModelSlug:
+        typeof row.linkedModelSlug === "string" ? row.linkedModelSlug : null,
+      commitRange: row.commitRange,
+      milestones: {
+        zh: milestonesRaw.zh,
+        en: milestonesRaw.en,
+      },
+      relayNote: row.relayNote,
+    });
+  }
+
+  relay.sort((a, b) => a.baton - b.baton);
+
+  return {
+    humanCurator: {
+      name: human.name,
+      role: human.role,
+      since: human.since,
+      repositoryUrl: human.repositoryUrl,
+      statement: human.statement,
+    },
+    relay,
+  };
+}
+
+/**
+ * Pure Fisher-Yates shuffle used by CompareStagePage Blind Test mode.
+ * Never mutates input; deterministic when a seeded rng is injected in tests.
+ */
+export function shuffleBlindOrder<T>(
+  items: readonly T[],
+  rng: () => number = Math.random,
+): readonly T[] {
+  const copy = [...items];
+  for (let idx = copy.length - 1; idx > 0; idx -= 1) {
+    const swapIdx = Math.floor(rng() * (idx + 1));
+    const tmp = copy[idx]!;
+    copy[idx] = copy[swapIdx]!;
+    copy[swapIdx] = tmp;
+  }
+  return copy;
 }

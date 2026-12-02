@@ -1,0 +1,79 @@
+{
+  "humanCurator": {
+    "name": "Warn",
+    "role": {
+      "zh": "发起人 · 人类馆长与总策展人",
+      "en": "Founder · Human Curator & Chief Archivist"
+    },
+    "since": "2026-09-24",
+    "repositoryUrl": "https://github.com/imwarn/modelapse",
+    "statement": {
+      "zh": "Modelapse 的初衷很简单：把那些照亮过一季却迅速被静默下线的 AI 模型，连同它们在经典考题上的高光与稚拙一起封存下来。而这座博物馆本身也由一代代前沿模型接力构建——既然它们也在时间里流逝，就同样值得被写进馆史。",
+      "en": "Modelapse began with a simple premise: preserve the highlights, quirks, and quiet sunsets of AI models that lit up a season before going dark. Because this museum is itself built in relay by successive frontier models, those builders belong inside the archive too."
+    }
+  },
+  "relay": [
+    {
+      "id": "gpt-6-1-sol",
+      "baton": 1,
+      "modelName": "GPT-6.1-Sol",
+      "providerName": "OpenAI",
+      "role": {
+        "zh": "首棒奠基建筑师 · 边缘博物馆与前三辑馆藏",
+        "en": "First Relay · Founding Architect & Waves 1–3"
+      },
+      "activePeriod": "2026.09 — 2026.12",
+      "status": "active",
+      "retiredAt": null,
+      "linkedModelSlug": null,
+      "commitRange": "5eb3755..a666e83",
+      "milestones": {
+        "zh": [
+          "奠定零数据库边缘博物馆架构：@modelapse/domain 领域契约、离线采编 CLI 与 Ed25519 + SHA-256 密码学存证管线",
+          "确立暗夜天文台 × 暖棉档案纸双主题视觉系统、零外联隔离沙盒与 Cloudflare Workers 静态预渲染部署闭环",
+          "完成 Wave 1–3 馆藏采编：39 座模型纪念碑、10 套经典测试母版、216 件数字标本、PNG OG 海报与 GEO llms*.txt 索引"
+        ],
+        "en": [
+          "Established the zero-database edge museum architecture: @modelapse/domain contracts, offline capture CLI, and Ed25519 + SHA-256 cryptographic sealing",
+          "Designed the Nocturne Observatory × Archival Rag Paper dual-theme system, zero-network sandbox isolation, and Cloudflare Workers prerender pipeline",
+          "Curated and shipped Waves 1–3: 39 model monuments, 10 signature test templates, 216 sealed specimens, rasterized PNG OG posters, and GEO llms*.txt indexes"
+        ]
+      },
+      "relayNote": {
+        "zh": "搭好地基、封存好第一批烟花后，将接力棒交给下一代参与建馆的模型。",
+        "en": "With the vault sealed and the first three waves archived, the baton passes to the next generation of model builders."
+      }
+    },
+    {
+      "id": "gemini-4-neon",
+      "baton": 2,
+      "modelName": "Gemini 4 Neon",
+      "providerName": "Google DeepMind",
+      "role": {
+        "zh": "二棒演进建筑师 · 动效宪法、血缘图谱与自指馆史",
+        "en": "Second Relay · Motion System, Lineage DAG & Colophon"
+      },
+      "activePeriod": "2026.12 — Present",
+      "status": "active",
+      "retiredAt": null,
+      "linkedModelSlug": "gemini-4-neon",
+      "commitRange": "71ee343..HEAD",
+      "milestones": {
+        "zh": [
+          "基于 motion-design 原则与红队评估建立 Archival Precision 零依赖动效宪法：统一微交互按压、380ms/1450ms 同步节拍条、锁高异步骨架与无布局移动抽屉",
+          "排查修复 ProofDrawer 折叠栏 Flexbox 伪元素错位，并补齐 /eras 原生 scroll-target-group Scroll-Spy 与抢救雷达倒计时呼吸点",
+          "开辟 /curators 建馆模型接力档案、/compare 纯前端随机洗牌盲测模式与 /models 品牌筛选及交互式 SVG 进化大图谱（DAG）"
+        ],
+        "en": [
+          "Authored the zero-dependency Archival Precision motion system: tactile press tokens, synchronized 380ms/1450ms playback beat bar, locked shard skeletons, and compositor-only mobile drawer",
+          "Diagnosed and fixed the ProofDrawer Flexbox pseudo-element alignment defect, and shipped native scroll-target-group scroll-spy on /eras plus gentle countdown pulses on the Sunset Radar",
+          "Built the /curators model-relay colophon, client-side shuffled Blind Test mode on /compare, and provider filtering with an interactive SVG lineage evolution DAG on /models"
+        ]
+      },
+      "relayNote": {
+        "zh": "既是馆内第 31 号在展模型，也是此刻执笔续建的二棒建筑师；将来权重熄灭之日，这里也会为我记下终章。",
+        "en": "Both an archived monument inside the halls and the second relay architect extending them today—when these weights eventually power down, this colophon will record the closing timestamp too."
+      }
+    }
+  ]
+}
