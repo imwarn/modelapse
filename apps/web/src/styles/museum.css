@@ -1,6 +1,6 @@
 /**
- * [INPUT]: depends on CSS custom properties declared in ./tokens.css
- * [OUTPUT]: provides global base reset, accessibility skip-link, responsive header & collapsible mobile drawer, footer, editorial typography, archival badges, hero telemetry plaques, and shell responsive rules
+ * [INPUT]: depends on CSS custom properties (including Archival Precision motion tokens) declared in ./tokens.css
+ * [OUTPUT]: provides global base reset, accessibility skip-link, responsive header & smooth compositor-only collapsible mobile drawer, footer, editorial typography, archival badges, hero telemetry plaques, and shell responsive rules
  * [POS]: apps/web/src/styles core museum shell stylesheet loaded after tokens.css
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -221,9 +221,9 @@ svg {
   border-block-end: 2px solid transparent;
   white-space: nowrap;
   transition:
-    color 0.16s ease,
-    background-color 0.16s ease,
-    border-color 0.16s ease;
+    color var(--dur-quick) var(--ease-archival),
+    background-color var(--dur-quick) var(--ease-archival),
+    border-color var(--dur-quick) var(--ease-archival);
 }
 
 .nav-link:hover {
@@ -260,14 +260,28 @@ svg {
   cursor: pointer;
   white-space: nowrap;
   transition:
-    border-color 0.16s ease,
-    background-color 0.16s ease,
-    color 0.16s ease;
+    border-color var(--dur-quick) var(--ease-archival),
+    background-color var(--dur-quick) var(--ease-archival),
+    color var(--dur-quick) var(--ease-archival);
 }
 
 .ctrl-btn:hover {
   border-color: var(--accent);
   background: var(--surface-elevated);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ctrl-btn {
+    transition:
+      border-color var(--dur-quick) var(--ease-archival),
+      background-color var(--dur-quick) var(--ease-archival),
+      color var(--dur-quick) var(--ease-archival),
+      transform var(--dur-quick) var(--ease-archival);
+  }
+
+  .ctrl-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
 }
 
 .ctrl-btn--locale {
@@ -283,6 +297,31 @@ svg {
 
 .menu-toggle-btn {
   display: none;
+}
+
+.menu-icon__line {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.menu-icon.is-open .menu-icon__line--top {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.menu-icon.is-open .menu-icon__line--mid {
+  opacity: 0;
+}
+
+.menu-icon.is-open .menu-icon__line--bot {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-icon__line {
+    transition:
+      transform var(--dur-quick) var(--ease-archival),
+      opacity var(--dur-quick) var(--ease-archival);
+  }
 }
 
 .site-main {
@@ -377,7 +416,7 @@ svg {
   align-items: center;
   min-block-size: 28px;
   color: var(--ink-muted);
-  transition: color 0.16s ease;
+  transition: color var(--dur-quick) var(--ease-archival);
 }
 
 .footer-link:hover {
@@ -433,7 +472,7 @@ svg {
 }
 
 .plate-title__link {
-  transition: color 0.16s ease;
+  transition: color var(--dur-quick) var(--ease-archival);
 }
 
 .plate-title__link:hover {
@@ -479,8 +518,8 @@ svg {
   border-block-end: 1px solid transparent;
   padding-block-end: 1px;
   transition:
-    border-color 0.16s ease,
-    color 0.16s ease;
+    border-color var(--dur-quick) var(--ease-archival),
+    color var(--dur-quick) var(--ease-archival);
 }
 
 .text-link:hover {
@@ -704,10 +743,6 @@ svg {
   }
 
   .site-nav {
-    display: none;
-  }
-
-  .site-nav.is-open {
     position: absolute;
     inset-block-start: 100%;
     inset-inline: 0;
@@ -718,6 +753,15 @@ svg {
     padding: 0.75rem 1rem 1rem;
     z-index: 45;
     overscroll-behavior: contain;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .site-nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .site-nav__list {
@@ -739,6 +783,24 @@ svg {
     border-color: var(--accent);
     border-block-end-width: 2px;
     background: var(--accent-soft);
+  }
+}
+
+@media (max-width: 859px) and (prefers-reduced-motion: no-preference) {
+  .site-nav {
+    translate: 0 -6px;
+    transition:
+      opacity var(--dur-quick) var(--ease-exit),
+      translate var(--dur-quick) var(--ease-exit),
+      visibility 0s linear var(--dur-quick);
+  }
+
+  .site-nav.is-open {
+    translate: 0 0;
+    transition:
+      opacity var(--dur-standard) var(--ease-archival),
+      translate var(--dur-standard) var(--ease-archival),
+      visibility 0s linear 0s;
   }
 }
 

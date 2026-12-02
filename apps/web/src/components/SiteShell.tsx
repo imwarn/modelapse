@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on react, @tanstack/react-router Link & useLocation, @modelapse/domain Locale, ./BrandMark, ../lib/i18n, ../lib/museum-types, and ../lib/theme
- * [OUTPUT]: exports SiteShell shared layout with skip link, BrandMark lockup, responsive single-nav mobile drawer, query/hash-preserving locale switcher, SVG icon theme toggle, and localized archival footer
+ * [OUTPUT]: exports SiteShell shared layout with skip link, BrandMark lockup, responsive single-nav mobile drawer (compositor-only transition + inert focus guard), query/hash-preserving locale switcher, SVG icon theme toggle, and localized archival footer
  * [POS]: apps/web/src/components global document chrome wrapping every public bilingual museum route with zero operator routes and zero full-snapshot imports
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -64,36 +64,42 @@ function MoonIcon() {
 }
 
 function MenuIcon({ open }: Readonly<{ open: boolean }>) {
-  return open ? (
+  return (
     <svg
       width={18}
       height={18}
       viewBox="0 0 20 20"
       fill="none"
+      className={open ? "menu-icon is-open" : "menu-icon"}
       aria-hidden="true"
       focusable="false"
     >
-      <path
-        d="M5 5l10 10M15 5L5 15"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
+      <rect
+        className="menu-icon__line menu-icon__line--top"
+        x="3.5"
+        y="4.65"
+        width="13"
+        height="1.7"
+        rx="0.85"
+        fill="currentColor"
       />
-    </svg>
-  ) : (
-    <svg
-      width={18}
-      height={18}
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
+      <rect
+        className="menu-icon__line menu-icon__line--mid"
+        x="3.5"
+        y="9.15"
+        width="13"
+        height="1.7"
+        rx="0.85"
+        fill="currentColor"
+      />
+      <rect
+        className="menu-icon__line menu-icon__line--bot"
+        x="3.5"
+        y="13.65"
+        width="13"
+        height="1.7"
+        rx="0.85"
+        fill="currentColor"
       />
     </svg>
   );
@@ -113,6 +119,7 @@ export function SiteShell({
   const headerRef = useRef<HTMLElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
 
   const targetLocale: Locale = locale === "zh" ? "en" : "zh";
   const baseSwitchPath = switchLocalePathname(location.pathname, targetLocale);
@@ -124,6 +131,25 @@ export function SiteShell({
       : `#${rawHash}`
     : "";
   const switchHref = `${baseSwitchPath}${searchStr}${hashStr}`;
+
+  // Track compact drawer breakpoint client-side so SSR desktop <nav> is never inert.
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) {
+      return;
+    }
+    const mq = window.matchMedia("(max-width: 859px)");
+    const syncCompact = () => {
+      setIsCompactViewport(mq.matches);
+      if (!mq.matches) {
+        setMobileMenuOpen(false);
+      }
+    };
+    syncCompact();
+    mq.addEventListener("change", syncCompact);
+    return () => {
+      mq.removeEventListener("change", syncCompact);
+    };
+  }, []);
 
   // Close mobile drawer automatically on route change.
   useEffect(() => {
@@ -228,6 +254,7 @@ export function SiteShell({
           <nav
             className={`site-nav ${mobileMenuOpen ? "is-open" : ""}`}
             aria-label={t(UI_COPY.a11y.primaryNav, locale)}
+            inert={isCompactViewport && !mobileMenuOpen}
           >
             <ul id={navMenuId} className="site-nav__list">
               {navItems.map((item) => (

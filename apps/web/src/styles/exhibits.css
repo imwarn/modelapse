@@ -1,6 +1,6 @@
 /**
  * [INPUT]: imports ./stage.css and depends on CSS custom properties declared in ./tokens.css and shell primitives in ./museum.css
- * [OUTPUT]: provides gallery grids, specimen plate cards, signature template ledger, chronology sticky rail, monument header & checkpoint flow, native searchable proof drawer, compare stage presets, sunset rescue radar, and gallery responsive rules
+ * [OUTPUT]: provides gallery grids, specimen plate cards, signature template ledger, chronology sticky rail with scroll-spy, monument header & checkpoint flow, native searchable proof drawer, compare stage presets & loading skeleton, sunset rescue radar with countdown dot, and gallery responsive rules
  * [POS]: apps/web/src/styles exhibition page layouts stylesheet loaded after museum.css in __root.tsx
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -31,8 +31,8 @@
   flex-direction: column;
   min-width: 0;
   transition:
-    border-color 0.16s ease,
-    background-color 0.16s ease;
+    border-color var(--dur-quick) var(--ease-archival),
+    background-color var(--dur-quick) var(--ease-archival);
 }
 
 .plate-card:hover {
@@ -66,7 +66,7 @@
 }
 
 .plate-card__template-link {
-  transition: color 0.16s ease;
+  transition: color var(--dur-quick) var(--ease-archival);
 }
 
 .plate-card__template-link:hover {
@@ -120,8 +120,8 @@
   border-bottom: 1px solid var(--border);
   border-inline-start: 2px solid transparent;
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
+    background-color var(--dur-quick) var(--ease-archival),
+    border-color var(--dur-quick) var(--ease-archival);
 }
 
 .ledger-row:hover {
@@ -174,6 +174,7 @@
   position: sticky;
   inset-block-start: calc(var(--header-height) + 1.25rem);
   border-top: 1px solid var(--border);
+  scroll-target-group: auto;
 }
 
 .era-rail a {
@@ -184,9 +185,9 @@
   font-size: 0.84rem;
   color: var(--ink-muted);
   transition:
-    color 0.16s ease,
-    border-color 0.16s ease,
-    background-color 0.16s ease;
+    color var(--dur-quick) var(--ease-archival),
+    border-color var(--dur-quick) var(--ease-archival),
+    background-color var(--dur-quick) var(--ease-archival);
 }
 
 .era-rail a:hover {
@@ -195,11 +196,23 @@
   background: var(--surface);
 }
 
+/* Combine native :target-current with [aria-current="location"] via :is() so older engines keep the rule */
+.era-rail a:is(:target-current, [aria-current="location"]) {
+  color: var(--ink);
+  border-inline-start-color: var(--accent);
+  background: var(--surface);
+  font-weight: 500;
+}
+
 .era-chapter {
   padding-bottom: 3rem;
   margin-bottom: 3rem;
   border-bottom: 1px solid var(--border);
   scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.era-chapter:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* ========================================================================== */
@@ -323,9 +336,13 @@
   margin-top: 2rem;
 }
 
+/* Keep chevron ::before and title left-aligned together; push only the optional seal badge right */
 .proof-summary {
   flex-wrap: wrap;
-  justify-content: space-between;
+}
+
+.proof-summary > .badge--sealed {
+  margin-inline-start: auto;
 }
 
 .badge--sealed {
@@ -364,7 +381,7 @@
   font-weight: 500;
   color: var(--ink);
   user-select: none;
-  transition: background-color 0.16s ease;
+  transition: background-color var(--dur-quick) var(--ease-archival);
 }
 
 .archival-details > summary::-webkit-details-marker {
@@ -403,14 +420,14 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .archival-details > summary::before {
-    transition: rotate 0.2s ease;
+    transition: rotate var(--dur-standard) var(--ease-archival);
   }
 
   .archival-details::details-content {
     transition:
-      block-size 0.24s ease,
-      content-visibility 0.24s ease,
-      display 0.24s ease;
+      block-size var(--dur-standard) var(--ease-archival),
+      content-visibility var(--dur-standard) var(--ease-archival),
+      display var(--dur-standard) var(--ease-archival);
     transition-behavior: allow-discrete;
   }
 }
@@ -513,8 +530,8 @@
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
-    border-color 0.16s ease,
-    background-color 0.16s ease;
+    border-color var(--dur-quick) var(--ease-archival),
+    background-color var(--dur-quick) var(--ease-archival);
 }
 
 .preset-pill:hover {
@@ -548,12 +565,41 @@
   margin-top: 0.85rem;
 }
 
+.compare-skeleton-card__head {
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.compare-skeleton-card__title {
+  block-size: 1.25rem;
+  inline-size: 58%;
+}
+
+.compare-skeleton-card__meta {
+  block-size: 0.72rem;
+  inline-size: 40%;
+}
+
+.compare-skeleton-card__stage {
+  margin: 1rem 1.15rem;
+  min-block-size: 270px;
+}
+
 /* ========================================================================== */
 /* Sunset Rescue Radar & Relic Donation Callout                               */
 /* ========================================================================== */
 
 .radar-card {
   position: relative;
+}
+
+.badge__dot--countdown {
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .radar-progress {
@@ -621,11 +667,39 @@
 }
 
 /* ========================================================================== */
-/* Gallery Accessibility & Responsive Breakpoints                             */
+/* Gallery Motion Opt-in, Accessibility & Responsive Breakpoints              */
 /* ========================================================================== */
 
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes radarCountdownPulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: var(--motion-pulse-min);
+    }
+  }
+
+  .preset-pill {
+    transition:
+      border-color var(--dur-quick) var(--ease-archival),
+      background-color var(--dur-quick) var(--ease-archival),
+      transform var(--dur-quick) var(--ease-archival);
+  }
+
+  .preset-pill:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .badge__dot--countdown {
+    animation: radarCountdownPulse 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+}
+
 @media (forced-colors: active) {
-  .preset-pill[aria-pressed="true"] {
+  .preset-pill[aria-pressed="true"],
+  .era-rail a:is(:target-current, [aria-current="location"]) {
     outline: 2px solid Highlight;
   }
 
@@ -659,6 +733,11 @@
     border-inline-start-width: 1px;
     padding: 0.45rem 0.75rem;
     background: var(--surface);
+  }
+
+  .era-rail a:is(:target-current, [aria-current="location"]) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
 
   .grid-3 {

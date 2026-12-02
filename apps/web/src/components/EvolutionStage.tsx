@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on react, @tanstack/react-router Link, @modelapse/domain Locale & MuseumExhibit, ./ExhibitStageView, ./SpecimenBadges, ../lib/i18n, ../lib/museum-types, and ../lib/template-shard-client
- * [OUTPUT]: exports EvolutionStage interactive time-lapse filmstrip showcase with one-click playback, reduced-motion safety, and lean homepage DTO shard hydration
+ * [OUTPUT]: exports EvolutionStage interactive time-lapse filmstrip showcase (with synchronized GPU beat bar, locked shard loading skeleton, and fixed-tripod specimen reveal) plus timelapse step timing helpers
  * [POS]: apps/web/src/components flagship centerpiece on the homepage and template gallery, rendering immediate frame 0 plus full filmstrip metadata while lazy-loading /data/templates/:slug.json on demand
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -47,8 +47,19 @@ export interface EvolutionStageProps {
   readonly lockedTemplateSlug?: string | undefined;
 }
 
-const TIMELAPSE_INTERVAL_MS = 1450;
-const TIMELAPSE_REDUCED_INTERVAL_MS = 2400;
+export const TIMELAPSE_INITIAL_DELAY_MS = 380;
+export const TIMELAPSE_INTERVAL_MS = 1450;
+export const TIMELAPSE_REDUCED_INTERVAL_MS = 2400;
+
+export function getTimelapseStepDurationMs(
+  isInitialBeat: boolean,
+  prefersReducedMotion: boolean,
+): number {
+  if (prefersReducedMotion) {
+    return TIMELAPSE_REDUCED_INTERVAL_MS;
+  }
+  return isInitialBeat ? TIMELAPSE_INITIAL_DELAY_MS : TIMELAPSE_INTERVAL_MS;
+}
 
 function isFullMuseumExhibit(
   exhibit: StageExhibitDTO,
@@ -169,6 +180,8 @@ export function EvolutionStage({
   const [failedSlug, setFailedSlug] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [playbackBeat, setPlaybackBeat] = useState<number>(0);
+  const [hasStepped, setHasStepped] = useState<boolean>(false);
   const [prefersReducedMotion, setPrefersReducedMotion] =
     useState<boolean>(false);
 
@@ -343,7 +356,9 @@ export function EvolutionStage({
       return;
     }
     hasInteractedRef.current = true;
+    setHasStepped(true);
     setIsPlaying(false);
+    setPlaybackBeat(0);
     setActiveIndex(0);
     const cached = getCachedTemplateExhibits(slug);
     if (cached && !exhibitsByTemplate[slug]) {
@@ -354,7 +369,9 @@ export function EvolutionStage({
 
   const selectFrame = useCallback((nextIndex: number) => {
     hasInteractedRef.current = true;
+    setHasStepped(true);
     setIsPlaying(false);
+    setPlaybackBeat(0);
     setActiveIndex(nextIndex);
   }, []);
 
@@ -363,48 +380,49 @@ export function EvolutionStage({
       return;
     }
     hasInteractedRef.current = true;
+    setHasStepped(true);
     if (isPlaying) {
       setIsPlaying(false);
+      setPlaybackBeat(0);
       return;
     }
     if (clampedIndex >= maxIndex) {
       setActiveIndex(0);
     }
+    setPlaybackBeat(0);
     setIsPlaying(true);
   };
 
-  // Drive time-lapse stepping once the full template shard is loaded.
+  const isPlaybackRunning =
+    isPlaying &&
+    Boolean(loadedExhibits && loadedExhibits.length > 1) &&
+    clampedIndex < maxIndex;
+  const activeBeatDurationMs = getTimelapseStepDurationMs(
+    playbackBeat === 0,
+    prefersReducedMotion,
+  );
+
+  // Drive time-lapse stepping in 1:1 lockstep with the CSS beat indicator.
   useEffect(() => {
-    if (!isPlaying || !loadedExhibits || loadedExhibits.length <= 1) {
+    if (!isPlaybackRunning || !loadedExhibits) {
       return;
     }
-    const intervalMs = prefersReducedMotion
-      ? TIMELAPSE_REDUCED_INTERVAL_MS
-      : TIMELAPSE_INTERVAL_MS;
-    const stepForward = () => {
-      setActiveIndex((prev) => {
-        if (prev >= loadedExhibits.length - 1) {
-          setIsPlaying(false);
-          return prev;
-        }
-        return prev + 1;
-      });
-    };
-
-    let intervalId: number | undefined;
-    const initialDelay = prefersReducedMotion ? intervalMs : 380;
-    const startTimeoutId = window.setTimeout(() => {
-      stepForward();
-      intervalId = window.setInterval(stepForward, intervalMs);
-    }, initialDelay);
+    const stepTimerId = window.setTimeout(() => {
+      const nextIndex = clampedIndex + 1;
+      if (nextIndex >= loadedExhibits.length - 1) {
+        setActiveIndex(loadedExhibits.length - 1);
+        setIsPlaying(false);
+        setPlaybackBeat(0);
+        return;
+      }
+      setActiveIndex(nextIndex);
+      setPlaybackBeat((beat) => beat + 1);
+    }, activeBeatDurationMs);
 
     return () => {
-      window.clearTimeout(startTimeoutId);
-      if (intervalId !== undefined) {
-        window.clearInterval(intervalId);
-      }
+      window.clearTimeout(stepTimerId);
     };
-  }, [isPlaying, loadedExhibits, prefersReducedMotion]);
+  }, [isPlaybackRunning, loadedExhibits, clampedIndex, activeBeatDurationMs]);
 
   // Keep the active filmstrip frame centered horizontally without ever scrolling the page vertically.
   useEffect(() => {
@@ -491,25 +509,42 @@ export function EvolutionStage({
               locale={locale}
               size="default"
               autoLaunchSandbox={currentExhibit.renderMode === "html_sandbox"}
+              revealOnChange={hasStepped}
             />
-          ) : (
+          ) : failedSlug === activeSlug ? (
             <div className="specimen-frame stage-loading-frame" role="status">
               <span className="mono-stamp">
-                {failedSlug === activeSlug
-                  ? locale === "en"
-                    ? "Unable to load this template shard."
-                    : "该母版标本分片加载失败。"
-                  : t(UI_COPY.compare.loadingShard, locale)}
+                {locale === "en"
+                  ? "Unable to load this template shard."
+                  : "该母版标本分片加载失败。"}
               </span>
-              {failedSlug === activeSlug ? (
-                <button
-                  type="button"
-                  className="action-btn action-btn--subtle"
-                  onClick={() => loadTemplateShard(activeSlug)}
-                >
-                  <span>{locale === "en" ? "Retry" : "重试加载"}</span>
-                </button>
-              ) : null}
+              <button
+                type="button"
+                className="action-btn action-btn--subtle"
+                onClick={() => loadTemplateShard(activeSlug)}
+              >
+                <span>{locale === "en" ? "Retry" : "重试加载"}</span>
+              </button>
+            </div>
+          ) : (
+            <div
+              className="specimen-frame stage-loading-frame stage-loading-frame--skeleton"
+              role="status"
+              aria-busy="true"
+            >
+              <div
+                className="archival-skeleton-box stage-skeleton__plate"
+                aria-hidden="true"
+              />
+              <div className="stage-skeleton__meta">
+                <div
+                  className="archival-skeleton-box stage-skeleton__line"
+                  aria-hidden="true"
+                />
+                <span className="mono-stamp">
+                  {t(UI_COPY.compare.loadingShard, locale)}
+                </span>
+              </div>
             </div>
           )}
 
@@ -572,9 +607,19 @@ export function EvolutionStage({
                 </p>
               </>
             ) : (
-              <p className="stage-plaque__note" role="status">
-                {t(UI_COPY.compare.loadingShard, locale)}
-              </p>
+              <div className="stage-plaque-skeleton" role="status">
+                <div
+                  className="archival-skeleton-box stage-skeleton__line"
+                  aria-hidden="true"
+                />
+                <div
+                  className="archival-skeleton-box stage-skeleton__line stage-skeleton__line--short"
+                  aria-hidden="true"
+                />
+                <p className="stage-plaque__note">
+                  {t(UI_COPY.compare.loadingShard, locale)}
+                </p>
+              </div>
             )}
 
             {currentModel ? (
@@ -739,6 +784,18 @@ export function EvolutionStage({
                   <span className="filmstrip-frame__name" translate="no">
                     {model ? model.name : item.modelSlug}
                   </span>
+                  {isActive && isPlaybackRunning ? (
+                    <span
+                      key={`${activeSlug}-${idx}-${playbackBeat}`}
+                      className="filmstrip-frame__beat"
+                      style={
+                        {
+                          "--beat-dur": `${activeBeatDurationMs}ms`,
+                        } as CSSProperties
+                      }
+                      aria-hidden="true"
+                    />
+                  ) : null}
                 </button>
               );
             })}

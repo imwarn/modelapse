@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on self-hosted OFL woff2 fonts under /fonts/* and root meta[name="color-scheme"] managed by ../lib/theme
- * [OUTPUT]: provides Nocturne Observatory & Archival Rag Paper dual-theme design tokens, @font-face declarations, Forced Colors fallbacks, and CSS-only theme label branching
+ * [OUTPUT]: provides Nocturne Observatory & Archival Rag Paper dual-theme design tokens, Archival Precision motion tokens, @font-face declarations, Forced Colors fallbacks, and CSS-only theme label branching
  * [POS]: apps/web/src/styles foundation layer imported before museum.css and exhibits.css in __root.tsx
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -83,6 +83,8 @@
     0 12px 32px rgba(21, 25, 34, 0.14), 0 2px 6px rgba(21, 25, 34, 0.08);
   --scrollbar-track-light: #e8e4da;
   --scrollbar-thumb-light: #857f72;
+  --motion-sheen-light: rgba(124, 78, 8, 0.08);
+  --motion-pulse-min-light: 0.42;
 
   /* Raw dark (Nocturne Observatory) tokens — WCAG AA >= 4.5:1 verified */
   --bg-dark: #0c1017;
@@ -105,6 +107,8 @@
     0 16px 40px rgba(0, 0, 0, 0.56), 0 2px 8px rgba(0, 0, 0, 0.36);
   --scrollbar-track-dark: #101621;
   --scrollbar-thumb-dark: #4f617f;
+  --motion-sheen-dark: rgba(232, 176, 72, 0.06);
+  --motion-pulse-min-dark: 0.55;
 
   /* Default light fallback values (pre-light-dark browsers) */
   --bg: var(--bg-light);
@@ -126,6 +130,8 @@
   --shadow-popover: var(--shadow-popover-light);
   --scrollbar-track: var(--scrollbar-track-light);
   --scrollbar-thumb: var(--scrollbar-thumb-light);
+  --motion-sheen: var(--motion-sheen-light);
+  --motion-pulse-min: var(--motion-pulse-min-light);
 
   /* Typography — Self-hosted Latin display/mono paired with crisp CJK stacks */
   --font-serif:
@@ -143,6 +149,12 @@
   --radius-sm: 2px;
   --radius-md: 4px;
 
+  /* Archival Precision motion tokens (0% overshoot, compositor-only) */
+  --ease-archival: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --dur-quick: 140ms;
+  --dur-standard: 220ms;
+
   /* Mandatory root color-scheme following system preference */
   color-scheme: light dark;
   accent-color: var(--accent);
@@ -152,10 +164,12 @@
 /* Map <meta name="color-scheme"> override back into CSS cascade */
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
+  --motion-pulse-min: var(--motion-pulse-min-dark);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
+  --motion-pulse-min: var(--motion-pulse-min-light);
 }
 
 /* Fallback for browsers without light-dark() support */
@@ -180,6 +194,8 @@
     --shadow-popover: var(--shadow-popover-dark);
     --scrollbar-track: var(--scrollbar-track-dark);
     --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    --motion-sheen: var(--motion-sheen-dark);
+    --motion-pulse-min: var(--motion-pulse-min-dark);
   }
 }
 
@@ -204,6 +220,8 @@
   --shadow-popover: var(--shadow-popover-dark);
   --scrollbar-track: var(--scrollbar-track-dark);
   --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  --motion-sheen: var(--motion-sheen-dark);
+  --motion-pulse-min: var(--motion-pulse-min-dark);
 }
 
 :root[data-theme="light"] {
@@ -227,6 +245,8 @@
   --shadow-popover: var(--shadow-popover-light);
   --scrollbar-track: var(--scrollbar-track-light);
   --scrollbar-thumb: var(--scrollbar-thumb-light);
+  --motion-sheen: var(--motion-sheen-light);
+  --motion-pulse-min: var(--motion-pulse-min-light);
 }
 
 /* Modern light-dark() tokens driven directly by computed color-scheme */
@@ -272,6 +292,10 @@
       var(--scrollbar-thumb-light),
       var(--scrollbar-thumb-dark)
     );
+    --motion-sheen: light-dark(
+      var(--motion-sheen-light),
+      var(--motion-sheen-dark)
+    );
   }
 }
 
@@ -286,6 +310,8 @@
     --cobalt: LinkText;
     --shadow-card: none;
     --shadow-popover: none;
+    --motion-sheen: transparent;
+    --motion-pulse-min: 1;
   }
 }
 

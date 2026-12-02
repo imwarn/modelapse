@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on react, @modelapse/domain Locale, ../lib/i18n, ../lib/museum-types ExhibitPreviewDTO, and ../lib/theme
- * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG, zero-network isolated iframe sandbox, literary/dialogue text, and syntax-highlighted code diff
+ * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG, zero-network isolated iframe sandbox, literary/dialogue text, and syntax-highlighted code diff with optional fixed-tripod opacity reveal
  * [POS]: apps/web/src/components core specimen canvas reused by EvolutionStage, ExhibitCard, ModelMonumentPage, ExhibitDetailPage, and CompareStagePage
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -20,6 +20,7 @@ export interface ExhibitStageViewProps {
   readonly locale: Locale;
   readonly size?: "compact" | "default" | "tall";
   readonly autoLaunchSandbox?: boolean;
+  readonly revealOnChange?: boolean;
 }
 
 export function ExhibitStageView({
@@ -27,6 +28,7 @@ export function ExhibitStageView({
   locale,
   size = "default",
   autoLaunchSandbox = false,
+  revealOnChange = false,
 }: ExhibitStageViewProps) {
   const [sandboxActive, setSandboxActive] = useState(autoLaunchSandbox);
   const [reloadNonce, setReloadNonce] = useState(0);
@@ -48,13 +50,14 @@ export function ExhibitStageView({
       : size === "tall"
         ? "specimen-frame specimen-frame--tall"
         : "specimen-frame";
+  const revealSuffix = revealOnChange ? " specimen-reveal" : "";
 
   if (exhibit.renderMode === "svg") {
     return (
       <div key={`${exhibit.id}-svg`} className={frameClass}>
         <div
           key={exhibit.id}
-          className="svg-plate"
+          className={`svg-plate${revealSuffix}`}
           role="img"
           aria-label={t(exhibit.title, locale)}
           translate="no"
@@ -122,7 +125,11 @@ export function ExhibitStageView({
     const lines = exhibit.payload.split("\n");
     return (
       <div key={`${exhibit.id}-diff`} className={frameClass}>
-        <pre key={exhibit.id} className="code-diff-specimen" translate="no">
+        <pre
+          key={exhibit.id}
+          className={`code-diff-specimen${revealSuffix}`}
+          translate="no"
+        >
           <code>
             {lines.map((line, idx) => {
               const cls = line.startsWith("+")
@@ -146,7 +153,7 @@ export function ExhibitStageView({
 
   return (
     <div key={`${exhibit.id}-text`} className={frameClass}>
-      <div key={exhibit.id} className="text-specimen">
+      <div key={exhibit.id} className={`text-specimen${revealSuffix}`}>
         {exhibit.payload}
       </div>
     </div>

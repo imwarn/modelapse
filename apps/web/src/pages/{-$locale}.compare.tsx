@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 react、@tanstack/react-router、../components/ExhibitStageView、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server、../lib/museum-types、../lib/template-shard-client 与 ../lib/seo
  * [OUTPUT]: 导出跨代同题双栏/三栏对决台路由 /{-$locale}/compare
- * [POS]: apps/web/src/pages 的横向对比展厅，支持精选对决预设一键切换、按需拉取 /data/templates/:slug.json 静态分片、一键复制永久分享链接及正文内 CollectionPage+BreadcrumbList JSON-LD
+ * [POS]: apps/web/src/pages 的横向对比展厅，支持精选对决预设一键切换、按需拉取 /data/templates/:slug.json 静态分片（含锁高骨架加载态）、一键复制永久分享链接确认反馈及正文内 CollectionPage+BreadcrumbList JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -90,6 +90,48 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
   const ok = document.execCommand("copy");
   document.body.removeChild(textarea);
   return ok;
+}
+
+function LinkIcon() {
+  return (
+    <svg
+      width={15}
+      height={15}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M6.75 9.25l2.5-2.5M5.5 11.25l-1.25 1.25a2.12 2.12 0 1 1-3-3L2.5 8.25M10.5 4.75l1.25-1.25a2.12 2.12 0 1 1 3 3L13.5 7.75"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      width={15}
+      height={15}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M3.25 8.5L6.5 11.75L12.75 4.75"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 function CompareStagePage() {
@@ -412,17 +454,21 @@ function CompareStagePage() {
               </p>
               <button
                 type="button"
-                className="action-btn"
+                className={`action-btn ${copied ? "action-btn--confirmed" : ""}`}
                 onClick={() => {
                   void handleCopyPermalink();
                 }}
               >
+                {copied ? <CheckIcon /> : <LinkIcon />}
                 <span>
                   {copied
                     ? t(UI_COPY.compare.permalinkCopied, locale)
                     : t(UI_COPY.compare.copyPermalink, locale)}
                 </span>
               </button>
+              <span className="sr-only" role="status" aria-live="polite">
+                {copied ? t(UI_COPY.compare.permalinkCopied, locale) : ""}
+              </span>
             </div>
           </div>
         ) : null}
@@ -440,16 +486,40 @@ function CompareStagePage() {
 
       {isLoadingShard ? (
         <section
-          className="plate-card"
-          style={{
-            marginTop: "1.5rem",
-            padding: "3rem 1.5rem",
-            textAlign: "center",
-          }}
+          className="compare-grid compare-grid--2"
+          aria-busy="true"
+          aria-label={t(UI_COPY.compare.loadingShard, locale)}
         >
-          <span className="mono-stamp">
-            {t(UI_COPY.compare.loadingShard, locale)}
-          </span>
+          {[0, 1].map((slot) => (
+            <article key={slot} className="plate-card compare-skeleton-card">
+              <div className="compare-skeleton-card__head">
+                <div
+                  className="archival-skeleton-box compare-skeleton-card__title"
+                  aria-hidden="true"
+                />
+                <div
+                  className="archival-skeleton-box compare-skeleton-card__meta"
+                  aria-hidden="true"
+                />
+              </div>
+              <div
+                className="archival-skeleton-box compare-skeleton-card__stage"
+                aria-hidden="true"
+              />
+              <div className="plate-card__body">
+                {slot === 0 ? (
+                  <span className="mono-stamp" role="status">
+                    {t(UI_COPY.compare.loadingShard, locale)}
+                  </span>
+                ) : (
+                  <div
+                    className="archival-skeleton-box stage-skeleton__line stage-skeleton__line--short"
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+            </article>
+          ))}
         </section>
       ) : (
         <section

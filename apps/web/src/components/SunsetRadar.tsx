@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 react、@tanstack/react-router 的 Link、@modelapse/domain 的 Locale、../lib/i18n（含 REPOSITORY_URL）与 ../lib/museum-types
- * [OUTPUT]: 导出 SunsetRadar 退役模型抢救雷达与社区考古遗物征集组件
+ * [OUTPUT]: 导出 SunsetRadar 退役模型抢救雷达与社区考古遗物征集组件（含 WCAG 非纯色状态圆点与倒计时轻柔纯透明度呼吸）
  * [POS]: apps/web/src/components 的退役抢救监测与社区捐赠展栏，呈现待退役/已封存模型进度条与真实 GitHub 仓库遗物提交入口
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -22,20 +22,26 @@ function renderStatusBadge(status: SunsetWatchStatus, locale: Locale) {
   if (status === "counting_down") {
     return (
       <span className="badge badge--ember">
-        {t(UI_COPY.radar.statusCountingDown, locale)}
+        <span
+          className="badge__dot badge__dot--countdown"
+          aria-hidden="true"
+        />
+        <span>{t(UI_COPY.radar.statusCountingDown, locale)}</span>
       </span>
     );
   }
   if (status === "weights_archived") {
     return (
       <span className="badge badge--cobalt">
-        {t(UI_COPY.radar.statusWeightsArchived, locale)}
+        <span className="badge__dot badge__dot--sunset" aria-hidden="true" />
+        <span>{t(UI_COPY.radar.statusWeightsArchived, locale)}</span>
       </span>
     );
   }
   return (
     <span className="badge badge--amber">
-      {t(UI_COPY.radar.statusRescued, locale)}
+      <span className="badge__dot badge__dot--active" aria-hidden="true" />
+      <span>{t(UI_COPY.radar.statusRescued, locale)}</span>
     </span>
   );
 }

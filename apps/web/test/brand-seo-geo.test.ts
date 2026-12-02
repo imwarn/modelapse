@@ -1,7 +1,7 @@
 /**
- * [INPUT]: depends on node:fs, node:path, react, react-dom/server, vitest, ../src/components/BrandMark, ../src/components/SunsetRadar, ../src/lib/i18n, and ../src/lib/seo
- * [OUTPUT]: verifies brand positioning, BrandMark SVG, localized footer stats, imwarn/modelapse repository links, Favicon/App Icons/Manifest/WOFF2/PNG OG binary integrity, full-route Schema.org JSON-LD, GEO llms*.txt & _headers, and prerendered home HTML slimming & clean sitemap
- * [POS]: apps/web/test dedicated Brand, SEO/GEO, static asset integrity, and performance regression suite
+ * [INPUT]: depends on node:fs, node:path, react, react-dom/server, vitest, ../src/components/BrandMark, ../src/components/EvolutionStage, ../src/components/ExhibitStageView, ../src/components/SunsetRadar, ../src/lib/i18n, and ../src/lib/seo
+ * [OUTPUT]: verifies brand positioning, BrandMark SVG, localized footer stats, imwarn/modelapse repository links, Favicon/App Icons/Manifest/WOFF2/PNG OG binary integrity, full-route Schema.org JSON-LD, GEO llms*.txt & _headers, Archival Precision motion contracts, and prerendered home HTML slimming & clean sitemap
+ * [POS]: apps/web/test dedicated Brand, SEO/GEO, motion contract, static asset integrity, and performance regression suite
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -11,6 +11,13 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { BrandMark } from "../src/components/BrandMark";
+import {
+  TIMELAPSE_INITIAL_DELAY_MS,
+  TIMELAPSE_INTERVAL_MS,
+  TIMELAPSE_REDUCED_INTERVAL_MS,
+  getTimelapseStepDurationMs,
+} from "../src/components/EvolutionStage";
+import { ExhibitStageView } from "../src/components/ExhibitStageView";
 import { SunsetRadar } from "../src/components/SunsetRadar";
 import {
   REPOSITORY_URL,
@@ -392,5 +399,152 @@ describe("GEO llms*.txt, _headers & prerendered build verification", () => {
       expect(locs.filter((u) => u.includes("#"))).toEqual([]);
       expect(locs.filter((u) => u.includes("/sandbox/"))).toEqual([]);
     }
+  });
+});
+
+describe("Archival Precision motion tokens, beat sync & UI a11y contracts", () => {
+  it("aligns EvolutionStage timelapse step timing with initial 380ms beat, 1450ms steady interval, and 2400ms reduced motion", () => {
+    expect(getTimelapseStepDurationMs(true, false)).toBe(
+      TIMELAPSE_INITIAL_DELAY_MS,
+    );
+    expect(getTimelapseStepDurationMs(false, false)).toBe(
+      TIMELAPSE_INTERVAL_MS,
+    );
+    expect(getTimelapseStepDurationMs(true, true)).toBe(
+      TIMELAPSE_REDUCED_INTERVAL_MS,
+    );
+    expect(getTimelapseStepDurationMs(false, true)).toBe(
+      TIMELAPSE_REDUCED_INTERVAL_MS,
+    );
+  });
+
+  it("keeps SSR ExhibitStageView static by default and applies specimen-reveal only to static modes when enabled", () => {
+    const baseExhibit = {
+      id: "gpt-4-0314--pelican-svg",
+      modelSlug: "gpt-4-0314",
+      templateSlug: "pelican-svg",
+      title: { zh: "几何鹈鹕", en: "Geometric Pelican" },
+      excerpt: { zh: "摘要", en: "Excerpt" },
+      payload: "<svg viewBox='0 0 10 10'></svg>",
+      proof: { payloadSha256: "a".repeat(64), sizeBytes: 128 },
+    } as const;
+
+    const ssrSvgHtml = renderToStaticMarkup(
+      createElement(ExhibitStageView, {
+        exhibit: { ...baseExhibit, renderMode: "svg" },
+        locale: "zh",
+      }),
+    );
+    expect(ssrSvgHtml).not.toContain("specimen-reveal");
+
+    const interactiveSvgHtml = renderToStaticMarkup(
+      createElement(ExhibitStageView, {
+        exhibit: { ...baseExhibit, renderMode: "svg" },
+        locale: "zh",
+        revealOnChange: true,
+      }),
+    );
+    expect(interactiveSvgHtml).toContain("svg-plate specimen-reveal");
+
+    const interactiveSandboxHtml = renderToStaticMarkup(
+      createElement(ExhibitStageView, {
+        exhibit: { ...baseExhibit, renderMode: "html_sandbox" },
+        locale: "zh",
+        autoLaunchSandbox: true,
+        revealOnChange: true,
+      }),
+    );
+    expect(interactiveSandboxHtml).not.toContain("specimen-reveal");
+  });
+
+  it("renders SunsetRadar geometric dots with countdown pulse exclusively on counting_down entries", () => {
+    const html = renderToStaticMarkup(
+      createElement(SunsetRadar, {
+        locale: "zh",
+        entries: [
+          {
+            id: "a",
+            modelName: "Countdown Model",
+            providerName: "Provider",
+            status: "counting_down",
+            sunsetDate: "2026-12-31",
+            sourceUrl: null,
+            targetTemplatesCount: 10,
+            capturedTemplatesCount: 4,
+            linkedModelSlug: null,
+            note: { zh: "倒计时", en: "Counting down" },
+          },
+          {
+            id: "b",
+            modelName: "Archived Model",
+            providerName: "Provider",
+            status: "weights_archived",
+            sunsetDate: "2026-06-01",
+            sourceUrl: null,
+            targetTemplatesCount: 10,
+            capturedTemplatesCount: 10,
+            linkedModelSlug: null,
+            note: { zh: "已归档", en: "Archived" },
+          },
+          {
+            id: "c",
+            modelName: "Rescued Model",
+            providerName: "Provider",
+            status: "rescued",
+            sunsetDate: "2026-05-01",
+            sourceUrl: null,
+            targetTemplatesCount: 10,
+            capturedTemplatesCount: 10,
+            linkedModelSlug: null,
+            note: { zh: "已抢救", en: "Rescued" },
+          },
+        ],
+      }),
+    );
+
+    expect(html.match(/badge__dot--countdown/g)).toHaveLength(1);
+    expect(html).toContain("badge__dot--sunset");
+    expect(html).toContain("badge__dot--active");
+  });
+
+  it("enforces Archival Precision CSS token, reduced-motion opt-in, forced-colors, and scrollspy guardrails", () => {
+    const stylesDir = resolve(WEB_ROOT, "src", "styles");
+    const tokensCss = readFileSync(resolve(stylesDir, "tokens.css"), "utf8");
+    const museumCss = readFileSync(resolve(stylesDir, "museum.css"), "utf8");
+    const stageCss = readFileSync(resolve(stylesDir, "stage.css"), "utf8");
+    const exhibitsCss = readFileSync(
+      resolve(stylesDir, "exhibits.css"),
+      "utf8",
+    );
+    const allCss = [tokensCss, museumCss, stageCss, exhibitsCss].join("\n");
+
+    expect(tokensCss).toContain("--ease-archival: cubic-bezier(0.2, 0, 0, 1);");
+    expect(tokensCss).toContain("--ease-exit: cubic-bezier(0.3, 0, 1, 1);");
+    expect(tokensCss).toContain("--dur-quick: 140ms;");
+    expect(tokensCss).toContain("--dur-standard: 220ms;");
+    expect(tokensCss).toContain("--motion-sheen: transparent;");
+    expect(tokensCss).toContain("--motion-pulse-min: 1;");
+
+    // No scattered legacy timings or global smooth scroll that interferes with scrollRestoration / Cmd+F.
+    expect(allCss).not.toContain("0.16s ease");
+    expect(allCss).not.toContain("0.15s ease");
+    expect(allCss).not.toContain("scroll-behavior: smooth");
+
+    // No 1px border-block-start jump on active filmstrip frame; compositor-only beat & reveal opt-in.
+    expect(stageCss).not.toContain("border-block-start: 3px");
+    expect(stageCss).toContain("@keyframes filmstripBeat");
+    expect(stageCss).toContain("@keyframes archivalPlateReveal");
+    expect(stageCss).toContain("@keyframes archivalSheen");
+
+    // Native scroll-target-group paired with :is() fallback for Safari/Firefox compatibility.
+    expect(exhibitsCss).toContain("scroll-target-group: auto;");
+    expect(exhibitsCss).toContain(
+      ".era-rail a:is(:target-current, [aria-current=\"location\"])",
+    );
+    expect(exhibitsCss).toContain("@keyframes radarCountdownPulse");
+
+    // Proof summary must keep ::before chevron and title left-aligned (push only optional badge right).
+    expect(exhibitsCss).not.toMatch(/\.proof-summary\s*\{[^}]*justify-content:\s*space-between/);
+    expect(exhibitsCss).toContain(".proof-summary > .badge--sealed");
   });
 });

@@ -1,11 +1,12 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、../components/ExhibitCard、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 react、@tanstack/react-router、../components/ExhibitCard、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出 AI 六章断代史时间长廊路由 /{-$locale}/eras
- * [POS]: apps/web/src/pages 的断代史纵览页，通过 createServerFn 加载最小 DTO，提供粘性年代锚点、各章节代表模型标本及正文内 CollectionPage+BreadcrumbList JSON-LD
+ * [POS]: apps/web/src/pages 的断代史纵览页，通过 createServerFn 加载最小 DTO，提供带 scroll-target-group / IntersectionObserver Scroll-Spy 的粘性年代导航、各章节代表模型标本及正文内 CollectionPage+BreadcrumbList JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { ExhibitCard } from "../components/ExhibitCard";
 import { JsonLdScript } from "../components/JsonLdScript";
 import {
@@ -55,6 +56,76 @@ function ErasChronologyPage() {
   const { locale } = Route.useParams();
   const { eras, modelsByEra, exhibitsByEra, modelsBySlug, templatesBySlug } =
     Route.useLoaderData();
+  const railRef = useRef<HTMLElement | null>(null);
+  const chaptersRef = useRef<HTMLDivElement | null>(null);
+  const [activeEraSlug, setActiveEraSlug] = useState<string | null>(null);
+
+  // Sync active era anchor via native scroll-target-group (:target-current) or IntersectionObserver fallback.
+  useEffect(() => {
+    if (typeof window === "undefined" || eras.length === 0) {
+      return;
+    }
+
+    const eraSlugs = new Set(eras.map((era) => era.slug));
+    const hashSlug = window.location.hash.replace(/^#/, "");
+    if (hashSlug && eraSlugs.has(hashSlug)) {
+      setActiveEraSlug(hashSlug);
+    }
+
+    const supportsScrollTargetGroup =
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      CSS.supports("scroll-target-group", "auto");
+
+    if (supportsScrollTargetGroup) {
+      const syncFromTargetCurrent = () => {
+        const currentLink =
+          railRef.current?.querySelector<HTMLAnchorElement>(
+            "a:target-current",
+          );
+        const slug = currentLink?.getAttribute("href")?.replace(/^#/, "");
+        if (slug && eraSlugs.has(slug)) {
+          setActiveEraSlug(slug);
+        }
+      };
+      syncFromTargetCurrent();
+      document.addEventListener("scrollend", syncFromTargetCurrent);
+      return () => {
+        document.removeEventListener("scrollend", syncFromTargetCurrent);
+      };
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const chapterElements = chaptersRef.current?.querySelectorAll<HTMLElement>(
+      "section.era-chapter[id]",
+    );
+    if (!chapterElements || chapterElements.length === 0) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const slug = entry.target.getAttribute("id");
+            if (slug && eraSlugs.has(slug)) {
+              setActiveEraSlug(slug);
+            }
+          }
+        }
+      },
+      { rootMargin: "-15% 0px -70% 0px", threshold: 0 },
+    );
+
+    chapterElements.forEach((section) => observer.observe(section));
+    return () => {
+      observer.disconnect();
+    };
+  }, [eras]);
+
   const pageTitle =
     locale === "en" ? "Six-Chapter AI Chronology" : "AI 六章断代史时间长廊";
   const pageDescription =
@@ -89,12 +160,18 @@ function ErasChronologyPage() {
       </header>
 
       <div className="era-layout">
-        <aside
+        <nav
+          ref={railRef}
           className="era-rail"
           aria-label={locale === "en" ? "Era anchors" : "断代章节导航"}
         >
           {eras.map((era) => (
-            <a key={era.slug} href={`#${era.slug}`}>
+            <a
+              key={era.slug}
+              href={`#${era.slug}`}
+              aria-current={activeEraSlug === era.slug ? "location" : undefined}
+              onClick={() => setActiveEraSlug(era.slug)}
+            >
               <div className="mono-stamp">
                 {String(era.order).padStart(2, "0")} · {era.period}
               </div>
@@ -103,15 +180,20 @@ function ErasChronologyPage() {
               </div>
             </a>
           ))}
-        </aside>
+        </nav>
 
-        <div>
+        <div ref={chaptersRef}>
           {eras.map((era) => {
             const models = modelsByEra[era.slug] ?? [];
             const eraExhibits = exhibitsByEra[era.slug] ?? [];
 
             return (
-              <section key={era.slug} id={era.slug} className="era-chapter">
+              <section
+                key={era.slug}
+                id={era.slug}
+                className="era-chapter"
+                tabIndex={-1}
+              >
                 <div className="mono-stamp">
                   {String(era.order).padStart(2, "0")} · {era.period}
                 </div>
