@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1c23" />
+      <stop offset="100%" stop-color="#0d0e12" />
+    </linearGradient>
+    
+    <linearGradient id="brass-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9d976" />
+      <stop offset="50%" stop-color="#e5b94c" />
+      <stop offset="100%" stop-color="#c6952b" />
+    </linearGradient>
+    
+    <linearGradient id="steel-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#d8e0e8" />
+      <stop offset="100%" stop-color="#aeb8c3" />
+    </linearGradient>
+
+    <radialGradient id="ruby-grad" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff4d6d" />
+      <stop offset="50%" stop-color="#c9184a" />
+      <stop offset="100%" stop-color="#590d22" />
+    </radialGradient>
+
+    <!-- Masks for hollow parts -->
+    <mask id="gear-mask-large">
+      <rect x="-100" y="-100" width="200" height="200" fill="white" />
+      <circle cx="0" cy="0" r="38" fill="black" />
+      <circle cx="0" cy="0" r="12" fill="white" />
+      <rect x="-6" y="-40" width="12" height="80" fill="white" />
+      <rect x="-40" y="-6" width="80" height="12" fill="white" />
+      <rect x="-6" y="-40" width="12" height="80" fill="white" transform="rotate(45)" />
+      <rect x="-40" y="-6" width="80" height="12" fill="white" transform="rotate(45)" />
+    </mask>
+
+    <mask id="gear-mask-medium">
+      <rect x="-100" y="-100" width="200" height="200" fill="white" />
+      <circle cx="0" cy="0" r="24" fill="black" />
+      <circle cx="0" cy="0" r="8" fill="white" />
+      <rect x="-4" y="-26" width="8" height="52" fill="white" />
+      <rect x="-26" y="-4" width="52" height="8" fill="white" />
+      <rect x="-4" y="-26" width="8" height="52" fill="white" transform="rotate(45)" />
+      <rect x="-26" y="-4" width="52" height="8" fill="white" transform="rotate(45)" />
+    </mask>
+
+    <mask id="balance-mask">
+      <rect x="-100" y="-100" width="200" height="200" fill="white" />
+      <circle cx="0" cy="0" r="42" fill="black" />
+      <circle cx="0" cy="0" r="6" fill="white" />
+      <rect x="-3" y="-45" width="6" height="90" fill="white" />
+      <rect x="-45" y="-3" width="90" height="6" fill="white" />
+    </mask>
+
+    <!-- Base Shapes (2D Top-Down) -->
+    <g id="mainplate">
+      <path d="M 0,0 L 180,0 A 180,180 0 1,1 0,-180 Z" />
+      <circle cx="-60" cy="60" r="15" fill="#111" />
+      <circle cx="40" cy="80" r="12" fill="#111" />
+      <circle cx="-80" cy="-40" r="20" fill="#111" />
+    </g>
+
+    <g id="gear-tooth">
+      <path d="M -3,-50 L 3,-50 L 5,-45 L -5,-45 Z" />
+    </g>
+    
+    <g id="gear-large">
+      <circle cx="0" cy="0" r="46" mask="url(#gear-mask-large)" />
+      <!-- 24 Teeth -->
+      <use href="#gear-tooth" transform="rotate(0)" />
+      <use href="#gear-tooth" transform="rotate(15)" />
+      <use href="#gear-tooth" transform="rotate(30)" />
+      <use href="#gear-tooth" transform="rotate(45)" />
+      <use href="#gear-tooth" transform="rotate(60)" />
+      <use href="#gear-tooth" transform="rotate(75)" />
+      <use href="#gear-tooth" transform="rotate(90)" />
+      <use href="#gear-tooth" transform="rotate(105)" />
+      <use href="#gear-tooth" transform="rotate(120)" />
+      <use href="#gear-tooth" transform="rotate(135)" />
+      <use href="#gear-tooth" transform="rotate(150)" />
+      <use href="#gear-tooth" transform="rotate(165)" />
+      <use href="#gear-tooth" transform="rotate(180)" />
+      <use href="#gear-tooth" transform="rotate(195)" />
+      <use href="#gear-tooth" transform="rotate(210)" />
+      <use href="#gear-tooth" transform="rotate(225)" />
+      <use href="#gear-tooth" transform="rotate(240)" />
+      <use href="#gear-tooth" transform="rotate(255)" />
+      <use href="#gear-tooth" transform="rotate(270)" />
+      <use href="#gear-tooth" transform="rotate(285)" />
+      <use href="#gear-tooth" transform="rotate(300)" />
+      <use href="#gear-tooth" transform="rotate(315)" />
+      <use href="#gear-tooth" transform="rotate(330)" />
+      <use href="#gear-tooth" transform="rotate(345)" />
+    </g>
+
+    <g id="gear-tooth-med">
+      <path d="M -2,-32 L 2,-32 L 4,-28 L -4,-28 Z" />
+    </g>
+
+    <g id="gear-medium">
+      <circle cx="0" cy="0" r="29" mask="url(#gear-mask-medium)" />
+      <!-- 16 Teeth -->
+      <use href="#gear-tooth-med" transform="rotate(0)" />
+      <use href="#gear-tooth-med" transform="rotate(22.5)" />
+      <use href="#gear-tooth-med" transform="rotate(45)" />
+      <use href="#gear-tooth-med" transform="rotate(67.5)" />
+      <use href="#gear-tooth-med" transform="rotate(90)" />
+      <use href="#gear-tooth-med" transform="rotate(112.5)" />
+      <use href="#gear-tooth-med" transform="rotate(135)" />
+      <use href="#gear-tooth-med" transform="rotate(157.5)" />
+      <use href="#gear-tooth-med" transform="rotate(180)" />
+      <use href="#gear-tooth-med" transform="rotate(202.5)" />
+      <use href="#gear-tooth-med" transform="rotate(225)" />
+      <use href="#gear-tooth-med" transform="rotate(247.5)" />
+      <use href="#gear-tooth-med" transform="rotate(270)" />
+      <use href="#gear-tooth-med" transform="rotate(292.5)" />
+      <use href="#gear-tooth-med" transform="rotate(315)" />
+      <use href="#gear-tooth-med" transform="rotate(337.5)" />
+    </g>
+
+    <g id="balance-wheel">
+      <circle cx="0" cy="0" r="48" mask="url(#balance-mask)" />
+      <!-- Weight screws -->
+      <circle cx="0" cy="-46" r="2" fill="#fff" />
+      <circle cx="0" cy="46" r="2" fill="#fff" />
+      <circle cx="-46" cy="0" r="2" fill="#fff" />
+      <circle cx="46" cy="0" r="2" fill="#fff" />
+      <circle cx="-32" cy="-32" r="2" fill="#fff" />
+      <circle cx="32" cy="32" r="2" fill="#fff" />
+      <circle cx="-32" cy="32" r="2" fill="#fff" />
+      <circle cx="32" cy="-32" r="2" fill="#fff" />
+    </g>
+
+    <g id="hairspring">
+      <path d="M 0,0 Q 4,0 4,4 T 0,9 T -10,0 T 0,-12 T 14,0 T 0,16 T -18,0 T 0,-20 T 22,0 T 0,24 T -26,0 T 0,-28 T 30,0" fill="none" stroke="#8ca8c9" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <g id="bridge-main">
+      <path d="M -30,20 L 70,20 A 30,30 0 0,1 100,50 L 100,110 A 20,20 0 0,1 80,130 L -40,130 A 40,40 0 0,1 -80,90 L -80,40 Z" />
+    </g>
+
+    <g id="bridge-balance">
+      <path d="M -130,-60 L -50,-60 A 20,20 0 0,1 -30,-40 L -30,-20 A 20,20 0 0,1 -50,0 L -130,0 Z" />
+    </g>
+
+    <g id="screw">
+      <circle cx="0" cy="0" r="5" fill="url(#steel-top)" />
+      <circle cx="0" cy="0" r="5" fill="none" stroke="#7a8794" stroke-width="0.5" />
+      <line x1="-3.5" y1="-1" x2="3.5" y2="1" stroke="#2a2e35" stroke-width="1.5" />
+    </g>
+
+    <g id="jewel">
+      <circle cx="0" cy="0" r="6" fill="#d4af37" />
+      <circle cx="0" cy="0" r="4" fill="url(#ruby-grad)" />
+      <circle cx="1.5" cy="-1.5" r="1" fill="#fff" opacity="0.6" />
+      <circle cx="0" cy="0" r="1.5" fill="#3a0512" />
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bg-grad)" />
+
+  <!-- Isometric Scene Container -->
+  <g transform="translate(400, 220)">
+
+    <!-- ================= MAINPLATE (Z=0 to Z=15) ================= -->
+    <!-- Extrusion layers -->
+    <g fill="#5c4312">
+      <use href="#mainplate" transform="translate(0, 15) scale(1, 0.577) rotate(45)" />
+      <use href="#mainplate" transform="translate(0, 13) scale(1, 0.577) rotate(45)" />
+      <use href="#mainplate" transform="translate(0, 11) scale(1, 0.577) rotate(45)" />
+      <use href="#mainplate" transform="translate(0, 9) scale(1, 0.577) rotate(45)" />
+      <use href="#mainplate" transform="translate(0, 7) scale(1, 0.577) rotate(45)" />
+      <use href="#mainplate" transform="translate(0, 5) scale(1, 0.577) rotate(45)" />
+      <use href="#mainplate" transform="translate(0, 3) scale(1, 0.577) rotate(45)" />
+      <use href="#mainplate" transform="translate(0, 1) scale(1, 0.577) rotate(45)" />
+    </g>
+    <!-- Top layer -->
+    <use href="#mainplate" fill="url(#brass-top)" transform="scale(1, 0.577) rotate(45)" />
+    <!-- Mainplate Jewels/Details -->
+    <g transform="scale(1, 0.577) rotate(45)">
+      <use href="#jewel" x="-60" y="60" />
+      <use href="#jewel" x="40" y="80" />
+    </g>
+
+
+    <!-- ================= GEAR 1: Center Wheel (Z=20 to Z=24) ================= -->
+    <g transform="translate(0, -20)">
+      <g fill="#7a5c18">
+        <use href="#gear-large" transform="translate(0, 4) scale(1, 0.577) rotate(45)" />
+        <use href="#gear-large" transform="translate(0, 2) scale(1, 0.577) rotate(45)" />
+      </g>
+      <use href="#gear-large" fill="url(#brass-top)" transform="scale(1, 0.577) rotate(45)" />
+      <!-- Pinion -->
+      <g transform="scale(1, 0.577) rotate(45)">
+        <circle cx="0" cy="0" r="4" fill="#aeb8c3" />
+      </g>
+    </g>
+
+
+    <!-- ================= GEAR 2: Third Wheel (Z=35 to Z=39) ================= -->
+    <g transform="translate(0, -35)">
+      <g fill="#7a5c18">
+        <use href="#gear-medium" transform="translate(0, 4) scale(1, 0.577) rotate(60)" x="-60" y="60" />
+        <use href="#gear-medium" transform="translate(0, 2) scale(1, 0.577) rotate(60)" x="-60" y="60" />
+      </g>
+      <use href="#gear-medium" fill="url(#brass-top)" transform="scale(1, 0.577) rotate(60)" x="-60" y="60" />
+      <g transform="scale(1, 0.577) rotate(45)">
+        <circle cx="-60" cy="60" r="3" fill="#aeb8c3" />
+      </g>
+    </g>
+
+
+    <!-- ================= GEAR 3: Fourth Wheel (Z=50 to Z=54) ================= -->
+    <g transform="translate(0, -50)">
+      <g fill="#5a6573">
+        <use href="#gear-medium" transform="translate(0, 4) scale(1, 0.577) rotate(25)" x="40" y="80" />
+        <use href="#gear-medium" transform="translate(0, 2) scale(1, 0.577) rotate(25)" x="40" y="80" />
+      </g>
+      <use href="#gear-medium" fill="url(#steel-top)" transform="scale(1, 0.577) rotate(25)" x="40" y="80" />
+      <g transform="scale(1, 0.577) rotate(45)">
+        <circle cx="40" cy="80" r="3" fill="#d4af37" />
+      </g>
+    </g>
+
+
+    <!-- ================= BALANCE WHEEL (Z=45 to Z=49) ================= -->
+    <g transform="translate(0, -45)">
+      <g fill="#8a6d23">
+        <use href="#balance-wheel" transform="translate(0, 4) scale(1, 0.577) rotate(15)" x="-80" y="-40" />
+        <use href="#balance-wheel" transform="translate(0, 2) scale(1, 0.577) rotate(15)" x="-80" y="-40" />
+      </g>
+      <use href="#balance-wheel" fill="url(#brass-top)" transform="scale(1, 0.577) rotate(15)" x="-80" y="-40" />
+      <!-- Hairspring (Z=52) -->
+      <use href="#hairspring" transform="translate(0, -7) scale(1, 0.577) rotate(45)" x="-80" y="-40" />
+      <!-- Balance Staff -->
+      <g transform="scale(1, 0.577) rotate(45)">
+        <circle cx="-80" cy="-40" r="3" fill="#aeb8c3" />
+      </g>
+    </g>
+
+
+    <!-- ================= MAIN BRIDGE (Z=70 to Z=78) ================= -->
+    <g transform="translate(0, -70)">
+      <!-- Drop Shadow -->
+      <use href="#bridge-main" fill="#000" opacity="0.4" transform="translate(0, 25) scale(1, 0.577) rotate(45)" />
+      
+      <!-- Extrusion -->
+      <g fill="#6a7583">
+        <use href="#bridge-main" transform="translate(0, 8) scale(1, 0.577) rotate(45)" />
+        <use href="#bridge-main" transform="translate(0, 6) scale(1, 0.577) rotate(45)" />
+        <use href="#bridge-main" transform="translate(0, 4) scale(1, 0.577) rotate(45)" />
+        <use href="#bridge-main" transform="translate(0, 2) scale(1, 0.577) rotate(45)" />
+      </g>
+      <!-- Top -->
+      <use href="#bridge-main" fill="url(#steel-top)" transform="scale(1, 0.577) rotate(45)" />
+      
+      <!-- Bridge Details (Jewels & Screws) -->
+      <g transform="scale(1, 0.577) rotate(45)">
+        <use href="#jewel" x="0" y="0" />
+        <use href="#jewel" x="-60" y="60" />
+        <use href="#jewel" x="40" y="80" />
+        <use href="#screw" x="-20" y="110" />
+        <use href="#screw" x="80" y="35" />
+        <use href="#screw" x="80" y="110" />
+      </g>
+    </g>
+
+
+    <!-- ================= BALANCE BRIDGE (Z=70 to Z=78) ================= -->
+    <g transform="translate(0, -70)">
+      <!-- Drop Shadow -->
+      <use href="#bridge-balance" fill="#000" opacity="0.4" transform="translate(0, 25) scale(1, 0.577) rotate(45)" />
+      
+      <!-- Extrusion -->
+      <g fill="#6a7583">
+        <use href="#bridge-balance" transform="translate(0, 8) scale(1, 0.577) rotate(45)" />
+        <use href="#bridge-balance" transform="translate(0, 6) scale(1, 0.577) rotate(45)" />
+        <use href="#bridge-balance" transform="translate(0, 4) scale(1, 0.577) rotate(45)" />
+        <use href="#bridge-balance" transform="translate(0, 2) scale(1, 0.577) rotate(45)" />
+      </g>
+      <!-- Top -->
+      <use href="#bridge-balance" fill="url(#steel-top)" transform="scale(1, 0.577) rotate(45)" />
+      
+      <!-- Bridge Details -->
+      <g transform="scale(1, 0.577) rotate(45)">
+        <use href="#jewel" x="-80" y="-40" />
+        <use href="#screw" x="-115" y="-15" />
+        <use href="#screw" x="-115" y="-45" />
+      </g>
+    </g>
+
+  </g>
+</svg>

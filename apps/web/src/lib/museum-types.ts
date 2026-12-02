@@ -9,6 +9,7 @@ import type {
   EvidenceLevel,
   ExhibitHall,
   ExhibitRenderMode,
+  ExhibitRuntimePolicy,
   ExhibitVerdict,
   FireworkArchetype,
   JournalCategory,
@@ -20,6 +21,7 @@ import type {
   SourceArchiveEntry,
   SourceArchiveHealth,
   SourcesArchiveManifest,
+  TemplateTier,
 } from "@modelapse/domain";
 
 export interface SiteStatsDTO {
@@ -48,8 +50,11 @@ export interface ModelBrief {
 export interface HomeTemplateBrief {
   readonly slug: string;
   readonly order: number;
+  readonly tier?: TemplateTier | undefined;
+  readonly baselineEra?: string | undefined;
   readonly hall: ExhibitHall;
   readonly renderMode: ExhibitRenderMode;
+  readonly runtimePolicy?: ExhibitRuntimePolicy | undefined;
   readonly version: string;
   readonly title: LocalizedText;
   readonly subtitle: LocalizedText;
@@ -57,7 +62,7 @@ export interface HomeTemplateBrief {
 }
 
 export interface TemplateBrief extends HomeTemplateBrief {
-  readonly runtimePolicy: string;
+  readonly runtimePolicy: ExhibitRuntimePolicy;
   readonly prompt: string;
   readonly promptLanguage?: Locale | undefined;
   readonly promptTranslation?: LocalizedText | undefined;
@@ -198,6 +203,45 @@ export const COMPARE_PRESETS: readonly ComparePreset[] = [
     summary: {
       zh: "ChatGLM-6B vs Qwen 2.5 72B",
       en: "ChatGLM-6B vs Qwen 2.5 72B",
+    },
+  },
+  {
+    id: "swiss-poster-2026-duel",
+    templateSlug: "swiss-poster-html",
+    modelSlugs: ["gemini-3-flash-preview", "deepseek-v4-pro-0813", "gemini-4-hydrogen"],
+    label: {
+      zh: "2025+ 瑞士网格海报",
+      en: "2025+ Swiss Grid Poster",
+    },
+    summary: {
+      zh: "Gemini 3 Flash · DeepSeek-V4-Pro · Gemini 4 Hydrogen",
+      en: "Gemini 3 Flash · DeepSeek-V4-Pro · Gemini 4 Hydrogen",
+    },
+  },
+  {
+    id: "watch-movement-isometric",
+    templateSlug: "isometric-watch-svg",
+    modelSlugs: ["gemini-3-flash-preview", "deepseek-v4-pro-0813", "gemini-4-neon"],
+    label: {
+      zh: "2025+ 机械表等距机芯",
+      en: "2025+ Isometric Watch Movement",
+    },
+    summary: {
+      zh: "Gemini 3 Flash · DeepSeek-V4-Pro · Gemini 4 Neon",
+      en: "Gemini 3 Flash · DeepSeek-V4-Pro · Gemini 4 Neon",
+    },
+  },
+  {
+    id: "orrery-3d-zero-cdn",
+    templateSlug: "celestial-orrery-3d",
+    modelSlugs: ["gemini-3-flash-preview", "deepseek-v4-pro-0813", "gemini-4-hydrogen"],
+    label: {
+      zh: "2025+ 零外联 3D 天体仪",
+      en: "2025+ Zero-CDN 3D Orrery",
+    },
+    summary: {
+      zh: "Gemini 3 Flash · DeepSeek-V4-Pro · Gemini 4 Hydrogen",
+      en: "Gemini 3 Flash · DeepSeek-V4-Pro · Gemini 4 Hydrogen",
     },
   },
 ];

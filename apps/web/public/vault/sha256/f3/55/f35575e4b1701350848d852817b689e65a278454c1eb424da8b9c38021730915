@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Isometric Grid -->
+    <pattern id="isoGrid" width="40" height="20" patternUnits="userSpaceOnUse" patternTransform="matrix(0.866, 0.5, -0.866, 0.5, 0, 0)">
+      <path d="M 0 0 L 40 0 M 20 10 L 40 20" stroke="#ffffff" stroke-width="0.5" opacity="0.03" fill="none" />
+    </pattern>
+
+    <!-- Brass Gradient -->
+    <linearGradient id="brassGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6b84e" />
+      <stop offset="50%" stop-color="#c49a2b" />
+      <stop offset="100%" stop-color="#8a650d" />
+    </linearGradient>
+
+    <!-- Steel Gradient -->
+    <linearGradient id="steelGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3f4f6" />
+      <stop offset="50%" stop-color="#d1d5db" />
+      <stop offset="100%" stop-color="#9ca3af" />
+    </linearGradient>
+
+    <!-- Geneva Stripes Pattern for Bridges -->
+    <pattern id="geneva" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="0" x2="0" y2="15" stroke="#6b7280" stroke-width="2" opacity="0.15" />
+    </pattern>
+
+    <!-- Drop Shadow Filter for Depth Occlusion -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="4" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+
+    <!-- Reusable Screw Component -->
+    <g id="screw">
+      <circle cx="0" cy="0" r="10" fill="#4b5563" />
+      <circle cx="0" cy="0" r="8" fill="#d1d5db" />
+      <circle cx="0" cy="0" r="6" fill="#e5e7eb" />
+      <line x1="-6" y1="-6" x2="6" y2="6" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Reusable Ruby Jewel Component -->
+    <g id="jewel">
+      <circle cx="0" cy="0" r="14" fill="#c49a2b" />
+      <circle cx="0" cy="0" r="10" fill="#e0115f" />
+      <circle cx="-3" cy="-3" r="3" fill="#ff7b9c" />
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="#0d1117" />
+  <rect width="800" height="500" fill="url(#isoGrid)" />
+
+  <!-- ================= MAINPLATE ================= -->
+  <g transform="matrix(0.866, 0.5, -0.866, 0.5, 400, 300)">
+    <!-- Base Plate Extrusion -->
+    <rect x="-280" y="-220" width="560" height="440" fill="#6b4c0a" rx="10" />
+    <rect x="-280" y="-220" width="560" height="440" fill="#8a650d" rx="10" transform="translate(0, -12)" />
+    
+    <!-- Upper Plate Extrusion -->
+    <rect x="-250" y="-190" width="500" height="380" fill="#6b4c0a" rx="8" transform="translate(0, 8)" />
+    <rect x="-250" y="-190" width="500" height="380" fill="#8a650d" rx="8" transform="translate(0, 4)" />
+    <rect x="-250" y="-190" width="500" height="380" fill="url(#brassGradient)" rx="8" />
+
+    <!-- Mainplate Cutaway (Recess) -->
+    <rect x="-200" y="-140" width="250" height="200" fill="#4a3607" rx="5" />
+    <rect x="-200" y="-140" width="250" height="200" fill="#2d2002" rx="5" transform="translate(0, 6)" />
+    
+    <!-- Cutaway Side Walls -->
+    <path d="M -200 -140 L -200 60 L 50 60 L 50 -140 Z" fill="#8a650d" opacity="0.8" />
+    <path d="M 50 -140 L 50 60 L 60 60 L 60 -140 Z" fill="#6b4c0a" />
+
+    <!-- Mainplate Decorative Holes -->
+    <circle cx="180" cy="-120" r="15" fill="#4a3607" />
+    <circle cx="180" cy="-120" r="15" fill="#2d2002" transform="translate(0, 4)" />
+    <circle cx="200" cy="120" r="25" fill="#4a3607" />
+    <circle cx="200" cy="120" r="25" fill="#2d2002" transform="translate(0, 6)" />
+    <circle cx="-180" cy="140" r="20" fill="#4a3607" />
+    <circle cx="-180" cy="140" r="20" fill="#2d2002" transform="translate(0, 5)" />
+  </g>
+
+  <!-- ================= GEARS & COMPONENTS ================= -->
+  <g transform="matrix(0.866, 0.5, -0.866, 0.5, 400, 300)" filter="url(#shadow)">
+    
+    <!-- GEAR 1 (Large) R=80 -->
+    <g id="gear1">
+      <!-- Extrusion Body -->
+      <circle cx="-100" cy="-12" r="80" fill="#6b4c0a" />
+      <circle cx="-100" cy="-16" r="80" fill="#8a650d" />
+      <circle cx="-100" cy="-20" r="80" fill="url(#brassGradient)" />
+      <!-- Teeth Extrusion -->
+      <circle cx="-100" cy="-12" r="80" fill="none" stroke="#4a3607" stroke-width="15" stroke-dasharray="12 10" />
+      <circle cx="-100" cy="-16" r="80" fill="none" stroke="#6b4c0a" stroke-width="15" stroke-dasharray="12 10" />
+      <circle cx="-100" cy="-20" r="80" fill="none" stroke="#e6b84e" stroke-width="15" stroke-dasharray="12 10" />
+      <!-- Inner Cutout -->
+      <circle cx="-100" cy="-20" r="50" fill="#12151a" />
+      <circle cx="-100" cy="-20" r="50" fill="none" stroke="#8a650d" stroke-width="2" />
+      <!-- Spokes -->
+      <path d="M -150 -20 L -50 -20 M -100 -70 L -100 30 M -135 -55 L -65 15 M -135 15 L -65 -55" stroke="#c49a2b" stroke-width="8" />
+      <!-- Hub & Jewel -->
+      <circle cx="-100" cy="-20" r="22" fill="#c49a2b" />
+      <use href="#jewel" x="-100" y="-20" />
+    </g>
+
+    <!-- GEAR 3 (Medium) R=60 -->
+    <g id="gear3">
+      <!-- Extrusion Body -->
+      <circle cx="20" cy="56" r="60" fill="#6b4c0a" />
+      <circle cx="20" cy="58" r="60" fill="#8a650d" />
+      <circle cx="20" cy="60" r="60" fill="url(#brassGradient)" />
+      <!-- Teeth Extrusion -->
+      <circle cx="20" cy="56" r="60" fill="none" stroke="#4a3607" stroke-width="12" stroke-dasharray="10 8" />
+      <circle cx="20" cy="58" r="60" fill="none" stroke="#6b4c0a" stroke-width="12" stroke-dasharray="10 8" />
+      <circle cx="20" cy="60" r="60" fill="none" stroke="#e6b84e" stroke-width="12" stroke-dasharray="10 8" />
+      <!-- Inner Cutout -->
+      <circle cx="20" cy="60" r="32" fill="#12151a" />
+      <circle cx="20" cy="60" r="32" fill="none" stroke="#8a650d" stroke-width="2" />
+      <!-- Spokes -->
+      <path d="M -40 60 L 80 60 M 20 0 L 20 120 M -22 22 L 62 98" stroke="#c49a2b" stroke-width="8" />
+      <!-- Hub & Jewel -->
+      <circle cx="20" cy="60" r="18" fill="#c49a2b" />
+      <use href="#jewel" x="20" y="60" />
+    </g>
+
+    <!-- BRIDGE 1 (Over Gear 1) -->
+    <g id="bridge1" filter="url(#softShadow)">
+      <!-- Side Wall -->
+      <path d="M -120 -68 L -50 -88 L 20 -38 L 20 22 L -50 72 L -120 32 Z" fill="#6b7280" />
+      <!-- Top Face -->
+      <path d="M -120 -80 L -50 -100 L 20 -50 L 20 10 L -50 60 L -120 20 Z" fill="url(#steelGradient)" />
+      <!-- Geneva Stripes -->
+      <path d="M -120 -80 L -50 -100 L 20 -50 L 20 10 L -50 60 L -120 20 Z" fill="url(#geneva)" />
+      <!-- Screws -->
+      <use href="#screw" x="-90" y="-60" />
+      <use href="#screw" x="-30" y="-20" />
+      <use href="#screw" x="-80" y="40" />
+    </g>
+
+    <!-- GEAR 2 (Small) R=50 -->
+    <g id="gear2">
+      <!-- Extrusion Body -->
+      <circle cx="130" cy="48" r="50" fill="#6b4c0a" />
+      <circle cx="130" cy="50" r="50" fill="#8a650d" />
+      <circle cx="130" cy="52" r="50" fill="url(#brassGradient)" />
+      <!-- Teeth Extrusion -->
+      <circle cx="130" cy="48" r="50" fill="none" stroke="#4a3607" stroke-width="12" stroke-dasharray="8 8" />
+      <circle cx="130" cy="50" r="50" fill="none" stroke="#6b4c0a" stroke-width="12" stroke-dasharray="8 8" />
+      <circle cx="130" cy="52" r="50" fill="none" stroke="#e6b84e" stroke-width="12" stroke-dasharray="8 8" />
+      <!-- Solid Hub & Jewel -->
+      <circle cx="130" cy="52" r="30" fill="#c49a2b" />
+      <circle cx="130" cy="52" r="30" fill="none" stroke="#8a650d" stroke-width="2" />
+      <use href="#jewel" x="130" y="52" />
+    </g>
+
+    <!-- BRIDGE 2 (Over Gear 3 & Gear 2) -->
+    <g id="bridge2" filter="url(#softShadow)">
+      <!-- Side Wall -->
+      <path d="M 40 2 L 100 -18 L 150 22 L 150 82 L 90 122 L 40 102 Z" fill="#6b7280" />
+      <!-- Top Face -->
+      <path d="M 40 -10 L 100 -30 L 150 10 L 150 70 L 90 110 L 40 90 Z" fill="url(#steelGradient)" />
+      <!-- Geneva Stripes -->
+      <path d="M 40 -10 L 100 -30 L 150 10 L 150 70 L 90 110 L 40 90 Z" fill="url(#geneva)" />
+      <!-- Screws -->
+      <use href="#screw" x="60" y="-10" />
+      <use href="#screw" x="130" y="50" />
+      <use href="#screw" x="90" y="90" />
+    </g>
+
+    <!-- BALANCE WHEEL BRIDGE -->
+    <g id="balanceBridge" filter="url(#softShadow)">
+      <!-- Side Wall -->
+      <path d="M 150 -108 L 250 -128 L 320 -48 L 250 32 L 150 -8 Z" fill="#6b7280" />
+      <!-- Top Face -->
+      <path d="M 150 -120 L 250 -140 L 320 -60 L 250 20 L 150 -20 Z" fill="url(#steelGradient)" />
+      <!-- Geneva Stripes -->
+      <path d="M 150 -120 L 250 -140 L 320 -60 L 250 20 L 150 -20 Z" fill="url(#geneva)" />
+      <!-- Screws -->
+      <use href="#screw" x="200" y="-100" />
+      <use href="#screw" x="280" y="-20" />
+      <!-- Balance Wheel Pivot Jewel -->
+      <use href="#jewel" x="250" y="-50" />
+    </g>
+
+    <!-- BALANCE WHEEL & HAIRSPRING -->
+    <g id="balanceWheel" filter="url(#shadow)">
+      <!-- Extrusion Layers -->
+      <circle cx="250" cy="-42" r="70" fill="none" stroke="#4b5563" stroke-width="12" />
+      <circle cx="250" cy="-46" r="70" fill="none" stroke="#9ca3af" stroke-width="12" />
+      <!-- Top Rim -->
+      <circle cx="250" cy="-50" r="70" fill="none" stroke="#e5e7eb" stroke-width="12" />
+      <!-- Inner Rim -->
+      <circle cx="250" cy="-50" r="58" fill="none" stroke="#d1d5db" stroke-width="3" />
+      <!-- Spokes -->
+      <path d="M 180 -50 L 320 -50 M 250 -120 L 250 20 M 200 -100 L 300 0 M 200 0 L 300 -100" stroke="#d1d5db" stroke-width="6" />
+      <!-- Rim Screws / Timing Weights -->
+      <circle cx="250" cy="-120" r="4" fill="#1f2937" />
+      <circle cx="250" cy="20" r="4" fill="#1f2937" />
+      <circle cx="180" cy="-50" r="4" fill="#1f2937" />
+      <circle cx="320" cy="-50" r="4" fill="#1f2937" />
+      
+      <!-- Hairspring (Spiral) -->
+      <path d="M 250 -50 C 260 -60, 275 -55, 270 -40 C 265 -25, 245 -25, 240 -40 C 235 -55, 250 -70, 270 -65 C 290 -60, 295 -35, 275 -20 C 255 -5, 230 -15, 225 -35 C 220 -55, 240 -75, 265 -75 C 285 -75, 305 -55, 295 -30" 
+            fill="none" stroke="#e5e7eb" stroke-width="2" opacity="0.9" />
+      
+      <!-- Central Hub -->
+      <circle cx="250" cy="-50" r="15" fill="#c49a2b" />
+      <circle cx="250" cy="-50" r="8" fill="none" stroke="#8a650d" stroke-width="2" />
+    </g>
+
+  </g>
+
+  <!-- Foreground Screen Space Overlay for Extra Depth -->
+  <g>
+    <!-- Decorative Sub-dial or Text Element (Optional, to balance composition) -->
+    <text x="400" y="460" font-family="monospace" font-size="14" fill="#4b5563" text-anchor="middle" letter-spacing="4">MECHANICAL MOVEMENT • 30° ISOMETRIC</text>
+  </g>
+
+</svg>

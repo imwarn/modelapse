@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIME-LAPSE: AI 2022–2026 — 算法延时特展</title>
+  <style>
+    :root {
+      --paper: #F2EFE7;
+      --paper-shade: #E6E1D6;
+      --ink: #111111;
+      --ink-muted: #55524C;
+      --rule: #111111;
+      --rule-soft: #C7C1B5;
+      --accent: #D6281C;
+      --frame-bg: #1D1C1A;
+
+      --sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--frame-bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Viewport stage keeping the 16:10 poster centered with breathing room */
+    .stage {
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5vmin;
+      background-image:
+        radial-gradient(circle at 50% 45%, #292724 0%, #161513 100%);
+    }
+
+    /* 16:10 Archival Poster Container */
+    .poster {
+      position: relative;
+      width: min(94vw, 150.4vh);
+      aspect-ratio: 16 / 10;
+      container-type: inline-size;
+      background-color: var(--paper);
+      /* Subtle archival paper fiber & architectural micro-grid */
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 17, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.035) 1px, transparent 1px),
+        radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.45) 0%, transparent 60%);
+      background-size: 4.1667cqi 4.1667cqi, 4.1667cqi 4.1667cqi, 100% 100%;
+      box-shadow:
+        0 2.4cqi 6cqi rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+      padding: 2.6cqi 3cqi;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto 1fr auto;
+      column-gap: 1.4cqi;
+      row-gap: 0;
+      overflow: hidden;
+    }
+
+    /* Outer registration border inside archival margin */
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 1.3cqi;
+      border: 0.08cqi solid var(--rule-soft);
+      pointer-events: none;
+    }
+
+    /* Corner registration crosshairs */
+    .reg-mark {
+      position: absolute;
+      width: 1.1cqi;
+      height: 1.1cqi;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .reg-mark::before,
+    .reg-mark::after {
+      content: "";
+      position: absolute;
+      background-color: var(--ink);
+    }
+    .reg-mark::before {
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 0.08cqi;
+    }
+    .reg-mark::after {
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 0.08cqi;
+    }
+    .reg-tl { top: 0.75cqi; left: 0.75cqi; }
+    .reg-tr { top: 0.75cqi; right: 0.75cqi; }
+    .reg-bl { bottom: 0.75cqi; left: 0.75cqi; }
+    .reg-br { bottom: 0.75cqi; right: 0.75cqi; }
+
+    /* ---------------- TOP METADATA BAR ---------------- */
+    .top-bar {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 1.4cqi;
+      padding-bottom: 1.1cqi;
+      border-bottom: 0.22cqi solid var(--ink);
+      align-items: end;
+      font-family: var(--mono);
+      font-size: 0.78cqi;
+      line-height: 1.35;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .meta-block-1 { grid-column: 1 / 4; }
+    .meta-block-2 { grid-column: 4 / 7; }
+    .meta-block-3 { grid-column: 7 / 10; }
+    .meta-block-4 { grid-column: 10 / 13; text-align: right; }
+
+    .meta-label {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.66cqi;
+      letter-spacing: 0.1em;
+    }
+    .meta-val {
+      display: block;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .meta-accent {
+      color: var(--accent);
+    }
+
+    /* ---------------- MIDDLE HERO ZONE ---------------- */
+    .hero-zone {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 1.4cqi;
+      border-bottom: 0.14cqi solid var(--ink);
+      min-height: 0;
+    }
+
+    /* Left Column: Strict Swiss Editorial Typography (Cols 1-7) */
+    .title-col {
+      grid-column: 1 / 8;
+      padding: 2.1cqi 1.6cqi 1.8cqi 0;
+      border-right: 0.12cqi solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .coord-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.72cqi;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 1.2cqi;
+    }
+
+    .coord-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55cqi;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .coord-dot {
+      width: 0.68cqi;
+      height: 0.68cqi;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .main-title {
+      font-weight: 800;
+      letter-spacing: -0.042em;
+      line-height: 0.87;
+      color: var(--ink);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .title-line-1 {
+      display: block;
+      font-size: 8.6cqi;
+    }
+    .title-line-2 {
+      display: block;
+      font-size: 8.6cqi;
+      color: var(--ink);
+    }
+    .title-line-3 {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2cqi;
+      margin-top: 0.65cqi;
+    }
+    .ai-tag {
+      font-size: 4.55cqi;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .years-tag {
+      font-size: 4.55cqi;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    /* Chinese Subtitle & Classification Block */
+    .subtitle-row {
+      margin-top: auto;
+      padding-top: 1.4cqi;
+      border-top: 0.14cqi solid var(--ink);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.8cqi;
+      align-items: end;
+    }
+
+    .cn-title {
+      font-size: 2.55cqi;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .cn-sub-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      font-size: 0.85cqi;
+      line-height: 1.35;
+      color: var(--ink-muted);
+    }
+    .cn-sub-meta strong {
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Right Column: Geometric Time-Lapse Diagram (Cols 8-12) */
+    .diagram-col {
+      grid-column: 8 / 13;
+      padding: 2.1cqi 0 1.8cqi 0.2cqi;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .diagram-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 0.72cqi;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      border-bottom: 0.08cqi solid var(--rule-soft);
+      padding-bottom: 0.5cqi;
+    }
+
+    /* Pure CSS Swiss Geometric Visualization: 5 Epochs Time-Lapse */
+    .diagram-canvas {
+      position: relative;
+      flex: 1;
+      margin: 1.1cqi 0;
+      border: 0.1cqi solid var(--ink);
+      background-color: var(--paper-shade);
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 17, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.1) 1px, transparent 1px);
+      background-size: 20% 20%;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: repeat(5, 1fr);
+    }
+
+    /* Diagonal time axis vector */
+    .diagram-axis {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .diagram-axis::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 61.8%;
+      width: 0.12cqi;
+      background-color: var(--accent);
+      z-index: 3;
+    }
+
+    /* Red focal disc representing Singularity / Convergence 2026 */
+    .focal-disc {
+      position: absolute;
+      width: 11.5cqi;
+      height: 11.5cqi;
+      border-radius: 50%;
+      background-color: var(--accent);
+      right: -2.4cqi;
+      bottom: -2.8cqi;
+      z-index: 1;
+      opacity: 0.92;
+    }
+    .focal-ring {
+      position: absolute;
+      width: 17cqi;
+      height: 17cqi;
+      border-radius: 50%;
+      border: 0.12cqi solid var(--ink);
+      right: -5.15cqi;
+      bottom: -5.55cqi;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .epoch-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 4.8cqi 1fr 4.4cqi;
+      align-items: center;
+      border-bottom: 0.08cqi solid rgba(17, 17, 17, 0.28);
+      padding: 0 0.8cqi;
+    }
+    .epoch-row:last-child {
+      border-bottom: none;
+    }
+
+    .epoch-year {
+      font-family: var(--mono);
+      font-size: 0.85cqi;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .epoch-bar-wrap {
+      height: 54%;
+      display: flex;
+      align-items: center;
+      gap: 0.28cqi;
+    }
+
+    .block {
+      height: 100%;
+      background-color: var(--ink);
+    }
+    .block-outline {
+      height: 100%;
+      border: 0.1cqi solid var(--ink);
+      background: transparent;
+    }
+    .block-accent {
+      height: 100%;
+      background-color: var(--accent);
+    }
+
+    /* Progressive density across 2022 -> 2026 */
+    .e22 .b1 { width: 16%; }
+    .e22 .b2 { width: 16%; opacity: 0.35; }
+
+    .e23 .b1 { width: 12%; }
+    .e23 .b2 { width: 12%; }
+    .e23 .b3 { width: 18%; }
+
+    .e24 .b1 { width: 8%; }
+    .e24 .b2 { width: 14%; }
+    .e24 .b3 { width: 22%; }
+    .e24 .b4 { width: 14%; }
+
+    .e25 .b1 { width: 6%; }
+    .e25 .b2 { width: 10%; }
+    .e25 .b3 { width: 16%; }
+    .e25 .b4 { width: 24%; }
+    .e25 .b5 { width: 18%; }
+
+    .e26 .b1 { width: 92%; background: repeating-linear-gradient(
+      90deg,
+      var(--ink) 0,
+      var(--ink) 0.45cqi,
+      transparent 0.45cqi,
+      transparent 0.72cqi
+    ); }
+
+    .epoch-code {
+      font-family: var(--mono);
+      font-size: 0.68cqi;
+      text-align: right;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .epoch-row.e26 .epoch-year,
+    .epoch-row.e26 .epoch-code {
+      color: var(--ink);
+      background-color: rgba(242, 239, 231, 0.85);
+      padding: 0.1cqi 0.25cqi;
+    }
+
+    .diagram-footer {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.68cqi;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    /* ---------------- BOTTOM EDITORIAL & GALLERY GRID ---------------- */
+    .bottom-bar {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      column-gap: 1.4cqi;
+      padding-top: 1.35cqi;
+      align-items: start;
+    }
+
+    /* Cols 1-4: Curatorial Statement */
+    .curatorial-col {
+      grid-column: 1 / 5;
+      padding-right: 1.2cqi;
+    }
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 0.7cqi;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.55cqi;
+      display: flex;
+      align-items: center;
+      gap: 0.45cqi;
+    }
+    .section-tag::before {
+      content: "";
+      width: 1.2cqi;
+      height: 0.14cqi;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .curatorial-text {
+      font-size: 0.86cqi;
+      line-height: 1.42;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .curatorial-cn {
+      margin-top: 0.5cqi;
+      font-size: 0.8cqi;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* Cols 5-8: Chronological Index */
+    .index-col {
+      grid-column: 5 / 9;
+      border-left: 0.1cqi solid var(--rule-soft);
+      padding-left: 1.4cqi;
+    }
+    .index-list {
+      list-style: none;
+      display: grid;
+      gap: 0.36cqi;
+    }
+    .index-item {
+      display: grid;
+      grid-template-columns: 3.2cqi 1fr auto;
+      gap: 0.6cqi;
+      align-items: baseline;
+      font-size: 0.78cqi;
+      border-bottom: 0.06cqi solid var(--rule-soft);
+      padding-bottom: 0.28cqi;
+    }
+    .index-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .idx-num {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-size: 0.72cqi;
+    }
+    .idx-name {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .idx-span {
+      font-family: var(--mono);
+      font-size: 0.68cqi;
+      color: var(--ink-muted);
+    }
+
+    /* Cols 9-12: Dates & Gallery Metadata */
+    .venue-col {
+      grid-column: 9 / 13;
+      border-left: 0.14cqi solid var(--ink);
+      padding-left: 1.4cqi;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .dates-hero {
+      font-size: 1.55cqi;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 0.55cqi;
+    }
+    .dates-hero span {
+      color: var(--accent);
+    }
+
+    .venue-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8cqi;
+      font-family: var(--mono);
+      font-size: 0.68cqi;
+      line-height: 1.4;
+      color: var(--ink);
+      margin-top: 0.35cqi;
+    }
+    .venue-grid strong {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.62cqi;
+      letter-spacing: 0.08em;
+    }
+
+    .swiss-stamp {
+      margin-top: 0.7cqi;
+      padding-top: 0.55cqi;
+      border-top: 0.08cqi solid var(--rule-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.66cqi;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    /* Minimal geometric Swiss cross */
+    .swiss-cross {
+      position: relative;
+      width: 1.3cqi;
+      height: 1.3cqi;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .swiss-cross::before,
+    .swiss-cross::after {
+      content: "";
+      position: absolute;
+      background-color: var(--paper);
+    }
+    .swiss-cross::before {
+      top: 22%;
+      bottom: 22%;
+      left: 41%;
+      right: 41%;
+    }
+    .swiss-cross::after {
+      left: 22%;
+      right: 22%;
+      top: 41%;
+      bottom: 41%;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <article class="poster" aria-label="TIME-LAPSE: AI 2022–2026 Exhibition Poster">
+      <!-- Archival registration marks -->
+      <span class="reg-mark reg-tl" aria-hidden="true"></span>
+      <span class="reg-mark reg-tr" aria-hidden="true"></span>
+      <span class="reg-mark reg-bl" aria-hidden="true"></span>
+      <span class="reg-mark reg-br" aria-hidden="true"></span>
+
+      <!-- Top Structural Metadata Bar -->
+      <header class="top-bar">
+        <div class="meta-block-1">
+          <span class="meta-label">INSTITUTION / ARCHIVE</span>
+          <span class="meta-val">KUNSTHALLE FÜR ALGORITHMIK</span>
+        </div>
+        <div class="meta-block-2">
+          <span class="meta-label">COORDINATES / GRID REF</span>
+          <span class="meta-val">47.3769° N / 08.5417° E · SEC-04</span>
+        </div>
+        <div class="meta-block-3">
+          <span class="meta-label">CATALOGUE SERIES</span>
+          <span class="meta-val">RETROSPECTIVE NO. 2026-TL <span class="meta-accent">●</span></span>
+        </div>
+        <div class="meta-block-4">
+          <span class="meta-label">EXHIBITION DURATION</span>
+          <span class="meta-val">14.09.2026 — 20.12.2026</span>
+        </div>
+      </header>
+
+      <!-- Center Asymmetric Hero & Diagram -->
+      <section class="hero-zone">
+        <!-- Columns 1–7: Bold Swiss Editorial Hierarchy -->
+        <div class="title-col">
+          <div class="coord-strip">
+            <span class="coord-badge">
+              <span class="coord-dot" aria-hidden="true"></span>
+              FIFTY MONTHS OF SYNTHETIC COGNITION
+            </span>
+            <span>AXIS X:01–07 / Y:01–04</span>
+          </div>
+
+          <h1 class="main-title">
+            <span class="title-line-1">TIME-</span>
+            <span class="title-line-2">LAPSE:</span>
+            <span class="title-line-3">
+              <span class="ai-tag">AI</span>
+              <span class="years-tag">2022–2026</span>
+            </span>
+          </h1>
+
+          <div class="subtitle-row">
+            <div class="cn-title">算法延时特展</div>
+            <div class="cn-sub-meta">
+              <strong>2022—2026 人工智能形态演进档案回顾展</strong>
+              <span>GENERATIVE LATENT SPACE · MULTIMODAL REASONING · AGENTIC SYSTEMS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columns 8–12: Pure CSS Swiss Geometric Diagram -->
+        <aside class="diagram-col" aria-label="Chronological parameter density diagram 2022 to 2026">
+          <div class="diagram-header">
+            <span>FIG. 01 — EPOCH COMPRESSION</span>
+            <span>ΔT = 48 MO.</span>
+          </div>
+
+          <div class="diagram-canvas">
+            <div class="diagram-axis" aria-hidden="true"></div>
+            <div class="focal-disc" aria-hidden="true"></div>
+            <div class="focal-ring" aria-hidden="true"></div>
+
+            <div class="epoch-row e22">
+              <span class="epoch-year">2022</span>
+              <div class="epoch-bar-wrap">
+                <span class="block b1"></span>
+                <span class="block-outline b2"></span>
+              </div>
+              <span class="epoch-code">T0 · PROMPT</span>
+            </div>
+
+            <div class="epoch-row e23">
+              <span class="epoch-year">2023</span>
+              <div class="epoch-bar-wrap">
+                <span class="block b1"></span>
+                <span class="block-outline b2"></span>
+                <span class="block b3"></span>
+              </div>
+              <span class="epoch-code">T1 · VISION</span>
+            </div>
+
+            <div class="epoch-row e24">
+              <span class="epoch-year">2024</span>
+              <div class="epoch-bar-wrap">
+                <span class="block b1"></span>
+                <span class="block-accent b2"></span>
+                <span class="block b3"></span>
+                <span class="block-outline b4"></span>
+              </div>
+              <span class="epoch-code">T2 · OMNI</span>
+            </div>
+
+            <div class="epoch-row e25">
+              <span class="epoch-year">2025</span>
+              <div class="epoch-bar-wrap">
+                <span class="block b1"></span>
+                <span class="block b2"></span>
+                <span class="block-accent b3"></span>
+                <span class="block b4"></span>
+                <span class="block b5"></span>
+              </div>
+              <span class="epoch-code">T3 · REASON</span>
+            </div>
+
+            <div class="epoch-row e26">
+              <span class="epoch-year">2026</span>
+              <div class="epoch-bar-wrap">
+                <span class="block b1"></span>
+              </div>
+              <span class="epoch-code">T4 · AGENT</span>
+            </div>
+          </div>
+
+          <div class="diagram-footer">
+            <span>SCALE: LOG-10 TOKEN VELOCITY</span>
+            <span>Z-INDEX: ARCHIVAL PLATE IV</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Bottom Editorial, Chronology & Venue Metadata -->
+      <footer class="bottom-bar">
+        <div class="curatorial-col">
+          <div class="section-tag">01 / CURATORIAL NOTE</div>
+          <p class="curatorial-text">
+            A forensic retrospective examining how statistical weights compressed four decades of computational theory into forty-eight months of cultural acceleration—from brittle text prompts to autonomous spatial agents.
+          </p>
+          <p class="curatorial-cn">
+            本展以档案文献、模型权重切片与实时演算装置，记录算法从静态预测跃迁为自主推理与多模态感知的四年加速史。
+          </p>
+        </div>
+
+        <div class="index-col">
+          <div class="section-tag">02 / EXHIBITION ROOMS</div>
+          <ul class="index-list">
+            <li class="index-item">
+              <span class="idx-num">RM.01</span>
+              <span class="idx-name">Latent Diffusion &amp; Noise</span>
+              <span class="idx-span">2022–23</span>
+            </li>
+            <li class="index-item">
+              <span class="idx-num">RM.02</span>
+              <span class="idx-name">Context Window Expansion</span>
+              <span class="idx-span">2023–24</span>
+            </li>
+            <li class="index-item">
+              <span class="idx-num">RM.03</span>
+              <span class="idx-name">Inference-Time Reasoning</span>
+              <span class="idx-span">2024–25</span>
+            </li>
+            <li class="index-item">
+              <span class="idx-num">RM.04</span>
+              <span class="idx-name">Embodied &amp; Agentic Loop</span>
+              <span class="idx-span">2025–26</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="venue-col">
+          <div>
+            <div class="section-tag">03 / GALLERY METADATA</div>
+            <div class="dates-hero">14 SEP <span>—</span> 20 DEC 2026</div>
+            <div class="venue-grid">
+              <div>
+                <strong>GALLERY / HALL</strong>
+                LIMMATQUAI 118, HALLE B<br>
+                8001 ZÜRICH, SWITZERLAND
+              </div>
+              <div>
+                <strong>HOURS / ADMISSION</strong>
+                TUE–SUN 10:00–19:00<br>
+                CHF 18 / ARCHIVE PASS
+              </div>
+            </div>
+          </div>
+          <div class="swiss-stamp">
+            <span>ISBN 978-3-907412-26-4 · PRINTED ON ARCHIVAL STOCK</span>
+            <span class="swiss-cross" aria-hidden="true"></span>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

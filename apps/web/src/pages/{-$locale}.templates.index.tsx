@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 依赖 react、@tanstack/react-router、@modelapse/domain 的 exhibitHalls 与 EXHIBIT_HALL_LABELS，依赖 ../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [INPUT]: 依赖 react、@tanstack/react-router、@modelapse/domain 的 exhibitHalls、EXHIBIT_HALL_LABELS、resolveTemplateTier 与 TemplateTier，依赖 ../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
  * [OUTPUT]: 导出经典测试母版展厅索引路由 /{-$locale}/templates/
- * [POS]: apps/web/src/pages 的母版目录页，通过 createServerFn 仅加载母版元数据与标本计数，支持五大展厅实时筛选并注入 CollectionPage+BreadcrumbList JSON-LD
+ * [POS]: apps/web/src/pages 的母版目录页，通过 createServerFn 仅加载母版元数据与标本计数，支持「经典 10 题 / 2025+ 前沿加试」层级与五大展厅实时筛选并注入 CollectionPage+BreadcrumbList JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -9,11 +9,16 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import {
   EXHIBIT_HALL_LABELS,
   exhibitHalls,
+  resolveTemplateTier,
   type ExhibitHall,
+  type TemplateTier,
 } from "@modelapse/domain";
 import { useMemo, useState } from "react";
 import { JsonLdScript } from "../components/JsonLdScript";
-import { VersionBadge } from "../components/SpecimenBadges";
+import {
+  TemplateTierBadge,
+  VersionBadge,
+} from "../components/SpecimenBadges";
 import { UI_COPY, resolveLocale, t } from "../lib/i18n";
 import { getTemplatesIndexDataFn } from "../lib/museum-server";
 import {
@@ -48,14 +53,15 @@ export const Route = createFileRoute("/{-$locale}/templates/")({
 function TemplatesHallPage() {
   const { locale } = Route.useParams();
   const { rows } = Route.useLoaderData();
+  const [selectedTier, setSelectedTier] = useState<TemplateTier | "all">("all");
   const [selectedHall, setSelectedHall] = useState<ExhibitHall | "all">("all");
 
   const pageTitle =
     locale === "en" ? "Signature Test Templates" : "经典测试母版展厅";
   const pageDescription =
     locale === "en"
-      ? "Explore the shared prompt templates that reveal spatial geometry, physics intuition, typography, and reasoning leaps."
-      : "浏览跨越五座主题展厅的经典测试母版，以同一道考题照见各代 AI 模型的空间、物理与审美演进。";
+      ? "Explore the shared prompt templates—Core 10 longitudinal baselines (2022–2026) and 2025+ Frontier Add-ons—that reveal spatial geometry, typography, physics, and reasoning leaps."
+      : "浏览冻结的经典 10 题纵贯基准与 2025+ 前沿加试母版，以统一考题照见各代 AI 模型的空间、排版、物理与审美演进。";
   const jsonLd = buildGraphJsonLd(
     buildCollectionPageJsonLd({
       locale,
@@ -71,13 +77,29 @@ function TemplatesHallPage() {
     ]),
   );
 
+  const hasActiveFilter = selectedTier !== "all" || selectedHall !== "all";
+
   const filtered = useMemo(
     () =>
-      selectedHall === "all"
-        ? rows
-        : rows.filter(({ template }) => template.hall === selectedHall),
-    [rows, selectedHall],
+      rows.filter(({ template }) => {
+        if (
+          selectedTier !== "all" &&
+          resolveTemplateTier(template) !== selectedTier
+        ) {
+          return false;
+        }
+        if (selectedHall !== "all" && template.hall !== selectedHall) {
+          return false;
+        }
+        return true;
+      }),
+    [rows, selectedTier, selectedHall],
   );
+
+  function resetFilters() {
+    setSelectedTier("all");
+    setSelectedHall("all");
+  }
 
   return (
     <div>
@@ -86,45 +108,62 @@ function TemplatesHallPage() {
         <h1 className="display-title">{pageTitle}</h1>
         <p className="lead-copy">
           {locale === "en"
-            ? "Every template defines an immutable prompt and runtime contract so models from 2022 through 2026 can be observed under the exact same light."
-            : "每套母版都锁定公开 Prompt 与沙盒运行时契约，让 2022 至 2026 年的每一代模型站在同一束光下接受检验。"}
+            ? "Core 10 immutable prompts form the 2022–2026 longitudinal baseline, complemented by 2025+ Frontier Add-ons targeting editorial design, isometric geometry, and zero-CDN 3D projection."
+            : "经典 10 题锁定 2022 至 2026 年的四年纵贯基线，并辅以 2025+ 前沿加试母版，专项检验瑞士网格排版、等距机械结构与零外联手写 3D 能力。"}
         </p>
       </header>
 
       <section className="directory-shell">
         <div className="filter-bar-sticky-wrap">
-          <div
-            className="filter-bar"
-            role="region"
-            aria-label={locale === "en" ? "Hall filters" : "展厅筛选器"}
-          >
-            <div className="filter-group">
-              <button
-                type="button"
-                className="tab-btn"
-                aria-pressed={selectedHall === "all"}
-                onClick={() => setSelectedHall("all")}
-              >
-                {t(UI_COPY.filters.allHalls, locale)}
-              </button>
-              {exhibitHalls.map((hall) => (
+          <div className="filter-bar">
+            <div
+              className="filter-group"
+              role="group"
+              aria-label={locale === "en" ? "Template tier" : "母版层级"}
+            >
+              {(
+                [
+                  ["all", UI_COPY.filters.allTiers],
+                  ["core", UI_COPY.filters.coreTier],
+                  ["frontier", UI_COPY.filters.frontierTier],
+                ] as const
+              ).map(([tierKey, copy]) => (
                 <button
-                  key={hall}
+                  key={tierKey}
                   type="button"
                   className="tab-btn"
-                  aria-pressed={selectedHall === hall}
-                  onClick={() => setSelectedHall(hall)}
+                  aria-pressed={selectedTier === tierKey}
+                  onClick={() => setSelectedTier(tierKey)}
                 >
-                  {t(EXHIBIT_HALL_LABELS[hall], locale)}
+                  {t(copy, locale)}
                 </button>
               ))}
             </div>
+
+            <div className="filter-group">
+              <select
+                className="ctrl-btn"
+                aria-label={locale === "en" ? "Filter by exhibition hall" : "按展厅筛选"}
+                value={selectedHall}
+                onChange={(event) =>
+                  setSelectedHall(event.target.value as ExhibitHall | "all")
+                }
+              >
+                <option value="all">{t(UI_COPY.filters.allHalls, locale)}</option>
+                {exhibitHalls.map((hall) => (
+                  <option key={hall} value={hall}>
+                    {t(EXHIBIT_HALL_LABELS[hall], locale)}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <div className="filter-bar__meta">
-              {selectedHall !== "all" ? (
+              {hasActiveFilter ? (
                 <button
                   type="button"
                   className="filter-bar__reset"
-                  onClick={() => setSelectedHall("all")}
+                  onClick={resetFilters}
                 >
                   {t(UI_COPY.filters.resetFilters, locale)}
                 </button>
@@ -144,6 +183,11 @@ function TemplatesHallPage() {
                 <span className="mono-stamp">
                   No.{String(template.order).padStart(2, "0")}
                 </span>
+                <TemplateTierBadge
+                  tier={resolveTemplateTier(template)}
+                  baselineEra={template.baselineEra}
+                  locale={locale}
+                />
                 <span className="badge">
                   {t(EXHIBIT_HALL_LABELS[template.hall], locale)}
                 </span>

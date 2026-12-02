@@ -5,8 +5,11 @@
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
-import type { MuseumExhibit } from "@modelapse/domain";
-import { MUSEUM_EXHIBITS_BY_ID } from "../generated/museum-snapshot";
+import type { ExhibitTemplate, MuseumExhibit } from "@modelapse/domain";
+import {
+  MUSEUM_CATALOG,
+  MUSEUM_EXHIBITS_BY_ID,
+} from "../generated/museum-snapshot";
 import { buildSandboxHeaders, injectSandboxTheme } from "./security-headers";
 
 export interface SandboxR2Object {
@@ -30,6 +33,10 @@ for (const exhibit of Object.values(MUSEUM_EXHIBITS_BY_ID)) {
     EXHIBITS_BY_SHA256.set(hash, exhibit);
   }
 }
+
+const TEMPLATES_BY_SLUG = new Map<string, ExhibitTemplate>(
+  MUSEUM_CATALOG.templates.map((template) => [template.slug, template]),
+);
 
 export function findExhibitBySha256(sha256: string): MuseumExhibit | null {
   return EXHIBITS_BY_SHA256.get(sha256.toLowerCase()) ?? null;
@@ -97,7 +104,9 @@ export async function handleSandboxRequest(
   const theme = rawTheme === "dark" || rawTheme === "light" ? rawTheme : null;
   const isHtml = exhibit.proof.mimeType.toLowerCase().includes("text/html");
   const body = isHtml ? injectSandboxTheme(payload, theme) : payload;
-  const headers = buildSandboxHeaders(exhibit.proof.mimeType);
+  const template = TEMPLATES_BY_SLUG.get(exhibit.templateSlug);
+  const allowScripts = template?.runtimePolicy !== "html-static-no-network";
+  const headers = buildSandboxHeaders(exhibit.proof.mimeType, { allowScripts });
 
   return new Response(request.method === "HEAD" ? null : body, {
     status: 200,

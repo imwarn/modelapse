@@ -6,12 +6,15 @@
  */
 
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { EXHIBIT_HALL_LABELS } from "@modelapse/domain";
+import { EXHIBIT_HALL_LABELS, resolveTemplateTier } from "@modelapse/domain";
 import { EvolutionStage } from "../components/EvolutionStage";
 import { ExhibitCard } from "../components/ExhibitCard";
 import { JsonLdScript } from "../components/JsonLdScript";
 import { SourceArchiveBadge } from "../components/SourceArchiveBadge";
-import { VersionBadge } from "../components/SpecimenBadges";
+import {
+  TemplateTierBadge,
+  VersionBadge,
+} from "../components/SpecimenBadges";
 import { UI_COPY, resolveLocale, t } from "../lib/i18n";
 import { getTemplateDetailDataFn } from "../lib/museum-server";
 import type { TemplateBrief } from "../lib/museum-types";
@@ -63,9 +66,14 @@ function TemplateGalleryPage() {
   const { locale } = Route.useParams();
   const { template, exhibits, modelsBySlug, originSource } = Route.useLoaderData();
 
+  const tier = resolveTemplateTier(template);
   const templateBrief: TemplateBrief = {
     slug: template.slug,
     order: template.order,
+    tier,
+    ...(template.baselineEra !== undefined
+      ? { baselineEra: template.baselineEra }
+      : {}),
     hall: template.hall,
     renderMode: template.renderMode,
     runtimePolicy: template.runtimePolicy,
@@ -113,6 +121,11 @@ function TemplateGalleryPage() {
           <span className="mono-stamp" translate="no">
             {`No.${String(template.order).padStart(2, "0")}`}
           </span>
+          <TemplateTierBadge
+            tier={tier}
+            baselineEra={template.baselineEra}
+            locale={locale}
+          />
           <span className="badge">
             {t(EXHIBIT_HALL_LABELS[template.hall], locale)}
           </span>
@@ -195,6 +208,11 @@ function TemplateGalleryPage() {
           </strong>
           <span>{t(template.watchFor, locale)}</span>
         </p>
+        {tier === "frontier" ? (
+          <p className="frontier-scope-note">
+            {t(UI_COPY.templates.frontierScopeBanner, locale)}
+          </p>
+        ) : null}
       </section>
 
       <EvolutionStage
@@ -230,6 +248,7 @@ function TemplateGalleryPage() {
               exhibit={exhibit}
               locale={locale}
               model={modelsBySlug[exhibit.modelSlug]}
+              template={templateBrief}
               showModel={true}
               showTemplate={false}
             />

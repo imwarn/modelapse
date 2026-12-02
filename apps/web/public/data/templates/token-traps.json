@@ -2,6 +2,8 @@
   "template": {
     "slug": "token-traps",
     "order": 7,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "logic_fossils",
     "renderMode": "text_card",
     "artifactType": "text",

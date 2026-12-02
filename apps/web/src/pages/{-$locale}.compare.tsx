@@ -6,13 +6,14 @@
  */
 
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
-import type { MuseumExhibit } from "@modelapse/domain";
+import { resolveTemplateTier, type MuseumExhibit } from "@modelapse/domain";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ExhibitStageView } from "../components/ExhibitStageView";
 import { JsonLdScript } from "../components/JsonLdScript";
 import {
   LifecycleBadge,
   ProvenanceBadge,
+  TemplateTierBadge,
   VerdictBadge,
   VersionBadge,
 } from "../components/SpecimenBadges";
@@ -95,42 +96,16 @@ async function copyTextToClipboard(text: string): Promise<boolean> {
 
 function LinkIcon() {
   return (
-    <svg
-      width={15}
-      height={15}
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M6.75 9.25l2.5-2.5M5.5 11.25l-1.25 1.25a2.12 2.12 0 1 1-3-3L2.5 8.25M10.5 4.75l1.25-1.25a2.12 2.12 0 1 1 3 3L13.5 7.75"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <path d="M6.75 9.25l2.5-2.5M5.5 11.25l-1.25 1.25a2.12 2.12 0 1 1-3-3L2.5 8.25M10.5 4.75l1.25-1.25a2.12 2.12 0 1 1 3 3L13.5 7.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function CheckIcon() {
   return (
-    <svg
-      width={15}
-      height={15}
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M3.25 8.5L6.5 11.75L12.75 4.75"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -374,6 +349,18 @@ function CompareStagePage() {
     ]),
   );
 
+  const coreTemplates = useMemo(
+    () => templates.filter((tpl) => resolveTemplateTier(tpl) === "core"),
+    [templates],
+  );
+  const frontierTemplates = useMemo(
+    () => templates.filter((tpl) => resolveTemplateTier(tpl) === "frontier"),
+    [templates],
+  );
+  const activeTier = template ? resolveTemplateTier(template) : "core";
+  const allowSandboxScripts =
+    template?.runtimePolicy !== "html-static-no-network";
+
   return (
     <div>
       <JsonLdScript id={`jsonld-compare-${locale}`} data={compareJsonLd} />
@@ -427,23 +414,34 @@ function CompareStagePage() {
           </div>
         ) : null}
 
-        <div>
-          <div className="mono-stamp" style={{ marginBottom: "0.5rem" }}>
-            {t(UI_COPY.compare.selectTemplate, locale)}
-          </div>
-          <div className="stage-tabs">
-            {templates.map((tpl) => (
-              <button
-                key={tpl.slug}
-                type="button"
-                className="tab-btn"
-                aria-pressed={template?.slug === tpl.slug}
-                onClick={() => selectTemplate(tpl.slug)}
-              >
-                {t(tpl.title, locale)}
-              </button>
-            ))}
-          </div>
+        <div className="compare-tier-groups">
+          {(
+            [
+              [UI_COPY.templates.coreGroupLabel, coreTemplates],
+              ...(frontierTemplates.length > 0
+                ? [[UI_COPY.templates.frontierGroupLabel, frontierTemplates] as const]
+                : []),
+            ] as const
+          ).map(([labelCopy, list]) => (
+            <div key={labelCopy.en}>
+              <div className="mono-stamp" style={{ marginBottom: "0.45rem" }}>
+                {t(labelCopy, locale)}
+              </div>
+              <div className="stage-tabs">
+                {list.map((tpl) => (
+                  <button
+                    key={tpl.slug}
+                    type="button"
+                    className="tab-btn"
+                    aria-pressed={template?.slug === tpl.slug}
+                    onClick={() => selectTemplate(tpl.slug)}
+                  >
+                    {t(tpl.title, locale)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
         {template && availableExhibits.length > 0 ? (
@@ -578,9 +576,21 @@ function CompareStagePage() {
         <section className="prompt-plate">
           <div className="badge-row" style={{ justifyContent: "space-between" }}>
             <span className="plate-title">{t(template.title, locale)}</span>
-            <VersionBadge version={template.version} />
+            <div className="badge-row">
+              <TemplateTierBadge
+                tier={activeTier}
+                baselineEra={template.baselineEra}
+                locale={locale}
+              />
+              <VersionBadge version={template.version} />
+            </div>
           </div>
           <pre>{template.prompt}</pre>
+          {activeTier === "frontier" ? (
+            <p className="frontier-scope-note">
+              {t(UI_COPY.templates.frontierScopeBanner, locale)}
+            </p>
+          ) : null}
         </section>
       ) : null}
 
@@ -712,6 +722,7 @@ function CompareStagePage() {
                     locale={locale}
                     size="default"
                     autoLaunchSandbox={exhibit.renderMode === "html_sandbox"}
+                    allowSandboxScripts={allowSandboxScripts}
                     blindLabel={isMasking ? slotLabel : undefined}
                   />
 

@@ -6,13 +6,14 @@
  */
 
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { EXHIBIT_HALL_LABELS } from "@modelapse/domain";
+import { EXHIBIT_HALL_LABELS, resolveTemplateTier } from "@modelapse/domain";
 import { EvolutionStage } from "../components/EvolutionStage";
 import { ExhibitStageView } from "../components/ExhibitStageView";
 import { JsonLdScript } from "../components/JsonLdScript";
 import {
   ArchetypeBadge,
   LifecycleBadge,
+  TemplateTierBadge,
   VersionBadge,
 } from "../components/SpecimenBadges";
 import { SunsetRadar } from "../components/SunsetRadar";
@@ -282,6 +283,11 @@ function MuseumHallPage() {
                 </div>
               </div>
               <div className="badge-row">
+                <TemplateTierBadge
+                  tier={resolveTemplateTier(template)}
+                  baselineEra={template.baselineEra}
+                  locale={locale}
+                />
                 <span className="badge">
                   {t(EXHIBIT_HALL_LABELS[template.hall], locale)}
                 </span>

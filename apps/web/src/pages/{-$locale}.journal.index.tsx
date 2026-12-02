@@ -51,6 +51,12 @@ const JOURNAL_CATEGORIES: readonly JournalCategory[] = [
   "curatorial_essay",
 ];
 
+function categoryToneClass(category: JournalCategory): string {
+  if (category === "obituary") return "badge--ember";
+  if (category === "evolution_study") return "badge--amber";
+  return "badge--cobalt";
+}
+
 function JournalIndexPage() {
   const { locale } = Route.useParams();
   const { articles } = Route.useLoaderData();
@@ -100,12 +106,14 @@ function JournalIndexPage() {
 
       <section className="directory-shell">
         <div className="filter-bar-sticky-wrap">
-          <div
-            className="filter-bar"
-            role="region"
-            aria-label={locale === "en" ? "Journal category filters" : "策展志专栏筛选器"}
-          >
-            <div className="filter-group">
+          <div className="filter-bar">
+            <div
+              className="filter-group"
+              role="group"
+              aria-label={
+                locale === "en" ? "Journal category filters" : "策展志专栏筛选器"
+              }
+            >
               <button
                 type="button"
                 className="tab-btn"
@@ -149,29 +157,28 @@ function JournalIndexPage() {
               key={article.slug}
               to="/{-$locale}/journal/$slug"
               params={{ locale, slug: article.slug }}
-              className="ledger-row"
+              className="ledger-row ledger-row--journal"
             >
-              <span className="mono-stamp">
+              <span className="mono-stamp ledger-row__date">
                 {formatDateDot(article.publishedAt)}
               </span>
-              <div>
+              <div className="ledger-row__body">
                 <h2 className="plate-title">{t(article.title, locale)}</h2>
-                <p
-                  style={{
-                    margin: "0.3rem 0 0",
-                    fontSize: "0.88rem",
-                    color: "var(--ink-muted)",
-                  }}
-                >
+                <p className="ledger-row__summary">
                   {t(article.summary, locale)}
                 </p>
               </div>
-              <span className="badge">
-                {t(JOURNAL_CATEGORY_LABELS[article.category], locale)}
-              </span>
-              <span className="mono-stamp">
-                {article.readingMinutes} {locale === "en" ? "min" : "分钟"}
-              </span>
+              <div className="ledger-row__meta">
+                <span className={`badge ${categoryToneClass(article.category)}`}>
+                  {t(JOURNAL_CATEGORY_LABELS[article.category], locale)}
+                </span>
+                <span className="mono-stamp">
+                  {article.readingMinutes} {locale === "en" ? "min" : "分钟"}
+                </span>
+                <span className="ledger-row__arrow" aria-hidden="true">
+                  →
+                </span>
+              </div>
             </Link>
           ))}
         </div>

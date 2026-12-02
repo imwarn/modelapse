@@ -2,6 +2,8 @@
   "template": {
     "slug": "ruozhiba-trio",
     "order": 8,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "logic_fossils",
     "renderMode": "text_card",
     "artifactType": "text",

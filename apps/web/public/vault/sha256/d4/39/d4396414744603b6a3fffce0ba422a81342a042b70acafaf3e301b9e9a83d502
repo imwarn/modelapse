@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Celestial Orrery</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #050508;
+            color: #eee;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        canvas {
+            display: block;
+            cursor: move;
+        }
+
+        #ui {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 20, 30, 0.85);
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #444;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button {
+            background: #333;
+            border: 1px solid #555;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover { background: #444; }
+        button:active { background: #222; }
+
+        input[type=range] {
+            cursor: pointer;
+            accent-color: #888;
+        }
+
+        .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #aaa;
+        }
+
+        #legend {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            pointer-events: none;
+        }
+
+        h1 { margin: 0; font-size: 18px; color: #d4af37; }
+        p { margin: 5px 0; font-size: 12px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+    <div id="legend">
+        <h1>BRASS & GLASS ORRERY</h1>
+        <p>Drag to Rotate • Scroll to Zoom</p>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <div id="ui">
+        <div class="control-group">
+            <button id="playPause">PAUSE</button>
+        </div>
+        <div class="control-group">
+            <span class="label">Speed</span>
+            <input type="range" id="speedRange" min="0" max="5" step="0.1" value="1">
+        </div>
+        <div class="control-group">
+            <span class="label">Zoom</span>
+            <button id="zoomIn">+</button>
+            <button id="zoomOut">-</button>
+        </div>
+    </div>
+
+<script>
+/**
+ * 3D ENGINE CORE
+ * Hand-coded Matrix math and Projection
+ */
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+let width, height;
+let time = 0;
+let isPaused = false;
+let speedMult = 1;
+
+// Camera State
+let camYaw = 0.5;
+let camPitch = 0.6;
+let camZoom = 1;
+let isDragging = false;
+let lastMouseX, lastMouseY;
+
+// Planet Data
+const planets = [
+    { name: "Mercury", dist: 60, size: 4, speed: 1.5, color: "#A5A5A5", ring: false },
+    { name: "Venus", dist: 90, size: 7, speed: 1.1, color: "#E3BB76", ring: false },
+    { name: "Earth", dist: 130, size: 8, speed: 0.8, color: "#2271B3", ring: false, 
+        moons: [{ dist: 15, size: 2, speed: 3, color: "#DDD" }] 
+    },
+    { name: "Mars", dist: 170, size: 6, speed: 0.6, color: "#E27B58", ring: false },
+    { name: "Saturn", dist: 230, size: 12, speed: 0.3, color: "#C5AB6E", ring: true }
+];
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resize);
+resize();
+
+// Interaction
+canvas.addEventListener('mousedown', e => { isDragging = true; lastMouseX = e.clientX; lastMouseY = e.clientY; });
+window.addEventListener('mouseup', () => isDragging = false);
+window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    let dx = e.clientX - lastMouseX;
+    let dy = e.clientY - lastMouseY;
+    camYaw += dx * 0.01;
+    camPitch += dy * 0.01;
+    camPitch = Math.max(0.1, Math.min(Math.PI/2 - 0.1, camPitch));
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+});
+
+canvas.addEventListener('wheel', e => {
+    camZoom -= e.deltaY * 0.001;
+    camZoom = Math.max(0.2, Math.min(2, camZoom));
+    e.preventDefault();
+}, { passive: false });
+
+// UI Controls
+document.getElementById('playPause').onclick = (e) => {
+    isPaused = !isPaused;
+    e.target.innerText = isPaused ? "PLAY" : "PAUSE";
+};
+document.getElementById('speedRange').oninput = (e) => speedMult = parseFloat(e.target.value);
+document.getElementById('zoomIn').onclick = () => camZoom = Math.min(2, camZoom + 0.1);
+document.getElementById('zoomOut').onclick = () => camZoom = Math.max(0.2, camZoom - 0.1);
+
+/**
+ * MATH UTILS
+ */
+function project(x, y, z) {
+    // Rotate Y (Yaw)
+    let x1 = x * Math.cos(camYaw) + z * Math.sin(camYaw);
+    let z1 = z * Math.cos(camYaw) - x * Math.sin(camYaw);
+    
+    // Rotate X (Pitch)
+    let y2 = y * Math.cos(camPitch) + z1 * Math.sin(camPitch);
+    let z2 = z1 * Math.cos(camPitch) - y * Math.sin(camPitch);
+    
+    // Perspective
+    const perspective = 800 * camZoom;
+    const scale = perspective / (perspective + z2);
+    return {
+        x: x1 * scale + width / 2,
+        y: y2 * scale + height / 2,
+        z: z2,
+        scale: scale
+    };
+}
+
+/**
+ * DRAWING FUNCTIONS
+ */
+function drawSun() {
+    const p = project(0, 0, 0);
+    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 40 * p.scale);
+    grad.addColorStop(0, '#FFF7E6');
+    grad.addColorStop(0.2, '#FFD700');
+    grad.addColorStop(0.5, '#FF8C00');
+    grad.addColorStop(1, 'transparent');
+    
+    ctx.fillStyle = grad;
+    ctx.shadowBlur = 30 * p.scale;
+    ctx.shadowColor = "#FF8C00";
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 40 * p.scale, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+}
+
+function drawOrbit(dist) {
+    ctx.strokeStyle = "rgba(184, 134, 11, 0.2)"; // Brass color
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 0; i <= 64; i++) {
+        let angle = (i / 64) * Math.PI * 2;
+        let p = project(Math.cos(angle) * dist, 0, Math.sin(angle) * dist);
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+}
+
+function drawPlanet(planet, angle) {
+    const x = Math.cos(angle) * planet.dist;
+    const z = Math.sin(angle) * planet.dist;
+    const p = project(x, 0, z);
+    
+    const size = planet.size * p.scale;
+
+    // Draw Rings for Saturn
+    if (planet.ring) {
+        ctx.strokeStyle = "rgba(197, 171, 110, 0.4)";
+        ctx.lineWidth = 4 * p.scale;
+        ctx.beginPath();
+        for (let i = 0; i <= 32; i++) {
+            let ra = (i / 32) * Math.PI * 2;
+            let rp = project(x + Math.cos(ra) * 25, Math.sin(ra) * 5, z + Math.sin(ra) * 25);
+            if (i === 0) ctx.moveTo(rp.x, rp.y);
+            else ctx.lineTo(rp.x, rp.y);
+        }
+        ctx.stroke();
+    }
+
+    // Planet Body
+    const grad = ctx.createRadialGradient(
+        p.x - size/3, p.y - size/3, size/10,
+        p.x, p.y, size
+    );
+    grad.addColorStop(0, planet.color);
+    grad.addColorStop(1, 'black');
+    
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Moons
+    if (planet.moons) {
+        planet.moons.forEach(moon => {
+            const ma = time * moon.speed;
+            const mx = x + Math.cos(ma) * moon.dist;
+            const mz = z + Math.sin(ma) * moon.dist;
+            const mp = project(mx, Math.sin(ma)*2, mz);
+            ctx.fillStyle = moon.color;
+            ctx.beginPath();
+            ctx.arc(mp.x, mp.y, moon.size * mp.scale, 0, Math.PI * 2);
+            ctx.fill();
+        });
+    }
+}
+
+/**
+ * MAIN LOOP
+ */
+function loop() {
+    ctx.fillStyle = "#050508";
+    ctx.fillRect(0, 0, width, height);
+
+    // Draw background stars
+    ctx.fillStyle = "white";
+    for(let i=0; i<50; i++) {
+        let sX = (Math.sin(i*123.4) * 0.5 + 0.5) * width;
+        let sY = (Math.cos(i*456.7) * 0.5 + 0.5) * height;
+        ctx.globalAlpha = Math.random() * 0.5 + 0.2;
+        ctx.fillRect(sX, sY, 1, 1);
+    }
+    ctx.globalAlpha = 1.0;
+
+    if (!isPaused) time += 0.01 * speedMult;
+
+    // Prepare objects for depth sorting
+    let objects = [];
+    
+    // Add Sun
+    objects.push({ z: project(0,0,0).z, type: 'sun' });
+    
+    // Add Orbits (always behind their respective planets, but sorted)
+    planets.forEach(pl => {
+        objects.push({ z: 1000, type: 'orbit', dist: pl.dist }); // Orbits drawn early
+        let angle = time * pl.speed;
+        let x = Math.cos(angle) * pl.dist;
+        let z = Math.sin(angle) * pl.dist;
+        objects.push({ 
+            z: project(x, 0, z).z, 
+            type: 'planet', 
+            data: pl, 
+            angle: angle 
+        });
+    });
+
+    // Sort by Z (Painter's Algorithm)
+    // Higher Z is further away in our projection
+    objects.sort((a, b) => b.z - a.z);
+
+    // Render
+    objects.forEach(obj => {
+        if (obj.type === 'sun') drawSun();
+        if (obj.type === 'orbit') drawOrbit(obj.dist);
+        if (obj.type === 'planet') drawPlanet(obj.data, obj.angle);
+    });
+
+    requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+</body>
+</html>

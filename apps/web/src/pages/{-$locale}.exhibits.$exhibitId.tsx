@@ -6,12 +6,14 @@
  */
 
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { resolveTemplateTier } from "@modelapse/domain";
 import { ExhibitStageView } from "../components/ExhibitStageView";
 import { JsonLdScript } from "../components/JsonLdScript";
 import { ProofDrawer } from "../components/ProofDrawer";
 import {
   LifecycleBadge,
   ProvenanceBadge,
+  TemplateTierBadge,
   VerdictBadge,
   VersionBadge,
 } from "../components/SpecimenBadges";
@@ -114,6 +116,13 @@ function ExhibitDetailPage() {
           {model ? (
             <LifecycleBadge status={model.status} locale={locale} />
           ) : null}
+          {template ? (
+            <TemplateTierBadge
+              tier={resolveTemplateTier(template)}
+              baselineEra={template.baselineEra}
+              locale={locale}
+            />
+          ) : null}
           {template ? <VersionBadge version={template.version} /> : null}
         </div>
 
@@ -159,6 +168,9 @@ function ExhibitDetailPage() {
         locale={locale}
         size="tall"
         autoLaunchSandbox={exhibit.renderMode === "html_sandbox"}
+        allowSandboxScripts={
+          template?.runtimePolicy !== "html-static-no-network"
+        }
       />
 
       <section

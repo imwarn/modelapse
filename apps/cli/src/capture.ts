@@ -261,7 +261,9 @@ export interface CaptureLiveExhibitInput {
   readonly adapter: ProviderAdapter;
   readonly modelSlug: string;
   readonly requestedModel: string;
-  readonly template: Pick<ExhibitTemplate, "slug" | "renderMode" | "prompt" | "title">;
+  readonly template: Pick<ExhibitTemplate, "slug" | "renderMode" | "prompt" | "title"> & {
+    readonly runtimePolicy?: ExhibitTemplate["runtimePolicy"] | undefined;
+  };
   readonly id?: string;
   readonly systemPrompt?: string;
   readonly runConfig?: RunConfig;
@@ -490,6 +492,7 @@ export async function captureLiveExhibit(
       extracted.payload,
       input.template.renderMode,
       finishReason,
+      input.template.runtimePolicy,
     );
 
     if (!validation.ok) {

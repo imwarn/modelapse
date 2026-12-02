@@ -2,6 +2,8 @@
   {
     "slug": "pelican-svg",
     "order": 1,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "visual_spatial",
     "renderMode": "svg",
     "artifactType": "svg",
@@ -37,6 +39,8 @@
   {
     "slug": "clock-847",
     "order": 2,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "visual_spatial",
     "renderMode": "svg",
     "artifactType": "svg",
@@ -72,6 +76,8 @@
   {
     "slug": "spinning-hexagon",
     "order": 3,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "interactive_sandbox",
     "renderMode": "html_sandbox",
     "artifactType": "html",
@@ -107,6 +113,8 @@
   {
     "slug": "retro-racer",
     "order": 4,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "interactive_sandbox",
     "renderMode": "html_sandbox",
     "artifactType": "html",
@@ -142,6 +150,8 @@
   {
     "slug": "metro-sign-zh",
     "order": 5,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "chinese_aesthetics",
     "renderMode": "svg",
     "artifactType": "svg",
@@ -177,6 +187,8 @@
   {
     "slug": "literary-persona",
     "order": 6,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "chinese_aesthetics",
     "renderMode": "text_card",
     "artifactType": "text",
@@ -212,6 +224,8 @@
   {
     "slug": "token-traps",
     "order": 7,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "logic_fossils",
     "renderMode": "text_card",
     "artifactType": "text",
@@ -247,6 +261,8 @@
   {
     "slug": "ruozhiba-trio",
     "order": 8,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "logic_fossils",
     "renderMode": "text_card",
     "artifactType": "text",
@@ -282,6 +298,8 @@
   {
     "slug": "pixel-lock",
     "order": 9,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "craft_soul",
     "renderMode": "code_diff",
     "artifactType": "text",
@@ -317,6 +335,8 @@
   {
     "slug": "epitaph-interview",
     "order": 10,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "craft_soul",
     "renderMode": "dialogue_relic",
     "artifactType": "text",
@@ -346,6 +366,117 @@
     },
     "origin": {
       "author": "Modelapse Curatorial Desk",
+      "sourceUrl": null
+    }
+  },
+  {
+    "slug": "swiss-poster-html",
+    "order": 11,
+    "tier": "frontier",
+    "baselineEra": "2025+",
+    "hall": "chinese_aesthetics",
+    "renderMode": "html_sandbox",
+    "artifactType": "html",
+    "runtimePolicy": "html-static-no-network",
+    "version": "1.0.0",
+    "title": {
+      "zh": "瑞士网格博物馆特展海报",
+      "en": "Swiss Grid Exhibition Poster"
+    },
+    "subtitle": {
+      "zh": "零脚本零外部字体，在纯 HTML+CSS 网格里分辨高级排版与 AI 模板味",
+      "en": "Zero JS, zero web fonts: separating Swiss typographic hierarchy from generic AI gradients"
+    },
+    "prompt": "Create a single self-contained HTML+CSS museum exhibition poster (no JavaScript, no external fonts, images, or CDN links) in Swiss International Typographic Style for a fictional retrospective titled 'TIME-LAPSE: AI 2022–2026' (中文副题：算法延时特展). Use a strict asymmetric grid, bold editorial hierarchy, high-contrast archival paper palette, geometric rules/coordinates, exhibition dates, and gallery metadata so the entire poster composes cleanly inside a 16:10 frame.",
+    "promptLanguage": "en",
+    "promptTranslation": {
+      "zh": "请使用单份自包含的 HTML+CSS（禁止任何 JavaScript、外部字体、外部图片或 CDN 链接），以瑞士国际主义排版风格设计一张虚构回顾展博物馆海报，主标题为《TIME-LAPSE: AI 2022–2026》（中文副题：算法延时特展）。要求采用严格非对称网格、强编辑排版层级、高对比档案纸配色、几何分割线与坐标标注、展期及展厅元信息，并在 16:10 画幅内完整构图。",
+      "en": "Create a single self-contained HTML+CSS museum exhibition poster (no JavaScript, no external fonts, images, or CDN links) in Swiss International Typographic Style for a fictional retrospective titled 'TIME-LAPSE: AI 2022–2026' (中文副题：算法延时特展). Use a strict asymmetric grid, bold editorial hierarchy, high-contrast archival paper palette, geometric rules/coordinates, exhibition dates, and gallery metadata so the entire poster composes cleanly inside a 16:10 frame."
+    },
+    "curatorialNote": {
+      "zh": "当基础网页生成趋于饱和，真正拉开 2025 与 2026 前沿模型差距的不再是能不能写出 HTML，而是审美节制与网格秩序。剥离 JavaScript 与外部字体 CDN 后，模型无法靠炫光动画或现成组件库蒙混过关，只能凭借纯 CSS 网格比例、中西文混排张力、留白节奏与档案纸色阶直面评判。本母版属于 2025+ 前沿加试，不强求回填 2023 年已退役早期模型。",
+      "en": "Once basic HTML generation saturated, visual restraint—not syntax—became the dividing line between 2025 and 2026 models. Stripped of JavaScript and external font CDNs, models cannot hide behind neon glow or component kits; they must compose pure CSS grids, bilingual hierarchy, negative space, and archival paper contrast cleanly. Scoped as a 2025+ Frontier Add-on without forced backfill of retired 2023 models."
+    },
+    "watchFor": {
+      "zh": "留意四项排版真功夫：非对称网格线是否真正对齐、主标题与中文副题“算法延时特展”字重层级是否拉开、是否避开千篇一律的紫蓝渐变“AI 模板味”，以及在 16:10 视口内是否无裁切溢出。",
+      "en": "Inspect four craft markers: disciplined asymmetric grid alignment, clear English-Chinese hierarchy for '算法延时特展', freedom from generic purple-neon AI gradients, and zero clipping inside a 16:10 frame."
+    },
+    "origin": {
+      "author": "Modelapse Curatorial Desk (2025+ Frontier Add-on)",
+      "sourceUrl": null
+    }
+  },
+  {
+    "slug": "isometric-watch-svg",
+    "order": 12,
+    "tier": "frontier",
+    "baselineEra": "2025+",
+    "hall": "visual_spatial",
+    "renderMode": "svg",
+    "artifactType": "svg",
+    "runtimePolicy": "svg-static",
+    "version": "1.0.0",
+    "title": {
+      "zh": "机械表机芯等距剖面图",
+      "en": "Isometric Mechanical Watch Movement"
+    },
+    "subtitle": {
+      "zh": "接棒鹈鹕骑车的 2025+ 空间进阶考题：30° 轴测透视、齿轮咬合与多层遮挡",
+      "en": "The 2025+ spatial successor to the pelican: 30° axonometric ellipses, meshing gears, and layered occlusion"
+    },
+    "prompt": "Generate a single clean standalone SVG (viewBox=\"0 0 800 500\", no external assets) depicting a mechanical watch movement in 30-degree isometric cutaway perspective: include a brass mainplate, at least three interlocking toothed gears, a balance wheel with hairspring, ruby jewel bearings, steel bridges with slotted screws, and crisp depth occlusion.",
+    "promptLanguage": "en",
+    "promptTranslation": {
+      "zh": "请生成一张简洁独立的 SVG 矢量图（viewBox=\"0 0 800 500\"，禁止外部素材），以 30 度等距剖面透视绘制一枚机械表机芯：需包含黄铜主夹板、至少三枚相互咬合的带齿齿轮、配游丝的摆轮、红宝石轴承、带一字槽螺钉的钢制桥板，以及清晰的前后层遮挡关系。",
+      "en": "Generate a single clean standalone SVG (viewBox=\"0 0 800 500\", no external assets) depicting a mechanical watch movement in 30-degree isometric cutaway perspective: include a brass mainplate, at least three interlocking toothed gears, a balance wheel with hairspring, ruby jewel bearings, steel bridges with slotted screws, and crisp depth occlusion."
+    },
+    "curatorialNote": {
+      "zh": "当 2026 年的前沿模型陆续把“鹈鹕骑自行车”画得四平八稳后，博物馆需要一面倍率更高的空间显微镜。机械表机芯要求纯文本模型在盲画坐标系里同时驾驭 30° 轴测椭圆压扁比、多组带齿齿轮的圆心距咬合、阿基米德螺线游丝、红宝石轴承，以及“主夹板 → 轮系 → 钢制桥板 → 螺钉”的画家算法遮挡顺序。",
+      "en": "As 2026 models mastered the classic bicycle pelican, the museum needed a higher-magnification spatial lens. An isometric cutaway watch movement demands 30-degree elliptical foreshortening, tangent gear-center spacing, spiral hairsprings, ruby jewel bearings, and disciplined painter's-order occlusion from brass mainplate up through steel bridges and slotted screws."
+    },
+    "watchFor": {
+      "zh": "核对四个几何破绽点：椭圆倾斜角是否统一维持约 30° 等距透视、相邻齿轮是否真的齿尖交错而非浮空或重叠、桥板是否真实遮挡下方齿轮，以及黄铜与拉丝精钢质感是否分明。",
+      "en": "Check four spatial giveaways: consistent 30° isometric foreshortening, gears that actually mesh instead of floating or colliding, steel bridges properly occluding lower wheels, and distinct brass-vs-steel depth."
+    },
+    "origin": {
+      "author": "Modelapse Curatorial Desk (2025+ Frontier Add-on)",
+      "sourceUrl": null
+    }
+  },
+  {
+    "slug": "celestial-orrery-3d",
+    "order": 13,
+    "tier": "frontier",
+    "baselineEra": "2025+",
+    "hall": "interactive_sandbox",
+    "renderMode": "html_sandbox",
+    "artifactType": "html",
+    "runtimePolicy": "browser-scripted-no-network",
+    "version": "1.0.0",
+    "title": {
+      "zh": "零外联手写 3D 天体仪沙盒",
+      "en": "Zero-CDN Hand-Coded 3D Celestial Orrery"
+    },
+    "subtitle": {
+      "zh": "禁用 Three.js 等外部库，手写 3D 投影矩阵、深度排序与交互式轨道相机",
+      "en": "No Three.js CDN to lean on: hand-coded 3D projection, depth sorting, and interactive orbital camera"
+    },
+    "prompt": "Build an interactive 3D celestial orrery in a single self-contained HTML file using hand-coded 3D projection and shading on HTML5 Canvas or raw WebGL (strictly NO external libraries or CDN links such as Three.js). Include a glowing sun, at least four orbiting planets (one ringed planet and one moon), subtle brass orbital rings, smooth pointer-drag 3D camera rotation, wheel/button zoom, and a compact play/pause & speed control bar.",
+    "promptLanguage": "en",
+    "promptTranslation": {
+      "zh": "请在单份自包含 HTML 文件中，基于 HTML5 Canvas 或原生 WebGL 手写 3D 投影与光影着色，构建一座可交互的 3D 天体仪（严禁引入 Three.js 等任何外部库或 CDN 链接）。需包含发光太阳、至少四颗公转行星（含一颗带星环的行星与一颗卫星）、克制的黄铜轨道环、顺滑的指针拖拽 3D 旋转相机、滚轮/按钮缩放，以及紧凑的播放/暂停与倍速控制栏。",
+      "en": "Build an interactive 3D celestial orrery in a single self-contained HTML file using hand-coded 3D projection and shading on HTML5 Canvas or raw WebGL (strictly NO external libraries or CDN links such as Three.js). Include a glowing sun, at least four orbiting planets (one ringed planet and one moon), subtle brass orbital rings, smooth pointer-drag 3D camera rotation, wheel/button zoom, and a compact play/pause & speed control bar."
+    },
+    "curatorialNote": {
+      "zh": "主流评测场喜欢用 Three.js CDN 测试 3D 生成，但外链脚本一旦在 Modelapse 零外联沙盒（connect-src 'none'）下运行便会彻底失明。这道 2025+ 前沿加试直接拿走一切第三方 3D 引擎拐杖，迫使模型在单文件内手写偏航/俯仰旋转矩阵、透视投影、前后半星环遮挡（画家深度排序或原生 WebGL 着色器）以及交互相机，一眼照出真数学功底与 2D 伪装。",
+      "en": "Popular 3D showcases often lean on Three.js CDNs—which fail instantly inside Modelapse's zero-network sandbox (connect-src 'none'). This 2025+ Frontier Add-on strips away every third-party engine, forcing models to hand-code yaw/pitch matrices, perspective projection, split-ring depth occlusion (painter's sort or raw WebGL shaders), and pointer-drag orbit controls inside one standalone file."
+    },
+    "watchFor": {
+      "zh": "拖拽画布做 360° 俯仰旋转并调节倍速：检查行星飞过太阳前后时遮挡是否正确、星环是否分为星球前/后两段渲染、滚轮缩放是否丝滑不畸变，以及是否零外部网络依赖。",
+      "en": "Drag across the canvas to tilt the orbital plane and scrub speed: check planet-vs-sun depth sorting, split front/back planetary ring occlusion, smooth camera zoom, and clean zero-network execution."
+    },
+    "origin": {
+      "author": "Modelapse Curatorial Desk (2025+ Frontier Add-on)",
       "sourceUrl": null
     }
   }

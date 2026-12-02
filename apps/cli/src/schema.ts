@@ -17,6 +17,7 @@ import {
   provenanceTiers,
   sourceArchiveHealthStatuses,
   supportedLocales,
+  templateTiers,
   type EraChapter,
   type ExhibitTemplate,
   type JournalArticle,
@@ -79,11 +80,14 @@ const localeSchema = z.enum(supportedLocales);
 export const exhibitTemplateSchema = z.object({
   slug: slugSchema,
   order: z.number().int().positive(),
+  tier: z.enum(templateTiers).optional(),
+  baselineEra: nonEmptyTextSchema.optional(),
   hall: z.enum(exhibitHalls),
   renderMode: z.enum(exhibitRenderModes),
   artifactType: z.enum(artifactTypes),
   runtimePolicy: z.enum([
     "svg-static",
+    "html-static-no-network",
     "browser-scripted-no-network",
     "text-static",
   ]),

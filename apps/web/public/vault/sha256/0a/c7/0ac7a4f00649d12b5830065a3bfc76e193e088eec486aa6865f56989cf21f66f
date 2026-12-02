@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIME-LAPSE: AI 2022–2026 Poster</title>
+    <style>
+        :root {
+            --bg: #f4f1ea; /* Archival paper */
+            --black: #1a1a1a;
+            --accent: #d90429; /* Swiss Red */
+            --grid-line: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* 16:10 Poster Frame */
+        .poster {
+            width: 90vw;
+            height: 56.25vw; /* 16:10 ratio */
+            max-width: 1200px;
+            max-height: 750px;
+            background-color: var(--bg);
+            color: var(--black);
+            position: relative;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            border: 1px solid #999;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        /* Grid Overlay (Visualizing the Swiss Grid) */
+        .poster::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 8.333% 12.5%;
+            pointer-events: none;
+        }
+
+        /* Typography Hierarchy */
+        h1 {
+            grid-column: 1 / 9;
+            grid-row: 1 / 4;
+            font-size: 110px;
+            line-height: 0.85;
+            font-weight: 900;
+            letter-spacing: -5px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .subtitle-cn {
+            grid-column: 1 / 5;
+            grid-row: 4;
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: 8px;
+            margin-top: 10px;
+            border-top: 4px solid var(--black);
+            padding-top: 10px;
+        }
+
+        .era-dates {
+            grid-column: 9 / 13;
+            grid-row: 1;
+            font-size: 60px;
+            font-weight: 900;
+            text-align: right;
+            line-height: 1;
+            letter-spacing: -2px;
+            color: var(--accent);
+        }
+
+        /* Geometric Elements */
+        .red-block {
+            grid-column: 9 / 10;
+            grid-row: 4 / 6;
+            background-color: var(--accent);
+            width: 100%;
+            height: 100%;
+        }
+
+        .rule-horizontal {
+            grid-column: 1 / 13;
+            grid-row: 6;
+            border-bottom: 1px solid var(--black);
+            align-self: end;
+            margin-bottom: 20px;
+        }
+
+        /* Metadata Blocks */
+        .metadata {
+            font-size: 11px;
+            line-height: 1.4;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .meta-1 {
+            grid-column: 1 / 3;
+            grid-row: 7;
+        }
+
+        .meta-2 {
+            grid-column: 4 / 6;
+            grid-row: 7;
+        }
+
+        .meta-3 {
+            grid-column: 7 / 9;
+            grid-row: 7;
+        }
+
+        .exhibition-details {
+            grid-column: 1 / 6;
+            grid-row: 5;
+            font-size: 18px;
+            line-height: 1.2;
+            font-weight: 400;
+            max-width: 400px;
+        }
+
+        .location-block {
+            grid-column: 10 / 13;
+            grid-row: 7 / 9;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .location-block h2 {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 10px;
+        }
+
+        /* Coordinates / Archival Marks */
+        .coord {
+            position: absolute;
+            font-size: 9px;
+            font-family: monospace;
+            color: #888;
+        }
+        .top-left { top: 10px; left: 10px; }
+        .bottom-right { bottom: 10px; right: 10px; }
+
+        /* Large Background Number */
+        .bg-number {
+            position: absolute;
+            right: 5%;
+            top: 20%;
+            font-size: 300px;
+            font-weight: 900;
+            color: rgba(0,0,0,0.03);
+            z-index: 0;
+            pointer-events: none;
+            letter-spacing: -15px;
+        }
+
+        em {
+            font-style: normal;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster">
+        <div class="coord top-left">REF_4409 // 52.5200° N, 13.4050° E</div>
+        <div class="coord bottom-right">© 2026 MUSEUM OF SYNTHETIC ART</div>
+        
+        <div class="bg-number">22—26</div>
+
+        <h1>Time-<br>Lapse</h1>
+        
+        <div class="era-dates">
+            AI<br>2022<br>2026
+        </div>
+
+        <div class="subtitle-cn">算法延时特展</div>
+
+        <div class="exhibition-details">
+            A retrospective on the <em>acceleration era</em>. From the first diffusion models to the emergence of autonomous latent spaces.
+        </div>
+
+        <div class="red-block"></div>
+
+        <div class="rule-horizontal"></div>
+
+        <div class="metadata meta-1">
+            <strong>Curated By</strong><br>
+            Dr. Aris Thorne<br>
+            Dept. of Neural Archeology
+        </div>
+
+        <div class="metadata meta-2">
+            <strong>Exhibition Dates</strong><br>
+            Oct 12, 2026 — Jan 30, 2027<br>
+            Closed on Mondays
+        </div>
+
+        <div class="metadata meta-3">
+            <strong>Technical Specs</strong><br>
+            H100 Cluster Archive<br>
+            Latent Space Mapping v.4
+        </div>
+
+        <div class="location-block">
+            <div class="metadata">Venue 01</div>
+            <h2>MUSEUM OF<br>SYNTHETIC<br>ART</h2>
+        </div>
+    </div>
+
+</body>
+</html>

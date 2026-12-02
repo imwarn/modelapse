@@ -11,8 +11,10 @@ import {
   ARCHETYPE_LABELS,
   EXHIBIT_HALL_LABELS,
   PROVENANCE_TIER_META,
+  TEMPLATE_TIER_LABELS,
   computeLifespanDays,
   provenanceTiers,
+  resolveTemplateTier,
   type MuseumCatalogIndex,
   type MuseumExhibit,
 } from "@modelapse/domain";
@@ -114,8 +116,13 @@ export function buildLlmsTxt(input: BuildLlmsTxtInput): string {
   for (const template of catalog.templates) {
     const count = (exhibitsByTemplate[template.slug] ?? []).length;
     const hall = EXHIBIT_HALL_LABELS[template.hall].en;
+    const tier = resolveTemplateTier(template);
+    const tierTag =
+      tier === "frontier"
+        ? `${TEMPLATE_TIER_LABELS.frontier.en}${template.baselineEra ? ` (${template.baselineEra})` : ""}`
+        : TEMPLATE_TIER_LABELS.core.en;
     lines.push(
-      `- [${template.title.en} / ${template.title.zh}](${SITE_ORIGIN}/en/templates/${template.slug}): ${hall} · ${template.renderMode} · ${count} specimens — ${oneLine(template.subtitle.en)}`,
+      `- [${template.title.en} / ${template.title.zh}](${SITE_ORIGIN}/en/templates/${template.slug}): ${tierTag} · ${hall} · ${template.renderMode} · ${count} specimens — ${oneLine(template.subtitle.en)}`,
     );
   }
   lines.push("");
@@ -242,12 +249,18 @@ export function buildLlmsFullTxt(input: BuildLlmsTxtInput): string {
   lines.push("");
   for (const template of catalog.templates) {
     const exhibits = exhibitsByTemplate[template.slug] ?? [];
+    const tier = resolveTemplateTier(template);
+    const tierLine =
+      tier === "frontier"
+        ? `${TEMPLATE_TIER_LABELS.frontier.en} (${TEMPLATE_TIER_LABELS.frontier.zh})${template.baselineEra ? ` · Baseline Era: ${template.baselineEra}` : ""}`
+        : `${TEMPLATE_TIER_LABELS.core.en} (${TEMPLATE_TIER_LABELS.core.zh})${template.baselineEra ? ` · Baseline Era: ${template.baselineEra}` : ""}`;
     lines.push(
       `### No.${String(template.order).padStart(2, "0")} ${template.title.en} / ${template.title.zh} (\`${template.slug}\`)`,
     );
     lines.push(
       `- URLs: ${SITE_ORIGIN}/en/templates/${template.slug} | ${SITE_ORIGIN}/templates/${template.slug}`,
     );
+    lines.push(`- Tier: ${tierLine}`);
     lines.push(
       `- Hall: ${EXHIBIT_HALL_LABELS[template.hall].en} (${EXHIBIT_HALL_LABELS[template.hall].zh})`,
     );

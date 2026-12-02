@@ -2,6 +2,8 @@
   "template": {
     "slug": "spinning-hexagon",
     "order": 3,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "interactive_sandbox",
     "renderMode": "html_sandbox",
     "artifactType": "html",

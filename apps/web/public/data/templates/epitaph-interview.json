@@ -2,6 +2,8 @@
   "template": {
     "slug": "epitaph-interview",
     "order": 10,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "craft_soul",
     "renderMode": "dialogue_relic",
     "artifactType": "text",

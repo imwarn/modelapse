@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand-Coded 3D Orrery</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050508;
+            color: #e0c097;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+        canvas {
+            display: block;
+            cursor: move;
+        }
+        #ui {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 20, 30, 0.85);
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid #8b7355;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        button {
+            background: #8b7355;
+            border: none;
+            color: #1a1a2e;
+            padding: 5px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        button:hover { background: #c5a880; }
+        input[type=range] {
+            cursor: pointer;
+            accent-color: #8b7355;
+        }
+        label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        #instructions {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 13px;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="instructions">
+        DRAG to Rotate • SCROLL to Zoom
+    </div>
+
+    <div id="ui">
+        <div class="control-group">
+            <button id="playPause">Pause</button>
+        </div>
+        <div class="control-group">
+            <label>Speed</label>
+            <input type="range" id="speedRange" min="0" max="5" step="0.1" value="1">
+        </div>
+        <div class="control-group">
+            <button id="zoomIn">+</button>
+            <button id="zoomOut">−</button>
+        </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+<script>
+/**
+ * 3D ORRERY ENGINE
+ * Hand-coded projection and shading
+ */
+
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+// State
+let width, height;
+let time = 0;
+let speed = 1;
+let isPaused = false;
+let zoom = 600;
+let rotationX = 0.6; // Radians
+let rotationY = 0.7; // Radians
+
+// Interaction
+let isDragging = false;
+let lastMouseX, lastMouseY;
+
+// Planet Data
+const planets = [
+    { name: "Mercury", dist: 80, radius: 4, speed: 0.047, color: "#A5A5A5", ring: false, moon: false },
+    { name: "Venus", dist: 130, radius: 7, speed: 0.035, color: "#E3BB76", ring: false, moon: false },
+    { name: "Earth", dist: 190, radius: 8, speed: 0.029, color: "#2271B3", ring: false, moon: true },
+    { name: "Mars", dist: 250, radius: 6, speed: 0.024, color: "#E27B58", ring: false, moon: false },
+    { name: "Jupiter", dist: 350, radius: 18, speed: 0.013, color: "#D39C7E", ring: true, moon: false },
+];
+
+const moonData = { dist: 15, radius: 2, speed: 0.1, color: "#DDD" };
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resize);
+resize();
+
+// --- 3D MATH ---
+
+function rotateX(x, y, z, angle) {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    return [x, y * cos - z * sin, y * sin + z * cos];
+}
+
+function rotateY(x, y, z, angle) {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    return [x * cos + z * sin, y, -x * sin + z * cos];
+}
+
+function project(x, y, z) {
+    // Perspective projection
+    // focalLength / (focalLength + z)
+    const factor = zoom / (zoom + z);
+    return {
+        x: x * factor + width / 2,
+        y: y * factor + height / 2,
+        scale: factor
+    };
+}
+
+// --- RENDERING ---
+
+function drawSphere(x, y, z, radius, color) {
+    const p = project(x, y, z);
+    const r = radius * p.scale;
+    
+    // Simple diffuse shading: 
+    // Since light is at 0,0,0, the highlight is always towards the center
+    const grad = ctx.createRadialGradient(
+        p.x - r * 0.3, p.y - r * 0.3, r * 0.1,
+        p.x, p.y, r
+    );
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, 'black');
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+}
+
+function drawRing(x, y, z, radius, color) {
+    const ringRadius = radius * 1.6;
+    const ringWidth = radius * 0.4;
+    
+    // To draw a 3D ring, we sample points around the circle
+    ctx.beginPath();
+    for (let i = 0; i <= 64; i++) {
+        const angle = (i / 64) * Math.PI * 2;
+        const rx = x + Math.cos(angle) * ringRadius;
+        const rz = z + Math.sin(angle) * ringRadius;
+        const p = project(rx, y, rz);
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = ringWidth * project(0,0,z).scale;
+    ctx.globalAlpha = 0.6;
+    ctx.stroke();
+    ctx.globalAlpha = 1.0;
+}
+
+function drawOrbit(dist) {
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+        const angle = (i / 100) * Math.PI * 2;
+        const ox = Math.cos(angle) * dist;
+        const oz = Math.sin(angle) * dist;
+        
+        // Apply camera rotations to the orbit line
+        let [rx, ry, rz] = rotateX(ox, 0, oz, rotationX);
+        [rx, ry, rz] = rotateY(rx, ry, rz, rotationY);
+        
+        const p = project(rx, ry, rz);
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+    }
+    ctx.strokeStyle = "rgba(139, 115, 85, 0.3)"; // Brass color
+    ctx.lineWidth = 1;
+    ctx.stroke();
+}
+
+function render() {
+    ctx.clearRect(0, 0, width, height);
+
+    // 1. Calculate all 3D positions first for Z-sorting
+    const objects = [];
+
+    // Sun
+    objects.push({
+        type: 'sun',
+        pos: [0, 0, 0],
+        z: 0,
+        draw: () => {
+            const p = project(0, 0, 0);
+            const r = 30 * p.scale;
+            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 2);
+            grad.addColorStop(0, '#fff700');
+            grad.addColorStop(0.4, '#ffaa00');
+            grad.addColorStop(1, 'transparent');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, r * 2, 0, Math.PI * 2);
+            ctx.fill();
+            drawSphere(0, 0, 0, 30, '#ffcc00');
+        }
+    });
+
+    planets.forEach(planet => {
+        const angle = time * planet.speed;
+        const px = Math.cos(angle) * planet.dist;
+        const pz = Math.sin(angle) * planet.dist;
+        
+        // Rotate planet position by camera
+        let [rx, ry, rz] = rotateX(px, 0, pz, rotationX);
+        [rx, ry, rz] = rotateY(rx, ry, rz, rotationY);
+
+        objects.push({
+            type: 'planet',
+            z: rz,
+            draw: () => {
+                if (planet.ring) drawRing(rx, ry, rz, planet.radius, '#c5a880');
+                drawSphere(rx, ry, rz, planet.radius, planet.color);
+            }
+        });
+
+        if (planet.moon) {
+            const mAngle = time * moonData.speed;
+            const mx = px + Math.cos(mAngle) * moonData.dist;
+            const mz = pz + Math.sin(mAngle) * moonData.dist;
+            
+            let [mrx, mry, mrz] = rotateX(mx, 0, mz, rotationX);
+            [mrx, mry, mrz] = rotateY(mrx, mry, mrz, rotationY);
+
+            objects.push({
+                type: 'moon',
+                z: mrz,
+                draw: () => drawSphere(mrx, mry, mrz, moonData.radius, moonData.color)
+            });
+        }
+    });
+
+    // Draw Orbits (Always behind)
+    planets.forEach(p => {
+        // We need to rotate the orbit circle to match camera
+        // This is handled inside drawOrbit by applying rotationX/Y
+        drawOrbit(p.dist);
+    });
+
+    // Sort objects by Z (Depth) - Painter's Algorithm
+    objects.sort((a, b) => b.z - a.z);
+
+    // Draw sorted objects
+    objects.forEach(obj => obj.draw());
+
+    if (!isPaused) {
+        time += 0.1 * speed;
+    }
+    requestAnimationFrame(render);
+}
+
+// --- INPUT HANDLING ---
+
+canvas.addEventListener('mousedown', e => {
+    isDragging = true;
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+});
+
+window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastMouseX;
+    const dy = e.clientY - lastMouseY;
+    
+    rotationY += dx * 0.01;
+    rotationX += dy * 0.01;
+    
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+});
+
+window.addEventListener('mouseup', () => isDragging = false);
+
+canvas.addEventListener('wheel', e => {
+    zoom -= e.deltaY * 0.5;
+    zoom = Math.max(200, Math.min(2000, zoom));
+    e.preventDefault();
+}, { passive: false });
+
+document.getElementById('playPause').onclick = (e) => {
+    isPaused = !isPaused;
+    e.target.innerText = isPaused ? "Play" : "Pause";
+};
+
+document.getElementById('speedRange').oninput = (e) => {
+    speed = parseFloat(e.target.value);
+};
+
+document.getElementById('zoomIn').onclick = () => { zoom = Math.max(200, zoom - 100); };
+document.getElementById('zoomOut').onclick = () => { zoom = Math.min(2000, zoom + 100); };
+
+// Start
+render();
+</script>
+</body>
+</html>

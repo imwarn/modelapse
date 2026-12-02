@@ -149,6 +149,8 @@ Subcommands:
 Common options:
   --root <dir>             Repository root directory (auto-detected if omitted)
   --out <file>             Write JSON output to file instead of stdout
+  --stream                 Use SSE streaming aggregation during capture (prevents long-reasoning gateway timeouts)
+  --timeout-ms <ms>        Request timeout in milliseconds (capture / sources archive)
   --no-generated-ts        Skip writing apps/web/src/generated/museum-snapshot.ts (build-site)
 `;
 
@@ -250,6 +252,12 @@ async function handleCapture(
     | ExecutionPath
     | undefined;
   const credentialEnvOverride = getStringFlag(flags, "api-key-env");
+  const streamEnabled = flags.get("stream") === true;
+  const timeoutRaw = getStringFlag(flags, "timeout-ms");
+  const timeoutMs =
+    timeoutRaw !== undefined && Number.isFinite(Number(timeoutRaw))
+      ? Number(timeoutRaw)
+      : undefined;
 
   const adapter = isPresetName(providerSlug)
     ? createPresetOpenAiCompatibleAdapter(providerSlug, {
@@ -257,6 +265,7 @@ async function handleCapture(
         ...(displayNameOverride ? { displayName: displayNameOverride } : {}),
         ...(executionPathOverride ? { executionPath: executionPathOverride } : {}),
         ...(credentialEnvOverride ? { credentialName: credentialEnvOverride } : {}),
+        ...(streamEnabled ? { stream: true } : {}),
       })
     : createOpenAiCompatibleAdapter({
         slug: providerSlug,
@@ -264,6 +273,7 @@ async function handleCapture(
         baseUrl: requireStringFlag(flags, "base-url"),
         executionPath: executionPathOverride ?? "first_party_direct",
         ...(credentialEnvOverride ? { credentialName: credentialEnvOverride } : {}),
+        ...(streamEnabled ? { stream: true } : {}),
       });
 
   const keyFile = getStringFlag(flags, "key-file");
@@ -305,6 +315,7 @@ async function handleCapture(
     ...(privateKeyPem ? { privateKeyPem } : {}),
     ...(keyId ? { keyId } : {}),
     ...(weightsRevision ? { weightsRevision } : {}),
+    ...(timeoutMs !== undefined ? { timeoutMs } : {}),
   });
 
   await writeOrPrintJson(getStringFlag(flags, "out"), result.exhibit, stdout);

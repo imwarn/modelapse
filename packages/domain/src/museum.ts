@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 ./model.js 的 ModelRelationType，依赖 ./provenance.js 的 EvidenceLevel 与 ExecutionPath，依赖 ./test.js 的 ArtifactType
- * [OUTPUT]: 导出 Locale、LocalizedText、ProvenanceTier、EraChapter、ModelMonument、ExhibitTemplate（含可选原语标识与伴读译文）、MuseumExhibit（含可选原语标识与伴读译文）、JournalArticle、SourceArchiveEntry、SourcesArchiveManifest、MuseumCatalogIndex 及 pickLocale/provenanceTierMeta/computeLifespanDays 纯函数
+ * [OUTPUT]: 导出 Locale、LocalizedText、ProvenanceTier、EraChapter、ModelMonument、TemplateTier、ExhibitTemplate（含分层 tier/baselineEra、零脚本静态 HTML 运行时策略与可选原语伴读译文）、MuseumExhibit、JournalArticle、SourceArchiveEntry、SourcesArchiveManifest、MuseumCatalogIndex 及 pickLocale/resolveTemplateTier/computeLifespanDays 纯函数
  * [POS]: packages/domain 的博物馆策展语义核心契约，连接离线 CLI 采编校验（apps/cli）与双语边缘展厅渲染（apps/web）
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -226,6 +226,26 @@ export const EXHIBIT_HALL_LABELS: Record<ExhibitHall, LocalizedText> = {
   },
 };
 
+export const templateTiers = ["core", "frontier"] as const;
+export type TemplateTier = (typeof templateTiers)[number];
+
+export const TEMPLATE_TIER_LABELS: Record<TemplateTier, LocalizedText> = {
+  core: {
+    zh: "经典基准",
+    en: "Core Baseline",
+  },
+  frontier: {
+    zh: "前沿加试",
+    en: "Frontier Add-on",
+  },
+};
+
+export function resolveTemplateTier(
+  template: Pick<ExhibitTemplate, "tier">,
+): TemplateTier {
+  return template.tier ?? "core";
+}
+
 export const exhibitRenderModes = [
   "svg",
   "html_sandbox",
@@ -237,12 +257,15 @@ export type ExhibitRenderMode = (typeof exhibitRenderModes)[number];
 
 export type ExhibitRuntimePolicy =
   | "svg-static"
+  | "html-static-no-network"
   | "browser-scripted-no-network"
   | "text-static";
 
 export interface ExhibitTemplate {
   readonly slug: string;
   readonly order: number;
+  readonly tier?: TemplateTier | undefined;
+  readonly baselineEra?: string | undefined;
   readonly hall: ExhibitHall;
   readonly renderMode: ExhibitRenderMode;
   readonly artifactType: ArtifactType;

@@ -23,6 +23,7 @@ export interface ExhibitStageViewProps {
   readonly locale: Locale;
   readonly size?: "compact" | "default" | "tall";
   readonly autoLaunchSandbox?: boolean;
+  readonly allowSandboxScripts?: boolean | undefined;
   readonly revealOnChange?: boolean;
   readonly blindLabel?: string | undefined;
 }
@@ -32,6 +33,7 @@ export function ExhibitStageView({
   locale,
   size = "default",
   autoLaunchSandbox = false,
+  allowSandboxScripts = true,
   revealOnChange = false,
   blindLabel,
 }: ExhibitStageViewProps) {
@@ -77,6 +79,12 @@ export function ExhibitStageView({
 
   if (exhibit.renderMode === "html_sandbox") {
     const sandboxSrc = `/sandbox/${exhibit.proof.payloadSha256}?theme=${theme}&r=${reloadNonce}`;
+    const sandboxNotice = allowSandboxScripts
+      ? t(UI_COPY.stage.sandboxNotice, locale)
+      : t(UI_COPY.stage.staticSandboxNotice, locale);
+    const launchLabel = allowSandboxScripts
+      ? t(UI_COPY.stage.launchSandbox, locale)
+      : t(UI_COPY.stage.launchStaticPreview, locale);
 
     return (
       <div key={`${exhibit.id}-sandbox`} className={frameClass}>
@@ -87,14 +95,12 @@ export function ExhibitStageView({
               className="sandbox-iframe"
               title={accessibleTitle}
               src={sandboxSrc}
-              sandbox="allow-scripts"
+              sandbox={allowSandboxScripts ? "allow-scripts" : ""}
               referrerPolicy="no-referrer"
               loading="lazy"
             />
             <div className="sandbox-bar">
-              <span className="sandbox-bar__notice">
-                {t(UI_COPY.stage.sandboxNotice, locale)}
-              </span>
+              <span className="sandbox-bar__notice">{sandboxNotice}</span>
               <button
                 type="button"
                 className="ctrl-btn sandbox-bar__reload"
@@ -107,7 +113,7 @@ export function ExhibitStageView({
         ) : (
           <div key={`${exhibit.id}-curtain`} className="sandbox-curtain">
             <span className="mono-stamp sandbox-curtain__meta" translate="no">
-              {`HTML · ${(exhibit.proof.sizeBytes / 1024).toFixed(1)} KB`}
+              {`${allowSandboxScripts ? "HTML" : "HTML+CSS"} · ${(exhibit.proof.sizeBytes / 1024).toFixed(1)} KB`}
             </span>
             <p className="plate-title">{accessibleTitle}</p>
             {!blindLabel ? (
@@ -120,10 +126,10 @@ export function ExhibitStageView({
               className="action-btn"
               onClick={() => setSandboxActive(true)}
             >
-              <span>{t(UI_COPY.stage.launchSandbox, locale)}</span>
+              <span>{launchLabel}</span>
             </button>
             <span className="mono-stamp sandbox-curtain__notice">
-              {t(UI_COPY.stage.sandboxNotice, locale)}
+              {sandboxNotice}
             </span>
           </div>
         )}

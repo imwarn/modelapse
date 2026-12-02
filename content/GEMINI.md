@@ -3,7 +3,7 @@
 
 Member list
 eras/index.json: 收录 6 大 AI 演进时代断代史章节（2020 黎明微光至 2026 当下星空）的中英双语叙事元数据
-templates/index.json: 收录 5 大展厅 10 道经典测试母版（鹈鹕 SVG、8:47 时钟、旋转六边形弹球、80s 赛车、春风里地铁站牌等）的公开不可变 Prompt、原语标识（promptLanguage）、双语伴读译文（promptTranslation）与策展导读
+templates/index.json: 收录两层架构共 13 道测试母版——冻结的经典 10 题（Core 10，2022–2026 纵贯基线）与 3 道 2025+ 前沿加试（瑞士网格博物馆海报、机械表机芯等距剖面图、零外联手写 3D 天体仪），含不可变 Prompt、tier/baselineEra、promptLanguage 与双语伴读译文 promptTranslation
 models/index.json: 收录三辑共 39 座烟花模型纪念碑（含已退役闭源传奇、开源权重复活火种、退役预警快照、13 座 Wave 3 真机实采模型，以及底层快照 checkpointId 与浮动别名漂移考据 apiAliases/aliasDriftNote）的生卒年、谱系与双声道墓志铭
 exhibits/visual-spatial.json: 收录第一辑视觉与空间几何厅（鹈鹕骑自行车 SVG、8:47 指针时钟 SVG）跨时代模型的真实展品源码与策展批注
 exhibits/interactive-sandbox.json: 收录第一辑单文件交互沙盒厅（旋转六边形重力弹球 HTML、80s 复古街机赛车 HTML）跨时代可运行展品与早期翻车现场
@@ -15,6 +15,7 @@ exhibits/wave3-deepseek-v4.json: 收录第三辑 DeepSeek V4 家族（DeepSeek-V
 exhibits/wave3-gemini4-elements.json: 收录第三辑 Gemini 4 元素四重奏（Argon、Carbon、Neon、Hydrogen）全 10 道母版真机直连 E4 密签展品 40 件
 exhibits/wave3-gemini3-previews.json: 收录第三辑 Gemini 3 / 3.1 预览世代（3.1 Pro Preview、3 Flash Preview、3.1 Flash-Lite Preview）全 10 道母版真机直连 E4 密签展品 30 件
 exhibits/wave3-gemini-gemma-scaling.json: 收录第三辑 Gemini 3.8 Flash / 3.5 Flash-Lite 与 Gemma 4（26B-A4B、31B）全 10 道母版真机直连 E4 密签展品 40 件
+exhibits/wave4-frontier-addons.json: 收录第四辑 2025+ 前沿加试 3 道母版（瑞士网格海报、等距机械表机芯、零外联 3D 天体仪）跨 7 座前沿/开源权重模型的完整 7×3 矩阵共 21 件真机直连 E4 Ed25519 密签展品
 journal/index.json: 收录 8 篇中英双语博物馆策展志、退役模型悼念特展、元素周期表真机抢救志与浮动 API 别名考古长文
 sunset-watch.json: 收录 9 条退役倒计时监控与已抢救/开源封存模型的雷达清单（含 gemini-2-5-pro、gemini-4-argon 与 gemini-3-flash-preview 抢救记录），供编译期校验并透传至前端抢救雷达组件
 signing-keys.json: 收录馆方 Ed25519 公开验签密钥注册表（含 modelapse-curator-2026-v1 SPKI 公钥），供编译期校验并透传至 apps/web/public/data/signing-keys.json

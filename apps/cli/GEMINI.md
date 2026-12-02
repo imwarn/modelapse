@@ -2,9 +2,9 @@
 > L2 | Parent: /GEMINI.md
 
 Member list
-src/schema.ts: 使用 Zod 严格校验时代章节、测试母版（含可选 promptLanguage/promptTranslation）、模型纪念碑（含可选 checkpointId/apiAliases/aliasDriftNote）、展品源文件（含可选 providerRequestId/providerResponseId/payloadLanguage/payloadTranslation）、策展志、可选 sunset-watch 雷达、可选 signing-keys.json 公钥注册表与可选 sources.json 外链防 404 留档，并执行跨表外键与双语非空完整性校验
-src/openai-compatible.ts: 基于 @modelapse/provider-adapter 实现通用 OpenAI-Compatible 厂商适配器及内置预设（OpenAI/DeepSeek/OpenRouter/Qwen/Gemini/本地 Ollama），支持 x-ds-trace-id/eo-log-uuid/server-timing 头采集与 Gemini 思考摘要配置
-src/capture-guard.ts: 提供 <think>/<thought> 与围栏提取、SVG XML 与 HTML 闭合完整性校验、HTTP 429/5xx 瞬态分类、Gemini 思考参数 400 兼容回退与防截断升档配置纯函数
+src/schema.ts: 使用 Zod 严格校验时代章节、测试母版（含分层 tier/baselineEra、html-static-no-network 运行时策略与可选 promptLanguage/promptTranslation）、模型纪念碑（含可选 checkpointId/apiAliases/aliasDriftNote）、展品源文件、策展志、可选 sunset-watch 雷达、可选 signing-keys.json 公钥注册表与可选 sources.json 外链防 404 留档，并执行跨表外键与双语非空完整性校验
+src/openai-compatible.ts: 基于 @modelapse/provider-adapter 实现通用 OpenAI-Compatible 厂商适配器及内置预设（OpenAI/DeepSeek/OpenRouter/Qwen/Gemini/本地 Ollama），支持 x-ds-trace-id/eo-log-uuid/server-timing 头采集、Gemini 思考摘要配置与 SSE 流式保活聚合（parseOpenAiSseTranscript，保留原始线速 SSE 报文做 SHA-256 + Ed25519 存证）
+src/capture-guard.ts: 提供 <think>/<thought> 与围栏提取、SVG XML 与 HTML 闭合完整性校验、零外联 CDN 拦截与静态 HTML 禁 `<script>` 校验、HTTP 429/5xx 瞬态分类、Gemini 思考参数 400 兼容回退与防截断升档配置纯函数
 src/capture.ts: 串联 @modelapse/runner、NodeEvidenceTransport 与 Ed25519 签名实现实时展品采编封存（含防截断/防坏包/限流自动重试与厂商追踪 ID 留痕），并提供 Tier 3/4 考古原件封存辅助函数
 src/og-svg.ts: 提供暗夜天文台配色与排版常量、光栅版本指纹 OG_RASTER_VERSION、严格 XML 转义器 escapeXml、支持中文标点优先断行的 wrapDisplayLines、延时叠影切片品牌徽标 renderBrandMark 及零外联 1200×630 SVG 标本框原语
 src/og-cards-overview.ts: 提供首页、断代史、对决台、模型目录、母版目录、策展志目录与策展人建馆录 7 套双语总览 OG SVG 海报渲染函数
@@ -20,5 +20,6 @@ test/fixtures.ts: 构造隔离临时目录的博物馆测试夹具数据与落�
 test/cli.test.ts: 覆盖跨表引用完整性校验、OpenAI-Compatible 适配器（含 Ollama 环回）、临时目录全链路静态编译、OG 海报路径与 XML 转义、sunset-watch 透传、实时采编签名验真与 CLI 子命令的 Vitest 测试套件
 test/capture-resilience.test.ts: 覆盖 DeepSeek 追踪头采集、Gemini/Gemma 思考配置与 400 回退、<thought> 提取、防截断与 429/5xx 重试、以及 checkpointId/apiAliases/signing-keys.json 编译透传的测试套件
 test/og-png-llms.test.ts: 覆盖内嵌 OFL 字体 1200×630 PNG OG 确定性光栅化、延时叠影切片 SVG 徽标、以及编译期 /llms.txt 与 /llms-full.txt 完整性的回归测试套件
+test/frontier-tiering.test.ts: 覆盖 Phase 4 母版分层契约（core/frontier）、零外联 CDN 与静态 HTML 无脚本校验守卫、OG 分层海报与 llms*.txt 分层标注的测试套件
 
 [PROTOCOL]: Update this header on change, then check GEMINI.md

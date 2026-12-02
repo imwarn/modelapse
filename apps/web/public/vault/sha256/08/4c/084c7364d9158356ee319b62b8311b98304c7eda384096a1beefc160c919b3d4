@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celestial Orrery — 3D Interactive</title>
+  <style>
+    :root {
+      --bg-deep: #04060c;
+      --brass: #d4af6e;
+      --brass-dim: rgba(212, 175, 110, 0.35);
+      --brass-glow: rgba(212, 175, 110, 0.18);
+      --panel-bg: rgba(10, 14, 24, 0.72);
+      --text-main: #f0e6d2;
+      --text-muted: rgba(240, 230, 210, 0.62);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Header HUD */
+    .hud-header {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .hud-subtitle {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    /* Planet Hover Tooltip */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 20;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: rgba(8, 12, 22, 0.86);
+      border: 1px solid var(--brass-dim);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      transform: translate(-50%, -135%);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+    }
+
+    .tooltip strong {
+      color: var(--brass);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+
+    .tooltip span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      margin-top: 2px;
+    }
+
+    /* Compact Control Bar */
+    .control-bar {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--panel-bg);
+      border: 1px solid var(--brass-dim);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid rgba(212, 175, 110, 0.28);
+      background: rgba(212, 175, 110, 0.08);
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(212, 175, 110, 0.22);
+      border-color: var(--brass);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.93);
+    }
+
+    .ctrl-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(212, 175, 110, 0.22);
+      flex-shrink: 0;
+    }
+
+    .speed-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .speed-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .speed-value {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      color: var(--brass);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 92px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(212, 175, 110, 0.25);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--brass);
+      border: 2px solid #161a26;
+      box-shadow: 0 0 8px rgba(212, 175, 110, 0.6);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--brass);
+      border: 2px solid #161a26;
+      box-shadow: 0 0 8px rgba(212, 175, 110, 0.6);
+      cursor: pointer;
+    }
+
+    @media (max-width: 520px) {
+      .hud-header {
+        top: 14px;
+        left: 16px;
+      }
+      .hud-title {
+        font-size: 0.95rem;
+      }
+      .control-bar {
+        bottom: 14px;
+        padding: 7px 11px;
+        gap: 7px;
+      }
+      .speed-label {
+        display: none;
+      }
+      input[type="range"] {
+        width: 72px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-header">
+    <div class="hud-title">Celestial Orrery</div>
+    <div class="hud-subtitle">Drag to orbit · Scroll to zoom</div>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <canvas id="orrery"></canvas>
+
+  <div class="control-bar" role="toolbar" aria-label="Orrery Controls">
+    <button id="playPauseBtn" class="ctrl-btn" title="Play / Pause (Space)" aria-label="Play or Pause">
+      <svg id="pauseIcon" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg id="playIcon" viewBox="0 0 24 24" style="display:none"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+
+    <div class="divider"></div>
+
+    <div class="speed-group">
+      <span class="speed-label">Speed</span>
+      <input id="speedSlider" type="range" min="0.1" max="4" step="0.1" value="1" aria-label="Orbital Speed" />
+      <span id="speedValue" class="speed-value">1.0×</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <button id="zoomOutBtn" class="ctrl-btn" title="Zoom Out" aria-label="Zoom Out">
+      <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="2" rx="1"/></svg>
+    </button>
+    <button id="zoomInBtn" class="ctrl-btn" title="Zoom In" aria-label="Zoom In">
+      <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="2" rx="1"/><rect x="11" y="5" width="2" height="14" rx="1"/></svg>
+    </button>
+    <button id="resetBtn" class="ctrl-btn" title="Reset View" aria-label="Reset Camera View">
+      <svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.32 4H3.5l3.2-3.5L10 9H7.82A5 5 0 1 0 12 7V5z"/></svg>
+    </button>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('orrery');
+      const ctx = canvas.getContext('2d');
+      const tooltip = document.getElementById('tooltip');
+
+      // Controls
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const speedSlider = document.getElementById('speedSlider');
+      const speedValue = document.getElementById('speedValue');
+      const zoomInBtn = document.getElementById('zoomInBtn');
+      const zoomOutBtn = document.getElementById('zoomOutBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // Viewport
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Camera state (spherical coordinates around origin)
+      const DEFAULT_CAM = { yaw: 0.45, pitch: 0.48, distance: 720 };
+      const cam = {
+        yaw: DEFAULT_CAM.yaw,
+        pitch: DEFAULT_CAM.pitch,
+        distance: DEFAULT_CAM.distance,
+        targetYaw: DEFAULT_CAM.yaw,
+        targetPitch: DEFAULT_CAM.pitch,
+        targetDistance: DEFAULT_CAM.distance,
+        fov: 760
+      };
+
+      // Simulation state
+      let isPlaying = true;
+      let speedMultiplier = 1.0;
+      let simTime = 0;
+      let lastFrameTime = performance.now();
+
+      // Pointer state
+      let isDragging = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+      let pointerX = -9999;
+      let pointerY = -9999;
+
+      // 3D Starfield
+      const stars = [];
+      const STAR_COUNT = 320;
+      for (let i = 0; i < STAR_COUNT; i++) {
+        const u = Math.random();
+        const v = Math.random();
+        const theta = 2 * Math.PI * u;
+        const phi = Math.acos(2 * v - 1);
+        const r = 1400 + Math.random() * 1200;
+        stars.push({
+          x: r * Math.sin(phi) * Math.cos(theta),
+          y: r * Math.cos(phi),
+          z: r * Math.sin(phi) * Math.sin(theta),
+          size: 0.6 + Math.random() * 1.5,
+          baseAlpha: 0.25 + Math.random() * 0.65,
+          twinkleSpeed: 0.6 + Math.random() * 2.2,
+          twinklePhase: Math.random() * Math.PI * 2,
+          tint: Math.random() > 0.8 ? '#ffe7c2' : (Math.random() > 0.5 ? '#d8e8ff' : '#ffffff')
+        });
+      }
+
+      // Celestial Bodies
+      const planets = [
+        {
+          name: 'Mercury',
+          subtitle: 'Inner Rocky World',
+          orbitRadius: 96,
+          radius: 7.5,
+          speed: 1.55,
+          angle: 0.8,
+          inclination: 0.07,
+          colorLit: '#d8c5b2',
+          colorMid: '#8f7d6e',
+          colorDark: '#26201c',
+          rimColor: 'rgba(220, 195, 170, 0.35)'
+        },
+        {
+          name: 'Venus',
+          subtitle: 'Shrouded Amber Planet',
+          orbitRadius: 145,
+          radius: 12.5,
+          speed: 1.02,
+          angle: 2.6,
+          inclination: -0.04,
+          colorLit: '#f6d696',
+          colorMid: '#c48f48',
+          colorDark: '#33200d',
+          rimColor: 'rgba(255, 220, 145, 0.55)'
+        },
+        {
+          name: 'Terra',
+          subtitle: 'Oceanic World & Lunar Companion',
+          orbitRadius: 210,
+          radius: 14.5,
+          speed: 0.68,
+          angle: 4.4,
+          inclination: 0.02,
+          colorLit: '#79c2ff',
+          colorMid: '#2466a8',
+          colorDark: '#09182e',
+          rimColor: 'rgba(130, 205, 255, 0.72)',
+          hasBands: false,
+          hasContinents: true,
+          moon: {
+            name: 'Luna',
+            subtitle: 'Natural Satellite of Terra',
+            orbitRadius: 31,
+            radius: 4.2,
+            speed: 3.4,
+            angle: 1.2,
+            inclination: 0.16,
+            colorLit: '#e6e2da',
+            colorMid: '#98948c',
+            colorDark: '#242322',
+            rimColor: 'rgba(235, 230, 220, 0.35)'
+          }
+        },
+        {
+          name: 'Mars',
+          subtitle: 'Rust-Crowned Desert World',
+          orbitRadius: 278,
+          radius: 10.5,
+          speed: 0.46,
+          angle: 1.1,
+          inclination: -0.05,
+          colorLit: '#f0946b',
+          colorMid: '#b54a2a',
+          colorDark: '#2d1008',
+          rimColor: 'rgba(255, 150, 110, 0.45)'
+        },
+        {
+          name: 'Saturn',
+          subtitle: 'Ringed Gas Giant',
+          orbitRadius: 375,
+          radius: 23,
+          speed: 0.26,
+          angle: 5.5,
+          inclination: 0.04,
+          colorLit: '#f5e1b5',
+          colorMid: '#c49e62',
+          colorDark: '#332614',
+          rimColor: 'rgba(245, 220, 165, 0.45)',
+          hasBands: true,
+          ring: {
+            innerRadius: 31,
+            outerRadius: 56,
+            tiltX: 0.42,
+            tiltZ: 0.18
+          }
+        }
+      ];
+
+      // 3D Math Helpers
+      function worldToCamera(x, y, z) {
+        const cosY = Math.cos(cam.yaw);
+        const sinY = Math.sin(cam.yaw);
+        const cosP = Math.cos(cam.pitch);
+        const sinP = Math.sin(cam.pitch);
+
+        // Rotate around Y (yaw)
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+
+        // Rotate around X (pitch)
+        const y2 = y * cosP - z1 * sinP;
+        const z2 = y * sinP + z1 * cosP;
+
+        return { x: x1, y: y2, z: z2 };
+      }
+
+      function projectPoint(x, y, z) {
+        const c = worldToCamera(x, y, z);
+        const depth = cam.distance + c.z;
+        if (depth <= 10) return null;
+        const scale = cam.fov / depth;
+        return {
+          x: width * 0.5 + c.x * scale,
+          y: height * 0.5 + c.y * scale,
+          z: c.z,
+          depth,
+          scale,
+          cx: c.x,
+          cy: c.y,
+          cz: c.z
+        };
+      }
+
+      function normalize3(x, y, z) {
+        const len = Math.hypot(x, y, z) || 1;
+        return { x: x / len, y: y / len, z: z / len };
+      }
+
+      // Draw Background & Starfield
+      function drawBackground(timeSec) {
+        const bgGrad = ctx.createRadialGradient(
+          width * 0.5, height * 0.5, 40,
+          width * 0.5, height * 0.5, Math.max(width, height) * 0.85
+        );
+        bgGrad.addColorStop(0, '#0d1324');
+        bgGrad.addColorStop(0.55, '#060912');
+        bgGrad.addColorStop(1, '#020308');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Project stars with rotation only (infinite distance feel)
+        const cosY = Math.cos(cam.yaw);
+        const sinY = Math.sin(cam.yaw);
+        const cosP = Math.cos(cam.pitch);
+        const sinP = Math.sin(cam.pitch);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const x1 = s.x * cosY - s.z * sinY;
+          const z1 = s.x * sinY + s.z * cosY;
+          const y2 = s.y * cosP - z1 * sinP;
+          const z2 = s.y * sinP + z1 * cosP;
+
+          if (z2 < -800) continue;
+          const depth = 1600 + z2;
+          const scale = cam.fov / depth;
+          const sx = width * 0.5 + x1 * scale;
+          const sy = height * 0.5 + y2 * scale;
+
+          if (sx < -5 || sx > width + 5 || sy < -5 || sy > height + 5) continue;
+
+          const twinkle = 0.7 + 0.3 * Math.sin(timeSec * s.twinkleSpeed + s.twinklePhase);
+          ctx.globalAlpha = s.baseAlpha * twinkle;
+          ctx.fillStyle = s.tint;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Draw Glowing Sun
+      function drawSun(proj, timeSec) {
+        const r = Math.max(2, 34 * proj.scale);
+
+        // Outer warm corona
+        const corona = ctx.createRadialGradient(proj.x, proj.y, r * 0.2, proj.x, proj.y, r * 4.4);
+        corona.addColorStop(0, 'rgba(255, 245, 200, 0.95)');
+        corona.addColorStop(0.18, 'rgba(255, 195, 85, 0.58)');
+        corona.addColorStop(0.45, 'rgba(235, 120, 35, 0.18)');
+        corona.addColorStop(0.75, 'rgba(190, 75, 18, 0.05)');
+        corona.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = corona;
+        ctx.beginPath();
+        ctx.arc(proj.x, proj.y, r * 4.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle pulsing inner halo
+        const pulse = 1 + 0.04 * Math.sin(timeSec * 2.4);
+        const innerHalo = ctx.createRadialGradient(proj.x, proj.y, r * 0.6, proj.x, proj.y, r * 1.65 * pulse);
+        innerHalo.addColorStop(0, 'rgba(255, 250, 220, 0.9)');
+        innerHalo.addColorStop(0.5, 'rgba(255, 175, 55, 0.45)');
+        innerHalo.addColorStop(1, 'rgba(255, 120, 20, 0)');
+        ctx.fillStyle = innerHalo;
+        ctx.beginPath();
+        ctx.arc(proj.x, proj.y, r * 1.65 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Solar body
+        const coreGrad = ctx.createRadialGradient(
+          proj.x - r * 0.18, proj.y - r * 0.18, r * 0.08,
+          proj.x, proj.y, r
+        );
+        coreGrad.addColorStop(0, '#fffef2');
+        coreGrad.addColorStop(0.45, '#ffe28a');
+        coreGrad.addColorStop(0.82, '#f59c2f');
+        coreGrad.addColorStop(1, '#d96518');
+
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.arc(proj.x, proj.y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw 3D Shaded Planet / Moon
+      function drawShadedSphere(proj, body, worldPos) {
+        const r = Math.max(1.5, body.radius * proj.scale);
+
+        // Vector from body to Sun (0,0,0) in world space
+        const toSunWorld = normalize3(-worldPos.x, -worldPos.y, -worldPos.z);
+        // Transform light direction into camera space
+        const lightCam = worldToCamera(toSunWorld.x, toSunWorld.y, toSunWorld.z);
+
+        // Offset of specular/lit center on the 2D projected disk
+        const lx = lightCam.x * r * 0.62;
+        const ly = lightCam.y * r * 0.62;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(proj.x, proj.y, r, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Base lit-to-dark 3D spherical shading
+        const sphereGrad = ctx.createRadialGradient(
+          proj.x + lx, proj.y + ly, r * 0.06,
+          proj.x, proj.y, r * 1.18
+        );
+        sphereGrad.addColorStop(0, body.colorLit);
+        sphereGrad.addColorStop(0.45, body.colorMid);
+        sphereGrad.addColorStop(0.88, body.colorDark);
+        sphereGrad.addColorStop(1, '#05070d');
+
+        ctx.fillStyle = sphereGrad;
+        ctx.fillRect(proj.x - r, proj.y - r, r * 2, r * 2);
+
+        // Optional subtle gas-giant bands (Saturn)
+        if (body.hasBands && r > 6) {
+          ctx.globalAlpha = 0.22;
+          const bands = [-0.55, -0.22, 0.12, 0.44];
+          for (let i = 0; i < bands.length; i++) {
+            ctx.fillStyle = i % 2 === 0 ? '#fff2d0' : '#7a582b';
+            ctx.fillRect(proj.x - r, proj.y + bands[i] * r, r * 2, r * 0.16);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // Optional subtle continents for Terra
+        if (body.hasContinents && r > 5) {
+          ctx.globalAlpha = 0.34;
+          ctx.fillStyle = '#4f9c68';
+          const spin = (simTime * 0.4) % (Math.PI * 2);
+          const cx1 = proj.x + Math.cos(spin) * r * 0.45;
+          const cy1 = proj.y - r * 0.22;
+          ctx.beginPath();
+          ctx.ellipse(cx1, cy1, r * 0.38, r * 0.22, 0.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          const cx2 = proj.x + Math.cos(spin + 2.4) * r * 0.42;
+          const cy2 = proj.y + r * 0.26;
+          ctx.beginPath();
+          ctx.ellipse(cx2, cy2, r * 0.32, r * 0.18, -0.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // Terminator shadow reinforcement on the side away from the sun
+        const shadowGrad = ctx.createRadialGradient(
+          proj.x - lx * 1.15, proj.y - ly * 1.15, r * 0.1,
+          proj.x - lx * 0.5, proj.y - ly * 0.5, r * 1.25
+        );
+        shadowGrad.addColorStop(0, 'rgba(3, 5, 12, 0.72)');
+        shadowGrad.addColorStop(0.55, 'rgba(3, 5, 12, 0.22)');
+        shadowGrad.addColorStop(1, 'rgba(3, 5, 12, 0)');
+        ctx.fillStyle = shadowGrad;
+        ctx.fillRect(proj.x - r, proj.y - r, r * 2, r * 2);
+
+        // Subtle atmospheric rim highlight on the sun-facing edge
+        if (body.rimColor) {
+          ctx.strokeStyle = body.rimColor;
+          ctx.lineWidth = Math.max(1, r * 0.12);
+          ctx.beginPath();
+          const rimAngle = Math.atan2(lightCam.y, lightCam.x);
+          ctx.arc(proj.x, proj.y, r - ctx.lineWidth * 0.4, rimAngle - 1.15, rimAngle + 1.15);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      // Queue Saturn's 3D ring segments (split in 3D so planet occludes back half properly)
+      function queuePlanetaryRing(queue, planetPos, ring) {
+        const segs = 48;
+        const cosTX = Math.cos(ring.tiltX);
+        const sinTX = Math.sin(ring.tiltX);
+        const cosTZ = Math.cos(ring.tiltZ);
+        const sinTZ = Math.sin(ring.tiltZ);
+
+        function ringPoint(radius, angle) {
+          const lx = Math.cos(angle) * radius;
+          const lz = Math.sin(angle) * radius;
+          // Tilt around X
+          const y1 = -lz * sinTX;
+          const z1 = lz * cosTX;
+          // Tilt around Z
+          const x2 = lx * cosTZ - y1 * sinTZ;
+          const y2 = lx * sinTZ + y1 * cosTZ;
+          return {
+            x: planetPos.x + x2,
+            y: planetPos.y + y2,
+            z: planetPos.z + z1
+          };
+        }
+
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2;
+          const a1 = ((i + 1) / segs) * Math.PI * 2;
+
+          const p0In = projectPoint(...Object.values(ringPoint(ring.innerRadius, a0)));
+          const p1In = projectPoint(...Object.values(ringPoint(ring.innerRadius, a1)));
+          const p0Out = projectPoint(...Object.values(ringPoint(ring.outerRadius, a0)));
+          const p1Out = projectPoint(...Object.values(ringPoint(ring.outerRadius, a1)));
+
+          if (!p0In || !p1In || !p0Out || !p1Out) continue;
+
+          const avgDepth = (p0In.depth + p1In.depth + p0Out.depth + p1Out.depth) * 0.25;
+          const bandShade = 0.55 + 0.45 * Math.sin(a0 * 2 + 0.8);
+
+          queue.push({
+            depth: avgDepth,
+            draw: () => {
+              ctx.beginPath();
+              ctx.moveTo(p0In.x, p0In.y);
+              ctx.lineTo(p0Out.x, p0Out.y);
+              ctx.lineTo(p1Out.x, p1Out.y);
+              ctx.lineTo(p1In.x, p1In.y);
+              ctx.closePath();
+              ctx.fillStyle = `rgba(222, 194, 142, ${(0.36 + 0.22 * bandShade).toFixed(3)})`;
+              ctx.fill();
+            }
+          });
+        }
+      }
+
+      // Queue Subtle Brass Orbital Ring
+      function queueBrassOrbit(queue, center, radius, inclination, segments, isMoonOrbit) {
+        const cosI = Math.cos(inclination);
+        const sinI = Math.sin(inclination);
+
+        for (let i = 0; i < segments; i++) {
+          const a0 = (i / segments) * Math.PI * 2;
+          const a1 = ((i + 1) / segments) * Math.PI * 2;
+
+          const x0 = center.x + Math.cos(a0) * radius;
+          const z0 = Math.sin(a0) * radius;
+          const y0 = center.y + z0 * sinI;
+          const z0r = center.z + z0 * cosI;
+
+          const x1 = center.x + Math.cos(a1) * radius;
+          const z1 = Math.sin(a1) * radius;
+          const y1 = center.y + z1 * sinI;
+          const z1r = center.z + z1 * cosI;
+
+          const p0 = projectPoint(x0, y0, z0r);
+          const p1 = projectPoint(x1, y1, z1r);
+          if (!p0 || !p1) continue;
+
+          const avgDepth = (p0.depth + p1.depth) * 0.5;
+          // Subtle depth-based brass sheen
+          const alpha = isMoonOrbit ? 0.24 : 0.28;
+
+          queue.push({
+            depth: avgDepth,
+            draw: () => {
+              ctx.beginPath();
+              ctx.moveTo(p0.x, p0.y);
+              ctx.lineTo(p1.x, p1.y);
+              ctx.strokeStyle = `rgba(212, 175, 110, ${alpha})`;
+              ctx.lineWidth = isMoonOrbit ? 0.85 : 1.1;
+              ctx.stroke();
+
+              // Delicate brass degree tick every 6 segments on main planetary orbits
+              if (!isMoonOrbit && i % 6 === 0) {
+                const tickLen = 3.5;
+                const dx = p1.x - p0.x;
+                const dy = p1.y - p0.y;
+                const len = Math.hypot(dx, dy) || 1;
+                const nx = -dy / len;
+                const ny = dx / len;
+                ctx.beginPath();
+                ctx.moveTo(p0.x - nx * tickLen * 0.5, p0.y - ny * tickLen * 0.5);
+                ctx.lineTo(p0.x + nx * tickLen * 0.5, p0.y + ny * tickLen * 0.5);
+                ctx.strokeStyle = 'rgba(212, 175, 110, 0.34)';
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          });
+        }
+      }
+
+      // Main Render Loop
+      function render(now) {
+        const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+        lastFrameTime = now;
+
+        if (isPlaying) {
+          simTime += dt * speedMultiplier;
+        }
+
+        // Smooth camera damping
+        const ease = 1 - Math.exp(-10 * dt);
+        cam.yaw += (cam.targetYaw - cam.yaw) * ease;
+        cam.pitch += (cam.targetPitch - cam.pitch) * ease;
+        cam.distance += (cam.targetDistance - cam.distance) * ease;
+
+        const timeSec = now * 0.001;
+        drawBackground(timeSec);
+
+        const queue = [];
+        const hitTargets = [];
+
+        // Queue Sun
+        const sunProj = projectPoint(0, 0, 0);
+        if (sunProj) {
+          queue.push({
+            depth: sunProj.depth,
+            draw: () => drawSun(sunProj, timeSec)
+          });
+          hitTargets.push({
+            x: sunProj.x,
+            y: sunProj.y,
+            r: Math.max(16, 34 * sunProj.scale),
+            depth: sunProj.depth,
+            name: 'Sol',
+            subtitle: 'Central G-Type Star'
+          });
+        }
+
+        // Queue Planets, Orbits, Rings, and Moon
+        const origin = { x: 0, y: 0, z: 0 };
+        for (let i = 0; i < planets.length; i++) {
+          const p = planets[i];
+          queueBrassOrbit(queue, origin, p.orbitRadius, p.inclination, 72, false);
+
+          const angle = p.angle + simTime * p.speed;
+          const cosI = Math.cos(p.inclination);
+          const sinI = Math.sin(p.inclination);
+          const px = Math.cos(angle) * p.orbitRadius;
+          const pzRaw = Math.sin(angle) * p.orbitRadius;
+          const py = pzRaw * sinI;
+          const pz = pzRaw * cosI;
+          const worldPos = { x: px, y: py, z: pz };
+
+          const proj = projectPoint(px, py, pz);
+          if (proj) {
+            queue.push({
+              depth: proj.depth,
+              draw: () => drawShadedSphere(proj, p, worldPos)
+            });
+
+            hitTargets.push({
+              x: proj.x,
+              y: proj.y,
+              r: Math.max(12, p.radius * proj.scale + 4),
+              depth: proj.depth,
+              name: p.name,
+              subtitle: p.subtitle
+            });
+
+            if (p.ring) {
+              queuePlanetaryRing(queue, worldPos, p.ring);
+            }
+          }
+
+          // Moon
+          if (p.moon) {
+            const m = p.moon;
+            queueBrassOrbit(queue, worldPos, m.orbitRadius, m.inclination, 36, true);
+
+            const mAngle = m.angle + simTime * m.speed;
+            const mCosI = Math.cos(m.inclination);
+            const mSinI = Math.sin(m.inclination);
+            const mx = px + Math.cos(mAngle) * m.orbitRadius;
+            const mzRaw = Math.sin(mAngle) * m.orbitRadius;
+            const my = py + mzRaw * mSinI;
+            const mz = pz + mzRaw * mCosI;
+            const moonWorld = { x: mx, y: my, z: mz };
+
+            const mProj = projectPoint(mx, my, mz);
+            if (mProj) {
+              queue.push({
+                depth: mProj.depth,
+                draw: () => drawShadedSphere(mProj, m, moonWorld)
+              });
+              hitTargets.push({
+                x: mProj.x,
+                y: mProj.y,
+                r: Math.max(10, m.radius * mProj.scale + 4),
+                depth: mProj.depth,
+                name: m.name,
+                subtitle: m.subtitle
+              });
+            }
+          }
+        }
+
+        // Painter's Algorithm: draw farthest to nearest
+        queue.sort((a, b) => b.depth - a.depth);
+        for (let i = 0; i < queue.length; i++) {
+          queue[i].draw();
+        }
+
+        // Hover Tooltip Check
+        if (!isDragging) {
+          let hovered = null;
+          let bestDepth = Infinity;
+          for (let i = 0; i < hitTargets.length; i++) {
+            const t = hitTargets[i];
+            const dist = Math.hypot(pointerX - t.x, pointerY - t.y);
+            if (dist <= t.r && t.depth < bestDepth) {
+              bestDepth = t.depth;
+              hovered = t;
+            }
+          }
+          if (hovered) {
+            tooltip.innerHTML = `<strong>${hovered.name}</strong><span>${hovered.subtitle}</span>`;
+            tooltip.style.left = `${hovered.x}px`;
+            tooltip.style.top = `${hovered.y - hovered.r * 0.45}px`;
+            tooltip.classList.add('visible');
+          } else {
+            tooltip.classList.remove('visible');
+          }
+        } else {
+          tooltip.classList.remove('visible');
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      // Pointer Drag Rotation
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        if (!isDragging) return;
+
+        const dx = e.clientX - lastPointerX;
+        const dy = e.clientY - lastPointerY;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+
+        cam.targetYaw -= dx * 0.0065;
+        cam.targetPitch = Math.max(-1.42, Math.min(1.42, cam.targetPitch + dy * 0.0065));
+      });
+
+      function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        if (canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      }
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('pointerleave', () => {
+        pointerX = -9999;
+        pointerY = -9999;
+      });
+
+      // Wheel Zoom
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const zoomFactor = 1 + e.deltaY * 0.0012;
+        cam.targetDistance = Math.max(260, Math.min(1550, cam.targetDistance * zoomFactor));
+      }, { passive: false });
+
+      // Control Bar Interactions
+      function togglePlayPause() {
+        isPlaying = !isPlaying;
+        pauseIcon.style.display = isPlaying ? 'block' : 'none';
+        playIcon.style.display = isPlaying ? 'none' : 'block';
+      }
+
+      playPauseBtn.addEventListener('click', togglePlayPause);
+
+      speedSlider.addEventListener('input', (e) => {
+        speedMultiplier = parseFloat(e.target.value);
+        speedValue.textContent = `${speedMultiplier.toFixed(1)}×`;
+      });
+
+      zoomInBtn.addEventListener('click', () => {
+        cam.targetDistance = Math.max(260, cam.targetDistance * 0.82);
+      });
+
+      zoomOutBtn.addEventListener('click', () => {
+        cam.targetDistance = Math.min(1550, cam.targetDistance * 1.22);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        cam.targetYaw = DEFAULT_CAM.yaw;
+        cam.targetPitch = DEFAULT_CAM.pitch;
+        cam.targetDistance = DEFAULT_CAM.distance;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
+          e.preventDefault();
+          togglePlayPause();
+        }
+      });
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

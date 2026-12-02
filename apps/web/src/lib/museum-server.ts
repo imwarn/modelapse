@@ -169,8 +169,13 @@ function toHomeTemplateBrief(
   return {
     slug: template.slug,
     order: template.order,
+    ...(template.tier !== undefined ? { tier: template.tier } : {}),
+    ...(template.baselineEra !== undefined
+      ? { baselineEra: template.baselineEra }
+      : {}),
     hall: template.hall,
     renderMode: template.renderMode,
+    runtimePolicy: template.runtimePolicy,
     version: template.version,
     title: projectText(template.title, locale),
     subtitle: projectText(template.subtitle, locale),

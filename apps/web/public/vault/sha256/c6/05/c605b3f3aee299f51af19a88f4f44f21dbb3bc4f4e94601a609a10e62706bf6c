@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background -->
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#222834"/>
+      <stop offset="100%" stop-color="#0f1218"/>
+    </radialGradient>
+
+    <!-- Brass Mainplate Gradients -->
+    <linearGradient id="brassTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5c16c"/>
+      <stop offset="45%" stop-color="#c99b3b"/>
+      <stop offset="100%" stop-color="#9e7322"/>
+    </linearGradient>
+    <linearGradient id="brassRecess" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e7425"/>
+      <stop offset="100%" stop-color="#704f13"/>
+    </linearGradient>
+    <linearGradient id="brassSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6e4d12"/>
+      <stop offset="30%" stop-color="#b8892d"/>
+      <stop offset="70%" stop-color="#876018"/>
+      <stop offset="100%" stop-color="#52380a"/>
+    </linearGradient>
+
+    <!-- Steel / Rhodium Bridge Gradients -->
+    <linearGradient id="steelTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef2f6"/>
+      <stop offset="50%" stop-color="#c3cbd4"/>
+      <stop offset="100%" stop-color="#8d96a3"/>
+    </linearGradient>
+    <linearGradient id="steelSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5a626e"/>
+      <stop offset="40%" stop-color="#9aa3b0"/>
+      <stop offset="100%" stop-color="#484f59"/>
+    </linearGradient>
+
+    <!-- Gear Gradients -->
+    <linearGradient id="gearGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dc8d"/>
+      <stop offset="50%" stop-color="#d4a338"/>
+      <stop offset="100%" stop-color="#996d18"/>
+    </linearGradient>
+    <linearGradient id="gearSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dce2e8"/>
+      <stop offset="100%" stop-color="#7f8894"/>
+    </linearGradient>
+
+    <!-- Ruby Jewel Gradient -->
+    <radialGradient id="rubyGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff6b9d"/>
+      <stop offset="45%" stop-color="#d4145a"/>
+      <stop offset="85%" stop-color="#800631"/>
+      <stop offset="100%" stop-color="#4a021b"/>
+    </radialGradient>
+
+    <!-- Blued Steel Screw Gradient -->
+    <linearGradient id="blueScrew" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a89dc"/>
+      <stop offset="50%" stop-color="#1f4e8c"/>
+      <stop offset="100%" stop-color="#0f294d"/>
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow for Bridges & Elevated Parts -->
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#bgGrad)"/>
+
+  <!-- Movement Ambient Ground Shadow -->
+  <ellipse cx="400" cy="308" rx="265" ry="135" fill="#000000" opacity="0.55" filter="url(#dropShadow)"/>
+
+  <!-- ========================================================= -->
+  <!-- 1. BRASS MAINPLATE (30-DEGREE ISOMETRIC WITH CUTAWAY)     -->
+  <!-- ========================================================= -->
+  <g id="mainplate">
+    <!-- Mainplate Extruded Outer Wall -->
+    <path d="M 140,260 A 260,130 0 0,0 660,260 L 660,284 A 260,130 0 0,1 140,284 Z" fill="url(#brassSide)" stroke="#4a3309" stroke-width="1"/>
+
+    <!-- Mainplate Top Surface -->
+    <ellipse cx="400" cy="260" rx="260" ry="130" fill="url(#brassTop)" stroke="#f5d98c" stroke-width="1.2"/>
+
+    <!-- Stepped Inner Recess for Gear Train -->
+    <ellipse cx="400" cy="260" rx="228" ry="114" fill="url(#brassRecess)" stroke="#5c400d" stroke-width="1.5"/>
+    <!-- Inner Bevel Highlight -->
+    <path d="M 172,260 A 228,114 0 0,1 628,260" fill="none" stroke="#e8c674" stroke-width="1" opacity="0.5"/>
+
+    <!-- Cutaway Notch on Front-Right Rim to Expose Depth -->
+    <path d="M 520,374 L 545,365 L 545,389 L 520,398 Z" fill="#52380a"/>
+    <path d="M 545,365 A 260,130 0 0,0 620,325 L 620,349 A 260,130 0 0,1 545,389 Z" fill="#3a2706"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 2. LOWER GEAR TRAIN (INTERLOCKING ISOMETRIC GEARS)        -->
+  <!-- ========================================================= -->
+
+  <!-- GEAR 1: MAINSPRING BARREL (Back-Left) -->
+  <g id="mainspring-barrel" transform="translate(285, 225)" filter="url(#softShadow)">
+    <!-- Barrel Side Wall -->
+    <path d="M -85,0 A 85,42.5 0 0,0 85,0 L 85,18 A 85,42.5 0 0,1 -85,18 Z" fill="url(#brassSide)" stroke="#4d350b" stroke-width="1"/>
+    <!-- Barrel Teeth (Simplified Isometric Rim) -->
+    <ellipse cx="0" cy="14" rx="89" ry="44.5" fill="none" stroke="#9e7322" stroke-width="4" stroke-dasharray="6,4"/>
+    <!-- Barrel Top -->
+    <ellipse cx="0" cy="0" rx="85" ry="42.5" fill="url(#gearGold)" stroke="#f7e19c" stroke-width="1"/>
+    <ellipse cx="0" cy="0" rx="68" ry="34" fill="none" stroke="#9e7322" stroke-width="1.5"/>
+    <!-- Arbor -->
+    <ellipse cx="0" cy="0" rx="14" ry="7" fill="url(#steelTop)" stroke="#5a626e" stroke-width="1"/>
+    <ellipse cx="0" cy="0" rx="6" ry="3" fill="#3b414a"/>
+  </g>
+
+  <!-- GEAR 2: CENTER WHEEL (Middle, Interlocking with Barrel) -->
+  <g id="center-wheel" transform="translate(400, 255)" filter="url(#softShadow)">
+    <!-- Extruded Thickness -->
+    <ellipse cx="0" cy="7" rx="70" ry="35" fill="#875f16"/>
+    <!-- Gear Teeth -->
+    <ellipse cx="0" cy="0" rx="73" ry="36.5" fill="none" stroke="#d4a338" stroke-width="5" stroke-dasharray="5,3.5"/>
+    <!-- Wheel Rim -->
+    <ellipse cx="0" cy="0" rx="66" ry="33" fill="none" stroke="url(#gearGold)" stroke-width="8"/>
+    <!-- 5 Isometric Spokes -->
+    <g stroke="url(#gearGold)" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="0" x2="62" y2="0"/>
+      <line x1="0" y1="0" x2="19" y2="29"/>
+      <line x1="0" y1="0" x2="-50" y2="18"/>
+      <line x1="0" y1="0" x2="-50" y2="-18"/>
+      <line x1="0" y1="0" x2="19" y2="-29"/>
+    </g>
+    <!-- Center Pinion -->
+    <ellipse cx="0" cy="0" rx="14" ry="7" fill="url(#gearSteel)" stroke="#5a626e" stroke-width="1"/>
+    <ellipse cx="0" cy="0" rx="5" ry="2.5" fill="#2b3038"/>
+  </g>
+
+  <!-- GEAR 3: THIRD WHEEL (Front-Left, Interlocking with Center Wheel) -->
+  <g id="third-wheel" transform="translate(335, 305)" filter="url(#softShadow)">
+    <ellipse cx="0" cy="6" rx="48" ry="24" fill="#7a5612"/>
+    <ellipse cx="0" cy="0" rx="51" ry="25.5" fill="none" stroke="#e5b84b" stroke-width="4.5" stroke-dasharray="4.5,3"/>
+    <ellipse cx="0" cy="0" rx="45" ry="22.5" fill="none" stroke="url(#gearGold)" stroke-width="6"/>
+    <g stroke="url(#gearGold)" stroke-width="4">
+      <line x1="-42" y1="0" x2="42" y2="0"/>
+      <line x1="0" y1="-21" x2="0" y2="21"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="10" ry="5" fill="url(#gearSteel)" stroke="#5a626e" stroke-width="1"/>
+  </g>
+
+  <!-- GEAR 4: FOURTH WHEEL / ESCAPE PINION (Front-Center) -->
+  <g id="fourth-wheel" transform="translate(455, 315)" filter="url(#softShadow)">
+    <ellipse cx="0" cy="5" rx="38" ry="19" fill="#5e6673"/>
+    <ellipse cx="0" cy="0" rx="41" ry="20.5" fill="none" stroke="#c3cbd4" stroke-width="4" stroke-dasharray="4,2.5"/>
+    <ellipse cx="0" cy="0" rx="35" ry="17.5" fill="none" stroke="url(#gearSteel)" stroke-width="5"/>
+    <g stroke="url(#gearSteel)" stroke-width="3.5">
+      <line x1="-32" y1="0" x2="32" y2="0"/>
+      <line x1="0" y1="-16" x2="0" y2="16"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="8" ry="4" fill="url(#gearGold)" stroke="#6e4d12" stroke-width="1"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 3. BALANCE WHEEL WITH HAIRSPRING (Right Side, Elevated)   -->
+  <!-- ========================================================= -->
+  <g id="balance-assembly" transform="translate(520, 235)" filter="url(#dropShadow)">
+    <!-- Hairspring (Isometric Spiral) -->
+    <g fill="none" stroke="#7ab3ff" stroke-width="1.2" opacity="0.9">
+      <path d="M 0,0
+               C 5,-2.5 10,0 10,3
+               C 10,7 -2,10 -12,6
+               C -20,2 -20,-8 -10,-12
+               C 4,-17 24,-10 26,2
+               C 28,14 6,22 -16,16
+               C -34,10 -36,-12 -18,-20
+               C 4,-29 38,-18 40,3
+               C 42,20 12,31 -20,24"/>
+    </g>
+
+    <!-- Balance Wheel Extruded Rim -->
+    <ellipse cx="0" cy="5" rx="62" ry="31" fill="none" stroke="#8c6318" stroke-width="6"/>
+    <!-- Balance Wheel Top Rim -->
+    <ellipse cx="0" cy="0" rx="62" ry="31" fill="none" stroke="url(#gearGold)" stroke-width="6"/>
+    <!-- Balance Wheel Spokes -->
+    <g stroke="url(#gearGold)" stroke-width="3.5">
+      <line x1="-58" y1="0" x2="58" y2="0"/>
+      <line x1="0" y1="-29" x2="0" y2="29"/>
+    </g>
+    <!-- Timing Screws on Rim -->
+    <g fill="#e5c16c" stroke="#6e4d12" stroke-width="0.6">
+      <circle cx="62" cy="0" r="2.5"/>
+      <circle cx="-62" cy="0" r="2.5"/>
+      <circle cx="0" cy="31" r="2.5"/>
+      <circle cx="0" cy="-31" r="2.5"/>
+      <circle cx="44" cy="22" r="2.5"/>
+      <circle cx="-44" cy="-22" r="2.5"/>
+      <circle cx="44" cy="-22" r="2.5"/>
+      <circle cx="-44" cy="22" r="2.5"/>
+    </g>
+    <!-- Balance Staff -->
+    <ellipse cx="0" cy="0" rx="9" ry="4.5" fill="url(#steelTop)" stroke="#5a626e" stroke-width="1"/>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 4. STEEL BRIDGES WITH RUBY JEWELS & SLOTTED SCREWS        -->
+  <!-- ========================================================= -->
+
+  <!-- BRIDGE 1: BARREL & CENTER BRIDGE (Left-Top) -->
+  <g id="barrel-bridge" filter="url(#dropShadow)">
+    <!-- Bridge Side Wall (Thickness) -->
+    <path d="M 195,205 L 195,215 C 225,245 310,255 370,242 L 420,252 L 420,242 L 370,232 C 310,245 225,235 195,205 Z" fill="url(#steelSide)"/>
+    <!-- Bridge Top Surface -->
+    <path d="M 195,205
+             C 220,165 300,155 365,175
+             L 415,215
+             C 425,225 425,238 415,243
+             L 370,232
+             C 310,245 225,235 195,205 Z"
+          fill="url(#steelTop)" stroke="#ffffff" stroke-width="0.8"/>
+
+    <!-- Ruby Jewel Bearing (Center Wheel Pivot) -->
+    <g transform="translate(396, 226)">
+      <ellipse cx="0" cy="0" rx="11" ry="5.5" fill="url(#gearGold)" stroke="#704f13" stroke-width="0.8"/>
+      <ellipse cx="0" cy="0" rx="7" ry="3.5" fill="url(#rubyGrad)"/>
+      <ellipse cx="-2" cy="-1" rx="2" ry="0.8" fill="#ffffff" opacity="0.75"/>
+    </g>
+
+    <!-- Ruby Jewel Bearing (Barrel Arbor) -->
+    <g transform="translate(285, 198)">
+      <ellipse cx="0" cy="0" rx="13" ry="6.5" fill="url(#gearGold)" stroke="#704f13" stroke-width="0.8"/>
+      <ellipse cx="0" cy="0" rx="8.5" ry="4.2" fill="url(#rubyGrad)"/>
+      <ellipse cx="-2.5" cy="-1.2" rx="2.5" ry="1" fill="#ffffff" opacity="0.75"/>
+    </g>
+
+    <!-- Slotted Screws (Blued Steel) -->
+    <g transform="translate(225, 198)">
+      <ellipse cx="0" cy="0" rx="7" ry="3.5" fill="url(#blueScrew)" stroke="#8ab4f8" stroke-width="0.5"/>
+      <line x1="-5" y1="-1.5" x2="5" y2="1.5" stroke="#08162b" stroke-width="1.3"/>
+    </g>
+    <g transform="translate(350, 182)">
+      <ellipse cx="0" cy="0" rx="7" ry="3.5" fill="url(#blueScrew)" stroke="#8ab4f8" stroke-width="0.5"/>
+      <line x1="-4" y1="1.8" x2="4" y2="-1.8" stroke="#08162b" stroke-width="1.3"/>
+    </g>
+  </g>
+
+  <!-- BRIDGE 2: BALANCE COCK (Right-Top, Over Balance Wheel) -->
+  <g id="balance-cock" filter="url(#dropShadow)">
+    <!-- Side Wall -->
+    <path d="M 495,215 L 495,223 C 520,232 555,226 575,205 L 620,235 L 620,227 L 575,197 C 555,218 520,224 495,215 Z" fill="url(#steelSide)"/>
+    <!-- Top Surface -->
+    <path d="M 495,215
+             C 490,202 515,190 545,195
+             L 605,215
+             C 625,222 628,232 615,237
+             L 575,205
+             C 555,226 520,232 495,215 Z"
+          fill="url(#steelTop)" stroke="#ffffff" stroke-width="0.8"/>
+
+    <!-- Shock-Protected Ruby Jewel Bearing (Balance Pivot) -->
+    <g transform="translate(520, 210)">
+      <ellipse cx="0" cy="0" rx="12" ry="6" fill="url(#gearGold)" stroke="#704f13" stroke-width="0.8"/>
+      <ellipse cx="0" cy="0" rx="7.5" ry="3.8" fill="url(#rubyGrad)"/>
+      <ellipse cx="-2" cy="-1" rx="2.2" ry="0.9" fill="#ffffff" opacity="0.8"/>
+    </g>
+
+    <!-- Slotted Screw -->
+    <g transform="translate(598, 224)">
+      <ellipse cx="0" cy="0" rx="7.5" ry="3.8" fill="url(#blueScrew)" stroke="#8ab4f8" stroke-width="0.5"/>
+      <line x1="-5" y1="0" x2="5" y2="0" stroke="#08162b" stroke-width="1.3"/>
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 5. CRISP SPECULAR HIGHLIGHTS & FINISH                     -->
+  <!-- ========================================================= -->
+  <path d="M 150,245 A 260,130 0 0,1 350,135" fill="none" stroke="#fff3cc" stroke-width="1.5" opacity="0.45" stroke-linecap="round"/>
+</svg>

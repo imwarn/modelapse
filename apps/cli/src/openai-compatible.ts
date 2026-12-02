@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @modelapse/domain 的 ExecutionPath，依赖 @modelapse/provider-adapter 的 ProviderAdapter 与请求/响应契约
- * [OUTPUT]: 导出 createOpenAiCompatibleAdapter、OPENAI_COMPATIBLE_PRESETS、createPresetOpenAiCompatibleAdapter 与 isLoopbackHostname
- * [POS]: apps/cli 的通用 OpenAI-Compatible 厂商适配器层，统一接入 OpenAI/DeepSeek/OpenRouter/Qwen/Gemini 与本地 Ollama（Tier 2 开源权重复活）
+ * [OUTPUT]: 导出 createOpenAiCompatibleAdapter（支持标准 JSON 与长思考 SSE 流式聚合）、OPENAI_COMPATIBLE_PRESETS、createPresetOpenAiCompatibleAdapter、parseOpenAiSseTranscript 与 isLoopbackHostname
+ * [POS]: apps/cli 的通用 OpenAI-Compatible 厂商适配器层，统一接入 OpenAI/DeepSeek/OpenRouter/Qwen/Gemini 与本地 Ollama（含 SSE 保活流式采编防网关超时）
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -30,6 +30,8 @@ export interface OpenAiCompatibleAdapterOptions {
   readonly chatCompletionsPath?: string;
   readonly apiVersion?: string;
   readonly geminiIncludeThoughts?: boolean;
+  readonly stream?: boolean;
+  readonly includeStreamUsage?: boolean;
 }
 
 export interface OpenAiCompatibleAdapter extends ProviderAdapter {
@@ -173,6 +175,150 @@ function extractReasoningText(message: Record<string, unknown>): string | undefi
   return undefined;
 }
 
+function extractDeltaReasoningChunk(delta: Record<string, unknown>): string {
+  if (typeof delta.reasoning_content === "string") {
+    return delta.reasoning_content;
+  }
+  if (typeof delta.reasoning === "string") {
+    return delta.reasoning;
+  }
+  const extraContent =
+    delta.extra_content && typeof delta.extra_content === "object"
+      ? (delta.extra_content as Record<string, unknown>)
+      : undefined;
+  const googleExtra =
+    extraContent?.google && typeof extraContent.google === "object"
+      ? (extraContent.google as Record<string, unknown>)
+      : undefined;
+  if (typeof googleExtra?.thought === "string") {
+    return googleExtra.thought;
+  }
+  return "";
+}
+
+function isSseTranscript(
+  responseBody: string,
+  contentType: string | undefined,
+): boolean {
+  if (contentType && contentType.toLowerCase().includes("text/event-stream")) {
+    return true;
+  }
+  const trimmed = responseBody.trimStart();
+  return trimmed.startsWith("data:") || /^:[^\n]*\r?\n/.test(trimmed);
+}
+
+export interface AggregatedSsePayload {
+  readonly id?: string | undefined;
+  readonly model?: string | undefined;
+  readonly provider?: string | undefined;
+  readonly text: string;
+  readonly reasoningContent?: string | undefined;
+  readonly finishReason?: string | undefined;
+  readonly usage?: Record<string, unknown> | undefined;
+}
+
+/**
+ * Reassembles a verbatim OpenAI-compatible Server-Sent Events (SSE) chat completion
+ * transcript into a single aggregated message while leaving the raw wire responseBody
+ * untouched for SHA-256 + Ed25519 attestation.
+ */
+export function parseOpenAiSseTranscript(
+  responseBody: string,
+  displayName = "OpenAI-compatible",
+): AggregatedSsePayload {
+  let id: string | undefined;
+  let model: string | undefined;
+  let provider: string | undefined;
+  let finishReason: string | undefined;
+  let usage: Record<string, unknown> | undefined;
+  const textParts: string[] = [];
+  const reasoningParts: string[] = [];
+  let parsedChunkCount = 0;
+
+  for (const rawLine of responseBody.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith(":")) {
+      continue;
+    }
+    if (!line.startsWith("data:")) {
+      continue;
+    }
+    const data = line.slice(5).trim();
+    if (!data || data === "[DONE]") {
+      continue;
+    }
+
+    const chunk = JSON.parse(data) as Record<string, unknown>;
+    if (chunk.error && typeof chunk.error === "object") {
+      const errObj = chunk.error as Record<string, unknown>;
+      throw new Error(
+        `${displayName} SSE stream error: ${typeof errObj.message === "string" ? errObj.message : JSON.stringify(chunk.error)}`,
+      );
+    }
+    parsedChunkCount += 1;
+
+    if (typeof chunk.id === "string" && chunk.id) {
+      id = chunk.id;
+    }
+    if (typeof chunk.model === "string" && chunk.model) {
+      model = chunk.model;
+    }
+    if (typeof chunk.provider === "string" && chunk.provider) {
+      provider = chunk.provider;
+    }
+    if (chunk.usage && typeof chunk.usage === "object") {
+      usage = chunk.usage as Record<string, unknown>;
+    }
+
+    const choices = Array.isArray(chunk.choices) ? chunk.choices : [];
+    const firstChoice =
+      choices[0] && typeof choices[0] === "object"
+        ? (choices[0] as Record<string, unknown>)
+        : undefined;
+    if (!firstChoice) {
+      continue;
+    }
+
+    if (typeof firstChoice.finish_reason === "string" && firstChoice.finish_reason) {
+      finishReason = firstChoice.finish_reason;
+    }
+
+    const delta =
+      firstChoice.delta && typeof firstChoice.delta === "object"
+        ? (firstChoice.delta as Record<string, unknown>)
+        : firstChoice.message && typeof firstChoice.message === "object"
+          ? (firstChoice.message as Record<string, unknown>)
+          : undefined;
+    if (!delta) {
+      continue;
+    }
+
+    const contentChunk = extractMessageText(delta.content);
+    if (contentChunk) {
+      textParts.push(contentChunk);
+    }
+    const reasoningChunk = extractDeltaReasoningChunk(delta);
+    if (reasoningChunk) {
+      reasoningParts.push(reasoningChunk);
+    }
+  }
+
+  if (parsedChunkCount === 0) {
+    throw new Error(`${displayName} SSE stream contained zero data chunks`);
+  }
+
+  const joinedReasoning = reasoningParts.join("").trim();
+  return {
+    ...(id ? { id } : {}),
+    ...(model ? { model } : {}),
+    ...(provider ? { provider } : {}),
+    text: textParts.join(""),
+    ...(joinedReasoning.length > 0 ? { reasoningContent: joinedReasoning } : {}),
+    ...(finishReason ? { finishReason } : {}),
+    ...(usage ? { usage } : {}),
+  };
+}
+
 /* ========================================================================== */
 /* Generic OpenAI-Compatible Adapter Factory                                  */
 /* ========================================================================== */
@@ -243,6 +389,14 @@ export function createOpenAiCompatibleAdapter(
       if (request.config?.topP !== undefined) {
         body.top_p = request.config.topP;
       }
+      if (options.stream === true) {
+        body.stream = true;
+        const shouldIncludeUsage =
+          options.includeStreamUsage ?? options.slug !== "gemini";
+        if (shouldIncludeUsage) {
+          body.stream_options = { include_usage: true };
+        }
+      }
 
       const useGeminiThinkingConfig =
         options.slug === "gemini" && options.geminiIncludeThoughts !== false;
@@ -272,6 +426,7 @@ export function createOpenAiCompatibleAdapter(
 
       const headers: Record<string, string> = {
         "content-type": "application/json",
+        ...(options.stream === true ? { accept: "text/event-stream" } : {}),
         ...(options.extraHeaders ?? {}),
       };
 
@@ -313,6 +468,55 @@ export function createOpenAiCompatibleAdapter(
         );
       }
 
+      const providerRequestId =
+        capture.responseHeaders["x-request-id"] ??
+        capture.responseHeaders["x-ds-trace-id"] ??
+        capture.responseHeaders["eo-log-uuid"];
+
+      if (
+        isSseTranscript(capture.responseBody, capture.responseHeaders["content-type"])
+      ) {
+        const sse = parseOpenAiSseTranscript(
+          capture.responseBody,
+          options.displayName,
+        );
+        const routedProvider =
+          sse.provider ?? capture.responseHeaders["x-openrouter-provider"];
+
+        return {
+          requestedModel: request.model,
+          ...(sse.model ? { returnedModel: sse.model } : {}),
+          ...(sse.id ? { providerResponseId: sse.id } : {}),
+          ...(providerRequestId ? { providerRequestId } : {}),
+          ...(routedProvider ? { routedProviderName: routedProvider } : {}),
+          content: [{ type: "text", text: sse.text }],
+          ...(sse.usage
+            ? {
+                usage: {
+                  ...(typeof sse.usage.prompt_tokens === "number"
+                    ? { inputTokens: sse.usage.prompt_tokens }
+                    : {}),
+                  ...(typeof sse.usage.completion_tokens === "number"
+                    ? { outputTokens: sse.usage.completion_tokens }
+                    : {}),
+                  ...(typeof sse.usage.total_tokens === "number"
+                    ? { totalTokens: sse.usage.total_tokens }
+                    : {}),
+                  providerRaw: sse.usage,
+                },
+              }
+            : {}),
+          providerMetadata: {
+            displayName: options.displayName,
+            streamed: true,
+            ...(sse.finishReason ? { finishReason: sse.finishReason } : {}),
+            ...(sse.reasoningContent !== undefined
+              ? { reasoningContent: sse.reasoningContent }
+              : {}),
+          },
+        };
+      }
+
       const body = JSON.parse(capture.responseBody) as Record<string, unknown>;
       const choices = Array.isArray(body.choices) ? body.choices : [];
       const firstChoice =
@@ -343,11 +547,6 @@ export function createOpenAiCompatibleAdapter(
         typeof body.provider === "string"
           ? body.provider
           : capture.responseHeaders["x-openrouter-provider"];
-
-      const providerRequestId =
-        capture.responseHeaders["x-request-id"] ??
-        capture.responseHeaders["x-ds-trace-id"] ??
-        capture.responseHeaders["eo-log-uuid"];
 
       return {
         requestedModel: request.model,

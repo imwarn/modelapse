@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIME–LAPSE: AI 2022–2026 — 算法延时特展</title>
+<style>
+  /* ============ RESET ============ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+
+  body {
+    background: #c9c4b4;
+    color: #12100e;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 2vmin;
+    font-family: "Helvetica Neue", Helvetica, Arial,
+                 "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                 "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ============ 16:10 FRAME / QUERY CONTAINER ============ */
+  .stage {
+    position: relative;
+    width: min(1600px, 96vw, 150.4vh);
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(172deg, #f5f2e9 0%, #efebe0 100%);
+    container-type: inline-size;   /* all cqw units below resolve to this */
+    overflow: hidden;
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, .22),
+      0 2px 0 rgba(0, 0, 0, .06);
+  }
+
+  /* ============ POSTER CANVAS ============ */
+  .poster {
+    --paper: #f3f0e6;
+    --ink: #12100e;
+    --red: #d9422a;
+    --muted: #6d685c;
+    --hair: max(1px, 0.07cqw);
+    --thick: max(2px, 0.26cqw);
+
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto auto;
+    padding: 3.1cqw 3.2cqw 2.5cqw;
+    color: var(--ink);
+  }
+
+  /* ============ 01 · TOP BAR ============ */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2cqw;
+    padding-bottom: 0.8cqw;
+    border-bottom: var(--hair) solid var(--ink);
+    font-size: 0.72cqw;
+    line-height: 1.2;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .tb { display: flex; align-items: baseline; gap: 0.8cqw; }
+  .tb .dim { color: var(--muted); font-weight: 400; }
+
+  /* ============ 02 · HERO ============ */
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 1.5cqw;
+    padding: 1.4cqw 0 1.2cqw;
+    min-height: 0;
+  }
+
+  /* --- left / dominant column --- */
+  .hero-main {
+    grid-column: 1 / 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.8cqw;
+    margin-bottom: 1cqw;
+    font-size: 0.75cqw;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .kicker::before {
+    content: "";
+    flex: none;
+    width: 1cqw;
+    height: 1cqw;
+    background: var(--red);
+  }
+  .kicker .sep { color: var(--muted); }
+
+  .title {
+    margin: 0;
+    font-size: 16cqw;
+    line-height: 0.84;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .title span { display: block; }
+
+  .accent-rule {
+    height: var(--thick);
+    margin-top: 1.1cqw;
+    background: linear-gradient(to right,
+      var(--red) 0 5.5cqw,
+      var(--ink) 5.5cqw);
+  }
+
+  .title-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2cqw;
+    padding-top: 0.9cqw;
+  }
+  .title-meta .ai {
+    font-size: 2.4cqw;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .title-meta .zh {
+    font-size: 2.1cqw;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    white-space: nowrap;
+  }
+
+  /* --- right / survey column --- */
+  .hero-side {
+    grid-column: 10 / 13;
+    border-left: var(--hair) solid rgba(18, 16, 14, .28);
+    padding-left: 1.5cqw;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .frames-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.7cqw;
+    border-bottom: var(--hair) solid var(--ink);
+    font-size: 0.6cqw;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .frames-head .zh {
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    font-weight: 400;
+  }
+
+  .frames-list {
+    list-style: none;
+    margin: 0;
+    padding: 1.1cqw 0 0;
+    display: grid;
+    gap: 1.05cqw;
+  }
+  .frames-list li {
+    display: grid;
+    grid-template-columns: 3.2cqw 1fr 3.4cqw;
+    align-items: center;
+    gap: 0.7cqw;
+    font-size: 0.68cqw;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .frames-list .num {
+    text-align: right;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .track {
+    position: relative;
+    height: 0.32cqw;
+    background: rgba(18, 16, 14, .13);
+  }
+  .track i {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    display: block;
+    background: var(--ink);
+  }
+  .frames-list li:last-child .track i { background: var(--red); }
+
+  .legend {
+    margin-top: auto;
+    padding-top: 1.2cqw;
+    border-top: var(--hair) solid rgba(18, 16, 14, .28);
+    display: grid;
+    gap: 0.65cqw;
+    font-size: 0.62cqw;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .legend .lg-row { display: flex; align-items: center; gap: 0.7cqw; }
+  .legend .sq { flex: none; width: 0.6cqw; height: 0.6cqw; display: block; }
+  .sq.ink { background: var(--ink); }
+  .sq.red { background: var(--red); }
+
+  /* ============ 03 · COORDINATE RULER ============ */
+  .ruler {
+    position: relative;
+    height: 0.9cqw;
+    margin-top: 0.4cqw;
+    border-top: var(--hair) solid var(--ink);
+  }
+  .ruler::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 0.42cqw;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(18, 16, 14, .55) 0,
+      rgba(18, 16, 14, .55) max(1px, 0.06cqw),
+      transparent max(1px, 0.06cqw),
+      transparent calc(100% / 12)
+    );
+  }
+
+  /* ============ 04 · DATE BAND ============ */
+  .dateband {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 1.5cqw;
+    margin-top: 1.1cqw;
+  }
+
+  .db-main {
+    grid-column: 1 / 9;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.15cqw 1.5cqw 1.35cqw;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55cqw;
+  }
+  .db-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.6cqw;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: rgba(243, 240, 230, .6);
+  }
+  .db-value {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1cqw;
+    font-size: 3.9cqw;
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .db-value .y { color: var(--red); }
+
+  .db-side {
+    grid-column: 9 / 13;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.8cqw;
+    padding-top: 0.15cqw;
+  }
+  .db-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1cqw;
+    padding-top: 0.55cqw;
+    border-top: var(--hair) solid rgba(18, 16, 14, .3);
+    font-size: 0.66cqw;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .db-row span { color: var(--muted); font-weight: 700; }
+  .db-row b { font-weight: 700; }
+
+  /* ============ 05 · FOOTER / METADATA ============ */
+  .footer {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 1.5cqw;
+    margin-top: 1.4cqw;
+    padding-top: 0.9cqw;
+    border-top: var(--hair) solid var(--ink);
+  }
+  .fcol { grid-column: span 3; }
+  .fcol h3 {
+    margin: 0 0 0.55cqw;
+    font-size: 0.58cqw;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .fcol p {
+    margin: 0;
+    font-size: 0.72cqw;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="poster">
+
+    <!-- 01 · TOP BAR -->
+    <div class="topbar">
+      <div class="tb">
+        <span>Kunsthalle Null</span>
+        <span class="dim">/</span>
+        <span>Zürich — <span lang="zh-Hans">苏黎世</span></span>
+        <span class="dim">/</span>
+        <span>47°22′N 8°32′E</span>
+      </div>
+      <div class="tb">
+        <span>Retrospective 04</span>
+        <span class="dim">/</span>
+        <span>Poster A—04</span>
+        <span class="dim">/</span>
+        <span>2026</span>
+      </div>
+    </div>
+
+    <!-- 02 · HERO -->
+    <div class="hero">
+
+      <div class="hero-main">
+        <div class="kicker">
+          Machine Time <span class="sep">/</span> <span lang="zh-Hans">机器时间</span>
+        </div>
+
+        <h1 class="title">
+          <span>TIME–</span>
+          <span>LAPSE</span>
+        </h1>
+
+        <div class="accent-rule"></div>
+
+        <div class="title-meta">
+          <span class="ai">AI 2022–2026</span>
+          <span class="zh" lang="zh-Hans">算法延时特展</span>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="frames">
+          <div class="frames-head">
+            <span>Frame Index</span>
+            <span class="zh" lang="zh-Hans">帧序列</span>
+          </div>
+          <ul class="frames-list">
+            <li>
+              <span class="yr">’22</span>
+              <span class="track"><i style="width:22%"></i></span>
+              <span class="num">012</span>
+            </li>
+            <li>
+              <span class="yr">’23</span>
+              <span class="track"><i style="width:41%"></i></span>
+              <span class="num">148</span>
+            </li>
+            <li>
+              <span class="yr">’24</span>
+              <span class="track"><i style="width:58%"></i></span>
+              <span class="num">396</span>
+            </li>
+            <li>
+              <span class="yr">’25</span>
+              <span class="track"><i style="width:79%"></i></span>
+              <span class="num">824</span>
+            </li>
+            <li>
+              <span class="yr">’26</span>
+              <span class="track"><i style="width:100%"></i></span>
+              <span class="num">1 260</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="legend">
+          <div class="lg-row"><i class="sq ink"></i><span>Training Era · 2022–24</span></div>
+          <div class="lg-row"><i class="sq red"></i><span>Inference Era · 2025–26</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 03 · RULER -->
+    <div class="ruler" aria-hidden="true"></div>
+
+    <!-- 04 · DATE BAND -->
+    <div class="dateband">
+      <div class="db-main">
+        <div class="db-label">
+          <span>Exhibition Dates</span>
+          <span lang="zh-Hans">展期</span>
+        </div>
+        <div class="db-value">
+          <span class="d">14.02 — 07.06</span>
+          <span class="y">2026</span>
+        </div>
+      </div>
+
+      <div class="db-side">
+        <div class="db-row"><span>Opening</span><b>13.02.2026 · 18:00</b></div>
+        <div class="db-row"><span>Hall</span><b>Halle 2 — <span lang="zh-Hans">档案馆 B</span></b></div>
+        <div class="db-row"><span>Press</span><b>09.02.2026 · 11:00</b></div>
+      </div>
+    </div>
+
+    <!-- 05 · FOOTER -->
+    <div class="footer">
+      <div class="fcol">
+        <h3>Venue / 地点</h3>
+        <p>
+          Kunsthalle Null<br>
+          Hall 2 — <span lang="zh-Hans">档案馆 B</span><br>
+          Limmatstrasse 270<br>
+          8005 Zürich
+        </p>
+      </div>
+      <div class="fcol">
+        <h3>Hours / 开放时间</h3>
+        <p>
+          Tue–Sun 10:00–18:00<br>
+          Thu–Fri 10:00–21:00<br>
+          Mon Closed / <span lang="zh-Hans">周一闭馆</span><br>
+          <span lang="zh-Hans">最后入场</span> 17:30
+        </p>
+      </div>
+      <div class="fcol">
+        <h3>Admission / 票务</h3>
+        <p>
+          CHF 18 / Reduced 12<br>
+          Free Under 16<br>
+          <span lang="zh-Hans">导览</span> Tours Thu 18:30<br>
+          Group Booking On Request
+        </p>
+      </div>
+      <div class="fcol">
+        <h3>Curator / 策展</h3>
+        <p>
+          L. Studer, M. Chen<br>
+          Institute for Machine Time<br>
+          Archive of the Present<br>
+          kunsthalle-null.example
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

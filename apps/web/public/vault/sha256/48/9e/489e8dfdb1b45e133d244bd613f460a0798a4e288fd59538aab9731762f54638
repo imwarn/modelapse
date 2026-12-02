@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIME-LAPSE: AI 2022–2026 — 算法延时特展</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --wall: #181716;
+      --paper: #f3efe6;
+      --paper-tint: #eae4d8;
+      --ink: #111110;
+      --ink-muted: #5a564f;
+      --rule: rgba(17, 17, 16, 0.22);
+      --rule-strong: #111110;
+      --red: #d6281c;
+      --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--wall);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 16:10 Archival Poster Frame */
+    .poster {
+      position: relative;
+      width: min(95vw, calc(95vh * 1.6));
+      aspect-ratio: 16 / 10;
+      container-type: inline-size;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(17, 17, 16, 0.035) 1px, transparent 0);
+      background-size: 6px 6px;
+      color: var(--ink);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+      padding: 2.6cqw;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    /* Subtle architectural coordinate grid overlay */
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 2.6cqw;
+      pointer-events: none;
+      border: 1.5px solid var(--rule-strong);
+      z-index: 10;
+    }
+
+    /* Corner registration crosses */
+    .reg {
+      position: absolute;
+      width: 1.2cqw;
+      height: 1.2cqw;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .reg::before, .reg::after {
+      content: "";
+      position: absolute;
+      background: var(--ink);
+    }
+    .reg::before {
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+    .reg::after {
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      transform: translateX(-50%);
+    }
+    .reg.tl { top: 0.7cqw; left: 0.7cqw; }
+    .reg.tr { top: 0.7cqw; right: 0.7cqw; }
+    .reg.bl { bottom: 0.7cqw; left: 0.7cqw; }
+    .reg.br { bottom: 0.7cqw; right: 0.7cqw; }
+
+    /* TOP META BAR */
+    .topbar {
+      display: grid;
+      grid-template-columns: 3fr 5fr 4fr;
+      border-bottom: 1.5px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 0.85cqw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .topbar-cell {
+      padding: 0.85cqw 1.2cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-right: 1px solid var(--rule);
+    }
+    .topbar-cell:last-child {
+      border-right: none;
+    }
+
+    .coord-tag {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 0.65cqw;
+      height: 0.65cqw;
+      background: var(--red);
+      margin-right: 0.55cqw;
+      vertical-align: middle;
+    }
+
+    /* MAIN ASYMMETRIC GRID */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 8fr 4fr;
+      height: 100%;
+      min-height: 0;
+    }
+
+    /* LEFT COLUMN: EDITORIAL TITLE + TIME-LAPSE DIAGRAM */
+    .left-col {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      border-right: 1.5px solid var(--rule-strong);
+      min-height: 0;
+    }
+
+    .hero-block {
+      position: relative;
+      padding: 2.2cqw 2cqw 1.6cqw 2cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .eyebrow-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.85cqw;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+    }
+
+    .title-stack {
+      margin: 0.6cqw 0;
+    }
+
+    .title-main {
+      font-size: 7.4cqw;
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .title-main .accent {
+      color: var(--red);
+    }
+
+    .title-sub-row {
+      margin-top: 1.4cqw;
+      display: flex;
+      align-items: center;
+      gap: 1.4cqw;
+    }
+
+    .red-bar {
+      width: 4.5cqw;
+      height: 0.55cqw;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .cn-subtitle {
+      font-size: 2.35cqw;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .en-kicker {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82cqw;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* GEOMETRIC TIME-LAPSE SEQUENCE (2022 -> 2026) */
+    .timelapse-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 15.5cqw;
+      background: var(--paper-tint);
+    }
+
+    .frame-cell {
+      position: relative;
+      border-right: 1px solid var(--rule);
+      padding: 0.9cqw 1cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .frame-cell:last-child {
+      border-right: none;
+    }
+
+    .frame-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78cqw;
+      letter-spacing: 0.06em;
+    }
+
+    .frame-year {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .frame-idx {
+      color: var(--ink-muted);
+    }
+
+    .frame-art {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .frame-caption {
+      font-family: var(--font-mono);
+      font-size: 0.68cqw;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Pure CSS Swiss Geometric Progression */
+    /* 2022: Single discrete seed */
+    .geo-2022 {
+      width: 5.8cqw;
+      height: 5.8cqw;
+      border: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+    }
+    .geo-2022::after {
+      content: "";
+      width: 1.4cqw;
+      height: 1.4cqw;
+      background: var(--ink);
+      border-radius: 50%;
+    }
+
+    /* 2023: 2x2 Diffusion grid */
+    .geo-2023 {
+      width: 5.8cqw;
+      height: 5.8cqw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45cqw;
+    }
+    .geo-2023 span {
+      background: var(--ink);
+    }
+    .geo-2023 span:nth-child(2) {
+      background: transparent;
+      border: 1.5px solid var(--ink);
+    }
+
+    /* 2024: Multimodal Concentric Rings */
+    .geo-2024 {
+      width: 6.2cqw;
+      height: 6.2cqw;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+    }
+    .geo-2024::before {
+      content: "";
+      width: 3.8cqw;
+      height: 3.8cqw;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: radial-gradient(circle, var(--ink) 38%, transparent 40%);
+    }
+
+    /* 2025: Reasoning Diagonal Vectors */
+    .geo-2025 {
+      width: 6cqw;
+      height: 6cqw;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--ink) 0,
+        var(--ink) 0.45cqw,
+        transparent 0.45cqw,
+        transparent 0.95cqw
+      );
+      border: 1.5px solid var(--ink);
+    }
+
+    /* 2026: Red Singularity / Synthesis */
+    .geo-2026 {
+      width: 6.2cqw;
+      height: 6.2cqw;
+      background: var(--red);
+      border-radius: 50%;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .geo-2026::before {
+      content: "";
+      width: 2.6cqw;
+      height: 2.6cqw;
+      background: var(--paper-tint);
+      transform: rotate(45deg);
+    }
+
+    /* RIGHT COLUMN: DATES, CURATORIAL, INDEX, METADATA */
+    .right-col {
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      min-height: 0;
+    }
+
+    .dates-block {
+      padding: 1.8cqw 1.6cqw;
+      background: var(--ink);
+      color: var(--paper);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+
+    .dates-label {
+      font-family: var(--font-mono);
+      font-size: 0.78cqw;
+      letter-spacing: 0.12em;
+      color: rgba(243, 239, 230, 0.65);
+      text-transform: uppercase;
+      margin-bottom: 0.5cqw;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .dates-value {
+      font-size: 2.45cqw;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dates-value .red-dash {
+      color: var(--red);
+    }
+
+    .dates-sub {
+      margin-top: 0.5cqw;
+      font-size: 0.9cqw;
+      letter-spacing: 0.08em;
+      color: rgba(243, 239, 230, 0.85);
+    }
+
+    /* Curatorial Copy */
+    .curatorial-block {
+      padding: 1.5cqw 1.6cqw;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9cqw;
+    }
+
+    .curatorial-en {
+      font-size: 0.98cqw;
+      line-height: 1.42;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .curatorial-cn {
+      font-size: 0.92cqw;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Program Index */
+    .index-block {
+      padding: 1.2cqw 1.6cqw;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 2.2cqw 1fr auto;
+      align-items: baseline;
+      padding: 0.32cqw 0;
+      border-bottom: 1px dotted var(--rule);
+      font-size: 0.82cqw;
+    }
+    .index-row:last-child {
+      border-bottom: none;
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .index-name {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .index-room {
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      font-size: 0.74cqw;
+    }
+
+    /* Gallery Metadata */
+    .meta-block {
+      padding: 1.2cqw 1.6cqw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8cqw 1cqw;
+      font-size: 0.76cqw;
+      line-height: 1.38;
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.66cqw;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.2cqw;
+    }
+
+    .meta-val {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* BOTTOM FOOTER BAR */
+    .footerbar {
+      display: grid;
+      grid-template-columns: 8fr 4fr;
+      border-top: 1.5px solid var(--rule-strong);
+      font-family: var(--font-mono);
+      font-size: 0.76cqw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-left {
+      padding: 0.75cqw 1.2cqw;
+      border-right: 1.5px solid var(--rule-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--ink-muted);
+    }
+
+    .footer-right {
+      padding: 0.75cqw 1.6cqw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <article class="poster" aria-label="TIME-LAPSE: AI 2022–2026 Exhibition Poster">
+    <!-- Registration Marks -->
+    <span class="reg tl" aria-hidden="true"></span>
+    <span class="reg tr" aria-hidden="true"></span>
+    <span class="reg bl" aria-hidden="true"></span>
+    <span class="reg br" aria-hidden="true"></span>
+
+    <!-- Top Metadata & Coordinate Bar -->
+    <header class="topbar">
+      <div class="topbar-cell">
+        <span><span class="status-dot"></span>MUSEUM OF ALGORITHMIC ART</span>
+        <span class="coord-tag">A1</span>
+      </div>
+      <div class="topbar-cell">
+        <span>RETROSPECTIVE EXHIBITION / ARCHIVAL SERIES IV</span>
+        <span class="coord-tag">B1—C1</span>
+      </div>
+      <div class="topbar-cell">
+        <span>CAT. 2026–TL–04</span>
+        <span class="coord-tag">D1</span>
+      </div>
+    </header>
+
+    <!-- Main Asymmetric Grid -->
+    <main class="main-grid">
+      <!-- Left 8-Column Area -->
+      <section class="left-col">
+        <div class="hero-block">
+          <div class="eyebrow-row">
+            <span>FIVE YEARS OF SYNTHETIC PERCEPTION</span>
+            <span>47.3769° N, 8.5417° E // 31.2304° N, 121.4737° E</span>
+          </div>
+
+          <div class="title-stack">
+            <h1 class="title-main">
+              TIME-LAPSE<span class="accent">:</span><br />
+              AI 2022<span class="accent">–</span>2026
+            </h1>
+            <div class="title-sub-row">
+              <span class="red-bar" aria-hidden="true"></span>
+              <p class="cn-subtitle">算法延时特展</p>
+              <span class="en-kicker">CURATED BY DR. E. VOGEL &amp; LIN WEI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Year Swiss Geometric Time-Lapse Sequence -->
+        <div class="timelapse-strip" aria-label="Chronological visual progression from 2022 to 2026">
+          <div class="frame-cell">
+            <div class="frame-head">
+              <span class="frame-year">2022</span>
+              <span class="frame-idx">T+00</span>
+            </div>
+            <div class="frame-art">
+              <div class="geo-2022" aria-hidden="true"></div>
+            </div>
+            <div class="frame-caption">Prompt / Seed</div>
+          </div>
+
+          <div class="frame-cell">
+            <div class="frame-head">
+              <span class="frame-year">2023</span>
+              <span class="frame-idx">T+01</span>
+            </div>
+            <div class="frame-art">
+              <div class="geo-2023" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="frame-caption">Diffusion Grid</div>
+          </div>
+
+          <div class="frame-cell">
+            <div class="frame-head">
+              <span class="frame-year">2024</span>
+              <span class="frame-idx">T+02</span>
+            </div>
+            <div class="frame-art">
+              <div class="geo-2024" aria-hidden="true"></div>
+            </div>
+            <div class="frame-caption">Multimodal</div>
+          </div>
+
+          <div class="frame-cell">
+            <div class="frame-head">
+              <span class="frame-year">2025</span>
+              <span class="frame-idx">T+03</span>
+            </div>
+            <div class="frame-art">
+              <div class="geo-2025" aria-hidden="true"></div>
+            </div>
+            <div class="frame-caption">Reasoning</div>
+          </div>
+
+          <div class="frame-cell">
+            <div class="frame-head">
+              <span class="frame-year">2026</span>
+              <span class="frame-idx">T+04</span>
+            </div>
+            <div class="frame-art">
+              <div class="geo-2026" aria-hidden="true"></div>
+            </div>
+            <div class="frame-caption">Synthesis</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right 4-Column Area -->
+      <aside class="right-col">
+        <!-- Exhibition Dates -->
+        <div class="dates-block">
+          <div class="dates-label">
+            <span>EXHIBITION DATES</span>
+            <span>2026</span>
+          </div>
+          <div class="dates-value">
+            14.05 <span class="red-dash">—</span> 28.09
+          </div>
+          <div class="dates-sub">
+            2026年5月14日 — 9月28日
+          </div>
+        </div>
+
+        <!-- Curatorial Statement -->
+        <div class="curatorial-block">
+          <p class="curatorial-en">
+            A forensic retrospective examining five compressed years in which
+            probabilistic models reshaped visual culture, language, and machine
+            memory.
+          </p>
+          <p class="curatorial-cn">
+            以档案视角回溯人工智能演进的五年压缩纪元：从潜空间噪点、多模态生成到自主推理的系统性重构。
+          </p>
+        </div>
+
+        <!-- Exhibition Sections -->
+        <div class="index-block">
+          <div class="index-row">
+            <span class="index-num">01</span>
+            <span class="index-name">Latent Artifacts</span>
+            <span class="index-room">HALL A</span>
+          </div>
+          <div class="index-row">
+            <span class="index-num">02</span>
+            <span class="index-name">Synthetic Cinema</span>
+            <span class="index-room">HALL B</span>
+          </div>
+          <div class="index-row">
+            <span class="index-num">03</span>
+            <span class="index-name">Chain of Thought</span>
+            <span class="index-room">HALL C</span>
+          </div>
+          <div class="index-row">
+            <span class="index-num">04</span>
+            <span class="index-name">Post-Archive Lab</span>
+            <span class="index-room">LEVEL B1</span>
+          </div>
+        </div>
+
+        <!-- Gallery Metadata -->
+        <div class="meta-block">
+          <div>
+            <div class="meta-label">VENUE / 展馆</div>
+            <div class="meta-val">Kunsthalle West<br />Hall 03, Level B1</div>
+          </div>
+          <div>
+            <div class="meta-label">HOURS / 开放时间</div>
+            <div class="meta-val">Tue–Sun 10:00–19:00<br />Thu until 21:00</div>
+          </div>
+          <div>
+            <div class="meta-label">ADMISSION / 票务</div>
+            <div class="meta-val">Standard CHF 18<br />Students CHF 10</div>
+          </div>
+          <div>
+            <div class="meta-label">SYMPOSIUM / 论坛</div>
+            <div class="meta-val">Opening Night<br />14.05 / 18:30</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Footer Coordinate Bar -->
+    <footer class="footerbar">
+      <div class="footer-left">
+        <span>ARCHIVE EDITION 16:10 // SWISS TYPOGRAPHIC GRID</span>
+        <span>A4 — C4</span>
+      </div>
+      <div class="footer-right">
+        <span>ZÜRICH / SHANGHAI</span>
+        <span>D4</span>
+      </div>
+    </footer>
+  </article>
+</body>
+</html>

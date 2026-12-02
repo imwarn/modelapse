@@ -2,6 +2,8 @@
   "template": {
     "slug": "pelican-svg",
     "order": 1,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "visual_spatial",
     "renderMode": "svg",
     "artifactType": "svg",

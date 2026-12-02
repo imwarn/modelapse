@@ -667,8 +667,8 @@ describe("Phase 1 & Phase 2: /curators colophon, /compare blind test & /models S
   });
 
   it("delivers Phase 3 bilingual companion reading, anti-404 sources.json archive, and gallery deferral/sticky CSS contracts", () => {
-    // 1. All 10 templates carry explicit promptLanguage and bilingual promptTranslation
-    expect(MUSEUM_CATALOG.templates).toHaveLength(10);
+    // 1. All 13 templates (Core 10 + Frontier 3) carry explicit promptLanguage and bilingual promptTranslation
+    expect(MUSEUM_CATALOG.templates).toHaveLength(13);
     for (const tpl of MUSEUM_CATALOG.templates) {
       expect(tpl.promptLanguage === "zh" || tpl.promptLanguage === "en").toBe(
         true,

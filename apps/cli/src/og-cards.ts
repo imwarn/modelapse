@@ -10,8 +10,10 @@ import { dirname, join } from "node:path";
 import {
   ARCHETYPE_LABELS,
   EXHIBIT_HALL_LABELS,
+  TEMPLATE_TIER_LABELS,
   computeLifespanDays,
   pickLocale,
+  resolveTemplateTier,
   supportedLocales,
   type EraChapter,
   type ExhibitTemplate,
@@ -182,8 +184,17 @@ function renderTemplatePoster(
   const title = pickLocale(template.title, locale);
   const subtitle = pickLocale(template.subtitle, locale);
   const uniqueModels = new Set(exhibits.map((item) => item.modelSlug)).size;
+  const tier = resolveTemplateTier(template);
+  const tierPillLabel =
+    tier === "frontier"
+      ? `${pickLocale(TEMPLATE_TIER_LABELS.frontier, locale)}${template.baselineEra ? ` · ${template.baselineEra}` : ""}`
+      : pickLocale(TEMPLATE_TIER_LABELS.core, locale);
 
   const metaPills = [
+    {
+      label: tierPillLabel,
+      color: tier === "frontier" ? PALETTE.copper : PALETTE.gold,
+    },
     { label: formatVersionBadge(template.version), color: PALETTE.gold },
     {
       label:
@@ -237,9 +248,16 @@ function renderTemplatePoster(
 
   return renderPosterShell({
     ariaLabel: `${title} — ${hallLabel}`,
-    eyebrow: locale === "en" ? "SIGNATURE TEST TEMPLATE" : "经典测试母版",
+    eyebrow:
+      tier === "frontier"
+        ? locale === "en"
+          ? `FRONTIER ADD-ON TEMPLATE${template.baselineEra ? ` · ${template.baselineEra}` : ""}`
+          : `前沿加试母版${template.baselineEra ? ` · ${template.baselineEra}` : ""}`
+        : locale === "en"
+          ? "SIGNATURE TEST TEMPLATE"
+          : "经典测试母版",
     topBadgeLabel: hallLabel,
-    topBadgeColor: PALETTE.gold,
+    topBadgeColor: tier === "frontier" ? PALETTE.copper : PALETTE.gold,
     bodySvg,
     footerLeft:
       locale === "en"

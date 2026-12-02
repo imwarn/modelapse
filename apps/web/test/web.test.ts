@@ -371,7 +371,8 @@ describe("compare presets, shard client & sunset radar normalization", () => {
     }
 
     const available = filterAvailableComparePresets(COMPARE_PRESETS, fullIndex);
-    expect(available).toHaveLength(4);
+    expect(available).toHaveLength(COMPARE_PRESETS.length);
+    expect(available).toHaveLength(7);
 
     const stubAvailable = filterAvailableComparePresets(COMPARE_PRESETS, {
       "pelican-svg": ["gpt-4-0314"],

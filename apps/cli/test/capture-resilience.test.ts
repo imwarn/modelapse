@@ -307,4 +307,93 @@ describe("Stage 1 adapter headers, Gemini thinking & resilience retries", () => 
       "DeepSeek-R1-0528",
     );
   });
+
+  it("streams SSE chat completions with keep-alive comments, aggregates reasoning + content deltas, and seals the verbatim wire transcript", async () => {
+    const adapter = createPresetOpenAiCompatibleAdapter("deepseek", {
+      stream: true,
+    });
+    const prepared = adapter.prepare({
+      model: "deepseek-v4-pro",
+      messages: [{ role: "user", content: [{ type: "text", text: "Draw SVG" }] }],
+      config: { maxOutputTokens: 16384 },
+    });
+    const preparedBody = JSON.parse(prepared.body ?? "{}") as Record<
+      string,
+      unknown
+    >;
+    expect(preparedBody.stream).toBe(true);
+    expect(preparedBody.stream_options).toEqual({ include_usage: true });
+    expect(prepared.headers.accept).toBe("text/event-stream");
+
+    const sseWire = [
+      ": keep-alive",
+      "",
+      `data: ${JSON.stringify({
+        id: "chatcmpl-sse-42",
+        model: "deepseek-v4-pro",
+        choices: [{ index: 0, delta: { reasoning_content: "Step 1: " }, finish_reason: null }],
+      })}`,
+      "",
+      `data: ${JSON.stringify({
+        id: "chatcmpl-sse-42",
+        model: "deepseek-v4-pro",
+        choices: [{ index: 0, delta: { reasoning_content: "isometric projection." }, finish_reason: null }],
+      })}`,
+      "",
+      `data: ${JSON.stringify({
+        id: "chatcmpl-sse-42",
+        model: "deepseek-v4-pro",
+        choices: [{ index: 0, delta: { content: "```svg\n<svg viewBox=\"0 0 10 10\">" }, finish_reason: null }],
+      })}`,
+      "",
+      `data: ${JSON.stringify({
+        id: "chatcmpl-sse-42",
+        model: "deepseek-v4-pro",
+        choices: [{ index: 0, delta: { content: "<circle cx=\"5\" cy=\"5\" r=\"4\"/></svg>\n```" }, finish_reason: "stop" }],
+      })}`,
+      "",
+      `data: ${JSON.stringify({
+        id: "chatcmpl-sse-42",
+        model: "deepseek-v4-pro",
+        choices: [],
+        usage: { prompt_tokens: 18, completion_tokens: 120, total_tokens: 138 },
+      })}`,
+      "",
+      "data: [DONE]",
+      "",
+    ].join("\n");
+
+    const res = await captureLiveExhibit({
+      adapter,
+      modelSlug: "deepseek-v4-pro-0813",
+      requestedModel: "deepseek-v4-pro",
+      template: {
+        slug: "isometric-watch-svg",
+        renderMode: "svg",
+        runtimePolicy: "svg-static",
+        prompt: "Draw SVG",
+        title: { zh: "机芯", en: "Watch" },
+      },
+      apiKey: "sk-test",
+      retryBaseDelayMs: 0,
+      fetch: async () =>
+        new Response(sseWire, {
+          status: 200,
+          headers: {
+            "content-type": "text/event-stream; charset=utf-8",
+            "x-ds-trace-id": "ds-sse-trace-77",
+          },
+        }),
+    });
+
+    expect(res.exhibit.payload).toBe(
+      '<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>',
+    );
+    expect(res.exhibit.thinkingExcerpt).toBe("Step 1: isometric projection.");
+    expect(res.exhibit.providerRequestId).toBe("ds-sse-trace-77");
+    expect(res.exhibit.providerResponseId).toBe("chatcmpl-sse-42");
+    expect(res.run.exchange.responseBody).toBe(sseWire);
+    expect(res.run.normalized?.usage?.totalTokens).toBe(138);
+    expect(res.run.normalized?.providerMetadata?.streamed).toBe(true);
+  });
 });

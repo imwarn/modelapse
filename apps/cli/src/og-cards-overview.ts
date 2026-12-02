@@ -8,6 +8,7 @@
 import {
   EXHIBIT_HALL_LABELS,
   pickLocale,
+  resolveTemplateTier,
   type Locale,
   type MuseumCatalogIndex,
 } from "@modelapse/domain";
@@ -303,6 +304,19 @@ export function renderTemplatesIndexPoster(
     previewRow,
   ].join("\n  ");
 
+  const coreCount = catalog.templates.filter(
+    (tpl) => resolveTemplateTier(tpl) === "core",
+  ).length;
+  const frontierCount = catalog.templates.length - coreCount;
+  const footerLeft =
+    frontierCount > 0
+      ? locale === "en"
+        ? `Core ${coreCount} + ${frontierCount} Frontier Add-ons · ${catalog.stats.exhibitCount} sealed specimens`
+        : `经典 ${coreCount} 题 + ${frontierCount} 道前沿加试 · 累计封存 ${catalog.stats.exhibitCount} 件标本`
+      : locale === "en"
+        ? `${catalog.stats.exhibitCount} sealed specimens across ${catalog.stats.templateCount} templates`
+        : `${catalog.stats.templateCount} 套母版累计封存 ${catalog.stats.exhibitCount} 件数字展品`;
+
   return renderPosterShell({
     ariaLabel: title,
     eyebrow: locale === "en" ? "TESTPACK TEMPLATES" : "经典测试母版",
@@ -312,10 +326,7 @@ export function renderTemplatesIndexPoster(
         : `${catalog.stats.templateCount} 套测试母版`,
     topBadgeColor: PALETTE.gold,
     bodySvg,
-    footerLeft:
-      locale === "en"
-        ? `${catalog.stats.exhibitCount} sealed specimens across ${catalog.stats.templateCount} templates`
-        : `${catalog.stats.templateCount} 套母版累计封存 ${catalog.stats.exhibitCount} 件数字展品`,
+    footerLeft,
     footerRight:
       locale === "en"
         ? "modelapse.com/en/templates"

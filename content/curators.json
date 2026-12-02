@@ -61,13 +61,15 @@
       "milestones": {
         "zh": [
           "基于 motion-design 原则与红队评估建立 Archival Precision 零依赖动效宪法：统一微交互按压、380ms/1450ms 同步节拍条、锁高异步骨架与无布局移动抽屉",
-          "排查修复 ProofDrawer 折叠栏 Flexbox 伪元素错位，并补齐 /eras 原生 scroll-target-group Scroll-Spy 与抢救雷达倒计时呼吸点",
-          "开辟 /curators 建馆模型接力档案、/compare 纯前端随机洗牌盲测模式与 /models 品牌筛选及交互式 SVG 进化大图谱（DAG）"
+          "开辟 /curators 建馆模型接力档案、/compare 纯前端随机洗牌盲测模式、/models 品牌筛选与交互式 SVG 进化大图谱（DAG）",
+          "落地原件唯一 + 双语伴读译文、全馆外链 content/sources.json 防 404 Top-Layer 留档浮层，以及统一单行吸顶筛选栏与长画廊离屏渲染优化",
+          "建立两层母版架构（冻结经典 10 题 + 3 道 2025+ 前沿加试：瑞士网格海报、等距机械表机芯、零外联手写 3D 天体仪），并为 CLI 新增 SSE 流式保活聚合采编，完成 7 座 2025+ 模型 21 件 Tier 1 E4 真机全满贯封存"
         ],
         "en": [
           "Authored the zero-dependency Archival Precision motion system: tactile press tokens, synchronized 380ms/1450ms playback beat bar, locked shard skeletons, and compositor-only mobile drawer",
-          "Diagnosed and fixed the ProofDrawer Flexbox pseudo-element alignment defect, and shipped native scroll-target-group scroll-spy on /eras plus gentle countdown pulses on the Sunset Radar",
-          "Built the /curators model-relay colophon, client-side shuffled Blind Test mode on /compare, and provider filtering with an interactive SVG lineage evolution DAG on /models"
+          "Built the /curators model-relay colophon, client-side shuffled Blind Test mode on /compare, and provider filtering with an interactive SVG lineage evolution DAG on /models",
+          "Shipped immutable originals with bilingual companion reading, the anti-404 content/sources.json Top-Layer notice archive, unified sticky filter bars, and below-the-fold gallery deferral",
+          "Established two-tier templates (frozen Core 10 + 3 Frontier 2025+ add-ons: Swiss Grid Poster, Isometric Watch Movement, Zero-CDN 3D Orrery) and SSE streaming CLI capture, sealing a complete 7×3 matrix of 21 live Tier 1 E4 specimens"
         ]
       },
       "relayNote": {

@@ -1,6 +1,6 @@
 /**
- * [INPUT]: depends on @modelapse/domain provenance, verdict, and archetype metadata alongside ../lib/i18n labels and version formatter
- * [OUTPUT]: exports ProvenanceBadge, VerdictBadge, LifecycleBadge, ArchetypeBadge, OpenWeightsBadge, and VersionBadge museum plaque atoms
+ * [INPUT]: depends on @modelapse/domain provenance, verdict, archetype, and template tier metadata alongside ../lib/i18n labels and version formatter
+ * [OUTPUT]: exports ProvenanceBadge, VerdictBadge, LifecycleBadge, ArchetypeBadge, OpenWeightsBadge, VersionBadge, and TemplateTierBadge museum plaque atoms
  * [POS]: apps/web/src/components atomic archival seal and lifecycle pill library ensuring non-color state differentiation and zero @-obfuscated version tokens
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -9,12 +9,14 @@ import {
   ARCHETYPE_LABELS,
   EXHIBIT_VERDICT_LABELS,
   PROVENANCE_TIER_META,
+  TEMPLATE_TIER_LABELS,
   type EvidenceLevel,
   type ExhibitVerdict,
   type FireworkArchetype,
   type Locale,
   type MonumentLifecycleStatus,
   type ProvenanceTier,
+  type TemplateTier,
 } from "@modelapse/domain";
 import {
   LIFECYCLE_LABELS,
@@ -138,6 +140,29 @@ export function VersionBadge({ version }: Readonly<{ version: string }>) {
   return (
     <span className="badge badge--mono" translate="no">
       {formatVersionBadge(version)}
+    </span>
+  );
+}
+
+export function TemplateTierBadge({
+  tier,
+  baselineEra,
+  locale,
+}: Readonly<{
+  tier: TemplateTier;
+  baselineEra?: string | undefined;
+  locale: Locale;
+}>) {
+  const isFrontier = tier === "frontier";
+  const label = isFrontier
+    ? `${t(TEMPLATE_TIER_LABELS.frontier, locale)}${baselineEra ? ` · ${baselineEra}` : ""}`
+    : locale === "en"
+      ? "Core 10"
+      : "经典 10 题";
+
+  return (
+    <span className={`badge ${isFrontier ? "badge--cobalt" : ""}`}>
+      {label}
     </span>
   );
 }

@@ -2,6 +2,8 @@
   "template": {
     "slug": "pixel-lock",
     "order": 9,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "craft_soul",
     "renderMode": "code_diff",
     "artifactType": "text",

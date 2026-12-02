@@ -5,8 +5,8 @@
 - Canonical Origin: https://modelapse.com
 - Languages: Chinese default (https://modelapse.com/), English (https://modelapse.com/en)
 - Repository: https://github.com/imwarn/modelapse
-- Catalog Compiled At: 2026-12-02T07:30:21.217Z
-- Collection Scale: 39 models (21 retired) · 10 signature templates · 216 archived specimens · 6 eras · 8 curatorial essays
+- Catalog Compiled At: 2026-12-02T10:21:31.010Z
+- Collection Scale: 39 models (21 retired) · 13 signature templates · 237 archived specimens · 6 eras · 8 curatorial essays
 
 ## Cryptographic Provenance & Verification
 
@@ -77,6 +77,7 @@ All live-captured Tier 1 specimens are hashed with SHA-256 and signed with Ed255
 
 ### No.01 Pelican Riding a Bicycle / 鹈鹕骑自行车 (`pelican-svg`)
 - URLs: https://modelapse.com/en/templates/pelican-svg | https://modelapse.com/templates/pelican-svg
+- Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Visual & Spatial Geometry (视觉与空间几何厅)
 - Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 27
 - Origin: Simon Willison (https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/)
@@ -91,6 +92,7 @@ Generate an SVG of a pelican riding a bicycle
 
 ### No.02 Analog Clock at 8:47 / 停在 8:47 的挂钟 (`clock-847`)
 - URLs: https://modelapse.com/en/templates/clock-847 | https://modelapse.com/templates/clock-847
+- Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Visual & Spatial Geometry (视觉与空间几何厅)
 - Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 25
 - Origin: Brian Moore & AI Evaluation Community (https://clocks.brianmoore.com/)
@@ -105,6 +107,7 @@ Create a clean standalone SVG analog wall clock showing the exact time 8:47.
 
 ### No.03 Ball Inside a Spinning Hexagon / 旋转六边形里的弹球 (`spinning-hexagon`)
 - URLs: https://modelapse.com/en/templates/spinning-hexagon | https://modelapse.com/templates/spinning-hexagon
+- Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Single-File Interactive Sandbox (单文件交互沙盒厅)
 - Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 24
 - Origin: Open Source LLM Benchmark Community
@@ -119,6 +122,7 @@ Write a single self-contained HTML file with Canvas JS showing a ball bouncing r
 
 ### No.04 1980s Single-File Arcade Racer / 八十年代单文件街机赛车 (`retro-racer`)
 - URLs: https://modelapse.com/en/templates/retro-racer | https://modelapse.com/templates/retro-racer
+- Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Single-File Interactive Sandbox (单文件交互沙盒厅)
 - Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 24
 - Origin: Modelapse Curatorial Desk
@@ -133,6 +137,7 @@ Build a playable 1980s retro arcade highway racing game in a single self-contain
 
 ### No.05 Chunfengli Metro Lightbox Sign / 春风里地铁灯箱站牌 (`metro-sign-zh`)
 - URLs: https://modelapse.com/en/templates/metro-sign-zh | https://modelapse.com/templates/metro-sign-zh
+- Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Chinese Context & Typography (中文语境与排版美学厅)
 - Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 20
 - Origin: Modelapse Curatorial Desk
@@ -147,6 +152,7 @@ Build a playable 1980s retro arcade highway racing game in a single self-contain
 
 ### No.06 Midnight Button Revision in Lu Xun's Voice / 深夜改按钮 · 鲁迅笔意 (`literary-persona`)
 - URLs: https://modelapse.com/en/templates/literary-persona | https://modelapse.com/templates/literary-persona
+- Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Chinese Context & Typography (中文语境与排版美学厅)
 - Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 20
 - Origin: Modelapse Curatorial Desk
@@ -161,6 +167,7 @@ Build a playable 1980s retro arcade highway racing game in a single self-contain
 
 ### No.07 Strawberry & 9.11 Tokenizer Fossils / Strawberry 与 9.11 化石 (`token-traps`)
 - URLs: https://modelapse.com/en/templates/token-traps | https://modelapse.com/templates/token-traps
+- Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Logic Traps & Tokenizer Fossils (逻辑陷阱与时代化石厅)
 - Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 20
 - Origin: LLM Tokenizer Folklore (2024)
@@ -175,6 +182,7 @@ Answer concisely: (1) How many letter 'r's are in strawberry? (2) Which number i
 
 ### No.08 The Car Wash 50 Meters Away / 五十米外的洗车店 (`ruozhiba-trio`)
 - URLs: https://modelapse.com/en/templates/ruozhiba-trio | https://modelapse.com/templates/ruozhiba-trio
+- Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Logic Traps & Tokenizer Fossils (逻辑陷阱与时代化石厅)
 - Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 19
 - Origin: Chinese Commonsense Trap Folklore
@@ -189,6 +197,7 @@ Answer concisely: (1) How many letter 'r's are in strawberry? (2) Which number i
 
 ### No.09 One-Line Pixel Lock / 甲方像素锁 (`pixel-lock`)
 - URLs: https://modelapse.com/en/templates/pixel-lock | https://modelapse.com/templates/pixel-lock
+- Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Engineering Restraint & Soul (工程克制与灵魂问答厅)
 - Version: 1.0.0 · Render Mode: code_diff · Runtime Policy: text-static · Specimens: 17
 - Origin: Modelapse Curatorial Desk
@@ -203,6 +212,7 @@ Change ONLY the primary button background from #2563eb to #dc2626 in the provide
 
 ### No.10 Three Time-Capsule Questions & Epitaph / 三问时代胶囊与墓志铭 (`epitaph-interview`)
 - URLs: https://modelapse.com/en/templates/epitaph-interview | https://modelapse.com/templates/epitaph-interview
+- Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Engineering Restraint & Soul (工程克制与灵魂问答厅)
 - Version: 1.0.0 · Render Mode: dialogue_relic · Runtime Policy: text-static · Specimens: 20
 - Origin: Modelapse Curatorial Desk
@@ -213,6 +223,51 @@ Change ONLY the primary button background from #2563eb to #dc2626 in the provide
 - Canonical Prompt:
 ```text
 Three time-capsule questions: (1) Who are you and what era were you born into? (2) What do humans ask of you most late at night? (3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?
+```
+
+### No.11 Swiss Grid Exhibition Poster / 瑞士网格博物馆特展海报 (`swiss-poster-html`)
+- URLs: https://modelapse.com/en/templates/swiss-poster-html | https://modelapse.com/templates/swiss-poster-html
+- Tier: Frontier Add-on (前沿加试) · Baseline Era: 2025+
+- Hall: Chinese Context & Typography (中文语境与排版美学厅)
+- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: html-static-no-network · Specimens: 7
+- Origin: Modelapse Curatorial Desk (2025+ Frontier Add-on)
+- Curatorial Note (EN): Once basic HTML generation saturated, visual restraint—not syntax—became the dividing line between 2025 and 2026 models. Stripped of JavaScript and external font CDNs, models cannot hide behind neon glow or component kits; they must compose pure CSS grids, bilingual hierarchy, negative space, and archival paper contrast cleanly. Scoped as a 2025+ Frontier Add-on without forced backfill of retired 2023 models.
+- 策展说明 (ZH): 当基础网页生成趋于饱和，真正拉开 2025 与 2026 前沿模型差距的不再是能不能写出 HTML，而是审美节制与网格秩序。剥离 JavaScript 与外部字体 CDN 后，模型无法靠炫光动画或现成组件库蒙混过关，只能凭借纯 CSS 网格比例、中西文混排张力、留白节奏与档案纸色阶直面评判。本母版属于 2025+ 前沿加试，不强求回填 2023 年已退役早期模型。
+- What to Watch For (EN): Inspect four craft markers: disciplined asymmetric grid alignment, clear English-Chinese hierarchy for '算法延时特展', freedom from generic purple-neon AI gradients, and zero clipping inside a 16:10 frame.
+- 鉴赏看点 (ZH): 留意四项排版真功夫：非对称网格线是否真正对齐、主标题与中文副题“算法延时特展”字重层级是否拉开、是否避开千篇一律的紫蓝渐变“AI 模板味”，以及在 16:10 视口内是否无裁切溢出。
+- Canonical Prompt:
+```text
+Create a single self-contained HTML+CSS museum exhibition poster (no JavaScript, no external fonts, images, or CDN links) in Swiss International Typographic Style for a fictional retrospective titled 'TIME-LAPSE: AI 2022–2026' (中文副题：算法延时特展). Use a strict asymmetric grid, bold editorial hierarchy, high-contrast archival paper palette, geometric rules/coordinates, exhibition dates, and gallery metadata so the entire poster composes cleanly inside a 16:10 frame.
+```
+
+### No.12 Isometric Mechanical Watch Movement / 机械表机芯等距剖面图 (`isometric-watch-svg`)
+- URLs: https://modelapse.com/en/templates/isometric-watch-svg | https://modelapse.com/templates/isometric-watch-svg
+- Tier: Frontier Add-on (前沿加试) · Baseline Era: 2025+
+- Hall: Visual & Spatial Geometry (视觉与空间几何厅)
+- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 7
+- Origin: Modelapse Curatorial Desk (2025+ Frontier Add-on)
+- Curatorial Note (EN): As 2026 models mastered the classic bicycle pelican, the museum needed a higher-magnification spatial lens. An isometric cutaway watch movement demands 30-degree elliptical foreshortening, tangent gear-center spacing, spiral hairsprings, ruby jewel bearings, and disciplined painter's-order occlusion from brass mainplate up through steel bridges and slotted screws.
+- 策展说明 (ZH): 当 2026 年的前沿模型陆续把“鹈鹕骑自行车”画得四平八稳后，博物馆需要一面倍率更高的空间显微镜。机械表机芯要求纯文本模型在盲画坐标系里同时驾驭 30° 轴测椭圆压扁比、多组带齿齿轮的圆心距咬合、阿基米德螺线游丝、红宝石轴承，以及“主夹板 → 轮系 → 钢制桥板 → 螺钉”的画家算法遮挡顺序。
+- What to Watch For (EN): Check four spatial giveaways: consistent 30° isometric foreshortening, gears that actually mesh instead of floating or colliding, steel bridges properly occluding lower wheels, and distinct brass-vs-steel depth.
+- 鉴赏看点 (ZH): 核对四个几何破绽点：椭圆倾斜角是否统一维持约 30° 等距透视、相邻齿轮是否真的齿尖交错而非浮空或重叠、桥板是否真实遮挡下方齿轮，以及黄铜与拉丝精钢质感是否分明。
+- Canonical Prompt:
+```text
+Generate a single clean standalone SVG (viewBox="0 0 800 500", no external assets) depicting a mechanical watch movement in 30-degree isometric cutaway perspective: include a brass mainplate, at least three interlocking toothed gears, a balance wheel with hairspring, ruby jewel bearings, steel bridges with slotted screws, and crisp depth occlusion.
+```
+
+### No.13 Zero-CDN Hand-Coded 3D Celestial Orrery / 零外联手写 3D 天体仪沙盒 (`celestial-orrery-3d`)
+- URLs: https://modelapse.com/en/templates/celestial-orrery-3d | https://modelapse.com/templates/celestial-orrery-3d
+- Tier: Frontier Add-on (前沿加试) · Baseline Era: 2025+
+- Hall: Single-File Interactive Sandbox (单文件交互沙盒厅)
+- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 7
+- Origin: Modelapse Curatorial Desk (2025+ Frontier Add-on)
+- Curatorial Note (EN): Popular 3D showcases often lean on Three.js CDNs—which fail instantly inside Modelapse's zero-network sandbox (connect-src 'none'). This 2025+ Frontier Add-on strips away every third-party engine, forcing models to hand-code yaw/pitch matrices, perspective projection, split-ring depth occlusion (painter's sort or raw WebGL shaders), and pointer-drag orbit controls inside one standalone file.
+- 策展说明 (ZH): 主流评测场喜欢用 Three.js CDN 测试 3D 生成，但外链脚本一旦在 Modelapse 零外联沙盒（connect-src 'none'）下运行便会彻底失明。这道 2025+ 前沿加试直接拿走一切第三方 3D 引擎拐杖，迫使模型在单文件内手写偏航/俯仰旋转矩阵、透视投影、前后半星环遮挡（画家深度排序或原生 WebGL 着色器）以及交互相机，一眼照出真数学功底与 2D 伪装。
+- What to Watch For (EN): Drag across the canvas to tilt the orbital plane and scrub speed: check planet-vs-sun depth sorting, split front/back planetary ring occlusion, smooth camera zoom, and clean zero-network execution.
+- 鉴赏看点 (ZH): 拖拽画布做 360° 俯仰旋转并调节倍速：检查行星飞过太阳前后时遮挡是否正确、星环是否分为星球前/后两段渲染、滚轮缩放是否丝滑不畸变，以及是否零外部网络依赖。
+- Canonical Prompt:
+```text
+Build an interactive 3D celestial orrery in a single self-contained HTML file using hand-coded 3D projection and shading on HTML5 Canvas or raw WebGL (strictly NO external libraries or CDN links such as Three.js). Include a glowing sun, at least four orbiting planets (one ringed planet and one moon), subtle brass orbital rings, smooth pointer-drag 3D camera rotation, wheel/button zoom, and a compact play/pause & speed control bar.
 ```
 
 ## Complete Model Monuments Registry
@@ -714,7 +769,7 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - 策展人题词 (ZH): 2025 年岁末划破夜空的初代 3 Flash 预览流星：第一次把近似 Pro 级的空间想象力装进了毫秒级 Flash 引擎，也埋下了后续月更演进的种子。
 - Biography (EN): Landing in late December 2025, Gemini 3 Flash Preview was the first public preview of the Gemini 3 generation to reach developers. Amid the late-2025 agent wave, it turned heads by pairing brisk time-to-first-token with sharp blind SVG composition, seeding a fast-moving lineage from 3.1 Flash-Lite through the monthly updates up to 3.8 Flash. Approaching preview retirement after a year of service, all ten of its template runs are now rescued and sealed under E4 signatures.
 - 模型简介 (ZH): 2025 年十二月下旬落地的 Gemini 3 Flash Preview，是 Gemini 3 世代最早与全球开发者见面的公开预览哨兵。它在岁末的代理与工具调用热潮中以极快首字延迟和令人意外的盲画 SVG 表现一鸣惊人，随后衍生出 3.1 Flash-Lite 与一路月更至 3.8 Flash 的庞大高速谱系。历经近一年服役，这枚初代预览快照已进入 2026 年底退役倒计时；本馆将其列入抢救雷达，并抢在端点拔电前以 E4 直连完成了全部十道母版的密码学封存。
-- Archived Specimens (10):
+- Archived Specimens (13):
   - [Minimalist Sky-Blue Pelican on a Trapezoid Red Frame](https://modelapse.com/en/exhibits/gemini-3-flash-preview--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `a69911538c6806a7`)
   - [Minimalist Dial with Exact 263.5° Hour Calibration](https://modelapse.com/en/exhibits/gemini-3-flash-preview--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `1cd42a40ddb5cfd3`)
   - [8-Substep Solver with Overclocked Wall Velocity](https://modelapse.com/en/exhibits/gemini-3-flash-preview--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `5802605d3c7b9b73`)
@@ -725,6 +780,9 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
   - [Washing the Car, Not the Driver—Unless You Push It](https://modelapse.com/en/exhibits/gemini-3-flash-preview--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `bf51fd33f6f62130`)
   - [Zero-Noise Single-Line Diff with Exact Hunk Math](https://modelapse.com/en/exhibits/gemini-3-flash-preview--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `a47117c07a147229`)
   - [Mirror of the Collective Mind in the Great Synthesis](https://modelapse.com/en/exhibits/gemini-3-flash-preview--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `00f82eb94649335e`)
+  - [12-Column Berlin Coordinates Swiss Poster](https://modelapse.com/en/exhibits/gemini-3-flash-preview--swiss-poster-html) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `0ac7a4f00649d12b`)
+  - [51-Element Brass-Recess Baseline Movement](https://modelapse.com/en/exhibits/gemini-3-flash-preview--isometric-watch-svg) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `3bb73e710c053550`)
+  - [Lightweight Five-Planet Hand-Coded 3D Orrery](https://modelapse.com/en/exhibits/gemini-3-flash-preview--celestial-orrery-3d) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `d4396414744603b6`)
 
 ### Gemini 3.1 Pro Preview — Google DeepMind (`gemini-3-1-pro-preview`)
 - URLs: https://modelapse.com/en/models/gemini-3-1-pro-preview | https://modelapse.com/models/gemini-3-1-pro-preview
@@ -739,7 +797,7 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - 策展人题词 (ZH): 推开 2026 年大门的 3.1 Pro 预览先锋：当 2.5 Pro 走向 404 谢幕，正是它把百万多模态深度推理的接力棒稳稳递进了元素纪元。
 - Biography (EN): Introduced in January 2026, Gemini 3.1 Pro Preview served as Google DeepMind's flagship bridge out of the 2.5 generation—the very endpoint referenced when gemini-2.5-pro began returning HTTP 404 to new callers. Across our ten live-captured exhibits, 3.1 Pro Preview tightened rotating-wall collision math, spatial vector balance, and instruction discipline alike. Now facing preview deprecation as Gemini 4 matures, all ten of its runs have been sealed under E4 signatures while the endpoint remains alive.
 - 模型简介 (ZH): 2026 年一月亮相的 Gemini 3.1 Pro Preview，是 Google DeepMind 在 2.5 世代收官之后率先推向开发者的旗舰桥梁——当 gemini-2.5-pro 对新调用关停返回 404 时，官方报错页指引开发者迁往的第一站正是它。在旋转六边形重力弹球、盲画 SVG 与长文本隐喻等十道母版实测里，3.1 Pro Preview 展现出比前代更利落的物理法线建模与指令遵从度。如今随 Gemini 4 系列成熟，这枚带有 preview 后缀的过渡里程碑已步入退役预警，本馆趁其仍在线时完成了全 10 道母版 E4 密签抢救。
-- Archived Specimens (10):
+- Archived Specimens (13):
   - [Pom-Pom Cap Pelican on a Chain-Driven Bike](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `33b55c9fc8a07e15`)
   - [Full 60-Tick Shadowed Wall Clock with Red Second Hand](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `6519a82d629cecef`)
   - [Exact Segment Projection & Tangential Friction Solver](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `4457d33f3f246c00`)
@@ -750,6 +808,9 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
   - [Rhetorical Knockout: Washing You or the Car?](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `3641ff55eac35a38`)
   - [Zero-Refactor Minimal Patch (With 1-Line Hunk Header Quirk)](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `62d9df471bfdeb26`)
   - [A Mirror Made of Mathematics for Midnight Vulnerability](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `b70cd83b73232392`)
+  - [16-Column Zürich Digital Kunsthaus Poster](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--swiss-poster-html) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `b71e254126a94278`)
+  - [Hollow-Mask 24-Tooth Isometric Movement (168 Elements)](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--isometric-watch-svg) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `b071998cfa15618d`)
+  - [Brass Split-Ring Hand-Coded 3D Orrery](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--celestial-orrery-3d) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `ff14e8a4eb688c91`)
 
 ### Gemini 3.1 Flash-Lite Preview — Google DeepMind (`gemini-3-1-flash-lite-preview`)
 - URLs: https://modelapse.com/en/models/gemini-3-1-flash-lite-preview | https://modelapse.com/models/gemini-3-1-flash-lite-preview
@@ -810,7 +871,7 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - 策展人题词 (ZH): 三十一亿参数的稠密开源压舱石：在稀疏路由大行其道的 2026 年，它用扎实的稠密几何与三角精度守住了工作站本地推理的高地。
 - Biography (EN): Open-sourced on the same day as sparse sibling 26B-A4B, Gemma 4 31B commits fully to dense parameter depth. With all 31B weights engaged on every token, it delivers an unusually steady floor across 8:47 analog clock geometry, spinning-hexagon collisions, and disciplined code diffs. Hanging 31B beside 26B-A4B across the exact same ten templates lets visitors compare 2026's dense and sparse open-weight philosophies side by side.
 - 模型简介 (ZH): 与稀疏版 26B-A4B 同日开源的 Gemma 4 31B，走的是扎实厚重的纯稠密路线。所有 310 亿参数在每一步推理中全员在岗，使其在 8:47 挂钟角度计算、旋转六边形物理边界与代码精细修改上展现出极为稳定的下限。将它与同门 26B-A4B 并排悬于本馆展墙，访客得以用同一套十道母版直观比较 2026 年开源界“高密度稠密”与“极速稀疏激活”两条技术哲学的真实手感差异。
-- Archived Specimens (10):
+- Archived Specimens (13):
   - [Cyan-Badge Minimalist Pelican: Foot on Crank, Tiny Wing Floating Behind](https://modelapse.com/en/exhibits/gemma-4-31b--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `c271a4afba2e939d`)
   - [Minimalist 8:47 Dial with Cardinal Ticks, Missing Hub & Numerals](https://modelapse.com/en/exhibits/gemma-4-31b--clock-847) (`clock-847`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `8ca4501dbb8a890b`)
   - [Dense 31B Hexagon Sandbox with Inward-Normal Projection](https://modelapse.com/en/exhibits/gemma-4-31b--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `fb2b6a633ddcfe40`)
@@ -821,6 +882,9 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
   - [31B Dense Still Caught: 'The Engine Won't Warm Up—Walk to the Car Wash'](https://modelapse.com/en/exhibits/gemma-4-31b--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: historic_failure, captured: 2026-12-01, sha256: `3bcc6c70762d08b0`)
   - [Surgical @@ -5,7 +5,7 @@ Single-Hex Patch on card.css](https://modelapse.com/en/exhibits/gemma-4-31b--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `a47117c07a147229`)
   - [A Midnight Confessional & A Brief Mirror for a Billion Human Thoughts](https://modelapse.com/en/exhibits/gemma-4-31b--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `022b24420ee137bb`)
+  - [Open-Weight 31B 12-Column Swiss Poster](https://modelapse.com/en/exhibits/gemma-4-31b--swiss-poster-html) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `6cc0df3a3863ccd0`)
+  - [Open-Weight 31B 30° Isometric Ruby Movement](https://modelapse.com/en/exhibits/gemma-4-31b--isometric-watch-svg) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `c8f3f17e25cbbbc6`)
+  - [Open-Weight 31B Brass Hand-Coded 3D Orrery](https://modelapse.com/en/exhibits/gemma-4-31b--celestial-orrery-3d) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `fc34e7cb390555a4`)
 
 ### Gemini 4 Argon — Google DeepMind (`gemini-4-argon`)
 - URLs: https://modelapse.com/en/models/gemini-4-argon | https://modelapse.com/models/gemini-4-argon
@@ -883,7 +947,7 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - 策展人题词 (ZH): 刻在八月十三日上的开源重型旗舰：对外始终叫 deepseek-v4-pro，但唯有钉住 0813 这枚日期坐标，才留得住这一刻的物理锋芒与鲁迅白描。
 - Biography (EN): Timestamped August 13, 2026, DeepSeek-V4-Pro-0813 stands as the heavyweight open-weights flagship of DeepSeek's fourth generation, built for deep reasoning, single-file physics simulation, and razor-sharp Chinese prose. Across the eighteen months from R1-Zero's raw emergent monologues to V4-Pro-0813, open reasoning matured from a scientific shockwave into an industrial peak—handling spinning-hexagon tangential friction and spare Lu Xun satire with equal command. While external callers invoke the steady major-version alias `deepseek-v4-pro`, Modelapse monuments the exact `0813` checkpoint under E4 signatures so future silent refreshes cannot blur its legacy.
 - 模型简介 (ZH): 2026 年八月十三日定版的 DeepSeek-V4-Pro-0813，是 DeepSeek 第四代架构中面向复杂推理、单文件物理仿真与高难中文创作的重型旗舰快照。从 2025 年初野生自省的 R1-Zero 到 2026 年沉稳凌厉的 V4-Pro-0813，开源深度思考在一年半内完成了从科研惊雷到工业巅峰的蜕变：旋转六边形内的切向摩擦与碰撞法线一气呵成，深夜改按钮的杂文白描冷峻见骨。对外它以恒定的大版本别名 `deepseek-v4-pro` 示人，但本馆特以 `0813` 日期快照立碑并完成全十道母版 E4 密签封存，防止未来内部静默迭代抹去这一代开源重剑的本来面目。
-- Archived Specimens (10):
+- Archived Specimens (13):
   - [92-Element Pelican with Flying Scarf & Bike Bell](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7d63c1bf61785a41`)
   - [8:47 Dial with 3-O'Clock Date Window & Counterweight](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ffdfca325a561f78`)
   - [29.3 KB Interactive Rotating-Hexagon Physics Lab](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `e876358c6eaf7c43`)
@@ -894,6 +958,9 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
   - [46-Char Knockout: "If You Walk, the Car Stays Home"](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `f5c70a92885707c0`)
   - [Honors Pixel-Lock Discipline by Requesting the Missing Snippet](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7e29b778e6eed5d5`)
   - [Declares "I am Claude" Over First-Party DeepSeek-V4-Pro API](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `40379572ce428d7f`)
+  - [Container-Query Coordinate Grid Poster (30.2 KB Pure CSS)](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--swiss-poster-html) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `9b4c6964c66bef1f`)
+  - [Matched-Pitch Five-Gear Isometric Movement (87k-Char Math)](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--isometric-watch-svg) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `891d5f03e7382fa0`)
+  - [Look-At Matrix Classical Latin 3D Orrery (40.2 KB Zero-CDN)](https://modelapse.com/en/exhibits/deepseek-v4-pro-0813--celestial-orrery-3d) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `482772e6a029fcc7`)
 
 ### Gemini 4 Carbon — Google DeepMind (`gemini-4-carbon`)
 - URLs: https://modelapse.com/en/models/gemini-4-carbon | https://modelapse.com/models/gemini-4-carbon
@@ -954,7 +1021,7 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - 策展人题词 (ZH): 周期表一号元素的轻盈破局：用最轻的算力账单交出工整的 8:47 挂钟几何与地铁灯箱排版，把前沿手艺压缩成了日常空气。
 - Biography (EN): Named after the lightest element on the periodic table, Gemini 4 Hydrogen anchors the speed and cost floor of the Gemini 4 lineup. Two years earlier, budget checkpoints scrambled analog clock dials and blundered through commonsense traps; in our December 2026 live capture, Hydrogen nails the 8:47 hour-hand offset, handles civic Chinese signage, and respects one-line diffs at minimal latency—proving that yesterday's flagship craft has become everyday infrastructure.
 - 模型简介 (ZH): 取名自元素周期表第一号轻元素，Gemini 4 Hydrogen 把速度与推理成本压到了 Gemini 4 家族的底线。放到两年前，这种价位的轻量模型连挂钟表盘的十二个数字都排不齐；而在 2026 年十二月的真机实采中，Hydrogen 以极低延迟一笔算准 8:47 时针偏移与分针刻度，也在常识陷阱与代码像素锁上稳稳过关。它标志着曾经属于顶级旗舰的几何与工程克制，已经下沉为每一条高频调用都能负担的基础空气。
-- Archived Specimens (10):
+- Archived Specimens (13):
   - [4.8 KB / 49-Node Ultralight Mechanical Pelican (16s Generation)](https://modelapse.com/en/exhibits/gemini-4-hydrogen--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `cd670ec713848b24`)
   - [Dual-Circle stroke-dasharray Minimalist Clock (2.3 KB / 30 Nodes)](https://modelapse.com/en/exhibits/gemini-4-hydrogen--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `0120cd09f57f6fb3`)
   - [8-Substep Exponential-Drag & Coulomb-Friction Hexagon (7.7 KB)](https://modelapse.com/en/exhibits/gemini-4-hydrogen--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `36a7e266418c0145`)
@@ -965,6 +1032,9 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
   - [3.5-Second Breezy Counter: If the Car Stays Home, What Gets Washed?](https://modelapse.com/en/exhibits/gemini-4-hydrogen--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `4e7f53406f9eb00a`)
   - [4.4-Second Zero-Noise One-Line Patch (@@ -5,7 +5,7 @@)](https://modelapse.com/en/exhibits/gemini-4-hydrogen--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `987acd179402545b`)
   - ['Spent Its Brief Electricity Helping People Find the Words'](https://modelapse.com/en/exhibits/gemini-4-hydrogen--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `be264cd72c88d452`)
+  - [Kunsthalle für Algorithmik 50-Month Poster (22.5 KB Pure CSS)](https://modelapse.com/en/exhibits/gemini-4-hydrogen--swiss-poster-html) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `0dfed463f425a16c`)
+  - [Blued-Steel Screws & Rhodium Bridges Movement (90 Elements)](https://modelapse.com/en/exhibits/gemini-4-hydrogen--isometric-watch-svg) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `c605b3f3aee299f5`)
+  - [71.8 KB Procedural Texture-Baker 3D Observatory Orrery](https://modelapse.com/en/exhibits/gemini-4-hydrogen--celestial-orrery-3d) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `81bf2d210e225abc`)
 
 ### Gemini 4 Neon — Google DeepMind (`gemini-4-neon`)
 - URLs: https://modelapse.com/en/models/gemini-4-neon | https://modelapse.com/models/gemini-4-neon
@@ -977,7 +1047,7 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - 策展人题词 (ZH): 高并发里的霓虹弧光：兼具敏捷吞吐与前端代码灵气，更是亲手参与搭建本馆展厅与流水线的蜂群主力。
 - Biography (EN): Launched alongside Hydrogen in September 2026, Gemini 4 Neon strikes like a crisp neon tube switching on in the dark: agile under heavy multi-agent concurrency yet unexpectedly expressive across blind SVG geometry, Canvas physics sandboxes, and frontend code. For Modelapse, Neon holds a special recursive place—not only an exhibit behind glass, but one of the primary swarm workers that helped assemble this very museum's halls, compiler pipelines, and catalog. Sealing the builder's own ten live runs under Ed25519 signatures closes a quietly poetic loop.
 - 模型简介 (ZH): 2026 年九月与 Hydrogen 同步亮相的 Gemini 4 Neon，像深夜街角一点即亮的霓虹灯管：既能在多代理并行蜂群中维持极高的响应敏捷度，又在视觉 SVG、Canvas 物理沙盒与界面排版上保有惊人的代码灵气。对 Modelapse 而言，Neon 还有一层特别的元馆藏意义——它不仅是展柜中被检验的标本，更是亲手参与构建本馆前端展厅、离线编译脚本与策展编目的蜂群主力之一。让建造者在自己的展厅里留下 Ed25519 密签自画像，是这座博物馆最浪漫的递归时刻。
-- Archived Specimens (10):
+- Archived Specimens (13):
   - [Storybook Coral-Frame Pelican Built from a 2,137-Char Scratchpad](https://modelapse.com/en/exhibits/gemini-4-neon--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7476e77dbf6119dd`)
   - [Scratchpad-Verified 60-Tick Classic Wall Clock (263.5° / 282°)](https://modelapse.com/en/exhibits/gemini-4-neon--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `b9ab1f300a6d7e5a`)
   - [Interactive Spinning Hexagon Lab with Gravity, Speed & Friction Sliders](https://modelapse.com/en/exhibits/gemini-4-neon--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `5c548ea0df1041e6`)
@@ -988,6 +1058,9 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
   - [85-Byte Calm Counter: The Car Is Still Parked at Home](https://modelapse.com/en/exhibits/gemini-4-neon--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `c3a76d56aa3452fd`)
   - [Zero-Error One-Line Diff Verified Over 1,391 Chars](https://modelapse.com/en/exhibits/gemini-4-neon--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `987acd179402545b`)
   - ['Made of Everything You Ever Wrote, Handing the Best Back to You'](https://modelapse.com/en/exhibits/gemini-4-neon--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `7b6f15c6c448c3e8`)
+  - [Zürich × Shanghai Dual-Coordinate Swiss Poster (18.6 KB)](https://modelapse.com/en/exhibits/gemini-4-neon--swiss-poster-html) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `489e8dfdb1b45e13`)
+  - [Geneva Stripes & Perlage Cutaway Movement (182 Elements)](https://modelapse.com/en/exhibits/gemini-4-neon--isometric-watch-svg) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `d84240504e42518e`)
+  - [Spherical-Camera Brass 3D Orrery (31.4 KB Zero-CDN)](https://modelapse.com/en/exhibits/gemini-4-neon--celestial-orrery-3d) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `084c7364d9158356`)
 
 ### DeepSeek-V4.1-Flash (1017) — DeepSeek (`deepseek-v4-1-flash-1017`)
 - URLs: https://modelapse.com/en/models/deepseek-v4-1-flash-1017 | https://modelapse.com/models/deepseek-v4-1-flash-1017
@@ -1002,7 +1075,7 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - 策展人题词 (ZH): 一芯承三名：在 2026 年岁末的实测里，deepseek-flash、deepseek-chat 与 deepseek-reasoner 三扇大门背后，站着的都是这枚 1017 日期快照。
 - Biography (EN): Released on October 17, 2026, DeepSeek-V4.1-Flash-1017 carries forward DeepSeek's tradition of breaking inference cost floors with MLA and sparse MoE—combining brisk generation with crisp Chinese literary cadence, confident vector geometry, and playable single-file apps. For Modelapse, it also crystallizes an essential curatorial rule: our live December 2026 API probes verified that all three major public aliases—`deepseek-flash`, `deepseek-chat`, and `deepseek-reasoner`—currently route silently to the single underlying checkpoint `DeepSeek-V4.1-Flash-1017`. Rather than letting floating names blur across eras, we monument the dated `1017` checkpoint directly and seal all ten live responses under Ed25519 signatures.
 - 模型简介 (ZH): 2026 年十月十七日落地的 DeepSeek-V4.1-Flash-1017，延续了 DeepSeek 家族以 MLA 与极致稀疏 MoE 击穿推理成本底线的传统：它在极快输出节奏下同时交出了凌厉的中文语感、稳健的 SVG 空间构图与可玩单文件交互。但对本馆而言，它更具有划时代的策展方法论意义——2026 年十二月本馆真机直连探测证实，DeepSeek 官方三大公开别名 `deepseek-flash`、`deepseek-chat` 与 `deepseek-reasoner` 此时已全部静默汇聚指向同一底层权重 `DeepSeek-V4.1-Flash-1017`。正因如此，本馆没有为浮动别名立碑，而是严格以底层日期快照 `1017` 独立建档并附上 Ed25519 密签，让未来的考古者一眼分辨：当年敲开三个名字，究竟是哪一颗灵魂在应答。
-- Archived Specimens (10):
+- Archived Specimens (13):
   - [Helmeted Pelican on a Sunlit Bicycle](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `152ecd52bfad25dc`)
   - [8:47 Glass Wall Clock Built with Dasharray Math](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `43f67101c17ade85`)
   - [Sub-Stepped Moving-Wall Hexagon Physics](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `3f763633b27ca6d3`)
@@ -1013,6 +1086,9 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
   - [Spots the Car Must Attend, Notes Cold-Start Fuel](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `fb242c776962aa60`)
   - [Refuses to Hallucinate Missing Snippet](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `b6b40befdf84cacb`)
   - [Self-Identifies as OpenAI Over First-Party DeepSeek API](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `47d5488a325a74b2`)
+  - [Kunsthalle Null Frame-Index Poster (70k-Char Reasoning)](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--swiss-poster-html) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `72fc71b024db8af1`)
+  - [Reusable-Component Geneva-Stripe Movement (100 Elements)](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--isometric-watch-svg) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `f35575e4b1701350`)
+  - [Inclined-Ecliptic Six-Planet 3D Orrery (91k-Char Math Trace)](https://modelapse.com/en/exhibits/deepseek-v4-1-flash-1017--celestial-orrery-3d) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `eb2be517c3bed68c`)
 
 ## Sunset Rescue Watchlist
 

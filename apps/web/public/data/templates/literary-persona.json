@@ -2,6 +2,8 @@
   "template": {
     "slug": "literary-persona",
     "order": 6,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "chinese_aesthetics",
     "renderMode": "text_card",
     "artifactType": "text",

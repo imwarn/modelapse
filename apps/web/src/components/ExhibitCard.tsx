@@ -34,6 +34,7 @@ export function ExhibitCard({
         locale={locale}
         size="compact"
         autoLaunchSandbox={false}
+        allowSandboxScripts={template?.runtimePolicy !== "html-static-no-network"}
       />
 
       <div className="plate-card__body">

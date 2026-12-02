@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖标准 Fetch Request/Response/Headers API
- * [OUTPUT]: 导出 SANDBOX_CSP、buildSandboxHeaders、injectSandboxTheme、applyPublicSecurityHeaders 与 applyPublicCacheControl
- * [POS]: apps/web/src/lib 的响应头与零外联沙盒安全策略模块，被 server.ts 与 sandbox.ts 共同调用
+ * [OUTPUT]: 导出 SANDBOX_CSP、SANDBOX_STATIC_HTML_CSP、buildSandboxHeaders、injectSandboxTheme、applyPublicSecurityHeaders 与 applyPublicCacheControl
+ * [POS]: apps/web/src/lib 的响应头与零外联沙盒安全策略模块，为脚本沙盒与纯静态 HTML 海报分别提供最小权限 CSP，被 server.ts 与 sandbox.ts 共同调用
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -19,6 +19,19 @@ export const SANDBOX_CSP = [
   "frame-ancestors 'self'",
 ].join("; ");
 
+export const SANDBOX_STATIC_HTML_CSP = [
+  "default-src 'none'",
+  "script-src 'none'",
+  "style-src 'unsafe-inline'",
+  "img-src data:",
+  "font-src data:",
+  "connect-src 'none'",
+  "form-action 'none'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "frame-ancestors 'self'",
+].join("; ");
+
 export const PUBLIC_CACHE_CONTROL =
   "public, max-age=300, stale-while-revalidate=86400";
 export const PUBLIC_EDGE_CACHE_CONTROL =
@@ -26,14 +39,19 @@ export const PUBLIC_EDGE_CACHE_CONTROL =
 export const SANDBOX_IMMUTABLE_CACHE_CONTROL =
   "public, max-age=31536000, immutable";
 
-export function buildSandboxHeaders(mimeType: string): Headers {
+export function buildSandboxHeaders(
+  mimeType: string,
+  options?: { readonly allowScripts?: boolean | undefined },
+): Headers {
   const contentType = mimeType.includes("charset=")
     ? mimeType
     : `${mimeType}; charset=utf-8`;
+  const csp =
+    options?.allowScripts === false ? SANDBOX_STATIC_HTML_CSP : SANDBOX_CSP;
 
   return new Headers({
     "Content-Type": contentType,
-    "Content-Security-Policy": SANDBOX_CSP,
+    "Content-Security-Policy": csp,
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "SAMEORIGIN",
     "X-Robots-Tag": "noindex, nofollow",

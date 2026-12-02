@@ -21,8 +21,8 @@
 ## 边缘安全与领域工具 (`src/lib/`)
 - `src/lib/dom-mutation-guard.ts`: 客户端 `Node.prototype.removeChild`/`insertBefore` 幂等容错守卫与可测核心，防止浏览器翻译 `<font>` 包裹或扩展节点改写触发 React 路由崩溃
 - `src/lib/request-guard.ts`: 敏感路径扫描 403 拦截器、非本地 HTTP->HTTPS 308 重定向与非规范预览域判断（`isNonCanonicalPublicHost`）
-- `src/lib/security-headers.ts`: 零外联沙盒 CSP 策略、公开页面安全/缓存头与 HTML 沙盒主题 `<meta>` 注入
-- `src/lib/sandbox.ts`: `/sandbox/:sha256` O(1) 内存映射（可选 R2 覆盖）与不可变边缘缓存响应处理器
+- `src/lib/security-headers.ts`: 零外联沙盒双层 CSP 策略（脚本沙盒 `SANDBOX_CSP` 与纯静态 HTML 无脚本 `SANDBOX_STATIC_HTML_CSP`）、公开页面安全/缓存头与 HTML 沙盒主题 `<meta>` 注入
+- `src/lib/sandbox.ts`: `/sandbox/:sha256` O(1) 内存映射（可选 R2 覆盖）、按母版 `runtimePolicy` 动态收紧静态 HTML `script-src 'none'` 与不可变边缘缓存响应处理器
 - `src/lib/i18n.ts`: 双语前缀解析（默认中文根路径与 `/en`）、路径无缝切换、日期/存续刻度格式化、无 `@` 版本徽章与全站双语文案字典
 - `src/lib/museum-types.ts`: 客户端安全的轻量 DTO 类型（含首页精简契约 `StageCheckpointBrief`/`ExhibitPreviewDTO`/`StageExhibitDTO`/`HomeTemplateBrief`/`HomeEraBrief`）、经典对决预设清单、展品纯函数筛选器、盲测洗牌器（`shuffleBlindOrder`）、文本原语推断（`inferTextArtifactLanguage`）及 `sunset-watch.json`/`curators.json`/`sources.json` 校验解析器（零快照导入）
 - `src/lib/content-json-server.ts`: 服务端静态内容 JSON 读取层（Node `fs` + Vite eager `import.meta.glob` Workers 回退），统一封装 `sunset-watch.json`、`curators.json`、`sources.json` 读取与按路由 URL 裁剪（`pickSourcesForUrls`）
@@ -55,7 +55,7 @@
 - `src/components/SourceArchiveBadge.tsx`: 外层单一「官方公告 / 出处」按钮 + Top-Layer 原生 Popover 浮层组件（零卡片撑高与英文底栏拥挤，浮层内并列提供原始官方链接、防 404 留档摘录与 Wayback 镜像双入口，支持 `@supports (position-area)` 锚定与旧浏览器居中回退）
 - `src/components/ExhibitCard.tsx`: 网格展品标本陈列卡（消费轻量 `ModelBrief`/`HomeTemplateBrief` DTO，零内联样式与零静态快照导入）
 - `src/components/ProofDrawer.tsx`: 原生 `<details>` 存证验真抽屉（SHA-256、请求别名 vs 返回快照对比、厂商追踪/响应 ID、Ed25519 Cryptographic Seal 徽章、Prompt 与跨语种伴读译文、外部出处防 404 留档、原始源码与 `<think>` 推理流）
-- `src/components/SpecimenBadges.tsx`: 溯源火漆、评判、带几何形态区分的生命周期、原型与无 `@` 版本号徽章
+- `src/components/SpecimenBadges.tsx`: 溯源火漆、评判、带几何形态区分的生命周期、原型、母版分层（`TemplateTierBadge`）与无 `@` 版本号徽章
 - `src/components/SunsetRadar.tsx`: 烟花抢救雷达展栏与社区考古遗物捐赠入口（展示 WCAG 非纯色几何状态点、倒计时纯透明度低频呼吸、倒计时/封存进度、官方公告防 404 留档与 GitHub `imwarn/modelapse` 捐赠引导）
 
 ## 双语公开路由 (`src/pages/`)
@@ -65,11 +65,11 @@
 - `src/pages/{-$locale}.eras.tsx`: AI 六章断代史时间长廊（粘性年代锚点配原生 `scroll-target-group` / `IntersectionObserver` Scroll-Spy 与 `tabIndex={-1}` 可聚焦章节、`/og/eras-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
 - `src/pages/{-$locale}.models.index.tsx`: AI 模型档案名录与交互式进化大图谱（生命周期/权重/厂商/断代筛选、名录卡片与 SVG 血缘图谱双视图切换、`?view=tree&provider=...` 查询同步、`/og/models-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
 - `src/pages/{-$locale}.models.$modelSlug.tsx`: 模型数字纪念碑详情页（生命刻度条、底层快照锚点与浮动 API 别名档案栏、双声道墓志铭、标本墙、谱系、正文内 `TechArticle`+`BreadcrumbList` JSON-LD 与模型专属 PNG OG 海报）
-- `src/pages/{-$locale}.templates.index.tsx`: 经典测试母版展厅（五厅筛选配桌面端单行吸顶筛选栏、首屏下延后渲染、`/og/templates-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
-- `src/pages/{-$locale}.templates.$templateSlug.tsx`: 母版专题一题跨代画廊（母版专属 PNG OG 海报与 `Dataset`+`BreadcrumbList` JSON-LD）
+- `src/pages/{-$locale}.templates.index.tsx`: 经典测试母版展厅（经典 10 题 / 2025+ 前沿加试层级筛选 + 五厅选择器配桌面端单行吸顶筛选栏、首屏下延后渲染、`/og/templates-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
+- `src/pages/{-$locale}.templates.$templateSlug.tsx`: 母版专题一题跨代画廊（含 `TemplateTierBadge`、2025+ 前沿加试范围说明、母版专属 PNG OG 海报与 `Dataset`+`BreadcrumbList` JSON-LD）
 - `src/pages/{-$locale}.exhibits.$exhibitId.tsx`: 单件展品沉浸鉴赏与存证页（复用对应模型 PNG OG 海报与 `CreativeWork`+`BreadcrumbList` JSON-LD）
-- `src/pages/{-$locale}.compare.tsx`: 跨代同题双栏/三栏对决台（4 组经典对决预设、纯前端随机洗牌盲测与揭晓模式、按需静态分片缓存与锁高骨架加载态、永久分享链接一键复制图标与状态确认、规范 canonical `/compare`、PNG OG 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
-- `src/pages/{-$locale}.journal.index.tsx`: 双语策展志与悼念特展目录（按专栏筛选配桌面端单行吸顶筛选栏、`/og/journal-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
+- `src/pages/{-$locale}.compare.tsx`: 跨代同题双栏/三栏对决台（7 组经典与 2025+ 前沿对决预设、分层母版选择器、纯前端随机洗牌盲测与揭晓模式、按需静态分片缓存与锁高骨架加载态、永久分享链接一键复制图标与状态确认、规范 canonical `/compare`、PNG OG 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
+- `src/pages/{-$locale}.journal.index.tsx`: 双语策展志与悼念特展目录（按专栏筛选配桌面端单行吸顶筛选栏、三栏编辑账本 `.ledger-row--journal` 配语义色专栏徽章、`/og/journal-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
 - `src/pages/{-$locale}.journal.$slug.tsx`: 策展文章正文（内嵌标本卡、正文内 `Article`+`BreadcrumbList` JSON-LD 与文章专属 PNG OG 海报）
 - `src/pages/{-$locale}.curators.tsx`: 策展人与建馆模型接力档案页（人类馆长 Warn 与历代 AI 建筑师 GPT-6.1-Sol、Gemini 4 Neon 接力履历、馆内纪念碑直链、`/og/curators-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
 - `src/pages/robots[.]txt.ts`: 按请求主机区分策略，正式域 `modelapse.com` 输出规范 Sitemap 与 `/llms.txt` GEO 附注并禁止 `/sandbox/`，非规范预览域（如 `*.workers.dev`）输出 `Disallow: /` 与 `X-Robots-Tag: noindex, nofollow` 防止重复收录
@@ -77,5 +77,6 @@
 ## 测试 (`test/`)
 - `test/web.test.ts`: 扫描拦截、HTTPS 跳转、零外联沙盒 CSP/主题注入/缓存头、双语工具与可选参数、PNG OG/Twitter/x-default/JSON-LD、`JsonLdScript`、DOM 变异守卫、`robots.txt` 规范 Sitemap 与 GEO 附注、对决预设、分片缓存与抢救雷达解析单元测试
 - `test/brand-seo-geo.test.ts`: 品牌定位与 `BrandMark`、本地化页脚统计、`imwarn/modelapse` 仓库链接、Favicon/App Icons/Manifest/WOFF2/PNG OG 二进制尺寸校验、全套 Schema.org JSON-LD、`llms*.txt`/`_headers` 校验、Archival Precision 动效令牌/节拍同步/无障碍契约与预渲染首页体积瘦身及纯净 Sitemap 回归测试
+- `test/frontier-addons.test.ts`: 覆盖 Phase 4 两层母版（Core 10 + Frontier 3）、21 件 Wave 4 E4 Ed25519 密签标本（7×3 完整矩阵）、纯静态 HTML 双层零脚本隔离（`script-src 'none'` + `sandbox=""`）、首页舞台核心优先排序、6 张前沿母版 1200×630 PNG OG 与 `llms*.txt` 校验的回归测试套件
 
 [PROTOCOL]: Update this header on change, then check GEMINI.md

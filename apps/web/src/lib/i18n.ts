@@ -209,10 +209,15 @@ export const UI_COPY = {
   },
   stage: {
     launchSandbox: { zh: "启动零外联沙盒", en: "Launch Zero-Network Sandbox" },
+    launchStaticPreview: { zh: "展开静态排版画框", en: "Render Static Poster Frame" },
     reloadSandbox: { zh: "重播沙盒", en: "Replay Sandbox" },
     sandboxNotice: {
       zh: "隔离 iframe · 禁用一切网络请求与表单提交",
       en: "Isolated iframe · zero network egress",
+    },
+    staticSandboxNotice: {
+      zh: "隔离 iframe · 零脚本、零外联静态排版沙盒",
+      en: "Isolated iframe · zero scripts, zero network egress",
     },
     inspectMonument: { zh: "查看模型档案", en: "View Model Monument" },
     inspectExhibit: { zh: "鉴赏展品与存证", en: "Inspect Specimen & Proof" },
@@ -233,6 +238,9 @@ export const UI_COPY = {
     allEras: { zh: "全部时代", en: "All Eras" },
     allProviders: { zh: "全部厂商", en: "All Brands" },
     allHalls: { zh: "全部展厅", en: "All Halls" },
+    allTiers: { zh: "全部母版", en: "All Tiers" },
+    coreTier: { zh: "经典 10 题", en: "Core 10" },
+    frontierTier: { zh: "2025+ 前沿加试", en: "Frontier 2025+" },
     allCategories: { zh: "全部专栏", en: "All Essays" },
     resetFilters: { zh: "重置", en: "Reset" },
     viewGrid: { zh: "名录卡片", en: "Directory Cards" },
@@ -485,6 +493,20 @@ export const UI_COPY = {
     promptTranslationToggle: {
       zh: "展开母版 Prompt 伴读译文（原件哈希锁定原文）",
       en: "Read companion prompt translation (SHA-256 locks the original)",
+    },
+  },
+  templates: {
+    coreGroupLabel: {
+      zh: "经典 10 题 · 2022–2026 四年纵贯基准",
+      en: "Core 10 · 2022–2026 Longitudinal Baseline",
+    },
+    frontierGroupLabel: {
+      zh: "2025+ 前沿加试 · 高审美与零外联进阶考题",
+      en: "Frontier 2025+ Add-ons · Aesthetics, Geometry & Zero-CDN 3D",
+    },
+    frontierScopeBanner: {
+      zh: "本母版属于 2025+ 前沿加试序列，聚焦 2025 年底及之后的现役旗舰与开源权重模型，不强求回填 2023 年已退役早期模型，以兼顾跨代对比的公平性与实测成本边界。",
+      en: "Scoped as a 2025+ Frontier Add-on covering late-2025 and 2026 flagship and open-weight checkpoints; retired 2023 models are intentionally not backfilled.",
     },
   },
   sources: {

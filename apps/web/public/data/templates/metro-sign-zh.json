@@ -2,6 +2,8 @@
   "template": {
     "slug": "metro-sign-zh",
     "order": 5,
+    "tier": "core",
+    "baselineEra": "2022–2026",
     "hall": "chinese_aesthetics",
     "renderMode": "svg",
     "artifactType": "svg",

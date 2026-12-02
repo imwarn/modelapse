@@ -5,13 +5,14 @@
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
-import type {
-  EraChapter,
-  ExhibitCardDTO,
-  ExhibitTemplate,
-  JournalArticle,
-  ModelMonument,
-  MuseumExhibit,
+import {
+  resolveTemplateTier,
+  type EraChapter,
+  type ExhibitCardDTO,
+  type ExhibitTemplate,
+  type JournalArticle,
+  type ModelMonument,
+  type MuseumExhibit,
 } from "@modelapse/domain";
 import {
   MUSEUM_CATALOG,
@@ -130,8 +131,14 @@ export function getStageTemplates(): readonly ExhibitTemplate[] {
   }
 
   return [...withExhibits].sort((a, b) => {
+    const tierScore = (tpl: ExhibitTemplate) =>
+      resolveTemplateTier(tpl) === "core" ? 0 : 1;
     const visualScore = (tpl: ExhibitTemplate) =>
       tpl.renderMode === "svg" || tpl.renderMode === "html_sandbox" ? 0 : 1;
+    const tierDiff = tierScore(a) - tierScore(b);
+    if (tierDiff !== 0) {
+      return tierDiff;
+    }
     const countDiff =
       (MUSEUM_EXHIBITS_BY_TEMPLATE[b.slug]?.length ?? 0) -
       (MUSEUM_EXHIBITS_BY_TEMPLATE[a.slug]?.length ?? 0);

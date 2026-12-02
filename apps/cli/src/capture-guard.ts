@@ -1,11 +1,15 @@
 /**
- * [INPUT]: 依赖 @modelapse/domain 的 ExhibitRenderMode 与 RunConfig，依赖 @modelapse/provider-adapter 的 ProviderAdapter
- * [OUTPUT]: 导出 extractExhibitPayload、validateExhibitPayload、isTransientHttpStatus、isGeminiThinkingCompatError、buildCompatFallbackAdapter 与 escalateCaptureRunConfig
- * [POS]: apps/cli 的展品提取、XML/HTML 完整性校验与容错重试守卫，供 capture.ts 在真机 E4 批量采编中防截断、防坏包与处理厂商思考参数兼容回退
+ * [INPUT]: 依赖 @modelapse/domain 的 ExhibitRenderMode、ExhibitRuntimePolicy 与 RunConfig，依赖 @modelapse/provider-adapter 的 ProviderAdapter
+ * [OUTPUT]: 导出 extractExhibitPayload、validateExhibitPayload（含 SVG 完整性、零外联 CDN 守卫与静态 HTML 无脚本校验）、isTransientHttpStatus、isGeminiThinkingCompatError、buildCompatFallbackAdapter 与 escalateCaptureRunConfig
+ * [POS]: apps/cli 的展品提取、XML/HTML 完整性与零外联 CSP 守卫，供 capture.ts 在真机 E4 批量采编中防截断、防坏包与处理厂商思考参数兼容回退
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
-import type { ExhibitRenderMode, RunConfig } from "@modelapse/domain";
+import type {
+  ExhibitRenderMode,
+  ExhibitRuntimePolicy,
+  RunConfig,
+} from "@modelapse/domain";
 import type { ProviderAdapter } from "@modelapse/provider-adapter";
 
 /* ========================================================================== */
@@ -167,10 +171,16 @@ function validateSvgWellFormedness(svg: string): PayloadValidationResult {
   return { ok: true };
 }
 
+const EXTERNAL_SCRIPT_SRC_RE = /<script\b[^>]*\bsrc\s*=\s*["']?(?:https?:)?\/\//i;
+const EXTERNAL_LINK_HREF_RE = /<link\b[^>]*\bhref\s*=\s*["']?(?:https?:)?\/\//i;
+const EXTERNAL_CSS_IMPORT_RE = /@import\s+(?:url\(\s*)?["']?(?:https?:)?\/\//i;
+const SCRIPT_TAG_RE = /<script\b/i;
+
 export function validateExhibitPayload(
   payload: string,
   renderMode: ExhibitRenderMode,
   finishReason?: string,
+  runtimePolicy?: ExhibitRuntimePolicy,
 ): PayloadValidationResult {
   if (finishReason === "length") {
     return { ok: false, reason: 'Provider stopped early with finish_reason="length"' };
@@ -188,6 +198,22 @@ export function validateExhibitPayload(
   if (renderMode === "html_sandbox") {
     if (!/<\/html>/i.test(trimmed)) {
       return { ok: false, reason: "HTML sandbox payload is missing closing </html>" };
+    }
+    if (
+      EXTERNAL_SCRIPT_SRC_RE.test(trimmed) ||
+      EXTERNAL_LINK_HREF_RE.test(trimmed) ||
+      EXTERNAL_CSS_IMPORT_RE.test(trimmed)
+    ) {
+      return {
+        ok: false,
+        reason: "HTML sandbox payload references disallowed external CDN/network resources",
+      };
+    }
+    if (runtimePolicy === "html-static-no-network" && SCRIPT_TAG_RE.test(trimmed)) {
+      return {
+        ok: false,
+        reason: "Static HTML template (html-static-no-network) must not contain <script> tags",
+      };
     }
   }
 

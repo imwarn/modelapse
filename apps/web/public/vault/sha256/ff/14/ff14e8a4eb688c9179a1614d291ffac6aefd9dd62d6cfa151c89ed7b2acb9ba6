@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive 3D Celestial Orrery</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #05050a;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            touch-action: none; /* Prevent scrolling on touch */
+        }
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            cursor: grab;
+        }
+        canvas:active {
+            cursor: grabbing;
+        }
+        #ui-container {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 20, 30, 0.85);
+            border: 1px solid #cda434;
+            border-radius: 30px;
+            padding: 10px 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 10px rgba(205, 164, 52, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        button {
+            background: none;
+            border: 1px solid #cda434;
+            color: #cda434;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: #cda434;
+            color: #000;
+        }
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 120px;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #cda434;
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #444;
+            border-radius: 2px;
+        }
+        label {
+            font-size: 12px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="orrery"></canvas>
+
+    <div id="ui-container">
+        <button id="btn-play">⏸</button>
+        <div class="control-group">
+            <label for="speed">Speed</label>
+            <input type="range" id="speed" min="0.1" max="5" step="0.1" value="1">
+        </div>
+        <div class="control-group">
+            <label for="zoom">Zoom</label>
+            <input type="range" id="zoom" min="0.3" max="3" step="0.1" value="1">
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('orrery');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height, cx, cy;
+        
+        // Camera & Interaction State
+        let pitch = Math.PI / 6; // X-axis rotation
+        let yaw = 0;             // Y-axis rotation
+        let zoom = 1;
+        let isDragging = false;
+        let lastX, lastY;
+        
+        // Time & Animation State
+        let time = 0;
+        let isPlaying = true;
+        let speedMultiplier = 1;
+
+        // UI Elements
+        const btnPlay = document.getElementById('btn-play');
+        const sliderSpeed = document.getElementById('speed');
+        const sliderZoom = document.getElementById('zoom');
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            cx = width / 2;
+            cy = height / 2;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Celestial Bodies Definition
+        const bodies = [
+            { id: 'sun', r: 45, dist: 0, speed: 0, color: '#ffcc00', type: 'star' },
+            { id: 'mercury', r: 6, dist: 90, speed: 0.04, color: '#a8a8a8', type: 'planet' },
+            { id: 'earth', r: 12, dist: 150, speed: 0.025, color: '#4b95f9', type: 'planet', hasMoon: true },
+            { id: 'moon', r: 3.5, dist: 22, speed: 0.1, color: '#d0d0d0', type: 'moon', parent: 'earth' },
+            { id: 'mars', r: 9, dist: 210, speed: 0.02, color: '#e27b58', type: 'planet' },
+            { id: 'saturn', r: 18, dist: 320, speed: 0.01, color: '#e3cda4', type: 'planet', hasRings: true }
+        ];
+
+        // 3D Math Helpers
+        function rotate3D(x, y, z, pitch, yaw) {
+            // Rotate around X (pitch)
+            let cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+            let y1 = y * cosP - z * sinP;
+            let z1 = y * sinP + z * cosP;
+            
+            // Rotate around Y (yaw)
+            let cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+            let x2 = x * cosY + z1 * sinY;
+            let z2 = -x * sinY + z1 * cosY;
+            
+            return { x: x2, y: y1, z: z2 };
+        }
+
+        function project(x, y, z) {
+            // Simple orthographic projection with scale
+            const scale = zoom;
+            return {
+                x: cx + x * scale,
+                y: cy + y * scale,
+                z: z, // Keep Z for sorting
+                scale: scale
+            };
+        }
+
+        // Draw Brass Orbital Rings
+        function drawOrbit(dist) {
+            ctx.beginPath();
+            const segments = 64;
+            for (let i = 0; i <= segments; i++) {
+                const angle = (i / segments) * Math.PI * 2;
+                const bx = Math.cos(angle) * dist;
+                const bz = Math.sin(angle) * dist;
+                const rotated = rotate3D(bx, 0, bz, pitch, yaw);
+                const proj = project(rotated.x, rotated.y, rotated.z);
+                
+                if (i === 0) ctx.moveTo(proj.x, proj.y);
+                else ctx.lineTo(proj.x, proj.y);
+            }
+            ctx.strokeStyle = 'rgba(205, 164, 52, 0.25)'; // Brass color
+            ctx.lineWidth = 1.5 * zoom;
+            ctx.stroke();
+        }
+
+        // Main Render Loop
+        function render() {
+            ctx.clearRect(0, 0, width, height);
+            
+            if (isPlaying) {
+                time += 0.5 * speedMultiplier;
+            }
+
+            // Calculate 3D positions
+            const positions = {};
+            bodies.forEach(b => {
+                let x = 0, y = 0, z = 0;
+                if (b.type === 'planet' || b.type === 'star') {
+                    x = Math.cos(time * b.speed) * b.dist;
+                    z = Math.sin(time * b.speed) * b.dist;
+                } else if (b.type === 'moon') {
+                    const parent = positions[b.parent];
+                    x = parent.x + Math.cos(time * b.speed) * b.dist;
+                    z = parent.z + Math.sin(time * b.speed) * b.dist;
+                }
+                positions[b.id] = { x, y, z };
+            });
+
+            // Draw Orbits first (background)
+            bodies.forEach(b => {
+                if (b.type === 'planet') drawOrbit(b.dist);
+            });
+
+            // Prepare render list for Z-sorting (Painter's Algorithm)
+            let renderList = [];
+
+            bodies.forEach(b => {
+                const pos = positions[b.id];
+                const rotated = rotate3D(pos.x, pos.y, pos.z, pitch, yaw);
+                
+                if (b.hasRings) {
+                    // Split Saturn's rings into back and front for proper occlusion
+                    renderList.push({ type: 'ring', part: 'back', body: b, pos: pos, z: rotated.z - b.r });
+                    renderList.push({ type: 'ring', part: 'front', body: b, pos: pos, z: rotated.z + b.r });
+                }
+                
+                renderList.push({
+                    type: 'body',
+                    body: b,
+                    pos: pos,
+                    rotated: rotated,
+                    z: rotated.z
+                });
+            });
+
+            // Sort by Z depth (furthest first)
+            renderList.sort((a, b) => a.z - b.z);
+
+            // Draw sorted elements
+            renderList.forEach(item => {
+                if (item.type === 'body') {
+                    const b = item.body;
+                    const proj = project(item.rotated.x, item.rotated.y, item.rotated.z);
+                    const r = b.r * proj.scale;
+
+                    if (b.type === 'star') {
+                        // Glowing Sun
+                        const grad = ctx.createRadialGradient(proj.x, proj.y, r * 0.1, proj.x, proj.y, r * 2.5);
+                        grad.addColorStop(0, '#ffffff');
+                        grad.addColorStop(0.2, b.color);
+                        grad.addColorStop(0.5, 'rgba(255, 150, 0, 0.4)');
+                        grad.addColorStop(1, 'rgba(255, 150, 0, 0)');
+                        
+                        ctx.beginPath();
+                        ctx.arc(proj.x, proj.y, r * 2.5, 0, Math.PI * 2);
+                        ctx.fillStyle = grad;
+                        ctx.fill();
+                    } else {
+                        // 3D Shaded Planet/Moon
+                        // Calculate light direction from sun (0,0,0)
+                        const sunRotated = rotate3D(0, 0, 0, pitch, yaw);
+                        const sunProj = project(sunRotated.x, sunRotated.y, sunRotated.z);
+                        
+                        // Angle towards sun for gradient highlight
+                        const angleToSun = Math.atan2(sunProj.y - proj.y, sunProj.x - proj.x);
+                        const hx = proj.x + Math.cos(angleToSun) * r * 0.5;
+                        const hy = proj.y + Math.sin(angleToSun) * r * 0.5;
+
+                        const grad = ctx.createRadialGradient(hx, hy, r * 0.1, proj.x, proj.y, r);
+                        grad.addColorStop(0, b.color);
+                        grad.addColorStop(0.8, darken(b.color, 0.5));
+                        grad.addColorStop(1, '#000000');
+
+                        ctx.beginPath();
+                        ctx.arc(proj.x, proj.y, r, 0, Math.PI * 2);
+                        ctx.fillStyle = grad;
+                        ctx.fill();
+                    }
+                } else if (item.type === 'ring') {
+                    // Draw Saturn's Rings
+                    const b = item.body;
+                    const pos = item.pos;
+                    const segments = 40;
+                    const ringR1 = b.r * 1.4;
+                    const ringR2 = b.r * 2.2;
+                    
+                    ctx.lineWidth = (ringR2 - ringR1) * zoom;
+                    ctx.strokeStyle = 'rgba(200, 180, 150, 0.6)';
+                    
+                    ctx.beginPath();
+                    // Draw half the ring based on part (back or front)
+                    const startIdx = item.part === 'back' ? 0 : segments / 2;
+                    const endIdx = item.part === 'back' ? segments / 2 : segments;
+                    
+                    for (let i = startIdx; i <= endIdx; i++) {
+                        const angle = (i / segments) * Math.PI * 2;
+                        // Ring is flat on XZ plane
+                        const rx = pos.x + Math.cos(angle) * ((ringR1 + ringR2)/2);
+                        const rz = pos.z + Math.sin(angle) * ((ringR1 + ringR2)/2);
+                        
+                        const rotated = rotate3D(rx, pos.y, rz, pitch, yaw);
+                        const proj = project(rotated.x, rotated.y, rotated.z);
+                        
+                        if (i === startIdx) ctx.moveTo(proj.x, proj.y);
+                        else ctx.lineTo(proj.x, proj.y);
+                    }
+                    ctx.stroke();
+                }
+            });
+
+            requestAnimationFrame(render);
+        }
+
+        // Helper to darken hex colors for shading
+        function darken(hex, factor) {
+            let r = parseInt(hex.slice(1, 3), 16);
+            let g = parseInt(hex.slice(3, 5), 16);
+            let b = parseInt(hex.slice(5, 7), 16);
+            r = Math.floor(r * factor);
+            g = Math.floor(g * factor);
+            b = Math.floor(b * factor);
+            return `rgb(${r},${g},${b})`;
+        }
+
+        // Interaction Events
+        canvas.addEventListener('pointerdown', e => {
+            isDragging = true;
+            lastX = e.clientX;
+            lastY = e.clientY;
+        });
+
+        window.addEventListener('pointerup', () => isDragging = false);
+        
+        window.addEventListener('pointermove', e => {
+            if (!isDragging) return;
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            yaw -= dx * 0.01;
+            pitch -= dy * 0.01;
+            // Clamp pitch to avoid flipping
+            pitch = Math.max(-Math.PI/2 + 0.1, Math.min(Math.PI/2 - 0.1, pitch));
+            lastX = e.clientX;
+            lastY = e.clientY;
+        });
+
+        canvas.addEventListener('wheel', e => {
+            e.preventDefault();
+            zoom -= e.deltaY * 0.001;
+            zoom = Math.max(0.3, Math.min(3, zoom));
+            sliderZoom.value = zoom;
+        }, { passive: false });
+
+        // UI Events
+        btnPlay.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            btnPlay.textContent = isPlaying ? '⏸' : '▶';
+        });
+
+        sliderSpeed.addEventListener('input', e => {
+            speedMultiplier = parseFloat(e.target.value);
+        });
+
+        sliderZoom.addEventListener('input', e => {
+            zoom = parseFloat(e.target.value);
+        });
+
+        // Start
+        render();
+    </script>
+</body>
+</html>

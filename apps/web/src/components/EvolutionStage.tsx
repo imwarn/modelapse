@@ -73,56 +73,23 @@ function formatFrameNumber(index: number): string {
 
 function PrevIcon() {
   return (
-    <svg
-      width={15}
-      height={15}
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M10.5 3.5L6 8l4.5 4.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <path d="M10.5 3.5L6 8l4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function NextIcon() {
   return (
-    <svg
-      width={15}
-      height={15}
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M5.5 3.5L10 8l-4.5 4.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+      <path d="M5.5 3.5L10 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function PlayIcon() {
   return (
-    <svg
-      width={14}
-      height={14}
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg width={14} height={14} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
       <path d="M4.5 3.2L13 8l-8.5 4.8V3.2z" fill="currentColor" />
     </svg>
   );
@@ -130,23 +97,9 @@ function PlayIcon() {
 
 function PauseIcon() {
   return (
-    <svg
-      width={14}
-      height={14}
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg width={14} height={14} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
       <rect x="4" y="3.2" width="2.8" height="9.6" rx="0.6" fill="currentColor" />
-      <rect
-        x="9.2"
-        y="3.2"
-        width="2.8"
-        height="9.6"
-        rx="0.6"
-        fill="currentColor"
-      />
+      <rect x="9.2" y="3.2" width="2.8" height="9.6" rx="0.6" fill="currentColor" />
     </svg>
   );
 }
@@ -509,6 +462,9 @@ export function EvolutionStage({
               locale={locale}
               size="default"
               autoLaunchSandbox={currentExhibit.renderMode === "html_sandbox"}
+              allowSandboxScripts={
+                activeTemplate.runtimePolicy !== "html-static-no-network"
+              }
               revealOnChange={hasStepped}
             />
           ) : failedSlug === activeSlug ? (

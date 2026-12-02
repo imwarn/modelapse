@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIME-LAPSE: AI 2022–2026 Poster</title>
+    <style>
+        /* 
+           SWISS INTERNATIONAL TYPOGRAPHIC STYLE 
+           Principles: Asymmetry, Grid-based, Sans-serif, Objectivity
+        */
+        
+        :root {
+            --bg-color: #f2f0e9; /* Archival Paper */
+            --text-color: #1a1a1a; /* Carbon Black */
+            --accent-color: #d32f2f; /* Swiss Red */
+            --grid-gap: 20px;
+            --border-weight: 1px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: var(--text-color);
+        }
+
+        /* 16:10 Frame */
+        .poster {
+            background-color: var(--bg-color);
+            width: 80vh; /* Maintains 16:10 ratio relative to height */
+            aspect-ratio: 16 / 10;
+            position: relative;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(12, 1fr);
+            gap: var(--grid-gap);
+        }
+
+        /* Geometric Rules */
+        .rule {
+            background-color: var(--text-color);
+            height: var(--border-weight);
+            width: 100%;
+        }
+
+        .vertical-rule {
+            background-color: var(--text-color);
+            width: var(--border-weight);
+            height: 100%;
+        }
+
+        /* Typography Hierarchy */
+        .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .meta {
+            font-size: 11px;
+            line-height: 1.4;
+            font-weight: 400;
+        }
+
+        .title-main {
+            font-size: 8vw;
+            font-weight: 900;
+            line-height: 0.85;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            word-wrap: break-word;
+        }
+
+        .title-sub {
+            font-size: 2.5vw;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            margin-top: 10px;
+        }
+
+        .date-block {
+            font-size: 1.5vw;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* Grid Positioning */
+        .header-meta {
+            grid-column: 1 / 4;
+            grid-row: 1 / 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .main-title-container {
+            grid-column: 1 / 11;
+            grid-row: 2 / 7;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .chinese-title {
+            grid-column: 1 / 6;
+            grid-row: 7 / 8;
+            font-size: 2vw;
+            font-weight: 700;
+            border-left: 8px solid var(--accent-color);
+            padding-left: 15px;
+            align-self: center;
+        }
+
+        .date-section {
+            grid-column: 10 / 13;
+            grid-row: 7 / 9;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            text-align: right;
+        }
+
+        .description-block {
+            grid-column: 6 / 11;
+            grid-row: 9 / 12;
+            font-size: 12px;
+            line-height: 1.6;
+            text-align: justify;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .footer-coords {
+            grid-column: 1 / 13;
+            grid-row: 12 / 13;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-family: monospace;
+            font-size: 9px;
+            text-transform: uppercase;
+        }
+
+        .accent-box {
+            grid-column: 11 / 12;
+            grid-row: 2 / 4;
+            background-color: var(--accent-color);
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Decorative coordinates */
+        .coord {
+            position: absolute;
+            font-family: monospace;
+            font-size: 8px;
+            color: #888;
+        }
+        .c1 { top: 40px; right: 40px; }
+        .c2 { bottom: 40px; left: 40px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="poster">
+        <!-- Coordinates -->
+        <div class="coord c1">REF: 2026.04.12 // AXIS_01</div>
+        <div class="coord c2">LAT: 47.3769° N, LON: 8.5417° E</div>
+
+        <!-- Header Meta -->
+        <div class="header-meta">
+            <div class="label" style="color: var(--accent-color);">Exhibition</div>
+            <div class="meta">
+                INSTITUTE OF DIGITAL<br>
+                MORPHOLOGY / HALL B
+            </div>
+        </div>
+
+        <!-- Main Title -->
+        <div class="main-title-container">
+            <h1 class="title-main">TIME<br>LAPSE</h1>
+            <div class="title-sub">AI 2022—2026</div>
+        </div>
+
+        <!-- Accent Element -->
+        <div class="accent-box"></div>
+
+        <!-- Chinese Subtitle -->
+        <div class="chinese-title">
+            算法延时特展
+        </div>
+
+        <!-- Date Section -->
+        <div class="date-section">
+            <div class="label">Duration</div>
+            <div class="date-block">OCT 12 — DEC 20<br>2026</div>
+        </div>
+
+        <!-- Description -->
+        <div class="description-block">
+            <div class="rule" style="margin-bottom: 15px; width: 30%;"></div>
+            <p class="meta">
+                A comprehensive retrospective analyzing the rapid evolution of generative latent spaces. 
+                From the initial diffusion breakthroughs of 2022 to the autonomous cognitive architectures of 2026. 
+                This exhibition maps the trajectory of synthetic intelligence through a series of temporal slices, 
+                exploring the intersection of algorithmic precision and human perception.
+            </p>
+            <p class="meta" style="margin-top: 20px; font-weight: 700;">
+                CURATED BY: DR. ELARA VANCE / ARCHIVE 09
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-coords">
+            <div>
+                <span class="label">Catalog No:</span> TL-26-001
+            </div>
+            <div style="text-align: right;">
+                <span class="label">Grid System:</span> 12-Col Asymmetric / Swiss-Int
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
