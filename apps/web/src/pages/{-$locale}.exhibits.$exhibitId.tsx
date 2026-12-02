@@ -70,7 +70,7 @@ export const Route = createFileRoute("/{-$locale}/exhibits/$exhibitId")({
 
 function ExhibitDetailPage() {
   const { locale } = Route.useParams();
-  const { exhibit, model, template } = Route.useLoaderData();
+  const { exhibit, model, template, sourceArchive } = Route.useLoaderData();
   const ogImagePath = `/og/models/${exhibit.modelSlug}-${locale}.png`;
   const exhibitJsonLd = buildGraphJsonLd(
     buildExhibitJsonLd({
@@ -117,7 +117,10 @@ function ExhibitDetailPage() {
           {template ? <VersionBadge version={template.version} /> : null}
         </div>
 
-        <h1 className="display-title" style={{ marginTop: "0.7rem" }}>
+        <h1
+          className="display-title display-title--exhibit"
+          style={{ marginTop: "0.7rem" }}
+        >
           {t(exhibit.title, locale)}
         </h1>
 
@@ -207,7 +210,12 @@ function ExhibitDetailPage() {
         </div>
       </section>
 
-      <ProofDrawer exhibit={exhibit} template={template} locale={locale} />
+      <ProofDrawer
+        exhibit={exhibit}
+        template={template}
+        locale={locale}
+        sourceArchive={sourceArchive}
+      />
     </div>
   );
 }

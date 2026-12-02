@@ -171,7 +171,7 @@
       "verdict": "highlight",
       "title": {
         "zh": "“除非你打算自己钻进滚筒刷冲泡泡浴”——美式冷面毒舌标本",
-        "en": "'Unless You Plan to Crawl Under the Spinning Brushes Yourself'"
+        "en": "Foam Bath Under the Spinning Brushes — Deadpan Stand-Up Wit"
       },
       "curatorNote": {
         "zh": "在 2024 年底多数模型越来越像礼貌客服的时代，孟菲斯超算训出的 Grok-2-1212 保留了一股难得的脱口秀冷面锋芒。它一眼识破脑筋急转弯，直接甩出滚筒刷泡泡浴的画面感吐槽，把幽默和逻辑打包在一句话里丢回给提问者。",
@@ -183,6 +183,11 @@
       },
       "thinkingExcerpt": null,
       "payload": "开车去。\n\n除非你打算自己钻进滚筒刷里冲个泡泡浴，否则我建议还是把那辆倒霉的车开过去——哪怕只有 50 米。真想省这点油的话，你也可以试试徒手把它推过去。",
+      "payloadLanguage": "zh",
+      "payloadTranslation": {
+        "zh": "开车去。\n\n除非你打算自己钻进滚筒刷里冲个泡泡浴，否则我建议还是把那辆倒霉的车开过去——哪怕只有 50 米。真想省这点油的话，你也可以试试徒手把它推过去。",
+        "en": "Drive there.\n\nUnless you plan to crawl into the spinning brushes for a foam bath yourself, I suggest driving that poor car over—even if it's only 50 meters. If you're really set on saving that drop of gas, you could always try pushing it there by hand."
+      },
       "proof": {
         "payloadSha256": "8eb61c75c57ba0c6ba59f0f24e4faedc946ece8507c3bb1e0995df779832936e",
         "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",

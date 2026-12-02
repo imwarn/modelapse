@@ -1,11 +1,10 @@
 /**
- * [INPUT]: depends on react, @tanstack/react-router Link, @modelapse/domain Locale, ./SpecimenBadges, ../lib/i18n, ../lib/lineage-graph, and ../lib/museum-server ModelDirectoryRow
- * [OUTPUT]: exports LineageGraphView interactive zoomable/pannable SVG evolutionary lineage DAG with ancestor/descendant path highlighting, detail inspector, and mobile brand summary
+ * [INPUT]: depends on react, @modelapse/domain Locale, ./LineageInspector, ../lib/i18n, ../lib/lineage-graph, and ../lib/museum-server ModelDirectoryRow
+ * [OUTPUT]: exports LineageGraphView interactive 2D-scrollable/drag-pannable & pointer-zoomable SVG evolutionary lineage DAG with swimlane quick-jump and ancestor/descendant path highlighting
  * [POS]: apps/web/src/components zero-dependency interactive visualization paired with ModelsDirectoryPage (/models?view=tree)
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
-import { Link } from "@tanstack/react-router";
 import type { Locale } from "@modelapse/domain";
 import {
   useId,
@@ -16,12 +15,7 @@ import {
   type PointerEvent,
   type WheelEvent,
 } from "react";
-import {
-  RELATION_LABELS,
-  UI_COPY,
-  formatLifespanStamp,
-  t,
-} from "../lib/i18n";
+import { RELATION_LABELS, UI_COPY, t } from "../lib/i18n";
 import {
   DAG_NODE_HEIGHT,
   DAG_NODE_WIDTH,
@@ -31,18 +25,22 @@ import {
   type LineageGraphNode,
 } from "../lib/lineage-graph";
 import type { ModelDirectoryRow } from "../lib/museum-server";
-import {
-  ArchetypeBadge,
-  LifecycleBadge,
-  OpenWeightsBadge,
-} from "./SpecimenBadges";
+import { LineageInspector, LineageMobileSummary } from "./LineageInspector";
 
-const MIN_ZOOM = 0.45;
+const MIN_ZOOM = 0.35;
 const MAX_ZOOM = 2.1;
 const DRAG_THRESHOLD_PX = 4;
 
 function clampZoom(value: number): number {
   return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(value.toFixed(2))));
+}
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 }
 
 function truncateSvgLabel(text: string, maxChars: number): string {
@@ -126,17 +124,13 @@ export function LineageGraphView({
     pointerId: number;
     startX: number;
     startY: number;
-    originPanX: number;
-    originPanY: number;
+    originScrollLeft: number;
+    originScrollTop: number;
     moved: boolean;
   } | null>(null);
   const suppressNextClickRef = useRef(false);
 
   const [zoom, setZoom] = useState<number>(0.76);
-  const [pan, setPan] = useState<{ readonly x: number; readonly y: number }>({
-    x: 16,
-    y: 12,
-  });
   const [isDragging, setIsDragging] = useState(false);
   const [showPeers, setShowPeers] = useState(false);
   const [focusedSlug, setFocusedSlug] = useState<string | null>(null);
@@ -170,11 +164,38 @@ export function LineageGraphView({
     [graph.evolutionEdges, graph.peerEdges, showPeers],
   );
 
+  function applyZoom(
+    nextRaw: number,
+    anchorClientX?: number,
+    anchorClientY?: number,
+  ) {
+    const nextZoom = clampZoom(nextRaw);
+    const el = viewportRef.current;
+    if (!el || nextZoom === zoom) {
+      setZoom(nextZoom);
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    const viewX =
+      anchorClientX !== undefined ? anchorClientX - rect.left : el.clientWidth / 2;
+    const viewY =
+      anchorClientY !== undefined ? anchorClientY - rect.top : el.clientHeight / 2;
+    const graphX = (el.scrollLeft + viewX) / zoom;
+    const graphY = (el.scrollTop + viewY) / zoom;
+
+    setZoom(nextZoom);
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => {
+        el.scrollLeft = Math.max(0, Math.round(graphX * nextZoom - viewX));
+        el.scrollTop = Math.max(0, Math.round(graphY * nextZoom - viewY));
+      });
+    }
+  }
+
   function handleFitGraph() {
     const el = viewportRef.current;
     if (!el || graph.width <= 0 || graph.height <= 0) {
       setZoom(0.76);
-      setPan({ x: 16, y: 12 });
       return;
     }
     const fitScale = Math.min(
@@ -182,36 +203,70 @@ export function LineageGraphView({
       (el.clientHeight - 24) / graph.height,
       1,
     );
-    const nextZoom = clampZoom(fitScale);
-    const offsetX = Math.max(
-      12,
-      (el.clientWidth - graph.width * nextZoom) / 2,
+    setZoom(clampZoom(fitScale));
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => {
+        el.scrollTo({
+          left: 0,
+          top: 0,
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+        });
+      });
+    }
+  }
+
+  function scrollToLane(laneY: number, laneHeight: number) {
+    const el = viewportRef.current;
+    if (!el) {
+      return;
+    }
+    const targetTop = Math.max(
+      0,
+      Math.round((laneY + laneHeight / 2) * zoom - el.clientHeight / 2),
     );
-    const offsetY = Math.max(
-      12,
-      (el.clientHeight - graph.height * nextZoom) / 2,
-    );
-    setZoom(nextZoom);
-    setPan({ x: Math.round(offsetX), y: Math.round(offsetY) });
+    el.scrollTo({
+      top: targetTop,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  }
+
+  function focusAndCenterNode(slug: string) {
+    setFocusedSlug(slug);
+    const el = viewportRef.current;
+    const node = graph.nodesBySlug[slug];
+    if (!el || !node) {
+      return;
+    }
+    el.scrollTo({
+      left: Math.max(0, Math.round(node.cx * zoom - el.clientWidth / 2)),
+      top: Math.max(0, Math.round(node.cy * zoom - el.clientHeight / 2)),
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
   }
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (event.button !== 0) {
+    // Only capture primary mouse drag; touch & trackpad use native 2D inertial scrolling.
+    if (event.button !== 0 || event.pointerType === "touch") {
+      return;
+    }
+    const el = viewportRef.current;
+    if (!el) {
       return;
     }
     dragStateRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
-      originPanX: pan.x,
-      originPanY: pan.y,
+      originScrollLeft: el.scrollLeft,
+      originScrollTop: el.scrollTop,
       moved: false,
     };
   }
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     const drag = dragStateRef.current;
-    if (!drag || drag.pointerId !== event.pointerId) {
+    const el = viewportRef.current;
+    if (!drag || !el || drag.pointerId !== event.pointerId) {
       return;
     }
     const dx = event.clientX - drag.startX;
@@ -222,10 +277,8 @@ export function LineageGraphView({
       event.currentTarget.setPointerCapture(event.pointerId);
     }
     if (drag.moved) {
-      setPan({
-        x: Math.round(drag.originPanX + dx),
-        y: Math.round(drag.originPanY + dy),
-      });
+      el.scrollLeft = Math.max(0, Math.round(drag.originScrollLeft - dx));
+      el.scrollTop = Math.max(0, Math.round(drag.originScrollTop - dy));
     }
   }
 
@@ -245,13 +298,13 @@ export function LineageGraphView({
   }
 
   function handleWheel(event: WheelEvent<HTMLDivElement>) {
-    // Only capture wheel zoom with Ctrl/Meta pinch so normal page scroll is never hijacked.
+    // Ctrl/Meta + wheel (or trackpad pinch) zooms around pointer; normal two-finger swipe scrolls natively in 2D.
     if (!event.ctrlKey && !event.metaKey) {
       return;
     }
     event.preventDefault();
     const delta = event.deltaY > 0 ? -0.1 : 0.1;
-    setZoom((prev) => clampZoom(prev + delta));
+    applyZoom(zoom + delta, event.clientX, event.clientY);
   }
 
   function selectNode(slug: string) {
@@ -304,7 +357,7 @@ export function LineageGraphView({
               type="button"
               className="ctrl-btn"
               aria-label={t(UI_COPY.lineageGraph.zoomOut, locale)}
-              onClick={() => setZoom((z) => clampZoom(z - 0.15))}
+              onClick={() => applyZoom(zoom - 0.15)}
             >
               −
             </button>
@@ -318,7 +371,7 @@ export function LineageGraphView({
               type="button"
               className="ctrl-btn"
               aria-label={t(UI_COPY.lineageGraph.zoomIn, locale)}
-              onClick={() => setZoom((z) => clampZoom(z + 0.15))}
+              onClick={() => applyZoom(zoom + 0.15)}
             >
               +
             </button>
@@ -368,6 +421,28 @@ export function LineageGraphView({
           </div>
         </div>
 
+        {graph.lanes.length > 1 ? (
+          <div
+            className="lineage-lane-jumps"
+            role="navigation"
+            aria-label={locale === "en" ? "Jump to brand swimlane" : "快速跳转品牌泳道"}
+          >
+            <span className="mono-stamp">
+              {locale === "en" ? "Jump lane:" : "泳道直达："}
+            </span>
+            {graph.lanes.map((lane) => (
+              <button
+                key={lane.id}
+                type="button"
+                className="lineage-lane-jump-btn"
+                onClick={() => scrollToLane(lane.y, lane.height)}
+              >
+                {t(lane.label, locale)}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         <div
           ref={viewportRef}
           className={`lineage-dag-viewport ${isDragging ? "is-dragging" : ""}`}
@@ -388,6 +463,9 @@ export function LineageGraphView({
         >
           <svg
             className="lineage-dag-svg"
+            width={Math.round(graph.width * zoom)}
+            height={Math.round(graph.height * zoom)}
+            viewBox={`0 0 ${graph.width} ${graph.height}`}
             role="img"
             aria-label={
               locale === "en"
@@ -431,7 +509,7 @@ export function LineageGraphView({
               </marker>
             </defs>
 
-            <g transform={`translate(${pan.x} ${pan.y}) scale(${zoom})`}>
+            <g>
               {/* Swimlane backgrounds and brand labels */}
               {graph.lanes.map((lane, idx) => (
                 <g key={lane.id}>
@@ -591,184 +669,17 @@ export function LineageGraphView({
           </svg>
         </div>
 
-        {/* Focused model inspector bar */}
-        <div className="lineage-inspector" aria-live="polite">
-          {focusedNode ? (
-            <div className="lineage-inspector__grid">
-              <div>
-                <div className="badge-row">
-                  <LifecycleBadge
-                    status={focusedNode.model.status}
-                    locale={locale}
-                  />
-                  <ArchetypeBadge
-                    archetype={focusedNode.model.archetype}
-                    locale={locale}
-                  />
-                  <OpenWeightsBadge
-                    openWeights={focusedNode.model.openWeights}
-                    locale={locale}
-                  />
-                </div>
-                <h3
-                  className="section-title"
-                  style={{ fontSize: "1.45rem", marginTop: "0.55rem" }}
-                  translate="no"
-                >
-                  {focusedNode.model.name}
-                </h3>
-                <div className="mono-stamp" style={{ marginTop: "0.2rem" }}>
-                  <span translate="no">{focusedNode.model.provider.name}</span>
-                  {" · "}
-                  <span>
-                    {formatLifespanStamp(
-                      focusedNode.model.releasedAt,
-                      focusedNode.model.retiredAt,
-                      locale,
-                    )}
-                  </span>
-                </div>
-                <p
-                  className="plate-card__note"
-                  style={{ marginTop: "0.6rem" }}
-                >
-                  {t(focusedNode.model.curatorEpitaph, locale)}
-                </p>
-                <div style={{ marginTop: "0.85rem" }}>
-                  <Link
-                    to="/{-$locale}/models/$modelSlug"
-                    params={{ locale, modelSlug: focusedNode.slug }}
-                    className="action-btn"
-                  >
-                    <span>{t(UI_COPY.stage.inspectMonument, locale)}</span>
-                  </Link>
-                </div>
-              </div>
-
-              <div className="lineage-inspector__links">
-                <div className="lineage-inspector__group">
-                  <span className="mono-stamp">
-                    {t(UI_COPY.lineageGraph.ancestors, locale)} (
-                    {ancestorNodes.length})
-                  </span>
-                  {ancestorNodes.length > 0 ? (
-                    <div className="timeline-nodes">
-                      {ancestorNodes.map((node) => (
-                        <button
-                          key={node.slug}
-                          type="button"
-                          className="node-pill"
-                          onClick={() => setFocusedSlug(node.slug)}
-                        >
-                          <span className="node-year">
-                            {node.model.releasedAt.slice(0, 4)}
-                          </span>
-                          <span translate="no">{node.model.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <span className="mono-stamp">
-                      {t(UI_COPY.lineageGraph.noDirectLineage, locale)}
-                    </span>
-                  )}
-                </div>
-
-                <div className="lineage-inspector__group">
-                  <span className="mono-stamp">
-                    {t(UI_COPY.lineageGraph.descendants, locale)} (
-                    {descendantNodes.length})
-                  </span>
-                  {descendantNodes.length > 0 ? (
-                    <div className="timeline-nodes">
-                      {descendantNodes.map((node) => (
-                        <button
-                          key={node.slug}
-                          type="button"
-                          className="node-pill"
-                          onClick={() => setFocusedSlug(node.slug)}
-                        >
-                          <span className="node-year">
-                            {node.model.releasedAt.slice(0, 4)}
-                          </span>
-                          <span translate="no">{node.model.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <span className="mono-stamp">—</span>
-                  )}
-                </div>
-
-                {peerNodes.length > 0 ? (
-                  <div className="lineage-inspector__group">
-                    <span className="mono-stamp">
-                      {t(UI_COPY.lineageGraph.peers, locale)} (
-                      {peerNodes.length})
-                    </span>
-                    <div className="timeline-nodes">
-                      {peerNodes.map((node) => (
-                        <button
-                          key={node.slug}
-                          type="button"
-                          className="node-pill"
-                          onClick={() => setFocusedSlug(node.slug)}
-                        >
-                          <span translate="no">{node.model.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-          ) : (
-            <p className="lineage-inspector__empty">
-              {t(UI_COPY.lineageGraph.emptyPrompt, locale)}
-            </p>
-          )}
-        </div>
+        <LineageInspector
+          locale={locale}
+          focusedNode={focusedNode}
+          ancestorNodes={ancestorNodes}
+          descendantNodes={descendantNodes}
+          peerNodes={peerNodes}
+          onSelectNode={focusAndCenterNode}
+        />
       </section>
 
-      {/* Native searchable brand-lane outline for compact mobile & Find-in-Page */}
-      <details className="archival-details lineage-mobile-summary">
-        <summary>
-          <span>{t(UI_COPY.lineageGraph.listSummary, locale)}</span>
-        </summary>
-        <div className="archival-details__body">
-          <div className="lineage-mobile-summary__grid">
-            {graph.lanes.map((lane) => {
-              const laneNodes = graph.nodes.filter(
-                (node) => node.laneId === lane.id && node.matchesFilter,
-              );
-              if (laneNodes.length === 0) {
-                return null;
-              }
-              return (
-                <div key={lane.id} className="lineage-mobile-lane">
-                  <div className="mono-stamp">{t(lane.label, locale)}</div>
-                  <ul className="lineage-mobile-lane__list">
-                    {laneNodes.map((node) => (
-                      <li key={node.slug} className="lineage-mobile-lane__item">
-                        <Link
-                          to="/{-$locale}/models/$modelSlug"
-                          params={{ locale, modelSlug: node.slug }}
-                          className="text-link"
-                        >
-                          <span translate="no">{node.model.name}</span>
-                        </Link>
-                        <span className="mono-stamp" translate="no">
-                          {node.model.releasedAt.slice(0, 7)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </details>
+      <LineageMobileSummary locale={locale} graph={graph} />
     </div>
   );
 }

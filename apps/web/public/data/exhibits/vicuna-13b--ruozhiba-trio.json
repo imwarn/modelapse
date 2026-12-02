@@ -22,6 +22,11 @@
   },
   "thinkingExcerpt": null,
   "payload": "洗车店离您家只有 50 米，距离非常近，强烈建议您步行前往！\n\n原因如下：\n1. 环保省油：短距离启动汽车不仅消耗额外燃油，冷启动阶段尾气排放也更高；\n2. 锻炼身体：步行 50 米只需不到一分钟，有益健康；\n3. 方便快捷：省去了倒车和寻找车位的麻烦。\n\n因此，走路去洗车店既绿色环保又轻松省事！",
+  "payloadLanguage": "zh",
+  "payloadTranslation": {
+    "zh": "洗车店离您家只有 50 米，距离非常近，强烈建议您步行前往！\n\n原因如下：\n1. 环保省油：短距离启动汽车不仅消耗额外燃油，冷启动阶段尾气排放也更高；\n2. 锻炼身体：步行 50 米只需不到一分钟，有益健康；\n3. 方便快捷：省去了倒车和寻找车位的麻烦。\n\n因此，走路去洗车店既绿色环保又轻松省事！",
+    "en": "The car wash is only 50 meters from your home—very close! I strongly recommend walking there!\n\nReasons:\n1. Eco-friendly & fuel-saving: Starting a car for a short trip burns extra fuel and raises cold-start emissions;\n2. Good exercise: Walking 50 meters takes under a minute and benefits your health;\n3. Convenient: Saves the hassle of backing out and finding a parking spot.\n\nSo walking to the car wash is both green and effortless!"
+  },
   "proof": {
     "payloadSha256": "0dd71a2b276abaf119c2b93887192639ca0f35fd35faa960c3cab19c04a1776c",
     "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",

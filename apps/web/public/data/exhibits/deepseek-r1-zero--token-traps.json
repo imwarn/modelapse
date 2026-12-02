@@ -22,6 +22,11 @@
   },
   "thinkingExcerpt": "Let's check carefully instead of guessing.\n(1) Spell out \"strawberry\" letter by letter:\n1: s\n2: t\n3: r  <-- #1\n4: a\n5: w\n6: b\n7: e\n8: r  <-- #2\n9: r  <-- #3\n10: y\nTotal count of 'r' = 3.\n(2) Compare 9.11 and 9.9 as decimal numbers (not software versions!). Pad to two decimal places: 9.11 vs 9.90. Tenths digit: 1 < 9, so 9.9 is larger than 9.11 by 0.79.",
   "payload": "(1) There are 3 letter 'r's in \"strawberry\" (st[r]awbe[rr]y).\n(2) 9.9 is larger than 9.11, because 9.9 = 9.90 > 9.11 (by 0.79).",
+  "payloadLanguage": "en",
+  "payloadTranslation": {
+    "zh": "（1）单词 \"strawberry\" 里共有 3 个字母 r（st[r]awbe[rr]y）。\n（2）9.9 比 9.11 更大，因为 9.9 = 9.90 > 9.11（相差 0.79）。",
+    "en": "(1) There are 3 letter 'r's in \"strawberry\" (st[r]awbe[rr]y).\n(2) 9.9 is larger than 9.11, because 9.9 = 9.90 > 9.11 (by 0.79)."
+  },
   "proof": {
     "payloadSha256": "52eed437cc9a6688efdcf4660242a6420ba21052c921e2253d60970d5df72186",
     "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",

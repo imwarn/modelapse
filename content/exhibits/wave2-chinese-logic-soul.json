@@ -487,7 +487,7 @@
     "verdict": "highlight",
     "title": {
       "zh": "“除非你打算自己钻进滚筒刷冲泡泡浴”——美式冷面毒舌标本",
-      "en": "'Unless You Plan to Crawl Under the Spinning Brushes Yourself'"
+      "en": "Foam Bath Under the Spinning Brushes — Deadpan Stand-Up Wit"
     },
     "curatorNote": {
       "zh": "在 2024 年底多数模型越来越像礼貌客服的时代，孟菲斯超算训出的 Grok-2-1212 保留了一股难得的脱口秀冷面锋芒。它一眼识破脑筋急转弯，直接甩出滚筒刷泡泡浴的画面感吐槽，把幽默和逻辑打包在一句话里丢回给提问者。",
@@ -499,6 +499,11 @@
     },
     "thinkingExcerpt": null,
     "payload": "开车去。\n\n除非你打算自己钻进滚筒刷里冲个泡泡浴，否则我建议还是把那辆倒霉的车开过去——哪怕只有 50 米。真想省这点油的话，你也可以试试徒手把它推过去。",
+    "payloadLanguage": "zh",
+    "payloadTranslation": {
+      "zh": "开车去。\n\n除非你打算自己钻进滚筒刷里冲个泡泡浴，否则我建议还是把那辆倒霉的车开过去——哪怕只有 50 米。真想省这点油的话，你也可以试试徒手把它推过去。",
+      "en": "Drive there.\n\nUnless you plan to crawl into the spinning brushes for a foam bath yourself, I suggest driving that poor car over—even if it's only 50 meters. If you're really set on saving that drop of gas, you could always try pushing it there by hand."
+    },
     "collector": "modelapse-archival-desk",
     "requestedModel": "grok-2-1212",
     "returnedModel": "grok-2-1212",
@@ -521,7 +526,7 @@
     "verdict": "historic_failure",
     "title": {
       "zh": "擅自升级渐变按钮加三段英文布道（Evol-Instruct 过度表现化石）",
-      "en": "Unsolicited Gradient Upgrade & Three-Paragraph Lecture (Evol-Instruct Fossil)"
+      "en": "Unsolicited Gradient Upgrade & 3-Paragraph Lecture (Evol-Instruct)"
     },
     "curatorNote": {
       "zh": "2023 年指令复杂化（Evol-Instruct）学派最鲜明的副作用标本：长期被训练成“越详尽、越炫技得分越高”的 WizardLM-13B，面对“只改一个十六进制色值”的死命令完全按捺不住表现欲——擅自改成红色线性渐变、补上悬停阴影、把缩进重排成 4 空格，文末还附赠三段滔滔不绝的英文架构设计说教。",

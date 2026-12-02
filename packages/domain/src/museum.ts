@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 ./model.js 的 ModelRelationType，依赖 ./provenance.js 的 EvidenceLevel 与 ExecutionPath，依赖 ./test.js 的 ArtifactType
- * [OUTPUT]: 导出 Locale、LocalizedText、ProvenanceTier、EraChapter、ModelMonument、ExhibitTemplate、MuseumExhibit、JournalArticle、MuseumCatalogIndex 及 pickLocale/provenanceTierMeta/computeLifespanDays 纯函数
+ * [OUTPUT]: 导出 Locale、LocalizedText、ProvenanceTier、EraChapter、ModelMonument、ExhibitTemplate（含可选原语标识与伴读译文）、MuseumExhibit（含可选原语标识与伴读译文）、JournalArticle、SourceArchiveEntry、SourcesArchiveManifest、MuseumCatalogIndex 及 pickLocale/provenanceTierMeta/computeLifespanDays 纯函数
  * [POS]: packages/domain 的博物馆策展语义核心契约，连接离线 CLI 采编校验（apps/cli）与双语边缘展厅渲染（apps/web）
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -251,6 +251,8 @@ export interface ExhibitTemplate {
   readonly title: LocalizedText;
   readonly subtitle: LocalizedText;
   readonly prompt: string;
+  readonly promptLanguage?: Locale | undefined;
+  readonly promptTranslation?: LocalizedText | undefined;
   readonly curatorialNote: LocalizedText;
   readonly watchFor: LocalizedText;
   readonly origin: {
@@ -312,6 +314,8 @@ export interface MuseumExhibitSource {
   readonly excerpt: LocalizedText;
   readonly thinkingExcerpt: string | null;
   readonly payload: string;
+  readonly payloadLanguage?: Locale | undefined;
+  readonly payloadTranslation?: LocalizedText | undefined;
   readonly collector: string;
   readonly requestedModel: string;
   readonly returnedModel: string | null;
@@ -340,7 +344,39 @@ export interface MuseumExhibit {
   readonly excerpt: LocalizedText;
   readonly thinkingExcerpt: string | null;
   readonly payload: string;
+  readonly payloadLanguage?: Locale | undefined;
+  readonly payloadTranslation?: LocalizedText | undefined;
   readonly proof: ExhibitProofEnvelope;
+}
+
+/* ========================================================================== */
+/* Official Notice & External Reference Archive (Anti-Link-Rot Provenance)    */
+/* ========================================================================== */
+
+export const sourceArchiveHealthStatuses = [
+  "live",
+  "moved",
+  "dead",
+  "archived_only",
+] as const;
+export type SourceArchiveHealth = (typeof sourceArchiveHealthStatuses)[number];
+
+export interface SourceArchiveEntry {
+  readonly url: string;
+  readonly title: LocalizedText;
+  readonly publisher: string;
+  readonly capturedAt: string;
+  readonly httpStatus: number | null;
+  readonly contentSha256: string | null;
+  readonly health: SourceArchiveHealth;
+  readonly waybackUrl: string | null;
+  readonly quote: LocalizedText;
+}
+
+export interface SourcesArchiveManifest {
+  readonly schemaVersion: "1";
+  readonly updatedAt: string;
+  readonly sources: readonly SourceArchiveEntry[];
 }
 
 /* ========================================================================== */

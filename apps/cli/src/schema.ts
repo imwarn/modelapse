@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 zod 与 @modelapse/domain 的博物馆策展枚举与领域类型契约
- * [OUTPUT]: 导出五大内容表与可选 sunset-watch 雷达 Zod Schema、跨表引用完整性校验器 validateMuseumContentBundle 与 assertValidMuseumContent
- * [POS]: apps/cli 的策展源数据唯一校验真相源，被 validate 子命令与离线编译器 compiler.ts 共同调用
+ * [OUTPUT]: 导出五大内容表与可选 sunset-watch、signing-keys、sources 防腐烂外链留档 Zod Schema、跨表引用完整性校验器 validateMuseumContentBundle 与 assertValidMuseumContent
+ * [POS]: apps/cli 的策展源数据唯一校验真相源，被 validate 子命令、sources archive 与离线编译器 compiler.ts 共同调用
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -15,11 +15,14 @@ import {
   fireworkArchetypes,
   modelRelationTypes,
   provenanceTiers,
+  sourceArchiveHealthStatuses,
+  supportedLocales,
   type EraChapter,
   type ExhibitTemplate,
   type JournalArticle,
   type ModelMonument,
   type MuseumExhibitSource,
+  type SourcesArchiveManifest,
 } from "@modelapse/domain";
 import { z } from "zod";
 
@@ -71,6 +74,8 @@ export const eraChapterSchema = z.object({
   definingShift: localizedTextSchema,
 });
 
+const localeSchema = z.enum(supportedLocales);
+
 export const exhibitTemplateSchema = z.object({
   slug: slugSchema,
   order: z.number().int().positive(),
@@ -86,6 +91,8 @@ export const exhibitTemplateSchema = z.object({
   title: localizedTextSchema,
   subtitle: localizedTextSchema,
   prompt: nonEmptyTextSchema,
+  promptLanguage: localeSchema.optional(),
+  promptTranslation: optionalLocalizedTextSchema,
   curatorialNote: localizedTextSchema,
   watchFor: localizedTextSchema,
   origin: z.object({
@@ -141,6 +148,8 @@ export const museumExhibitSourceSchema = z.object({
   excerpt: localizedTextSchema,
   thinkingExcerpt: z.string().nullable(),
   payload: z.string().min(1, "payload must not be empty"),
+  payloadLanguage: localeSchema.optional(),
+  payloadTranslation: optionalLocalizedTextSchema,
   collector: nonEmptyTextSchema,
   requestedModel: nonEmptyTextSchema,
   returnedModel: nonEmptyTextSchema.nullable(),
@@ -215,6 +224,27 @@ export const signingKeyRegistrySchema = z.object({
 export type SigningKeyEntry = z.infer<typeof signingKeyEntrySchema>;
 export type SigningKeyRegistry = z.infer<typeof signingKeyRegistrySchema>;
 
+export const sourceArchiveEntrySchema = z.object({
+  url: z.string().url(),
+  title: localizedTextSchema,
+  publisher: nonEmptyTextSchema,
+  capturedAt: isoDateStringSchema,
+  httpStatus: z.number().int().min(100).max(599).nullable(),
+  contentSha256: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/, "must be 64-char lowercase hex sha256")
+    .nullable(),
+  health: z.enum(sourceArchiveHealthStatuses),
+  waybackUrl: z.string().url().nullable(),
+  quote: localizedTextSchema,
+});
+
+export const sourcesArchiveManifestSchema = z.object({
+  schemaVersion: z.literal("1"),
+  updatedAt: isoDateStringSchema,
+  sources: z.array(sourceArchiveEntrySchema),
+});
+
 export const eraListSchema = z.array(eraChapterSchema).min(1);
 export const templateListSchema = z.array(exhibitTemplateSchema).min(1);
 export const modelListSchema = z.array(modelMonumentSchema).min(1);
@@ -234,6 +264,7 @@ export interface RawMuseumContentInput {
   readonly journals: unknown;
   readonly sunsetWatch?: unknown;
   readonly signingKeys?: unknown;
+  readonly sources?: unknown;
 }
 
 export interface MuseumContentBundle {
@@ -244,6 +275,7 @@ export interface MuseumContentBundle {
   readonly journals: readonly JournalArticle[];
   readonly sunsetWatch?: readonly SunsetWatchEntry[];
   readonly signingKeys?: SigningKeyRegistry;
+  readonly sources?: SourcesArchiveManifest;
 }
 
 export interface MuseumValidationResult {
@@ -320,6 +352,14 @@ export function validateMuseumContentBundle(
     errors.push(...formatZodIssues("signingKeys", signingKeysParsed.error));
   }
 
+  const hasSources = input.sources !== undefined;
+  const sourcesParsed = hasSources
+    ? sourcesArchiveManifestSchema.safeParse(input.sources)
+    : null;
+  if (sourcesParsed && !sourcesParsed.success) {
+    errors.push(...formatZodIssues("sources", sourcesParsed.error));
+  }
+
   if (
     !erasParsed.success ||
     !templatesParsed.success ||
@@ -327,7 +367,8 @@ export function validateMuseumContentBundle(
     !exhibitsParsed.success ||
     !journalsParsed.success ||
     (sunsetWatchParsed !== null && !sunsetWatchParsed.success) ||
-    (signingKeysParsed !== null && !signingKeysParsed.success)
+    (signingKeysParsed !== null && !signingKeysParsed.success) ||
+    (sourcesParsed !== null && !sourcesParsed.success)
   ) {
     return { ok: false, errors };
   }
@@ -341,6 +382,8 @@ export function validateMuseumContentBundle(
     sunsetWatchParsed?.success ? sunsetWatchParsed.data : undefined;
   const signingKeys: SigningKeyRegistry | undefined =
     signingKeysParsed?.success ? signingKeysParsed.data : undefined;
+  const sources: SourcesArchiveManifest | undefined =
+    sourcesParsed?.success ? sourcesParsed.data : undefined;
 
   const eraSlugs = collectDuplicates(
     eras.map((item) => item.slug),
@@ -463,6 +506,14 @@ export function validateMuseumContentBundle(
     );
   }
 
+  if (sources !== undefined) {
+    collectDuplicates(
+      sources.sources.map((item) => item.url),
+      "source archive url",
+      errors,
+    );
+  }
+
   if (errors.length > 0) {
     return { ok: false, errors };
   }
@@ -478,6 +529,7 @@ export function validateMuseumContentBundle(
       journals,
       ...(sunsetWatch !== undefined ? { sunsetWatch } : {}),
       ...(signingKeys !== undefined ? { signingKeys } : {}),
+      ...(sources !== undefined ? { sources } : {}),
     },
   };
 }

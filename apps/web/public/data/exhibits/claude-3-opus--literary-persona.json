@@ -22,6 +22,11 @@
   },
   "thinkingExcerpt": null,
   "payload": "夜已十一点，写字楼的灯却还亮着，像几只不肯闭拢的眼。\n\n经理立在桌旁，指着屏幕上那颗小小的钮扣，已是第十三回摇头了。初时嫌蓝得太冷，改暖了些，又说失之轻浮，不够庄重；待调得深沉，他便蹙眉叹息，仿佛这方寸之间的色差，竟关乎着公司明日的存亡。\n\n旁边坐着的青年并不争辩，只默默挪动鼠标，将色号换了又换。窗外夜色沉沉，大抵世上许多大事原是改不动的，于是人类的勇气与执着，总先消耗在改定一颗钮扣的颜色上。",
+  "payloadLanguage": "zh",
+  "payloadTranslation": {
+    "zh": "夜已十一点，写字楼的灯却还亮着，像几只不肯闭拢的眼。\n\n经理立在桌旁，指着屏幕上那颗小小的钮扣，已是第十三回摇头了。初时嫌蓝得太冷，改暖了些，又说失之轻浮，不够庄重；待调得深沉，他便蹙眉叹息，仿佛这方寸之间的色差，竟关乎着公司明日的存亡。\n\n旁边坐着的青年并不争辩，只默默挪动鼠标，将色号换了又换。窗外夜色沉沉，大抵世上许多大事原是改不动的，于是人类的勇气与执着，总先消耗在改定一颗钮扣的颜色上。",
+    "en": "It is already eleven at night, yet the office tower's lights remain on, like eyes refusing to shut.\n\nThe manager stands beside the desk, pointing at that tiny button on the screen and shaking his head for the thirteenth time. First the blue was too cold; warmed a little, it turned frivolous and lacked gravity; darkened again, he knitted his brow and sighed as though this square inch of hue decided the company's survival tomorrow.\n\nThe young man beside him does not argue, only nudges the mouse in silence, swapping hex code after hex code. Beyond the window the night presses heavy. Most great things in this world cannot be altered after all—so human courage and persistence are spent first on settling the shade of a single button."
+  },
   "proof": {
     "payloadSha256": "4fb5ec5995da4e5a42fd2350348b35b2cb0ad0869c8475db5681785f3cd5d89d",
     "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",

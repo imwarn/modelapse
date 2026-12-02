@@ -66,6 +66,7 @@ function MuseumHallPage() {
     journals,
     modelsBySlug,
     sunsetWatch,
+    sourcesByUrl,
   } = Route.useLoaderData();
 
   const templatesBySlug = new Map(templates.map((tpl) => [tpl.slug, tpl]));
@@ -241,7 +242,11 @@ function MuseumHallPage() {
         </section>
       ) : null}
 
-      <SunsetRadar entries={sunsetWatch} locale={locale} />
+      <SunsetRadar
+        entries={sunsetWatch}
+        locale={locale}
+        sourcesByUrl={sourcesByUrl}
+      />
 
       <section className="section-block">
         <div className="section-head">

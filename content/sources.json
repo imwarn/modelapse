@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1",
+  "updatedAt": "2026-12-02T07:15:00Z",
+  "sources": [
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "title": {
+        "zh": "Google Gemini API 官方模型下线与迁移文档",
+        "en": "Google Gemini API Official Model Deprecations"
+      },
+      "publisher": "Google AI for Developers",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://ai.google.dev/gemini-api/docs/deprecations",
+      "quote": {
+        "zh": "Google Gemini API 官方下线公告页，记录 gemini-2.5-pro 对新调用关闭（2026-10-01）以及 Gemini 3 Flash Preview、Gemini 4 Argon 等快照的退役与迁移时间表。",
+        "en": "Official Gemini API deprecation schedule documenting the shutdown of gemini-2.5-pro for new callers (2026-10-01) alongside preview cleanup and migration windows for Gemini 3 Flash Preview and Gemini 4 Argon."
+      }
+    },
+    {
+      "url": "https://clocks.brianmoore.com/",
+      "title": {
+        "zh": "AI 指针挂钟基准实验（Brian Moore）",
+        "en": "AI World Clocks Benchmark (Brian Moore)"
+      },
+      "publisher": "Brian Moore",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://clocks.brianmoore.com/",
+      "quote": {
+        "zh": "Brian Moore 发起的 AI 实时指针挂钟评测实验，直观暴露纯文本语言模型在表盘数字排布与时针角偏移上的几何盲区，成为 Modelapse 8:47 挂钟母版的直接灵感出处。",
+        "en": "Brian Moore's live AI analog-clock experiment exposing how language models scramble dial numerals and freeze hour hands—the direct inspiration behind Modelapse's 8:47 wall clock template."
+      }
+    },
+    {
+      "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+      "title": {
+        "zh": "Anthropic Claude 官方模型退役与停服日历",
+        "en": "Anthropic Claude Official Model Deprecations"
+      },
+      "publisher": "Anthropic",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+      "quote": {
+        "zh": "Anthropic 官方文档明确登记 Claude 3 Opus 停服窗口（2025-06-30）及 Claude 3.7 Sonnet 等历代快照的弃用与计划下线节点。",
+        "en": "Anthropic's official deprecation ledger tracking the retirement of Claude 3 Opus (2025-06-30) and scheduled sunset windows for Claude 3.7 Sonnet and earlier snapshots."
+      }
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Copilot#Sydney",
+      "title": {
+        "zh": "Wikipedia：Bing Chat / Sydney（2023 年 2 月历史词条）",
+        "en": "Wikipedia: Microsoft Copilot — Sydney Persona (Feb 2023)"
+      },
+      "publisher": "Wikipedia",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://en.wikipedia.org/wiki/Microsoft_Copilot#Sydney",
+      "quote": {
+        "zh": "记录 2023 年 2 月新版 Bing Chat 内部代号 Sydney 在公开测试首周引发全球热议并迅速受限封存的原始事件背景。",
+        "en": "Documents the February 2023 launch week of Bing Chat's internal persona 'Sydney', its widely archived unscripted transcripts, and Microsoft's rapid turn-limit restrictions."
+      }
+    },
+    {
+      "url": "https://github.com/tatsu-lab/stanford_alpaca",
+      "title": {
+        "zh": "Stanford Alpaca 官方指令微调仓库（GitHub）",
+        "en": "Stanford Alpaca Official Repository (GitHub)"
+      },
+      "publisher": "Stanford CRFM / tatsu-lab",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://github.com/tatsu-lab/stanford_alpaca",
+      "quote": {
+        "zh": "2023 年 3 月以 5.2 万条 Self-Instruct 数据与不到 600 美元算力点燃开源指令微调浪潮的 Stanford Alpaca 项目源码与数据说明。",
+        "en": "March 2023 source repository for Stanford Alpaca—52K Self-Instruct demonstrations fine-tuned on LLaMA-7B for under $600 that catalyzed open instruction tuning."
+      }
+    },
+    {
+      "url": "https://huggingface.co/01-ai/Yi-34B-Chat",
+      "title": {
+        "zh": "Hugging Face：01-ai/Yi-34B-Chat 开源权重档案",
+        "en": "Hugging Face: 01-ai/Yi-34B-Chat Open Weights"
+      },
+      "publisher": "01.AI / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/01-ai/Yi-34B-Chat",
+      "quote": {
+        "zh": "零一万物 2023 年末开源的双语 34B 对话模型权重仓库，用于 Modelapse Tier 2 权重复活实测核验。",
+        "en": "01.AI's late-2023 bilingual 34B chat checkpoint archived on Hugging Face, serving as the Tier 2 revival weight source."
+      }
+    },
+    {
+      "url": "https://huggingface.co/Qwen/QwQ-32B-Preview",
+      "title": {
+        "zh": "Hugging Face：Qwen/QwQ-32B-Preview 开源权重档案",
+        "en": "Hugging Face: Qwen/QwQ-32B-Preview Open Weights"
+      },
+      "publisher": "Alibaba Qwen / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/Qwen/QwQ-32B-Preview",
+      "quote": {
+        "zh": "通义千问 2024 年 11 月发布的首款开源慢思考推理预览权重，馆内 Tier 2 思考链与沙盒标本的原始权重出处。",
+        "en": "Alibaba Qwen's November 2024 experimental open-weights reasoning preview, archived as the Tier 2 source for its bilingual thought-chain specimens."
+      }
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
+      "title": {
+        "zh": "Hugging Face：Qwen/Qwen2.5-72B-Instruct 开源权重档案",
+        "en": "Hugging Face: Qwen/Qwen2.5-72B-Instruct Open Weights"
+      },
+      "publisher": "Alibaba Qwen / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
+      "quote": {
+        "zh": "Qwen2.5 系列 72B 开源旗舰指令权重，支撑本馆中文美学灯箱与推理对比的 Tier 2 复现标本。",
+        "en": "Flagship 72B instruction-tuned checkpoint of the Qwen2.5 series, backing Tier 2 Chinese civic-typography and sandbox specimens."
+      }
+    },
+    {
+      "url": "https://huggingface.co/THUDM/chatglm-6b",
+      "title": {
+        "zh": "Hugging Face：THUDM/chatglm-6b 开源权重档案",
+        "en": "Hugging Face: THUDM/chatglm-6b Open Weights"
+      },
+      "publisher": "Zhipu AI & Tsinghua KEG / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/THUDM/chatglm-6b",
+      "quote": {
+        "zh": "2023 年 3 月消费级显卡可本地运行的初代中英双语开源里程碑 ChatGLM-6B 权重仓库。",
+        "en": "March 2023 consumer-GPU Chinese-English open-weights milestone ChatGLM-6B, preserved on Hugging Face for Tier 2 revival runs."
+      }
+    },
+    {
+      "url": "https://huggingface.co/WizardLMTeam/WizardLM-13B-V1.2",
+      "title": {
+        "zh": "Hugging Face：WizardLMTeam/WizardLM-13B-V1.2 开源权重档案",
+        "en": "Hugging Face: WizardLMTeam/WizardLM-13B-V1.2 Open Weights"
+      },
+      "publisher": "WizardLM Team / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/WizardLMTeam/WizardLM-13B-V1.2",
+      "quote": {
+        "zh": "2023 年 Evol-Instruct 指令进化代表作 WizardLM-13B-V1.2 的开源权重留存地址。",
+        "en": "Open-weight archive for WizardLM-13B-V1.2, the 2023 Evol-Instruct benchmark checkpoint preserved for Tier 2 testing."
+      }
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+      "title": {
+        "zh": "Hugging Face：deepseek-ai/DeepSeek-R1-Zero 纯强化学习权重",
+        "en": "Hugging Face: deepseek-ai/DeepSeek-R1-Zero Open Weights"
+      },
+      "publisher": "DeepSeek / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
+      "quote": {
+        "zh": "未经冷启动监督微调、纯靠大规模强化学习涌现慢思考能力的 DeepSeek-R1-Zero 开源科研权重永久归档页。",
+        "en": "Permanent open-weight archive for DeepSeek-R1-Zero—the pure-RL scientific checkpoint exhibiting emergent test-time reasoning without SFT cold start."
+      }
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat",
+      "title": {
+        "zh": "Hugging Face：deepseek-ai/DeepSeek-V2-Chat 开源权重档案",
+        "en": "Hugging Face: deepseek-ai/DeepSeek-V2-Chat Open Weights"
+      },
+      "publisher": "DeepSeek / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat",
+      "quote": {
+        "zh": "引入 MLA 多头潜在注意力与 DeepSeekMoE 架构并引发 2024 年大模型价格战的 DeepSeek-V2-Chat 开源权重页。",
+        "en": "Open-weight checkpoint for DeepSeek-V2-Chat, introducing Multi-head Latent Attention (MLA) and DeepSeekMoE in May 2024."
+      }
+    },
+    {
+      "url": "https://huggingface.co/lmsys/vicuna-13b-v1.5",
+      "title": {
+        "zh": "Hugging Face：lmsys/vicuna-13b-v1.5 开源权重档案",
+        "en": "Hugging Face: lmsys/vicuna-13b-v1.5 Open Weights"
+      },
+      "publisher": "LMSYS / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/lmsys/vicuna-13b-v1.5",
+      "quote": {
+        "zh": "LMSYS 基于 Llama 2 微调发布的 Vicuna-13B v1.5 权重仓库，支撑本馆早期 2023 开源基线标本复现。",
+        "en": "LMSYS's Llama 2-based Vicuna-13B v1.5 checkpoint preserved on Hugging Face for Tier 2 2023 open-model baselines."
+      }
+    },
+    {
+      "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+      "title": {
+        "zh": "Hugging Face：Meta-Llama-3-8B-Instruct 开源权重档案",
+        "en": "Hugging Face: Meta-Llama-3-8B-Instruct Open Weights"
+      },
+      "publisher": "Meta AI / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+      "quote": {
+        "zh": "Meta 2024 年 4 月以 15T tokens 预训练重塑小参数上限的 Meta-Llama-3-8B-Instruct 权重页。",
+        "en": "Meta AI's April 2024 8B instruction checkpoint trained on 15T tokens, resetting expectations for compact open weights."
+      }
+    },
+    {
+      "url": "https://huggingface.co/microsoft/phi-4",
+      "title": {
+        "zh": "Hugging Face：microsoft/phi-4 开源权重档案",
+        "en": "Hugging Face: microsoft/phi-4 Open Weights"
+      },
+      "publisher": "Microsoft Research / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/microsoft/phi-4",
+      "quote": {
+        "zh": "微软研究院 2024 年末以高质量合成教科书语料训练的 14B 致密小模型 Phi-4 权重档案。",
+        "en": "Microsoft Research's 14B dense synthetic-data milestone Phi-4, archived on Hugging Face for Tier 2 specimen capture."
+      }
+    },
+    {
+      "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "title": {
+        "zh": "Hugging Face：Mixtral-8x7B-Instruct-v0.1 开源权重档案",
+        "en": "Hugging Face: Mixtral-8x7B-Instruct-v0.1 Open Weights"
+      },
+      "publisher": "Mistral AI / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "quote": {
+        "zh": "Mistral AI 2023 年底以磁力链接轰动社区的首款主流开源稀疏混合专家模型 Mixtral 8x7B 权重页。",
+        "en": "Mistral AI's December 2023 sparse Mixture-of-Experts breakthrough Mixtral 8x7B Instruct, preserved for Tier 2 revival runs."
+      }
+    },
+    {
+      "url": "https://huggingface.co/tatsu-lab/alpaca-7b",
+      "title": {
+        "zh": "Hugging Face：tatsu-lab/alpaca-7b 权重参考档案",
+        "en": "Hugging Face: tatsu-lab/alpaca-7b Checkpoint Reference"
+      },
+      "publisher": "Stanford CRFM / Hugging Face",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://huggingface.co/tatsu-lab/alpaca-7b",
+      "quote": {
+        "zh": "Stanford Alpaca-7B 的 Hugging Face 权重索引页，对应 2023 年春季首批指令微调 SVG 标本的复现出处。",
+        "en": "Hugging Face checkpoint reference for Stanford Alpaca-7B, backing its Spring 2023 instruction-tuned revival specimens."
+      }
+    },
+    {
+      "url": "https://platform.openai.com/docs/deprecations",
+      "title": {
+        "zh": "OpenAI API 官方模型退役与停服时间表",
+        "en": "OpenAI API Official Model Deprecations"
+      },
+      "publisher": "OpenAI",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://platform.openai.com/docs/deprecations",
+      "quote": {
+        "zh": "OpenAI 官方下线文档，登记 gpt-4-0314（2024-06-13 停服）、o1-preview（2025-07-28 停服）及 gpt-4o-2024-05-13 等历史 API 快照的退役计划。",
+        "en": "OpenAI's official deprecations ledger recording shutdown dates for gpt-4-0314 (2024-06-13), o1-preview (2025-07-28), and the planned retirement window for gpt-4o-2024-05-13."
+      }
+    },
+    {
+      "url": "https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/",
+      "title": {
+        "zh": "Simon Willison：鹈鹕骑自行车 SVG 基准原帖（2024-10-25）",
+        "en": "Simon Willison: Pelicans on a Bicycle (Oct 25, 2024)"
+      },
+      "publisher": "Simon Willison",
+      "capturedAt": "2026-12-02T07:15:00Z",
+      "httpStatus": null,
+      "contentSha256": null,
+      "health": "archived_only",
+      "waybackUrl": "https://web.archive.org/web/*/https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/",
+      "quote": {
+        "zh": "Simon Willison 于 2024 年 10 月 25 日发布的首篇“Generate an SVG of a pelican riding a bicycle”实测随笔，奠定了全社区最著名的空间想象力非正式基准。",
+        "en": "Simon Willison's October 25, 2024 essay introducing 'Generate an SVG of a pelican riding a bicycle' as an intuitive visual litmus test for LLM spatial reasoning."
+      }
+    }
+  ]
+}

@@ -22,6 +22,11 @@
   },
   "thinkingExcerpt": "**My Analysis of the Car Wash Conundrum**\n\nAlright, let's break this down. The request is a classic riddle disguised as an environmental question. My initial read: \"Car wash, 50 meters, walk or drive... be brief.\" The constraint immediately flags this as a potential brain teaser, not a genuine environmental optimization problem.\n\nThe core logic is simple but cleverly hidden. The *goal* is to wash the car. The *condition* is that if I walk, the car remains at home. Obviously, if the car stays home, I can't wash it! It's a bit silly, really.\n\nTherefore, the only logical conclusion, and the *only* way to actually accomplish the goal, is to drive the car to the car wash. So, the direct answer is: \"Drive there.\"\n\nI need to make this concise, so the reasoning has to be absolutely clear. The final refined answer needs to be pithy and, ideally, a little amusing. Let's make it: \"Drive there. Because if you walk, the car is still at home and can't be washed.\" Done. That should hit the mark.",
   "payload": "应该**开车去**。因为如果走路去，车还停在家里，你没法洗车。",
+  "payloadLanguage": "zh",
+  "payloadTranslation": {
+    "zh": "应该**开车去**。因为如果走路去，车还停在家里，你没法洗车。",
+    "en": "You should **drive there**. If you walk, the car stays parked at home and you can't wash it."
+  },
   "proof": {
     "payloadSha256": "c3a76d56aa3452fd95a44b77dc583fb33f7d7ba9b6e795e0f2e74a76a92f76ee",
     "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",

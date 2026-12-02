@@ -19,11 +19,13 @@ import type {
 import { afterEach, describe, expect, it } from "vitest";
 import { runCli } from "../src/bin.js";
 import {
+  archiveMuseumSources,
   captureLiveExhibit,
   compileMuseumSiteData,
   createOpenAiCompatibleAdapter,
   createPresetOpenAiCompatibleAdapter,
   createRelicExhibit,
+  discoverExternalSourceUrls,
   escapeXml,
   extractExhibitPayload,
   inferMimeType,
@@ -739,5 +741,50 @@ describe("OG poster generation & optional sunset-watch.json pass-through", () =>
     await expect(
       compileMuseumSiteData({ repoRoot, writeGeneratedTs: false }),
     ).rejects.toThrow('unknown linkedModelSlug "nonexistent-model"');
+  });
+
+  it("discovers external source URLs, archives SHA-256 + dead-link health non-destructively, and passes content/sources.json through compile", async () => {
+    const repoRoot = await writeFixtureRepo(tempDirs);
+
+    const discovered = await discoverExternalSourceUrls(repoRoot);
+    expect(discovered.length).toBeGreaterThanOrEqual(1);
+    const liveUrl = discovered[0]!.url;
+
+    const fakeFetch: typeof fetch = async (input) => {
+      const url = typeof input === "string" ? input : input.toString();
+      if (url === liveUrl) {
+        return new Response(
+          "<html><head><title>Pelicans Reference</title></head><body>Verified notice body.</body></html>",
+          { status: 200, headers: { "content-type": "text/html" } },
+        );
+      }
+      return new Response("Not Found", { status: 404 });
+    };
+
+    const firstRun = await archiveMuseumSources({
+      repoRoot,
+      fetchImpl: fakeFetch,
+      now: () => "2026-12-02T07:30:00Z",
+    });
+
+    expect(firstRun.wroteFile).toBe(true);
+    expect(firstRun.liveCount).toBe(1);
+    expect(firstRun.manifest.sources.length).toBe(discovered.length);
+    const archivedLive = firstRun.manifest.sources.find((s) => s.url === liveUrl);
+    expect(archivedLive?.health).toBe("live");
+    expect(archivedLive?.httpStatus).toBe(200);
+    expect(archivedLive?.contentSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(archivedLive?.waybackUrl).toContain("web.archive.org");
+
+    const compiled = await compileMuseumSiteData({
+      repoRoot,
+      writeGeneratedTs: false,
+    });
+    expect(compiled.sourceArchiveCount).toBe(discovered.length);
+    const emittedSources = await readFile(
+      join(compiled.dataDir, "sources.json"),
+      "utf8",
+    );
+    expect(emittedSources).toContain(liveUrl);
   });
 });

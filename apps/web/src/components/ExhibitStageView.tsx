@@ -1,6 +1,6 @@
 /**
- * [INPUT]: depends on react, @modelapse/domain Locale, ../lib/i18n, ../lib/museum-types ExhibitPreviewDTO, and ../lib/theme
- * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG, zero-network isolated iframe sandbox, literary/dialogue text, and syntax-highlighted code diff with optional fixed-tripod opacity reveal
+ * [INPUT]: depends on react, @modelapse/domain Locale, ../lib/i18n, ../lib/museum-types ExhibitPreviewDTO & inferTextArtifactLanguage, and ../lib/theme
+ * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG, zero-network isolated iframe sandbox, literary/dialogue text with cross-locale bilingual companion reading toggle, and syntax-highlighted code diff with optional fixed-tripod opacity reveal
  * [POS]: apps/web/src/components core specimen canvas reused by EvolutionStage, ExhibitCard, ModelMonumentPage, ExhibitDetailPage, and CompareStagePage
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -8,7 +8,10 @@
 import type { Locale } from "@modelapse/domain";
 import { useEffect, useState } from "react";
 import { UI_COPY, t } from "../lib/i18n";
-import type { ExhibitPreviewDTO } from "../lib/museum-types";
+import {
+  inferTextArtifactLanguage,
+  type ExhibitPreviewDTO,
+} from "../lib/museum-types";
 import {
   getResolvedTheme,
   subscribeThemeChange,
@@ -34,6 +37,7 @@ export function ExhibitStageView({
 }: ExhibitStageViewProps) {
   const [sandboxActive, setSandboxActive] = useState(autoLaunchSandbox);
   const [reloadNonce, setReloadNonce] = useState(0);
+  const [showCompanion, setShowCompanion] = useState(false);
   const [theme, setTheme] = useState<ResolvedTheme>("dark");
 
   useEffect(() => {
@@ -44,6 +48,7 @@ export function ExhibitStageView({
   useEffect(() => {
     setSandboxActive(autoLaunchSandbox);
     setReloadNonce(0);
+    setShowCompanion(false);
   }, [exhibit.id, autoLaunchSandbox]);
 
   const frameClass =
@@ -156,10 +161,82 @@ export function ExhibitStageView({
     );
   }
 
+  const originalLang = inferTextArtifactLanguage(
+    exhibit.payload,
+    exhibit.payloadLanguage,
+  );
+  const isCrossLanguage = originalLang !== locale;
+  const fullTranslationText = exhibit.payloadTranslation
+    ? t(exhibit.payloadTranslation, locale)
+    : null;
+  // Never expose curator excerpt in blind mode since it may mention the model name.
+  const companionText = fullTranslationText ?? (!blindLabel ? t(exhibit.excerpt, locale) : null);
+  const hasFullTranslation = Boolean(fullTranslationText);
+  const showLanguageRibbon = size !== "compact" && isCrossLanguage && Boolean(companionText);
+
   return (
     <div key={`${exhibit.id}-text`} className={frameClass}>
-      <div key={exhibit.id} className={`text-specimen${revealSuffix}`}>
-        {exhibit.payload}
+      <div className="text-specimen-shell">
+        {showLanguageRibbon ? (
+          <div className="specimen-lang-bar">
+            <span className="badge badge--mono">
+              {originalLang === "zh"
+                ? t(UI_COPY.companion.originalInZh, locale)
+                : t(UI_COPY.companion.originalInEn, locale)}
+            </span>
+            <div className="specimen-lang-bar__controls" role="group">
+              <button
+                type="button"
+                className="tab-btn specimen-lang-btn"
+                aria-pressed={!showCompanion}
+                onClick={() => setShowCompanion(false)}
+              >
+                <span>{t(UI_COPY.companion.viewOriginal, locale)}</span>
+              </button>
+              <button
+                type="button"
+                className="tab-btn specimen-lang-btn"
+                aria-pressed={showCompanion}
+                onClick={() => setShowCompanion(true)}
+              >
+                <span>
+                  {hasFullTranslation
+                    ? t(UI_COPY.companion.viewCompanion, locale)
+                    : t(UI_COPY.companion.viewGloss, locale)}
+                </span>
+              </button>
+            </div>
+          </div>
+        ) : null}
+
+        <div
+          key={exhibit.id}
+          className={`text-specimen${revealSuffix}`}
+          lang={originalLang === "zh" ? "zh-CN" : "en"}
+        >
+          {exhibit.payload}
+        </div>
+
+        {showLanguageRibbon && showCompanion && companionText ? (
+          <aside
+            className="specimen-companion-panel"
+            lang={locale === "zh" ? "zh-CN" : "en"}
+            aria-label={
+              hasFullTranslation
+                ? t(UI_COPY.companion.viewCompanion, locale)
+                : t(UI_COPY.companion.viewGloss, locale)
+            }
+          >
+            <span className="mono-stamp specimen-companion-panel__caption">
+              {hasFullTranslation
+                ? t(UI_COPY.companion.translationCaption, locale)
+                : t(UI_COPY.companion.glossCaption, locale)}
+            </span>
+            <div className="specimen-companion-panel__body">
+              {companionText}
+            </div>
+          </aside>
+        ) : null}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 /**
- * [INPUT]: depends on @modelapse/domain ExhibitTemplate, Locale, MuseumExhibit & PROVENANCE_TIER_META, and ../lib/i18n
- * [OUTPUT]: exports ProofDrawer native accessible disclosure panel for reasoning trace, prompt, raw payload, and cryptographic provenance verification
+ * [INPUT]: depends on @modelapse/domain ExhibitTemplate, Locale, MuseumExhibit, SourceArchiveEntry & PROVENANCE_TIER_META, ./SourceArchiveBadge, and ../lib/i18n
+ * [OUTPUT]: exports ProofDrawer native accessible disclosure panel for reasoning trace, prompt with cross-locale companion translation, raw payload, external notice anti-404 archive, and cryptographic provenance verification
  * [POS]: apps/web/src/components verifiable evidence drawer used on ExhibitDetailPage following native details/summary Find-in-Page semantics
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -10,17 +10,21 @@ import {
   type ExhibitTemplate,
   type Locale,
   type MuseumExhibit,
+  type SourceArchiveEntry,
 } from "@modelapse/domain";
 import { UI_COPY, formatDateDot, t } from "../lib/i18n";
+import { SourceArchiveBadge } from "./SourceArchiveBadge";
 
 export function ProofDrawer({
   exhibit,
   template,
   locale,
+  sourceArchive,
 }: Readonly<{
   exhibit: MuseumExhibit;
   template: ExhibitTemplate | null;
   locale: Locale;
+  sourceArchive?: SourceArchiveEntry | null | undefined;
 }>) {
   const { proof } = exhibit;
   const tierMeta = PROVENANCE_TIER_META[exhibit.provenanceTier];
@@ -57,7 +61,25 @@ export function ProofDrawer({
             <span>{t(UI_COPY.proof.promptDrawer, locale)}</span>
           </summary>
           <div className="archival-details__body">
-            <pre className="code-block">{template.prompt}</pre>
+            <pre className="code-block" translate="no">
+              {template.prompt}
+            </pre>
+            {template.promptLanguage &&
+            template.promptLanguage !== locale &&
+            template.promptTranslation ? (
+              <div className="prompt-companion-box">
+                <span className="mono-stamp">
+                  {template.promptLanguage === "zh"
+                    ? t(UI_COPY.companion.originalInZh, locale)
+                    : t(UI_COPY.companion.originalInEn, locale)}
+                  {" · "}
+                  {t(UI_COPY.companion.viewCompanion, locale)}
+                </span>
+                <p className="prompt-companion-box__text">
+                  {t(template.promptTranslation, locale)}
+                </p>
+              </div>
+            ) : null}
           </div>
         </details>
       ) : null}
@@ -143,6 +165,19 @@ export function ProofDrawer({
                 {proof.latencyMs !== null ? `${proof.latencyMs} ms` : "—"}
               </dd>
             </div>
+            {proof.sourceUrl ? (
+              <div className="proof-item proof-item--wide">
+                <dt>{t(UI_COPY.sources.sourceRowLabel, locale)}</dt>
+                <dd>
+                  <SourceArchiveBadge
+                    url={proof.sourceUrl}
+                    archive={sourceArchive}
+                    locale={locale}
+                    linkLabel={proof.sourceUrl}
+                  />
+                </dd>
+              </div>
+            ) : null}
             <div className="proof-item">
               <dt>{t(UI_COPY.proof.signature, locale)}</dt>
               <dd>

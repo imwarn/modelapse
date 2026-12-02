@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 @modelapse/domain 的馆藏类型定义（EvidenceLevel、ExhibitHall、ExhibitRenderMode、ExhibitVerdict、FireworkArchetype、JournalCategory、LocalizedText、MonumentLifecycleStatus、MuseumExhibit、ProvenanceTier）
- * [OUTPUT]: 导出客户端安全的轻量 DTO 类型（含首页精简契约 StageCheckpointBrief、ExhibitPreviewDTO、StageExhibitDTO、HomeTemplateBrief、HomeEraBrief）、退役抢救雷达与建馆策展接力模型及解析器、经典对决预设清单、纯函数盲测洗牌与展品筛选器
+ * [INPUT]: 依赖 @modelapse/domain 的馆藏类型定义（EvidenceLevel、ExhibitHall、ExhibitRenderMode、ExhibitVerdict、FireworkArchetype、JournalCategory、Locale、LocalizedText、MonumentLifecycleStatus、MuseumExhibit、ProvenanceTier、SourceArchiveEntry、SourceArchiveHealth、SourcesArchiveManifest）
+ * [OUTPUT]: 导出客户端安全的轻量 DTO 类型（含首页精简契约 StageCheckpointBrief、ExhibitPreviewDTO、StageExhibitDTO、HomeTemplateBrief、HomeEraBrief）、退役抢救雷达/策展接力/外链防 404 留档解析器、原语推断 inferTextArtifactLanguage、经典对决预设清单、纯函数盲测洗牌与展品筛选器
  * [POS]: apps/web/src/lib 的纯类型与客户端安全工具层，严禁导入 museum-snapshot.ts 以保障首包零静态快照体积
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -12,10 +12,14 @@ import type {
   ExhibitVerdict,
   FireworkArchetype,
   JournalCategory,
+  Locale,
   LocalizedText,
   MonumentLifecycleStatus,
   MuseumExhibit,
   ProvenanceTier,
+  SourceArchiveEntry,
+  SourceArchiveHealth,
+  SourcesArchiveManifest,
 } from "@modelapse/domain";
 
 export interface SiteStatsDTO {
@@ -55,6 +59,8 @@ export interface HomeTemplateBrief {
 export interface TemplateBrief extends HomeTemplateBrief {
   readonly runtimePolicy: string;
   readonly prompt: string;
+  readonly promptLanguage?: Locale | undefined;
+  readonly promptTranslation?: LocalizedText | undefined;
 }
 
 export interface HomeEraBrief {
@@ -89,6 +95,8 @@ export interface ExhibitPreviewDTO {
   readonly title: LocalizedText;
   readonly excerpt: LocalizedText;
   readonly payload: string;
+  readonly payloadLanguage?: Locale | undefined;
+  readonly payloadTranslation?: LocalizedText | undefined;
   readonly proof: ExhibitProofPreview;
 }
 
@@ -443,4 +451,111 @@ export function shuffleBlindOrder<T>(
     copy[swapIdx] = tmp;
   }
   return copy;
+}
+
+/**
+ * Infers the primary natural language of a text/dialogue artifact when
+ * explicit `payloadLanguage` metadata is not present on legacy entries.
+ */
+export function inferTextArtifactLanguage(
+  payload: string,
+  explicit?: Locale | undefined,
+): Locale {
+  if (explicit === "zh" || explicit === "en") {
+    return explicit;
+  }
+  return /[\u4e00-\u9fff]/.test(payload) ? "zh" : "en";
+}
+
+function isSourceArchiveHealth(value: unknown): value is SourceArchiveHealth {
+  return (
+    value === "live" ||
+    value === "moved" ||
+    value === "dead" ||
+    value === "archived_only"
+  );
+}
+
+export function normalizeSourcesArchiveManifest(
+  raw: unknown,
+): SourcesArchiveManifest | null {
+  if (typeof raw !== "object" || raw === null) {
+    return null;
+  }
+  const obj = raw as Record<string, unknown>;
+  if (
+    obj.schemaVersion !== "1" ||
+    typeof obj.updatedAt !== "string" ||
+    !Array.isArray(obj.sources)
+  ) {
+    return null;
+  }
+
+  const sources: SourceArchiveEntry[] = [];
+  for (const item of obj.sources) {
+    if (typeof item !== "object" || item === null) {
+      continue;
+    }
+    const row = item as Record<string, unknown>;
+    if (
+      typeof row.url !== "string" ||
+      !isLocalizedText(row.title) ||
+      typeof row.publisher !== "string" ||
+      typeof row.capturedAt !== "string" ||
+      !isSourceArchiveHealth(row.health) ||
+      !isLocalizedText(row.quote)
+    ) {
+      continue;
+    }
+    sources.push({
+      url: row.url,
+      title: row.title,
+      publisher: row.publisher,
+      capturedAt: row.capturedAt,
+      httpStatus: typeof row.httpStatus === "number" ? row.httpStatus : null,
+      contentSha256:
+        typeof row.contentSha256 === "string" ? row.contentSha256 : null,
+      health: row.health,
+      waybackUrl: typeof row.waybackUrl === "string" ? row.waybackUrl : null,
+      quote: row.quote,
+    });
+  }
+
+  return {
+    schemaVersion: "1",
+    updatedAt: obj.updatedAt,
+    sources,
+  };
+}
+
+export function normalizeSourceLookupKey(url: string): string {
+  return url.trim().replace(/\/+$/, "");
+}
+
+export function indexSourcesByUrl(
+  entries: readonly SourceArchiveEntry[],
+): Readonly<Record<string, SourceArchiveEntry>> {
+  const index: Record<string, SourceArchiveEntry> = {};
+  for (const entry of entries) {
+    index[entry.url] = entry;
+    const normalized = normalizeSourceLookupKey(entry.url);
+    if (!index[normalized]) {
+      index[normalized] = entry;
+    }
+  }
+  return index;
+}
+
+export function findArchivedSource(
+  sourcesByUrl: Readonly<Record<string, SourceArchiveEntry>> | undefined,
+  url: string | null | undefined,
+): SourceArchiveEntry | null {
+  if (!sourcesByUrl || !url) {
+    return null;
+  }
+  return (
+    sourcesByUrl[url] ??
+    sourcesByUrl[normalizeSourceLookupKey(url)] ??
+    null
+  );
 }

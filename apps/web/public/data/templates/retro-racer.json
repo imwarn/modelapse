@@ -16,6 +16,11 @@
       "en": "No sprites, no CDN—an entire sunset highway built inside one HTML file"
     },
     "prompt": "Build a playable 1980s retro arcade highway racing game in a single self-contained HTML file with keyboard controls, score HUD, and no external assets.",
+    "promptLanguage": "en",
+    "promptTranslation": {
+      "zh": "在单份自包含 HTML 文件中构建一款可游玩的 1980 年代复古街机公路赛车游戏：需支持键盘操控、计分 HUD，且不使用任何外部资源。",
+      "en": "Build a playable 1980s retro arcade highway racing game in a single self-contained HTML file with keyboard controls, score HUD, and no external assets."
+    },
     "curatorialNote": {
       "zh": "从 2023 年黑底上移动的两块矩形色块，到 2024 年之后自带红白路肩、伪 3D 地平线、对手车辆与碰撞重开的完整小游戏，单文件小游戏把模型的审美野心与工程完整度一并摆上台面。不需要图片贴图，全靠一段脚本里的几何与状态机。",
       "en": "From two colored rectangles sliding down a black canvas in 2023 to pseudo-3D kerbs, sunset grids, oncoming traffic, and clean restart loops after 2024, a single-file arcade game exposes both aesthetic ambition and state-machine discipline—with zero external assets to hide behind."

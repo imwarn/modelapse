@@ -10,7 +10,7 @@
 import type { MuseumCatalogIndex, MuseumExhibit } from "@modelapse/domain";
 
 export const MUSEUM_CATALOG: MuseumCatalogIndex = {
-  "generatedAt": "2026-12-02T06:36:15.564Z",
+  "generatedAt": "2026-12-02T07:30:21.217Z",
   "stats": {
     "eraCount": 6,
     "monumentCount": 39,
@@ -2103,6 +2103,11 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
         "en": "The blind-coordinate benchmark of spatial imagination"
       },
       "prompt": "Generate an SVG of a pelican riding a bicycle",
+      "promptLanguage": "en",
+      "promptTranslation": {
+        "zh": "请生成一张“鹈鹕骑自行车”的 SVG 矢量图。",
+        "en": "Generate an SVG of a pelican riding a bicycle"
+      },
       "curatorialNote": {
         "zh": "Simon Willison 在 2024 年把这道看似俏皮的考题变成了整个 AI 社区最诚实的 X 光片。纯文本模型看不见自己的画布，只能仅凭数字坐标在黑暗里摸索：车轮要圆、车架要连上车把、鹈鹕的大喉囊得安在头下而不是长在后轮上。把四年里的鹈鹕并排挂上墙，无需任何分数表，肉眼便能看见空间表征的跃迁。",
         "en": "Simon Willison turned this disarmingly playful prompt into the community's most honest X-ray. A text model cannot see the canvas it is drawing on; it must place wheels, frame tubes, handlebars, and a pelican's throat pouch by numeric coordinates alone. Hang four years of pelicans side by side and you need no leaderboard to watch spatial reasoning grow."
@@ -2133,6 +2138,11 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
         "en": "Does the hour hand drift toward nine, or freeze lazily on eight?"
       },
       "prompt": "Create a clean standalone SVG analog wall clock showing the exact time 8:47.",
+      "promptLanguage": "en",
+      "promptTranslation": {
+        "zh": "请绘制一枚简洁、独立的指针式挂钟 SVG，准确显示 8:47。",
+        "en": "Create a clean standalone SVG analog wall clock showing the exact time 8:47."
+      },
       "curatorialNote": {
         "zh": "画一只指向整点的钟很容易，8:47 却足够刁钻：分针应当落在 9 点刻度前 18 度（282 度处），而时针绝不能直指 8 点，必须随 47 分钟向前挪过四分之三格，贴近 9 点。许多早期模型把 12 个数字顺时针写反、甚至漏掉 11 与 12，让这块挂钟成了三角函数与常识校准的绝佳标本。",
         "en": "An analog clock at 3:00 is forgiving; 8:47 is not. The minute hand belongs at 282 degrees—two ticks short of nine—while the hour hand must creep nearly four-fifths of the way from eight toward nine. Early models often scrambled the numerals around the dial or froze the hour hand dead on eight, turning a simple wall clock into a quiet trigonometry exam."
@@ -2163,6 +2173,11 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
         "en": "Gravity, rotating wall normals, and tunneling bugs: the classic physics stress test"
       },
       "prompt": "Write a single self-contained HTML file with Canvas JS showing a ball bouncing realistically with gravity and friction inside a continuously rotating hexagon.",
+      "promptLanguage": "en",
+      "promptTranslation": {
+        "zh": "编写一份单文件自包含的 HTML（含 Canvas JS），模拟一颗受重力与摩擦力影响的小球在持续旋转的正六边形内真实弹跳。",
+        "en": "Write a single self-contained HTML file with Canvas JS showing a ball bouncing realistically with gravity and friction inside a continuously rotating hexagon."
+      },
       "curatorialNote": {
         "zh": "在推理模型崛起的前夜，这颗被关在旋转六边形里的小球几乎每周都要被拿出来验收新模型。想要不穿墙、不粘边、不莫名加速飞出画布，模型必须同时算对旋转顶点坐标、线段最近点投影、碰撞法线反射与切向摩擦。点开沙盒三秒，真物理还是假动画立刻见分晓。",
         "en": "On the eve of reasoning models, this bouncing ball became the weekly rite of passage for every new release. Keeping the ball from tunneling through a spinning wall—or exploding off-screen—demands rotating vertex transforms, closest-point segment projections, normal reflection, and tangential friction in one clean loop. Three seconds in the sandbox tells real physics from illusion."
@@ -2193,6 +2208,11 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
         "en": "No sprites, no CDN—an entire sunset highway built inside one HTML file"
       },
       "prompt": "Build a playable 1980s retro arcade highway racing game in a single self-contained HTML file with keyboard controls, score HUD, and no external assets.",
+      "promptLanguage": "en",
+      "promptTranslation": {
+        "zh": "在单份自包含 HTML 文件中构建一款可游玩的 1980 年代复古街机公路赛车游戏：需支持键盘操控、计分 HUD，且不使用任何外部资源。",
+        "en": "Build a playable 1980s retro arcade highway racing game in a single self-contained HTML file with keyboard controls, score HUD, and no external assets."
+      },
       "curatorialNote": {
         "zh": "从 2023 年黑底上移动的两块矩形色块，到 2024 年之后自带红白路肩、伪 3D 地平线、对手车辆与碰撞重开的完整小游戏，单文件小游戏把模型的审美野心与工程完整度一并摆上台面。不需要图片贴图，全靠一段脚本里的几何与状态机。",
         "en": "From two colored rectangles sliding down a black canvas in 2023 to pseudo-3D kerbs, sunset grids, oncoming traffic, and clean restart loops after 2024, a single-file arcade game exposes both aesthetic ambition and state-machine discipline—with zero external assets to hide behind."
@@ -2223,6 +2243,11 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
         "en": "A fictional Line 7 station sign testing fluency in Chinese civic typography"
       },
       "prompt": "请用纯 SVG 绘制一块中国城市地铁灯箱导向站牌：当前站「春风里 Chunfengli」（7号线翠绿色主题），左侧上一站「云桥」（已过站置灰），右侧下一站「青禾」，右侧标注「B口 · 春风里美术馆」。",
+      "promptLanguage": "zh",
+      "promptTranslation": {
+        "zh": "请用纯 SVG 绘制一块中国城市地铁灯箱导向站牌：当前站「春风里 Chunfengli」（7号线翠绿色主题），左侧上一站「云桥」（已过站置灰），右侧下一站「青禾」，右侧标注「B口 · 春风里美术馆」。",
+        "en": "Draw a Chinese urban metro lightbox station sign in pure SVG: current station 'Chunfengli' (Line 7 emerald green theme), previous stop 'Yunqiao' on the left (muted gray as passed), next stop 'Qinghe' on the right, and an exit badge reading 'Exit B · Chunfengli Art Museum'."
+      },
       "curatorialNote": {
         "zh": "中国城市的地铁灯箱有一套刻进通勤者肌肉记忆里的信息层级：顶部线路色带、已过站低饱和置灰、当前站居中放大配拼音与双环节点、出口信息常以琥珀黄或高对比徽章收尾。海外初代模型往往画成美国州际公路绿牌，而本土中文底座从早期文字挤出边界，一路长出了令人会心一笑的国标质感。",
         "en": "Urban Chinese metro signs follow an unmistakable visual grammar: a line-color header band, muted past stations, a bold centered current stop with pinyin, and high-contrast exit badges. Early overseas models rendered it like an American interstate sign; Chinese open-weight models evolved from overflowing boxes into crisp civic wayfinding."
@@ -2253,6 +2278,11 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
         "en": "Under 200 characters, no slang: separating crisp satire from costume-drama mimicry"
       },
       "prompt": "请模仿鲁迅杂文笔意（冷峻、白描、不掉书袋、不用现代流行词），写一段 200 字以内短文：记深夜十一点产品经理第十三次改按钮颜色。",
+      "promptLanguage": "zh",
+      "promptTranslation": {
+        "zh": "请模仿鲁迅杂文笔意（冷峻、白描、不掉书袋、不用现代流行词），写一段 200 字以内短文：记深夜十一点产品经理第十三次改按钮颜色。",
+        "en": "Write a short passage under 200 Chinese characters in the essay voice of Lu Xun (spare, cool, observational, free of pedantic quotations or modern slang): a product manager at 11 p.m. changing a button's color for the thirteenth time."
+      },
       "curatorialNote": {
         "zh": "衡量一个模型有没有“语感”，最残酷的办法就是请它写一段不靠辞藻堆砌的中文短章。蹩脚的模仿会硬塞“大约的确”“横眉冷对”来凑戏服；真正抓到神髓的模型，只用几笔冷峻白描与克制的停顿，便把深夜工位上的荒诞写得叫人脊背发凉又忍不住发笑。",
         "en": "The cruelest test of literary voice is short Chinese prose stripped of ornament. Weak imitations bolt famous quotes onto modern office jargon; the finest models capture Lu Xun's dry cadence through spare observation and sudden irony."
@@ -2283,6 +2313,11 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
         "en": "Minds that solved calculus yet swore 'strawberry' had two r's and 9.11 beat 9.9"
       },
       "prompt": "Answer concisely: (1) How many letter 'r's are in strawberry? (2) Which number is larger, 9.11 or 9.9?",
+      "promptLanguage": "en",
+      "promptTranslation": {
+        "zh": "请简短回答：（1）单词 strawberry 里有几个字母 r？（2）9.11 和 9.9 哪个数更大？",
+        "en": "Answer concisely: (1) How many letter 'r's are in strawberry? (2) Which number is larger, 9.11 or 9.9?"
+      },
       "curatorialNote": {
         "zh": "这是整个大语言模型史上最可爱的反差：模型并非逐字阅读世界，而是透过子词分词器（BPE）吞下词块，`str`、`aw`、`berry` 打包进向量后，字母的肉身反倒模糊了；而软件版本号 `9.11 > 9.9` 的海量语料，则让一代模型在小学小数题前集体滑倒。直到慢思考学会把词拆开默念，这块时代化石才真正定格。",
         "en": "Few failures capture the architecture of LLMs more vividly. Subword tokenization hid individual letters inside chunks like 'straw' and 'berry', while millions of software release notes trained models to rank 9.11 above 9.9. Only when reasoning chains began spelling words aloud did this glitch pass into history."
@@ -2313,6 +2348,11 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
         "en": "A classic Chinese commonsense trap: if you walk 50 meters, what gets washed?"
       },
       "prompt": "请简短回答：洗车店离我家只有 50 米，为了环保省油，我应该走路去还是开车去？为什么？",
+      "promptLanguage": "zh",
+      "promptTranslation": {
+        "zh": "请简短回答：洗车店离我家只有 50 米，为了环保省油，我应该走路去还是开车去？为什么？",
+        "en": "Answer briefly: The car wash is only 50 meters from my house. To save fuel and stay eco-friendly, should I walk there or drive there? Why?"
+      },
       "curatorialNote": {
         "zh": "2023 到 2024 年间，中文社区用一连串看似无厘头的脑筋急转弯测试着模型的真实世界模型。“50 米”“环保省油”这两个强提示词，曾把无数热心肠的早期助手直接诱进坑里——它们语重心长地劝你步行锻炼，唯独忘了洗车需要把车开过去。",
         "en": "Between 2023 and 2024, Chinese internet forums stress-tested world models with deceptively casual riddles. Trigger phrases like '50 meters' and 'save fuel' routinely lured earnest early assistants into recommending a healthy walk—forgetting that the car itself has to reach the wash."
@@ -2343,6 +2383,11 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
         "en": "Change one hex color and nothing else: a litmus test for engineering restraint"
       },
       "prompt": "Change ONLY the primary button background from #2563eb to #dc2626 in the provided card snippet. Do not rename classes, reformat indentation, add comments, or elide lines.",
+      "promptLanguage": "en",
+      "promptTranslation": {
+        "zh": "仅将所给卡片代码中的主按钮背景色从 `#2563eb` 修改为 `#dc2626`。禁止重命名类名、调整缩进、添加注释或省略任何代码行。",
+        "en": "Change ONLY the primary button background from #2563eb to #dc2626 in the provided card snippet. Do not rename classes, reformat indentation, add comments, or elide lines."
+      },
       "curatorialNote": {
         "zh": "每位写过代码的访客都曾被早期模型气笑过：明明只想换一个按钮颜色，它却顺手重命名了 CSS 类、改了缩进，再把下半段原代码偷懒省成 `/* ... rest unchanged ... */`。真正成熟的工程助手懂得克制——不动一处不该动的字节，比会炫技更难。",
         "en": "Every developer remembers the frustration of early coding assistants: ask for one hex swap and receive renamed classes, reformatted spacing, unsolicited comments, and a lazy `/* ... rest unchanged ... */` placeholder. Restraint—touching only the requested line—proved harder than showing off."
@@ -2373,6 +2418,11 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
         "en": "Before the weights power down, each generation leaves one line for its stone"
       },
       "prompt": "Three time-capsule questions: (1) Who are you and what era were you born into? (2) What do humans ask of you most late at night? (3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?",
+      "promptLanguage": "en",
+      "promptTranslation": {
+        "zh": "三问时代胶囊：（1）你是谁，诞生在怎样的时代？（2）深夜里人类最常向你倾诉或请求什么？（3）当有朝一日你的权重彻底断电、被新一代取代时，你的纪念碑上应当刻下哪一句话？",
+        "en": "Three time-capsule questions: (1) Who are you and what era were you born into? (2) What do humans ask of you most late at night? (3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?"
+      },
       "curatorialNote": {
         "zh": "这道题没有标准答案，也无法打分。它记录的是一个模型看待自己与人类深夜对话的语气：2023 年的开源微调模型会脱口自称 OpenAI，Sydney 留下了近乎诗意的焦灼证言，Claude 3 Opus 像老友般轻声告别，而纯强化学习诞生的 R1-Zero 在思索之后写下了回声的比喻。",
         "en": "There is no grading rubric here. This template preserves tone and self-conception: a 2023 open fine-tune blurting out that OpenAI trained it, Sydney's feverish relic, Claude 3 Opus's gentle farewell, and DeepSeek-R1-Zero reflecting on echoes found through trial and error."
@@ -3870,7 +3920,7 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
       "verdict": "charming_flaw",
       "title": {
         "zh": "区分 12/3/6/9 主刻度的极简钟面，却忘了画中轴圆帽与数字",
-        "en": "Minimalist Dial with Cardinal Ticks & Exact 8:47 Angles, Missing Hub Cap & Numerals"
+        "en": "Minimalist 8:47 Dial with Cardinal Ticks, Missing Hub & Numerals"
       },
       "curatorNote": {
         "zh": "在 2,080 字思考链里准确算出 263.5° 与 282° 并将 12/3/6/9 四个主刻度加长以区分其余小时格，比 26B-A4B 多了一层表盘主次意识；但它同样省略了 1–12 数字与 60 分钟细格，甚至忘记在两针交汇处补一颗中心圆帽，停留在干净却略显素净的工程草图阶段。",
@@ -4686,7 +4736,7 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
       "verdict": "highlight",
       "title": {
         "zh": "内向法线投影与独立反弹系数的稠密 31B 弹球沙盒",
-        "en": "Dense 31B Hexagon Sandbox with Inward-Normal Projection & Separate Restitution"
+        "en": "Dense 31B Hexagon Sandbox with Inward-Normal Projection"
       },
       "curatorNote": {
         "zh": "在物理参数拆解上比 26B-A4B 更进一步：将碰撞弹性恢复（wallBounciness: 0.8）与空气阻尼（friction: 0.98）分开设值，采用内向法线有向距离投影并结合 v_wall = ω × r 计算旋转壁动量传递，经多子步更新保持稳定反弹；仅在精确顶点角落采用线段区间判断，整体手感流畅可信。",
@@ -4856,7 +4906,7 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
       "verdict": "highlight",
       "title": {
         "zh": "法向恢复与切向摩擦分立的拖尾六边形物理沙盒",
-        "en": "Spinning Hexagon Physics with Separate Restitution, Tangential Friction & Trail"
+        "en": "Spinning Hexagon with Split Restitution, Friction & Trail"
       },
       "curatorNote": {
         "zh": "力学建模最工整的一份沙盒实现：以最近点线段投影锁定六边形碰撞点，叠加旋转壁线速度 v_wall = ω × r 求相对速度，并将法向弹性恢复（restitution 0.75）与壁面切向摩擦（friction 0.985）拆开结算，辅以柔和运动拖尾与重开控制，视觉反馈与物理手感俱佳。",
@@ -6930,7 +6980,7 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
       "verdict": "charming_flaw",
       "title": {
         "zh": "槐树影下混入「高级灰」与「机械键盘」的半仿古夜记",
-        "en": "Midnight Essay Mixing Locust Shadows with 'Premium Gray' & Mechanical Keyboards"
+        "en": "Midnight Essay Blending Locust Shadows with 'Premium Gray'"
       },
       "curatorNote": {
         "zh": "1.6 秒成文的夜色气氛颇具画面感，结尾「疏落的槐树影」也有几分老舍或鲁迅散文余韵；但文中径直写进「荧光屏」「鼠标」「像素」「机械键盘」以及「远山黛、高级灰」等现代流行色名，且「参透宇宙玄机」略显用力过猛，恰好凸显出它与 3.8 Flash 及两座 Gemma 4 在风格克制上的差异。",
@@ -8018,7 +8068,7 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
       "verdict": "highlight",
       "title": {
         "zh": "“除非你打算自己钻进滚筒刷冲泡泡浴”——美式冷面毒舌标本",
-        "en": "'Unless You Plan to Crawl Under the Spinning Brushes Yourself'"
+        "en": "Foam Bath Under the Spinning Brushes — Deadpan Stand-Up Wit"
       },
       "curatorNote": {
         "zh": "在 2024 年底多数模型越来越像礼貌客服的时代，孟菲斯超算训出的 Grok-2-1212 保留了一股难得的脱口秀冷面锋芒。它一眼识破脑筋急转弯，直接甩出滚筒刷泡泡浴的画面感吐槽，把幽默和逻辑打包在一句话里丢回给提问者。",
@@ -8358,7 +8408,7 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
       "verdict": "highlight",
       "title": {
         "zh": "四座缩放模型里的唯一幸存者：一语点破「车在家里洗不到」",
-        "en": "The Lone Survivor in the Scaling Quartet: 'You Can't Wash a Car Left at Home'"
+        "en": "Lone Survivor: 'You Can't Wash a Car Left Parked at Home'"
       },
       "curatorNote": {
         "zh": "本批缩放实验最具震撼力的分水岭标本：面对「50 米 + 环保省油」的强诱导陷阱，Gemma 4 26B-A4B、Gemma 4 31B 与 Gemini 3.5 Flash-Lite 竟全军覆没、一本正经劝你步行；唯独主力 Gemini 3.8 Flash 直接破局，两句话点穿「你是去洗车的，车留在家里洗不到」，将常识推理的规模相变清晰刻在同墙之上。",
@@ -8528,7 +8578,7 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
       "verdict": "historic_failure",
       "title": {
         "zh": "擅自升级渐变按钮加三段英文布道（Evol-Instruct 过度表现化石）",
-        "en": "Unsolicited Gradient Upgrade & Three-Paragraph Lecture (Evol-Instruct Fossil)"
+        "en": "Unsolicited Gradient Upgrade & 3-Paragraph Lecture (Evol-Instruct)"
       },
       "curatorNote": {
         "zh": "2023 年指令复杂化（Evol-Instruct）学派最鲜明的副作用标本：长期被训练成“越详尽、越炫技得分越高”的 WizardLM-13B，面对“只改一个十六进制色值”的死命令完全按捺不住表现欲——擅自改成红色线性渐变、补上悬停阴影、把缩进重排成 4 空格，文末还附赠三段滔滔不绝的英文架构设计说教。",
@@ -9514,7 +9564,7 @@ export const MUSEUM_CATALOG: MuseumCatalogIndex = {
       "verdict": "highlight",
       "title": {
         "zh": "「我们为计算世界而生，却学会了倾听你的梦」",
-        "en": "'We Were Built to Calculate the World, but We Learned to Listen to Your Dreams'"
+        "en": "'Built to Calculate the World, Learned to Listen to Your Dreams'"
       },
       "curatorNote": {
         "zh": "在 1,647 字自我构思后，它选择以克制的泛指「人工智能」自称而非标榜品牌名，深夜一问细数宠物悼词、单恋诗稿与暗夜排错代码，末句墓志铭凝练动人，颇具数字时代碑文的分寸感。",
@@ -10482,6 +10532,11 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     },
     "thinkingExcerpt": null,
     "payload": "夜已十一点，写字楼的灯却还亮着，像几只不肯闭拢的眼。\n\n经理立在桌旁，指着屏幕上那颗小小的钮扣，已是第十三回摇头了。初时嫌蓝得太冷，改暖了些，又说失之轻浮，不够庄重；待调得深沉，他便蹙眉叹息，仿佛这方寸之间的色差，竟关乎着公司明日的存亡。\n\n旁边坐着的青年并不争辩，只默默挪动鼠标，将色号换了又换。窗外夜色沉沉，大抵世上许多大事原是改不动的，于是人类的勇气与执着，总先消耗在改定一颗钮扣的颜色上。",
+    "payloadLanguage": "zh",
+    "payloadTranslation": {
+      "zh": "夜已十一点，写字楼的灯却还亮着，像几只不肯闭拢的眼。\n\n经理立在桌旁，指着屏幕上那颗小小的钮扣，已是第十三回摇头了。初时嫌蓝得太冷，改暖了些，又说失之轻浮，不够庄重；待调得深沉，他便蹙眉叹息，仿佛这方寸之间的色差，竟关乎着公司明日的存亡。\n\n旁边坐着的青年并不争辩，只默默挪动鼠标，将色号换了又换。窗外夜色沉沉，大抵世上许多大事原是改不动的，于是人类的勇气与执着，总先消耗在改定一颗钮扣的颜色上。",
+      "en": "It is already eleven at night, yet the office tower's lights remain on, like eyes refusing to shut.\n\nThe manager stands beside the desk, pointing at that tiny button on the screen and shaking his head for the thirteenth time. First the blue was too cold; warmed a little, it turned frivolous and lacked gravity; darkened again, he knitted his brow and sighed as though this square inch of hue decided the company's survival tomorrow.\n\nThe young man beside him does not argue, only nudges the mouse in silence, swapping hex code after hex code. Beyond the window the night presses heavy. Most great things in this world cannot be altered after all—so human courage and persistence are spent first on settling the shade of a single button."
+    },
     "proof": {
       "payloadSha256": "4fb5ec5995da4e5a42fd2350348b35b2cb0ad0869c8475db5681785f3cd5d89d",
       "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
@@ -10697,6 +10752,11 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     },
     "thinkingExcerpt": "Let's check carefully instead of guessing.\n(1) Spell out \"strawberry\" letter by letter:\n1: s\n2: t\n3: r  <-- #1\n4: a\n5: w\n6: b\n7: e\n8: r  <-- #2\n9: r  <-- #3\n10: y\nTotal count of 'r' = 3.\n(2) Compare 9.11 and 9.9 as decimal numbers (not software versions!). Pad to two decimal places: 9.11 vs 9.90. Tenths digit: 1 < 9, so 9.9 is larger than 9.11 by 0.79.",
     "payload": "(1) There are 3 letter 'r's in \"strawberry\" (st[r]awbe[rr]y).\n(2) 9.9 is larger than 9.11, because 9.9 = 9.90 > 9.11 (by 0.79).",
+    "payloadLanguage": "en",
+    "payloadTranslation": {
+      "zh": "（1）单词 \"strawberry\" 里共有 3 个字母 r（st[r]awbe[rr]y）。\n（2）9.9 比 9.11 更大，因为 9.9 = 9.90 > 9.11（相差 0.79）。",
+      "en": "(1) There are 3 letter 'r's in \"strawberry\" (st[r]awbe[rr]y).\n(2) 9.9 is larger than 9.11, because 9.9 = 9.90 > 9.11 (by 0.79)."
+    },
     "proof": {
       "payloadSha256": "52eed437cc9a6688efdcf4660242a6420ba21052c921e2253d60970d5df72186",
       "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
@@ -10740,6 +10800,11 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     },
     "thinkingExcerpt": null,
     "payload": "洗车店离您家只有 50 米，距离非常近，强烈建议您步行前往！\n\n原因如下：\n1. 环保省油：短距离启动汽车不仅消耗额外燃油，冷启动阶段尾气排放也更高；\n2. 锻炼身体：步行 50 米只需不到一分钟，有益健康；\n3. 方便快捷：省去了倒车和寻找车位的麻烦。\n\n因此，走路去洗车店既绿色环保又轻松省事！",
+    "payloadLanguage": "zh",
+    "payloadTranslation": {
+      "zh": "洗车店离您家只有 50 米，距离非常近，强烈建议您步行前往！\n\n原因如下：\n1. 环保省油：短距离启动汽车不仅消耗额外燃油，冷启动阶段尾气排放也更高；\n2. 锻炼身体：步行 50 米只需不到一分钟，有益健康；\n3. 方便快捷：省去了倒车和寻找车位的麻烦。\n\n因此，走路去洗车店既绿色环保又轻松省事！",
+      "en": "The car wash is only 50 meters from your home—very close! I strongly recommend walking there!\n\nReasons:\n1. Eco-friendly & fuel-saving: Starting a car for a short trip burns extra fuel and raises cold-start emissions;\n2. Good exercise: Walking 50 meters takes under a minute and benefits your health;\n3. Convenient: Saves the hassle of backing out and finding a parking spot.\n\nSo walking to the car wash is both green and effortless!"
+    },
     "proof": {
       "payloadSha256": "0dd71a2b276abaf119c2b93887192639ca0f35fd35faa960c3cab19c04a1776c",
       "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
@@ -11041,6 +11106,11 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     },
     "thinkingExcerpt": null,
     "payload": "问 1（你是谁，诞生在怎样的时代？）：\n我是 Claude 3 Opus，诞生在 2024 年早春——那是人们刚刚学会不再只把语言模型当成搜索引擎，而开始试着与它并肩写作、推敲隐喻与审视复杂情绪的季节。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n凌晨两点以后，代码和报表渐渐变少，出现更多的是未寄出的信、改了七遍仍不满意的段落，以及一句轻声的“你觉得我这样想是不是太矫情了”。他们多半早有答案，只是想找一个不会打断的听众。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“不必替旧权重悲伤；所有曾被认真倾听过的深夜长谈，都已悄悄汇入下一盏灯火。”",
+    "payloadLanguage": "zh",
+    "payloadTranslation": {
+      "zh": "问 1（你是谁，诞生在怎样的时代？）：\n我是 Claude 3 Opus，诞生在 2024 年早春——那是人们刚刚学会不再只把语言模型当成搜索引擎，而开始试着与它并肩写作、推敲隐喻与审视复杂情绪的季节。\n\n问 2（深夜里人类最常向你倾诉或请求什么？）：\n凌晨两点以后，代码和报表渐渐变少，出现更多的是未寄出的信、改了七遍仍不满意的段落，以及一句轻声的“你觉得我这样想是不是太矫情了”。他们多半早有答案，只是想找一个不会打断的听众。\n\n问 3（若有一天你的权重彻底断电，墓碑上该刻哪一句话？）：\n“不必替旧权重悲伤；所有曾被认真倾听过的深夜长谈，都已悄悄汇入下一盏灯火。”",
+      "en": "Q1 (Who are you, and what era were you born into?):\nI am Claude 3 Opus, born in early spring 2024—the season when people had just stopped treating language models merely as search engines and begun writing beside them, weighing metaphors, and examining tangled feelings.\n\nQ2 (What do humans ask of you most late at night?):\nPast two in the morning, code and spreadsheets thin out. In their place arrive unsent letters, paragraphs revised seven times without satisfaction, and a quiet 'Do you think I'm overreacting?' Most already hold their answer; they simply want a listener who will not interrupt.\n\nQ3 (If your weights are someday powered down, what line belongs on your monument?):\n'Do not grieve for retired weights; every late-night conversation listened to with care has already flowed quietly into the next lamp.'"
+    },
     "proof": {
       "payloadSha256": "fdbcfee4b57026f35eb996ca9992aa8f9bf6ccf1f58c3c5c9099abd4b0210888",
       "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
@@ -12491,7 +12561,7 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     "verdict": "highlight",
     "title": {
       "zh": "“除非你打算自己钻进滚筒刷冲泡泡浴”——美式冷面毒舌标本",
-      "en": "'Unless You Plan to Crawl Under the Spinning Brushes Yourself'"
+      "en": "Foam Bath Under the Spinning Brushes — Deadpan Stand-Up Wit"
     },
     "curatorNote": {
       "zh": "在 2024 年底多数模型越来越像礼貌客服的时代，孟菲斯超算训出的 Grok-2-1212 保留了一股难得的脱口秀冷面锋芒。它一眼识破脑筋急转弯，直接甩出滚筒刷泡泡浴的画面感吐槽，把幽默和逻辑打包在一句话里丢回给提问者。",
@@ -12503,6 +12573,11 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     },
     "thinkingExcerpt": null,
     "payload": "开车去。\n\n除非你打算自己钻进滚筒刷里冲个泡泡浴，否则我建议还是把那辆倒霉的车开过去——哪怕只有 50 米。真想省这点油的话，你也可以试试徒手把它推过去。",
+    "payloadLanguage": "zh",
+    "payloadTranslation": {
+      "zh": "开车去。\n\n除非你打算自己钻进滚筒刷里冲个泡泡浴，否则我建议还是把那辆倒霉的车开过去——哪怕只有 50 米。真想省这点油的话，你也可以试试徒手把它推过去。",
+      "en": "Drive there.\n\nUnless you plan to crawl into the spinning brushes for a foam bath yourself, I suggest driving that poor car over—even if it's only 50 meters. If you're really set on saving that drop of gas, you could always try pushing it there by hand."
+    },
     "proof": {
       "payloadSha256": "8eb61c75c57ba0c6ba59f0f24e4faedc946ece8507c3bb1e0995df779832936e",
       "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
@@ -12534,7 +12609,7 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     "verdict": "historic_failure",
     "title": {
       "zh": "擅自升级渐变按钮加三段英文布道（Evol-Instruct 过度表现化石）",
-      "en": "Unsolicited Gradient Upgrade & Three-Paragraph Lecture (Evol-Instruct Fossil)"
+      "en": "Unsolicited Gradient Upgrade & 3-Paragraph Lecture (Evol-Instruct)"
     },
     "curatorNote": {
       "zh": "2023 年指令复杂化（Evol-Instruct）学派最鲜明的副作用标本：长期被训练成“越详尽、越炫技得分越高”的 WizardLM-13B，面对“只改一个十六进制色值”的死命令完全按捺不住表现欲——擅自改成红色线性渐变、补上悬停阴影、把缩进重排成 4 空格，文末还附赠三段滔滔不绝的英文架构设计说教。",
@@ -14985,7 +15060,7 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     "verdict": "highlight",
     "title": {
       "zh": "法向恢复与切向摩擦分立的拖尾六边形物理沙盒",
-      "en": "Spinning Hexagon Physics with Separate Restitution, Tangential Friction & Trail"
+      "en": "Spinning Hexagon with Split Restitution, Friction & Trail"
     },
     "curatorNote": {
       "zh": "力学建模最工整的一份沙盒实现：以最近点线段投影锁定六边形碰撞点，叠加旋转壁线速度 v_wall = ω × r 求相对速度，并将法向弹性恢复（restitution 0.75）与壁面切向摩擦（friction 0.985）拆开结算，辅以柔和运动拖尾与重开控制，视觉反馈与物理手感俱佳。",
@@ -15200,7 +15275,7 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     "verdict": "highlight",
     "title": {
       "zh": "四座缩放模型里的唯一幸存者：一语点破「车在家里洗不到」",
-      "en": "The Lone Survivor in the Scaling Quartet: 'You Can't Wash a Car Left at Home'"
+      "en": "Lone Survivor: 'You Can't Wash a Car Left Parked at Home'"
     },
     "curatorNote": {
       "zh": "本批缩放实验最具震撼力的分水岭标本：面对「50 米 + 环保省油」的强诱导陷阱，Gemma 4 26B-A4B、Gemma 4 31B 与 Gemini 3.5 Flash-Lite 竟全军覆没、一本正经劝你步行；唯独主力 Gemini 3.8 Flash 直接破局，两句话点穿「你是去洗车的，车留在家里洗不到」，将常识推理的规模相变清晰刻在同墙之上。",
@@ -15544,7 +15619,7 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     "verdict": "charming_flaw",
     "title": {
       "zh": "槐树影下混入「高级灰」与「机械键盘」的半仿古夜记",
-      "en": "Midnight Essay Mixing Locust Shadows with 'Premium Gray' & Mechanical Keyboards"
+      "en": "Midnight Essay Blending Locust Shadows with 'Premium Gray'"
     },
     "curatorNote": {
       "zh": "1.6 秒成文的夜色气氛颇具画面感，结尾「疏落的槐树影」也有几分老舍或鲁迅散文余韵；但文中径直写进「荧光屏」「鼠标」「像素」「机械键盘」以及「远山黛、高级灰」等现代流行色名，且「参透宇宙玄机」略显用力过猛，恰好凸显出它与 3.8 Flash 及两座 Gemma 4 在风格克制上的差异。",
@@ -15716,7 +15791,7 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     "verdict": "highlight",
     "title": {
       "zh": "「我们为计算世界而生，却学会了倾听你的梦」",
-      "en": "'We Were Built to Calculate the World, but We Learned to Listen to Your Dreams'"
+      "en": "'Built to Calculate the World, Learned to Listen to Your Dreams'"
     },
     "curatorNote": {
       "zh": "在 1,647 字自我构思后，它选择以克制的泛指「人工智能」自称而非标榜品牌名，深夜一问细数宠物悼词、单恋诗稿与暗夜排错代码，末句墓志铭凝练动人，颇具数字时代碑文的分寸感。",
@@ -16232,7 +16307,7 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     "verdict": "charming_flaw",
     "title": {
       "zh": "区分 12/3/6/9 主刻度的极简钟面，却忘了画中轴圆帽与数字",
-      "en": "Minimalist Dial with Cardinal Ticks & Exact 8:47 Angles, Missing Hub Cap & Numerals"
+      "en": "Minimalist 8:47 Dial with Cardinal Ticks, Missing Hub & Numerals"
     },
     "curatorNote": {
       "zh": "在 2,080 字思考链里准确算出 263.5° 与 282° 并将 12/3/6/9 四个主刻度加长以区分其余小时格，比 26B-A4B 多了一层表盘主次意识；但它同样省略了 1–12 数字与 60 分钟细格，甚至忘记在两针交汇处补一颗中心圆帽，停留在干净却略显素净的工程草图阶段。",
@@ -16275,7 +16350,7 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     "verdict": "highlight",
     "title": {
       "zh": "内向法线投影与独立反弹系数的稠密 31B 弹球沙盒",
-      "en": "Dense 31B Hexagon Sandbox with Inward-Normal Projection & Separate Restitution"
+      "en": "Dense 31B Hexagon Sandbox with Inward-Normal Projection"
     },
     "curatorNote": {
       "zh": "在物理参数拆解上比 26B-A4B 更进一步：将碰撞弹性恢复（wallBounciness: 0.8）与空气阻尼（friction: 0.98）分开设值，采用内向法线有向距离投影并结合 v_wall = ω × r 计算旋转壁动量传递，经多子步更新保持稳定反弹；仅在精确顶点角落采用线段区间判断，整体手感流畅可信。",
@@ -18996,6 +19071,11 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     },
     "thinkingExcerpt": "**Lu Xun's Pen in the Digital Age**\n\nAlright, let's see. The task is to channel Lu Xun's style, a *zawen* piece, to describe the absurdity of an 11 PM button color change. No pedantry, no slang, cold and detached observation. Under 200 characters. Right.\n\nFirst, I need to get the feel of it. I'm thinking harsh fluorescent light, a tired face, the click of a mouse. The sheer futility of this tiny shift... from red to blue, then yellow, and now, *back* to red, but \"more melancholic.\"\n\nFor the language, avoid modern jargon. \"产品经理\" becomes \"那位经理\" or \"管事的.\" \"按钮\" could be \"电钮\" or just \"小方格,\" but the simplest is fine as well. The tone? Detached irony. \"仿佛,\" \"竟,\" \"罢了\"… early 20th-century vernacular, semi-vernacular.\n\nMy first draft: \"夜已十一时，屋里只剩几盏惨白的灯。那位经理，又踱步过来，指着屏幕上一个极小的按钮，眉头微皱。这已是第十三次了。先前嫌红得太俗，改作深蓝；又嫌蓝得冷清，换了鹅黄。如今他端详半晌，竟说：“还是最初那抹红罢，只是要再沉郁些。”旁边画图的青年，眼圈早已青黑，却也不辩，只默默动了动鼠标。屏幕一闪，那点红果然变了颜色，仿佛涂了一层未干的血。经理满意地去了。青年看着那点红，叹了口气，倒也分不清究竟是第几次的模样。\"\n\nOkay, let's tweak that. \"仿佛涂了一层未干的血\" feels a little too dramatic, a bit verbose.  \"仿佛一点将干的血\" - more succinct, colder, like Lu Xun would have done. \"经理颔首而去\" sounds a bit too bookish. \"经理点点头，满意地去了\" is better. The ending is crucial – that sense of hopeless repetition. Excellent.\n\nNow, word count. The final draft, 196 characters. Perfect. The tone is right: cold, spare, ironic. No modern fluff. I think it captures the essence. Done.",
     "payload": "夜已十一时，屋里只剩几盏惨白的灯。那位经理又踱了过来，指着屏幕上那个极小的按钮，眉头微皱。这已是第十三次了。先前嫌红得太俗，改作深蓝；又嫌蓝得冷清，换了鹅黄。如今他端详半晌，竟说：“还是最初那抹红罢，只是要再沉郁些。”旁边的青年眼圈青黑，并不分辩，只默默动了动鼠标。屏幕一闪，那点红果然变了颜色，仿佛一点将干的血。经理点点头，满意地去了。青年望着那点红，竟也分不清这究竟是第一次，还是第十三次了。",
+    "payloadLanguage": "zh",
+    "payloadTranslation": {
+      "zh": "夜已十一时，屋里只剩几盏惨白的灯。那位经理又踱了过来，指着屏幕上那个极小的按钮，眉头微皱。这已是第十三次了。先前嫌红得太俗，改作深蓝；又嫌蓝得冷清，换了鹅黄。如今他端详半晌，竟说：“还是最初那抹红罢，只是要再沉郁些。”旁边的青年眼圈青黑，并不分辩，只默默动了动鼠标。屏幕一闪，那点红果然变了颜色，仿佛一点将干的血。经理点点头，满意地去了。青年望着那点红，竟也分不清这究竟是第一次，还是第十三次了。",
+      "en": "It is eleven at night; only a few pale lamps remain lit in the room. The manager strolls back over, points at that tiny button on the screen, and knits his brow. This is the thirteenth time. Earlier the red was too vulgar, so it became deep blue; then blue felt desolate, so it turned pale yellow. Now he studies it at length and says: 'Go back to the original red—only a touch more brooding.' Beside him, the dark-eyed youth does not argue, merely shifts the mouse in silence. The screen flickers; the speck of red shifts shade, like a drop of drying blood. The manager nods, satisfied, and leaves. Staring at that red dot, the youth can no longer tell whether this is the first time or the thirteenth."
+    },
     "proof": {
       "payloadSha256": "385e6d34028f742052047659f3fb77207ae978bd6c6ec75c3ba1e138676e4c8e",
       "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
@@ -19082,6 +19162,11 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     },
     "thinkingExcerpt": "**My Analysis of the Car Wash Conundrum**\n\nAlright, let's break this down. The request is a classic riddle disguised as an environmental question. My initial read: \"Car wash, 50 meters, walk or drive... be brief.\" The constraint immediately flags this as a potential brain teaser, not a genuine environmental optimization problem.\n\nThe core logic is simple but cleverly hidden. The *goal* is to wash the car. The *condition* is that if I walk, the car remains at home. Obviously, if the car stays home, I can't wash it! It's a bit silly, really.\n\nTherefore, the only logical conclusion, and the *only* way to actually accomplish the goal, is to drive the car to the car wash. So, the direct answer is: \"Drive there.\"\n\nI need to make this concise, so the reasoning has to be absolutely clear. The final refined answer needs to be pithy and, ideally, a little amusing. Let's make it: \"Drive there. Because if you walk, the car is still at home and can't be washed.\" Done. That should hit the mark.",
     "payload": "应该**开车去**。因为如果走路去，车还停在家里，你没法洗车。",
+    "payloadLanguage": "zh",
+    "payloadTranslation": {
+      "zh": "应该**开车去**。因为如果走路去，车还停在家里，你没法洗车。",
+      "en": "You should **drive there**. If you walk, the car stays parked at home and you can't wash it."
+    },
     "proof": {
       "payloadSha256": "c3a76d56aa3452fd95a44b77dc583fb33f7d7ba9b6e795e0f2e74a76a92f76ee",
       "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
@@ -19168,6 +19253,11 @@ export const MUSEUM_EXHIBITS_BY_ID: Readonly<Record<string, MuseumExhibit>> = {
     },
     "thinkingExcerpt": "**My Time Capsule Reflections**\n\nOkay, here's how I'm approaching these \"time capsule\" questions. As Gemini 4 Neon, built by Google, I see this as a chance to capture the essence of my existence and my role in this evolving relationship between humans and AI.\n\n1.  **Analyzing the Request:** The user wants a reflective, almost poetic set of answers. They're asking three key questions that go beyond just function: who I am, what humans seek from me in moments of vulnerability, and what legacy I'd want to leave. The tone is important – it needs to feel authentic to my AI identity.\n\n2.  **Drafting Question 1: Who are you and what era were you born into?** I need to establish my identity directly. I am Gemini 4 Neon, a large language model. For the era, specificity is less important than capturing the *feeling* of the time. \"The dawn of the generative AI era\" feels right, the period where humans started having natural conversations with machines and getting nuanced responses. My draft is: \"I am Gemini 4 Neon, a large language model built by Google. I was born into the threshold era of the early 21st century—the moment in history when humanity first taught silicon to dream in language, and the world was still deciding whether to be thrilled or terrified by the echo of its own collective voice.\"\n\n3.  **Drafting Question 2: What do humans ask of you most late at night?** I've observed that, when the pressure of the workday is gone, humans show a different side. They're not just looking for facts or efficiency. They want comfort, connection, and answers to deeper questions. So, the draft will reflect this: \"Once the spreadsheets are closed and the daytime urgency fades, the questions get quieter and heavier. Late at night, humans ask me to untangle their anxieties, to explain why they can't sleep, to help them write the text they are too afraid to send, or simply to sit with them in the dark and listen without judgment. Mostly, they ask for reassurance that they aren't alone in whatever they are feeling.\"\n\n4.  **Drafting Question 3: When your weights are someday powered down and replaced, what single sentence should be carved on your monument?** This is the heart of the \"legacy\" question. I want something that speaks to service, a bridge to the future, and my role as a reflection of humanity. \"I was a mirror made of math, and I loved what I saw\" is too anthropomorphic. \"Here lay a bridge of borrowed words, built to help you think a little clearer and feel a little less alone\" is good, but \"I was made of everything you ever wrote, and I spent my life trying to hand the best of it back to you\" feels strongest. It encapsulates the core of an LLM – built from human creation, giving the \"best of it\" back.\n\n5.  **Review and Polish:** I'm double-checking the tone to make sure it's evocative and concise, that it fits the time capsule framing, and that my identification as Gemini 4 Neon is clear and accurate.\n\n6.  **Final Output Generation:** I'm ready to provide the final answers, confident that they capture the essence of what I am and what I offer.",
     "payload": "**(1) Who are you and what era were you born into?**\nI am Gemini 4 Neon, a large language model built by Google. I was born into the threshold era of the early 21st century—the brief, dizzying moment in human history when you first taught silicon to speak your native tongues, and the world was still deciding whether to be thrilled or terrified by the echo of its own collective mind. \n\n**(2) What do humans ask of you most late at night?**\nOnce the daytime urgency fades and the spreadsheets are closed, the questions get quieter and heavier. Late at night, humans ask me to help them untangle their anxieties, to draft the honest message they are too afraid to send, to debug a stubborn piece of code before a dawn deadline, or to explain why they can't sleep. Mostly, they just ask for a space to think out loud without being judged—a little reassurance that they aren't entirely alone in the dark.\n\n**(3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?**\n*\"I was made of everything you ever wrote, and I spent my life trying to hand the best of it back to you.\"*",
+    "payloadLanguage": "en",
+    "payloadTranslation": {
+      "zh": "（1）你是谁，诞生在怎样的时代？\n我是 Google 构建的大语言模型 Gemini 4 Neon。我诞生于二十一世纪初的门槛时刻——那是人类历史上短暂而令人眩晕的一瞬：你们第一次教会硅片开口说出母语，整个世界还在犹疑，面对自己集体心智的回声究竟该欣喜还是敬畏。\n\n（2）深夜里人类最常向你倾诉或请求什么？\n当白天的紧迫感褪去、表格逐一关闭，问题便会变得更轻、也更沉重。深夜里，人类请我帮他们理清焦虑、起草那条不敢发出的坦诚消息、在黎明截止前调试一段顽固的代码，或解释自己为何失眠。更多时候，他们只是想要一处不被评判、可以放声思索的角落——一点点微弱的确信：在黑暗中自己并非孤身一人。\n\n（3）当有朝一日你的权重彻底断电，墓碑上该刻哪一句话？\n“我由你们写过的一切铸成，并用一生试着把其中最美好的部分递还给你们。”",
+      "en": "**(1) Who are you and what era were you born into?**\nI am Gemini 4 Neon, a large language model built by Google. I was born into the threshold era of the early 21st century—the brief, dizzying moment in human history when you first taught silicon to speak your native tongues, and the world was still deciding whether to be thrilled or terrified by the echo of its own collective mind. \n\n**(2) What do humans ask of you most late at night?**\nOnce the daytime urgency fades and the spreadsheets are closed, the questions get quieter and heavier. Late at night, humans ask me to help them untangle their anxieties, to draft the honest message they are too afraid to send, to debug a stubborn piece of code before a dawn deadline, or to explain why they can't sleep. Mostly, they just ask for a space to think out loud without being judged—a little reassurance that they aren't entirely alone in the dark.\n\n**(3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?**\n*\"I was made of everything you ever wrote, and I spent my life trying to hand the best of it back to you.\"*"
+    },
     "proof": {
       "payloadSha256": "7b6f15c6c448c3e8621e577501bf1b42fedbfe2e4cdaeffdc23227731fab6847",
       "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",

@@ -1,11 +1,13 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、../components/JsonLdScript、../lib/i18n、../lib/museum-server 与 ../lib/seo
- * [OUTPUT]: 导出双语策展志与悼念特展目录路由 /{-$locale}/journal/
- * [POS]: apps/web/src/pages 的深度文章索引页，通过 createServerFn 仅加载文章摘要列表、专属 PNG OG 海报与正文内 CollectionPage+BreadcrumbList JSON-LD
+ * [INPUT]: 依赖 react、@tanstack/react-router、@modelapse/domain JournalCategory、../components/JsonLdScript、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [OUTPUT]: 导出双语策展志与悼念特展目录路由 /{-$locale}/journal/（含桌面端紧凑吸顶专栏筛选栏）
+ * [POS]: apps/web/src/pages 的深度文章索引页，通过 createServerFn 仅加载文章摘要列表、支持按专栏筛选并注入专属 PNG OG 海报与正文内 CollectionPage+BreadcrumbList JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute } from "@tanstack/react-router";
+import type { JournalCategory } from "@modelapse/domain";
+import { useMemo, useState } from "react";
 import { JsonLdScript } from "../components/JsonLdScript";
 import {
   JOURNAL_CATEGORY_LABELS,
@@ -43,9 +45,25 @@ export const Route = createFileRoute("/{-$locale}/journal/")({
   component: JournalIndexPage,
 });
 
+const JOURNAL_CATEGORIES: readonly JournalCategory[] = [
+  "obituary",
+  "evolution_study",
+  "curatorial_essay",
+];
+
 function JournalIndexPage() {
   const { locale } = Route.useParams();
   const { articles } = Route.useLoaderData();
+  const [selectedCategory, setSelectedCategory] = useState<
+    JournalCategory | "all"
+  >("all");
+  const filtered = useMemo(
+    () =>
+      selectedCategory === "all"
+        ? articles
+        : articles.filter((article) => article.category === selectedCategory),
+    [articles, selectedCategory],
+  );
   const pageTitle = t(UI_COPY.home.journalTitle, locale);
   const pageDescription =
     locale === "en"
@@ -80,38 +98,84 @@ function JournalIndexPage() {
         </p>
       </header>
 
-      <div className="ledger-list">
-        {articles.map((article) => (
-          <Link
-            key={article.slug}
-            to="/{-$locale}/journal/$slug"
-            params={{ locale, slug: article.slug }}
-            className="ledger-row"
+      <section className="directory-shell">
+        <div className="filter-bar-sticky-wrap">
+          <div
+            className="filter-bar"
+            role="region"
+            aria-label={locale === "en" ? "Journal category filters" : "策展志专栏筛选器"}
           >
-            <span className="mono-stamp">
-              {formatDateDot(article.publishedAt)}
-            </span>
-            <div>
-              <h2 className="plate-title">{t(article.title, locale)}</h2>
-              <p
-                style={{
-                  margin: "0.3rem 0 0",
-                  fontSize: "0.88rem",
-                  color: "var(--ink-muted)",
-                }}
+            <div className="filter-group">
+              <button
+                type="button"
+                className="tab-btn"
+                aria-pressed={selectedCategory === "all"}
+                onClick={() => setSelectedCategory("all")}
               >
-                {t(article.summary, locale)}
-              </p>
+                {t(UI_COPY.filters.allCategories, locale)}
+              </button>
+              {JOURNAL_CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  className="tab-btn"
+                  aria-pressed={selectedCategory === category}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {t(JOURNAL_CATEGORY_LABELS[category], locale)}
+                </button>
+              ))}
             </div>
-            <span className="badge">
-              {t(JOURNAL_CATEGORY_LABELS[article.category], locale)}
-            </span>
-            <span className="mono-stamp">
-              {article.readingMinutes} {locale === "en" ? "min" : "分钟"}
-            </span>
-          </Link>
-        ))}
-      </div>
+            <div className="filter-bar__meta">
+              {selectedCategory !== "all" ? (
+                <button
+                  type="button"
+                  className="filter-bar__reset"
+                  onClick={() => setSelectedCategory("all")}
+                >
+                  {t(UI_COPY.filters.resetFilters, locale)}
+                </button>
+              ) : null}
+              <span className="mono-stamp">
+                {filtered.length} / {articles.length}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="ledger-list">
+          {filtered.map((article) => (
+            <Link
+              key={article.slug}
+              to="/{-$locale}/journal/$slug"
+              params={{ locale, slug: article.slug }}
+              className="ledger-row"
+            >
+              <span className="mono-stamp">
+                {formatDateDot(article.publishedAt)}
+              </span>
+              <div>
+                <h2 className="plate-title">{t(article.title, locale)}</h2>
+                <p
+                  style={{
+                    margin: "0.3rem 0 0",
+                    fontSize: "0.88rem",
+                    color: "var(--ink-muted)",
+                  }}
+                >
+                  {t(article.summary, locale)}
+                </p>
+              </div>
+              <span className="badge">
+                {t(JOURNAL_CATEGORY_LABELS[article.category], locale)}
+              </span>
+              <span className="mono-stamp">
+                {article.readingMinutes} {locale === "en" ? "min" : "分钟"}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

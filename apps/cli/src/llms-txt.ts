@@ -160,6 +160,9 @@ export function buildLlmsTxt(input: BuildLlmsTxtInput): string {
   lines.push(
     `- [Curators & AI Build Colophon JSON](${SITE_ORIGIN}/data/curators.json): Structured relay archive of human curator Warn and the AI models that built Modelapse`,
   );
+  lines.push(
+    `- [Archived External Notices & Sources JSON](${SITE_ORIGIN}/data/sources.json): Link-rot-resistant ledger of official deprecation notices, open-weight repos, Wayback snapshots, and SHA-256 digests`,
+  );
   lines.push(`- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml): Canonical bilingual page index`);
   lines.push(`- [Source Repository](${REPOSITORY_URL}): Open-source code, CLI, and curatorial dataset`);
   lines.push("");

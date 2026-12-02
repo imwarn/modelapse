@@ -16,6 +16,11 @@
       "en": "The blind-coordinate benchmark of spatial imagination"
     },
     "prompt": "Generate an SVG of a pelican riding a bicycle",
+    "promptLanguage": "en",
+    "promptTranslation": {
+      "zh": "请生成一张“鹈鹕骑自行车”的 SVG 矢量图。",
+      "en": "Generate an SVG of a pelican riding a bicycle"
+    },
     "curatorialNote": {
       "zh": "Simon Willison 在 2024 年把这道看似俏皮的考题变成了整个 AI 社区最诚实的 X 光片。纯文本模型看不见自己的画布，只能仅凭数字坐标在黑暗里摸索：车轮要圆、车架要连上车把、鹈鹕的大喉囊得安在头下而不是长在后轮上。把四年里的鹈鹕并排挂上墙，无需任何分数表，肉眼便能看见空间表征的跃迁。",
       "en": "Simon Willison turned this disarmingly playful prompt into the community's most honest X-ray. A text model cannot see the canvas it is drawing on; it must place wheels, frame tubes, handlebars, and a pelican's throat pouch by numeric coordinates alone. Hang four years of pelicans side by side and you need no leaderboard to watch spatial reasoning grow."

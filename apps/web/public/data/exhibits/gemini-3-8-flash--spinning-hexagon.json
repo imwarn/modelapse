@@ -10,7 +10,7 @@
   "verdict": "highlight",
   "title": {
     "zh": "法向恢复与切向摩擦分立的拖尾六边形物理沙盒",
-    "en": "Spinning Hexagon Physics with Separate Restitution, Tangential Friction & Trail"
+    "en": "Spinning Hexagon with Split Restitution, Friction & Trail"
   },
   "curatorNote": {
     "zh": "力学建模最工整的一份沙盒实现：以最近点线段投影锁定六边形碰撞点，叠加旋转壁线速度 v_wall = ω × r 求相对速度，并将法向弹性恢复（restitution 0.75）与壁面切向摩擦（friction 0.985）拆开结算，辅以柔和运动拖尾与重开控制，视觉反馈与物理手感俱佳。",

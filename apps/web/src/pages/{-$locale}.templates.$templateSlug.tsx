@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain 的 EXHIBIT_HALL_LABELS，依赖 ../components/EvolutionStage、../components/ExhibitCard、../components/JsonLdScript、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
- * [OUTPUT]: 导出单套母版一题跨代画廊路由 /{-$locale}/templates/$templateSlug
+ * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain 的 EXHIBIT_HALL_LABELS，依赖 ../components/EvolutionStage、../components/ExhibitCard、../components/JsonLdScript、../components/SourceArchiveBadge、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [OUTPUT]: 导出单套母版一题跨代画廊路由 /{-$locale}/templates/$templateSlug（含跨语种 Prompt 伴读译文、出处防 404 留档与长画廊离屏渲染优化）
  * [POS]: apps/web/src/pages 的母版专题展厅，通过 createServerFn 按母版加载单题全模型标本墙，在正文内注入 Dataset+BreadcrumbList JSON-LD 并配置专属 PNG OG 海报
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -10,6 +10,7 @@ import { EXHIBIT_HALL_LABELS } from "@modelapse/domain";
 import { EvolutionStage } from "../components/EvolutionStage";
 import { ExhibitCard } from "../components/ExhibitCard";
 import { JsonLdScript } from "../components/JsonLdScript";
+import { SourceArchiveBadge } from "../components/SourceArchiveBadge";
 import { VersionBadge } from "../components/SpecimenBadges";
 import { UI_COPY, resolveLocale, t } from "../lib/i18n";
 import { getTemplateDetailDataFn } from "../lib/museum-server";
@@ -60,7 +61,7 @@ export const Route = createFileRoute("/{-$locale}/templates/$templateSlug")({
 
 function TemplateGalleryPage() {
   const { locale } = Route.useParams();
-  const { template, exhibits, modelsBySlug } = Route.useLoaderData();
+  const { template, exhibits, modelsBySlug, originSource } = Route.useLoaderData();
 
   const templateBrief: TemplateBrief = {
     slug: template.slug,
@@ -73,6 +74,12 @@ function TemplateGalleryPage() {
     subtitle: template.subtitle,
     watchFor: template.watchFor,
     prompt: template.prompt,
+    ...(template.promptLanguage !== undefined
+      ? { promptLanguage: template.promptLanguage }
+      : {}),
+    ...(template.promptTranslation !== undefined
+      ? { promptTranslation: template.promptTranslation }
+      : {}),
   };
 
   const ogImagePath = `/og/templates/${template.slug}-${locale}.png`;
@@ -131,15 +138,49 @@ function TemplateGalleryPage() {
             gap: "0.75rem",
           }}
         >
-          <span className="mono-stamp">
-            {locale === "en" ? "Canonical Test Prompt" : "公开完整 Prompt 全文"}
-          </span>
-          <span className="mono-stamp">
-            <span>{`${locale === "en" ? "Origin" : "出处"}: `}</span>
-            <span translate="no">{template.origin.author}</span>
-          </span>
+          <div className="badge-row">
+            <span className="mono-stamp">
+              {locale === "en" ? "Canonical Test Prompt" : "公开完整 Prompt 全文"}
+            </span>
+            {template.promptLanguage ? (
+              <span className="badge badge--mono">
+                {template.promptLanguage === "zh"
+                  ? t(UI_COPY.companion.originalInZh, locale)
+                  : t(UI_COPY.companion.originalInEn, locale)}
+              </span>
+            ) : null}
+          </div>
+          <div className="prompt-origin-row">
+            <span className="mono-stamp">
+              <span>{`${locale === "en" ? "Origin" : "出处"}: `}</span>
+              {!template.origin.sourceUrl ? (
+                <span translate="no">{template.origin.author}</span>
+              ) : null}
+            </span>
+            {template.origin.sourceUrl ? (
+              <SourceArchiveBadge
+                url={template.origin.sourceUrl}
+                archive={originSource}
+                locale={locale}
+                linkLabel={template.origin.author}
+                compact={true}
+              />
+            ) : null}
+          </div>
         </div>
         <pre translate="no">{template.prompt}</pre>
+        {template.promptLanguage &&
+        template.promptLanguage !== locale &&
+        template.promptTranslation ? (
+          <details className="prompt-translation-details">
+            <summary>
+              <span>{t(UI_COPY.companion.promptTranslationToggle, locale)}</span>
+            </summary>
+            <p className="prompt-translation-details__body">
+              {t(template.promptTranslation, locale)}
+            </p>
+          </details>
+        ) : null}
         <p
           style={{
             margin: "0.9rem 0 0",
@@ -182,7 +223,7 @@ function TemplateGalleryPage() {
           </Link>
         </div>
 
-        <div className="grid-2">
+        <div className="grid-2 gallery-grid--deferred gallery-grid--specimens">
           {exhibits.map((exhibit) => (
             <ExhibitCard
               key={exhibit.id}

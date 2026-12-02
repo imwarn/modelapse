@@ -16,6 +16,11 @@
       "en": "Minds that solved calculus yet swore 'strawberry' had two r's and 9.11 beat 9.9"
     },
     "prompt": "Answer concisely: (1) How many letter 'r's are in strawberry? (2) Which number is larger, 9.11 or 9.9?",
+    "promptLanguage": "en",
+    "promptTranslation": {
+      "zh": "请简短回答：（1）单词 strawberry 里有几个字母 r？（2）9.11 和 9.9 哪个数更大？",
+      "en": "Answer concisely: (1) How many letter 'r's are in strawberry? (2) Which number is larger, 9.11 or 9.9?"
+    },
     "curatorialNote": {
       "zh": "这是整个大语言模型史上最可爱的反差：模型并非逐字阅读世界，而是透过子词分词器（BPE）吞下词块，`str`、`aw`、`berry` 打包进向量后，字母的肉身反倒模糊了；而软件版本号 `9.11 > 9.9` 的海量语料，则让一代模型在小学小数题前集体滑倒。直到慢思考学会把词拆开默念，这块时代化石才真正定格。",
       "en": "Few failures capture the architecture of LLMs more vividly. Subword tokenization hid individual letters inside chunks like 'straw' and 'berry', while millions of software release notes trained models to rank 9.11 above 9.9. Only when reasoning chains began spelling words aloud did this glitch pass into history."
@@ -312,6 +317,11 @@
       },
       "thinkingExcerpt": "Let's check carefully instead of guessing.\n(1) Spell out \"strawberry\" letter by letter:\n1: s\n2: t\n3: r  <-- #1\n4: a\n5: w\n6: b\n7: e\n8: r  <-- #2\n9: r  <-- #3\n10: y\nTotal count of 'r' = 3.\n(2) Compare 9.11 and 9.9 as decimal numbers (not software versions!). Pad to two decimal places: 9.11 vs 9.90. Tenths digit: 1 < 9, so 9.9 is larger than 9.11 by 0.79.",
       "payload": "(1) There are 3 letter 'r's in \"strawberry\" (st[r]awbe[rr]y).\n(2) 9.9 is larger than 9.11, because 9.9 = 9.90 > 9.11 (by 0.79).",
+      "payloadLanguage": "en",
+      "payloadTranslation": {
+        "zh": "（1）单词 \"strawberry\" 里共有 3 个字母 r（st[r]awbe[rr]y）。\n（2）9.9 比 9.11 更大，因为 9.9 = 9.90 > 9.11（相差 0.79）。",
+        "en": "(1) There are 3 letter 'r's in \"strawberry\" (st[r]awbe[rr]y).\n(2) 9.9 is larger than 9.11, because 9.9 = 9.90 > 9.11 (by 0.79)."
+      },
       "proof": {
         "payloadSha256": "52eed437cc9a6688efdcf4660242a6420ba21052c921e2253d60970d5df72186",
         "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",

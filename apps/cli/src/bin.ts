@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/domain 与本地 ./schema.js、./openai-compatible.js、./capture.js、./compiler.js
- * [OUTPUT]: 提供 modelapse 可执行 CLI（validate、build-site、capture、import-relic、--help）并导出 runCli 函数便于测试
+ * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/domain 与本地 ./schema.js、./openai-compatible.js、./capture.js、./sources.js、./compiler.js
+ * [OUTPUT]: 提供 modelapse 可执行 CLI（validate、build-site、capture、import-relic、sources archive、--help）并导出 runCli 函数便于测试
  * [POS]: apps/cli 的命令行调度入口，负责参数解析、仓库根目录探测与标准输出/退出码控制
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -24,6 +24,7 @@ import {
   type OpenAiCompatiblePresetName,
 } from "./openai-compatible.js";
 import { templateListSchema } from "./schema.js";
+import { archiveMuseumSources } from "./sources.js";
 
 /* ========================================================================== */
 /* Argument Parsing & Default Repo Root Discovery                             */
@@ -31,14 +32,18 @@ import { templateListSchema } from "./schema.js";
 
 interface ParsedArgs {
   readonly command: string;
+  readonly subcommand?: string | undefined;
   readonly flags: ReadonlyMap<string, string | boolean>;
 }
 
 function parseCliArgs(argv: readonly string[]): ParsedArgs {
   const command = argv[0] ?? "--help";
+  const subcommand =
+    argv[1] && !argv[1].startsWith("-") ? argv[1] : undefined;
+  const startIdx = subcommand ? 2 : 1;
   const flags = new Map<string, string | boolean>();
 
-  for (let i = 1; i < argv.length; i += 1) {
+  for (let i = startIdx; i < argv.length; i += 1) {
     const token = argv[i];
     if (!token) continue;
     if (token === "-h" || token === "--help") {
@@ -63,7 +68,7 @@ function parseCliArgs(argv: readonly string[]): ParsedArgs {
     }
   }
 
-  return { command, flags };
+  return { command, subcommand, flags };
 }
 
 function getStringFlag(
@@ -127,16 +132,19 @@ Usage:
   modelapse build-site [--root <dir>] [--no-generated-ts]
   modelapse capture --provider <slug> --model <id> --template <slug> [options]
   modelapse import-relic --id <id> --model-slug <slug> --template <slug> --captured-at <iso> [options]
+  modelapse sources archive [--root <dir>] [--dry-run] [--wayback] [--timeout-ms <ms>]
   modelapse --help
 
 Subcommands:
-  validate      Validate content/{eras,templates,models,exhibits,journal} schemas and cross-references.
-  build-site    Compile content/ into apps/web/public/vault CAS, apps/web/public/data/*.json,
-                apps/web/public/og/*.{svg,png} posters, apps/web/public/llms*.txt GEO indexes,
-                and apps/web/src/generated/museum-snapshot.ts.
-  capture       Capture a live exhibit via an OpenAI-compatible provider (presets: openai, deepseek,
-                openrouter, qwen, gemini, ollama) and seal with Ed25519 + SHA-256.
-  import-relic  Seal a Tier 3 archival relic or Tier 4 cultural witness exhibit JSON entry.
+  validate         Validate content/{eras,templates,models,exhibits,journal,sources} schemas and cross-references.
+  build-site       Compile content/ into apps/web/public/vault CAS, apps/web/public/data/*.json,
+                   apps/web/public/og/*.{svg,png} posters, apps/web/public/llms*.txt GEO indexes,
+                   and apps/web/src/generated/museum-snapshot.ts.
+  capture          Capture a live exhibit via an OpenAI-compatible provider (presets: openai, deepseek,
+                   openrouter, qwen, gemini, ollama) and seal with Ed25519 + SHA-256.
+  import-relic     Seal a Tier 3 archival relic or Tier 4 cultural witness exhibit JSON entry.
+  sources archive  Scan external notice/reference URLs across content/, compute SHA-256 digests,
+                   detect 404 link rot, optionally resolve Wayback snapshots, and update content/sources.json.
 
 Common options:
   --root <dir>             Repository root directory (auto-detected if omitted)
@@ -376,6 +384,38 @@ async function handleImportRelic(
   return 0;
 }
 
+async function handleSourcesArchive(
+  flags: ReadonlyMap<string, string | boolean>,
+  stdout: (line: string) => void,
+  stderr: (line: string) => void,
+): Promise<number> {
+  const repoRoot = await resolveRepoRoot(getStringFlag(flags, "root"));
+  const dryRun = flags.get("dry-run") === true;
+  const saveWayback = flags.get("wayback") === true;
+  const timeoutRaw = getStringFlag(flags, "timeout-ms");
+  const timeoutMs = timeoutRaw ? Number(timeoutRaw) : undefined;
+
+  const result = await archiveMuseumSources({
+    repoRoot,
+    dryRun,
+    saveWayback,
+    ...(timeoutMs && Number.isFinite(timeoutMs) ? { timeoutMs } : {}),
+  });
+
+  stdout(
+    `Archived ${result.discoveredCount} external source URL(s): ` +
+      `${result.liveCount} live, ${result.movedCount} moved, ${result.deadUrls.length} dead` +
+      (result.wroteFile ? ` -> ${result.sourcesPath}` : " (dry-run)"),
+  );
+  if (result.deadUrls.length > 0) {
+    stderr(`Warning: ${result.deadUrls.length} unreachable/404 source URL(s):`);
+    for (const deadUrl of result.deadUrls) {
+      stderr(`  - ${deadUrl}`);
+    }
+  }
+  return 0;
+}
+
 /* ========================================================================== */
 /* Public CLI Runner                                                          */
 /* ========================================================================== */
@@ -389,7 +429,7 @@ export async function runCli(
 ): Promise<number> {
   const stdout = io.stdout ?? ((line: string) => console.log(line));
   const stderr = io.stderr ?? ((line: string) => console.error(line));
-  const { command, flags } = parseCliArgs(argv);
+  const { command, subcommand, flags } = parseCliArgs(argv);
 
   if (
     command === "--help" ||
@@ -411,6 +451,16 @@ export async function runCli(
         return await handleCapture(flags, stdout);
       case "import-relic":
         return await handleImportRelic(flags, stdout);
+      case "archive-sources":
+        return await handleSourcesArchive(flags, stdout, stderr);
+      case "sources":
+        if (subcommand === "archive") {
+          return await handleSourcesArchive(flags, stdout, stderr);
+        }
+        stderr(
+          `Unknown sources subcommand "${subcommand ?? ""}". Try "modelapse sources archive".`,
+        );
+        return 1;
       default:
         stderr(`Unknown command "${command}". Run "modelapse --help" for usage.`);
         return 1;

@@ -88,7 +88,7 @@
       "verdict": "historic_failure",
       "title": {
         "zh": "擅自升级渐变按钮加三段英文布道（Evol-Instruct 过度表现化石）",
-        "en": "Unsolicited Gradient Upgrade & Three-Paragraph Lecture (Evol-Instruct Fossil)"
+        "en": "Unsolicited Gradient Upgrade & 3-Paragraph Lecture (Evol-Instruct)"
       },
       "curatorNote": {
         "zh": "2023 年指令复杂化（Evol-Instruct）学派最鲜明的副作用标本：长期被训练成“越详尽、越炫技得分越高”的 WizardLM-13B，面对“只改一个十六进制色值”的死命令完全按捺不住表现欲——擅自改成红色线性渐变、补上悬停阴影、把缩进重排成 4 空格，文末还附赠三段滔滔不绝的英文架构设计说教。",

@@ -164,11 +164,13 @@ function ModelsDirectoryPage() {
         </p>
       </header>
 
-      <div
-        className="filter-bar"
-        role="region"
-        aria-label={locale === "en" ? "Model filters" : "模型筛选器"}
-      >
+      <section className="directory-shell">
+        <div className={viewMode === "grid" ? "filter-bar-sticky-wrap" : undefined}>
+          <div
+            className="filter-bar"
+            role="region"
+            aria-label={locale === "en" ? "Model filters" : "模型筛选器"}
+          >
         <div
           className="filter-group"
           role="group"
@@ -272,20 +274,37 @@ function ModelsDirectoryPage() {
           </select>
         </div>
 
-        <span className="mono-stamp" style={{ marginLeft: "auto" }}>
-          {filtered.length} / {rows.length}
-        </span>
-      </div>
+          <div className="filter-bar__meta">
+            {hasActiveFilter ? (
+              <button
+                type="button"
+                className="filter-bar__reset"
+                onClick={() => {
+                  setLifecycle("all");
+                  setWeights("all");
+                  setEraFilter("all");
+                  updateSearch({ provider: undefined });
+                }}
+              >
+                {t(UI_COPY.filters.resetFilters, locale)}
+              </button>
+            ) : null}
+            <span className="mono-stamp">
+              {filtered.length} / {rows.length}
+            </span>
+          </div>
+          </div>
+        </div>
 
-      {viewMode === "tree" ? (
-        <LineageGraphView
-          locale={locale}
-          allRows={rows}
-          matchingSlugs={matchingSlugs}
-          hasActiveFilter={hasActiveFilter}
-        />
-      ) : (
-        <div className="grid-2">
+        {viewMode === "tree" ? (
+          <LineageGraphView
+            locale={locale}
+            allRows={rows}
+            matchingSlugs={matchingSlugs}
+            hasActiveFilter={hasActiveFilter}
+          />
+        ) : (
+          <div className="grid-2 gallery-grid--deferred">
           {filtered.map(({ model, eraPeriod, specimenCount }) => (
             <article key={model.slug} className="plate-card">
               <div className="plate-card__body">
@@ -352,7 +371,8 @@ function ModelsDirectoryPage() {
             </article>
           ))}
         </div>
-      )}
+        )}
+      </section>
     </div>
   );
 }

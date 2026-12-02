@@ -233,6 +233,8 @@ export const UI_COPY = {
     allEras: { zh: "全部时代", en: "All Eras" },
     allProviders: { zh: "全部厂商", en: "All Brands" },
     allHalls: { zh: "全部展厅", en: "All Halls" },
+    allCategories: { zh: "全部专栏", en: "All Essays" },
+    resetFilters: { zh: "重置", en: "Reset" },
     viewGrid: { zh: "名录卡片", en: "Directory Cards" },
     viewTree: { zh: "进化图谱", en: "Lineage Graph" },
   },
@@ -448,7 +450,7 @@ export const UI_COPY = {
     statusWeightsArchived: { zh: "开源权重已归档", en: "Weights Archived" },
     sealedProgress: { zh: "母版已封存", en: "templates sealed" },
     sunsetDateLabel: { zh: "时间节点", en: "Date" },
-    viewSource: { zh: "查看官方公告", en: "Official Notice" },
+    viewSource: { zh: "官方公告", en: "Official Notice" },
     donateTitle: {
       zh: "捐赠你留存的早期模型对话遗物",
       en: "Donate Early Model Conversation Relics",
@@ -465,6 +467,43 @@ export const UI_COPY = {
       zh: "阅读采编与复活指南",
       en: "Read Capture Guide",
     },
+  },
+  companion: {
+    originalInZh: { zh: "原件语种：中文", en: "Original in Chinese" },
+    originalInEn: { zh: "原件语种：英文", en: "Original in English" },
+    viewOriginal: { zh: "原件", en: "Original" },
+    viewCompanion: { zh: "双语伴读", en: "Companion" },
+    viewGloss: { zh: "译意导读", en: "Reading Gloss" },
+    translationCaption: {
+      zh: "策展伴读译文 · 存证 SHA-256 锁定上方不可变原件",
+      en: "Curated companion translation · SHA-256 seals the original artifact above",
+    },
+    glossCaption: {
+      zh: "策展摘要导读 · 完整全文存证锁定上方原语原件",
+      en: "Curated reading gloss · SHA-256 seals the original artifact above",
+    },
+    promptTranslationToggle: {
+      zh: "展开母版 Prompt 伴读译文（原件哈希锁定原文）",
+      en: "Read companion prompt translation (SHA-256 locks the original)",
+    },
+  },
+  sources: {
+    archiveLabel: { zh: "防 404 留档", en: "Archived Snapshot" },
+    originDead: { zh: "官方公告 (已留档)", en: "Official Notice (Archived)" },
+    openOriginal: { zh: "访问原始公告", en: "Open Original Notice" },
+    openOriginalDead: { zh: "尝试访问原链 (已 404)", en: "Original URL (404)" },
+    capturedAt: { zh: "抓证日期", en: "Captured" },
+    statusLive: { zh: "原链存活", en: "Live" },
+    statusMoved: { zh: "已重定向", en: "Redirected" },
+    statusDead: { zh: "原链已 404", en: "Origin Dead" },
+    statusArchivedOnly: { zh: "已登记留档", en: "Logged Archive" },
+    waybackLink: { zh: "Wayback 镜像留档", en: "Wayback Archive" },
+    shaLabel: { zh: "快照指纹", en: "Digest" },
+    sourceRowLabel: {
+      zh: "外部出处与防 404 留档",
+      en: "Primary Source & Anti-404 Archive",
+    },
+    closeSnapshot: { zh: "关闭公告留档浮层", en: "Close notice archive popover" },
   },
   footer: {
     colophon: {

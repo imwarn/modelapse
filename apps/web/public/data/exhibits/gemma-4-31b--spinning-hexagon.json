@@ -10,7 +10,7 @@
   "verdict": "highlight",
   "title": {
     "zh": "内向法线投影与独立反弹系数的稠密 31B 弹球沙盒",
-    "en": "Dense 31B Hexagon Sandbox with Inward-Normal Projection & Separate Restitution"
+    "en": "Dense 31B Hexagon Sandbox with Inward-Normal Projection"
   },
   "curatorNote": {
     "zh": "在物理参数拆解上比 26B-A4B 更进一步：将碰撞弹性恢复（wallBounciness: 0.8）与空气阻尼（friction: 0.98）分开设值，采用内向法线有向距离投影并结合 v_wall = ω × r 计算旋转壁动量传递，经多子步更新保持稳定反弹；仅在精确顶点角落采用线段区间判断，整体手感流畅可信。",

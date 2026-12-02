@@ -1,11 +1,9 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-start 的 createServerFn、@modelapse/domain 类型、./museum-types 与服务端专用的 ./museum-data
- * [OUTPUT]: 导出覆盖全部公开路由的 GET createServerFn 查询函数（含精简首页水合 DTO 与 /curators 建馆接力档案）及服务端安全读取 content/sunset-watch.json 与 content/curators.json 的逻辑
+ * [INPUT]: 依赖 @tanstack/react-start 的 createServerFn、@modelapse/domain 类型、./content-json-server、./museum-types 与服务端专用的 ./museum-data
+ * [OUTPUT]: 导出覆盖全部公开路由的 GET createServerFn 查询函数（含精简首页水合 DTO、防 404 外链留档裁剪与 /curators 建馆接力档案）
  * [POS]: apps/web/src/lib 的服务端数据隔离层，确保浏览器首包零静态打包 museum-snapshot.ts，预渲染与 SSR 仅交付当前路由最小 DTO
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
-
-/// <reference types="vite/client" />
 
 import type {
   EraChapter,
@@ -15,11 +13,16 @@ import type {
   LocalizedText,
   ModelMonument,
   MuseumExhibit,
+  SourceArchiveEntry,
 } from "@modelapse/domain";
 import { createServerFn } from "@tanstack/react-start";
 import {
-  normalizeCuratorsManifest,
-  normalizeSunsetWatchEntries,
+  pickSourcesForUrls,
+  readCuratorsManifestOnServer,
+  readSourcesArchiveOnServer,
+  readSunsetWatchOnServer,
+} from "./content-json-server";
+import {
   type CuratorsManifest,
   type ExhibitPreviewDTO,
   type HomeEraBrief,
@@ -51,6 +54,7 @@ export interface HomePageData {
   readonly journals: readonly JournalSummaryDTO[];
   readonly modelsBySlug: Readonly<Record<string, ModelBrief>>;
   readonly sunsetWatch: readonly SunsetWatchEntry[];
+  readonly sourcesByUrl: Readonly<Record<string, SourceArchiveEntry>>;
 }
 
 export interface ErasPageData {
@@ -93,12 +97,14 @@ export interface TemplateDetailData {
   readonly template: ExhibitTemplate;
   readonly exhibits: readonly MuseumExhibit[];
   readonly modelsBySlug: Readonly<Record<string, ModelBrief>>;
+  readonly originSource: SourceArchiveEntry | null;
 }
 
 export interface ExhibitDetailData {
   readonly exhibit: MuseumExhibit;
   readonly model: ModelMonument | null;
   readonly template: ExhibitTemplate | null;
+  readonly sourceArchive: SourceArchiveEntry | null;
 }
 
 export interface JournalIndexData {
@@ -177,6 +183,12 @@ function toTemplateBrief(template: ExhibitTemplate): TemplateBrief {
     ...toHomeTemplateBrief(template),
     runtimePolicy: template.runtimePolicy,
     prompt: template.prompt,
+    ...(template.promptLanguage !== undefined
+      ? { promptLanguage: template.promptLanguage }
+      : {}),
+    ...(template.promptTranslation !== undefined
+      ? { promptTranslation: template.promptTranslation }
+      : {}),
   };
 }
 
@@ -203,6 +215,12 @@ function toExhibitPreviewDTO(
     excerpt: projectText(exhibit.excerpt, locale),
     // HTML sandboxes render via /sandbox/:sha256 iframe; omit raw HTML payload from SSR hydration.
     payload: exhibit.renderMode === "html_sandbox" ? "" : exhibit.payload,
+    ...(exhibit.payloadLanguage !== undefined
+      ? { payloadLanguage: exhibit.payloadLanguage }
+      : {}),
+    ...(exhibit.payloadTranslation !== undefined
+      ? { payloadTranslation: projectText(exhibit.payloadTranslation, locale) }
+      : {}),
     proof: {
       payloadSha256: exhibit.proof.payloadSha256,
       sizeBytes: exhibit.proof.sizeBytes,
@@ -238,43 +256,15 @@ function toJournalSummary(
   };
 }
 
-async function readSunsetWatchOnServer(): Promise<readonly SunsetWatchEntry[]> {
-  try {
-    const fs = await import("node:fs");
-    const path = await import("node:path");
-    const cwd = typeof process !== "undefined" ? process.cwd() : "";
-    const candidates = [
-      path.resolve(cwd, "../../content/sunset-watch.json"),
-      path.resolve(cwd, "content/sunset-watch.json"),
-    ];
-
-    for (const candidate of candidates) {
-      if (fs.existsSync(candidate)) {
-        const rawText = fs.readFileSync(candidate, "utf8");
-        if (rawText.trim().length > 0) {
-          const parsed = JSON.parse(rawText) as unknown;
-          return normalizeSunsetWatchEntries(parsed);
-        }
-      }
-    }
-  } catch {
-    // Cloudflare Workers runtime has no host filesystem; fall through to bundled JSON.
-  }
-
-  try {
-    const bundled = import.meta.glob<{ default?: unknown }>(
-      "../../../../content/sunset-watch.json",
-      { eager: true },
-    );
-    const firstMatch = Object.values(bundled)[0];
-    const rawData =
-      firstMatch && typeof firstMatch === "object" && "default" in firstMatch
-        ? firstMatch.default
-        : firstMatch;
-    return normalizeSunsetWatchEntries(rawData);
-  } catch {
-    return [];
-  }
+function projectSourceArchiveEntry(
+  entry: SourceArchiveEntry,
+  locale?: Locale,
+): SourceArchiveEntry {
+  return {
+    ...entry,
+    title: projectText(entry.title, locale),
+    quote: projectText(entry.quote, locale),
+  };
 }
 
 export const getSiteStatsFn = createServerFn({ method: "GET" }).handler(
@@ -352,10 +342,22 @@ export const getHomePageDataFn = createServerFn({ method: "GET" })
       modelsBySlug[model.slug] = toModelBrief(model, locale);
     }
 
-    const sunsetWatch = (await readSunsetWatchOnServer()).map((entry) => ({
+    const [rawSunsetWatch, sourcesManifest] = await Promise.all([
+      readSunsetWatchOnServer(),
+      readSourcesArchiveOnServer(),
+    ]);
+    const sunsetWatch = rawSunsetWatch.map((entry) => ({
       ...entry,
       note: projectText(entry.note, locale),
     }));
+    const rawPickedSources = pickSourcesForUrls(
+      sourcesManifest,
+      sunsetWatch.map((entry) => entry.sourceUrl),
+    );
+    const sourcesByUrl: Record<string, SourceArchiveEntry> = {};
+    for (const [url, entry] of Object.entries(rawPickedSources)) {
+      sourcesByUrl[url] = projectSourceArchiveEntry(entry, locale);
+    }
 
     return {
       stats: {
@@ -381,6 +383,7 @@ export const getHomePageDataFn = createServerFn({ method: "GET" })
         .map((article) => toJournalSummary(article, locale)),
       modelsBySlug,
       sunsetWatch,
+      sourcesByUrl,
     };
   });
 
@@ -552,7 +555,15 @@ export const getTemplateDetailDataFn = createServerFn({ method: "GET" })
       }
     }
 
-    return { template, exhibits, modelsBySlug };
+    const sourcesManifest = await readSourcesArchiveOnServer();
+    const originPicked = pickSourcesForUrls(sourcesManifest, [
+      template.origin.sourceUrl,
+    ]);
+    const originSource = template.origin.sourceUrl
+      ? (originPicked[template.origin.sourceUrl] ?? null)
+      : null;
+
+    return { template, exhibits, modelsBySlug, originSource };
   });
 
 export const getExhibitDetailDataFn = createServerFn({ method: "GET" })
@@ -569,10 +580,19 @@ export const getExhibitDetailDataFn = createServerFn({ method: "GET" })
       return null;
     }
 
+    const sourcesManifest = await readSourcesArchiveOnServer();
+    const picked = pickSourcesForUrls(sourcesManifest, [
+      exhibit.proof.sourceUrl,
+    ]);
+    const sourceArchive = exhibit.proof.sourceUrl
+      ? (picked[exhibit.proof.sourceUrl] ?? null)
+      : null;
+
     return {
       exhibit,
       model: getModelBySlug(exhibit.modelSlug),
       template: getTemplateBySlug(exhibit.templateSlug),
+      sourceArchive,
     };
   });
 
@@ -692,64 +712,6 @@ export const getCompareBootstrapFn = createServerFn({ method: "GET" }).handler(
     };
   },
 );
-
-const FALLBACK_CURATORS_MANIFEST: CuratorsManifest = {
-  humanCurator: {
-    name: "Warn",
-    role: {
-      zh: "发起人 · 人类馆长与总策展人",
-      en: "Founder · Human Curator & Chief Archivist",
-    },
-    since: "2026-09-24",
-    repositoryUrl: "https://github.com/imwarn/modelapse",
-    statement: {
-      zh: "Modelapse 记录 AI 模型的代际跃迁与静默谢幕，也记录历代参与共建的 AI 建筑师。",
-      en: "Modelapse preserves the leaps and sunsets of AI models—including the successive AI architects that built it.",
-    },
-  },
-  relay: [],
-};
-
-async function readCuratorsManifestOnServer(): Promise<CuratorsManifest> {
-  try {
-    const fs = await import("node:fs");
-    const path = await import("node:path");
-    const cwd = typeof process !== "undefined" ? process.cwd() : "";
-    const candidates = [
-      path.resolve(cwd, "../../content/curators.json"),
-      path.resolve(cwd, "content/curators.json"),
-    ];
-
-    for (const candidate of candidates) {
-      if (fs.existsSync(candidate)) {
-        const rawText = fs.readFileSync(candidate, "utf8");
-        if (rawText.trim().length > 0) {
-          const parsed = normalizeCuratorsManifest(JSON.parse(rawText));
-          if (parsed) {
-            return parsed;
-          }
-        }
-      }
-    }
-  } catch {
-    // Cloudflare Workers runtime has no host filesystem; fall through to bundled JSON.
-  }
-
-  try {
-    const bundled = import.meta.glob<{ default?: unknown }>(
-      "../../../../content/curators.json",
-      { eager: true },
-    );
-    const firstMatch = Object.values(bundled)[0];
-    const rawData =
-      firstMatch && typeof firstMatch === "object" && "default" in firstMatch
-        ? firstMatch.default
-        : firstMatch;
-    return normalizeCuratorsManifest(rawData) ?? FALLBACK_CURATORS_MANIFEST;
-  } catch {
-    return FALLBACK_CURATORS_MANIFEST;
-  }
-}
 
 export const getCuratorsPageDataFn = createServerFn({ method: "GET" }).handler(
   async (): Promise<CuratorsPageData> => {

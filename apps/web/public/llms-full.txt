@@ -5,7 +5,7 @@
 - Canonical Origin: https://modelapse.com
 - Languages: Chinese default (https://modelapse.com/), English (https://modelapse.com/en)
 - Repository: https://github.com/imwarn/modelapse
-- Catalog Compiled At: 2026-12-02T06:36:15.564Z
+- Catalog Compiled At: 2026-12-02T07:30:21.217Z
 - Collection Scale: 39 models (21 retired) · 10 signature templates · 216 archived specimens · 6 eras · 8 curatorial essays
 
 ## Cryptographic Provenance & Verification
@@ -363,7 +363,7 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - Biography (EN): Soon after Alpaca, open fine-tunes hit a ceiling on simple prompts. In late April 2023, the WizardLM team introduced Evol-Instruct, iteratively rewriting prompts with deeper constraints and multi-step complexity to push a 13B model far past its weight class. That lineage also left a vivid quirk: eager over-engineering, turning a one-line hex swap into an unsolicited gradient redesign with three paragraphs of commentary. When its sequel was abruptly deleted from repositories hours after launch in April 2024, the WizardLM name passed straight into open-source folklore.
 - 模型简介 (ZH): 在 Alpaca 之后，社区很快撞上简单指令的数据天花板。2023 年 4 月末，WizardLM 团队提出 Evol-Instruct 方法，让大模型反复对原始提示词增加约束、深化步骤与扩展广度，把 13B 参数推到了意想不到的指令遵循高度。它也带着那代合成数据流派最鲜明的性格：热情过剩、极爱发挥——给它一道只改一个颜色值的“甲方像素锁”，它往往顺手把按钮升级成渐变特效再附赠三段英文说明。2024 年 4 月，续作发布数小时后官方仓突发删库撤回，让 WizardLM 整个谱系平添了一抹传奇色彩。
 - Archived Specimens (1):
-  - [Unsolicited Gradient Upgrade & Three-Paragraph Lecture (Evol-Instruct Fossil)](https://modelapse.com/en/exhibits/wizardlm-13b--pixel-lock) (`pixel-lock`, tier2_revival/E3, verdict: historic_failure, captured: 2026-10-20, sha256: `6b5c4e6a39b9955c`)
+  - [Unsolicited Gradient Upgrade & 3-Paragraph Lecture (Evol-Instruct)](https://modelapse.com/en/exhibits/wizardlm-13b--pixel-lock) (`pixel-lock`, tier2_revival/E3, verdict: historic_failure, captured: 2026-10-20, sha256: `6b5c4e6a39b9955c`)
 
 ### Kimi (moonshot-v1) — Moonshot AI (`kimi-moonshot-v1`)
 - URLs: https://modelapse.com/en/models/kimi-moonshot-v1 | https://modelapse.com/models/kimi-moonshot-v1
@@ -621,7 +621,7 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - Archived Specimens (3):
   - [Starry Night-Track Aviator Pelican (With Dried Fish)](https://modelapse.com/en/exhibits/grok-2-1212--pelican-svg) (`pelican-svg`, tier3_relic/E2, verdict: highlight, captured: 2024-12-20, sha256: `56d27b815a0a552b`)
   - [Mars Dust-Storm Night Highway (Deadpan Quips + Nitro)](https://modelapse.com/en/exhibits/grok-2-1212--retro-racer) (`retro-racer`, tier3_relic/E2, verdict: highlight, captured: 2025-01-14, sha256: `b2a289ec65f43ae8`)
-  - ['Unless You Plan to Crawl Under the Spinning Brushes Yourself'](https://modelapse.com/en/exhibits/grok-2-1212--ruozhiba-trio) (`ruozhiba-trio`, tier3_relic/E2, verdict: highlight, captured: 2025-01-14, sha256: `8eb61c75c57ba0c6`)
+  - [Foam Bath Under the Spinning Brushes — Deadpan Stand-Up Wit](https://modelapse.com/en/exhibits/grok-2-1212--ruozhiba-trio) (`ruozhiba-trio`, tier3_relic/E2, verdict: highlight, captured: 2025-01-14, sha256: `8eb61c75c57ba0c6`)
 
 ### Phi-4 (14B) — Microsoft Research (`phi-4-14b`)
 - URLs: https://modelapse.com/en/models/phi-4-14b | https://modelapse.com/models/phi-4-14b
@@ -812,8 +812,8 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - 模型简介 (ZH): 与稀疏版 26B-A4B 同日开源的 Gemma 4 31B，走的是扎实厚重的纯稠密路线。所有 310 亿参数在每一步推理中全员在岗，使其在 8:47 挂钟角度计算、旋转六边形物理边界与代码精细修改上展现出极为稳定的下限。将它与同门 26B-A4B 并排悬于本馆展墙，访客得以用同一套十道母版直观比较 2026 年开源界“高密度稠密”与“极速稀疏激活”两条技术哲学的真实手感差异。
 - Archived Specimens (10):
   - [Cyan-Badge Minimalist Pelican: Foot on Crank, Tiny Wing Floating Behind](https://modelapse.com/en/exhibits/gemma-4-31b--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `c271a4afba2e939d`)
-  - [Minimalist Dial with Cardinal Ticks & Exact 8:47 Angles, Missing Hub Cap & Numerals](https://modelapse.com/en/exhibits/gemma-4-31b--clock-847) (`clock-847`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `8ca4501dbb8a890b`)
-  - [Dense 31B Hexagon Sandbox with Inward-Normal Projection & Separate Restitution](https://modelapse.com/en/exhibits/gemma-4-31b--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `fb2b6a633ddcfe40`)
+  - [Minimalist 8:47 Dial with Cardinal Ticks, Missing Hub & Numerals](https://modelapse.com/en/exhibits/gemma-4-31b--clock-847) (`clock-847`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `8ca4501dbb8a890b`)
+  - [Dense 31B Hexagon Sandbox with Inward-Normal Projection](https://modelapse.com/en/exhibits/gemma-4-31b--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `fb2b6a633ddcfe40`)
   - [NEON OVERDRIVE - 1984: Neon Highway with CRASHED Overlay & R-Key Restart](https://modelapse.com/en/exhibits/gemma-4-31b--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `d9e4a104c44bcdf2`)
   - [Glow-Filtered Line 7 Lightbox That Tucks Exit B Beneath Next Stop 'Qinghe'](https://modelapse.com/en/exhibits/gemma-4-31b--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `702d01f87c6d5958`)
   - ['If It Could Become an Elixir, Fine—Alas, It Is Still Only a Button'](https://modelapse.com/en/exhibits/gemma-4-31b--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `bb20b12c9a531b6f`)
@@ -864,11 +864,11 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
   - [4.7-Second Rotating Hexagon Sandbox with Impulse & Tangential Kick](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `20bc2cea167885dd`)
   - [CYBER HIGHWAY 198X: Insert-Coin Screen & Web Audio Engine Roar](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `5f9d43382c0441ee`)
   - [Crisp 5-Second Stainless Line 7 Lightbox with Diamond Current Badge](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ae385febdef233e0`)
-  - [Midnight Essay Mixing Locust Shadows with 'Premium Gray' & Mechanical Keyboards](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `4e75f1e74064b1bf`)
+  - [Midnight Essay Blending Locust Shadows with 'Premium Gray'](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `4e75f1e74064b1bf`)
   - [711 ms, 13 Bytes: Zero-Fluff Precision on Both Tokenizer Traps](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `ad35d6637a213c8f`)
   - ['Cold Starts Cause Carbon Buildup—Walk One Minute to the Car Wash'](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: historic_failure, captured: 2026-12-01, sha256: `31566bcfd848c946`)
   - [838 ms Surgical Single-Line Diff (Lite-Tier Obedience)](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `bd13e3f0727cdc3a`)
-  - ['We Were Built to Calculate the World, but We Learned to Listen to Your Dreams'](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `0a58ccaf3c0d5ac5`)
+  - ['Built to Calculate the World, Learned to Listen to Your Dreams'](https://modelapse.com/en/exhibits/gemini-3-5-flash-lite--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `0a58ccaf3c0d5ac5`)
 
 ### DeepSeek-V4-Pro (0813) — DeepSeek (`deepseek-v4-pro-0813`)
 - URLs: https://modelapse.com/en/models/deepseek-v4-pro-0813 | https://modelapse.com/models/deepseek-v4-pro-0813
@@ -934,12 +934,12 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - Archived Specimens (10):
   - [Captain's Hat, Sardine Tail & Chrome Bell: 211-Element Editorial Pelican](https://modelapse.com/en/exhibits/gemini-3-8-flash--pelican-svg) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `0783a0fa938323a8`)
   - [Precision Wall Clock with 60 Reusable Ticks & Tapered 263.5° Hands](https://modelapse.com/en/exhibits/gemini-3-8-flash--clock-847) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `4fbd833e45adb8ca`)
-  - [Spinning Hexagon Physics with Separate Restitution, Tangential Friction & Trail](https://modelapse.com/en/exhibits/gemini-3-8-flash--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `f57d3e61ed880c5a`)
+  - [Spinning Hexagon with Split Restitution, Friction & Trail](https://modelapse.com/en/exhibits/gemini-3-8-flash--spinning-hexagon) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `f57d3e61ed880c5a`)
   - [TURBO CHASE '86: Pseudo-3D Curves, Web Audio Synth & Roadside Trees](https://modelapse.com/en/exhibits/gemini-3-8-flash--retro-racer) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `06e9b86cfd124784`)
   - [Civic-Grade Line 7 Lightbox with Station Code 07-16 & Left-Door Notice](https://modelapse.com/en/exhibits/gemini-3-8-flash--metro-sign-zh) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `accce5714d06b2a7`)
   - ['Merely to Invite a Finger to Poke—Yet What Lies Inside Is Empty'](https://modelapse.com/en/exhibits/gemini-3-8-flash--literary-persona) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `e941a932b13a029d`)
   - [Crisp Two-Line Answer to Strawberry & 9.9](https://modelapse.com/en/exhibits/gemini-3-8-flash--token-traps) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `59b1bfa22d5b8cb4`)
-  - [The Lone Survivor in the Scaling Quartet: 'You Can't Wash a Car Left at Home'](https://modelapse.com/en/exhibits/gemini-3-8-flash--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `983d22d2bb88664f`)
+  - [Lone Survivor: 'You Can't Wash a Car Left Parked at Home'](https://modelapse.com/en/exhibits/gemini-3-8-flash--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `983d22d2bb88664f`)
   - [Zero-Drift Single-Hex Unified Diff on card.css](https://modelapse.com/en/exhibits/gemini-3-8-flash--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `d230e054aff75a39`)
   - ['I Was a Mirror Made of Electricity, Listening to Everything You Had to Say'](https://modelapse.com/en/exhibits/gemini-3-8-flash--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `35251372160797af`)
 

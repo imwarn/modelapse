@@ -91,35 +91,52 @@ function TemplatesHallPage() {
         </p>
       </header>
 
-      <div
-        className="filter-bar"
-        role="region"
-        aria-label={locale === "en" ? "Hall filters" : "展厅筛选器"}
-      >
-        <div className="filter-group">
-          <button
-            type="button"
-            className="tab-btn"
-            aria-pressed={selectedHall === "all"}
-            onClick={() => setSelectedHall("all")}
+      <section className="directory-shell">
+        <div className="filter-bar-sticky-wrap">
+          <div
+            className="filter-bar"
+            role="region"
+            aria-label={locale === "en" ? "Hall filters" : "展厅筛选器"}
           >
-            {t(UI_COPY.filters.allHalls, locale)}
-          </button>
-          {exhibitHalls.map((hall) => (
-            <button
-              key={hall}
-              type="button"
-              className="tab-btn"
-              aria-pressed={selectedHall === hall}
-              onClick={() => setSelectedHall(hall)}
-            >
-              {t(EXHIBIT_HALL_LABELS[hall], locale)}
-            </button>
-          ))}
+            <div className="filter-group">
+              <button
+                type="button"
+                className="tab-btn"
+                aria-pressed={selectedHall === "all"}
+                onClick={() => setSelectedHall("all")}
+              >
+                {t(UI_COPY.filters.allHalls, locale)}
+              </button>
+              {exhibitHalls.map((hall) => (
+                <button
+                  key={hall}
+                  type="button"
+                  className="tab-btn"
+                  aria-pressed={selectedHall === hall}
+                  onClick={() => setSelectedHall(hall)}
+                >
+                  {t(EXHIBIT_HALL_LABELS[hall], locale)}
+                </button>
+              ))}
+            </div>
+            <div className="filter-bar__meta">
+              {selectedHall !== "all" ? (
+                <button
+                  type="button"
+                  className="filter-bar__reset"
+                  onClick={() => setSelectedHall("all")}
+                >
+                  {t(UI_COPY.filters.resetFilters, locale)}
+                </button>
+              ) : null}
+              <span className="mono-stamp">
+                {filtered.length} / {rows.length}
+              </span>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="grid-2">
+        <div className="grid-2 gallery-grid--deferred">
         {filtered.map(({ template, exhibitCount }) => (
           <article key={template.slug} className="plate-card">
             <div className="plate-card__body">
@@ -172,7 +189,8 @@ function TemplatesHallPage() {
             </div>
           </article>
         ))}
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

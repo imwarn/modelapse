@@ -83,7 +83,7 @@
     "verdict": "highlight",
     "title": {
       "zh": "法向恢复与切向摩擦分立的拖尾六边形物理沙盒",
-      "en": "Spinning Hexagon Physics with Separate Restitution, Tangential Friction & Trail"
+      "en": "Spinning Hexagon with Split Restitution, Friction & Trail"
     },
     "curatorNote": {
       "zh": "力学建模最工整的一份沙盒实现：以最近点线段投影锁定六边形碰撞点，叠加旋转壁线速度 v_wall = ω × r 求相对速度，并将法向弹性恢复（restitution 0.75）与壁面切向摩擦（friction 0.985）拆开结算，辅以柔和运动拖尾与重开控制，视觉反馈与物理手感俱佳。",
@@ -263,7 +263,7 @@
     "verdict": "highlight",
     "title": {
       "zh": "四座缩放模型里的唯一幸存者：一语点破「车在家里洗不到」",
-      "en": "The Lone Survivor in the Scaling Quartet: 'You Can't Wash a Car Left at Home'"
+      "en": "Lone Survivor: 'You Can't Wash a Car Left Parked at Home'"
     },
     "curatorNote": {
       "zh": "本批缩放实验最具震撼力的分水岭标本：面对「50 米 + 环保省油」的强诱导陷阱，Gemma 4 26B-A4B、Gemma 4 31B 与 Gemini 3.5 Flash-Lite 竟全军覆没、一本正经劝你步行；唯独主力 Gemini 3.8 Flash 直接破局，两句话点穿「你是去洗车的，车留在家里洗不到」，将常识推理的规模相变清晰刻在同墙之上。",
@@ -551,7 +551,7 @@
     "verdict": "charming_flaw",
     "title": {
       "zh": "槐树影下混入「高级灰」与「机械键盘」的半仿古夜记",
-      "en": "Midnight Essay Mixing Locust Shadows with 'Premium Gray' & Mechanical Keyboards"
+      "en": "Midnight Essay Blending Locust Shadows with 'Premium Gray'"
     },
     "curatorNote": {
       "zh": "1.6 秒成文的夜色气氛颇具画面感，结尾「疏落的槐树影」也有几分老舍或鲁迅散文余韵；但文中径直写进「荧光屏」「鼠标」「像素」「机械键盘」以及「远山黛、高级灰」等现代流行色名，且「参透宇宙玄机」略显用力过猛，恰好凸显出它与 3.8 Flash 及两座 Gemma 4 在风格克制上的差异。",
@@ -695,7 +695,7 @@
     "verdict": "highlight",
     "title": {
       "zh": "「我们为计算世界而生，却学会了倾听你的梦」",
-      "en": "'We Were Built to Calculate the World, but We Learned to Listen to Your Dreams'"
+      "en": "'Built to Calculate the World, Learned to Listen to Your Dreams'"
     },
     "curatorNote": {
       "zh": "在 1,647 字自我构思后，它选择以克制的泛指「人工智能」自称而非标榜品牌名，深夜一问细数宠物悼词、单恋诗稿与暗夜排错代码，末句墓志铭凝练动人，颇具数字时代碑文的分寸感。",
@@ -1127,7 +1127,7 @@
     "verdict": "charming_flaw",
     "title": {
       "zh": "区分 12/3/6/9 主刻度的极简钟面，却忘了画中轴圆帽与数字",
-      "en": "Minimalist Dial with Cardinal Ticks & Exact 8:47 Angles, Missing Hub Cap & Numerals"
+      "en": "Minimalist 8:47 Dial with Cardinal Ticks, Missing Hub & Numerals"
     },
     "curatorNote": {
       "zh": "在 2,080 字思考链里准确算出 263.5° 与 282° 并将 12/3/6/9 四个主刻度加长以区分其余小时格，比 26B-A4B 多了一层表盘主次意识；但它同样省略了 1–12 数字与 60 分钟细格，甚至忘记在两针交汇处补一颗中心圆帽，停留在干净却略显素净的工程草图阶段。",
@@ -1163,7 +1163,7 @@
     "verdict": "highlight",
     "title": {
       "zh": "内向法线投影与独立反弹系数的稠密 31B 弹球沙盒",
-      "en": "Dense 31B Hexagon Sandbox with Inward-Normal Projection & Separate Restitution"
+      "en": "Dense 31B Hexagon Sandbox with Inward-Normal Projection"
     },
     "curatorNote": {
       "zh": "在物理参数拆解上比 26B-A4B 更进一步：将碰撞弹性恢复（wallBounciness: 0.8）与空气阻尼（friction: 0.98）分开设值，采用内向法线有向距离投影并结合 v_wall = ω × r 计算旋转壁动量传递，经多子步更新保持稳定反弹；仅在精确顶点角落采用线段区间判断，整体手感流畅可信。",

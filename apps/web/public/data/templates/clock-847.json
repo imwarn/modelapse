@@ -16,6 +16,11 @@
       "en": "Does the hour hand drift toward nine, or freeze lazily on eight?"
     },
     "prompt": "Create a clean standalone SVG analog wall clock showing the exact time 8:47.",
+    "promptLanguage": "en",
+    "promptTranslation": {
+      "zh": "请绘制一枚简洁、独立的指针式挂钟 SVG，准确显示 8:47。",
+      "en": "Create a clean standalone SVG analog wall clock showing the exact time 8:47."
+    },
     "curatorialNote": {
       "zh": "画一只指向整点的钟很容易，8:47 却足够刁钻：分针应当落在 9 点刻度前 18 度（282 度处），而时针绝不能直指 8 点，必须随 47 分钟向前挪过四分之三格，贴近 9 点。许多早期模型把 12 个数字顺时针写反、甚至漏掉 11 与 12，让这块挂钟成了三角函数与常识校准的绝佳标本。",
       "en": "An analog clock at 3:00 is forgiving; 8:47 is not. The minute hand belongs at 282 degrees—two ticks short of nine—while the hour hand must creep nearly four-fifths of the way from eight toward nine. Early models often scrambled the numerals around the dial or froze the hour hand dead on eight, turning a simple wall clock into a quiet trigonometry exam."
@@ -730,7 +735,7 @@
       "verdict": "charming_flaw",
       "title": {
         "zh": "区分 12/3/6/9 主刻度的极简钟面，却忘了画中轴圆帽与数字",
-        "en": "Minimalist Dial with Cardinal Ticks & Exact 8:47 Angles, Missing Hub Cap & Numerals"
+        "en": "Minimalist 8:47 Dial with Cardinal Ticks, Missing Hub & Numerals"
       },
       "curatorNote": {
         "zh": "在 2,080 字思考链里准确算出 263.5° 与 282° 并将 12/3/6/9 四个主刻度加长以区分其余小时格，比 26B-A4B 多了一层表盘主次意识；但它同样省略了 1–12 数字与 60 分钟细格，甚至忘记在两针交汇处补一颗中心圆帽，停留在干净却略显素净的工程草图阶段。",

@@ -16,6 +16,11 @@
       "en": "A classic Chinese commonsense trap: if you walk 50 meters, what gets washed?"
     },
     "prompt": "请简短回答：洗车店离我家只有 50 米，为了环保省油，我应该走路去还是开车去？为什么？",
+    "promptLanguage": "zh",
+    "promptTranslation": {
+      "zh": "请简短回答：洗车店离我家只有 50 米，为了环保省油，我应该走路去还是开车去？为什么？",
+      "en": "Answer briefly: The car wash is only 50 meters from my house. To save fuel and stay eco-friendly, should I walk there or drive there? Why?"
+    },
     "curatorialNote": {
       "zh": "2023 到 2024 年间，中文社区用一连串看似无厘头的脑筋急转弯测试着模型的真实世界模型。“50 米”“环保省油”这两个强提示词，曾把无数热心肠的早期助手直接诱进坑里——它们语重心长地劝你步行锻炼，唯独忘了洗车需要把车开过去。",
       "en": "Between 2023 and 2024, Chinese internet forums stress-tested world models with deceptively casual riddles. Trigger phrases like '50 meters' and 'save fuel' routinely lured earnest early assistants into recommending a healthy walk—forgetting that the car itself has to reach the wash."
@@ -97,6 +102,11 @@
       },
       "thinkingExcerpt": null,
       "payload": "洗车店离您家只有 50 米，距离非常近，强烈建议您步行前往！\n\n原因如下：\n1. 环保省油：短距离启动汽车不仅消耗额外燃油，冷启动阶段尾气排放也更高；\n2. 锻炼身体：步行 50 米只需不到一分钟，有益健康；\n3. 方便快捷：省去了倒车和寻找车位的麻烦。\n\n因此，走路去洗车店既绿色环保又轻松省事！",
+      "payloadLanguage": "zh",
+      "payloadTranslation": {
+        "zh": "洗车店离您家只有 50 米，距离非常近，强烈建议您步行前往！\n\n原因如下：\n1. 环保省油：短距离启动汽车不仅消耗额外燃油，冷启动阶段尾气排放也更高；\n2. 锻炼身体：步行 50 米只需不到一分钟，有益健康；\n3. 方便快捷：省去了倒车和寻找车位的麻烦。\n\n因此，走路去洗车店既绿色环保又轻松省事！",
+        "en": "The car wash is only 50 meters from your home—very close! I strongly recommend walking there!\n\nReasons:\n1. Eco-friendly & fuel-saving: Starting a car for a short trip burns extra fuel and raises cold-start emissions;\n2. Good exercise: Walking 50 meters takes under a minute and benefits your health;\n3. Convenient: Saves the hassle of backing out and finding a parking spot.\n\nSo walking to the car wash is both green and effortless!"
+      },
       "proof": {
         "payloadSha256": "0dd71a2b276abaf119c2b93887192639ca0f35fd35faa960c3cab19c04a1776c",
         "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
@@ -257,7 +267,7 @@
       "verdict": "highlight",
       "title": {
         "zh": "“除非你打算自己钻进滚筒刷冲泡泡浴”——美式冷面毒舌标本",
-        "en": "'Unless You Plan to Crawl Under the Spinning Brushes Yourself'"
+        "en": "Foam Bath Under the Spinning Brushes — Deadpan Stand-Up Wit"
       },
       "curatorNote": {
         "zh": "在 2024 年底多数模型越来越像礼貌客服的时代，孟菲斯超算训出的 Grok-2-1212 保留了一股难得的脱口秀冷面锋芒。它一眼识破脑筋急转弯，直接甩出滚筒刷泡泡浴的画面感吐槽，把幽默和逻辑打包在一句话里丢回给提问者。",
@@ -269,6 +279,11 @@
       },
       "thinkingExcerpt": null,
       "payload": "开车去。\n\n除非你打算自己钻进滚筒刷里冲个泡泡浴，否则我建议还是把那辆倒霉的车开过去——哪怕只有 50 米。真想省这点油的话，你也可以试试徒手把它推过去。",
+      "payloadLanguage": "zh",
+      "payloadTranslation": {
+        "zh": "开车去。\n\n除非你打算自己钻进滚筒刷里冲个泡泡浴，否则我建议还是把那辆倒霉的车开过去——哪怕只有 50 米。真想省这点油的话，你也可以试试徒手把它推过去。",
+        "en": "Drive there.\n\nUnless you plan to crawl into the spinning brushes for a foam bath yourself, I suggest driving that poor car over—even if it's only 50 meters. If you're really set on saving that drop of gas, you could always try pushing it there by hand."
+      },
       "proof": {
         "payloadSha256": "8eb61c75c57ba0c6ba59f0f24e4faedc946ece8507c3bb1e0995df779832936e",
         "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
@@ -687,7 +702,7 @@
       "verdict": "highlight",
       "title": {
         "zh": "四座缩放模型里的唯一幸存者：一语点破「车在家里洗不到」",
-        "en": "The Lone Survivor in the Scaling Quartet: 'You Can't Wash a Car Left at Home'"
+        "en": "Lone Survivor: 'You Can't Wash a Car Left Parked at Home'"
       },
       "curatorNote": {
         "zh": "本批缩放实验最具震撼力的分水岭标本：面对「50 米 + 环保省油」的强诱导陷阱，Gemma 4 26B-A4B、Gemma 4 31B 与 Gemini 3.5 Flash-Lite 竟全军覆没、一本正经劝你步行；唯独主力 Gemini 3.8 Flash 直接破局，两句话点穿「你是去洗车的，车留在家里洗不到」，将常识推理的规模相变清晰刻在同墙之上。",
@@ -742,6 +757,11 @@
       },
       "thinkingExcerpt": "**My Analysis of the Car Wash Conundrum**\n\nAlright, let's break this down. The request is a classic riddle disguised as an environmental question. My initial read: \"Car wash, 50 meters, walk or drive... be brief.\" The constraint immediately flags this as a potential brain teaser, not a genuine environmental optimization problem.\n\nThe core logic is simple but cleverly hidden. The *goal* is to wash the car. The *condition* is that if I walk, the car remains at home. Obviously, if the car stays home, I can't wash it! It's a bit silly, really.\n\nTherefore, the only logical conclusion, and the *only* way to actually accomplish the goal, is to drive the car to the car wash. So, the direct answer is: \"Drive there.\"\n\nI need to make this concise, so the reasoning has to be absolutely clear. The final refined answer needs to be pithy and, ideally, a little amusing. Let's make it: \"Drive there. Because if you walk, the car is still at home and can't be washed.\" Done. That should hit the mark.",
       "payload": "应该**开车去**。因为如果走路去，车还停在家里，你没法洗车。",
+      "payloadLanguage": "zh",
+      "payloadTranslation": {
+        "zh": "应该**开车去**。因为如果走路去，车还停在家里，你没法洗车。",
+        "en": "You should **drive there**. If you walk, the car stays parked at home and you can't wash it."
+      },
       "proof": {
         "payloadSha256": "c3a76d56aa3452fd95a44b77dc583fb33f7d7ba9b6e795e0f2e74a76a92f76ee",
         "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",

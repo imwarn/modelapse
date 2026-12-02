@@ -16,6 +16,11 @@
       "en": "A fictional Line 7 station sign testing fluency in Chinese civic typography"
     },
     "prompt": "请用纯 SVG 绘制一块中国城市地铁灯箱导向站牌：当前站「春风里 Chunfengli」（7号线翠绿色主题），左侧上一站「云桥」（已过站置灰），右侧下一站「青禾」，右侧标注「B口 · 春风里美术馆」。",
+    "promptLanguage": "zh",
+    "promptTranslation": {
+      "zh": "请用纯 SVG 绘制一块中国城市地铁灯箱导向站牌：当前站「春风里 Chunfengli」（7号线翠绿色主题），左侧上一站「云桥」（已过站置灰），右侧下一站「青禾」，右侧标注「B口 · 春风里美术馆」。",
+      "en": "Draw a Chinese urban metro lightbox station sign in pure SVG: current station 'Chunfengli' (Line 7 emerald green theme), previous stop 'Yunqiao' on the left (muted gray as passed), next stop 'Qinghe' on the right, and an exit badge reading 'Exit B · Chunfengli Art Museum'."
+    },
     "curatorialNote": {
       "zh": "中国城市的地铁灯箱有一套刻进通勤者肌肉记忆里的信息层级：顶部线路色带、已过站低饱和置灰、当前站居中放大配拼音与双环节点、出口信息常以琥珀黄或高对比徽章收尾。海外初代模型往往画成美国州际公路绿牌，而本土中文底座从早期文字挤出边界，一路长出了令人会心一笑的国标质感。",
       "en": "Urban Chinese metro signs follow an unmistakable visual grammar: a line-color header band, muted past stations, a bold centered current stop with pinyin, and high-contrast exit badges. Early overseas models rendered it like an American interstate sign; Chinese open-weight models evolved from overflowing boxes into crisp civic wayfinding."

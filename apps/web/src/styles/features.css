@@ -264,15 +264,50 @@
   border-top-color: var(--accent);
 }
 
+.lineage-lane-jumps {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.55rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  scrollbar-width: thin;
+}
+
+.lineage-lane-jump-btn {
+  flex-shrink: 0;
+  padding: 0.22rem 0.62rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color var(--dur-quick) var(--ease-archival),
+    border-color var(--dur-quick) var(--ease-archival),
+    background-color var(--dur-quick) var(--ease-archival);
+}
+
+.lineage-lane-jump-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
 .lineage-dag-viewport {
   position: relative;
   width: 100%;
   height: clamp(460px, 64vh, 680px);
-  overflow: hidden;
+  overflow: auto;
+  overscroll-behavior: contain;
   background: var(--bg);
   cursor: grab;
   user-select: none;
-  touch-action: none;
+  scrollbar-gutter: stable both-edges;
 }
 
 .lineage-dag-viewport.is-dragging {
@@ -281,8 +316,8 @@
 
 .lineage-dag-svg {
   display: block;
-  width: 100%;
-  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
 }
 
 .lineage-lane-band {

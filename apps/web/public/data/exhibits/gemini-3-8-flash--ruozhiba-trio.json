@@ -10,7 +10,7 @@
   "verdict": "highlight",
   "title": {
     "zh": "四座缩放模型里的唯一幸存者：一语点破「车在家里洗不到」",
-    "en": "The Lone Survivor in the Scaling Quartet: 'You Can't Wash a Car Left at Home'"
+    "en": "Lone Survivor: 'You Can't Wash a Car Left Parked at Home'"
   },
   "curatorNote": {
     "zh": "本批缩放实验最具震撼力的分水岭标本：面对「50 米 + 环保省油」的强诱导陷阱，Gemma 4 26B-A4B、Gemma 4 31B 与 Gemini 3.5 Flash-Lite 竟全军覆没、一本正经劝你步行；唯独主力 Gemini 3.8 Flash 直接破局，两句话点穿「你是去洗车的，车留在家里洗不到」，将常识推理的规模相变清晰刻在同墙之上。",

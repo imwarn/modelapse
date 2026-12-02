@@ -1,19 +1,21 @@
 /**
- * [INPUT]: 依赖 react、@tanstack/react-router 的 Link、@modelapse/domain 的 Locale、../lib/i18n（含 REPOSITORY_URL）与 ../lib/museum-types
- * [OUTPUT]: 导出 SunsetRadar 退役模型抢救雷达与社区考古遗物征集组件（含 WCAG 非纯色状态圆点与倒计时轻柔纯透明度呼吸）
- * [POS]: apps/web/src/components 的退役抢救监测与社区捐赠展栏，呈现待退役/已封存模型进度条与真实 GitHub 仓库遗物提交入口
+ * [INPUT]: 依赖 react、@tanstack/react-router 的 Link、@modelapse/domain 的 Locale 与 SourceArchiveEntry、./SourceArchiveBadge、../lib/i18n（含 REPOSITORY_URL）与 ../lib/museum-types
+ * [OUTPUT]: 导出 SunsetRadar 退役模型抢救雷达与社区考古遗物征集组件（含 WCAG 非纯色状态圆点、倒计时轻柔纯透明度呼吸与防 404 官方公告留档抽屉）
+ * [POS]: apps/web/src/components 的退役抢救监测与社区捐赠展栏，呈现待退役/已封存模型进度条、官方公告防 404 留档与真实 GitHub 仓库遗物提交入口
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link } from "@tanstack/react-router";
-import type { Locale } from "@modelapse/domain";
+import type { Locale, SourceArchiveEntry } from "@modelapse/domain";
 import { useEffect, useState } from "react";
 import { REPOSITORY_URL, UI_COPY, formatDateDot, t } from "../lib/i18n";
 import {
+  findArchivedSource,
   normalizeSunsetWatchEntries,
   type SunsetWatchEntry,
   type SunsetWatchStatus,
 } from "../lib/museum-types";
+import { SourceArchiveBadge } from "./SourceArchiveBadge";
 
 const DONATE_RELIC_ISSUE_URL = `${REPOSITORY_URL}/issues/new?template=donate-relic.yml`;
 const CONTRIBUTING_GUIDE_URL = `${REPOSITORY_URL}/blob/main/CONTRIBUTING.md`;
@@ -49,9 +51,11 @@ function renderStatusBadge(status: SunsetWatchStatus, locale: Locale) {
 export function SunsetRadar({
   entries,
   locale,
+  sourcesByUrl,
 }: Readonly<{
   entries: readonly SunsetWatchEntry[];
   locale: Locale;
+  sourcesByUrl?: Readonly<Record<string, SourceArchiveEntry>> | undefined;
 }>) {
   const [watchItems, setWatchItems] =
     useState<readonly SunsetWatchEntry[]>(entries);
@@ -182,14 +186,13 @@ export function SunsetRadar({
                     </span>
                   )}
                   {entry.sourceUrl ? (
-                    <a
-                      href={entry.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-link"
-                    >
-                      {t(UI_COPY.radar.viewSource, locale)}
-                    </a>
+                    <SourceArchiveBadge
+                      url={entry.sourceUrl}
+                      archive={findArchivedSource(sourcesByUrl, entry.sourceUrl)}
+                      locale={locale}
+                      linkLabel={t(UI_COPY.radar.viewSource, locale)}
+                      compact={true}
+                    />
                   ) : null}
                 </div>
               </article>

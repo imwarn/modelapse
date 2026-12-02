@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/attestation 的 sha256Utf8、@modelapse/blob-store 的 FileSystemContentAddressedBlobStore、@modelapse/domain 契约、./llms-txt.js 的 GEO 索引生成器、./og-cards.js 的 SVG 海报生成器、./og-png.js 的确定性 PNG 光栅化器与 ./schema.js 校验器
  * [OUTPUT]: 导出 inferMimeType、loadRawMuseumContent、validateMuseumRepository 与 compileMuseumSiteData
- * [POS]: apps/cli 的离线静态馆藏编译器，将 content/ JSON 编译为 CAS 展品库、静态分片 JSON（含 sunset-watch.json 与 signing-keys.json）、双语 1200×630 OG SVG+PNG 海报、GEO 档案（llms.txt / llms-full.txt）与 apps/web/src/generated/museum-snapshot.ts
+ * [POS]: apps/cli 的离线静态馆藏编译器，将 content/ JSON 编译为 CAS 展品库、静态分片 JSON（含 sunset-watch.json、signing-keys.json、curators.json 与 sources.json）、双语 1200×630 OG SVG+PNG 海报、GEO 档案（llms.txt / llms-full.txt）与 apps/web/src/generated/museum-snapshot.ts
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -66,6 +66,7 @@ export interface CompileMuseumSiteResult {
   readonly llmsFullTxtPath: string;
   readonly sunsetWatchCount: number;
   readonly signingKeyCount: number;
+  readonly sourceArchiveCount: number;
   readonly generatedTsPath: string | null;
 }
 
@@ -152,16 +153,25 @@ export async function loadRawMuseumContent(
   repoRoot: string,
 ): Promise<RawMuseumContentInput> {
   const contentDir = join(repoRoot, "content");
-  const [eras, templates, models, exhibits, journals, sunsetWatch, signingKeys] =
-    await Promise.all([
-      readJsonFile(join(contentDir, "eras", "index.json")),
-      readJsonFile(join(contentDir, "templates", "index.json")),
-      readJsonFile(join(contentDir, "models", "index.json")),
-      loadExhibitFiles(join(contentDir, "exhibits")),
-      readJsonFile(join(contentDir, "journal", "index.json")),
-      readOptionalContentJson(repoRoot, "sunset-watch.json"),
-      readOptionalContentJson(repoRoot, "signing-keys.json"),
-    ]);
+  const [
+    eras,
+    templates,
+    models,
+    exhibits,
+    journals,
+    sunsetWatch,
+    signingKeys,
+    sources,
+  ] = await Promise.all([
+    readJsonFile(join(contentDir, "eras", "index.json")),
+    readJsonFile(join(contentDir, "templates", "index.json")),
+    readJsonFile(join(contentDir, "models", "index.json")),
+    loadExhibitFiles(join(contentDir, "exhibits")),
+    readJsonFile(join(contentDir, "journal", "index.json")),
+    readOptionalContentJson(repoRoot, "sunset-watch.json"),
+    readOptionalContentJson(repoRoot, "signing-keys.json"),
+    readOptionalContentJson(repoRoot, "sources.json"),
+  ]);
 
   return {
     eras,
@@ -171,6 +181,7 @@ export async function loadRawMuseumContent(
     journals,
     ...(sunsetWatch.present ? { sunsetWatch: sunsetWatch.parsed } : {}),
     ...(signingKeys.present ? { signingKeys: signingKeys.parsed } : {}),
+    ...(sources.present ? { sources: sources.parsed } : {}),
   };
 }
 
@@ -265,13 +276,19 @@ function compareDateAsc(a: string, b: string): number {
 export async function compileMuseumSiteData(
   options: CompileMuseumSiteOptions,
 ): Promise<CompileMuseumSiteResult> {
-  const [raw, sunsetWatchSource, signingKeysSource, curatorsSource] =
-    await Promise.all([
-      loadRawMuseumContent(options.repoRoot),
-      readOptionalContentJson(options.repoRoot, "sunset-watch.json"),
-      readOptionalContentJson(options.repoRoot, "signing-keys.json"),
-      readOptionalContentJson(options.repoRoot, "curators.json"),
-    ]);
+  const [
+    raw,
+    sunsetWatchSource,
+    signingKeysSource,
+    curatorsSource,
+    sourcesSource,
+  ] = await Promise.all([
+    loadRawMuseumContent(options.repoRoot),
+    readOptionalContentJson(options.repoRoot, "sunset-watch.json"),
+    readOptionalContentJson(options.repoRoot, "signing-keys.json"),
+    readOptionalContentJson(options.repoRoot, "curators.json"),
+    readOptionalContentJson(options.repoRoot, "sources.json"),
+  ]);
   const bundle = assertValidMuseumContent(raw);
 
   const eras: readonly EraChapter[] = [...bundle.eras].sort(
@@ -341,6 +358,12 @@ export async function compileMuseumSiteData(
       excerpt: source.excerpt,
       thinkingExcerpt: source.thinkingExcerpt,
       payload: source.payload,
+      ...(source.payloadLanguage !== undefined
+        ? { payloadLanguage: source.payloadLanguage }
+        : {}),
+      ...(source.payloadTranslation !== undefined
+        ? { payloadTranslation: source.payloadTranslation }
+        : {}),
       proof: {
         payloadSha256,
         promptSha256,
@@ -467,6 +490,7 @@ export async function compileMuseumSiteData(
       : "[]\n";
   const sunsetWatchCount = bundle.sunsetWatch?.length ?? 0;
   const signingKeyCount = bundle.signingKeys?.keys.length ?? 0;
+  const sourceArchiveCount = bundle.sources?.sources.length ?? 0;
 
   const writeTasks: Promise<void>[] = [
     writeJsonArtifact(join(dataDir, "catalog.json"), catalog),
@@ -495,6 +519,18 @@ export async function compileMuseumSiteData(
     writeTasks.push(
       mkdir(dirname(curatorsPath), { recursive: true }).then(() =>
         writeFile(curatorsPath, curatorsPayload, "utf8"),
+      ),
+    );
+  }
+
+  if (sourcesSource.present && sourcesSource.rawText !== null) {
+    const sourcesPath = join(dataDir, "sources.json");
+    const sourcesPayload = sourcesSource.rawText.endsWith("\n")
+      ? sourcesSource.rawText
+      : `${sourcesSource.rawText}\n`;
+    writeTasks.push(
+      mkdir(dirname(sourcesPath), { recursive: true }).then(() =>
+        writeFile(sourcesPath, sourcesPayload, "utf8"),
       ),
     );
   }
@@ -625,6 +661,7 @@ export async function compileMuseumSiteData(
     llmsFullTxtPath: llmsResult.llmsFullTxtPath,
     sunsetWatchCount,
     signingKeyCount,
+    sourceArchiveCount,
     generatedTsPath,
   };
 }

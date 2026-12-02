@@ -18,6 +18,7 @@ import {
   getTimelapseStepDurationMs,
 } from "../src/components/EvolutionStage";
 import { ExhibitStageView } from "../src/components/ExhibitStageView";
+import { SourceArchiveBadge } from "../src/components/SourceArchiveBadge";
 import { SunsetRadar } from "../src/components/SunsetRadar";
 import { MUSEUM_CATALOG } from "../src/generated/museum-snapshot";
 import {
@@ -35,7 +36,11 @@ import {
   getProviderFilterOptions,
 } from "../src/lib/lineage-graph";
 import {
+  findArchivedSource,
+  indexSourcesByUrl,
+  inferTextArtifactLanguage,
   normalizeCuratorsManifest,
+  normalizeSourcesArchiveManifest,
   shuffleBlindOrder,
 } from "../src/lib/museum-types";
 import {
@@ -659,5 +664,112 @@ describe("Phase 1 & Phase 2: /curators colophon, /compare blind test & /models S
     expect(argonPath.ancestorSlugs.has("gemini-3-1-pro-preview")).toBe(true);
     expect(argonPath.ancestorSlugs.has("gemini-2-5-pro")).toBe(true);
     expect(argonPath.descendantSlugs.has("gemini-4-carbon")).toBe(true);
+  });
+
+  it("delivers Phase 3 bilingual companion reading, anti-404 sources.json archive, and gallery deferral/sticky CSS contracts", () => {
+    // 1. All 10 templates carry explicit promptLanguage and bilingual promptTranslation
+    expect(MUSEUM_CATALOG.templates).toHaveLength(10);
+    for (const tpl of MUSEUM_CATALOG.templates) {
+      expect(tpl.promptLanguage === "zh" || tpl.promptLanguage === "en").toBe(
+        true,
+      );
+      expect(tpl.promptTranslation?.zh.length).toBeGreaterThan(5);
+      expect(tpl.promptTranslation?.en.length).toBeGreaterThan(5);
+    }
+
+    // 2. Cross-locale ExhibitStageView displays original-language ribbon & companion toggle,
+    // while blind mode never leaks excerpt text when full translation is absent.
+    expect(inferTextArtifactLanguage("开车去。")).toBe("zh");
+    expect(inferTextArtifactLanguage("Drive there.")).toBe("en");
+
+    const crossLangHtml = renderToStaticMarkup(
+      createElement(ExhibitStageView, {
+        exhibit: {
+          id: "grok-2-1212--ruozhiba-trio",
+          modelSlug: "grok-2-1212",
+          templateSlug: "ruozhiba-trio",
+          renderMode: "text_card",
+          title: { zh: "中文题", en: "English Title" },
+          excerpt: { zh: "摘录", en: "Model Grok-2-1212 spoiler" },
+          payload: "开车去。",
+          payloadLanguage: "zh",
+          payloadTranslation: { zh: "开车去。", en: "Drive there." },
+          proof: { payloadSha256: "c".repeat(64), sizeBytes: 12 },
+        },
+        locale: "en",
+      }),
+    );
+    expect(crossLangHtml).toContain("Original in Chinese");
+    expect(crossLangHtml).toContain("Companion");
+
+    const blindWithoutTranslationHtml = renderToStaticMarkup(
+      createElement(ExhibitStageView, {
+        exhibit: {
+          id: "secret-model--ruozhiba-trio",
+          modelSlug: "secret-model",
+          templateSlug: "ruozhiba-trio",
+          renderMode: "text_card",
+          title: { zh: "机密", en: "Secret" },
+          excerpt: { zh: "包含模型名剧透", en: "Grok-2-1212 spoiler excerpt" },
+          payload: "开车去。",
+          proof: { payloadSha256: "d".repeat(64), sizeBytes: 12 },
+        },
+        locale: "en",
+        blindLabel: "Specimen B",
+      }),
+    );
+    expect(blindWithoutTranslationHtml).not.toContain("Grok-2-1212 spoiler");
+    expect(blindWithoutTranslationHtml).not.toContain("Reading Gloss");
+
+    // 3. content/sources.json & compiled apps/web/public/data/sources.json cover all 19 external links
+    const sourcesPath = resolve(WEB_ROOT, "..", "..", "content", "sources.json");
+    const compiledSourcesPath = resolve(PUBLIC_DIR, "data", "sources.json");
+    expect(existsSync(sourcesPath)).toBe(true);
+    expect(existsSync(compiledSourcesPath)).toBe(true);
+
+    const parsedSources = normalizeSourcesArchiveManifest(
+      JSON.parse(readFileSync(sourcesPath, "utf8")),
+    );
+    expect(parsedSources).not.toBeNull();
+    expect(parsedSources!.sources.length).toBeGreaterThanOrEqual(19);
+
+    const byUrl = indexSourcesByUrl(parsedSources!.sources);
+    const openaiNotice = findArchivedSource(
+      byUrl,
+      "https://platform.openai.com/docs/deprecations",
+    );
+    expect(openaiNotice).not.toBeNull();
+
+    const badgeHtml = renderToStaticMarkup(
+      createElement(SourceArchiveBadge, {
+        url: openaiNotice!.url,
+        archive: { ...openaiNotice!, health: "dead" },
+        locale: "en",
+        linkLabel: "Official Notice",
+      }),
+    );
+    expect(badgeHtml).toContain("Official Notice (Archived)");
+    expect(badgeHtml).toContain("Original URL (404)");
+    expect(badgeHtml).toContain("Wayback Archive");
+    expect(badgeHtml).toContain("web.archive.org");
+    expect(badgeHtml).toContain("Archived Snapshot");
+    expect(badgeHtml).toContain('popover="auto"');
+    expect(badgeHtml.toLowerCase()).toContain("popovertarget=");
+    expect(badgeHtml).not.toContain('role="menu"');
+    expect(badgeHtml).not.toContain("aria-haspopup");
+
+    // 4. companion.css maintains below-the-fold content-visibility deferral, Top-Layer Popover anchor gating & scroll-state sticky rules
+    const companionCss = readFileSync(
+      resolve(WEB_ROOT, "src", "styles", "companion.css"),
+      "utf8",
+    );
+    expect(companionCss).toContain("content-visibility: auto;");
+    expect(companionCss).toContain("contain-intrinsic-size: auto none auto");
+    expect(companionCss).toContain("@supports (position-area: block-end)");
+    expect(companionCss).toContain("position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;");
+    expect(companionCss).toContain("container-type: scroll-state;");
+    expect(companionCss).toContain("container-name: directory-filter;");
+    expect(companionCss).toContain("@container directory-filter scroll-state(stuck: top)");
+    expect(companionCss).toContain("scroll-padding-top:");
   });
 });
