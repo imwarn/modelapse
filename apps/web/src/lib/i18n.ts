@@ -355,8 +355,8 @@ export const UI_COPY = {
   },
   footer: {
     colophon: {
-      zh: "Modelapse 是一座零追踪、零外联沙盒隔离的开源 AI 模型演化与经典实测数字博物馆。所有标本以内容寻址与加密签名封存，记录每一代模型的跃迁高光与静默谢幕。",
-      en: "Modelapse is a zero-tracker, zero-network-sandbox digital museum of AI model evolution and signature tests. Every specimen is content-addressed and cryptographically archived across frontier leaps and quiet sunsets.",
+      zh: "Modelapse 是一座无 Cookie 追踪、零外联沙盒隔离的开源 AI 模型演化与经典实测数字博物馆。所有标本以内容寻址与加密签名封存，记录每一代模型的跃迁高光与静默谢幕。",
+      en: "Modelapse is a cookie-free, zero-network-sandbox digital museum of AI model evolution and signature tests. Every specimen is content-addressed and cryptographically archived across frontier leaps and quiet sunsets.",
     },
     compiledAt: { zh: "馆藏编译于", en: "Catalog compiled" },
     quickLinks: { zh: "馆藏导览", en: "Explore" },

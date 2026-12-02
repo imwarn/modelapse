@@ -60,7 +60,7 @@ export function buildLlmsTxt(input: BuildLlmsTxtInput): string {
   lines.push("# Modelapse");
   lines.push("");
   lines.push(
-    "> Modelapse — The Time-Lapse Museum of AI Models & Signature Tests (AI 模型演化与经典实测数字博物馆). A bilingual (Chinese & English), zero-tracker archival museum preserving runnable, cryptographically verifiable specimens of landmark and retired AI models (2022–2026) evaluated under shared signature test templates.",
+    "> Modelapse — The Time-Lapse Museum of AI Models & Signature Tests (AI 模型演化与经典实测数字博物馆). A bilingual (Chinese & English), cookie-free archival museum preserving runnable, cryptographically verifiable specimens of landmark and retired AI models (2022–2026) evaluated under shared signature test templates.",
   );
   lines.push("");
   lines.push(

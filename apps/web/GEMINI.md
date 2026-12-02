@@ -9,7 +9,7 @@
 - `tsr.config.json`: TanStack Router CLI 路由扫描配置（`./src/pages` -> `./src/routeTree.gen.ts`）
 - `vite.config.ts`: `cloudflareWorkersClientShim` + `cloudflare` + `tanstackStart`（预渲染与纯净 Sitemap，过滤 `?`/`#`/非页面资产并注入双语 `zh-CN`/`en`/`x-default` `alternateRefs`）+ `viteReact` 构建管线
 - `vitest.config.ts`: 独立 Node 单元测试配置，避免加载 Cloudflare Vite 插件
-- `wrangler.jsonc`: Cloudflare Workers 边缘入口配置（`src/server.ts`，开启 `workers_dev: true` 与 `assets.html_handling: "drop-trailing-slash"`，关闭 `invocation_logs`，零线上 D1 绑定，预留 `EXHIBIT_VAULT` R2 扩展位）
+- `wrangler.jsonc`: Cloudflare Workers 边缘入口配置（`src/server.ts`，关闭 `workers_dev: false` 防止预览域重复收录、开启 `assets.html_handling: "drop-trailing-slash"`，关闭 `invocation_logs`，零线上 D1 绑定，预留 `EXHIBIT_VAULT` R2 扩展位）
 - `public/_headers`: Cloudflare Workers Static Assets 静态资产响应头规则（零 Worker CPU 附加安全头，覆盖 `/assets/*`、`/vault/*`、`/fonts/*` 不可变缓存，`/favicon.*`/`/apple-touch-icon.png`/`/icon-*.png`/`/site.webmanifest`/`/og/*` 及 `/llms*.txt` `text/plain; charset=utf-8` 精准响应头）
 
 ## 入口与运行时 (`src/`)

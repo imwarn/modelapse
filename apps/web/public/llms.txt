@@ -1,6 +1,6 @@
 # Modelapse
 
-> Modelapse — The Time-Lapse Museum of AI Models & Signature Tests (AI 模型演化与经典实测数字博物馆). A bilingual (Chinese & English), zero-tracker archival museum preserving runnable, cryptographically verifiable specimens of landmark and retired AI models (2022–2026) evaluated under shared signature test templates.
+> Modelapse — The Time-Lapse Museum of AI Models & Signature Tests (AI 模型演化与经典实测数字博物馆). A bilingual (Chinese & English), cookie-free archival museum preserving runnable, cryptographically verifiable specimens of landmark and retired AI models (2022–2026) evaluated under shared signature test templates.
 
 Modelapse tracks 39 model monuments (21 retired, 18 active/sunset-scheduled), 10 versioned signature test templates, 216 sealed specimens across 6 historical eras, and 8 curatorial essays.
 

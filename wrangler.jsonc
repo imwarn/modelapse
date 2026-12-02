@@ -13,7 +13,7 @@
   "build": {
     "command": "npm run build"
   },
-  "workers_dev": true,
+  "workers_dev": false,
   "assets": {
     "html_handling": "drop-trailing-slash",
     "directory": "apps/web/dist/client"
