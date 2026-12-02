@@ -15,10 +15,6 @@
       "invocation_logs": false,
       "head_sampling_rate": 1
     }
-  },
-  "cache": {
-    "enabled": true,
-    "cross_version_cache": false
   }
   // Optional future R2 extension slot for large binary artifacts:
   // "r2_buckets": [

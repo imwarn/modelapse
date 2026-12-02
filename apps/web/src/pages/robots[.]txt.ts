@@ -1,15 +1,25 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router 的 createFileRoute 与 ../lib/i18n 的 SITE_ORIGIN
- * [OUTPUT]: 导出 buildRobotsTxt 与 /robots.txt 服务端路由，固定输出正式域 Sitemap、附注 GEO llms.txt 入口并禁止抓取 /sandbox/
- * [POS]: apps/web/src/pages 的爬虫与生成式搜索索引策略端点，防止 workers.dev 与正式域共享边缘缓存时 Sitemap 域名串味
+ * [INPUT]: 依赖 @tanstack/react-router 的 createFileRoute、../lib/i18n 的 SITE_ORIGIN 与 ../lib/request-guard 的 isNonCanonicalPublicHost
+ * [OUTPUT]: 导出 buildRobotsTxt 与 /robots.txt 服务端路由，对正式域输出规范 Sitemap 与 GEO llms.txt 入口，对非规范预览域（如 *.workers.dev）返回 Disallow: / 防止重复索引
+ * [POS]: apps/web/src/pages 的爬虫与生成式搜索索引策略端点，兼顾正式域开放抓取与预览域防重复收录
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import type {} from "@tanstack/react-start";
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE_ORIGIN } from "../lib/i18n";
+import { isNonCanonicalPublicHost } from "../lib/request-guard";
 
-export function buildRobotsTxt(): string {
+export function buildRobotsTxt(hostname?: string): string {
+  if (hostname && isNonCanonicalPublicHost(hostname)) {
+    return [
+      "# Non-canonical preview deployment — canonical site is https://modelapse.com/",
+      "User-agent: *",
+      "Disallow: /",
+      "",
+    ].join("\n");
+  }
+
   return [
     "# Modelapse — Public archival museum; search engines and AI indexers are welcome.",
     `# LLMs / GEO index: ${SITE_ORIGIN}/llms.txt`,
@@ -25,13 +35,19 @@ export function buildRobotsTxt(): string {
 export const Route = createFileRoute("/robots.txt")({
   server: {
     handlers: {
-      GET: () =>
-        new Response(buildRobotsTxt(), {
-          headers: {
-            "Cache-Control": "public, max-age=3600, s-maxage=86400",
-            "Content-Type": "text/plain; charset=utf-8",
-          },
-        }),
+      GET: ({ request }) => {
+        const hostname = new URL(request.url).hostname;
+        const isPreview = isNonCanonicalPublicHost(hostname);
+        const headers: Record<string, string> = {
+          "Cache-Control": "public, max-age=3600, s-maxage=86400",
+          "Content-Type": "text/plain; charset=utf-8",
+          Vary: "Host",
+        };
+        if (isPreview) {
+          headers["X-Robots-Tag"] = "noindex, nofollow";
+        }
+        return new Response(buildRobotsTxt(hostname), { headers });
+      },
     },
   },
 });

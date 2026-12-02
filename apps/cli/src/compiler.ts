@@ -21,8 +21,8 @@ import type {
   TemplateShardDTO,
 } from "@modelapse/domain";
 import { writeMuseumLlmsTxt } from "./llms-txt.js";
-import { buildMuseumOgCards, writeMuseumOgCards } from "./og-cards.js";
-import { writeMuseumOgPngCards } from "./og-png.js";
+import { buildMuseumOgCards, writeMuseumOgCardsWithDiff } from "./og-cards.js";
+import { writeMuseumOgPngCardsWithStats } from "./og-png.js";
 import {
   assertValidMuseumContent,
   validateMuseumContentBundle,
@@ -47,6 +47,7 @@ export interface CompileMuseumSiteOptions {
   readonly repoRoot: string;
   readonly writeGeneratedTs?: boolean;
   readonly generatedAt?: string;
+  readonly forceOgPng?: boolean;
 }
 
 export interface CompileMuseumSiteResult {
@@ -59,6 +60,8 @@ export interface CompileMuseumSiteResult {
   readonly ogDir: string;
   readonly ogCardCount: number;
   readonly ogPngCount: number;
+  readonly ogPngRasterizedCount: number;
+  readonly ogPngSkippedCount: number;
   readonly llmsTxtPath: string;
   readonly llmsFullTxtPath: string;
   readonly sunsetWatchCount: number;
@@ -575,10 +578,14 @@ export async function compileMuseumSiteData(
   };
   const ogArtifacts = buildMuseumOgCards(ogInput);
 
-  const [, ogPaths, ogPngPaths, llmsResult] = await Promise.all([
+  const ogSvgDiff = await writeMuseumOgCardsWithDiff(ogDir, ogArtifacts);
+
+  const [, ogPngResult, llmsResult] = await Promise.all([
     Promise.all(writeTasks),
-    writeMuseumOgCards(ogDir, ogInput),
-    writeMuseumOgPngCards(ogDir, ogArtifacts),
+    writeMuseumOgPngCardsWithStats(ogDir, ogArtifacts, {
+      unchangedRelativePaths: ogSvgDiff.unchangedRelativePaths,
+      force: options.forceOgPng === true,
+    }),
     writeMuseumLlmsTxt(publicDir, {
       catalog,
       exhibitsByModel: exhibitsByModelMutable,
@@ -596,8 +603,10 @@ export async function compileMuseumSiteData(
     vaultDir,
     dataDir,
     ogDir,
-    ogCardCount: ogPaths.length,
-    ogPngCount: ogPngPaths.length,
+    ogCardCount: ogSvgDiff.writtenPaths.length,
+    ogPngCount: ogPngResult.paths.length,
+    ogPngRasterizedCount: ogPngResult.rasterizedCount,
+    ogPngSkippedCount: ogPngResult.skippedCount,
     llmsTxtPath: llmsResult.llmsTxtPath,
     llmsFullTxtPath: llmsResult.llmsFullTxtPath,
     sunsetWatchCount,

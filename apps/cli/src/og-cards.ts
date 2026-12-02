@@ -1,11 +1,11 @@
 /**
  * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/domain 的博物馆领域契约及 ./og-svg.js 的天文台 SVG 原语
- * [OUTPUT]: 导出 buildMuseumOgCards、writeMuseumOgCards 并重导出 escapeXml 与 wrapDisplayLines，生成全站双语 1200×630 OG 海报
+ * [OUTPUT]: 导出 buildMuseumOgCards、writeMuseumOgCardsWithDiff、writeMuseumOgCards 并重导出 escapeXml 与 wrapDisplayLines，生成全站双语 1200×630 OG 海报并按字节比对跳过未变写入
  * [POS]: apps/cli 的编译期 OG 藏品海报编排器，由 compiler.ts 调用并输出至 apps/web/public/og/，与 apps/web/src/lib/seo.ts 路径契约 100% 对齐
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import {
   ARCHETYPE_LABELS,
@@ -730,21 +730,49 @@ export function buildMuseumOgCards(input: BuildOgCardsInput): OgCardArtifact[] {
   return artifacts;
 }
 
+export interface WriteMuseumOgCardsResult {
+  readonly writtenPaths: readonly string[];
+  readonly unchangedRelativePaths: ReadonlySet<string>;
+}
+
+export async function writeMuseumOgCardsWithDiff(
+  ogDir: string,
+  artifacts: readonly OgCardArtifact[],
+): Promise<WriteMuseumOgCardsResult> {
+  const writtenPaths: string[] = [];
+  const unchangedRelativePaths = new Set<string>();
+
+  await Promise.all(
+    artifacts.map(async (artifact) => {
+      const targetPath = join(ogDir, ...artifact.relativePath.split("/"));
+      let existing: string | null = null;
+      try {
+        existing = await readFile(targetPath, "utf8");
+      } catch {
+        existing = null;
+      }
+
+      if (existing === artifact.svg) {
+        unchangedRelativePaths.add(artifact.relativePath);
+      } else {
+        await mkdir(dirname(targetPath), { recursive: true });
+        await writeFile(targetPath, artifact.svg, "utf8");
+      }
+      writtenPaths.push(targetPath);
+    }),
+  );
+
+  return {
+    writtenPaths: writtenPaths.sort((a, b) => a.localeCompare(b)),
+    unchangedRelativePaths,
+  };
+}
+
 export async function writeMuseumOgCards(
   ogDir: string,
   input: BuildOgCardsInput,
 ): Promise<readonly string[]> {
   const artifacts = buildMuseumOgCards(input);
-  const writtenPaths: string[] = [];
-
-  await Promise.all(
-    artifacts.map(async (artifact) => {
-      const targetPath = join(ogDir, ...artifact.relativePath.split("/"));
-      await mkdir(dirname(targetPath), { recursive: true });
-      await writeFile(targetPath, artifact.svg, "utf8");
-      writtenPaths.push(targetPath);
-    }),
-  );
-
-  return writtenPaths.sort((a, b) => a.localeCompare(b));
+  const { writtenPaths } = await writeMuseumOgCardsWithDiff(ogDir, artifacts);
+  return writtenPaths;
 }

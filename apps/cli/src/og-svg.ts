@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 无外部运行依赖，纯 TypeScript SVG 原语与排版测量模块
- * [OUTPUT]: 导出 OG 画布常量（PALETTE/FONT_*）、strict XML 转义器 escapeXml、CJK 感知换行截断 wrapDisplayLines、延时叠影切片品牌徽标 renderBrandMark 及天文台标本框原语（renderPosterShell/renderPill/renderPillRow/renderMetricGrid/renderTextLines）
+ * [OUTPUT]: 导出 OG 画布与光栅版本常量（PALETTE/FONT_SERIF/FONT_SANS/FONT_MONO/OG_RASTER_VERSION）、strict XML 转义器 escapeXml、支持中文标点优先断行的 wrapDisplayLines、延时叠影切片品牌徽标 renderBrandMark 及天文台标本框原语
  * [POS]: apps/cli/src/og-cards.ts 的底层零依赖 SVG 排版、品牌徽标与安全转义原语模块
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -11,6 +11,7 @@
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
+export const OG_RASTER_VERSION = "v1";
 
 export const PALETTE = {
   bg: "#0C1017",
@@ -115,16 +116,20 @@ export function wrapDisplayLines(
   let cursor = 0;
   const chars = [...normalized];
 
+  const CJK_BREAK_AFTER = new Set(["，", "、", "：", "；", "。", "！", "—"]);
+
   while (cursor < chars.length && lines.length < maxLines) {
     let units = 0;
     let end = cursor;
     let lastSpace = -1;
+    let lastCjkBreak = -1;
 
     while (end < chars.length) {
       const ch = chars[end]!;
       const nextUnits = units + charVisualUnits(ch, monospace);
       if (nextUnits > maxUnits) break;
       if (ch === " ") lastSpace = end;
+      if (CJK_BREAK_AFTER.has(ch)) lastCjkBreak = end + 1;
       units = nextUnits;
       end += 1;
     }
@@ -142,9 +147,17 @@ export function wrapDisplayLines(
       break;
     }
 
-    // Prefer breaking at spaces for Latin words when fill ratio stays >= 55%
+    // Prefer breaking after CJK clause punctuation or at Latin spaces when fill ratio stays balanced
     let breakAt = end;
-    if (lastSpace > cursor && lastSpace - cursor >= Math.floor((end - cursor) * 0.55)) {
+    if (
+      lastCjkBreak > cursor &&
+      lastCjkBreak - cursor >= Math.floor((end - cursor) * 0.5)
+    ) {
+      breakAt = lastCjkBreak;
+    } else if (
+      lastSpace > cursor &&
+      lastSpace - cursor >= Math.floor((end - cursor) * 0.55)
+    ) {
       breakAt = lastSpace;
     }
 
@@ -350,6 +363,7 @@ export function renderPosterShell(options: {
 
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<!-- og-raster:${OG_RASTER_VERSION} -->`,
     `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}" role="img" aria-label="${escapeXml(options.ariaLabel)}">`,
     `  <defs>`,
     `    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">`,

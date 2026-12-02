@@ -26,7 +26,7 @@
     "content:validate": "npm run build:packages && npm run validate -w @modelapse/cli",
     "content:compile": "npm run build:packages && npm run compile -w @modelapse/cli",
     "build:web": "npm run build -w @modelapse/web",
-    "build": "npm run content:compile && npm run build:web",
+    "build": "npm run build:web",
     "typecheck": "npm run build:packages && npm run typecheck -w @modelapse/web",
     "test": "npm run build:packages && npm run test -w @modelapse/domain && npm run test -w @modelapse/provider-adapter && npm run test -w @modelapse/attestation && npm run test -w @modelapse/blob-store && npm run test -w @modelapse/evidence-transport && npm run test -w @modelapse/provider-openai && npm run test -w @modelapse/provider-deepseek && npm run test -w @modelapse/provider-anthropic && npm run test -w @modelapse/evaluation && npm run test -w @modelapse/runner && npm run test -w @modelapse/testpack-sdk && npm run test -w @modelapse/cli && npm run test -w @modelapse/web"
   },

@@ -135,5 +135,30 @@ describe("OG PNG rasterizer & GEO llms*.txt compilation", () => {
         exhibitsByTemplate: compiled.exhibitsByTemplate,
       }),
     ).toContain("# Modelapse — Complete Archival Index");
+
+    // Chinese home poster breaks cleanly at clause punctuation without splitting "谢幕"
+    expect(homeZhSvg).toContain("延时见证 AI 模型的代际跃迁，</text>");
+    expect(homeZhSvg).toContain("为每一代高光与谢幕留痕。</text>");
+
+    // Incremental recompilation skips re-rasterizing unchanged PNG cards
+    expect(compiled.ogPngRasterizedCount).toBe(24);
+    expect(compiled.ogPngSkippedCount).toBe(0);
+
+    const incremental = await compileMuseumSiteData({
+      repoRoot,
+      writeGeneratedTs: false,
+    });
+    expect(incremental.ogPngCount).toBe(24);
+    expect(incremental.ogPngRasterizedCount).toBe(0);
+    expect(incremental.ogPngSkippedCount).toBe(24);
+
+    // Explicit forceOgPng re-rasterizes all cards even when SVGs are unchanged
+    const forced = await compileMuseumSiteData({
+      repoRoot,
+      writeGeneratedTs: false,
+      forceOgPng: true,
+    });
+    expect(forced.ogPngRasterizedCount).toBe(24);
+    expect(forced.ogPngSkippedCount).toBe(0);
   });
 });

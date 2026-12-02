@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- og-raster:v1 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Gemma 4 31B — 开源火种">
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
@@ -50,8 +51,8 @@
   <rect x="88" y="322" width="1024" height="164" rx="12" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
   <rect x="88" y="322" width="5" height="164" rx="2" fill="#E5A93C"/>
   <text x="118" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="1.4" fill="#737F96">策展人墓志铭</text>
-  <text x="118" y="396" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">「三十一亿参数的稠密开源压舱石：在稀疏路由大行其道的 2026</text>
-  <text x="118" y="430" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">年，它用扎实的稠密几何与三角精度守住了工作站本地推理的高地。」</text>
+  <text x="118" y="396" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">「三十一亿参数的稠密开源压舱石：在稀疏路由大行其道的 2026 年，</text>
+  <text x="118" y="430" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">它用扎实的稠密几何与三角精度守住了工作站本地推理的高地。」</text>
   <line x1="88" y1="522" x2="1112" y2="522" stroke="#1C2536" stroke-width="1.5"/>
   <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">参数 31B Dense (Open Weights) · 上下文 256K · 10 件封存标本 · 第五章 · 仍在…</text>
   <text x="1112" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#E5A93C">modelapse.com/models/gemma-4-31b</text>

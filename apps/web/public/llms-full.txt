@@ -5,7 +5,7 @@
 - Canonical Origin: https://modelapse.com
 - Languages: Chinese default (https://modelapse.com/), English (https://modelapse.com/en)
 - Repository: https://github.com/imwarn/modelapse
-- Catalog Compiled At: 2026-12-01T12:03:03.866Z
+- Catalog Compiled At: 2026-12-02T03:01:24.885Z
 - Collection Scale: 39 models (21 retired) · 10 signature templates · 216 archived specimens · 6 eras · 8 curatorial essays
 
 ## Cryptographic Provenance & Verification

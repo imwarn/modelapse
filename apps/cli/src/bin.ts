@@ -196,14 +196,19 @@ async function handleBuildSite(
 ): Promise<number> {
   const repoRoot = await resolveRepoRoot(getStringFlag(flags, "root"));
   const writeGeneratedTs = flags.get("no-generated-ts") !== true;
-  const compiled = await compileMuseumSiteData({ repoRoot, writeGeneratedTs });
+  const forceOgPng = flags.get("force-og-png") === true;
+  const compiled = await compileMuseumSiteData({
+    repoRoot,
+    writeGeneratedTs,
+    forceOgPng,
+  });
 
   stdout(
     `Compiled museum site at ${repoRoot}: ` +
       `${compiled.catalog.stats.monumentCount} models, ` +
       `${compiled.catalog.stats.templateCount} templates, ` +
       `${compiled.catalog.stats.exhibitCount} exhibits, ` +
-      `${compiled.ogCardCount} OG cards (${compiled.ogPngCount} PNG) + llms.txt -> ` +
+      `${compiled.ogCardCount} OG cards (${compiled.ogPngCount} PNG: ${compiled.ogPngRasterizedCount} rasterized, ${compiled.ogPngSkippedCount} cached) + llms.txt -> ` +
       `${compiled.dataDir}, ${compiled.vaultDir} & ${compiled.ogDir}` +
       (compiled.generatedTsPath ? ` & ${compiled.generatedTsPath}` : ""),
   );

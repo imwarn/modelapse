@@ -435,14 +435,33 @@ describe("compare presets, shard client & sunset radar normalization", () => {
     expect(entries[0]?.capturedTemplatesCount).toBe(4);
   });
 
-  it("emits canonical https://modelapse.com sitemap and llms.txt references in robots.txt", () => {
-    const robotsTxt = buildRobotsTxt();
+  it("emits canonical https://modelapse.com sitemap and llms.txt references in robots.txt and disallows preview hosts", async () => {
+    const robotsTxt = buildRobotsTxt("modelapse.com");
     expect(robotsTxt).toContain("Allow: /");
     expect(robotsTxt).toContain("Disallow: /sandbox/");
     expect(robotsTxt).toContain("Sitemap: https://modelapse.com/sitemap.xml");
     expect(robotsTxt).toContain("https://modelapse.com/llms.txt");
     expect(robotsTxt).toContain("https://modelapse.com/llms-full.txt");
     expect(robotsTxt).not.toContain("workers.dev");
+
+    const previewRobots = buildRobotsTxt("modelapse.fexwarn.workers.dev");
+    expect(previewRobots).toContain("Disallow: /");
+    expect(previewRobots).not.toContain("Allow: /");
+    expect(previewRobots).not.toContain("Sitemap:");
+
+    const previewEdgeRes = await handleEdgeRequest(
+      new Request("https://modelapse.fexwarn.workers.dev/en"),
+      undefined,
+      async () => new Response("<html>ok</html>", { status: 200 }),
+    );
+    expect(previewEdgeRes.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+
+    const canonicalEdgeRes = await handleEdgeRequest(
+      new Request("https://modelapse.com/en"),
+      undefined,
+      async () => new Response("<html>ok</html>", { status: 200 }),
+    );
+    expect(canonicalEdgeRes.headers.get("X-Robots-Tag")).toBeNull();
   });
 });
 

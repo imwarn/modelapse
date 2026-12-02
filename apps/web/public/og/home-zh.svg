@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- og-raster:v1 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Modelapse — AI 模型演化与经典实测数字博物馆">
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
@@ -42,8 +43,8 @@
     <text x="282" y="90" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#A4AEBF">AI 模型演化与经典实测数字博物馆</text>
     <rect x="990" y="66" width="122" height="31" rx="16" fill="#E5A93C" fill-opacity="0.18" stroke="#E5A93C" stroke-opacity="0.72" stroke-width="1.2"/><text x="1051" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#E5A93C">6 章断代馆藏</text>
   </g>
-  <text x="88" y="176" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">延时见证 AI 模型的代际跃迁，为每一代高光与谢</text>
-  <text x="88" y="230" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">幕留痕。</text>
+  <text x="88" y="176" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">延时见证 AI 模型的代际跃迁，</text>
+  <text x="88" y="230" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">为每一代高光与谢幕留痕。</text>
   <rect x="88" y="290" width="242" height="104" rx="10" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
   <text x="110" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#ECE8DF">39</text>
   <text x="110" y="374" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#A4AEBF">模型纪念碑</text>

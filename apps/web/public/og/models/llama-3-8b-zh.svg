@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- og-raster:v1 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Llama 3 8B — 开源火种">
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
@@ -50,9 +51,9 @@
   <rect x="88" y="322" width="1024" height="164" rx="12" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
   <rect x="88" y="322" width="5" height="164" rx="2" fill="#E5A93C"/>
   <text x="118" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="1.4" fill="#737F96">策展人墓志铭</text>
-  <text x="118" y="396" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">「十五万亿 Token 喂出来的开源成人礼：它让 8B</text>
-  <text x="118" y="430" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">小模型第一次像模像样地进了生产环境，也忠实定格了 9.11 大于 9.9</text>
-  <text x="118" y="464" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">的时代化石。」</text>
+  <text x="118" y="396" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">「十五万亿 Token 喂出来的开源成人礼：</text>
+  <text x="118" y="430" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">它让 8B 小模型第一次像模像样地进了生产环境，</text>
+  <text x="118" y="464" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">也忠实定格了 9.11 大于 9.9 的时代化石。」</text>
   <line x1="88" y1="522" x2="1112" y2="522" stroke="#1C2536" stroke-width="1.5"/>
   <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">参数 8B Dense (15T Tokens Pretrained) · 上下文 8K · 2 件封存标本 · 第二章 ·…</text>
   <text x="1112" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#E5A93C">modelapse.com/models/llama-3-8b</text>

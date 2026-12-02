@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖标准 Fetch Request/Response 与 URL API
- * [OUTPUT]: 导出 getScanBlockResponse 与 getHttpsRedirectUrl 边缘请求前置守卫函数
- * [POS]: apps/web/src/lib 的边缘入口拦截层，在 React SSR 执行前零开销阻断扫描路径并执行 HTTPS 规范重定向
+ * [OUTPUT]: 导出 getScanBlockResponse、getHttpsRedirectUrl 与 isNonCanonicalPublicHost 边缘请求前置守卫函数
+ * [POS]: apps/web/src/lib 的边缘入口拦截层，在 React SSR 执行前零开销阻断扫描路径、执行 HTTPS 规范重定向并识别预览域（如 *.workers.dev）防重复索引
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -10,6 +10,15 @@ const SENSITIVE_PATH_SEGMENT =
 const ADMIN_CONFIG_PATH =
   /^\/(?:en\/|zh\/|zh-cn\/|ja\/)?admin\/config(?:\/|$)/;
 const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+const CANONICAL_HOSTNAME = "modelapse.com";
+
+export function isNonCanonicalPublicHost(hostname: string): boolean {
+  const normalized = hostname.trim().toLowerCase();
+  if (!normalized || LOCAL_HOSTNAMES.has(normalized)) {
+    return false;
+  }
+  return normalized !== CANONICAL_HOSTNAME;
+}
 
 export function getScanBlockResponse(request: Request): Response | null {
   let pathname = new URL(request.url).pathname;

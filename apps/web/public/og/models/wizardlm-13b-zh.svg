@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- og-raster:v1 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="WizardLM-13B — 惊鸿流星">
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
@@ -50,8 +51,8 @@
   <rect x="88" y="322" width="1024" height="164" rx="12" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
   <rect x="88" y="322" width="5" height="164" rx="2" fill="#E5A93C"/>
   <text x="118" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="1.4" fill="#737F96">策展人墓志铭</text>
-  <text x="118" y="396" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">「它把指令一轮轮改写得愈发刁钻，教会开源模型啃下复杂长题，也在</text>
-  <text x="118" y="430" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">2024 年春天那场一夜撤库的悬案里定格成社区传奇。」</text>
+  <text x="118" y="396" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">「它把指令一轮轮改写得愈发刁钻，教会开源模型啃下复杂长题，</text>
+  <text x="118" y="430" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="23" fill="#ECE8DF">也在 2024 年春天那场一夜撤库的悬案里定格成社区传奇。」</text>
   <line x1="88" y1="522" x2="1112" y2="522" stroke="#1C2536" stroke-width="1.5"/>
   <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">参数 13B Dense (LLaMA-1 Evol-Instruct) · 上下文 2K · 1 件封存标本 · 第一章…</text>
   <text x="1112" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#E5A93C">modelapse.com/models/wizardlm-13b</text>

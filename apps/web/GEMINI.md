@@ -4,7 +4,7 @@
 中英双语边缘博物馆前端、零外联隔离沙盒与 Cloudflare Workers 预渲染应用（通过 `routesDirectory: "./src/pages"` 非破坏性退役历史 `src/routes` 与 `src/modelapse.ts`）。
 
 ## 配置文件
-- `package.json`: `@modelapse/web` 工作区依赖与 `generate-routes`/`prebuild`（幂等执行根目录 `content:compile`，确保 Workers Builds 在 `apps/web` 下自动重编译策展内容）/`build`/`typecheck`/`test`/`deploy` 脚本
+- `package.json`: `@modelapse/web` 工作区依赖与 `generate-routes`/`prebuild`（幂等执行根目录 `content:compile`，支持 `MODELAPSE_SKIP_PREBUILD=1` 避免 CI 重复编译）/`build`/`typecheck`/`test`/`deploy` 脚本
 - `tsconfig.json`: TypeScript 编译配置，显式排除退役的 `src/routes` 与 `src/modelapse.ts`
 - `tsr.config.json`: TanStack Router CLI 路由扫描配置（`./src/pages` -> `./src/routeTree.gen.ts`）
 - `vite.config.ts`: `cloudflareWorkersClientShim` + `cloudflare` + `tanstackStart`（预渲染与纯净 Sitemap，过滤 `?`/`#`/非页面资产并注入双语 `zh-CN`/`en`/`x-default` `alternateRefs`）+ `viteReact` 构建管线
@@ -13,14 +13,14 @@
 - `public/_headers`: Cloudflare Workers Static Assets 静态资产响应头规则（零 Worker CPU 附加安全头，覆盖 `/assets/*`、`/vault/*`、`/fonts/*` 不可变缓存，`/favicon.*`/`/apple-touch-icon.png`/`/icon-*.png`/`/site.webmanifest`/`/og/*` 及 `/llms*.txt` `text/plain; charset=utf-8` 精准响应头）
 
 ## 入口与运行时 (`src/`)
-- `src/server.ts`: Workers `fetch` 入口与可测 `handleEdgeRequest`，串联扫描 403 拦截、HTTPS 308 跳转、`/sandbox/:sha256` 交付与公开页面安全/缓存响应头
+- `src/server.ts`: Workers `fetch` 入口与可测 `handleEdgeRequest`，串联扫描 403 拦截、HTTPS 308 跳转、`/sandbox/:sha256` 交付、公开页面安全/缓存响应头及非规范预览域 `X-Robots-Tag: noindex, nofollow` 保护
 - `src/router.tsx`: TanStack Router 工厂与全局类型注册，在客户端启动阶段幂等挂载 DOM 变异容错守卫
 - `src/routeTree.gen.ts`: `tsr generate` 自动生成的路由树（禁止手改）
 - `src/generated/museum-snapshot.ts`: 预编译馆藏数据快照（`MUSEUM_CATALOG`、`MUSEUM_EXHIBITS_BY_ID`、`MUSEUM_EXHIBITS_BY_MODEL`、`MUSEUM_EXHIBITS_BY_TEMPLATE`），由 `npm run content:compile` 覆盖更新，仅在服务端模块引用
 
 ## 边缘安全与领域工具 (`src/lib/`)
 - `src/lib/dom-mutation-guard.ts`: 客户端 `Node.prototype.removeChild`/`insertBefore` 幂等容错守卫与可测核心，防止浏览器翻译 `<font>` 包裹或扩展节点改写触发 React 路由崩溃
-- `src/lib/request-guard.ts`: 敏感路径扫描 403 拦截器与非本地 HTTP->HTTPS 308 重定向判断
+- `src/lib/request-guard.ts`: 敏感路径扫描 403 拦截器、非本地 HTTP->HTTPS 308 重定向与非规范预览域判断（`isNonCanonicalPublicHost`）
 - `src/lib/security-headers.ts`: 零外联沙盒 CSP 策略、公开页面安全/缓存头与 HTML 沙盒主题 `<meta>` 注入
 - `src/lib/sandbox.ts`: `/sandbox/:sha256` O(1) 内存映射（可选 R2 覆盖）与不可变边缘缓存响应处理器
 - `src/lib/i18n.ts`: 双语前缀解析（默认中文根路径与 `/en`）、路径无缝切换、日期/存续刻度格式化、无 `@` 版本徽章与全站双语文案字典
@@ -64,7 +64,7 @@
 - `src/pages/{-$locale}.compare.tsx`: 跨代同题双栏/三栏对决台（4 组经典对决预设、按需静态分片缓存、永久分享链接一键复制、规范 canonical `/compare`、PNG OG 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
 - `src/pages/{-$locale}.journal.index.tsx`: 双语策展志与悼念特展目录（`/og/journal-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
 - `src/pages/{-$locale}.journal.$slug.tsx`: 策展文章正文（内嵌标本卡、正文内 `Article`+`BreadcrumbList` JSON-LD 与文章专属 PNG OG 海报）
-- `src/pages/robots[.]txt.ts`: 固定输出 `https://modelapse.com/sitemap.xml` 与 `/llms.txt` GEO 附注的公开爬虫策略，禁止 `/sandbox/`，避免边缘缓存跨域名串味
+- `src/pages/robots[.]txt.ts`: 按请求主机区分策略，正式域 `modelapse.com` 输出规范 Sitemap 与 `/llms.txt` GEO 附注并禁止 `/sandbox/`，非规范预览域（如 `*.workers.dev`）输出 `Disallow: /` 与 `X-Robots-Tag: noindex, nofollow` 防止重复收录
 
 ## 测试 (`test/`)
 - `test/web.test.ts`: 扫描拦截、HTTPS 跳转、零外联沙盒 CSP/主题注入/缓存头、双语工具与可选参数、PNG OG/Twitter/x-default/JSON-LD、`JsonLdScript`、DOM 变异守卫、`robots.txt` 规范 Sitemap 与 GEO 附注、对决预设、分片缓存与抢救雷达解析单元测试

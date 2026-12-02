@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- og-raster:v1 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="从“我是 OpenAI 开发的”到顿悟时刻：开源模型的三年成人礼">
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
@@ -43,10 +44,11 @@
     <rect x="1020" y="66" width="92" height="31" rx="16" fill="#4F9DDE" fill-opacity="0.18" stroke="#4F9DDE" stroke-opacity="0.72" stroke-width="1.2"/><text x="1066" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#4F9DDE">策展手记</text>
   </g>
   <text x="88" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" fill="#E5A93C">2026.11.22  ·  约 7 分钟阅读</text>
-  <text x="88" y="210" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">从“我是 OpenAI 开发的”到顿悟时刻：开源模型</text>
-  <text x="88" y="262" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">的三年成人礼</text>
-  <text x="88" y="302" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">2023 年的开源微调模型常常连自己是谁都说不清楚；两年不到，纯强化学习的开源权重却</text>
-  <text x="88" y="336" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">在公开日志里自己学会了停下来反驳自己。这段弧线，是本馆最值得反复凝视的脉络之一。</text>
+  <text x="88" y="210" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">从“我是 OpenAI 开发的”到顿悟时刻：</text>
+  <text x="88" y="262" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">开源模型的三年成人礼</text>
+  <text x="88" y="302" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">2023 年的开源微调模型常常连自己是谁都说不清楚；两年不到，</text>
+  <text x="88" y="336" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">纯强化学习的开源权重却在公开日志里自己学会了停下来反驳自己。这段弧线，</text>
+  <text x="88" y="370" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">是本馆最值得反复凝视的脉络之一。</text>
   <rect x="88" y="444" width="124" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="150" y="464.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">Vicuna-13B</text>
   <rect x="224" y="444" width="136" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="292" y="464.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">ChatGLM-6B</text>
   <rect x="372" y="444" width="139" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="441.5" y="464.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">DeepSeek-V2</text>

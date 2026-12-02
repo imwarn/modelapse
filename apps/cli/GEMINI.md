@@ -6,9 +6,9 @@ src/schema.ts: 使用 Zod 严格校验时代章节、测试母版、模型纪念
 src/openai-compatible.ts: 基于 @modelapse/provider-adapter 实现通用 OpenAI-Compatible 厂商适配器及内置预设（OpenAI/DeepSeek/OpenRouter/Qwen/Gemini/本地 Ollama），支持 x-ds-trace-id/eo-log-uuid/server-timing 头采集与 Gemini 思考摘要配置
 src/capture-guard.ts: 提供 <think>/<thought> 与围栏提取、SVG XML 与 HTML 闭合完整性校验、HTTP 429/5xx 瞬态分类、Gemini 思考参数 400 兼容回退与防截断升档配置纯函数
 src/capture.ts: 串联 @modelapse/runner、NodeEvidenceTransport 与 Ed25519 签名实现实时展品采编封存（含防截断/防坏包/限流自动重试与厂商追踪 ID 留痕），并提供 Tier 3/4 考古原件封存辅助函数
-src/og-svg.ts: 提供暗夜天文台配色与排版常量、严格 XML 转义器 escapeXml、CJK 感知换行截断 wrapDisplayLines、延时叠影切片品牌徽标 renderBrandMark 及零外联 1200×630 SVG 标本框原语
-src/og-cards.ts: 编译期生成全站中英双语 1200×630 SVG 社交分享海报（首页/断代史/对决台/模型列表与详情/母版列表与详情/策展志列表与详情）并落盘至 apps/web/public/og/
-src/og-png.ts: 基于 @resvg/resvg-js 与内嵌 OFL 构建期字体（assets/fonts/，强制 loadSystemFonts=false）将 126 张 OG SVG 确定性光栅化为 1200×630 真 PNG，保证 macOS 与 Linux Cloudflare Workers Builds 零豆腐块一致输出
+src/og-svg.ts: 提供暗夜天文台配色与排版常量、光栅版本指纹 OG_RASTER_VERSION、严格 XML 转义器 escapeXml、支持中文标点优先断行的 wrapDisplayLines、延时叠影切片品牌徽标 renderBrandMark 及零外联 1200×630 SVG 标本框原语
+src/og-cards.ts: 编译期生成全站中英双语 1200×630 SVG 社交分享海报（首页/断代史/对决台/模型列表与详情/母版列表与详情/策展志列表与详情）并按字节比对跳过未变写入至 apps/web/public/og/
+src/og-png.ts: 基于 @resvg/resvg-js 与内嵌 OFL 构建期字体（assets/fonts/，强制 loadSystemFonts=false）将 OG SVG 确定性光栅化为 1200×630 真 PNG，并校验磁盘现有合法 PNG 实现未变卡片增量跳过，保证 macOS 与 Linux Cloudflare Workers Builds 零豆腐块一致输出
 src/llms-txt.ts: 编译期生成符合 llmstxt.org 规范的 apps/web/public/llms.txt 与全量结构化馆藏档案 apps/web/public/llms-full.txt（含锁定快照 checkpointId、API 别名漂移考据、经典母版原文与 Ed25519 公钥验真入口）
 assets/fonts/: 构建期专用 SIL OFL 1.1 / Apache 2.0 字体子集（NotoSerifSC-Bold.otf、NotoSansSC-Regular/Bold.otf、JetBrainsMono-Regular/Bold.ttf 及 NOTICE.txt），仅用于编译期 OG PNG 光栅化，不部署至公开静态资源
 src/compiler.ts: 将 content/ 策展源编译为 CAS 展品库（apps/web/public/vault）、静态 JSON 分片（含可选 sunset-watch.json 与 signing-keys.json 透传）、双语 OG SVG+PNG 海报（apps/web/public/og/）、GEO 索引（llms.txt / llms-full.txt）与 TypeScript 静态快照（apps/web/src/generated/museum-snapshot.ts）

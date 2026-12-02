@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @tanstack/react-start/server 的 createStartHandler 与 defaultStreamHandler，依赖 ./lib/request-guard、./lib/sandbox 与 ./lib/security-headers
  * [OUTPUT]: 导出 handleEdgeRequest（供测试复用）与默认 Cloudflare Workers fetch 入口
- * [POS]: apps/web 的 Cloudflare Workers 服务器入口，依次执行扫描拦截、HTTPS 308 重定向、/sandbox/:sha256 零外联交付与双语边缘 SSR
+ * [POS]: apps/web 的 Cloudflare Workers 服务器入口，依次执行扫描拦截、HTTPS 308 重定向、/sandbox/:sha256 零外联交付、双语边缘 SSR 及非规范预览域 noindex 保护
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -12,6 +12,7 @@ import {
 import {
   getHttpsRedirectUrl,
   getScanBlockResponse,
+  isNonCanonicalPublicHost,
 } from "./lib/request-guard";
 import { handleSandboxRequest, type SandboxEnv } from "./lib/sandbox";
 import {
@@ -42,7 +43,19 @@ export async function handleEdgeRequest(
   }
 
   const response = await ssrHandler(request);
-  return applyPublicSecurityHeaders(applyPublicCacheControl(request, response));
+  const secured = applyPublicSecurityHeaders(
+    applyPublicCacheControl(request, response),
+  );
+  if (isNonCanonicalPublicHost(new URL(request.url).hostname)) {
+    const headers = new Headers(secured.headers);
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+    return new Response(secured.body, {
+      status: secured.status,
+      statusText: secured.statusText,
+      headers,
+    });
+  }
+  return secured;
 }
 
 export default {

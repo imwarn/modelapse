@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- og-raster:v1 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="九十八天的自言自语：怀念早期预览版推理模型的野生思考链">
   <defs>
     <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
@@ -45,9 +46,9 @@
   <text x="88" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" fill="#E5A93C">2026.12.01  ·  约 7 分钟阅读</text>
   <text x="88" y="210" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">九十八天的自言自语：怀念早期预览版推理模型的</text>
   <text x="88" y="262" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ECE8DF">野生思考链</text>
-  <text x="88" y="302" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">今天的推理模型已经学会把思考过程修剪得礼貌、紧凑、滴水不漏。但在 2024 年深秋到</text>
-  <text x="88" y="336" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">2025 年初春那段短暂窗口里，o1-preview、仅存 98 天的 QwQ-32B-Preview 与</text>
-  <text x="88" y="370" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">DeepSeek-R1-Zero 曾留下过最赤裸、最容易兜圈子也最动人的思维草稿。</text>
+  <text x="88" y="302" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">今天的推理模型已经学会把思考过程修剪得礼貌、紧凑、滴水不漏。</text>
+  <text x="88" y="336" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">但在 2024 年深秋到 2025 年初春那段短暂窗口里，o1-preview、</text>
+  <text x="88" y="370" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" fill="#A4AEBF">仅存 98 天的 QwQ-32B-Preview 与 DeepSeek-R1-Zero 曾留下过最赤裸、最容…</text>
   <rect x="88" y="444" width="174" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="175" y="464.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">QwQ-32B-Preview</text>
   <rect x="274" y="444" width="121" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="334.5" y="464.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">o1-preview</text>
   <rect x="407" y="444" width="187" height="31" rx="16" fill="#0D131D" fill-opacity="0.95" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="500.5" y="464.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">DeepSeek-R1-Zero</text>

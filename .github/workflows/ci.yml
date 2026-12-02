@@ -29,4 +29,6 @@ jobs:
         run: npm test
 
       - name: Production edge build
+        env:
+          MODELAPSE_SKIP_PREBUILD: "1"
         run: npm run build:web
