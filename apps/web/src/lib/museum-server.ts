@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @tanstack/react-start 的 createServerFn、@modelapse/domain 类型、./content-json-server、./museum-types 与服务端专用的 ./museum-data
- * [OUTPUT]: 导出覆盖全部公开路由的 GET createServerFn 查询函数（含精简首页水合 DTO、防 404 外链留档裁剪与 /curators 建馆接力档案）
+ * [OUTPUT]: 导出覆盖全部公开路由的 GET createServerFn 查询函数（按语言单语投影并返回精简 StageExhibitDTO、防 404 外链留档裁剪、模型反向谱系 incomingLineage 与 /curators 建馆接力档案）
  * [POS]: apps/web/src/lib 的服务端数据隔离层，确保浏览器首包零静态打包 museum-snapshot.ts，预渲染与 SSR 仅交付当前路由最小 DTO
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -12,6 +12,7 @@ import type {
   Locale,
   LocalizedText,
   ModelMonument,
+  ModelRelationType,
   MuseumExhibit,
   SourceArchiveEntry,
 } from "@modelapse/domain";
@@ -60,9 +61,9 @@ export interface HomePageData {
 export interface ErasPageData {
   readonly eras: readonly EraChapter[];
   readonly modelsByEra: Readonly<Record<string, readonly ModelMonument[]>>;
-  readonly exhibitsByEra: Readonly<Record<string, readonly MuseumExhibit[]>>;
+  readonly exhibitsByEra: Readonly<Record<string, readonly StageExhibitDTO[]>>;
   readonly modelsBySlug: Readonly<Record<string, ModelBrief>>;
-  readonly templatesBySlug: Readonly<Record<string, TemplateBrief>>;
+  readonly templatesBySlug: Readonly<Record<string, HomeTemplateBrief>>;
 }
 
 export interface ModelDirectoryRow {
@@ -76,12 +77,19 @@ export interface ModelsIndexData {
   readonly rows: readonly ModelDirectoryRow[];
 }
 
+export interface ModelIncomingLineageEdge {
+  readonly sourceSlug: string;
+  readonly relation: ModelRelationType;
+  readonly note?: LocalizedText | undefined;
+}
+
 export interface ModelDetailData {
   readonly model: ModelMonument;
   readonly era: EraChapter | null;
-  readonly exhibits: readonly MuseumExhibit[];
+  readonly exhibits: readonly StageExhibitDTO[];
+  readonly incomingLineage: readonly ModelIncomingLineageEdge[];
   readonly lineageTargets: Readonly<Record<string, ModelBrief>>;
-  readonly templatesBySlug: Readonly<Record<string, TemplateBrief>>;
+  readonly templatesBySlug: Readonly<Record<string, HomeTemplateBrief>>;
 }
 
 export interface TemplateDirectoryRow {
@@ -95,7 +103,7 @@ export interface TemplatesIndexData {
 
 export interface TemplateDetailData {
   readonly template: ExhibitTemplate;
-  readonly exhibits: readonly MuseumExhibit[];
+  readonly exhibits: readonly StageExhibitDTO[];
   readonly modelsBySlug: Readonly<Record<string, ModelBrief>>;
   readonly originSource: SourceArchiveEntry | null;
 }
@@ -113,11 +121,11 @@ export interface JournalIndexData {
 
 export interface JournalDetailData {
   readonly article: JournalArticle;
-  readonly featuredTemplate: TemplateBrief | null;
+  readonly featuredTemplate: HomeTemplateBrief | null;
   readonly featuredModels: readonly ModelBrief[];
-  readonly spotlightExhibitsById: Readonly<Record<string, MuseumExhibit>>;
+  readonly spotlightExhibitsById: Readonly<Record<string, StageExhibitDTO>>;
   readonly modelsBySlug: Readonly<Record<string, ModelBrief>>;
-  readonly templatesBySlug: Readonly<Record<string, TemplateBrief>>;
+  readonly templatesBySlug: Readonly<Record<string, HomeTemplateBrief>>;
 }
 
 export interface CompareBootstrapData {
@@ -125,13 +133,17 @@ export interface CompareBootstrapData {
   readonly modelsBySlug: Readonly<Record<string, ModelBrief>>;
   readonly templateModelIndex: Readonly<Record<string, readonly string[]>>;
   readonly initialTemplateSlug: string;
-  readonly initialExhibits: readonly MuseumExhibit[];
+  readonly initialExhibits: readonly StageExhibitDTO[];
 }
 
 export interface CuratorsPageData {
   readonly manifest: CuratorsManifest;
   readonly linkedModelsBySlug: Readonly<Record<string, ModelBrief>>;
   readonly stats: SiteStatsDTO;
+}
+
+function normalizeLocaleInput(locale?: Locale): Locale | undefined {
+  return locale === "en" ? "en" : locale === "zh" ? "zh" : undefined;
 }
 
 function projectText(
@@ -183,16 +195,19 @@ function toHomeTemplateBrief(
   };
 }
 
-function toTemplateBrief(template: ExhibitTemplate): TemplateBrief {
+function toTemplateBrief(
+  template: ExhibitTemplate,
+  locale?: Locale,
+): TemplateBrief {
   return {
-    ...toHomeTemplateBrief(template),
+    ...toHomeTemplateBrief(template, locale),
     runtimePolicy: template.runtimePolicy,
     prompt: template.prompt,
     ...(template.promptLanguage !== undefined
       ? { promptLanguage: template.promptLanguage }
       : {}),
     ...(template.promptTranslation !== undefined
-      ? { promptTranslation: template.promptTranslation }
+      ? { promptTranslation: projectText(template.promptTranslation, locale) }
       : {}),
   };
 }
@@ -269,6 +284,108 @@ function projectSourceArchiveEntry(
     ...entry,
     title: projectText(entry.title, locale),
     quote: projectText(entry.quote, locale),
+  };
+}
+
+function projectEraChapter(era: EraChapter, locale?: Locale): EraChapter {
+  if (!locale) {
+    return era;
+  }
+  return {
+    ...era,
+    title: projectText(era.title, locale),
+    subtitle: projectText(era.subtitle, locale),
+    summary: projectText(era.summary, locale),
+    definingShift: projectText(era.definingShift, locale),
+  };
+}
+
+function projectModelMonument(
+  model: ModelMonument,
+  locale?: Locale,
+): ModelMonument {
+  if (!locale) {
+    return model;
+  }
+  return {
+    ...model,
+    curatorEpitaph: projectText(model.curatorEpitaph, locale),
+    selfEpitaph: model.selfEpitaph
+      ? projectText(model.selfEpitaph, locale)
+      : null,
+    biography: projectText(model.biography, locale),
+    sunsetCause: model.sunsetCause
+      ? projectText(model.sunsetCause, locale)
+      : null,
+    lineage: model.lineage.map((edge) => ({
+      ...edge,
+      ...(edge.note !== undefined ? { note: projectText(edge.note, locale) } : {}),
+    })),
+    ...(model.aliasDriftNote !== undefined
+      ? {
+          aliasDriftNote: model.aliasDriftNote
+            ? projectText(model.aliasDriftNote, locale)
+            : null,
+        }
+      : {}),
+  };
+}
+
+function projectExhibitTemplate(
+  template: ExhibitTemplate,
+  locale?: Locale,
+): ExhibitTemplate {
+  if (!locale) {
+    return template;
+  }
+  return {
+    ...template,
+    title: projectText(template.title, locale),
+    subtitle: projectText(template.subtitle, locale),
+    ...(template.promptTranslation !== undefined
+      ? { promptTranslation: projectText(template.promptTranslation, locale) }
+      : {}),
+    curatorialNote: projectText(template.curatorialNote, locale),
+    watchFor: projectText(template.watchFor, locale),
+  };
+}
+
+function projectJournalArticle(
+  article: JournalArticle,
+  locale?: Locale,
+): JournalArticle {
+  if (!locale) {
+    return article;
+  }
+  return {
+    ...article,
+    title: projectText(article.title, locale),
+    summary: projectText(article.summary, locale),
+    sections: article.sections.map((section) => ({
+      ...section,
+      heading: projectText(section.heading, locale),
+      paragraphs: section.paragraphs.map((paragraph) =>
+        projectText(paragraph, locale),
+      ),
+    })),
+  };
+}
+
+function projectMuseumExhibit(
+  exhibit: MuseumExhibit,
+  locale?: Locale,
+): MuseumExhibit {
+  if (!locale) {
+    return exhibit;
+  }
+  return {
+    ...exhibit,
+    title: projectText(exhibit.title, locale),
+    curatorNote: projectText(exhibit.curatorNote, locale),
+    excerpt: projectText(exhibit.excerpt, locale),
+    ...(exhibit.payloadTranslation !== undefined
+      ? { payloadTranslation: projectText(exhibit.payloadTranslation, locale) }
+      : {}),
   };
 }
 
@@ -392,8 +509,12 @@ export const getHomePageDataFn = createServerFn({ method: "GET" })
     };
   });
 
-export const getErasPageDataFn = createServerFn({ method: "GET" }).handler(
-  async (): Promise<ErasPageData> => {
+export const getErasPageDataFn = createServerFn({ method: "GET" })
+  .validator((input?: { locale?: Locale }) => ({
+    locale: normalizeLocaleInput(input?.locale),
+  }))
+  .handler(async ({ data }): Promise<ErasPageData> => {
+    const locale = data?.locale;
     const {
       getExhibitById,
       getExhibitsForModel,
@@ -403,21 +524,23 @@ export const getErasPageDataFn = createServerFn({ method: "GET" }).handler(
       getTemplateBySlug,
     } = await import("./museum-data");
 
-    const eras = getSortedEras();
+    const eras = getSortedEras().map((era) => projectEraChapter(era, locale));
     const modelsByEra: Record<string, readonly ModelMonument[]> = {};
-    const exhibitsByEra: Record<string, readonly MuseumExhibit[]> = {};
+    const exhibitsByEra: Record<string, readonly StageExhibitDTO[]> = {};
     const modelsBySlug: Record<string, ModelBrief> = {};
-    const templatesBySlug: Record<string, TemplateBrief> = {};
+    const templatesBySlug: Record<string, HomeTemplateBrief> = {};
 
     for (const era of eras) {
-      const models = getModelsForEra(era.slug);
+      const models = getModelsForEra(era.slug).map((model) =>
+        projectModelMonument(model, locale),
+      );
       modelsByEra[era.slug] = models;
 
       for (const model of models) {
-        modelsBySlug[model.slug] = toModelBrief(model);
+        modelsBySlug[model.slug] = toModelBrief(model, locale);
       }
 
-      const eraExhibits = models
+      const eraRawExhibits = models
         .map(
           (model) =>
             (model.featuredExhibitId
@@ -427,19 +550,24 @@ export const getErasPageDataFn = createServerFn({ method: "GET" }).handler(
         .filter((item): item is MuseumExhibit => Boolean(item))
         .slice(0, 2);
 
-      exhibitsByEra[era.slug] = eraExhibits;
+      exhibitsByEra[era.slug] = eraRawExhibits.map((exhibit) =>
+        toStageExhibitDTO(exhibit, locale),
+      );
 
-      for (const exhibit of eraExhibits) {
+      for (const exhibit of eraRawExhibits) {
         if (!modelsBySlug[exhibit.modelSlug]) {
           const model = getModelBySlug(exhibit.modelSlug);
           if (model) {
-            modelsBySlug[model.slug] = toModelBrief(model);
+            modelsBySlug[model.slug] = toModelBrief(model, locale);
           }
         }
         if (!templatesBySlug[exhibit.templateSlug]) {
           const template = getTemplateBySlug(exhibit.templateSlug);
           if (template) {
-            templatesBySlug[template.slug] = toTemplateBrief(template);
+            templatesBySlug[template.slug] = toHomeTemplateBrief(
+              template,
+              locale,
+            );
           }
         }
       }
@@ -452,11 +580,14 @@ export const getErasPageDataFn = createServerFn({ method: "GET" }).handler(
       modelsBySlug,
       templatesBySlug,
     };
-  },
-);
+  });
 
-export const getModelsIndexDataFn = createServerFn({ method: "GET" }).handler(
-  async (): Promise<ModelsIndexData> => {
+export const getModelsIndexDataFn = createServerFn({ method: "GET" })
+  .validator((input?: { locale?: Locale }) => ({
+    locale: normalizeLocaleInput(input?.locale),
+  }))
+  .handler(async ({ data }): Promise<ModelsIndexData> => {
+    const locale = data?.locale;
     const {
       getEraBySlug,
       getExhibitsForModel,
@@ -464,50 +595,82 @@ export const getModelsIndexDataFn = createServerFn({ method: "GET" }).handler(
       getSortedEras,
     } = await import("./museum-data");
 
-    const eras = getSortedEras();
+    const eras = getSortedEras().map((era) => projectEraChapter(era, locale));
     const rows: ModelDirectoryRow[] = getModelsChronological().map((model) => ({
-      model,
+      model: projectModelMonument(model, locale),
       eraPeriod: getEraBySlug(model.eraSlug)?.period ?? null,
       specimenCount: getExhibitsForModel(model.slug).length,
     }));
 
     return { eras, rows };
-  },
-);
+  });
 
 export const getModelDetailDataFn = createServerFn({ method: "GET" })
-  .validator((input: { modelSlug: string }) => ({
+  .validator((input: { modelSlug: string; locale?: Locale }) => ({
     modelSlug: String(input.modelSlug),
+    locale: normalizeLocaleInput(input.locale),
   }))
   .handler(async ({ data }): Promise<ModelDetailData | null> => {
+    const locale = data.locale;
     const {
+      getCatalog,
       getEraBySlug,
       getExhibitsForModel,
       getModelBySlug,
       getTemplateBySlug,
     } = await import("./museum-data");
 
-    const model = getModelBySlug(data.modelSlug);
-    if (!model) {
+    const rawModel = getModelBySlug(data.modelSlug);
+    if (!rawModel) {
       return null;
     }
 
-    const era = getEraBySlug(model.eraSlug);
-    const exhibits = getExhibitsForModel(model.slug);
+    const model = projectModelMonument(rawModel, locale);
+    const rawEra = getEraBySlug(rawModel.eraSlug);
+    const era = rawEra ? projectEraChapter(rawEra, locale) : null;
+    const rawExhibits = getExhibitsForModel(rawModel.slug);
+    const exhibits = rawExhibits.map((exhibit) =>
+      toStageExhibitDTO(exhibit, locale),
+    );
     const lineageTargets: Record<string, ModelBrief> = {};
-    for (const edge of model.lineage) {
+    for (const edge of rawModel.lineage) {
       const target = getModelBySlug(edge.targetSlug);
       if (target) {
-        lineageTargets[target.slug] = toModelBrief(target);
+        lineageTargets[target.slug] = toModelBrief(target, locale);
       }
     }
 
-    const templatesBySlug: Record<string, TemplateBrief> = {};
-    for (const exhibit of exhibits) {
+    const incomingLineage: ModelIncomingLineageEdge[] = [];
+    for (const candidate of getCatalog().models) {
+      if (candidate.slug === rawModel.slug) {
+        continue;
+      }
+      for (const edge of candidate.lineage) {
+        if (edge.targetSlug !== rawModel.slug) {
+          continue;
+        }
+        incomingLineage.push({
+          sourceSlug: candidate.slug,
+          relation: edge.relation,
+          ...(edge.note !== undefined
+            ? { note: projectText(edge.note, locale) }
+            : {}),
+        });
+        if (!lineageTargets[candidate.slug]) {
+          lineageTargets[candidate.slug] = toModelBrief(candidate, locale);
+        }
+      }
+    }
+
+    const templatesBySlug: Record<string, HomeTemplateBrief> = {};
+    for (const exhibit of rawExhibits) {
       if (!templatesBySlug[exhibit.templateSlug]) {
         const template = getTemplateBySlug(exhibit.templateSlug);
         if (template) {
-          templatesBySlug[template.slug] = toTemplateBrief(template);
+          templatesBySlug[template.slug] = toHomeTemplateBrief(
+            template,
+            locale,
+          );
         }
       }
     }
@@ -516,105 +679,133 @@ export const getModelDetailDataFn = createServerFn({ method: "GET" })
       model,
       era,
       exhibits,
+      incomingLineage,
       lineageTargets,
       templatesBySlug,
     };
   });
 
-export const getTemplatesIndexDataFn = createServerFn({
-  method: "GET",
-}).handler(async (): Promise<TemplatesIndexData> => {
-  const { getChronologicalExhibitsForTemplate, getSortedTemplates } =
-    await import("./museum-data");
+export const getTemplatesIndexDataFn = createServerFn({ method: "GET" })
+  .validator((input?: { locale?: Locale }) => ({
+    locale: normalizeLocaleInput(input?.locale),
+  }))
+  .handler(async ({ data }): Promise<TemplatesIndexData> => {
+    const locale = data?.locale;
+    const { getChronologicalExhibitsForTemplate, getSortedTemplates } =
+      await import("./museum-data");
 
-  const rows: TemplateDirectoryRow[] = getSortedTemplates().map((template) => ({
-    template,
-    exhibitCount: getChronologicalExhibitsForTemplate(template.slug).length,
-  }));
+    const rows: TemplateDirectoryRow[] = getSortedTemplates().map(
+      (template) => ({
+        template: projectExhibitTemplate(template, locale),
+        exhibitCount: getChronologicalExhibitsForTemplate(template.slug).length,
+      }),
+    );
 
-  return { rows };
-});
+    return { rows };
+  });
 
 export const getTemplateDetailDataFn = createServerFn({ method: "GET" })
-  .validator((input: { templateSlug: string }) => ({
+  .validator((input: { templateSlug: string; locale?: Locale }) => ({
     templateSlug: String(input.templateSlug),
+    locale: normalizeLocaleInput(input.locale),
   }))
   .handler(async ({ data }): Promise<TemplateDetailData | null> => {
+    const locale = data.locale;
     const {
       getChronologicalExhibitsForTemplate,
       getModelBySlug,
       getTemplateBySlug,
     } = await import("./museum-data");
 
-    const template = getTemplateBySlug(data.templateSlug);
-    if (!template) {
+    const rawTemplate = getTemplateBySlug(data.templateSlug);
+    if (!rawTemplate) {
       return null;
     }
 
-    const exhibits = getChronologicalExhibitsForTemplate(template.slug);
+    const template = projectExhibitTemplate(rawTemplate, locale);
+    const rawExhibits = getChronologicalExhibitsForTemplate(rawTemplate.slug);
+    const exhibits = rawExhibits.map((exhibit) =>
+      toStageExhibitDTO(exhibit, locale),
+    );
     const modelsBySlug: Record<string, ModelBrief> = {};
-    for (const exhibit of exhibits) {
+    for (const exhibit of rawExhibits) {
       const model = getModelBySlug(exhibit.modelSlug);
       if (model) {
-        modelsBySlug[model.slug] = toModelBrief(model);
+        modelsBySlug[model.slug] = toModelBrief(model, locale);
       }
     }
 
     const sourcesManifest = await readSourcesArchiveOnServer();
     const originPicked = pickSourcesForUrls(sourcesManifest, [
-      template.origin.sourceUrl,
+      rawTemplate.origin.sourceUrl,
     ]);
-    const originSource = template.origin.sourceUrl
-      ? (originPicked[template.origin.sourceUrl] ?? null)
+    const rawOriginSource = rawTemplate.origin.sourceUrl
+      ? (originPicked[rawTemplate.origin.sourceUrl] ?? null)
+      : null;
+    const originSource = rawOriginSource
+      ? projectSourceArchiveEntry(rawOriginSource, locale)
       : null;
 
     return { template, exhibits, modelsBySlug, originSource };
   });
 
 export const getExhibitDetailDataFn = createServerFn({ method: "GET" })
-  .validator((input: { exhibitId: string }) => ({
+  .validator((input: { exhibitId: string; locale?: Locale }) => ({
     exhibitId: String(input.exhibitId),
+    locale: normalizeLocaleInput(input.locale),
   }))
   .handler(async ({ data }): Promise<ExhibitDetailData | null> => {
+    const locale = data.locale;
     const { getExhibitById, getModelBySlug, getTemplateBySlug } = await import(
       "./museum-data"
     );
 
-    const exhibit = getExhibitById(data.exhibitId);
-    if (!exhibit) {
+    const rawExhibit = getExhibitById(data.exhibitId);
+    if (!rawExhibit) {
       return null;
     }
 
     const sourcesManifest = await readSourcesArchiveOnServer();
     const picked = pickSourcesForUrls(sourcesManifest, [
-      exhibit.proof.sourceUrl,
+      rawExhibit.proof.sourceUrl,
     ]);
-    const sourceArchive = exhibit.proof.sourceUrl
-      ? (picked[exhibit.proof.sourceUrl] ?? null)
+    const rawSourceArchive = rawExhibit.proof.sourceUrl
+      ? (picked[rawExhibit.proof.sourceUrl] ?? null)
       : null;
+    const rawModel = getModelBySlug(rawExhibit.modelSlug);
+    const rawTemplate = getTemplateBySlug(rawExhibit.templateSlug);
 
     return {
-      exhibit,
-      model: getModelBySlug(exhibit.modelSlug),
-      template: getTemplateBySlug(exhibit.templateSlug),
-      sourceArchive,
+      exhibit: projectMuseumExhibit(rawExhibit, locale),
+      model: rawModel ? projectModelMonument(rawModel, locale) : null,
+      template: rawTemplate ? projectExhibitTemplate(rawTemplate, locale) : null,
+      sourceArchive: rawSourceArchive
+        ? projectSourceArchiveEntry(rawSourceArchive, locale)
+        : null,
     };
   });
 
-export const getJournalIndexDataFn = createServerFn({ method: "GET" }).handler(
-  async (): Promise<JournalIndexData> => {
+export const getJournalIndexDataFn = createServerFn({ method: "GET" })
+  .validator((input?: { locale?: Locale }) => ({
+    locale: normalizeLocaleInput(input?.locale),
+  }))
+  .handler(async ({ data }): Promise<JournalIndexData> => {
+    const locale = data?.locale;
     const { getCatalog } = await import("./museum-data");
     return {
       articles: getCatalog().journals.map((article) =>
-        toJournalSummary(article),
+        toJournalSummary(article, locale),
       ),
     };
-  },
-);
+  });
 
 export const getJournalDetailDataFn = createServerFn({ method: "GET" })
-  .validator((input: { slug: string }) => ({ slug: String(input.slug) }))
+  .validator((input: { slug: string; locale?: Locale }) => ({
+    slug: String(input.slug),
+    locale: normalizeLocaleInput(input.locale),
+  }))
   .handler(async ({ data }): Promise<JournalDetailData | null> => {
+    const locale = data.locale;
     const {
       getExhibitById,
       getJournalBySlug,
@@ -622,33 +813,34 @@ export const getJournalDetailDataFn = createServerFn({ method: "GET" })
       getTemplateBySlug,
     } = await import("./museum-data");
 
-    const article = getJournalBySlug(data.slug);
-    if (!article) {
+    const rawArticle = getJournalBySlug(data.slug);
+    if (!rawArticle) {
       return null;
     }
+    const article = projectJournalArticle(rawArticle, locale);
 
-    const featuredTemplateRaw = article.featuredTemplateSlug
-      ? getTemplateBySlug(article.featuredTemplateSlug)
+    const featuredTemplateRaw = rawArticle.featuredTemplateSlug
+      ? getTemplateBySlug(rawArticle.featuredTemplateSlug)
       : null;
     const featuredTemplate = featuredTemplateRaw
-      ? toTemplateBrief(featuredTemplateRaw)
+      ? toHomeTemplateBrief(featuredTemplateRaw, locale)
       : null;
 
     const featuredModels: ModelBrief[] = [];
     const modelsBySlug: Record<string, ModelBrief> = {};
-    const templatesBySlug: Record<string, TemplateBrief> = {};
+    const templatesBySlug: Record<string, HomeTemplateBrief> = {};
 
-    for (const slug of article.featuredModelSlugs) {
+    for (const slug of rawArticle.featuredModelSlugs) {
       const model = getModelBySlug(slug);
       if (model) {
-        const brief = toModelBrief(model);
+        const brief = toModelBrief(model, locale);
         featuredModels.push(brief);
         modelsBySlug[brief.slug] = brief;
       }
     }
 
-    const spotlightExhibitsById: Record<string, MuseumExhibit> = {};
-    for (const section of article.sections) {
+    const spotlightExhibitsById: Record<string, StageExhibitDTO> = {};
+    for (const section of rawArticle.sections) {
       if (!section.spotlightExhibitId) {
         continue;
       }
@@ -656,17 +848,20 @@ export const getJournalDetailDataFn = createServerFn({ method: "GET" })
       if (!exhibit) {
         continue;
       }
-      spotlightExhibitsById[exhibit.id] = exhibit;
+      spotlightExhibitsById[exhibit.id] = toStageExhibitDTO(exhibit, locale);
       if (!modelsBySlug[exhibit.modelSlug]) {
         const model = getModelBySlug(exhibit.modelSlug);
         if (model) {
-          modelsBySlug[model.slug] = toModelBrief(model);
+          modelsBySlug[model.slug] = toModelBrief(model, locale);
         }
       }
       if (!templatesBySlug[exhibit.templateSlug]) {
         const template = getTemplateBySlug(exhibit.templateSlug);
         if (template) {
-          templatesBySlug[template.slug] = toTemplateBrief(template);
+          templatesBySlug[template.slug] = toHomeTemplateBrief(
+            template,
+            locale,
+          );
         }
       }
     }
@@ -681,8 +876,12 @@ export const getJournalDetailDataFn = createServerFn({ method: "GET" })
     };
   });
 
-export const getCompareBootstrapFn = createServerFn({ method: "GET" }).handler(
-  async (): Promise<CompareBootstrapData> => {
+export const getCompareBootstrapFn = createServerFn({ method: "GET" })
+  .validator((input?: { locale?: Locale }) => ({
+    locale: normalizeLocaleInput(input?.locale),
+  }))
+  .handler(async ({ data }): Promise<CompareBootstrapData> => {
+    const locale = data?.locale;
     const {
       getChronologicalExhibitsForTemplate,
       getModelsChronological,
@@ -690,10 +889,10 @@ export const getCompareBootstrapFn = createServerFn({ method: "GET" }).handler(
     } = await import("./museum-data");
 
     const stageTemplates = getStageTemplates();
-    const templates = stageTemplates.map(toTemplateBrief);
+    const templates = stageTemplates.map((tpl) => toTemplateBrief(tpl, locale));
     const modelsBySlug: Record<string, ModelBrief> = {};
     for (const model of getModelsChronological()) {
-      modelsBySlug[model.slug] = toModelBrief(model);
+      modelsBySlug[model.slug] = toModelBrief(model, locale);
     }
 
     const templateModelIndex: Record<string, readonly string[]> = {};
@@ -705,7 +904,9 @@ export const getCompareBootstrapFn = createServerFn({ method: "GET" }).handler(
 
     const initialTemplateSlug = templates[0]?.slug ?? "";
     const initialExhibits = initialTemplateSlug
-      ? getChronologicalExhibitsForTemplate(initialTemplateSlug)
+      ? getChronologicalExhibitsForTemplate(initialTemplateSlug).map((exhibit) =>
+          toStageExhibitDTO(exhibit, locale),
+        )
       : [];
 
     return {
@@ -715,8 +916,7 @@ export const getCompareBootstrapFn = createServerFn({ method: "GET" }).handler(
       initialTemplateSlug,
       initialExhibits,
     };
-  },
-);
+  });
 
 export const getCuratorsPageDataFn = createServerFn({ method: "GET" }).handler(
   async (): Promise<CuratorsPageData> => {

@@ -7,7 +7,7 @@
     "dev": "vite dev",
     "generate-routes": "tsr generate",
     "prebuild": "node -e \"if(process.env.MODELAPSE_SKIP_PREBUILD!=='1'){require('node:child_process').execSync('npm --prefix ../.. run content:compile',{stdio:'inherit'})}\"",
-    "build": "vite build && tsc --noEmit",
+    "build": "vite build && node ./scripts/prune-dist-client.mjs && tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "vitest run",

@@ -25,7 +25,8 @@ import {
 } from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/journal/")({
-  loader: () => getJournalIndexDataFn(),
+  loader: ({ params }) =>
+    getJournalIndexDataFn({ data: { locale: resolveLocale(params.locale) } }),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
     const title = t(UI_COPY.home.journalTitle, locale);

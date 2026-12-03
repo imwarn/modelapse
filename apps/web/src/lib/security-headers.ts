@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖标准 Fetch Request/Response/Headers API
- * [OUTPUT]: 导出 SANDBOX_CSP、SANDBOX_STATIC_HTML_CSP、buildSandboxHeaders、injectSandboxTheme、applyPublicSecurityHeaders 与 applyPublicCacheControl
+ * [OUTPUT]: 导出 SANDBOX_CSP、SANDBOX_STATIC_HTML_CSP、buildSandboxHeaders、injectSandboxTheme、applyPublicSecurityHeaders（含 X-Frame-Options/CSP/COOP/CORP）与 applyPublicCacheControl
  * [POS]: apps/web/src/lib 的响应头与零外联沙盒安全策略模块，为脚本沙盒与纯静态 HTML 海报分别提供最小权限 CSP，被 server.ts 与 sandbox.ts 共同调用
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -83,6 +83,15 @@ export function applyPublicSecurityHeaders(response: Response): Response {
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Permissions-Policy", "camera=(), geolocation=(), microphone=()");
+  headers.set("X-Frame-Options", "DENY");
+  if (!headers.has("Content-Security-Policy")) {
+    headers.set(
+      "Content-Security-Policy",
+      "frame-ancestors 'none'; object-src 'none'; base-uri 'none'",
+    );
+  }
+  headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  headers.set("Cross-Origin-Resource-Policy", "same-origin");
 
   return new Response(response.body, {
     status: response.status,

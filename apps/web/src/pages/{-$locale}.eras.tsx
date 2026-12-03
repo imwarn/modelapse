@@ -29,7 +29,8 @@ import {
 } from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/eras")({
-  loader: () => getErasPageDataFn(),
+  loader: ({ params }) =>
+    getErasPageDataFn({ data: { locale: resolveLocale(params.locale) } }),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
     const title =

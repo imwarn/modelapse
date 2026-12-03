@@ -1,14 +1,18 @@
 /**
- * [INPUT]: depends on @tanstack/react-router Link, @modelapse/domain Locale & MuseumExhibit, ./ExhibitStageView, ./SpecimenBadges, ../lib/i18n, and ../lib/museum-types
- * [OUTPUT]: exports ExhibitCard museum plate specimen grid card component without inline style clutter
- * [POS]: apps/web/src/components gallery specimen card consuming minimal parent-passed ModelBrief and HomeTemplateBrief DTOs with zero snapshot imports
+ * [INPUT]: depends on @tanstack/react-router Link, @modelapse/domain Locale, ./ExhibitStageView, ./SpecimenBadges, ../lib/i18n, and ../lib/museum-types
+ * [OUTPUT]: exports ExhibitCard museum plate specimen grid card component consuming slim StageExhibitDTO without inline style clutter
+ * [POS]: apps/web/src/components gallery specimen card consuming minimal parent-passed StageExhibitDTO, ModelBrief, and HomeTemplateBrief DTOs with zero snapshot imports
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link } from "@tanstack/react-router";
-import type { Locale, MuseumExhibit } from "@modelapse/domain";
+import type { Locale } from "@modelapse/domain";
 import { UI_COPY, formatLifespanStamp, t } from "../lib/i18n";
-import type { HomeTemplateBrief, ModelBrief } from "../lib/museum-types";
+import type {
+  HomeTemplateBrief,
+  ModelBrief,
+  StageExhibitDTO,
+} from "../lib/museum-types";
 import { ExhibitStageView } from "./ExhibitStageView";
 import { ProvenanceBadge, VerdictBadge } from "./SpecimenBadges";
 
@@ -20,7 +24,7 @@ export function ExhibitCard({
   showModel = true,
   showTemplate = true,
 }: Readonly<{
-  exhibit: MuseumExhibit;
+  exhibit: StageExhibitDTO;
   locale: Locale;
   model?: ModelBrief | null | undefined;
   template?: HomeTemplateBrief | null | undefined;

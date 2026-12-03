@@ -1,0 +1,10 @@
+/**
+ * [INPUT]: imports ./tokens.css, ./museum.css, and ./exhibits.css (which transitively pulls ./stage.css, ./features.css, and ./companion.css)
+ * [OUTPUT]: provides a single bundled CSS entry asset imported by __root.tsx so SSR pages emit one render-blocking stylesheet request instead of a CSS waterfall
+ * [POS]: apps/web/src/styles unified stylesheet entry preserving modular source stylesheets while bundling into one production asset
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+@import "./tokens.css";
+@import "./museum.css";
+@import "./exhibits.css";

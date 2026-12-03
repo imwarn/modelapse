@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @modelapse/domain 的 Locale，依赖 ./i18n 的 REPOSITORY_URL、SITE_NAME、SITE_ORIGIN、canonicalUrl 与 localizePath
- * [OUTPUT]: 导出 OG 常量、resolveOgImageUrl、buildRouteHead（含别名 buildSeoHead）、serializeJsonLd、buildGraphJsonLd 及 WebSite+Organization/BreadcrumbList/CollectionPage/Dataset/CreativeWork/TechArticle/Article 结构化数据构造器
+ * [OUTPUT]: 导出 OG 常量、resolveOgImageUrl、buildRouteHead（含 keywords 与别名 buildSeoHead）、serializeJsonLd、buildGraphJsonLd 及 WebSite+Organization/BreadcrumbList/CollectionPage/Dataset/CreativeWork/TechArticle/FAQPage/Article 结构化数据构造器
  * [POS]: apps/web/src/lib 的路由 SEO、PNG Open Graph 海报、Twitter Card、x-default 指向 /en 的 hreflang 与全站 Schema.org JSON-LD 元信息工厂
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -21,12 +21,14 @@ export const DEFAULT_ROBOTS =
 export const NOINDEX_ROBOTS = "noindex, nofollow";
 export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 export const ORGANIZATION_LOGO_URL = `${SITE_ORIGIN}/icon-512.png`;
+export const DATASET_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
 
 export interface RouteSeoInput {
   readonly locale: Locale;
   readonly path: string;
   readonly title: string;
   readonly description: string;
+  readonly keywords?: string | readonly string[];
   readonly ogType?: "website" | "article";
   readonly ogImagePath?: string;
   readonly ogImageAlt?: string;
@@ -35,6 +37,11 @@ export interface RouteSeoInput {
   readonly jsonLd?:
     | Record<string, unknown>
     | readonly Record<string, unknown>[];
+}
+
+export interface FaqJsonLdItem {
+  readonly question: string;
+  readonly answer: string;
 }
 
 export interface BreadcrumbItem {
@@ -91,6 +98,30 @@ function buildPublisherNode(): Record<string, unknown> {
       height: 512,
     },
     sameAs: [REPOSITORY_URL],
+  };
+}
+
+function buildDatasetCreatorNode(
+  originAuthor?: string | null,
+): Record<string, unknown> {
+  const cleanAuthor = originAuthor?.trim();
+  if (!cleanAuthor) {
+    return buildPublisherNode();
+  }
+  const isOrganization =
+    /\b(Desk|Community|Folklore|Team|Org|Lab|AI|Group)\b/i.test(cleanAuthor) ||
+    cleanAuthor.includes("&") ||
+    cleanAuthor.includes("/");
+  if (isOrganization) {
+    return {
+      "@type": "Organization",
+      name: cleanAuthor,
+      ...(cleanAuthor.startsWith("Modelapse") ? { url: SITE_ORIGIN } : {}),
+    };
+  }
+  return {
+    "@type": "Person",
+    name: cleanAuthor,
   };
 }
 
@@ -211,6 +242,7 @@ export function buildTemplateJsonLd(input: {
   readonly version: string;
   readonly exhibitCount: number;
   readonly originAuthor?: string;
+  readonly license?: string;
   readonly ogImagePath: string;
 }): Record<string, unknown> {
   const url = canonicalUrl(
@@ -219,6 +251,7 @@ export function buildTemplateJsonLd(input: {
   return {
     "@context": "https://schema.org",
     "@type": "Dataset",
+    "@id": url,
     name: input.title,
     description: input.description,
     url,
@@ -228,15 +261,12 @@ export function buildTemplateJsonLd(input: {
     },
     inLanguage: input.locale === "en" ? "en" : "zh-CN",
     version: input.version,
+    license: input.license ?? DATASET_LICENSE_URL,
+    isAccessibleForFree: true,
     image: resolveOgImageUrl(input.ogImagePath, input.locale),
     variableMeasured: input.prompt,
     size: `${input.exhibitCount} specimens`,
-    creator: input.originAuthor
-      ? {
-          "@type": "Person",
-          name: input.originAuthor,
-        }
-      : buildPublisherNode(),
+    creator: buildDatasetCreatorNode(input.originAuthor),
     publisher: buildPublisherNode(),
   };
 }
@@ -252,6 +282,9 @@ export function buildExhibitJsonLd(input: {
   readonly providerName?: string | null;
   readonly templateTitle?: string | null;
   readonly templateSlug: string;
+  readonly templateDescription?: string | null;
+  readonly templateOriginAuthor?: string | null;
+  readonly templateLicense?: string | null;
   readonly sha256: string;
   readonly ogImagePath: string;
 }): Record<string, unknown> {
@@ -264,6 +297,12 @@ export function buildExhibitJsonLd(input: {
   const templateUrl = canonicalUrl(
     localizePath(`/templates/${input.templateSlug}`, input.locale),
   );
+  const templateName = input.templateTitle ?? input.templateSlug;
+  const datasetDescription =
+    input.templateDescription?.trim() ||
+    (input.locale === "en"
+      ? `${templateName} canonical benchmark dataset on Modelapse preserving reproducible specimens across generations of AI models.`
+      : `Modelapse 收录的「${templateName}」经典测试母版数据集，用于跨代对比不同 AI 模型在同一提示词下的可复现表现。`);
 
   return {
     "@context": "https://schema.org",
@@ -296,8 +335,13 @@ export function buildExhibitJsonLd(input: {
     },
     isBasedOn: {
       "@type": "Dataset",
-      name: input.templateTitle ?? input.templateSlug,
+      "@id": templateUrl,
+      name: templateName,
+      description: datasetDescription,
       url: templateUrl,
+      license: input.templateLicense ?? DATASET_LICENSE_URL,
+      isAccessibleForFree: true,
+      creator: buildDatasetCreatorNode(input.templateOriginAuthor),
     },
     publisher: buildPublisherNode(),
   };
@@ -311,10 +355,24 @@ export function buildModelMonumentJsonLd(input: {
   readonly releasedAt: string;
   readonly retiredAt?: string | null;
   readonly checkpointId?: string | null;
+  readonly alternateNames?: readonly string[];
+  readonly keywords?: readonly string[];
+  readonly openWeights?: boolean;
+  readonly featureList?: readonly string[];
+  readonly mentions?: readonly {
+    readonly name: string;
+    readonly url: string;
+  }[];
   readonly description: string;
   readonly ogImagePath: string;
 }): Record<string, unknown> {
   const url = canonicalUrl(localizePath(`/models/${input.slug}`, input.locale));
+  const alternateNames = (input.alternateNames ?? []).filter(
+    (item) => item && item !== input.name,
+  );
+  const keywords = (input.keywords ?? []).filter(Boolean);
+  const featureList = (input.featureList ?? []).filter(Boolean);
+
   return {
     "@context": "https://schema.org",
     "@type": "TechArticle",
@@ -329,6 +387,16 @@ export function buildModelMonumentJsonLd(input: {
       "@id": url,
     },
     image: resolveOgImageUrl(input.ogImagePath, input.locale),
+    ...(keywords.length > 0 ? { keywords: keywords.join(", ") } : {}),
+    ...(input.mentions && input.mentions.length > 0
+      ? {
+          mentions: input.mentions.map((item) => ({
+            "@type": "CreativeWork",
+            name: item.name,
+            url: item.url,
+          })),
+        }
+      : {}),
     author: {
       "@type": "Organization",
       name: "Modelapse Curatorial Desk",
@@ -337,7 +405,13 @@ export function buildModelMonumentJsonLd(input: {
     about: {
       "@type": "SoftwareApplication",
       name: input.name,
+      ...(alternateNames.length > 0 ? { alternateName: alternateNames } : {}),
       ...(input.checkpointId ? { softwareVersion: input.checkpointId } : {}),
+      datePublished: input.releasedAt,
+      ...(typeof input.openWeights === "boolean"
+        ? { isAccessibleForFree: input.openWeights }
+        : {}),
+      ...(featureList.length > 0 ? { featureList } : {}),
       applicationCategory: "AI Model",
       creator: {
         "@type": "Organization",
@@ -345,6 +419,23 @@ export function buildModelMonumentJsonLd(input: {
       },
     },
     publisher: buildPublisherNode(),
+  };
+}
+
+export function buildFaqPageJsonLd(
+  items: readonly FaqJsonLdItem[],
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }
 
@@ -395,9 +486,19 @@ export function buildRouteHead(input: RouteSeoInput) {
   const ogImageAlt = input.ogImageAlt ?? fullTitle;
   const robots = input.robots ?? DEFAULT_ROBOTS;
 
+  const keywordContent = Array.isArray(input.keywords)
+    ? input.keywords
+        .map((item) => item.trim())
+        .filter(Boolean)
+        .join(", ")
+    : typeof input.keywords === "string"
+      ? input.keywords.trim()
+      : "";
+
   const meta = [
     { title: fullTitle },
     { name: "description", content: input.description },
+    ...(keywordContent ? [{ name: "keywords", content: keywordContent }] : []),
     { name: "robots", content: robots },
     { property: "og:site_name", content: SITE_NAME },
     { property: "og:type", content: input.ogType ?? "website" },

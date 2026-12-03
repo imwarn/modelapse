@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on @modelapse/domain ExhibitTemplate, Locale, MuseumExhibit, SourceArchiveEntry & PROVENANCE_TIER_META, ./SourceArchiveBadge, and ../lib/i18n
- * [OUTPUT]: exports ProofDrawer native accessible disclosure panel for reasoning trace, prompt with cross-locale companion translation, raw payload, external notice anti-404 archive, and cryptographic provenance verification
+ * [OUTPUT]: exports ProofDrawer native accessible disclosure panel (with semantic h2 section heading and accessible <pre><code> blocks) for reasoning trace, prompt with cross-locale companion translation, raw payload, external notice anti-404 archive, and cryptographic provenance verification
  * [POS]: apps/web/src/components verifiable evidence drawer used on ExhibitDetailPage following native details/summary Find-in-Page semantics
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -44,13 +44,27 @@ export function ProofDrawer({
       className="proof-drawer-stack"
       aria-label={t(UI_COPY.proof.drawerTitle, locale)}
     >
+      <h2
+        className="section-title"
+        style={{ marginBottom: "0.2rem", fontSize: "1.35rem" }}
+      >
+        {t(UI_COPY.proof.drawerTitle, locale)}
+      </h2>
+
       {exhibit.thinkingExcerpt ? (
         <details className="archival-details">
           <summary>
             <span>{t(UI_COPY.proof.thinkingDrawer, locale)}</span>
           </summary>
           <div className="archival-details__body">
-            <pre className="code-block">{exhibit.thinkingExcerpt}</pre>
+            <pre
+              className="code-block"
+              tabIndex={0}
+              role="region"
+              aria-label={t(UI_COPY.proof.thinkingDrawer, locale)}
+            >
+              <code>{exhibit.thinkingExcerpt}</code>
+            </pre>
           </div>
         </details>
       ) : null}
@@ -61,8 +75,14 @@ export function ProofDrawer({
             <span>{t(UI_COPY.proof.promptDrawer, locale)}</span>
           </summary>
           <div className="archival-details__body">
-            <pre className="code-block" translate="no">
-              {template.prompt}
+            <pre
+              className="code-block"
+              translate="no"
+              tabIndex={0}
+              role="region"
+              aria-label={t(UI_COPY.proof.promptDrawer, locale)}
+            >
+              <code>{template.prompt}</code>
             </pre>
             {template.promptLanguage &&
             template.promptLanguage !== locale &&
@@ -89,7 +109,14 @@ export function ProofDrawer({
           <span>{t(UI_COPY.proof.sourceDrawer, locale)}</span>
         </summary>
         <div className="archival-details__body">
-          <pre className="code-block">{exhibit.payload}</pre>
+          <pre
+            className="code-block"
+            tabIndex={0}
+            role="region"
+            aria-label={t(UI_COPY.proof.sourceDrawer, locale)}
+          >
+            <code>{exhibit.payload}</code>
+          </pre>
         </div>
       </details>
 

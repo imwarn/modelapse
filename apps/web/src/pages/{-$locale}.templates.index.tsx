@@ -29,7 +29,8 @@ import {
 } from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/templates/")({
-  loader: () => getTemplatesIndexDataFn(),
+  loader: ({ params }) =>
+    getTemplatesIndexDataFn({ data: { locale: resolveLocale(params.locale) } }),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
     const title =
@@ -213,8 +214,14 @@ function TemplatesHallPage() {
                 {t(template.curatorialNote, locale)}
               </p>
 
-              <pre className="code-block" style={{ maxHeight: "110px" }}>
-                {template.prompt}
+              <pre
+                className="code-block"
+                style={{ maxHeight: "110px" }}
+                tabIndex={0}
+                role="region"
+                aria-label={t(template.title, locale)}
+              >
+                <code>{template.prompt}</code>
               </pre>
             </div>
 

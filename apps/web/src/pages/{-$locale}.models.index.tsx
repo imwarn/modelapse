@@ -65,7 +65,8 @@ export const Route = createFileRoute("/{-$locale}/models/")({
         ? search.provider.trim()
         : undefined,
   }),
-  loader: () => getModelsIndexDataFn(),
+  loader: ({ params }) =>
+    getModelsIndexDataFn({ data: { locale: resolveLocale(params.locale) } }),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
     const title =
@@ -79,6 +80,15 @@ export const Route = createFileRoute("/{-$locale}/models/")({
       path: "/models",
       title,
       description,
+      keywords:
+        locale === "en"
+          ? [
+              "AI model archive",
+              "deprecated LLM checkpoints",
+              "open weights AI models",
+              "AI evolution lineage tree",
+            ]
+          : ["AI 模型档案", "退役大模型停服时间", "开源权重模型目录", "AI 血脉演进图谱"],
       ogImagePath: `/og/models-${locale}.png`,
       ogImageAlt: `${title} · Modelapse`,
     });

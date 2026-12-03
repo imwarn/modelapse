@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on CSS custom properties declared in ./tokens.css and shell primitives in ./museum.css
- * [OUTPUT]: provides exhibit placard title scale, bilingual companion reading bar & panel, Top-Layer anchored SourceArchiveBadge Popover, below-the-fold content-visibility deferral, and unified desktop single-row state-aware sticky filter bar
+ * [OUTPUT]: provides exhibit placard title scale, bilingual companion reading bar & panel, Top-Layer anchored SourceArchiveBadge Popover, below-the-fold content-visibility deferral, unified desktop single-row state-aware sticky filter bar, accessible breadcrumbs, font-size-adjust stability, code-block nesting reset, and model archive spec/Q&A dossier layout
  * [POS]: apps/web/src/styles Phase 3 companion/provenance & gallery performance stylesheet imported at the top of ./exhibits.css
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -586,5 +586,163 @@
 
   .frontier-scope-note {
     border-inline-start-color: Highlight;
+  }
+
+  .breadcrumb a[aria-current="page"] {
+    color: CanvasText;
+    font-weight: 700;
+  }
+}
+
+/* ========================================================================== */
+/* Typography Wrapping, Font-Metric Stability & Semantic Code Containers      */
+/* ========================================================================== */
+
+.display-title,
+.section-title,
+.plate-title {
+  text-wrap: balance;
+}
+
+.lead-copy,
+.article-prose p,
+.plate-card__note {
+  text-wrap: pretty;
+}
+
+@supports (font-size-adjust: from-font) {
+  .display-title,
+  .section-title,
+  .plate-title,
+  .mono-stamp,
+  .proof-item dd,
+  code,
+  pre {
+    font-size-adjust: from-font;
+  }
+}
+
+.prompt-plate pre code,
+.code-block code {
+  display: block;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+
+/* ========================================================================== */
+/* Accessible Breadcrumbs & Model Dossier Spec / Q&A Sections                 */
+/* ========================================================================== */
+
+.breadcrumb {
+  margin-bottom: 1.1rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.breadcrumb > ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+}
+
+.breadcrumb > ol > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.breadcrumb > ol > li + li::before {
+  content: "/" / "";
+  color: var(--ink-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.breadcrumb a {
+  padding-block: 0.2rem;
+  padding-inline: 0.15rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--dur-quick) var(--ease-archival);
+}
+
+.breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.breadcrumb a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.monument-specs {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+}
+
+.tested-templates-strip {
+  margin-top: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1rem 1.25rem;
+}
+
+.tested-templates-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.model-qa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.model-qa-item {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.15rem 1.25rem;
+}
+
+.model-qa-item__question {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.model-qa-item__answer {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .monument-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .model-qa-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

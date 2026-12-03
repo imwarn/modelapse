@@ -260,21 +260,23 @@ export function filterAvailableComparePresets(
   });
 }
 
-export function selectCompareExhibits(
-  availableExhibits: readonly MuseumExhibit[],
+export function selectCompareExhibits<
+  T extends { readonly id: string; readonly modelSlug: string },
+>(
+  availableExhibits: readonly T[],
   requestedModelSlugs?: readonly string[],
-): readonly MuseumExhibit[] {
+): readonly T[] {
   if (availableExhibits.length === 0) {
     return [];
   }
 
-  const byModel = new Map<string, MuseumExhibit>(
+  const byModel = new Map<string, T>(
     availableExhibits.map((exhibit) => [exhibit.modelSlug, exhibit]),
   );
 
   const requested = (requestedModelSlugs ?? [])
     .map((slug) => byModel.get(slug))
-    .filter((item): item is MuseumExhibit => item !== undefined);
+    .filter((item): item is T => item !== undefined);
 
   if (requested.length >= 2) {
     return requested.slice(0, 3);

@@ -1,12 +1,13 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain 的 EXHIBIT_HALL_LABELS，依赖 ../components/EvolutionStage、../components/ExhibitCard、../components/JsonLdScript、../components/SourceArchiveBadge、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
- * [OUTPUT]: 导出单套母版一题跨代画廊路由 /{-$locale}/templates/$templateSlug（含跨语种 Prompt 伴读译文、出处防 404 留档与长画廊离屏渲染优化）
- * [POS]: apps/web/src/pages 的母版专题展厅，通过 createServerFn 按母版加载单题全模型标本墙，在正文内注入 Dataset+BreadcrumbList JSON-LD 并配置专属 PNG OG 海报
+ * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain 的 EXHIBIT_HALL_LABELS，依赖 ../components/BreadcrumbNav、../components/EvolutionStage、../components/ExhibitCard、../components/JsonLdScript、../components/SourceArchiveBadge、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [OUTPUT]: 导出单套母版一题跨代画廊路由 /{-$locale}/templates/$templateSlug（含可见面包屑、跨语种 Prompt 伴读译文与 `<pre><code>` 语义、出处防 404 留档与长画廊离屏渲染优化）
+ * [POS]: apps/web/src/pages 的母版专题展厅，通过 createServerFn 按母版加载单题全模型精简标本墙，在正文内注入 Dataset+BreadcrumbList JSON-LD 并配置专属 PNG OG 海报
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { EXHIBIT_HALL_LABELS, resolveTemplateTier } from "@modelapse/domain";
+import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { EvolutionStage } from "../components/EvolutionStage";
 import { ExhibitCard } from "../components/ExhibitCard";
 import { JsonLdScript } from "../components/JsonLdScript";
@@ -29,7 +30,10 @@ import {
 export const Route = createFileRoute("/{-$locale}/templates/$templateSlug")({
   loader: async ({ params }) => {
     const data = await getTemplateDetailDataFn({
-      data: { templateSlug: params.templateSlug },
+      data: {
+        templateSlug: params.templateSlug,
+        locale: resolveLocale(params.locale),
+      },
     });
     if (!data) {
       throw notFound();
@@ -49,12 +53,29 @@ export const Route = createFileRoute("/{-$locale}/templates/$templateSlug")({
         robots: NOINDEX_ROBOTS,
       });
     }
-    const title = t(template.title, locale);
+    const titleBase = t(template.title, locale);
+    const hallLabel = t(EXHIBIT_HALL_LABELS[template.hall], locale);
+    const exhibitCount = loaderData.exhibits.length;
+    const title =
+      locale === "en"
+        ? `${titleBase} — ${hallLabel} Benchmark (${exhibitCount} Models)`
+        : `${titleBase} — ${hallLabel}经典测试母版（${exhibitCount} 模型跨代标本）`;
+    const description =
+      locale === "en"
+        ? `${t(template.curatorialNote, locale)} Compare ${exhibitCount} model specimens across generations using one canonical prompt.`
+        : `${t(template.curatorialNote, locale)} 共收录 ${exhibitCount} 座模型同题实测标本，可在线跨代对比。`;
     return buildRouteHead({
       locale,
       path: `/templates/${template.slug}`,
       title,
-      description: t(template.curatorialNote, locale),
+      description,
+      keywords: [
+        titleBase,
+        template.slug,
+        hallLabel,
+        template.origin.author,
+        locale === "en" ? "LLM benchmark prompt" : "AI 模型经典考题",
+      ],
       ogImagePath: `/og/templates/${template.slug}-${locale}.png`,
       ogImageAlt: `${title} · Modelapse`,
     });
@@ -115,6 +136,18 @@ function TemplateGalleryPage() {
       <JsonLdScript
         id={`jsonld-template-${template.slug}-${locale}`}
         data={templateJsonLd}
+      />
+      <BreadcrumbNav
+        locale={locale}
+        items={[
+          { label: t(UI_COPY.nav.hall, locale), to: "/{-$locale}" },
+          { label: t(UI_COPY.nav.templates, locale), to: "/{-$locale}/templates" },
+          {
+            label: t(template.title, locale),
+            to: "/{-$locale}/templates/$templateSlug",
+            params: { templateSlug: template.slug },
+          },
+        ]}
       />
       <header style={{ marginBottom: "1.75rem" }}>
         <div className="badge-row">
@@ -181,7 +214,14 @@ function TemplateGalleryPage() {
             ) : null}
           </div>
         </div>
-        <pre translate="no">{template.prompt}</pre>
+        <pre
+          translate="no"
+          tabIndex={0}
+          role="region"
+          aria-label={t(template.title, locale)}
+        >
+          <code>{template.prompt}</code>
+        </pre>
         {template.promptLanguage &&
         template.promptLanguage !== locale &&
         template.promptTranslation ? (

@@ -14,6 +14,10 @@
       "enabled": true,
       "invocation_logs": false,
       "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
     }
   }
   // Optional future R2 extension slot for large binary artifacts:

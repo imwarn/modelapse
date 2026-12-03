@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、../styles/tokens.css?url、../styles/museum.css?url、../styles/exhibits.css?url、../components/SiteShell、../lib/i18n 与 ../lib/theme
- * [OUTPUT]: 导出 TanStack Router 根路由 Route，提供文档外壳、Favicon/Manifest/自托管字体 preload、theme-color、color-scheme 防闪烁内联脚本、双主题样式与全站 404 视图
+ * [INPUT]: 依赖 @tanstack/react-router、../styles/app.css?url、../components/SiteShell、../lib/i18n 与 ../lib/theme
+ * [OUTPUT]: 导出 TanStack Router 根路由 Route，提供文档外壳、Favicon/Manifest/自托管字体 preload、theme-color、color-scheme 防闪烁内联脚本、单文件打包双主题样式与全站 404 视图
  * [POS]: apps/web/src/pages 的 HTML 文档根壳，严格遵守 HeadContent 与 Scripts 渲染规范
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -19,9 +19,7 @@ import type { ReactNode } from "react";
 import { SiteShell } from "../components/SiteShell";
 import { SITE_NAME, UI_COPY, resolveLocale, t } from "../lib/i18n";
 import { THEME_INIT_SCRIPT } from "../lib/theme";
-import exhibitsCss from "../styles/exhibits.css?url";
-import museumCss from "../styles/museum.css?url";
-import tokensCss from "../styles/tokens.css?url";
+import appCss from "../styles/app.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -49,9 +47,7 @@ export const Route = createRootRoute({
         type: "font/woff2",
         crossOrigin: "anonymous",
       },
-      { rel: "stylesheet", href: tokensCss },
-      { rel: "stylesheet", href: museumCss },
-      { rel: "stylesheet", href: exhibitsCss },
+      { rel: "stylesheet", href: appCss },
     ],
   }),
   component: Outlet,

@@ -46,6 +46,11 @@ import {
   SANDBOX_IMMUTABLE_CACHE_CONTROL,
 } from "../src/lib/security-headers";
 import {
+  buildModelFaqItems,
+  buildModelSeoProfile,
+} from "../src/lib/model-seo";
+import {
+  buildFaqPageJsonLd,
   buildJournalArticleJsonLd,
   buildModelMonumentJsonLd,
   buildRouteHead,
@@ -224,6 +229,16 @@ describe("edge public security & cache headers", () => {
     expect(response.headers.get("Permissions-Policy")).toBe(
       "camera=(), geolocation=(), microphone=()",
     );
+    expect(response.headers.get("X-Frame-Options")).toBe("DENY");
+    expect(response.headers.get("Content-Security-Policy")).toContain(
+      "frame-ancestors 'none'",
+    );
+    expect(response.headers.get("Cross-Origin-Opener-Policy")).toBe(
+      "same-origin-allow-popups",
+    );
+    expect(response.headers.get("Cross-Origin-Resource-Policy")).toBe(
+      "same-origin",
+    );
     expect(response.headers.get("Cache-Control")).toBe(PUBLIC_CACHE_CONTROL);
     expect(response.headers.get("Cloudflare-CDN-Cache-Control")).toBe(
       PUBLIC_EDGE_CACHE_CONTROL,
@@ -348,16 +363,149 @@ describe("SEO Open Graph, Twitter Card & Schema.org JSON-LD", () => {
       path: "/journal/before-the-plug-is-pulled",
       title: "在拔掉电源之前",
       description: "悼词摘要",
+      keywords: ["GPT-4-0314 退役", "模型纪念碑"],
       ogType: "article",
       ogImagePath: "/og/journal/before-the-plug-is-pulled-zh.png",
       jsonLd: articleLd,
     });
     expect(articleHead.scripts?.[0]?.children).toContain('"@type":"Article"');
     expect(articleHead.meta).toContainEqual({
+      name: "keywords",
+      content: "GPT-4-0314 退役, 模型纪念碑",
+    });
+    expect(articleHead.meta).toContainEqual({
       property: "og:image",
       content:
         "https://modelapse.com/og/journal/before-the-plug-is-pulled-zh.png",
     });
+  });
+
+  it("generates status-aware long-tail SEO metadata and factual FAQPage schema for model monuments", () => {
+    const baseModel = {
+      slug: "gpt-4-0314",
+      name: "GPT-4-0314",
+      provider: { slug: "openai", name: "OpenAI" },
+      eraSlug: "2023-gpt4-plateau",
+      status: "retired" as const,
+      archetype: "frontier_anchor" as const,
+      openWeights: false,
+      releasedAt: "2023-03-14",
+      retiredAt: "2024-06-13",
+      parameterScale: "Undisclosed (~1.8T rumored MoE)",
+      contextWindow: "8K",
+      curatorEpitaph: {
+        zh: "第一块让人停下来严肃提问的重量级边界石碑。",
+        en: "The first frontier checkpoint that made benchmarks look too easy.",
+      },
+      selfEpitaph: null,
+      biography: { zh: "传记", en: "Biography" },
+      sunsetCause: {
+        zh: "被 GPT-4 Turbo 与 GPT-4o 接替。",
+        en: "Replaced by GPT-4 Turbo and GPT-4o.",
+      },
+      lineage: [],
+      featuredExhibitId: "gpt-4-0314--pelican-svg",
+      checkpointId: "gpt-4-0314",
+      apiAliases: ["gpt-4"],
+      aliasDriftNote: {
+        zh: "gpt-4 浮动别名曾指向更新快照。",
+        en: "gpt-4 floating alias later routed to newer snapshots.",
+      },
+    };
+    const era = {
+      slug: "2023-gpt4-plateau",
+      order: 2,
+      period: "2023",
+      yearRange: [2023, 2023] as const,
+      title: { zh: "GPT-4 高原时代", en: "The GPT-4 Plateau" },
+      subtitle: { zh: "副标题", en: "Subtitle" },
+      summary: { zh: "摘要", en: "Summary" },
+      definingShift: { zh: "拐点", en: "Shift" },
+    };
+    const templatesBySlug = {
+      "pelican-svg": {
+        slug: "pelican-svg",
+        order: 1,
+        hall: "visual_spatial" as const,
+        renderMode: "svg" as const,
+        runtimePolicy: "svg-static" as const,
+        version: "1.0.0",
+        title: { zh: "骑自行车的鹈鹕 SVG", en: "Pelican on a Bicycle SVG" },
+        subtitle: { zh: "", en: "" },
+        watchFor: { zh: "", en: "" },
+      },
+    };
+    const exhibits = [
+      {
+        id: "gpt-4-0314--pelican-svg",
+        modelSlug: "gpt-4-0314",
+        templateSlug: "pelican-svg",
+        renderMode: "svg" as const,
+        title: { zh: "几何鹈鹕", en: "Geometric Pelican" },
+        excerpt: { zh: "", en: "" },
+        payload: "<svg/>",
+        proof: { payloadSha256: "a".repeat(64), sizeBytes: 12 },
+        provenanceTier: "tier3_relic" as const,
+        evidenceLevel: "E2" as const,
+        capturedAt: "2023-03-14",
+        verdict: "highlight" as const,
+        curatorNote: { zh: "", en: "" },
+      },
+    ];
+
+    const enProfile = buildModelSeoProfile({
+      model: baseModel,
+      era,
+      locale: "en",
+      exhibits,
+      templatesBySlug,
+      incomingCount: 2,
+    });
+    expect(enProfile.title).toContain("Retired Checkpoint");
+    expect(enProfile.description).toContain("2023.03.14");
+    expect(enProfile.description).toContain("2024.06.13");
+    expect(enProfile.description).toContain("Pelican on a Bicycle SVG");
+    expect(enProfile.keywords).toContain("GPT-4-0314");
+    expect(enProfile.keywords).toContain("GPT-4-0314 OpenAI");
+    expect(enProfile.keywords).toContain("gpt-4");
+    expect(enProfile.keywords).toContain("GPT-4-0314 Pelican on a Bicycle SVG");
+    expect(enProfile.faqItems).toHaveLength(4);
+
+    const faqLd = buildFaqPageJsonLd(enProfile.faqItems);
+    expect(faqLd["@type"]).toBe("FAQPage");
+    expect((faqLd.mainEntity as unknown[]).length).toBe(4);
+
+    const openWeightProfile = buildModelSeoProfile({
+      model: {
+        ...baseModel,
+        status: "active",
+        retiredAt: null,
+        openWeights: true,
+        slug: "deepseek-r1",
+        name: "DeepSeek-R1",
+      },
+      era,
+      locale: "zh",
+      exhibits,
+      templatesBySlug,
+      incomingCount: 0,
+    });
+    expect(openWeightProfile.title).toContain("开源权重");
+    expect(openWeightProfile.keywords).toContain("DeepSeek-R1 开源权重");
+    const zhFaq = buildModelFaqItems({
+      model: {
+        ...baseModel,
+        status: "active",
+        retiredAt: null,
+        openWeights: true,
+      },
+      era,
+      locale: "zh",
+      exhibits,
+      templatesBySlug,
+      incomingCount: 1,
+    });
+    expect(zhFaq[0]?.answer).toContain("现役可用");
   });
 });
 

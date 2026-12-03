@@ -362,7 +362,23 @@ export const UI_COPY = {
     selfVoice: { zh: "模型时代遗言", en: "Model Self-Epitaph" },
     sunsetNote: { zh: "谢幕注记", en: "Sunset Record" },
     specimensWall: { zh: "代表作与翻车标本墙", en: "Specimens & Quirk Wall" },
+    testedTemplatesTitle: {
+      zh: "同题实测索引",
+      en: "Signature Tests Captured",
+    },
     lineageTitle: { zh: "血脉谱系关联", en: "Model Lineage" },
+    outgoingLineageLabel: {
+      zh: "档案血脉关联",
+      en: "Recorded Model Lineage",
+    },
+    incomingLineageLabel: {
+      zh: "下游继承与同代引用",
+      en: "Successor & Incoming Citations",
+    },
+    qaSectionTitle: {
+      zh: "档案要点问答（Q&A）",
+      en: "Archival Dossier Q&A",
+    },
     archiveDetails: { zh: "模型档案参数", en: "Model Archival Specs" },
     paramsScale: { zh: "参数规模", en: "Parameter Scale" },
     contextWindow: { zh: "上下文窗口", en: "Context Window" },

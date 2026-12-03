@@ -1,11 +1,12 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、../components/ExhibitCard、../components/JsonLdScript、../lib/i18n、../lib/museum-server 与 ../lib/seo
- * [OUTPUT]: 导出策展志与悼念特展正文路由 /{-$locale}/journal/$slug
- * [POS]: apps/web/src/pages 的策展文章详情页，通过 createServerFn 按文章加载正文与关联展品，在正文内注入 Article+BreadcrumbList JSON-LD 并配置专属 PNG OG 海报
+ * [INPUT]: 依赖 @tanstack/react-router、../components/BreadcrumbNav、../components/ExhibitCard、../components/JsonLdScript、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [OUTPUT]: 导出策展志与悼念特展正文路由 /{-$locale}/journal/$slug（含可见面包屑、单语投影文章正文与精简展品卡）
+ * [POS]: apps/web/src/pages 的策展文章详情页，通过 createServerFn 按文章加载精简单语正文与关联展品，在正文内注入 Article+BreadcrumbList JSON-LD 并配置专属 PNG OG 海报
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { ExhibitCard } from "../components/ExhibitCard";
 import { JsonLdScript } from "../components/JsonLdScript";
 import {
@@ -27,7 +28,10 @@ import {
 export const Route = createFileRoute("/{-$locale}/journal/$slug")({
   loader: async ({ params }) => {
     const data = await getJournalDetailDataFn({
-      data: { slug: params.slug },
+      data: {
+        slug: params.slug,
+        locale: resolveLocale(params.locale),
+      },
     });
     if (!data) {
       throw notFound();
@@ -95,6 +99,18 @@ function JournalArticlePage() {
       <JsonLdScript
         id={`jsonld-article-${article.slug}-${locale}`}
         data={articleJsonLd}
+      />
+      <BreadcrumbNav
+        locale={locale}
+        items={[
+          { label: t(UI_COPY.nav.hall, locale), to: "/{-$locale}" },
+          { label: t(UI_COPY.nav.journal, locale), to: "/{-$locale}/journal" },
+          {
+            label: articleTitle,
+            to: "/{-$locale}/journal/$slug",
+            params: { slug: article.slug },
+          },
+        ]}
       />
       <header style={{ marginBottom: "2rem" }}>
         <div className="badge-row">

@@ -44,6 +44,7 @@ import {
   shuffleBlindOrder,
 } from "../src/lib/museum-types";
 import {
+  DATASET_LICENSE_URL,
   DEFAULT_ROBOTS,
   NOINDEX_ROBOTS,
   ORGANIZATION_LOGO_URL,
@@ -303,6 +304,8 @@ describe("Full-route SEO head & Schema.org JSON-LD builders", () => {
     });
     expect(dataset["@type"]).toBe("Dataset");
     expect(dataset.variableMeasured).toContain("pelican");
+    expect(dataset.license).toBe(DATASET_LICENSE_URL);
+    expect(dataset.creator).toBeDefined();
 
     const exhibit = buildExhibitJsonLd({
       locale: "zh",
@@ -315,11 +318,21 @@ describe("Full-route SEO head & Schema.org JSON-LD builders", () => {
       providerName: "OpenAI",
       templateTitle: "鹈鹕骑自行车",
       templateSlug: "pelican-svg",
+      templateDescription: "盲写坐标绘制鹈鹕骑自行车的空间几何基准数据集，用于对比历代模型。",
+      templateOriginAuthor: "Simon Willison",
       sha256: "a".repeat(64),
       ogImagePath: "/og/models/gpt-4-0314-zh.png",
     });
     expect(exhibit["@type"]).toBe("CreativeWork");
     expect(exhibit.identifier).toBe(`sha256:${"a".repeat(64)}`);
+    const basedOnDataset = exhibit.isBasedOn as Record<string, unknown>;
+    expect(basedOnDataset["@type"]).toBe("Dataset");
+    expect(String(basedOnDataset.description).length).toBeGreaterThanOrEqual(20);
+    expect(basedOnDataset.license).toBe(DATASET_LICENSE_URL);
+    expect(basedOnDataset.creator).toEqual({
+      "@type": "Person",
+      name: "Simon Willison",
+    });
 
     const modelLd = buildModelMonumentJsonLd({
       locale: "en",
@@ -405,6 +418,69 @@ describe("GEO llms*.txt, _headers & prerendered build verification", () => {
     );
     expect(zhHtml).toContain("座模型 ·");
     expect(zhHtml).not.toContain("github.com/modelapse");
+
+    // Verify single-CSS bundle & deploy artifact pruning in built client output.
+    const stylesheetMatches = zhHtml.match(/<link[^>]+rel="stylesheet"[^>]*>/g) ?? [];
+    expect(stylesheetMatches).toHaveLength(1);
+    expect(existsSync(resolve(DIST_CLIENT_DIR, "pages.json"))).toBe(false);
+    expect(existsSync(resolve(DIST_CLIENT_DIR, "og", "home-zh.svg"))).toBe(false);
+    expect(existsSync(resolve(DIST_CLIENT_DIR, "og", "home-zh.png"))).toBe(true);
+
+    // Verify detail, template, compare, and eras prerendered HTMLs no longer inline bloated sandboxes.
+    const orreryPath = resolve(
+      DIST_CLIENT_DIR,
+      "templates",
+      "celestial-orrery-3d",
+      "index.html",
+    );
+    if (existsSync(orreryPath)) {
+      const orreryHtml = readFileSync(orreryPath, "utf8");
+      expect(Buffer.byteLength(orreryHtml)).toBeLessThan(180_000);
+      expect(orreryHtml).toContain("<pre");
+      expect(orreryHtml).toContain("<code>");
+      expect(orreryHtml).toContain('aria-label="面包屑导航"');
+    }
+
+    const modelPath = resolve(
+      DIST_CLIENT_DIR,
+      "models",
+      "gpt-4-0314",
+      "index.html",
+    );
+    if (existsSync(modelPath)) {
+      const modelHtml = readFileSync(modelPath, "utf8");
+      expect(Buffer.byteLength(modelHtml)).toBeLessThan(200_000);
+      expect(modelHtml).toContain('name="keywords"');
+      expect(modelHtml).toContain('"@type":"FAQPage"');
+      expect(modelHtml).toContain('aria-label="面包屑导航"');
+    }
+
+    const exhibitPath = resolve(
+      DIST_CLIENT_DIR,
+      "exhibits",
+      "gpt-4-0314--pelican-svg",
+      "index.html",
+    );
+    if (existsSync(exhibitPath)) {
+      const exhibitHtml = readFileSync(exhibitPath, "utf8");
+      expect(exhibitHtml).toContain("<h2");
+      expect(exhibitHtml).toContain('aria-label="面包屑导航"');
+      const ldMatch = exhibitHtml.match(
+        /<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/,
+      );
+      expect(ldMatch).not.toBeNull();
+      const parsedLd = JSON.parse(
+        (ldMatch?.[1] ?? "").replaceAll("\\u003c", "<"),
+      ) as { "@graph"?: Array<Record<string, unknown>> };
+      const creativeWork = parsedLd["@graph"]?.find(
+        (node) => node["@type"] === "CreativeWork",
+      );
+      const dataset = creativeWork?.isBasedOn as Record<string, unknown> | undefined;
+      expect(dataset?.["@type"]).toBe("Dataset");
+      expect(String(dataset?.description ?? "").length).toBeGreaterThanOrEqual(50);
+      expect(dataset?.license).toBe(DATASET_LICENSE_URL);
+      expect(dataset?.creator).toBeDefined();
+    }
 
     if (existsSync(sitemapPath)) {
       const sitemap = readFileSync(sitemapPath, "utf8");

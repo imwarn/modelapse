@@ -1,12 +1,13 @@
 /**
- * [INPUT]: 依赖 @tanstack/react-router、../components/ExhibitStageView、../components/JsonLdScript、../components/ProofDrawer、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
- * [OUTPUT]: 导出单件展品沉浸鉴赏页路由 /{-$locale}/exhibits/$exhibitId
+ * [INPUT]: 依赖 @tanstack/react-router、../components/BreadcrumbNav、../components/ExhibitStageView、../components/JsonLdScript、../components/ProofDrawer、../components/SpecimenBadges、../lib/i18n、../lib/museum-server 与 ../lib/seo
+ * [OUTPUT]: 导出单件展品沉浸鉴赏页路由 /{-$locale}/exhibits/$exhibitId（含可见面包屑与语义化 h2 章节标题）
  * [POS]: apps/web/src/pages 的展品细节鉴赏台，通过 createServerFn 按展品 ID 加载单件标本与存证信息，在正文内注入 CreativeWork+BreadcrumbList JSON-LD 并复用对应模型 PNG OG 海报
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { resolveTemplateTier } from "@modelapse/domain";
+import { BreadcrumbNav } from "../components/BreadcrumbNav";
 import { ExhibitStageView } from "../components/ExhibitStageView";
 import { JsonLdScript } from "../components/JsonLdScript";
 import { ProofDrawer } from "../components/ProofDrawer";
@@ -36,7 +37,10 @@ import {
 export const Route = createFileRoute("/{-$locale}/exhibits/$exhibitId")({
   loader: async ({ params }) => {
     const data = await getExhibitDetailDataFn({
-      data: { exhibitId: params.exhibitId },
+      data: {
+        exhibitId: params.exhibitId,
+        locale: resolveLocale(params.locale),
+      },
     });
     if (!data) {
       throw notFound();
@@ -57,12 +61,24 @@ export const Route = createFileRoute("/{-$locale}/exhibits/$exhibitId")({
       });
     }
     const model = loaderData.model;
-    const title = `${t(exhibit.title, locale)} — ${model?.name ?? exhibit.modelSlug}`;
+    const template = loaderData.template;
+    const modelLabel = model?.name ?? exhibit.modelSlug;
+    const templateLabel = template
+      ? t(template.title, locale)
+      : exhibit.templateSlug;
+    const title = `${t(exhibit.title, locale)} — ${modelLabel} | ${templateLabel}`;
+    const keywords = [
+      modelLabel,
+      templateLabel,
+      exhibit.id,
+      model?.checkpointId ?? "",
+    ].filter(Boolean);
     return buildRouteHead({
       locale,
       path: `/exhibits/${exhibit.id}`,
       title,
       description: t(exhibit.curatorNote, locale),
+      keywords,
       ogImagePath: `/og/models/${exhibit.modelSlug}-${locale}.png`,
       ogImageAlt: `${title} · Modelapse`,
     });
@@ -86,6 +102,8 @@ function ExhibitDetailPage() {
       providerName: model?.provider.name ?? null,
       templateTitle: template ? t(template.title, locale) : null,
       templateSlug: exhibit.templateSlug,
+      templateDescription: template ? t(template.curatorialNote, locale) : null,
+      templateOriginAuthor: template?.origin.author ?? null,
       sha256: exhibit.proof.payloadSha256,
       ogImagePath,
     }),
@@ -104,6 +122,31 @@ function ExhibitDetailPage() {
       <JsonLdScript
         id={`jsonld-exhibit-${exhibit.id}-${locale}`}
         data={exhibitJsonLd}
+      />
+      <BreadcrumbNav
+        locale={locale}
+        items={[
+          { label: t(UI_COPY.nav.hall, locale), to: "/{-$locale}" },
+          ...(model
+            ? [
+                {
+                  label: model.name,
+                  to: "/{-$locale}/models/$modelSlug" as const,
+                  params: { modelSlug: model.slug },
+                },
+              ]
+            : [
+                {
+                  label: t(UI_COPY.nav.models, locale),
+                  to: "/{-$locale}/models" as const,
+                },
+              ]),
+          {
+            label: t(exhibit.title, locale),
+            to: "/{-$locale}/exhibits/$exhibitId",
+            params: { exhibitId: exhibit.id },
+          },
+        ]}
       />
       <header style={{ marginBottom: "1.5rem" }}>
         <div className="badge-row">
@@ -179,6 +222,12 @@ function ExhibitDetailPage() {
         aria-label={locale === "en" ? "Curatorial commentary" : "策展人评注"}
       >
         <div className="plate-card__body">
+          <h2
+            className="section-title"
+            style={{ fontSize: "1.35rem", margin: 0 }}
+          >
+            {locale === "en" ? "Curatorial Commentary" : "策展人评注"}
+          </h2>
           <p style={{ margin: 0, fontSize: "1rem", lineHeight: 1.75 }}>
             {t(exhibit.curatorNote, locale)}
           </p>

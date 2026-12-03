@@ -6,7 +6,7 @@
  */
 
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
-import { resolveTemplateTier, type MuseumExhibit } from "@modelapse/domain";
+import { resolveTemplateTier } from "@modelapse/domain";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ExhibitStageView } from "../components/ExhibitStageView";
 import { JsonLdScript } from "../components/JsonLdScript";
@@ -31,6 +31,7 @@ import {
   filterAvailableComparePresets,
   selectCompareExhibits,
   shuffleBlindOrder,
+  type StageExhibitDTO,
 } from "../lib/museum-types";
 import {
   buildBreadcrumbJsonLd,
@@ -54,15 +55,28 @@ export const Route = createFileRoute("/{-$locale}/compare")({
     template: typeof search.template === "string" ? search.template : undefined,
     models: typeof search.models === "string" ? search.models : undefined,
   }),
-  loader: () => getCompareBootstrapFn(),
+  loader: ({ params }) =>
+    getCompareBootstrapFn({ data: { locale: resolveLocale(params.locale) } }),
   head: ({ params }) => {
     const locale = resolveLocale(params.locale);
-    const title = t(UI_COPY.compare.title, locale);
+    const title =
+      locale === "en"
+        ? "Side-by-Side AI Model Comparison Arena"
+        : "AI 模型跨代同题横评对决台";
     return buildRouteHead({
       locale,
       path: "/compare",
       title,
       description: t(UI_COPY.compare.lead, locale),
+      keywords:
+        locale === "en"
+          ? [
+              "AI model comparison",
+              "LLM blind test",
+              "Pelican SVG comparison",
+              "retired vs active LLM",
+            ]
+          : ["AI 模型横向对比", "大模型同题盲测", "退役模型与新代旗舰实测"],
       ogImagePath: `/og/compare-${locale}.png`,
       ogImageAlt: `${title} · Modelapse`,
     });
@@ -123,7 +137,7 @@ function CompareStagePage() {
   } = Route.useLoaderData();
 
   const [exhibitsByTemplate, setExhibitsByTemplate] = useState<
-    Readonly<Record<string, readonly MuseumExhibit[]>>
+    Readonly<Record<string, readonly StageExhibitDTO[]>>
   >(() =>
     initialTemplateSlug
       ? { [initialTemplateSlug]: initialExhibits }
@@ -243,7 +257,7 @@ function CompareStagePage() {
     const byId = new Map(selectedExhibits.map((item) => [item.id, item]));
     const ordered = blindOrder
       .map((id) => byId.get(id))
-      .filter((item): item is MuseumExhibit => item !== undefined);
+      .filter((item): item is StageExhibitDTO => item !== undefined);
     return ordered.length === selectedExhibits.length
       ? ordered
       : selectedExhibits;
@@ -585,7 +599,9 @@ function CompareStagePage() {
               <VersionBadge version={template.version} />
             </div>
           </div>
-          <pre>{template.prompt}</pre>
+          <pre tabIndex={0} role="region" aria-label={t(template.title, locale)}>
+            <code>{template.prompt}</code>
+          </pre>
           {activeTier === "frontier" ? (
             <p className="frontier-scope-note">
               {t(UI_COPY.templates.frontierScopeBanner, locale)}
