@@ -7892,10 +7892,10 @@
       "preservation": {
         "priority": "P0",
         "reason": {
-          "zh": "【43 天倒计时】Structured Outputs 里程碑快照 gpt-4o-2024-08-06 将于 2027-01-14 在 OpenAI 直连关停（Azure OpenAI 延至 2027-04-14，须设 NoAutoUpgrade），须锁定日期 ID 完成 E4 采录。",
-          "en": "CRITICAL (43 days on OpenAI direct; Azure extends to 2027-04-14 with NoAutoUpgrade): Capture pinned gpt-4o-2024-08-06 (Structured Outputs milestone) before 2027-01-14."
+          "zh": "【已于 2026-12-03 第六辑 B 轮完成 13/13 全满 E4 Ed25519 封存】实测 OpenAI `/v1/models` 核验 `shutdown_date: 2027-01-14`，直连锁定 `gpt-4o-2024-08-06` 零漂移归档，晋升纪念碑 #50。",
+          "en": "ARCHIVED 13/13 COMPLETE (2026-12-03 Wave-6B): Live `/v1/models` verified `shutdown_date: 2027-01-14`; pinned `gpt-4o-2024-08-06` with zero drift under E4 Ed25519 attestation (Monument #50)."
         },
-        "captureChannel": "e4_direct_api",
+        "captureChannel": "archived_complete",
         "sunsetDeadline": "2027-01-14"
       },
       "sources": [
@@ -13127,10 +13127,10 @@
       "preservation": {
         "priority": "P0",
         "reason": {
-          "zh": "已公告停服倒计时（截止 2027-01-14），尚未在 Modelapse 完成全量采集，须列为 P0 优先级立即通过 E4 官方接口封存。",
-          "en": "IMMINENT SHUTDOWN 2027-01-14 (deprecated 2026-10-14); capture before January 2027 retirement."
+          "zh": "【已于 2026-12-03 第六辑 B 轮完成 13/13 全满 E4 Ed25519 封存】实测 OpenAI `/v1/models` 核验 `shutdown_date: 2027-01-14`，直连锁定 `gpt-4.1-mini-2025-04-14` 零漂移归档，晋升纪念碑 #51。",
+          "en": "ARCHIVED 13/13 COMPLETE (2026-12-03 Wave-6B): Live `/v1/models` verified `shutdown_date: 2027-01-14`; pinned `gpt-4.1-mini-2025-04-14` with zero drift under E4 Ed25519 attestation (Monument #51)."
         },
-        "captureChannel": "e4_direct_api",
+        "captureChannel": "archived_complete",
         "sunsetDeadline": "2027-01-14"
       },
       "sources": [
@@ -16970,10 +16970,10 @@
       "preservation": {
         "priority": "P0",
         "reason": {
-          "zh": "【120 天倒计时】OpenAI 直连 API 将于 2027-04-01 停服 gpt-5.1（替代者 gpt-6-sol；Azure Gov 延至 2027-07-13），须排期完成 13/13 E4 封存。",
-          "en": "URGENT (120 days on OpenAI direct; Azure Gov extends to 2027-07-13): Capture all 13 templates on gpt-5.1 before 2027-04-01 shutdown."
+          "zh": "【已于 2026-12-03 第六辑 B 轮完成 13/13 全满 E4 Ed25519 封存】实测 OpenAI `/v1/models` 核验 `shutdown_date: 2027-04-01`，直连锁定 `gpt-5.1-2025-11-13` 零漂移归档，晋升纪念碑 #53。",
+          "en": "ARCHIVED 13/13 COMPLETE (2026-12-03 Wave-6B): Live `/v1/models` verified `shutdown_date: 2027-04-01`; pinned `gpt-5.1-2025-11-13` with zero drift under E4 Ed25519 attestation (Monument #53)."
         },
-        "captureChannel": "e4_direct_api",
+        "captureChannel": "archived_complete",
         "sunsetDeadline": "2027-04-01"
       },
       "sources": [
@@ -18630,10 +18630,10 @@
       "preservation": {
         "priority": "P0",
         "reason": {
-          "zh": "【120 天倒计时】专用代理编程快照 gpt-5.3-codex 将于 2027-04-01 退役，在 retro-racer、spinning-hexagon、pixel-lock 与 3D 天体仪上极具对照价值，须按期完成 E4 实采。",
-          "en": "URGENT (120 days left): Agentic coding specialist gpt-5.3-codex retires 2027-04-01; high archival value across coding, physics, and 3D sandbox templates."
+          "zh": "【已于 2026-12-03 第六辑 B 轮完成 13/13 全满 E4 Ed25519 封存】实测 OpenAI `/v1/models` 核验 `shutdown_date: 2027-04-01`，直连锁定 `gpt-5.3-codex` 零漂移归档，晋升纪念碑 #54（OpenAI 14/14 退役文本/推理模型 100% 清扫完毕）。",
+          "en": "ARCHIVED 13/13 COMPLETE (2026-12-03 Wave-6B): Live `/v1/models` verified `shutdown_date: 2027-04-01`; pinned `gpt-5.3-codex` with zero drift under E4 Ed25519 attestation (Monument #54; completes 14/14 OpenAI sunset text/reasoning sweep)."
         },
-        "captureChannel": "e4_direct_api",
+        "captureChannel": "archived_complete",
         "sunsetDeadline": "2027-04-01"
       },
       "sources": [
@@ -19074,10 +19074,10 @@
       "preservation": {
         "priority": "P0",
         "reason": {
-          "zh": "【120 天倒计时】超低成本闭源小模型 gpt-5.4-nano 将于 2027-04-01 退役（替代者 gpt-6-luna），极低预算即可完成全套 13 题 E4 留痕。",
-          "en": "URGENT (120 days left): Ultra-low-cost closed checkpoint gpt-5.4-nano retires 2027-04-01; negligible token budget for full 13/13 archival capture."
+          "zh": "【已于 2026-12-03 第六辑 B 轮完成 13/13 全满 E4 Ed25519 封存】实测 OpenAI `/v1/models` 核验 `shutdown_date: 2027-04-01`，直连锁定 `gpt-5.4-nano-2026-03-17` 零漂移归档，晋升纪念碑 #52。",
+          "en": "ARCHIVED 13/13 COMPLETE (2026-12-03 Wave-6B): Live `/v1/models` verified `shutdown_date: 2027-04-01`; pinned `gpt-5.4-nano-2026-03-17` with zero drift under E4 Ed25519 attestation (Monument #52)."
         },
-        "captureChannel": "e4_direct_api",
+        "captureChannel": "archived_complete",
         "sunsetDeadline": "2027-04-01"
       },
       "sources": [
@@ -20282,8 +20282,8 @@
       "preservation": {
         "priority": "P1",
         "reason": {
-          "zh": "现役闭源前沿代表快照，拥有明确代际特征与锁定模型 ID，建议趁接口稳定期尽早通过 E4 官方 API 留痕。",
-          "en": "Active transitional lightweight model; lower urgency than Sol/Terra but vulnerable as GPT-6 Luna undercuts it."
+          "zh": "现役闭源前沿代表快照，拥有明确代际特征与锁定模型 ID，建议趁接口稳定期尽早通过 E4 官方 API 留痕。（2026-12-03 实测 OpenAI API `/v1/models` 返回 `shutdown_date: null`。）",
+          "en": "Active transitional lightweight model; lower urgency than Sol/Terra but vulnerable as GPT-6 Luna undercuts it. (2026-12-03 live OpenAI `/v1/models` check reports `shutdown_date: null`.)"
         },
         "captureChannel": "e4_direct_api",
         "sunsetDeadline": null
@@ -20393,8 +20393,8 @@
       "preservation": {
         "priority": "P0",
         "reason": {
-          "zh": "易失性预览快照或濒临退役的代际末班车端点，存在随时关停或静默路由漂移风险，须立即通过 E4 直连封存。",
-          "en": "Phasing out of professional/Codex rotations in late 2026; capture before endpoint closure."
+          "zh": "易失性预览快照或濒临退役的代际末班车端点，存在随时关停或静默路由漂移风险，须立即通过 E4 直连封存。（2026-12-03 实测 OpenAI API `/v1/models` 返回 `shutdown_date: null`。）",
+          "en": "Phasing out of professional/Codex rotations in late 2026; capture before endpoint closure. (2026-12-03 live OpenAI `/v1/models` check reports `shutdown_date: null`.)"
         },
         "captureChannel": "e4_direct_api",
         "sunsetDeadline": null

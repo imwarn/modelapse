@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Pure Canvas 3D Orrery</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #000;
+        color: #ddd;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        height: 100%;
+        width: 100%;
+    }
+    #orrery {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        background: #000;
+        cursor: grab;
+        touch-action: none;
+    }
+    #orrery.dragging {
+        cursor: grabbing;
+    }
+    #controls {
+        position: fixed;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(10,10,20,0.85);
+        border-radius: 999px;
+        padding: 4px 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.7);
+        backdrop-filter: blur(6px);
+    }
+    #controls button {
+        background: radial-gradient(circle at 30% 20%, #666, #222);
+        border: 1px solid #888;
+        color: #eee;
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 11px;
+        cursor: pointer;
+        outline: none;
+    }
+    #controls button:hover {
+        background: radial-gradient(circle at 30% 20%, #888, #333);
+    }
+    #controls button:active {
+        background: radial-gradient(circle at 30% 20%, #444, #000);
+    }
+    #speedLabel {
+        min-width: 60px;
+        text-align: center;
+        color: #bbb;
+    }
+</style>
+</head>
+<body>
+<canvas id="orrery"></canvas>
+
+<div id="controls">
+    <button id="slower">−</button>
+    <button id="playPause">Pause</button>
+    <button id="faster">＋</button>
+    <span id="speedLabel">1.0×</span>
+</div>
+
+<script>
+(() => {
+    const canvas = document.getElementById('orrery');
+    const ctx = canvas.getContext('2d');
+
+    // Resize handling
+    function resize() {
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = canvas.clientWidth * ratio;
+        canvas.height = canvas.clientHeight * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Camera parameters
+    let camDist = 220;
+    let yaw = 0.7;      // horizontal rotation
+    let pitch = -0.4;   // vertical rotation (clamped)
+    const minPitch = -1.4;
+    const maxPitch = 1.4;
+
+    // Interaction
+    let isDragging = false;
+    let lastX = 0, lastY = 0;
+
+    canvas.addEventListener('pointerdown', e => {
+        isDragging = true;
+        canvas.setPointerCapture(e.pointerId);
+        canvas.classList.add('dragging');
+        lastX = e.clientX;
+        lastY = e.clientY;
+    });
+
+    canvas.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        const rotSpeed = 0.008;
+        yaw += dx * rotSpeed;
+        pitch += dy * rotSpeed;
+        if (pitch < minPitch) pitch = minPitch;
+        if (pitch > maxPitch) pitch = maxPitch;
+    });
+
+    canvas.addEventListener('pointerup', e => {
+        isDragging = false;
+        canvas.releasePointerCapture(e.pointerId);
+        canvas.classList.remove('dragging');
+    });
+    canvas.addEventListener('pointercancel', () => {
+        isDragging = false;
+        canvas.classList.remove('dragging');
+    });
+
+    canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const zoomSpeed = 0.15;
+        camDist *= 1 + Math.sign(e.deltaY) * zoomSpeed;
+        if (camDist < 80) camDist = 80;
+        if (camDist > 600) camDist = 600;
+    }, { passive: false });
+
+    // Time and animation
+    let lastTime = performance.now();
+    let simTime = 0;
+    let timeSpeed = 1;        // simulation speed factor
+    let isPlaying = true;
+
+    // Simple random starfield
+    const stars = [];
+    function initStars() {
+        stars.length = 0;
+        const count = 200;
+        for (let i = 0; i < count; i++) {
+            stars.push({
+                x: Math.random(),
+                y: Math.random(),
+                r: 0.5 + Math.random() * 1.1,
+                a: 0.2 + Math.random() * 0.6
+            });
+        }
+    }
+    initStars();
+
+    // Scene definition
+    const sun = {
+        radius: 18,
+        color: '#ffdd66'
+    };
+
+    // Planets (arbitrary stylized system)
+    const planets = [
+        {
+            name: 'Mercury',
+            orbitRadius: 35,
+            radius: 3.5,
+            color: '#c9b08a',
+            period: 12,  // seconds per orbit
+            phase: 0.2,
+            inclination: 0.03,
+        },
+        {
+            name: 'Venus',
+            orbitRadius: 55,
+            radius: 5,
+            color: '#e0c191',
+            period: 20,
+            phase: 1.0,
+            inclination: -0.04,
+        },
+        {
+            name: 'Earth',
+            orbitRadius: 78,
+            radius: 5.3,
+            color: '#5aa9ff',
+            period: 32,
+            phase: 2.3,
+            inclination: 0.02,
+        },
+        {
+            // Moon as separate body orbiting Earth
+            name: 'Moon',
+            orbitRadius: 10,
+            radius: 1.5,
+            color: '#dddddd',
+            period: 6,
+            phase: 0.0,
+            inclination: 0.08,
+            isMoon: true,
+            parentName: 'Earth'
+        },
+        {
+            name: 'Mars',
+            orbitRadius: 110,
+            radius: 4.3,
+            color: '#ff8458',
+            period: 50,
+            phase: 3.1,
+            inclination: -0.06,
+        },
+        {
+            name: 'Saturn',
+            orbitRadius: 150,
+            radius: 7.5,
+            color: '#f6e0b5',
+            period: 80,
+            phase: 1.4,
+            inclination: 0.05,
+            hasRings: true,
+            ringInner: 11,
+            ringOuter: 17
+        },
+        {
+            name: 'Neptune',
+            orbitRadius: 190,
+            radius: 6.2,
+            color: '#6ea6ff',
+            period: 120,
+            phase: 4.0,
+            inclination: -0.03,
+        }
+    ];
+
+    const nameToPlanet = {};
+    planets.forEach(p => { nameToPlanet[p.name] = p; });
+
+    // Basic 3D transforms
+    function rotateY(v, angle) {
+        const c = Math.cos(angle), s = Math.sin(angle);
+        const x = v.x * c + v.z * s;
+        const z = -v.x * s + v.z * c;
+        return { x, y: v.y, z };
+    }
+    function rotateX(v, angle) {
+        const c = Math.cos(angle), s = Math.sin(angle);
+        const y = v.y * c - v.z * s;
+        const z = v.y * s + v.z * c;
+        return { x: v.x, y, z };
+    }
+
+    function worldToCamera(v) {
+        // Apply camera rotations (inverse: rotate world opposite to camera)
+        let r = rotateY(v, -yaw);
+        r = rotateX(r, -pitch);
+        // Move everything away from camera
+        return { x: r.x, y: r.y, z: r.z + camDist };
+    }
+
+    function project(vCam) {
+        if (vCam.z <= 0.1) return null;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const f = h * 0.9; // focal length
+        const sx = w * 0.5 + (vCam.x * f) / vCam.z;
+        const sy = h * 0.5 - (vCam.y * f) / vCam.z;
+        const scale = f / vCam.z;
+        return { x: sx, y: sy, scale };
+    }
+
+    // UI controls
+    const btnPlayPause = document.getElementById('playPause');
+    const btnSlower = document.getElementById('slower');
+    const btnFaster = document.getElementById('faster');
+    const speedLabel = document.getElementById('speedLabel');
+
+    function updateSpeedLabel() {
+        speedLabel.textContent = timeSpeed.toFixed(1) + '×';
+    }
+
+    btnPlayPause.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        btnPlayPause.textContent = isPlaying ? 'Pause' : 'Play';
+    });
+    btnSlower.addEventListener('click', () => {
+        timeSpeed /= 1.4;
+        if (timeSpeed < 0.1) timeSpeed = 0.1;
+        updateSpeedLabel();
+    });
+    btnFaster.addEventListener('click', () => {
+        timeSpeed *= 1.4;
+        if (timeSpeed > 20) timeSpeed = 20;
+        updateSpeedLabel();
+    });
+    updateSpeedLabel();
+
+    // Scene update
+    function computePlanetPositions() {
+        const results = [];
+        const earthWorld = {};
+        for (const p of planets) {
+            let center = { x: 0, y: 0, z: 0 };
+
+            if (p.isMoon) {
+                const parent = nameToPlanet[p.parentName];
+                const parentRec = results.find(r => r.name === parent.name);
+                if (parentRec) center = parentRec.world;
+            }
+
+            const angle = (simTime / p.period) * Math.PI * 2 + p.phase;
+            const r = p.orbitRadius;
+            let pos = {
+                x: Math.cos(angle) * r,
+                y: 0,
+                z: Math.sin(angle) * r
+            };
+            if (p.inclination) {
+                pos = rotateX(pos, p.inclination);
+            }
+            // Add center for moons
+            pos = { x: pos.x + center.x, y: pos.y + center.y, z: pos.z + center.z };
+            results.push({
+                name: p.name,
+                conf: p,
+                world: pos
+            });
+            if (p.name === 'Earth') earthWorld.pos = pos;
+        }
+        return results;
+    }
+
+    function drawBackground() {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        // Space gradient
+        const g = ctx.createRadialGradient(
+            w * 0.5, h * 0.5, 0,
+            w * 0.5, h * 0.5, Math.max(w, h) * 0.8
+        );
+        g.addColorStop(0, '#020312');
+        g.addColorStop(1, '#000000');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        // Stars
+        ctx.save();
+        ctx.fillStyle = '#ffffff';
+        for (const s of stars) {
+            const x = s.x * w;
+            const y = s.y * h;
+            ctx.globalAlpha = s.a;
+            ctx.beginPath();
+            ctx.arc(x, y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+    }
+
+    function drawOrbits(planetData) {
+        const brass = 'rgba(212,184,110,0.45)';
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = brass;
+        const steps = 80;
+
+        // Collect distinct orbital radii (excluding moon)
+        const radii = [];
+        for (const p of planets) {
+            if (p.isMoon) continue;
+            radii.push(p.orbitRadius);
+        }
+
+        for (const r of radii) {
+            ctx.beginPath();
+            let started = false;
+            for (let i = 0; i <= steps; i++) {
+                const a = (i / steps) * Math.PI * 2;
+                let v = { x: Math.cos(a) * r, y: 0, z: Math.sin(a) * r };
+                v = worldToCamera(v);
+                const p = project(v);
+                if (!p) continue;
+                if (!started) {
+                    ctx.moveTo(p.x, p.y);
+                    started = true;
+                } else {
+                    ctx.lineTo(p.x, p.y);
+                }
+            }
+            if (started) ctx.stroke();
+        }
+    }
+
+    function drawSun(sunCam, sunProj) {
+        if (!sunProj) return;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+
+        // Glow
+        const glowRadius = sun.radius * sunProj.scale * 4;
+        const gGlow = ctx.createRadialGradient(
+            sunProj.x, sunProj.y, 0,
+            sunProj.x, sunProj.y, glowRadius
+        );
+        gGlow.addColorStop(0, 'rgba(255, 250, 210, 1.0)');
+        gGlow.addColorStop(0.3, 'rgba(255, 220, 120, 0.9)');
+        gGlow.addColorStop(0.8, 'rgba(255, 140, 40, 0.0)');
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = gGlow;
+        ctx.beginPath();
+        ctx.arc(sunProj.x, sunProj.y, glowRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Core
+        const coreRadius = sun.radius * sunProj.scale;
+        const gCore = ctx.createRadialGradient(
+            sunProj.x, sunProj.y, 0,
+            sunProj.x, sunProj.y, coreRadius
+        );
+        gCore.addColorStop(0, '#ffffff');
+        gCore.addColorStop(0.3, '#ffeec0');
+        gCore.addColorStop(1, '#ffb020');
+        ctx.fillStyle = gCore;
+        ctx.beginPath();
+        ctx.arc(sunProj.x, sunProj.y, coreRadius, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    function drawRing(planet, planetCam, planetProj) {
+        const conf = planet.conf;
+        const steps = 80;
+        const inner = conf.ringInner;
+        const outer = conf.ringOuter;
+
+        const outerPts = [];
+        const innerPts = [];
+
+        for (let i = 0; i <= steps; i++) {
+            const a = (i / steps) * Math.PI * 2;
+            // Ring lies roughly in orbital plane (XY) around the planet
+            let vOuter = {
+                x: planet.world.x + Math.cos(a) * outer,
+                y: planet.world.y,
+                z: planet.world.z + Math.sin(a) * outer
+            };
+            let vInner = {
+                x: planet.world.x + Math.cos(a) * inner,
+                y: planet.world.y,
+                z: planet.world.z + Math.sin(a) * inner
+            };
+            vOuter = worldToCamera(vOuter);
+            vInner = worldToCamera(vInner);
+            const pOuter = project(vOuter);
+            const pInner = project(vInner);
+            if (!pOuter || !pInner) continue;
+            outerPts.push(pOuter);
+            innerPts.push(pInner);
+        }
+
+        if (outerPts.length < 2 || innerPts.length < 2) return;
+
+        // Semi-transparent ring fill
+        ctx.save();
+        const color = ctx.createLinearGradient(
+            planetProj.x - 30, planetProj.y - 10,
+            planetProj.x + 30, planetProj.y + 10
+        );
+        color.addColorStop(0, 'rgba(240,230,210,0.05)');
+        color.addColorStop(0.4, 'rgba(240,230,210,0.4)');
+        color.addColorStop(0.6, 'rgba(220,210,190,0.5)');
+        color.addColorStop(1, 'rgba(240,230,210,0.05)');
+        ctx.fillStyle = color;
+        ctx.strokeStyle = 'rgba(240,230,210,0.4)';
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        // outer loop
+        ctx.moveTo(outerPts[0].x, outerPts[0].y);
+        for (let i = 1; i < outerPts.length; i++) {
+            ctx.lineTo(outerPts[i].x, outerPts[i].y);
+        }
+        // inner loop (reverse)
+        for (let i = innerPts.length - 1; i >= 0; i--) {
+            ctx.lineTo(innerPts[i].x, innerPts[i].y);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawPlanet(planet, sunProj) {
+        const conf = planet.conf;
+        const vCam = planet.cam;
+        const proj = planet.proj;
+        if (!proj) return;
+
+        const screenRadius = conf.radius * proj.scale;
+        if (screenRadius < 0.5) return;
+
+        // Lighting: simple spherical shading toward sun direction in screen space
+        let highlightX = proj.x;
+        let highlightY = proj.y;
+        if (sunProj) {
+            const dx = proj.x - sunProj.x;
+            const dy = proj.y - sunProj.y;
+            const len = Math.sqrt(dx*dx + dy*dy) || 1;
+            const nx = dx / len;
+            const ny = dy / len;
+            const offset = screenRadius * 0.5;
+            highlightX = proj.x - nx * offset;
+            highlightY = proj.y - ny * offset;
+        }
+
+        const g = ctx.createRadialGradient(
+            highlightX, highlightY, screenRadius * 0.1,
+            proj.x, proj.y, screenRadius
+        );
+        // Base color
+        const base = conf.color;
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.1, base);
+        g.addColorStop(1, '#000000');
+
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(proj.x, proj.y, screenRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle rim light
+        ctx.save();
+        ctx.globalAlpha = 0.18;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        ctx.arc(proj.x, proj.y, screenRadius + 0.8, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function frame(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        if (isPlaying) simTime += dt * timeSpeed;
+
+        drawBackground();
+
+        // Sun in world space at origin
+        const sunCam = worldToCamera({ x: 0, y: 0, z: 0 });
+        const sunProj = project(sunCam);
+
+        const planetData = computePlanetPositions();
+
+        // Compute camera + projection for planets
+        for (const p of planetData) {
+            const cam = worldToCamera(p.world);
+            const proj = project(cam);
+            p.cam = cam;
+            p.proj = proj;
+        }
+
+        // Orbits (brass rings)
+        drawOrbits(planetData);
+
+        // Sun (glow drawn behind everything else)
+        drawSun(sunCam, sunProj);
+
+        // Sort by depth (far to near)
+        planetData.sort((a, b) => (b.cam.z - a.cam.z));
+
+        // Draw rings first for ringed planets (so planet disc can occlude)
+        for (const p of planetData) {
+            if (p.conf.hasRings && p.proj) {
+                drawRing(p, p.cam, p.proj);
+            }
+        }
+
+        // Draw planet bodies
+        for (const p of planetData) {
+            drawPlanet(p, sunProj);
+        }
+
+        requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

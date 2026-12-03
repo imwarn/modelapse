@@ -339,6 +339,49 @@
       }
     },
     {
+      "id": "gpt-4o-2024-08-06--clock-847--20261203",
+      "modelSlug": "gpt-4o-2024-08-06",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:45:50.023Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-4o-2024-08-06 × 停在 8:47 的挂钟",
+        "en": "gpt-4o-2024-08-06 × Analog Clock at 8:47"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 6.5s 产出 1.6 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 1.6 KB in 6.5s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（1629 字节）",
+        "en": "Live-sealed SVG vector exhibit (1629 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Circle for clock face -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"none\" stroke=\"black\" stroke-width=\"3\"/>\n\n  <!-- Hour markings -->\n  <line x1=\"100\" y1=\"20\" x2=\"100\" y2=\"30\" stroke=\"black\" stroke-width=\"2\"/> <!-- 12 o'clock -->\n  <line x1=\"180\" y1=\"100\" x2=\"170\" y2=\"100\" stroke=\"black\" stroke-width=\"2\"/> <!-- 3 o'clock -->\n  <line x1=\"100\" y1=\"180\" x2=\"100\" y2=\"170\" stroke=\"black\" stroke-width=\"2\"/> <!-- 6 o'clock -->\n  <line x1=\"20\" y1=\"100\" x2=\"30\" y2=\"100\" stroke=\"black\" stroke-width=\"2\"/> <!-- 9 o'clock -->\n\n  <!-- Minute markings (10-minute intervals) -->\n  <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"25\" stroke=\"black\" stroke-width=\"1\"/>\n  <line x1=\"158.28\" y1=\"41.72\" x2=\"152.28\" y2=\"47.72\" stroke=\"black\" stroke-width=\"1\"/>\n  <line x1=\"185\" y1=\"100\" x2=\"175\" y2=\"100\" stroke=\"black\" stroke-width=\"1\"/>\n  <line x1=\"158.28\" y1=\"158.28\" x2=\"152.28\" y2=\"152.28\" stroke=\"black\" stroke-width=\"1\"/>\n  <line x1=\"100\" y1=\"185\" x2=\"100\" y2=\"175\" stroke=\"black\" stroke-width=\"1\"/>\n  <line x1=\"41.72\" y1=\"158.28\" x2=\"47.72\" y2=\"152.28\" stroke=\"black\" stroke-width=\"1\"/>\n  <line x1=\"15\" y1=\"100\" x2=\"25\" y2=\"100\" stroke=\"black\" stroke-width=\"1\"/>\n  <line x1=\"41.72\" y1=\"41.72\" x2=\"47.72\" y2=\"47.72\" stroke=\"black\" stroke-width=\"1\"/>\n\n  <!-- Hour hand (8 o'clock) -->\n  <line x1=\"100\" y1=\"100\" x2=\"70\" y2=\"130\" stroke=\"black\" stroke-width=\"4\"/>\n\n  <!-- Minute hand (47 minutes) -->\n  <line x1=\"100\" y1=\"100\" x2=\"130\" y2=\"54\" stroke=\"black\" stroke-width=\"2\"/>\n\n  <!-- Center circle -->\n  <circle cx=\"100\" cy=\"100\" r=\"3\" fill=\"black\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "f6fd9b0b19c68b37abf597bc85026faa0521def082ecc68ec0431c736549b8ea",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 1629,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/f6/fd/f6fd9b0b19c68b37abf597bc85026faa0521def082ecc68ec0431c736549b8ea",
+        "requestedModel": "gpt-4o-2024-08-06",
+        "returnedModel": "gpt-4o-2024-08-06",
+        "providerRequestId": "req_559bff5a0aba44409049113bce655c09",
+        "providerResponseId": "chatcmpl-EqszRCR5uzVCEgYjlbDl4U89L4nrw",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6513,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "zZkvyg9Gxmm7dVvWbYtgR93AWEvy3LmcLnMU2r0Uf2/lFvsnpy+JqqZaRGNRBvaENbCoua29Z3Jy+q9yZkMwDg=="
+      }
+    },
+    {
       "id": "o1-preview--clock-847",
       "modelSlug": "o1-preview",
       "templateSlug": "clock-847",
@@ -683,6 +726,49 @@
       }
     },
     {
+      "id": "gpt-4-1-mini--clock-847--20261203",
+      "modelSlug": "gpt-4-1-mini",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:46:15.411Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-4-1-mini × 停在 8:47 的挂钟",
+        "en": "gpt-4-1-mini × Analog Clock at 8:47"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4.1-mini-2025-04-14，返回 gpt-4.1-mini-2025-04-14 零静默漂移；耗时 20.8s 产出 3.5 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-mini-2025-04-14 (returned gpt-4.1-mini-2025-04-14, zero silent reroute) produced 3.5 KB in 20.8s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（3587 字节）",
+        "en": "Live-sealed SVG vector exhibit (3587 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\" \n     xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Analog wall clock showing 8:47\">\n  <!-- Clock face background -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"4\" />\n  \n  <!-- Hour marks -->\n  <g stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\">\n    <!-- 12 marks -->\n    <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"30\" />\n    <line x1=\"143.3\" y1=\"19.3\" x2=\"134.3\" y2=\"35\" />\n    <line x1=\"179.7\" y1=\"43.3\" x2=\"168\" y2=\"54\" />\n    <line x1=\"195\" y1=\"87\" x2=\"180\" y2=\"87\" />\n    <line x1=\"179.7\" y1=\"131\" x2=\"168\" y2=\"120\" />\n    <line x1=\"143.3\" y1=\"155\" x2=\"134.3\" y2=\"140\" />\n    <line x1=\"100\" y1=\"170\" x2=\"100\" y2=\"155\" />\n    <line x1=\"56.7\" y1=\"155\" x2=\"65.7\" y2=\"140\" />\n    <line x1=\"20.3\" y1=\"131\" x2=\"32\" y2=\"120\" />\n    <line x1=\"5\" y1=\"87\" x2=\"20\" y2=\"87\" />\n    <line x1=\"20.3\" y1=\"43.3\" x2=\"32\" y2=\"54\" />\n    <line x1=\"56.7\" y1=\"19.3\" x2=\"65.7\" y2=\"35\" />\n  </g>\n  \n  <!-- Minute marks -->\n  <g stroke=\"#666\" stroke-width=\"1.5\">\n    <!-- 60 marks excluding hours -->\n    <!-- We'll draw all 60 marks, skipping where hour marks are -->\n    <!-- Using a small loop in JS would be easier, but here we hardcode several for clarity -->\n    <line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"15\" />\n    \n    <line x1=\"116.8\" y1=\"11.1\" x2=\"114.2\" y2=\"18\" />\n    <line x1=\"133\" y1=\"18\" x2=\"127\" y2=\"28\" />\n    <line x1=\"147.5\" y1=\"29.4\" x2=\"140.5\" y2=\"37.5\" />\n    <line x1=\"159.8\" y1=\"44.6\" x2=\"153\" y2=\"50\" />\n    <line x1=\"168.7\" y1=\"62.7\" x2=\"164.5\" y2=\"66.7\" />\n    <line x1=\"173.2\" y1=\"82.2\" x2=\"171.5\" y2=\"84.3\" />\n    <line x1=\"173.2\" y1=\"97.8\" x2=\"172\" y2=\"100\" />\n    <line x1=\"170.6\" y1=\"113.6\" x2=\"167.9\" y2=\"116.6\" />\n    <line x1=\"164.8\" y1=\"128\" x2=\"159.5\" y2=\"131.3\" />\n    <line x1=\"155.7\" y1=\"140.6\" x2=\"149.3\" y2=\"143\" />\n    <line x1=\"143.8\" y1=\"150.5\" x2=\"137\" y2=\"152\" />\n    <line x1=\"130.3\" y1=\"156.9\" x2=\"124.7\" y2=\"157.5\" />\n    <line x1=\"115.8\" y1=\"159.6\" x2=\"111.1\" y2=\"159\" />\n    <line x1=\"101\" y1=\"158.6\" x2=\"97\" y2=\"157\" />\n    <line x1=\"86.1\" y1=\"154.9\" x2=\"82\" y2=\"152\" />\n    <line x1=\"72.8\" y1=\"147.7\" x2=\"69\" y2=\"143\" />\n    <line x1=\"61.4\" y1=\"138\" x2=\"58.3\" y2=\"133\" />\n    <line x1=\"52.8\" y1=\"125.8\" x2=\"50.5\" y2=\"120\" />\n    <line x1=\"47.5\" y1=\"111.9\" x2=\"46\" y2=\"106\" />\n    <line x1=\"45.7\" y1=\"97.1\" x2=\"45.5\" y2=\"92\" />\n    <line x1=\"47.3\" y1=\"82.5\" x2=\"49.3\" y2=\"78\" />\n    <line x1=\"52.4\" y1=\"69.2\" x2=\"55.7\" y2=\"66\" />\n    <line x1=\"60.7\" y1=\"57.6\" x2=\"64.7\" y2=\"55.3\" />\n    <line x1=\"71.9\" y1=\"48.7\" x2=\"76.2\" y2=\"47.5\" />\n    <line x1=\"85.3\" y1=\"42.9\" x2=\"89.7\" y2=\"42\" />\n    <line x1=\"99.8\" y1=\"40.3\" x2=\"104.5\" y2=\"40.3\" />\n  </g>\n  \n  <!-- Clock center dot -->\n  <circle cx=\"100\" cy=\"100\" r=\"5\" fill=\"#333\" />\n  \n  <!-- Hour hand -->\n  <!-- Angle for hour hand:\n       At 8:47, hour angle = 30*hour + 0.5*minutes = 30*8 + 0.5*47 = 240 + 23.5 = 263.5 degrees\n       SVG rotates clockwise from 12 o'clock, degrees from vertical = 0deg at 12 o'clock,\n       so rotate(263.5) means the hour hand points slightly before 9 o'clock\n  -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"55\" stroke=\"#000\" stroke-width=\"6\" stroke-linecap=\"round\" \n        transform=\"rotate(263.5 100 100)\" />\n  \n  <!-- Minute hand -->\n  <!-- Angle for minute hand:\n       minutes * 6 = 47 * 6 = 282 degrees\n       So minute hand rotate(282) from 12 o'clock\n  -->\n  <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"30\" stroke=\"#000\" stroke-width=\"4\" stroke-linecap=\"round\" \n        transform=\"rotate(282 100 100)\" />\n  \n  <!-- Optional: second hand hidden or omitted for a static time -->\n</svg>",
+      "proof": {
+        "payloadSha256": "76fda8ae81a6d07ed6858026cb52ab8b2febe3eb7bf12730c8f3a509ee13ce8f",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 3587,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/76/fd/76fda8ae81a6d07ed6858026cb52ab8b2febe3eb7bf12730c8f3a509ee13ce8f",
+        "requestedModel": "gpt-4.1-mini-2025-04-14",
+        "returnedModel": "gpt-4.1-mini-2025-04-14",
+        "providerRequestId": "req_dd6946e59cb74ce19c4b70e49d404c24",
+        "providerResponseId": "chatcmpl-EqszcGhnAcX4rLvdH7nhIk5SpTw7w",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 20802,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "D4np94X85MWf9BoVB+9h2E2qeGWYUmW0KM8tgGxL7TqtLqPIprCncwOwP0IzzsFd7EtenKpIVS18TpDly+wKDQ=="
+      }
+    },
+    {
       "id": "o3--clock-847--20261203",
       "modelSlug": "o3",
       "templateSlug": "clock-847",
@@ -855,6 +941,49 @@
       }
     },
     {
+      "id": "gpt-5-1--clock-847--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:47:31.515Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 停在 8:47 的挂钟",
+        "en": "gpt-5-1 × Analog Clock at 8:47"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 30.7s 产出 2.1 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 2.1 KB in 30.7s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（2146 字节）",
+        "en": "Live-sealed SVG vector exhibit (2146 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg width=\"300\" height=\"300\" viewBox=\"0 0 300 300\"\n     xmlns=\"http://www.w3.org/2000/svg\">\n\n  <!-- Background -->\n  <rect width=\"100%\" height=\"100%\" fill=\"#f9fafb\"/>\n\n  <!-- Clock face -->\n  <circle cx=\"150\" cy=\"150\" r=\"140\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"4\"/>\n\n  <!-- Hour ticks -->\n  <g stroke=\"#111827\" stroke-width=\"4\" stroke-linecap=\"round\">\n    <!-- 12 marks, rotated every 30 degrees -->\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(0 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(30 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(60 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(90 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(120 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(150 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(180 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(210 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(240 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(270 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(300 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(330 150 150)\"/>\n  </g>\n\n  <!-- Quarter-hour numerals -->\n  <g font-family=\"sans-serif\" font-size=\"24\" fill=\"#111827\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"150\" y=\"60\">12</text>\n    <text x=\"240\" y=\"150\">3</text>\n    <text x=\"150\" y=\"240\">6</text>\n    <text x=\"60\"  y=\"150\">9</text>\n  </g>\n\n  <!-- Minute hand (47 minutes -> 47 * 6 = 282 degrees) -->\n  <line x1=\"150\" y1=\"150\" x2=\"150\" y2=\"40\"\n        stroke=\"#111827\" stroke-width=\"4\" stroke-linecap=\"round\"\n        transform=\"rotate(282 150 150)\"/>\n\n  <!-- Hour hand (8:47 -> (8*60+47)*0.5 = 263.5 degrees) -->\n  <line x1=\"150\" y1=\"150\" x2=\"150\" y2=\"70\"\n        stroke=\"#111827\" stroke-width=\"6\" stroke-linecap=\"round\"\n        transform=\"rotate(263.5 150 150)\"/>\n\n  <!-- Center cap -->\n  <circle cx=\"150\" cy=\"150\" r=\"6\" fill=\"#111827\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "cdaa7c209ed60164d374054e9fe85f4e8b3a6e91f0fb497c2a4f44f19cbc504f",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2146,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/cd/aa/cdaa7c209ed60164d374054e9fe85f4e8b3a6e91f0fb497c2a4f44f19cbc504f",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_c0c69d3c9d5d4fd1a65040eef7fa829e",
+        "providerResponseId": "chatcmpl-Eqt0hicKG3echM32IdtYlZxYwSmdK",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 30717,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "WrcGUWb4IUYJ9prLgNMfYZKyv1Gq4Qd0C7gjEzUokMBJHe1XFcD6bbufdewfXmYlG7SH7cBsR9NK+8DQwmd7Bg=="
+      }
+    },
+    {
       "id": "gemini-3-flash-preview--clock-847",
       "modelSlug": "gemini-3-flash-preview",
       "templateSlug": "clock-847",
@@ -941,6 +1070,49 @@
       }
     },
     {
+      "id": "gpt-5-3-codex--clock-847--20261203",
+      "modelSlug": "gpt-5-3-codex",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:50:55.662Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-3-codex × 停在 8:47 的挂钟",
+        "en": "gpt-5-3-codex × Analog Clock at 8:47"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 16.3s 产出 2.2 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 2.2 KB in 16.3s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（2293 字节）",
+        "en": "Live-sealed SVG vector exhibit (2293 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"320\" viewBox=\"0 0 300 300\" role=\"img\" aria-label=\"Analog wall clock showing 8:47\">\n  <defs>\n    <filter id=\"shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"0\" dy=\"1.5\" stdDeviation=\"1.5\" flood-color=\"#000\" flood-opacity=\"0.18\"/>\n    </filter>\n  </defs>\n\n  <!-- Clock body -->\n  <circle cx=\"150\" cy=\"150\" r=\"140\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"6\" filter=\"url(#shadow)\"/>\n  <circle cx=\"150\" cy=\"150\" r=\"132\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"2\"/>\n\n  <!-- Hour markers -->\n  <g stroke=\"#111827\" stroke-linecap=\"round\">\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(30 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(60 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(90 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(120 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(150 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(180 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(210 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(240 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(270 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(300 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(330 150 150)\"/>\n  </g>\n\n  <!-- Hands set to 8:47 -->\n  <!-- Minute hand: 47 * 6 = 282° -->\n  <line x1=\"150\" y1=\"155\" x2=\"150\" y2=\"52\"\n        stroke=\"#111827\" stroke-width=\"6\" stroke-linecap=\"round\"\n        transform=\"rotate(282 150 150)\"/>\n  <!-- Hour hand: (8 + 47/60) * 30 = 263.5° -->\n  <line x1=\"150\" y1=\"158\" x2=\"150\" y2=\"88\"\n        stroke=\"#111827\" stroke-width=\"8\" stroke-linecap=\"round\"\n        transform=\"rotate(263.5 150 150)\"/>\n\n  <!-- Center cap -->\n  <circle cx=\"150\" cy=\"150\" r=\"7\" fill=\"#111827\"/>\n  <circle cx=\"150\" cy=\"150\" r=\"3\" fill=\"#f9fafb\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "eedad2f2f6ca5cf959c0c933f85e2373fb337bfc65e2b6d924d807af6c0f62eb",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2293,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/ee/da/eedad2f2f6ca5cf959c0c933f85e2373fb337bfc65e2b6d924d807af6c0f62eb",
+        "requestedModel": "gpt-5.3-codex",
+        "returnedModel": "gpt-5.3-codex",
+        "providerRequestId": "req_673f945238de4d81851c3361acc5409b",
+        "providerResponseId": "resp_0f1284f36795fc11016b10f5213df087d0818fbd8e36fe64b3",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 16291,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "SbHsd7i6WKgwdnjr76wwVJd8HpMCkv/16EUoM0IL5mrvxx0v5SzSrdKqnDzyC5R2iBrOglxgOXO/Cis3OpJWDg=="
+      }
+    },
+    {
       "id": "gemini-3-1-flash-lite-preview--clock-847",
       "modelSlug": "gemini-3-1-flash-lite-preview",
       "templateSlug": "clock-847",
@@ -981,6 +1153,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "32DmgdO22U/8+SNP79ivhB0QDcrm02P1AsDPlHFn/j49VpLT88NZ9R2GCmLWA09OYckp0rZTJ6ErY1pSXMFiCQ=="
+      }
+    },
+    {
+      "id": "gpt-5-4-nano--clock-847--20261203",
+      "modelSlug": "gpt-5-4-nano",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:46:23.816Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-4-nano × 停在 8:47 的挂钟",
+        "en": "gpt-5-4-nano × Analog Clock at 8:47"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.4-nano-2026-03-17，返回 gpt-5.4-nano-2026-03-17 零静默漂移；耗时 17.9s 产出 3.2 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.4-nano-2026-03-17 (returned gpt-5.4-nano-2026-03-17, zero silent reroute) produced 3.2 KB in 17.9s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（3322 字节）",
+        "en": "Live-sealed SVG vector exhibit (3322 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\" width=\"400\" height=\"400\" role=\"img\" aria-label=\"Analog wall clock showing 8:47\">\n  <defs>\n    <filter id=\"softShadow\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"4\" flood-opacity=\"0.25\"/>\n    </filter>\n    <style>\n      .ring{fill:#f6f7fb;stroke:#2b2f3a;stroke-width:10;}\n      .face{fill:#ffffff;}\n      .tick{stroke:#2b2f3a;stroke-width:4;stroke-linecap:round;}\n      .num{fill:#2b2f3a;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-weight:600;font-size:20;}\n      .hour{stroke:#2b2f3a;stroke-width:12;stroke-linecap:round;}\n      .min{stroke:#2b2f3a;stroke-width:6;stroke-linecap:round;}\n      .cap{fill:#2b2f3a;}\n      .cap2{fill:#ffffff;opacity:0.9;}\n    </style>\n  </defs>\n\n  <!-- Clock body -->\n  <g filter=\"url(#softShadow)\">\n    <circle class=\"ring\" cx=\"200\" cy=\"200\" r=\"170\"/>\n    <circle class=\"face\" cx=\"200\" cy=\"200\" r=\"150\"/>\n  </g>\n\n  <!-- Hour ticks (12) -->\n  <g>\n    <!-- 0,30,60,...,330 degrees -->\n    <g transform=\"translate(200 200)\">\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(0)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(30)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(60)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(90)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(120)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(150)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(180)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(210)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(240)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(270)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(300)\"/>\n      <line class=\"tick\" x1=\"0\" y1=\"-132\" x2=\"0\" y2=\"-150\" transform=\"rotate(330)\"/>\n    </g>\n  </g>\n\n  <!-- Numbers -->\n  <g text-anchor=\"middle\" dominant-baseline=\"middle\">\n    <!-- Radius for numbers -->\n    <text class=\"num\" x=\"200\" y=\"92\">12</text>\n    <text class=\"num\" x=\"258\" y=\"112\">1</text>\n    <text class=\"num\" x=\"297\" y=\"160\">2</text>\n    <text class=\"num\" x=\"312\" y=\"215\">3</text>\n    <text class=\"num\" x=\"297\" y=\"265\">4</text>\n    <text class=\"num\" x=\"258\" y=\"313\">5</text>\n    <text class=\"num\" x=\"200\" y=\"332\">6</text>\n    <text class=\"num\" x=\"142\" y=\"313\">7</text>\n    <text class=\"num\" x=\"103\" y=\"265\">8</text>\n    <text class=\"num\" x=\"88\" y=\"215\">9</text>\n    <text class=\"num\" x=\"103\" y=\"160\">10</text>\n    <text class=\"num\" x=\"142\" y=\"112\">11</text>\n  </g>\n\n  <!-- Hands for 8:47 -->\n  <!-- Minute hand: 47 * 6 = 282 degrees -->\n  <g>\n    <g transform=\"rotate(282 200 200)\">\n      <line class=\"min\" x1=\"200\" y1=\"200\" x2=\"200\" y2=\"62\"/>\n    </g>\n\n    <!-- Hour hand: 8 + 47/60 = 8.7833 hours -> 8.7833 * 30 = 263.5 degrees -->\n    <g transform=\"rotate(263.5 200 200)\">\n      <line class=\"hour\" x1=\"200\" y1=\"200\" x2=\"200\" y2=\"105\"/>\n    </g>\n  </g>\n\n  <!-- Center cap -->\n  <circle class=\"cap\" cx=\"200\" cy=\"200\" r=\"14\"/>\n  <circle class=\"cap2\" cx=\"200\" cy=\"200\" r=\"6\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "fbc1bc9e59c9f603875afc40c4d4c48876d0d813c62a989fae5ec8eee9f0b06b",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 3322,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/fb/c1/fbc1bc9e59c9f603875afc40c4d4c48876d0d813c62a989fae5ec8eee9f0b06b",
+        "requestedModel": "gpt-5.4-nano-2026-03-17",
+        "returnedModel": "gpt-5.4-nano-2026-03-17",
+        "providerRequestId": "req_e8e66789cb634d929455aee70407cabd",
+        "providerResponseId": "chatcmpl-EqsznfTokbWbrc2D8xk1G4TVi2IdI",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 17909,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "1TOfHMkQA1Rsj+SAW8qjYvRLUEU3qdmGMdAxDi6vyYxxsq4zvEb0rtBlvWLRlHjRdbemJ+r19U64C/tNM/29AA=="
       }
     },
     {

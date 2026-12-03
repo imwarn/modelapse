@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <defs>
+    <style>
+      .line { stroke:#2b2b2b; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+      .thin { stroke:#2b2b2b; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+      .metal { stroke:#3d4f6b; stroke-width:8; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+      .pelican-body { fill:#f2f2f2; stroke:#2b2b2b; stroke-width:4; }
+      .pelican-wing { fill:#d9d9d9; stroke:#2b2b2b; stroke-width:3; }
+      .beak-top { fill:#f4b14f; stroke:#2b2b2b; stroke-width:3; }
+      .beak-pouch { fill:#f7d08a; stroke:#2b2b2b; stroke-width:3; }
+      .foot { fill:#f4a261; stroke:#2b2b2b; stroke-width:3; }
+      .tire { fill:#1f1f1f; }
+      .rim { fill:#f7f7f7; stroke:#2b2b2b; stroke-width:4; }
+      .spoke { stroke:#9aa3ad; stroke-width:2; }
+    </style>
+  </defs>
+
+  <!-- Ground -->
+  <line x1="40" y1="430" x2="860" y2="430" stroke="#c7d2da" stroke-width="4"/>
+
+  <!-- Bicycle wheels -->
+  <g>
+    <circle class="tire" cx="230" cy="360" r="90"/>
+    <circle class="rim" cx="230" cy="360" r="72"/>
+    <circle class="tire" cx="610" cy="360" r="90"/>
+    <circle class="rim" cx="610" cy="360" r="72"/>
+
+    <!-- Spokes left -->
+    <g>
+      <line class="spoke" x1="230" y1="360" x2="230" y2="288"/>
+      <line class="spoke" x1="230" y1="360" x2="230" y2="432"/>
+      <line class="spoke" x1="230" y1="360" x2="158" y2="360"/>
+      <line class="spoke" x1="230" y1="360" x2="302" y2="360"/>
+      <line class="spoke" x1="230" y1="360" x2="179" y2="309"/>
+      <line class="spoke" x1="230" y1="360" x2="281" y2="309"/>
+      <line class="spoke" x1="230" y1="360" x2="179" y2="411"/>
+      <line class="spoke" x1="230" y1="360" x2="281" y2="411"/>
+    </g>
+
+    <!-- Spokes right -->
+    <g>
+      <line class="spoke" x1="610" y1="360" x2="610" y2="288"/>
+      <line class="spoke" x1="610" y1="360" x2="610" y2="432"/>
+      <line class="spoke" x1="610" y1="360" x2="538" y2="360"/>
+      <line class="spoke" x1="610" y1="360" x2="682" y2="360"/>
+      <line class="spoke" x1="610" y1="360" x2="559" y2="309"/>
+      <line class="spoke" x1="610" y1="360" x2="661" y2="309"/>
+      <line class="spoke" x1="610" y1="360" x2="559" y2="411"/>
+      <line class="spoke" x1="610" y1="360" x2="661" y2="411"/>
+    </g>
+  </g>
+
+  <!-- Bicycle frame -->
+  <g>
+    <line class="metal" x1="230" y1="360" x2="390" y2="260"/>
+    <line class="metal" x1="390" y1="260" x2="515" y2="360"/>
+    <line class="metal" x1="230" y1="360" x2="515" y2="360"/>
+    <line class="metal" x1="390" y1="260" x2="355" y2="360"/>
+    <line class="metal" x1="355" y1="360" x2="610" y2="360"/>
+    <line class="metal" x1="390" y1="260" x2="610" y2="250"/>
+    <line class="metal" x1="610" y1="250" x2="610" y2="360"/>
+    <line class="metal" x1="355" y1="360" x2="320" y2="310"/>
+
+    <!-- Handlebar -->
+    <line class="line" x1="610" y1="250" x2="680" y2="230"/>
+    <line class="line" x1="680" y1="230" x2="710" y2="245"/>
+
+    <!-- Seat -->
+    <ellipse cx="370" cy="245" rx="35" ry="10" fill="#2b2b2b"/>
+
+    <!-- Crank -->
+    <circle cx="355" cy="360" r="16" fill="#c9d1d9" stroke="#2b2b2b" stroke-width="4"/>
+    <line class="line" x1="355" y1="360" x2="392" y2="382"/>
+    <line class="line" x1="355" y1="360" x2="323" y2="338"/>
+    <rect x="390" y="378" width="24" height="8" rx="3" fill="#2b2b2b"/>
+    <rect x="299" y="334" width="24" height="8" rx="3" fill="#2b2b2b"/>
+  </g>
+
+  <!-- Pelican -->
+  <g transform="translate(0,-10)">
+    <!-- Body -->
+    <ellipse class="pelican-body" cx="395" cy="185" rx="85" ry="60"/>
+    <!-- Tail -->
+    <path class="pelican-wing" d="M315 190 Q280 175 270 195 Q290 215 320 210 Z"/>
+    <!-- Wing -->
+    <path class="pelican-wing" d="M365 175 Q410 140 450 175 Q420 225 360 215 Z"/>
+    <!-- Neck -->
+    <path class="pelican-body" d="M455 165 Q495 130 525 150 Q505 170 500 205 Q470 210 445 200 Q460 185 455 165 Z"/>
+    <!-- Head -->
+    <ellipse class="pelican-body" cx="540" cy="145" rx="34" ry="28"/>
+    <!-- Eye -->
+    <circle cx="552" cy="140" r="4" fill="#2b2b2b"/>
+    <!-- Beak top -->
+    <path class="beak-top" d="M560 148 Q660 130 725 148 Q664 166 560 160 Z"/>
+    <!-- Beak pouch -->
+    <path class="beak-pouch" d="M560 160 Q640 190 705 170 Q640 220 560 176 Z"/>
+    <!-- Head stripe -->
+    <path class="thin" d="M520 128 Q540 116 562 130"/>
+
+    <!-- Legs/feet on pedals -->
+    <path class="line" d="M380 235 Q365 285 335 340"/>
+    <path class="line" d="M420 235 Q445 290 400 384"/>
+    <ellipse class="foot" cx="335" cy="342" rx="14" ry="8"/>
+    <ellipse class="foot" cx="402" cy="386" rx="14" ry="8"/>
+
+    <!-- Wing tip holding handlebar -->
+    <path class="line" d="M445 190 Q530 170 650 235"/>
+    <circle cx="650" cy="235" r="6" fill="#f2f2f2" stroke="#2b2b2b" stroke-width="3"/>
+  </g>
+
+  <!-- Fun motion lines -->
+  <path d="M95 325 q30 -10 55 0" class="thin" opacity="0.35"/>
+  <path d="M735 320 q30 -12 58 0" class="thin" opacity="0.35"/>
+</svg>

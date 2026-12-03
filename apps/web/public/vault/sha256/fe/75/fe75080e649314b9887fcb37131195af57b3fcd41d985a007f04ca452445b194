@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball in a Rotating Hexagon</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<canvas id="myCanvas"></canvas>
+<script>
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let hexagonRotation = 0;
+    const gravity = 0.2;
+    const friction = 0.99;
+    const ballRadius = 10;
+
+    const ball = {
+        x: canvas.width / 2,
+        y: canvas.height / 2 - 100,
+        dx: 2,
+        dy: 0
+    };
+
+    function drawBall() {
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ballRadius, 0, Math.PI * 2);
+        ctx.fillStyle = 'blue';
+        ctx.fill();
+        ctx.closePath();
+    }
+
+    function drawRotatingHexagon() {
+        const numberOfSides = 6;
+        const size = 150;
+        const Xcenter = canvas.width / 2;
+        const Ycenter = canvas.height / 2;
+
+        ctx.beginPath();
+        const angle = ((Math.PI * 2) / numberOfSides);
+        ctx.moveTo(Xcenter + size * Math.cos(hexagonRotation), Ycenter + size * Math.sin(hexagonRotation));
+
+        for (let i = 1; i <= numberOfSides; i++) {
+            ctx.lineTo(
+                Xcenter + size * Math.cos(hexagonRotation + i * angle),
+                Ycenter + size * Math.sin(hexagonRotation + i * angle)
+            );
+        }
+
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.closePath();
+    }
+
+    function updateBallPosition() {
+        ball.dy += gravity;  // gravity effect
+        ball.x += ball.dx;
+        ball.y += ball.dy;
+
+        const Xcenter = canvas.width / 2;
+        const Ycenter = canvas.height / 2;
+        const radius = 150;
+
+        // Rotate ball position with reverse rotation to check collision with hexagon boundaries
+        const rotatedX = (ball.x - Xcenter) * Math.cos(-hexagonRotation) - (ball.y - Ycenter) * Math.sin(-hexagonRotation) + Xcenter;
+        const rotatedY = (ball.x - Xcenter) * Math.sin(-hexagonRotation) + (ball.y - Ycenter) * Math.cos(-hexagonRotation) + Ycenter;
+
+        // Check for collision with hexagon periphery and bounce off
+        if (Math.sqrt((rotatedX - Xcenter) ** 2 + (rotatedY - Ycenter) ** 2) + ballRadius > radius) {
+            const angle = Math.atan2(rotatedY - Ycenter, rotatedX - Xcenter);
+            ball.dx = -Math.cos(angle) * Math.sqrt(ball.dx ** 2 + ball.dy ** 2) * friction;
+            ball.dy = -Math.sin(angle) * Math.sqrt(ball.dx ** 2 + ball.dy ** 2) * friction;
+            ball.dx *= friction;
+        }
+
+        // Keep ball inside canvas
+        if (ball.x + ballRadius > canvas.width || ball.x - ballRadius < 0) {
+            ball.dx = -ball.dx;
+        }
+        if (ball.y + ballRadius > canvas.height || ball.y - ballRadius < 0) {
+            ball.dy = -ball.dy;
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        drawRotatingHexagon();
+        drawBall();
+
+        updateBallPosition();
+
+        // Rotate the hexagon for the next frame
+        hexagonRotation += 0.01;
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+</body>
+</html>

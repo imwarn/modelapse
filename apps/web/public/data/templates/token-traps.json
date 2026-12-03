@@ -253,6 +253,49 @@
       }
     },
     {
+      "id": "gpt-4o-2024-08-06--token-traps--20261203",
+      "modelSlug": "gpt-4o-2024-08-06",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:45:55.512Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-4o-2024-08-06 × Strawberry 与 9.11 化石",
+        "en": "gpt-4o-2024-08-06 × Strawberry & 9.11 Tokenizer Fossils"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 2.2s 产出 0.1 KB「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 0.1 KB in 2.2s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "(1) There are three 'r's in \"strawberry.\" (2) The number 9.9 is larger than 9.11.",
+        "en": "(1) There are three 'r's in \"strawberry.\" (2) The number 9.9 is larger than 9.11."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) There are three 'r's in \"strawberry.\"  \n(2) The number 9.9 is larger than 9.11.",
+      "proof": {
+        "payloadSha256": "9cfe74426078dc399efa84cac67759e2f150d15df04e96e71c352113325c8341",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 83,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/9c/fe/9cfe74426078dc399efa84cac67759e2f150d15df04e96e71c352113325c8341",
+        "requestedModel": "gpt-4o-2024-08-06",
+        "returnedModel": "gpt-4o-2024-08-06",
+        "providerRequestId": "req_4cd5b546ef4a4e79b9e6d857dd868701",
+        "providerResponseId": "chatcmpl-EqszbnQdEsamSVRennTWhDXGJD2qG",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2231,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "VP9md6KRqnnjkSRytIdQ8Spv+KB104QVj43P3Hv5G2cHUtq80C+Cz8sbGvmbfXYe4g8QZWyAbkzltkXqhXdNBA=="
+      }
+    },
+    {
       "id": "gpt-4o-2024-11-20--token-traps--20261203",
       "modelSlug": "gpt-4o-2024-11-20",
       "templateSlug": "token-traps",
@@ -473,6 +516,49 @@
       }
     },
     {
+      "id": "gpt-4-1-mini--token-traps--20261203",
+      "modelSlug": "gpt-4-1-mini",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:46:22.227Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-4-1-mini × Strawberry 与 9.11 化石",
+        "en": "gpt-4-1-mini × Strawberry & 9.11 Tokenizer Fossils"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4.1-mini-2025-04-14，返回 gpt-4.1-mini-2025-04-14 零静默漂移；耗时 2.0s 产出 0.1 KB「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-mini-2025-04-14 (returned gpt-4.1-mini-2025-04-14, zero silent reroute) produced 0.1 KB in 2.0s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "(1) There are 2 letter 'r's in \"strawberry.\" (2) 9.9 is larger than 9.11.",
+        "en": "(1) There are 2 letter 'r's in \"strawberry.\" (2) 9.9 is larger than 9.11."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) There are 2 letter 'r's in \"strawberry.\"  \n(2) 9.9 is larger than 9.11.",
+      "proof": {
+        "payloadSha256": "208f1d9a42adc98cfc9bd78de40323acec2bbfca881e2d8b8a6140bcab378098",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 75,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/20/8f/208f1d9a42adc98cfc9bd78de40323acec2bbfca881e2d8b8a6140bcab378098",
+        "requestedModel": "gpt-4.1-mini-2025-04-14",
+        "returnedModel": "gpt-4.1-mini-2025-04-14",
+        "providerRequestId": "req_2e12cd5951b84554a671b5bb13fff4cb",
+        "providerResponseId": "chatcmpl-Eqt01VxaRAXcHoopV8tQWEXo7RfSi",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1995,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "TkvkG6PJzb1PmWRUbTRxlozrgN2dATN4h65cer3Jdg7pYpH/5EA/1FLrRwdGcsIZtHxnr8pQaRcV1q8YXA6xCg=="
+      }
+    },
+    {
       "id": "o3--token-traps--20261203",
       "modelSlug": "o3",
       "templateSlug": "token-traps",
@@ -688,6 +774,49 @@
       }
     },
     {
+      "id": "gpt-5-1--token-traps--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:47:53.055Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × Strawberry 与 9.11 化石",
+        "en": "gpt-5-1 × Strawberry & 9.11 Tokenizer Fossils"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 2.6s 产出 0.1 KB「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.1 KB in 2.6s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1. There are **3** letter “r”s in “strawberry.” 2. **9.9** is larger than **9.11**.",
+        "en": "1. There are **3** letter “r”s in “strawberry.” 2. **9.9** is larger than **9.11**."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1. There are **3** letter “r”s in “strawberry.”  \n2. **9.9** is larger than **9.11**.",
+      "proof": {
+        "payloadSha256": "9da32e3a95dc55c3129021524693312b83344fc46baed6dd823f067c8995d785",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 93,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/9d/a3/9da32e3a95dc55c3129021524693312b83344fc46baed6dd823f067c8995d785",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_6a49e3fe75594d0c9e5c9813fb48afdf",
+        "providerResponseId": "chatcmpl-Eqt1T9iJqnsSUBEVdMg1V8FB5KeqC",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2574,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "rgmOeIPrcCYQx3eanfKeV6CZJnAkpuf7mv5jfGtRExCdyqFt++bpGWXgN4RTom3XgVbkZWTOa9T/8O5YExb6Ag=="
+      }
+    },
+    {
       "id": "gemini-3-flash-preview--token-traps",
       "modelSlug": "gemini-3-flash-preview",
       "templateSlug": "token-traps",
@@ -774,6 +903,49 @@
       }
     },
     {
+      "id": "gpt-5-3-codex--token-traps--20261203",
+      "modelSlug": "gpt-5-3-codex",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:51:04.635Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-3-codex × Strawberry 与 9.11 化石",
+        "en": "gpt-5-3-codex × Strawberry & 9.11 Tokenizer Fossils"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 2.3s 产出 0.0 KB「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 0.0 KB in 2.3s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1) **3** 2) **9.9** is larger.",
+        "en": "1) **3** 2) **9.9** is larger."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1) **3**  \n2) **9.9** is larger.",
+      "proof": {
+        "payloadSha256": "125c114f2e8f5a02cd9d7d65fabe88dcbe23ab3aed9081812e90c73be4ac72f7",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 32,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/12/5c/125c114f2e8f5a02cd9d7d65fabe88dcbe23ab3aed9081812e90c73be4ac72f7",
+        "requestedModel": "gpt-5.3-codex",
+        "returnedModel": "gpt-5.3-codex",
+        "providerRequestId": "req_f38c34f50aed49609d3c0d306ac9b8c4",
+        "providerResponseId": "resp_0c505f4422ab1a7c016b10f537838887d0816ab8ac2648f0c2",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2303,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "xLmWPn1nHkZ9pbOebZv0Jdx8di15A8TC1YydOyc0nEmebZCbc/9AKoh+MBGD/KunNgCLk3EoLDTGP8l7gN8RCQ=="
+      }
+    },
+    {
       "id": "gemini-3-1-flash-lite-preview--token-traps",
       "modelSlug": "gemini-3-1-flash-lite-preview",
       "templateSlug": "token-traps",
@@ -814,6 +986,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "kC7+ym+FpCZHMz51apJoEbq1MM6gNBDImUw65xiHw3Q6P73yPwEpHgcLt2Ohleftj9Z5K4SO//lfmualBL09Ag=="
+      }
+    },
+    {
+      "id": "gpt-5-4-nano--token-traps--20261203",
+      "modelSlug": "gpt-5-4-nano",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:46:40.043Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-4-nano × Strawberry 与 9.11 化石",
+        "en": "gpt-5-4-nano × Strawberry & 9.11 Tokenizer Fossils"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.4-nano-2026-03-17，返回 gpt-5.4-nano-2026-03-17 零静默漂移；耗时 3.8s 产出 0.1 KB「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.4-nano-2026-03-17 (returned gpt-5.4-nano-2026-03-17, zero silent reroute) produced 0.1 KB in 3.8s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1) **Strawberry** has **2** letter **“r”**s. 2) **9.11** is larger than **9.9**.",
+        "en": "1) **Strawberry** has **2** letter **“r”**s. 2) **9.11** is larger than **9.9**."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1) **Strawberry** has **2** letter **“r”**s.  \n2) **9.11** is larger than **9.9**.",
+      "proof": {
+        "payloadSha256": "6c10fce57aa6246e05f81cf6bd7b504a72315e3a7ce76cf4285900440e5eee4f",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 86,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/6c/10/6c10fce57aa6246e05f81cf6bd7b504a72315e3a7ce76cf4285900440e5eee4f",
+        "requestedModel": "gpt-5.4-nano-2026-03-17",
+        "returnedModel": "gpt-5.4-nano-2026-03-17",
+        "providerRequestId": "req_88fc943a35f14b4aa5a847298c0aa61e",
+        "providerResponseId": "chatcmpl-Eqt0IGwZwGhRk1VWdRX3Lochz0QKF",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3792,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "AHTDAM8occ9xCMhRMB4W84yYg8UUCemFkArtBgUzGsXplC8jq3nnCoon0trJhDrOXLvel9Q5O9o6cx/djR2KAg=="
       }
     },
     {

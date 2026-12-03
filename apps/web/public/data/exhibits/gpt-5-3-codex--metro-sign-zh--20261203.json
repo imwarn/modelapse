@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-3-codex--metro-sign-zh--20261203",
+  "modelSlug": "gpt-5-3-codex",
+  "templateSlug": "metro-sign-zh",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:51:02.211Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-3-codex × 春风里地铁灯箱站牌",
+    "en": "gpt-5-3-codex × Chunfengli Metro Lightbox Sign"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 22.9s 产出 3.2 KB「春风里地铁灯箱站牌」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 3.2 KB in 22.9s for Chunfengli Metro Lightbox Sign, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（3303 字节）",
+    "en": "Live-sealed SVG vector exhibit (3303 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1400\" height=\"320\" viewBox=\"0 0 1400 320\">\n  <defs>\n    <filter id=\"shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"0\" dy=\"2\" stdDeviation=\"4\" flood-color=\"#000\" flood-opacity=\"0.12\"/>\n    </filter>\n    <style>\n      .cn { font-family: \"Noto Sans SC\",\"Microsoft YaHei\",\"PingFang SC\",sans-serif; }\n      .en { font-family: \"Arial\",\"Helvetica\",sans-serif; }\n    </style>\n  </defs>\n\n  <!-- Lightbox background -->\n  <rect x=\"16\" y=\"16\" width=\"1368\" height=\"288\" rx=\"16\" fill=\"#FFFFFF\" stroke=\"#D9E2E8\" filter=\"url(#shadow)\"/>\n  <rect x=\"16\" y=\"16\" width=\"1368\" height=\"34\" rx=\"16\" fill=\"#1FB56A\" opacity=\"0.14\"/>\n\n  <!-- Line 7 badge -->\n  <g transform=\"translate(44,66)\">\n    <rect x=\"0\" y=\"0\" width=\"150\" height=\"58\" rx=\"10\" fill=\"#1FB56A\"/>\n    <circle cx=\"30\" cy=\"29\" r=\"18\" fill=\"#FFFFFF\"/>\n    <text x=\"30\" y=\"35\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1FB56A\" class=\"en\">7</text>\n    <text x=\"58\" y=\"25\" font-size=\"18\" font-weight=\"700\" fill=\"#FFFFFF\" class=\"cn\">号线</text>\n    <text x=\"58\" y=\"44\" font-size=\"12\" fill=\"#E9FFF3\" class=\"en\">LINE 7</text>\n  </g>\n\n  <!-- Current station title -->\n  <text x=\"700\" y=\"88\" text-anchor=\"middle\" font-size=\"18\" fill=\"#6B7785\" class=\"cn\">当前站</text>\n  <text x=\"700\" y=\"118\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"700\" fill=\"#128A50\" class=\"cn\">春风里</text>\n  <text x=\"700\" y=\"142\" text-anchor=\"middle\" font-size=\"18\" fill=\"#2D3A45\" class=\"en\">Chunfengli</text>\n\n  <!-- Route line -->\n  <line x1=\"240\" y1=\"190\" x2=\"910\" y2=\"190\" stroke=\"#1FB56A\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n\n  <!-- Passed station (left) -->\n  <g transform=\"translate(300,190)\">\n    <circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#BFC5CC\" stroke=\"#BFC5CC\" stroke-width=\"5\"/>\n    <text x=\"0\" y=\"-28\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9AA3AD\" class=\"cn\">已过站</text>\n    <text x=\"0\" y=\"42\" text-anchor=\"middle\" font-size=\"24\" fill=\"#A7B0B8\" class=\"cn\">云桥</text>\n  </g>\n\n  <!-- Current station -->\n  <g transform=\"translate(610,190)\">\n    <circle cx=\"0\" cy=\"0\" r=\"18\" fill=\"#FFFFFF\" stroke=\"#1FB56A\" stroke-width=\"8\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"6\" fill=\"#1FB56A\"/>\n  </g>\n\n  <!-- Next station (right) -->\n  <g transform=\"translate(820,190)\">\n    <circle cx=\"0\" cy=\"0\" r=\"14\" fill=\"#FFFFFF\" stroke=\"#1FB56A\" stroke-width=\"5\"/>\n    <text x=\"0\" y=\"42\" text-anchor=\"middle\" font-size=\"24\" fill=\"#1D2A35\" class=\"cn\">青禾</text>\n  </g>\n\n  <!-- Direction arrow -->\n  <polygon points=\"885,183 910,190 885,197\" fill=\"#1FB56A\"/>\n\n  <!-- Exit / landmark panel -->\n  <g transform=\"translate(950,82)\">\n    <rect x=\"0\" y=\"0\" width=\"390\" height=\"156\" rx=\"12\" fill=\"#F3FFF8\" stroke=\"#1FB56A\" stroke-width=\"2\"/>\n    <rect x=\"18\" y=\"18\" width=\"54\" height=\"34\" rx=\"6\" fill=\"#1FB56A\"/>\n    <text x=\"45\" y=\"42\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#FFFFFF\" class=\"cn\">B口</text>\n    <text x=\"90\" y=\"42\" font-size=\"21\" fill=\"#1D2A35\" class=\"cn\">· 春风里美术馆</text>\n    <line x1=\"20\" y1=\"72\" x2=\"368\" y2=\"72\" stroke=\"#CDEEDC\"/>\n    <text x=\"20\" y=\"108\" font-size=\"14\" fill=\"#5B6B77\" class=\"en\">Exit B · Chunfengli Art Museum</text>\n    <polygon points=\"325,120 355,120 355,108 380,128 355,148 355,136 325,136\" fill=\"#1FB56A\"/>\n  </g>\n</svg>",
+  "proof": {
+    "payloadSha256": "f2a405b666452f45ea6d6e3abbc2df532fd9642597ef48cc17d57ff5c49e7ebf",
+    "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+    "sizeBytes": 3303,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/f2/a4/f2a405b666452f45ea6d6e3abbc2df532fd9642597ef48cc17d57ff5c49e7ebf",
+    "requestedModel": "gpt-5.3-codex",
+    "returnedModel": "gpt-5.3-codex",
+    "providerRequestId": "req_f8b46de21e544676a9bd7d20c9096ebf",
+    "providerResponseId": "resp_0c2693183ea9a5b7016b10f520ca3087d0970a9beb071a2587",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 22856,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "ho16YSB+pgEyrS3e+f94pCBkchvqlmixQrWSgX6SXeSilLhJknzIk1+yAeK6R9oYWBGpzVagg2tGC+iTWgFsCg=="
+  }
+}

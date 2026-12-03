@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-1--ruozhiba-trio--20261203",
+  "modelSlug": "gpt-5-1",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:47:58.680Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-1 × 五十米外的洗车店",
+    "en": "gpt-5-1 × The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 5.5s 产出 0.2 KB「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.2 KB in 5.5s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "走路去。 原因： 1. 50 米开车油耗和排放相对更高（冷启动最耗油、最污染），而且几乎没节省时间。 2. 这么短的路程完全可以步行，零油耗、零尾气，更环保也对健康有益。",
+    "en": "走路去。 原因： 1. 50 米开车油耗和排放相对更高（冷启动最耗油、最污染），而且几乎没节省时间。 2. 这么短的路程完全可以步行，零油耗、零尾气，更环保也对健康有益。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "走路去。  \n\n原因：  \n1. 50 米开车油耗和排放相对更高（冷启动最耗油、最污染），而且几乎没节省时间。  \n2. 这么短的路程完全可以步行，零油耗、零尾气，更环保也对健康有益。",
+  "proof": {
+    "payloadSha256": "972ad420b7cb170963314ee4bda991714d76366912982a2aec00919231d18274",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 238,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/97/2a/972ad420b7cb170963314ee4bda991714d76366912982a2aec00919231d18274",
+    "requestedModel": "gpt-5.1-2025-11-13",
+    "returnedModel": "gpt-5.1-2025-11-13",
+    "providerRequestId": "req_bec3b3137f744fc2996b1046c51eba81",
+    "providerResponseId": "chatcmpl-Eqt1WRYjOfSEB9Y7UJ8mta3vnD3Qp",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5511,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "feA6hn7lIrPauDfSpzS7T9Eyub0J22IRjzfUORgnFRhD47c8+rE5K0jw3iQSddS1DrY338+b/BBj6bOLvsnNCQ=="
+  }
+}

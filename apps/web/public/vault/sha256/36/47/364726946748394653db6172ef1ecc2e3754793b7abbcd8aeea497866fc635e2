@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c07a"/>
+      <stop offset="0.55" stop-color="#14a86a"/>
+      <stop offset="1" stop-color="#0f8f5d"/>
+    </linearGradient>
+
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feColorMatrix in="b" type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 0.35 0"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      .font-cn{font-family: "Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+      .font-en{font-family: "Helvetica","Arial",system-ui,sans-serif;}
+    </style>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="20" y="20" width="860" height="480" rx="28" fill="#0b5a3c" opacity="0.95"/>
+  <rect x="34" y="34" width="832" height="452" rx="24" fill="url(#bg)"/>
+  <rect x="34" y="34" width="832" height="452" rx="24" fill="url(#shine)"/>
+
+  <!-- Subtle inner grid -->
+  <g opacity="0.14" stroke="#d7fff0">
+    <path d="M100 54 H800" stroke-width="2"/>
+    <path d="M100 466 H800" stroke-width="2"/>
+    <path d="M450 54 V466" stroke-width="2"/>
+    <path d="M210 54 V466" stroke-width="2"/>
+    <path d="M690 54 V466" stroke-width="2"/>
+  </g>
+
+  <!-- Top line badge -->
+  <g transform="translate(70,72)">
+    <rect x="0" y="0" width="210" height="54" rx="16" fill="#0a7a4f" stroke="#baffdf" stroke-opacity="0.25"/>
+    <text x="22" y="33" class="font-cn" font-size="26" fill="#eafff4" font-weight="800">
+      7号线
+    </text>
+    <circle cx="170" cy="27" r="10" fill="#baffdf" opacity="0.95"/>
+    <circle cx="170" cy="27" r="4" fill="#0b5a3c" opacity="0.9"/>
+  </g>
+
+  <!-- Direction arrows -->
+  <!-- Left arrow -->
+  <g transform="translate(170,220)">
+    <path d="M0 70
+             C55 70, 110 70, 140 70
+             L140 25
+             C140 22, 144 20, 147 22
+             L220 70
+             C223 72, 223 76, 220 78
+             L147 126
+             C144 128, 140 126, 140 123
+             L140 78
+             C110 78, 55 78, 0 78
+             Z"
+          fill="#0a6e47" opacity="0.35"/>
+    <path d="M50 62 L160 62" stroke="#d9fff0" stroke-opacity="0.28" stroke-width="7" stroke-linecap="round"/>
+    <path d="M50 78 L160 78" stroke="#d9fff0" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round"/>
+    <path d="M150 62 L170 70 L150 78" fill="none" stroke="#d9fff0" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right arrow -->
+  <g transform="translate(520,220)">
+    <path d="M0 70
+             C-55 70, -110 70, -140 70
+             L-140 25
+             C-140 22, -144 20, -147 22
+             L-220 70
+             C-223 72, -223 76, -220 78
+             L-147 126
+             C-144 128, -140 126, -140 123
+             L-140 78
+             C-110 78, -55 78, 0 78
+             Z"
+          fill="#0a6e47" opacity="0.35"/>
+    <path d="M-50 62 L-160 62" stroke="#d9fff0" stroke-opacity="0.28" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-50 78 L-160 78" stroke="#d9fff0" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-150 62 L-170 70 L-150 78" fill="none" stroke="#d9fff0" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Station blocks -->
+  <!-- Left (previous, passed) -->
+  <g transform="translate(120,200)">
+    <text x="0" y="0" class="font-cn" font-size="22" fill="#b9c7c0" opacity="0.95" font-weight="700">上一站</text>
+    <text x="0" y="58" class="font-cn" font-size="42" fill="#aab7b0" font-weight="900">云桥</text>
+    <text x="0" y="92" class="font-en" font-size="22" fill="#9fb0a8" opacity="0.95">Yunqiao</text>
+    <!-- dot separator -->
+    <circle cx="265" cy="66" r="6" fill="#aab7b0" opacity="0.9"/>
+  </g>
+
+  <!-- Center (current) -->
+  <g transform="translate(330,140)" filter="url(#glow)">
+    <rect x="0" y="30" width="240" height="240" rx="22" fill="rgba(0,0,0,0.15)" stroke="#caffea" stroke-opacity="0.35"/>
+    <!-- current station marker -->
+    <g transform="translate(78,78)">
+      <circle cx="42" cy="42" r="34" fill="#0c8a5b" opacity="0.85" stroke="#caffea" stroke-opacity="0.45" stroke-width="2"/>
+      <circle cx="42" cy="42" r="10" fill="#caffea"/>
+      <path d="M42 12 L42 72" stroke="#caffea" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+      <path d="M12 42 L72 42" stroke="#caffea" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+    </g>
+
+    <text x="24" y="58" class="font-cn" font-size="24" fill="#d9fff0" font-weight="800">当前站</text>
+    <text x="24" y="140" class="font-cn" font-size="54" fill="#ffffff" font-weight="950">春风里</text>
+    <text x="34" y="182" class="font-en" font-size="26" fill="#d9fff0" font-weight="700">Chunfengli</text>
+  </g>
+
+  <!-- Right (next) -->
+  <g transform="translate(585,200)">
+    <text x="0" y="0" class="font-cn" font-size="22" fill="#d9fff0" opacity="0.95" font-weight="700">下一站</text>
+    <text x="0" y="58" class="font-cn" font-size="42" fill="#eafff4" font-weight="950">青禾</text>
+    <text x="0" y="92" class="font-en" font-size="22" fill="#c8fbe2" opacity="0.98">Qinghe</text>
+    <circle cx="-265" cy="66" r="6" fill="#d9fff0" opacity="0.9"/>
+  </g>
+
+  <!-- Bottom exit label -->
+  <g transform="translate(540,402)">
+    <rect x="0" y="0" width="320" height="70" rx="18" fill="rgba(0,0,0,0.16)" stroke="#caffea" stroke-opacity="0.28"/>
+    <text x="22" y="30" class="font-cn" font-size="24" fill="#eafff4" font-weight="850">
+      B口 · 春风里美术馆
+    </text>
+    <!-- small mark -->
+    <g transform="translate(16,40)">
+      <path d="M0 0 C7 -12, 18 -12, 25 0 C18 12, 7 12, 0 0 Z" fill="#caffea" opacity="0.35"/>
+      <circle cx="12" cy="-2" r="4" fill="#caffea" opacity="0.95"/>
+    </g>
+  </g>
+
+  <!-- Bottom tiny status hint -->
+  <text x="60" y="468" class="font-cn" font-size="18" fill="#d9fff0" opacity="0.85">
+    指示灯箱 · 方向指引
+  </text>
+</svg>

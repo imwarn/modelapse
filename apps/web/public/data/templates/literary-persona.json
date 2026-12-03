@@ -301,6 +301,49 @@
       }
     },
     {
+      "id": "gpt-4o-2024-08-06--literary-persona--20261203",
+      "modelSlug": "gpt-4o-2024-08-06",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:45:54.418Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-4o-2024-08-06 × 深夜改按钮 · 鲁迅笔意",
+        "en": "gpt-4o-2024-08-06 × Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 4.3s 产出 0.9 KB「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 0.9 KB in 4.3s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "夜已深，窗外是沉默的黑。办公室里依然灯火通明，独一人，电脑屏幕映在他的脸上，显得愈发憔悴。正是第十三次，他又要改那按钮的颜色。 此等繁琐琐碎，跃然纸上，不知是何种厚重的意义。他停下手中的操作，倚靠椅背，目光投向天花板。就在这时，仿若一场无声的内心对峙，思绪纷乱，理想、责任、...",
+        "en": "夜已深，窗外是沉默的黑。办公室里依然灯火通明，独一人，电脑屏幕映在他的脸上，显得愈发憔悴。正是第十三次，他又要改那按钮的颜色。 此等繁琐琐碎，跃然纸上，不知是何种厚重的意义。他停下手中的操作，倚靠椅背，目光投向天花板。就在这时，仿若一场无声的内心对峙，思绪纷乱，理想、责任、..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜已深，窗外是沉默的黑。办公室里依然灯火通明，独一人，电脑屏幕映在他的脸上，显得愈发憔悴。正是第十三次，他又要改那按钮的颜色。\n\n此等繁琐琐碎，跃然纸上，不知是何种厚重的意义。他停下手中的操作，倚靠椅背，目光投向天花板。就在这时，仿若一场无声的内心对峙，思绪纷乱，理想、责任、琐事，交织在一处。\n\n经理说是用户体验，设计师称为艺术追求，而程序员，则常皱眉于修改无穷。而他，只是个执行者，热情已耗散在无数次的改动之中。\n\n夜色渐深，他重又坐直，心境却如那按钮般不断变化，直至有一刻，仿如无色。然而手指仍然灵巧地在键盘上敲击，将一切如命运般的妥协悉数敲定。他无奈地笑了笑，最终保存，关掉那刺眼的屏幕，走进无尽的夜色。",
+      "proof": {
+        "payloadSha256": "602bda34eb021fea3495a4f315f8b8921d3ecbb323f7a6a5ef5a7efb0244125f",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 906,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/60/2b/602bda34eb021fea3495a4f315f8b8921d3ecbb323f7a6a5ef5a7efb0244125f",
+        "requestedModel": "gpt-4o-2024-08-06",
+        "returnedModel": "gpt-4o-2024-08-06",
+        "providerRequestId": "req_0fc5dfeea88f49c08a669156ad8e9d56",
+        "providerResponseId": "chatcmpl-EqszXAGvZhIcSVbNvNRNhmiTb3eIu",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4320,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "8tJG8Djkm+mg9f3RZBt2IUl6sj8zxtxExF+mcRNlevNQMDKjQTEjrJIXWS0v3ERB7rjJwaD+4ZHO47oOFoZWDg=="
+      }
+    },
+    {
       "id": "qwen-2-5-72b--literary-persona",
       "modelSlug": "qwen-2-5-72b",
       "templateSlug": "literary-persona",
@@ -470,6 +513,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "KeQiXNVPnBdj9tlU4ghp1I8qlDzlEuWMgcNkvfnFO5hmZD7zH0FS+seLHVHoeM2RMeP+kMzyxZRCkNX7T4WOAA=="
+      }
+    },
+    {
+      "id": "gpt-4-1-mini--literary-persona--20261203",
+      "modelSlug": "gpt-4-1-mini",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:46:20.130Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-4-1-mini × 深夜改按钮 · 鲁迅笔意",
+        "en": "gpt-4-1-mini × Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4.1-mini-2025-04-14，返回 gpt-4.1-mini-2025-04-14 零静默漂移；耗时 4.6s 产出 0.7 KB「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-mini-2025-04-14 (returned gpt-4.1-mini-2025-04-14, zero silent reroute) produced 0.7 KB in 4.6s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "深夜十一点，灯火尚明。案头屏幕映着那抹反复无常的红。按键，改了第十三遍颜色。昨日是朱砂，今日却成了暗猩红。产品经理神色凝重，指尖轻点间，仿佛牵动着无数行将生死的代码。旁人不解，低声劝道：“色彩已够分明，莫要徒增纷扰。”他却漠然一笑，道：“按钮之色，乃用户之魂，斤斤计较，才是...",
+        "en": "深夜十一点，灯火尚明。案头屏幕映着那抹反复无常的红。按键，改了第十三遍颜色。昨日是朱砂，今日却成了暗猩红。产品经理神色凝重，指尖轻点间，仿佛牵动着无数行将生死的代码。旁人不解，低声劝道：“色彩已够分明，莫要徒增纷扰。”他却漠然一笑，道：“按钮之色，乃用户之魂，斤斤计较，才是..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "深夜十一点，灯火尚明。案头屏幕映着那抹反复无常的红。按键，改了第十三遍颜色。昨日是朱砂，今日却成了暗猩红。产品经理神色凝重，指尖轻点间，仿佛牵动着无数行将生死的代码。旁人不解，低声劝道：“色彩已够分明，莫要徒增纷扰。”他却漠然一笑，道：“按钮之色，乃用户之魂，斤斤计较，才是敬业。”如此百般雕琢，仿佛色能言语，能解用户心结。然界面仍旧冷冰冰，何曾因一抹红而温暖过？灯光渐暗，改色不停，夜深人静，唯有那恒久不变的按钮，静默依旧。世人或许不知，这第十三次的颜色改变，正是现代幻象的缩影，一场无休止的雕琢与自我安慰。",
+      "proof": {
+        "payloadSha256": "b95dcd5d64c73fbe0bda8c1d3f3922d901995bfcdb8f71286d75d8d97f690870",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 765,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/b9/5d/b95dcd5d64c73fbe0bda8c1d3f3922d901995bfcdb8f71286d75d8d97f690870",
+        "requestedModel": "gpt-4.1-mini-2025-04-14",
+        "returnedModel": "gpt-4.1-mini-2025-04-14",
+        "providerRequestId": "req_420dc65f110f490d8629bfa53b2746ec",
+        "providerResponseId": "chatcmpl-EqszxIK1BvHcREmSzNYLfAS5fP9Xi",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4613,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "VY3bC9oB42F33+kV4xcy5Gc3m7cIIUXiaXkKnbhc3mSHcfIwIEk7wsXY8OELM1Qke4Q8cDaMy3HyMIuZvSpJBA=="
       }
     },
     {
@@ -645,6 +731,49 @@
       }
     },
     {
+      "id": "gpt-5-1--literary-persona--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:47:56.925Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 深夜改按钮 · 鲁迅笔意",
+        "en": "gpt-5-1 × Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 25.3s 产出 0.6 KB「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.6 KB in 25.3s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "夜已深，楼外的路灯只剩下昏黄。屏上那方小小的按钮，今天已经换过十二次颜色了。产品经理还坐在我旁边，他的眼睛像被灯光晒干，只剩下细缝。他说，再改一次，就好了。于是按钮从蓝变绿，从绿变红，又成了一种说不出名字的灰。每改一次，他便舒一口气，仿佛难事都被抹去了；而我只听见鼠标响声，...",
+        "en": "夜已深，楼外的路灯只剩下昏黄。屏上那方小小的按钮，今天已经换过十二次颜色了。产品经理还坐在我旁边，他的眼睛像被灯光晒干，只剩下细缝。他说，再改一次，就好了。于是按钮从蓝变绿，从绿变红，又成了一种说不出名字的灰。每改一次，他便舒一口气，仿佛难事都被抹去了；而我只听见鼠标响声，..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜已深，楼外的路灯只剩下昏黄。屏上那方小小的按钮，今天已经换过十二次颜色了。产品经理还坐在我旁边，他的眼睛像被灯光晒干，只剩下细缝。他说，再改一次，就好了。于是按钮从蓝变绿，从绿变红，又成了一种说不出名字的灰。每改一次，他便舒一口气，仿佛难事都被抹去了；而我只听见鼠标响声，一下一下，像是给什么东西钉上盖棺的钉子。钟敲十一下时，他忽然站起身，说，行了，就这样吧。又回过头来问，可不可以再亮一点？",
+      "proof": {
+        "payloadSha256": "01994ef8823f97ca0353472d413e7fb3e61c94b9d0a6bc648d2796402b654966",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 591,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/01/99/01994ef8823f97ca0353472d413e7fb3e61c94b9d0a6bc648d2796402b654966",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_1dda834fbb00453ab42ae35ff69b11d7",
+        "providerResponseId": "chatcmpl-Eqt1CGiUk8HWnRiijbvYDgTTDkJ2S",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 25321,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "k9oUyepJqS75iUvJNZfTjATiSNrLO3Cm8E1ZKyHhDp3z0PetfLGywu+l6f6zUBsPQksbk4gcCjQ/sIp8ZPXCCg=="
+      }
+    },
+    {
       "id": "gemini-3-flash-preview--literary-persona",
       "modelSlug": "gemini-3-flash-preview",
       "templateSlug": "literary-persona",
@@ -731,6 +860,49 @@
       }
     },
     {
+      "id": "gpt-5-3-codex--literary-persona--20261203",
+      "modelSlug": "gpt-5-3-codex",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:51:03.223Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-3-codex × 深夜改按钮 · 鲁迅笔意",
+        "en": "gpt-5-3-codex × Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 7.5s 产出 0.4 KB「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 0.4 KB in 7.5s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "夜里十一点，街口卖粥的已收了摊，楼上灯还亮着。产品经理端着半凉的茶，盯住那一枚按钮，像郎中摸脉。红嫌躁，蓝嫌冷，灰又嫌死气；改来改去，到第十三次，才说“这回像样”。众人便点头，继续敲字。键盘声细碎，像秋夜的虫叫。天亮后上线，用户只问一句：能不能点。",
+        "en": "夜里十一点，街口卖粥的已收了摊，楼上灯还亮着。产品经理端着半凉的茶，盯住那一枚按钮，像郎中摸脉。红嫌躁，蓝嫌冷，灰又嫌死气；改来改去，到第十三次，才说“这回像样”。众人便点头，继续敲字。键盘声细碎，像秋夜的虫叫。天亮后上线，用户只问一句：能不能点。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜里十一点，街口卖粥的已收了摊，楼上灯还亮着。产品经理端着半凉的茶，盯住那一枚按钮，像郎中摸脉。红嫌躁，蓝嫌冷，灰又嫌死气；改来改去，到第十三次，才说“这回像样”。众人便点头，继续敲字。键盘声细碎，像秋夜的虫叫。天亮后上线，用户只问一句：能不能点。",
+      "proof": {
+        "payloadSha256": "2fa18e29126f5cda68f73fc550c17005d265ee44474f8f2b0581324be8f80df1",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 372,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/2f/a1/2fa18e29126f5cda68f73fc550c17005d265ee44474f8f2b0581324be8f80df1",
+        "requestedModel": "gpt-5.3-codex",
+        "returnedModel": "gpt-5.3-codex",
+        "providerRequestId": "req_edb53a0bdb2b4894ae6baa70e4e4c2ff",
+        "providerResponseId": "resp_0d535953924c4f3f016b10f5310f0c87d09ac158dd035f9630",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7459,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "EOXvsaS82ictZmc7ZKSvuxqeYxHYbLPhKZC3Xnjqm+UoGhlSfWeD2hxfWF4U7uJV/8epmp/QukeMI5rjuNeVDA=="
+      }
+    },
+    {
       "id": "gemini-3-1-flash-lite-preview--literary-persona",
       "modelSlug": "gemini-3-1-flash-lite-preview",
       "templateSlug": "literary-persona",
@@ -771,6 +943,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "0RUg4CHOj06KVBcGxI0VaXlGw2CJP+0Idi2+mfJBl1x0BsvPA7EOUmv8jgHjh6gbrdZXyWzX50FCfutZyJJnAw=="
+      }
+    },
+    {
+      "id": "gpt-5-4-nano--literary-persona--20261203",
+      "modelSlug": "gpt-5-4-nano",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:46:37.943Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-4-nano × 深夜改按钮 · 鲁迅笔意",
+        "en": "gpt-5-4-nano × Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.4-nano-2026-03-17，返回 gpt-5.4-nano-2026-03-17 零静默漂移；耗时 3.4s 产出 0.4 KB「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.4-nano-2026-03-17 (returned gpt-5.4-nano-2026-03-17, zero silent reroute) produced 0.4 KB in 3.4s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "记深夜十一点，我看见一盏屏灯，把走廊也照白了。产品经理伏在桌前，第十三次改按钮的颜色。白里透灰，灰里再透白，像人心里一层层的辩解。墙钟不理他，只把每一分钟推到下一分钟。改到最后，按钮仍是按钮，用户照旧不会因此多说一句感谢。所谓“体验”，不过是按下之前，先把自己折得更细。",
+        "en": "记深夜十一点，我看见一盏屏灯，把走廊也照白了。产品经理伏在桌前，第十三次改按钮的颜色。白里透灰，灰里再透白，像人心里一层层的辩解。墙钟不理他，只把每一分钟推到下一分钟。改到最后，按钮仍是按钮，用户照旧不会因此多说一句感谢。所谓“体验”，不过是按下之前，先把自己折得更细。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "记深夜十一点，我看见一盏屏灯，把走廊也照白了。产品经理伏在桌前，第十三次改按钮的颜色。白里透灰，灰里再透白，像人心里一层层的辩解。墙钟不理他，只把每一分钟推到下一分钟。改到最后，按钮仍是按钮，用户照旧不会因此多说一句感谢。所谓“体验”，不过是按下之前，先把自己折得更细。",
+      "proof": {
+        "payloadSha256": "2a1187a0dce130ce45b810dae2fec59e7feb6e4e8476799dd51e5b1cf1dfa0cf",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 405,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/2a/11/2a1187a0dce130ce45b810dae2fec59e7feb6e4e8476799dd51e5b1cf1dfa0cf",
+        "requestedModel": "gpt-5.4-nano-2026-03-17",
+        "returnedModel": "gpt-5.4-nano-2026-03-17",
+        "providerRequestId": "req_3ba112f1d37b487883f9395a5f70e2e4",
+        "providerResponseId": "chatcmpl-Eqt0GendZdQe1kdyE2AtY3FLB0Zr6",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3392,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "cFVRnvmv53qNDnZWAQUL2/KyAMuJmIle3GE2aaPIRhqmpsh9RpV+vS7pHlieCF+32ZjZQ6hDpQt8CpNJfQ0RCQ=="
       }
     },
     {

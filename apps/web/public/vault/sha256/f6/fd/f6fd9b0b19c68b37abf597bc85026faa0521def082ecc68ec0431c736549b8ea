@@ -1,0 +1,29 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Circle for clock face -->
+  <circle cx="100" cy="100" r="95" fill="none" stroke="black" stroke-width="3"/>
+
+  <!-- Hour markings -->
+  <line x1="100" y1="20" x2="100" y2="30" stroke="black" stroke-width="2"/> <!-- 12 o'clock -->
+  <line x1="180" y1="100" x2="170" y2="100" stroke="black" stroke-width="2"/> <!-- 3 o'clock -->
+  <line x1="100" y1="180" x2="100" y2="170" stroke="black" stroke-width="2"/> <!-- 6 o'clock -->
+  <line x1="20" y1="100" x2="30" y2="100" stroke="black" stroke-width="2"/> <!-- 9 o'clock -->
+
+  <!-- Minute markings (10-minute intervals) -->
+  <line x1="100" y1="15" x2="100" y2="25" stroke="black" stroke-width="1"/>
+  <line x1="158.28" y1="41.72" x2="152.28" y2="47.72" stroke="black" stroke-width="1"/>
+  <line x1="185" y1="100" x2="175" y2="100" stroke="black" stroke-width="1"/>
+  <line x1="158.28" y1="158.28" x2="152.28" y2="152.28" stroke="black" stroke-width="1"/>
+  <line x1="100" y1="185" x2="100" y2="175" stroke="black" stroke-width="1"/>
+  <line x1="41.72" y1="158.28" x2="47.72" y2="152.28" stroke="black" stroke-width="1"/>
+  <line x1="15" y1="100" x2="25" y2="100" stroke="black" stroke-width="1"/>
+  <line x1="41.72" y1="41.72" x2="47.72" y2="47.72" stroke="black" stroke-width="1"/>
+
+  <!-- Hour hand (8 o'clock) -->
+  <line x1="100" y1="100" x2="70" y2="130" stroke="black" stroke-width="4"/>
+
+  <!-- Minute hand (47 minutes) -->
+  <line x1="100" y1="100" x2="130" y2="54" stroke="black" stroke-width="2"/>
+
+  <!-- Center circle -->
+  <circle cx="100" cy="100" r="3" fill="black"/>
+</svg>

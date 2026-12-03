@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bouncing Ball in Rotating Hexagon</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #eee;
+      font-family: sans-serif;
+    }
+    canvas {
+      background: #000;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+<canvas id="canvas" width="600" height="600"></canvas>
+
+<script>
+(function () {
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  const width  = canvas.width;
+  const height = canvas.height;
+
+  const center = { x: width / 2, y: height / 2 };
+
+  // Hexagon parameters
+  const numSides   = 6;
+  const hexRadius  = 230;        // radius from center to vertices
+  const hexVerts   = [];
+  for (let i = 0; i < numSides; i++) {
+    // Regular hexagon, flat-ish top (offset by 30 degrees)
+    const angle = i * (2 * Math.PI / numSides) + Math.PI / 6;
+    hexVerts.push({
+      x: hexRadius * Math.cos(angle),
+      y: hexRadius * Math.sin(angle)
+    });
+  }
+
+  // Ball
+  const ball = {
+    x: center.x,
+    y: center.y - 80,
+    vx: 120,
+    vy: 0,
+    radius: 16
+  };
+
+  // Physics parameters
+  const gravity      = 900;   // px/s^2 downward
+  const restitution  = 0.9;   // bounciness (1 = perfectly elastic)
+  const wallFriction = 0.05;  // per collision, damps speed on bounce
+  const airDrag      = 0.02;  // per second, small continuous drag
+
+  // Hexagon rotation
+  let hexAngle = 0;
+  const rotationSpeed = 0.4 * Math.PI; // radians per second
+
+  let lastTime = performance.now();
+
+  function update(dt) {
+    // Apply gravity (screen-down is +y)
+    ball.vy += gravity * dt;
+
+    // Air drag (exponential damping)
+    const drag = Math.exp(-airDrag * dt);
+    ball.vx *= drag;
+    ball.vy *= drag;
+
+    // Integrate position
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+
+    // Rotate hexagon
+    hexAngle += rotationSpeed * dt;
+
+    // Handle collisions with rotating hexagon
+    handleCollision();
+  }
+
+  function handleCollision() {
+    // Transform ball position into hexagon's local (unrotated) space
+    const cosA = Math.cos(-hexAngle);
+    const sinA = Math.sin(-hexAngle);
+
+    const relX = ball.x - center.x;
+    const relY = ball.y - center.y;
+
+    let px = relX * cosA - relY * sinA;
+    let py = relX * sinA + relY * cosA;
+
+    // Transform velocity into hex local space
+    let vx = ball.vx * cosA - ball.vy * sinA;
+    let vy = ball.vx * sinA + ball.vy * cosA;
+
+    // Find the closest hex edge in local space
+    let minDist = Infinity;
+    let hitNormal = null;
+
+    for (let i = 0; i < numSides; i++) {
+      const v1 = hexVerts[i];
+      const v2 = hexVerts[(i + 1) % numSides];
+
+      const ex = v2.x - v1.x;
+      const ey = v2.y - v1.y;
+      const len = Math.hypot(ex, ey);
+      const nx = -ey / len;  // inward normal (since vertices are CCW)
+      const ny =  ex / len;
+
+      const dx = px - v1.x;
+      const dy = py - v1.y;
+
+      const dist = dx * nx + dy * ny; // signed distance along inward normal
+
+      // For a convex polygon, interior satisfies dist >= 0 for all edges.
+      // For a circle of radius r to be inside, we need dist >= r.
+      if (dist < minDist) {
+        minDist = dist;
+        hitNormal = { x: nx, y: ny };
+      }
+    }
+
+    // If the distance is less than the radius, we're intersecting the boundary
+    if (hitNormal && minDist < ball.radius) {
+      const penetration = ball.radius - minDist;
+
+      // Push the ball towards the interior along the inward normal
+      px += hitNormal.x * penetration;
+      py += hitNormal.y * penetration;
+
+      // Reflect velocity if moving outward (against inward normal)
+      const vDotN = vx * hitNormal.x + vy * hitNormal.y;
+      if (vDotN < 0) {
+        // Bounce: reverse and damp the normal component
+        vx -= (1 + restitution) * vDotN * hitNormal.x;
+        vy -= (1 + restitution) * vDotN * hitNormal.y;
+
+        // Simple friction at the wall: damp overall speed slightly
+        vx *= (1 - wallFriction);
+        vy *= (1 - wallFriction);
+      }
+
+      // Transform corrected position and velocity back to world space
+      const cosB = Math.cos(hexAngle);
+      const sinB = Math.sin(hexAngle);
+
+      const worldRelX = px * cosB - py * sinB;
+      const worldRelY = px * sinB + py * cosB;
+
+      ball.x = center.x + worldRelX;
+      ball.y = center.y + worldRelY;
+
+      ball.vx = vx * cosB - vy * sinB;
+      ball.vy = vx * sinB + vy * cosB;
+    }
+  }
+
+  function drawHexagon() {
+    ctx.save();
+    ctx.translate(center.x, center.y);
+    ctx.rotate(hexAngle);
+
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#0ff';
+    ctx.beginPath();
+    ctx.moveTo(hexVerts[0].x, hexVerts[0].y);
+    for (let i = 1; i < numSides; i++) {
+      ctx.lineTo(hexVerts[i].x, hexVerts[i].y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawBall() {
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+    const gradient = ctx.createRadialGradient(
+      ball.x - ball.radius * 0.4,
+      ball.y - ball.radius * 0.4,
+      ball.radius * 0.2,
+      ball.x,
+      ball.y,
+      ball.radius
+    );
+    gradient.addColorStop(0, '#fff2a8');
+    gradient.addColorStop(0.4, '#ffcc33');
+    gradient.addColorStop(1, '#cc6600');
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    // Small shadow
+    ctx.beginPath();
+    ctx.arc(ball.x + ball.radius * 0.2,
+            ball.y + ball.radius * 0.3,
+            ball.radius * 0.7,
+            0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+    ctx.fill();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Background glow
+    const bgGrad = ctx.createRadialGradient(
+      center.x, center.y, 0,
+      center.x, center.y, width * 0.6
+    );
+    bgGrad.addColorStop(0, '#001015');
+    bgGrad.addColorStop(1, '#000000');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    drawHexagon();
+    drawBall();
+  }
+
+  function loop(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.033); // clamp dt
+    lastTime = now;
+
+    update(dt);
+    draw();
+
+    requestAnimationFrame(loop);
+  }
+
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

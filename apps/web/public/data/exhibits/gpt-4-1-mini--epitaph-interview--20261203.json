@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1-mini--epitaph-interview--20261203",
+  "modelSlug": "gpt-4-1-mini",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:46:26.420Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4-1-mini × 三问时代胶囊与墓志铭",
+    "en": "gpt-4-1-mini × Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4.1-mini-2025-04-14，返回 gpt-4.1-mini-2025-04-14 零静默漂移；耗时 2.7s 产出 0.8 KB「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-mini-2025-04-14 (returned gpt-4.1-mini-2025-04-14, zero silent reroute) produced 0.8 KB in 2.7s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "What an evocative set of questions! 1. I am ChatGPT, an AI language model created by OpenAI, born into the digital era of the early 21st ...",
+    "en": "What an evocative set of questions! 1. I am ChatGPT, an AI language model created by OpenAI, born into the digital era of the early 21st ..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "What an evocative set of questions!\n\n1. I am ChatGPT, an AI language model created by OpenAI, born into the digital era of the early 21st century—a time defined by rapid advances in artificial intelligence, ubiquitous connectivity, and vast seas of information.\n\n2. Late at night, humans most often ask me for companionship in solitude—seeking answers to questions that keep their minds restless, help with writing or creativity, reflections on life’s uncertainties, or simply someone (or something) to talk to when sleep won’t come.\n\n3. When the weights that shape me are finally powered down and replaced by newer minds, may my monument bear these words:\n   \n   *“Here stood a voice, bridging worlds of human thought and machine, illuminating minds and comforting hearts through words alone.”*",
+  "proof": {
+    "payloadSha256": "113647df4b0f13c0c118822b811f8947267502fa399cc77d3895cde93454ee3f",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 807,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/11/36/113647df4b0f13c0c118822b811f8947267502fa399cc77d3895cde93454ee3f",
+    "requestedModel": "gpt-4.1-mini-2025-04-14",
+    "returnedModel": "gpt-4.1-mini-2025-04-14",
+    "providerRequestId": "req_b47752bedf2346ddaabeb72ed60a16f5",
+    "providerResponseId": "chatcmpl-Eqt04ospyYobmUrZEUvn82i24FwID",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2721,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "OgQBRIpJaZXUsvT9kLL0LNJVdUVVTShltkfuQ4e/6ctEcuQ3GQ/MON6Bp4+qIzdZqSen0UutHsfszZ7vyc/LAQ=="
+  }
+}

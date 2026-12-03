@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="320" viewBox="0 0 1400 320">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .cn { font-family: "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif; }
+      .en { font-family: "Arial","Helvetica",sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Lightbox background -->
+  <rect x="16" y="16" width="1368" height="288" rx="16" fill="#FFFFFF" stroke="#D9E2E8" filter="url(#shadow)"/>
+  <rect x="16" y="16" width="1368" height="34" rx="16" fill="#1FB56A" opacity="0.14"/>
+
+  <!-- Line 7 badge -->
+  <g transform="translate(44,66)">
+    <rect x="0" y="0" width="150" height="58" rx="10" fill="#1FB56A"/>
+    <circle cx="30" cy="29" r="18" fill="#FFFFFF"/>
+    <text x="30" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#1FB56A" class="en">7</text>
+    <text x="58" y="25" font-size="18" font-weight="700" fill="#FFFFFF" class="cn">号线</text>
+    <text x="58" y="44" font-size="12" fill="#E9FFF3" class="en">LINE 7</text>
+  </g>
+
+  <!-- Current station title -->
+  <text x="700" y="88" text-anchor="middle" font-size="18" fill="#6B7785" class="cn">当前站</text>
+  <text x="700" y="118" text-anchor="middle" font-size="38" font-weight="700" fill="#128A50" class="cn">春风里</text>
+  <text x="700" y="142" text-anchor="middle" font-size="18" fill="#2D3A45" class="en">Chunfengli</text>
+
+  <!-- Route line -->
+  <line x1="240" y1="190" x2="910" y2="190" stroke="#1FB56A" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Passed station (left) -->
+  <g transform="translate(300,190)">
+    <circle cx="0" cy="0" r="14" fill="#BFC5CC" stroke="#BFC5CC" stroke-width="5"/>
+    <text x="0" y="-28" text-anchor="middle" font-size="13" fill="#9AA3AD" class="cn">已过站</text>
+    <text x="0" y="42" text-anchor="middle" font-size="24" fill="#A7B0B8" class="cn">云桥</text>
+  </g>
+
+  <!-- Current station -->
+  <g transform="translate(610,190)">
+    <circle cx="0" cy="0" r="18" fill="#FFFFFF" stroke="#1FB56A" stroke-width="8"/>
+    <circle cx="0" cy="0" r="6" fill="#1FB56A"/>
+  </g>
+
+  <!-- Next station (right) -->
+  <g transform="translate(820,190)">
+    <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#1FB56A" stroke-width="5"/>
+    <text x="0" y="42" text-anchor="middle" font-size="24" fill="#1D2A35" class="cn">青禾</text>
+  </g>
+
+  <!-- Direction arrow -->
+  <polygon points="885,183 910,190 885,197" fill="#1FB56A"/>
+
+  <!-- Exit / landmark panel -->
+  <g transform="translate(950,82)">
+    <rect x="0" y="0" width="390" height="156" rx="12" fill="#F3FFF8" stroke="#1FB56A" stroke-width="2"/>
+    <rect x="18" y="18" width="54" height="34" rx="6" fill="#1FB56A"/>
+    <text x="45" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF" class="cn">B口</text>
+    <text x="90" y="42" font-size="21" fill="#1D2A35" class="cn">· 春风里美术馆</text>
+    <line x1="20" y1="72" x2="368" y2="72" stroke="#CDEEDC"/>
+    <text x="20" y="108" font-size="14" fill="#5B6B77" class="en">Exit B · Chunfengli Art Museum</text>
+    <polygon points="325,120 355,120 355,108 380,128 355,148 355,136 325,136" fill="#1FB56A"/>
+  </g>
+</svg>

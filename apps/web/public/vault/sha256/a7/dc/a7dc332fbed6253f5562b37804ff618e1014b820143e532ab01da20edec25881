@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<meta charset="UTF-8" />
+<title>1980s Retro Highway Racing</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; overflow: hidden; background: black;
+    font-family: 'Press Start 2P', cursive, monospace;
+    color: #0f0;
+    user-select: none;
+  }
+  canvas {
+    display: block;
+    margin: 0 auto;
+    background: #000;
+    image-rendering: pixelated;
+    border: 4px solid #0f0;
+    box-sizing: border-box;
+  }
+  #score {
+    position: fixed;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    color: #0f0;
+    font-weight: bold;
+    text-shadow: 0 0 8px #0f0;
+    user-select: none;
+    pointer-events: none;
+  }
+  #gameOver {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: #f00;
+    background: rgba(0,0,0,0.8);
+    padding: 20px 40px;
+    border: 3px solid #f00;
+    user-select: none;
+    text-align: center;
+    display: none;
+  }
+  #gameOver button {
+    margin-top: 12px;
+    padding: 8px 20px;
+    font-size: 16px;
+    font-family: monospace;
+    cursor: pointer;
+    background: #0f0;
+    border: none;
+    color: black;
+    font-weight: bold;
+  }
+</style>
+<body>
+  <div id="score">SCORE: 0</div>
+  <div id="gameOver">
+    <div>GAME OVER</div>
+    <div id="finalScore" style="margin-top:8px; color:#0f0;"></div>
+    <button id="restartButton">RESTART</button>
+  </div>
+  <canvas id="game" width="320" height="480"></canvas>
+<script>
+(() => {
+  // Retro pixel scale
+  const WIDTH = 320;
+  const HEIGHT = 480;
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  const gameOverEl = document.getElementById('gameOver');
+  const finalScoreEl = document.getElementById('finalScore');
+  const restartButton = document.getElementById('restartButton');
+
+  // Constants for road
+  const ROAD_WIDTH = 120;      // width of road in pixels
+  const LANE_COUNT = 3;
+  const LANE_WIDTH = ROAD_WIDTH / LANE_COUNT;
+  const ROAD_LEFT = (WIDTH - ROAD_WIDTH) / 2;
+  const ROAD_RIGHT = ROAD_LEFT + ROAD_WIDTH;
+
+  // Player car constants
+  const PLAYER_WIDTH = 20;
+  const PLAYER_HEIGHT = 40;
+  const PLAYER_Y = HEIGHT - 80;
+
+  // Enemy car constants
+  const ENEMY_WIDTH = 20;
+  const ENEMY_HEIGHT = 40;
+  const ENEMY_SPAWN_INTERVAL = 1000; // ms
+
+  // Game variables
+  let keys = {};
+  let playerX; // player x pos
+  let playerLane; // 0 (left), 1 (middle), 2 (right)
+  let enemies = [];
+  let lastEnemySpawn = 0;
+  let speed = 3; // scroll speed and enemy speed
+  let distance = 0;
+  let score = 0;
+  let gameOver = false;
+
+  // Road lines for scrolling effect
+  const roadLines = [];
+  const LINE_WIDTH = 4;
+  const LINE_HEIGHT = 20;
+  const LINE_GAP = 40;
+  const LANE_MARK_WIDTH = 4;
+  const LANE_MARK_HEIGHT = 32;
+  const LANE_MARK_GAP = 48;
+
+  // Initialize road lines (center dashed)
+  for(let y = -LINE_GAP; y < HEIGHT; y += LINE_HEIGHT + LINE_GAP) {
+    roadLines.push(y);
+  }
+
+  // Initialize lane markings (between lanes)
+  const laneMarks = [];
+  for(let lane=1; lane<LANE_COUNT; lane++) {
+    let x = ROAD_LEFT + lane * LANE_WIDTH - LANE_MARK_WIDTH/2;
+    let marks = [];
+    for(let y = -LANE_MARK_GAP; y < HEIGHT; y += LANE_MARK_HEIGHT + LANE_MARK_GAP) {
+      marks.push(y);
+    }
+    laneMarks.push({x, marks});
+  }
+
+  // Player car shape (a simple triangle and rectangle retro style)
+  function drawPlayer(x, y) {
+    ctx.fillStyle = '#0f0';
+    // body
+    ctx.fillRect(x - PLAYER_WIDTH/2, y - PLAYER_HEIGHT, PLAYER_WIDTH, PLAYER_HEIGHT);
+    // windshield (triangle)
+    ctx.beginPath();
+    ctx.moveTo(x - PLAYER_WIDTH/2, y - PLAYER_HEIGHT);
+    ctx.lineTo(x + PLAYER_WIDTH/2, y - PLAYER_HEIGHT);
+    ctx.lineTo(x, y - PLAYER_HEIGHT - 10);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Enemy car shape (simple rectangle with "windows")
+  function drawEnemy(x, y) {
+    ctx.fillStyle = '#f00';
+    ctx.fillRect(x - ENEMY_WIDTH/2, y - ENEMY_HEIGHT, ENEMY_WIDTH, ENEMY_HEIGHT);
+    ctx.fillStyle = '#800000';
+    // windows
+    ctx.fillRect(x - ENEMY_WIDTH/2 + 4, y - ENEMY_HEIGHT + 6, ENEMY_WIDTH - 8, 10);
+    ctx.fillRect(x - ENEMY_WIDTH/2 + 4, y - ENEMY_HEIGHT + 22, ENEMY_WIDTH - 8, 5);
+  }
+
+  // Draw road background and markings
+  function drawRoad() {
+    // Grass
+    ctx.fillStyle = '#003300';
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+    // Road
+    ctx.fillStyle = '#222';
+    ctx.fillRect(ROAD_LEFT, 0, ROAD_WIDTH, HEIGHT);
+
+    // Road edges
+    ctx.strokeStyle = '#0f0';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(ROAD_LEFT, 0);
+    ctx.lineTo(ROAD_LEFT, HEIGHT);
+    ctx.moveTo(ROAD_RIGHT, 0);
+    ctx.lineTo(ROAD_RIGHT, HEIGHT);
+    ctx.stroke();
+
+    // Center dashed line
+    ctx.strokeStyle = '#0f0';
+    ctx.lineWidth = LINE_WIDTH;
+    for(let i=0; i<roadLines.length; i++) {
+      const y = roadLines[i];
+      ctx.beginPath();
+      ctx.moveTo(WIDTH/2 - LINE_WIDTH/2, y);
+      ctx.lineTo(WIDTH/2 - LINE_WIDTH/2, y + LINE_HEIGHT);
+      ctx.stroke();
+    }
+    // Lane divider markings
+    ctx.lineWidth = LANE_MARK_WIDTH;
+    for(let n=0; n < laneMarks.length; n++) {
+      const lane = laneMarks[n];
+      ctx.beginPath();
+      for(let i=0; i < lane.marks.length; i++) {
+        let y = lane.marks[i];
+        ctx.moveTo(lane.x, y);
+        ctx.lineTo(lane.x, y + LANE_MARK_HEIGHT);
+      }
+      ctx.stroke();
+    }
+  }
+
+  // Update positions of road lines and lane markings (scroll effect)
+  function updateRoad(dt) {
+    for(let i=0; i<roadLines.length; i++) {
+      roadLines[i] += speed * dt;
+      if(roadLines[i] > HEIGHT) {
+        roadLines[i] -= (LINE_HEIGHT + LINE_GAP) * roadLines.length;
+      }
+    }
+    for(let n=0; n < laneMarks.length; n++) {
+      let lane = laneMarks[n];
+      for(let i=0; i < lane.marks.length; i++) {
+        lane.marks[i] += speed * dt;
+        if(lane.marks[i] > HEIGHT) {
+          lane.marks[i] -= (LANE_MARK_HEIGHT + LANE_MARK_GAP) * lane.marks.length;
+        }
+      }
+    }
+  }
+
+  // Spawn new enemy in random lane above screen
+  function spawnEnemy() {
+    let lane = Math.floor(Math.random() * LANE_COUNT);
+    let x = ROAD_LEFT + lane * LANE_WIDTH + LANE_WIDTH/2;
+    enemies.push({x, y: -ENEMY_HEIGHT, lane});
+  }
+
+  // Check collision between two rectangles (centered at x,y)
+  function isCollide(x1, y1, w1, h1, x2, y2, w2, h2) {
+    return !(x1 + w1/2 < x2 - w2/2 ||
+             x1 - w1/2 > x2 + w2/2 ||
+             y1 + h1 < y2 - h2 ||
+             y1 > y2);
+  }
+
+  // Reset game state
+  function resetGame() {
+    playerLane = 1;
+    playerX = ROAD_LEFT + playerLane * LANE_WIDTH + LANE_WIDTH/2;
+    enemies = [];
+    lastEnemySpawn = 0;
+    speed = 3;
+    distance = 0;
+    score = 0;
+    gameOver = false;
+    scoreEl.textContent = "SCORE: 0";
+    gameOverEl.style.display = 'none';
+  }
+
+  // Draw HUD
+  function drawHUD() {
+    // Done via DOM (#score)
+    scoreEl.textContent = `SCORE: ${score}`;
+  }
+
+  function update(dt) {
+    if(gameOver) return;
+    // Move road lines
+    updateRoad(dt);
+
+    // Spawn enemies
+    lastEnemySpawn += dt * 1000;
+    if(lastEnemySpawn > ENEMY_SPAWN_INTERVAL) {
+      spawnEnemy();
+      lastEnemySpawn = 0;
+    }
+
+    // Increase distance and speed slowly
+    distance += speed * dt;
+    if(distance > 1000) {
+      speed = 5;
+    } else if(distance > 500) {
+      speed = 4;
+    }
+    score = Math.floor(distance);
+
+    // Move enemies downward
+    for(let i = enemies.length-1; i >= 0; i--) {
+      enemies[i].y += speed * 60 * dt;
+      if(enemies[i].y > HEIGHT + ENEMY_HEIGHT) {
+        enemies.splice(i, 1);
+      }
+    }
+
+    // Player controls (lane change)
+    if(keys.ArrowLeft || keys.a) {
+      if(playerLane > 0) {
+        playerLane--;
+        playerX = ROAD_LEFT + playerLane * LANE_WIDTH + LANE_WIDTH/2;
+        keys.ArrowLeft = keys.a = false;
+      }
+    }
+    if(keys.ArrowRight || keys.d) {
+      if(playerLane < LANE_COUNT - 1) {
+        playerLane++;
+        playerX = ROAD_LEFT + playerLane * LANE_WIDTH + LANE_WIDTH/2;
+        keys.ArrowRight = keys.d = false;
+      }
+    }
+
+    // Check collisions
+    for(let enemy of enemies) {
+      if( isCollide(playerX, PLAYER_Y, PLAYER_WIDTH, PLAYER_HEIGHT, enemy.x, enemy.y, ENEMY_WIDTH, ENEMY_HEIGHT) ) {
+        gameOver = true;
+        finalScoreEl.textContent = `YOUR SCORE: ${score}`;
+        gameOverEl.style.display = 'block';
+        break;
+      }
+    }
+  }
+
+  function draw() {
+    // Clear screen
+    ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+    drawRoad();
+
+    // Draw enemies
+    for(let enemy of enemies) {
+      drawEnemy(enemy.x, enemy.y);
+    }
+
+    // Draw player
+    drawPlayer(playerX, PLAYER_Y);
+
+    drawHUD();
+  }
+
+  // Game loop variables
+  let lastTime = 0;
+  function loop(time = 0) {
+    let dt = (time - lastTime) / 1000;
+    lastTime = time;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  // Keyboard events
+  window.addEventListener('keydown', e => {
+    keys[e.key] = true;
+    if(e.key === "r" && gameOver) {
+      resetGame();
+    }
+    e.preventDefault();
+  });
+  window.addEventListener('keyup', e => {
+    keys[e.key] = false;
+    e.preventDefault();
+  });
+
+  restartButton.onclick = () => {
+    resetGame();
+  }
+
+  // Initialize
+  resetGame();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -531,7 +531,7 @@ describe("Chronicle UI components: zero-404 SSR markup, priority badges & toolba
 });
 
 describe("Real compiled 384-model chronicle.json end-to-end integration", () => {
-  it("lays out all 384 compiled chronicle models across 8 swimlanes with zero overlaps, 49/335 archive split, 522 resolved edges, unbroken multi-hop chains, and zero unarchived /models links", () => {
+  it("lays out all 384 compiled chronicle models across 8 swimlanes with zero overlaps, 54/330 archive split, 522 resolved edges, unbroken multi-hop chains, and zero unarchived /models links", () => {
     const chroniclePath = resolve(
       import.meta.dirname,
       "..",
@@ -551,7 +551,7 @@ describe("Real compiled 384-model chronicle.json end-to-end integration", () => 
 
     expect(compiledChronicle.schemaVersion).toBe("1");
     expect(compiledChronicle.models).toHaveLength(384);
-    expect(archivedRows).toHaveLength(49);
+    expect(archivedRows).toHaveLength(54);
 
     const graph = buildChronicleLineageGraph(
       archivedRows,
@@ -576,8 +576,8 @@ describe("Real compiled 384-model chronicle.json end-to-end integration", () => 
     const unarchivedNodes = graph.nodes.filter(
       (node) => node.archiveState === "unarchived",
     );
-    expect(archivedNodes).toHaveLength(49);
-    expect(unarchivedNodes).toHaveLength(335);
+    expect(archivedNodes).toHaveLength(54);
+    expect(unarchivedNodes).toHaveLength(330);
 
     const archivedModelSlugs = new Set(MUSEUM_CATALOG.models.map((m) => m.slug));
     for (const slug of archivedModelSlugs) {
@@ -678,7 +678,7 @@ describe("Real compiled 384-model chronicle.json end-to-end integration", () => 
       ).toBeGreaterThan(0);
     }
 
-    // Render LineageMobileSummary across all 335 unarchived nodes and verify zero /models/:slug links!
+    // Render LineageMobileSummary across all 330 unarchived nodes and verify zero /models/:slug links!
     const unarchivedSlugSet = new Set(unarchivedNodes.map((n) => n.slug));
     const unarchivedGraph = buildChronicleLineageGraph(
       archivedRows,
@@ -692,7 +692,7 @@ describe("Real compiled 384-model chronicle.json end-to-end integration", () => 
       }),
     );
     expect(mobileHtml).not.toContain("/models/");
-    expect(mobileHtml.match(/lineage-mobile-lane__btn/g)).toHaveLength(335);
+    expect(mobileHtml.match(/lineage-mobile-lane__btn/g)).toHaveLength(330);
   });
 
   it("degrades chronicle-only filters safely in Archived/Grid mode, aligns tall swimlane jumps to lane top, and suppresses false sunset countdown badges on retired or announcement-only models", () => {

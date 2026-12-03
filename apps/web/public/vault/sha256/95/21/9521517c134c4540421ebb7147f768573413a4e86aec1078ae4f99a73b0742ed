@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TIME-LAPSE: AI 2022–2026 — Exhibition Poster</title>
+<style>
+  :root{
+    --paper:#f4efe3;     /* archival paper */
+    --paper2:#ece5d4;    /* slightly darker stock */
+    --ink:#0b0b0c;       /* near-black */
+    --muted:#5e5e62;     /* editorial gray */
+    --blue:#123a5a;      /* ink blue */
+    --red:#c11c2f;       /* archival red */
+    --sepia:#b28b3a;     /* sepia accent */
+    --hair:#0b0b0c;
+    --grid:rgba(11,11,12,.10);
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 800px at 15% 10%, rgba(11,11,12,.06), transparent 55%),
+      radial-gradient(900px 600px at 85% 30%, rgba(18,58,90,.08), transparent 60%),
+      linear-gradient(180deg, #f8f4ea, #f2ead8);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    color:var(--ink);
+  }
+
+  .frame{
+    width:min(96vw,1600px);
+    aspect-ratio:16/10;
+    border:2px solid var(--ink);
+    background:var(--paper);
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* Swiss grid overlay (geometric rules/coordinates) */
+  .frame::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / 80px 100%,
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / 100% 100px;
+    opacity:.55;
+    pointer-events:none;
+    mix-blend-mode:multiply;
+  }
+  /* Inner margin / plate */
+  .stage{
+    position:absolute; inset:26px;
+    border:1px solid rgba(11,11,12,.25);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0)) ,
+      radial-gradient(700px 280px at 30% 8%, rgba(193,28,47,.08), transparent 60%),
+      radial-gradient(420px 260px at 88% 18%, rgba(18,58,90,.09), transparent 60%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper2) 100%);
+    padding:22px;
+  }
+
+  .layout{
+    position:relative;
+    height:100%;
+    display:grid;
+    /* strict asymmetric grid */
+    grid-template-columns:
+      1.2fr 0.8fr 0.6fr 1.05fr 0.9fr 0.55fr 1.1fr 0.75fr 0.6fr 0.95fr 0.7fr 0.9fr;
+    grid-template-rows:
+      0.55fr 0.35fr 0.95fr 1.25fr 0.55fr 0.65fr 1.0fr 0.75fr 0.8fr 0.55fr;
+    gap:14px;
+    font-family: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    letter-spacing:-0.01em;
+  }
+
+  /* Typography defaults */
+  .kicker{
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:700;
+  }
+
+  .mono{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    letter-spacing:0;
+  }
+
+  .label{
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:800;
+  }
+
+  .rule{
+    height:2px;
+    background:var(--ink);
+    width:100%;
+  }
+
+  .thinrule{
+    height:1px;
+    background:rgba(11,11,12,.4);
+    width:100%;
+  }
+
+  .title{
+    grid-column:1 / span 7;
+    grid-row:3 / span 3;
+    align-self:end;
+    justify-self:start;
+    line-height:.92;
+  }
+
+  .time{
+    font-weight:900;
+    text-transform:uppercase;
+    font-size:74px;
+    letter-spacing:-.06em;
+  }
+
+  .colon{
+    font-weight:900;
+    font-size:74px;
+    letter-spacing:-.08em;
+    margin-right:8px;
+    display:inline-block;
+  }
+
+  .ai-line{
+    grid-column:7 / span 6;
+    grid-row:3 / span 2;
+    align-self:start;
+    justify-self:start;
+  }
+
+  .ai-year{
+    font-size:28px;
+    font-weight:900;
+    letter-spacing:-.03em;
+    line-height:1.1;
+    text-transform:uppercase;
+  }
+
+  .ai-year .ai{
+    display:inline-block;
+    padding:6px 10px;
+    border:2px solid var(--ink);
+    background:rgba(244,239,227,.55);
+    margin-bottom:10px;
+  }
+
+  .subtitle{
+    grid-column:1 / span 4;
+    grid-row:6 / span 1;
+    align-self:start;
+    font-size:18px;
+    font-weight:750;
+    color:var(--ink);
+    letter-spacing:.02em;
+  }
+
+  .subtitle em{
+    font-style:normal;
+    color:var(--blue);
+    font-weight:900;
+  }
+
+  .top-meta{
+    grid-column:1 / span 12;
+    grid-row:1 / span 1;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:14px;
+    padding:0 6px;
+  }
+
+  .top-left{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    width:60%;
+  }
+
+  .top-right{
+    width:40%;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:10px;
+  }
+
+  .stamp{
+    border:2px solid var(--ink);
+    padding:10px 12px;
+    background:rgba(236,229,212,.55);
+    width:max-content;
+  }
+
+  .gridstamp{
+    width:max-content;
+    text-align:right;
+  }
+
+  .big-date{
+    grid-column:9 / span 4;
+    grid-row:5 / span 2;
+    align-self:end;
+    justify-self:stretch;
+    background:rgba(11,11,12,.04);
+    border-left:3px solid var(--red);
+    padding:14px 14px 16px;
+  }
+
+  .big-date .dates{
+    font-weight:900;
+    font-size:22px;
+    margin-top:8px;
+    line-height:1.25;
+  }
+
+  .big-date .dates span{
+    color:var(--red);
+  }
+
+  .meta{
+    grid-column:1 / span 8;
+    grid-row:7 / span 3;
+    align-self:start;
+    justify-self:start;
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap:14px 18px;
+    padding:14px 0 0;
+  }
+
+  .meta-card{
+    background:rgba(255,255,255,.28);
+    border:1px solid rgba(11,11,12,.20);
+    padding:14px;
+  }
+
+  .meta-card h3{
+    margin:0 0 10px 0;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:900;
+  }
+  .meta-card p{
+    margin:0;
+    font-size:14px;
+    line-height:1.45;
+    color:var(--ink);
+  }
+  .meta-card p strong{
+    font-weight:900;
+  }
+
+  .side-notes{
+    grid-column:9 / span 4;
+    grid-row:8 / span 2;
+    align-self:start;
+    justify-self:stretch;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .badge{
+    border:2px solid var(--ink);
+    padding:10px 12px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    background:rgba(244,239,227,.65);
+  }
+
+  .badge .left{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .badge .left .t1{
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:11px;
+    color:var(--muted);
+  }
+  .badge .left .t2{
+    font-weight:900;
+    font-size:16px;
+    line-height:1.1;
+  }
+  .badge .right{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:6px;
+    min-width:160px;
+  }
+  .badge .right .coord{
+    font-size:12px;
+    color:var(--muted);
+    font-weight:800;
+    letter-spacing:.02em;
+  }
+  .badge .right .thin{
+    height:2px; width:100%;
+    background:linear-gradient(90deg, var(--blue), var(--sepia), var(--red));
+    opacity:.9;
+  }
+
+  .footer{
+    grid-column:1 / span 12;
+    grid-row:10 / span 1;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    padding:0 6px;
+  }
+
+  .footline{
+    border-top:2px solid rgba(11,11,12,.9);
+    margin-top:6px;
+  }
+
+  .fine{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.2;
+    font-weight:700;
+  }
+
+  .signature{
+    text-align:right;
+    font-size:12px;
+    color:var(--muted);
+    font-weight:800;
+  }
+
+  /* Inline axes / coordinate marks */
+  .axes{
+    position:absolute; inset:0;
+    pointer-events:none;
+    opacity:.35;
+  }
+
+  /* Fine tuning for clean fitting */
+  .smallcaps{
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-weight:900;
+    font-size:11px;
+    color:var(--muted);
+  }
+</style>
+</head>
+<body>
+  <div class="frame" aria-label="Exhibition poster for TIME-LAPSE: AI 2022–2026">
+    <div class="stage">
+      <!-- Geometric rules and coordinates (inline SVG) -->
+      <svg class="axes" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+        <!-- coordinate frame accents -->
+        <line x1="80" y1="110" x2="520" y2="110" stroke="rgba(11,11,12,.8)" stroke-width="2"/>
+        <line x1="1040" y1="90" x2="1510" y2="90" stroke="rgba(11,11,12,.6)" stroke-width="1.5"/>
+        <line x1="1500" y1="120" x2="1500" y2="870" stroke="rgba(11,11,12,.4)" stroke-width="1.5"/>
+        <line x1="180" y1="900" x2="1500" y2="900" stroke="rgba(11,11,12,.45)" stroke-width="1.5"/>
+        <!-- diagonal measurement rule -->
+        <line x1="140" y1="180" x2="620" y2="640" stroke="rgba(193,28,47,.65)" stroke-width="2" stroke-dasharray="10 8"/>
+        <!-- ticks -->
+        <g stroke="rgba(11,11,12,.55)" stroke-width="2">
+          <line x1="80" y1="110" x2="80" y2="95"/>
+          <line x1="280" y1="110" x2="280" y2="95"/>
+          <line x1="480" y1="110" x2="480" y2="95"/>
+          <line x1="1040" y1="90" x2="1040" y2="75"/>
+          <line x1="1240" y1="90" x2="1240" y2="75"/>
+          <line x1="1440" y1="90" x2="1440" y2="75"/>
+        </g>
+        <!-- small circle markers -->
+        <g>
+          <circle cx="620" cy="640" r="7" fill="rgba(193,28,47,.18)" stroke="rgba(193,28,47,.9)" stroke-width="2"/>
+          <circle cx="140" cy="180" r="6" fill="rgba(18,58,90,.16)" stroke="rgba(18,58,90,.9)" stroke-width="2"/>
+        </g>
+        <!-- micro grid coordinates -->
+        <text x="1080" y="170" font-size="18" fill="rgba(11,11,12,.65)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" text-anchor="start">
+          (X=09,Y=14)
+        </text>
+        <text x="120" y="820" font-size="18" fill="rgba(11,11,12,.62)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace">
+          GRID-SET/02
+        </text>
+      </svg>
+
+      <div class="layout">
+        <!-- Top line -->
+        <div class="top-meta">
+          <div class="top-left">
+            <div class="kicker">A RETROSPECTIVE IN ARCHIVAL TIME</div>
+            <div class="thinrule"></div>
+            <div class="fine mono">
+              TIME-LAPSE / AI SERIES / 2022–2026
+            </div>
+          </div>
+          <div class="top-right">
+            <div class="gridstamp stamp">
+              <div class="label" style="margin-bottom:6px;">GRID / POSTER PLATE</div>
+              <div class="fine mono" style="text-align:right;">
+                16:10 • ASYMMETRIC • STRICT COORDINATES
+              </div>
+            </div>
+            <div class="gridstamp fine mono">
+              FIG-COORD: 037 • 012
+            </div>
+          </div>
+        </div>
+
+        <!-- Main title -->
+        <div class="title" role="heading" aria-level="1">
+          <div class="time">
+            TIME-LAPSE<span class="colon">:</span>
+          </div>
+        </div>
+
+        <!-- AI line -->
+        <div class="ai-line">
+          <div class="ai-year">
+            <span class="ai">AI</span><br/>
+            2022–2026
+          </div>
+        </div>
+
+        <!-- Chinese subtitle -->
+        <div class="subtitle">
+          中文副题：<em>算法延时特展</em>
+        </div>
+
+        <!-- Exhibition dates -->
+        <div class="big-date">
+          <div class="label">EXHIBITION DATES</div>
+          <div class="dates mono">
+            2022.10.14 — <span>2026.03.08</span>
+          </div>
+          <div class="thinrule" style="margin:12px 0 10px;"></div>
+          <div class="fine mono">
+            Open daily • 10:00—18:00<br/>
+            Closed Mondays • Late hours Thu
+          </div>
+        </div>
+
+        <!-- Gallery metadata -->
+        <div class="meta" aria-label="Gallery metadata">
+          <div class="meta-card">
+            <h3>Venue</h3>
+            <p>
+              <strong>Orchard Archive Hall</strong><br/>
+              Gallery 3 — “Learning Rooms”<br/>
+              17 Rue des Algorithmes, District 07
+            </p>
+          </div>
+
+          <div class="meta-card">
+            <h3>Curatorial</h3>
+            <p>
+              Curated by <strong>Dr. L. Sato</strong><br/>
+              Research notes: <strong>TIME-LAPSE Studio</strong><br/>
+              Edition: <strong>01 / 2026</strong>
+            </p>
+          </div>
+
+          <div class="meta-card">
+            <h3>Admission</h3>
+            <p>
+              Free entry • <strong>Reservation recommended</strong><br/>
+              Accessibility routes available<br/>
+              Quiet viewing blocks (weekdays)
+            </p>
+          </div>
+
+          <div class="meta-card">
+            <h3>Program Tags</h3>
+            <p>
+              Archival artifacts • Prompt weathering<br/>
+              Model memory &amp; forgetting • Latency as medium
+            </p>
+          </div>
+        </div>
+
+        <!-- Side notes badges -->
+        <div class="side-notes">
+          <div class="badge">
+            <div class="left">
+              <div class="t1">GALLERY COORDINATES</div>
+              <div class="t2 mono">PL-03 / ARCHIVE WING</div>
+            </div>
+            <div class="right">
+              <div class="coord mono">35°41' N • 139°41' E</div>
+              <div class="thin"></div>
+              <div class="coord mono">Scale: 1:10</div>
+            </div>
+          </div>
+
+          <div class="badge" style="border-color:rgba(11,11,12,.35);">
+            <div class="left">
+              <div class="t1">ARCHIVAL NOTE</div>
+              <div class="t2" style="font-weight:900;">
+                Printed for the “delay index”
+              </div>
+            </div>
+            <div class="right">
+              <div class="coord mono">
+                R-INK / PAPER-ALPHA<br/>VER. 2026.01
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+          <div>
+            <div class="footline"></div>
+            <div class="fine mono" style="margin-top:10px;">
+              © 2026 TIME-LAPSE (fictional) • Museum imprint: No. 07
+            </div>
+          </div>
+          <div class="signature">
+            <div class="smallcaps">S I T S  • Swiss International Typography Style</div>
+            <div style="margin-top:8px;">
+              Typeface system: local sans / mono fallbacks
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

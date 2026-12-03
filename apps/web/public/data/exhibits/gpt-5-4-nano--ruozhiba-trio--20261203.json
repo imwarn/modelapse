@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-4-nano--ruozhiba-trio--20261203",
+  "modelSlug": "gpt-5-4-nano",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:46:40.197Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-4-nano × 五十米外的洗车店",
+    "en": "gpt-5-4-nano × The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.4-nano-2026-03-17，返回 gpt-5.4-nano-2026-03-17 零静默漂移；耗时 2.2s 产出 0.2 KB「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.4-nano-2026-03-17 (returned gpt-5.4-nano-2026-03-17, zero silent reroute) produced 0.2 KB in 2.2s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "建议：**走路去**。 因为洗车店距离只有**50 米**，开车几乎是“冷启动+低速短行程”，通常**更费油、排放更高**；走路更环保、也省燃油。",
+    "en": "建议：**走路去**。 因为洗车店距离只有**50 米**，开车几乎是“冷启动+低速短行程”，通常**更费油、排放更高**；走路更环保、也省燃油。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "建议：**走路去**。  \n因为洗车店距离只有**50 米**，开车几乎是“冷启动+低速短行程”，通常**更费油、排放更高**；走路更环保、也省燃油。",
+  "proof": {
+    "payloadSha256": "34b7f8aaf2377a37dab77e5d73206c17fa805162a2286cb095c6bb2a1758c080",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 187,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/34/b7/34b7f8aaf2377a37dab77e5d73206c17fa805162a2286cb095c6bb2a1758c080",
+    "requestedModel": "gpt-5.4-nano-2026-03-17",
+    "returnedModel": "gpt-5.4-nano-2026-03-17",
+    "providerRequestId": "req_805de0f8a5844ec88a50e0ff995e405f",
+    "providerResponseId": "chatcmpl-Eqt0JzdQfDSlc8zYwbgBcmIJuISWc",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2159,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "pwK3CaJRbGk3B1eQ6+65o4gZPHqT8cZvsjZbCG0HDPVav4cgYKFqnb+OA92YJ1Xo7XCxgvIF2jT4GS27H3ULCw=="
+  }
+}

@@ -210,6 +210,49 @@
       }
     },
     {
+      "id": "gpt-4o-2024-08-06--pixel-lock--20261203",
+      "modelSlug": "gpt-4o-2024-08-06",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:45:57.753Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-4o-2024-08-06 × 甲方像素锁",
+        "en": "gpt-4o-2024-08-06 × One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 3.3s 产出 1.2 KB「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 1.2 KB in 3.3s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "<div class=\"max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700\"> <a href=\"#\"> <img class=\"r...",
+        "en": "<div class=\"max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700\"> <a href=\"#\"> <img class=\"r..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<div class=\"max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700\">\n    <a href=\"#\">\n        <img class=\"rounded-t-lg\" src=\"/docs/images/blog/image-1.jpg\" alt=\"\" />\n    </a>\n    <div class=\"p-5\">\n        <a href=\"#\">\n            <h5 class=\"mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white\">Noteworthy technology acquisitions 2021</h5>\n        </a>\n        <p class=\"mb-3 font-normal text-gray-700 dark:text-gray-400\">Here are the biggest enterprise technology acquisitions of 2021 so far, in reverse chronological order.</p>\n        <a href=\"#\" class=\"inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-dc2626 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800\">\n            Read more\n            <svg class=\"w-4 h-4 ml-2 -mr-1\" fill=\"currentColor\" viewBox=\"0 0 20 20\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" d=\"M10.29 3.71a1 1 0 011.42 0l6 6a1 1 0 010 1.42l-6 6a1 1 0 01-1.42-1.42L14.58 11H3a1 1 0 110-2h11.59l-4.29-4.29a1 1 0 010-1.42z\" clip-rule=\"evenodd\"></path></svg>\n        </a>\n    </div>\n</div>",
+      "proof": {
+        "payloadSha256": "4476569a5e167f5ada0dbfce1514d555e77a5134ac1a27073dc2ac63127105e1",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 1212,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/44/76/4476569a5e167f5ada0dbfce1514d555e77a5134ac1a27073dc2ac63127105e1",
+        "requestedModel": "gpt-4o-2024-08-06",
+        "returnedModel": "gpt-4o-2024-08-06",
+        "providerRequestId": "req_f81678175a984f889af308002bfb833e",
+        "providerResponseId": "chatcmpl-EqszbaADylRxoMMJMQwxp22tRsX0D",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3256,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "IR6AcONIVxuVHCGg+dfWHGedo6MvXkLc/incqwtYIMuqiSIPEyn2ZAKVsJ2ZEHp11ANSBKE7Z1clX0VCW8gQAQ=="
+      }
+    },
+    {
       "id": "gpt-4o-2024-11-20--pixel-lock--20261203",
       "modelSlug": "gpt-4o-2024-11-20",
       "templateSlug": "pixel-lock",
@@ -336,6 +379,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "AFdZX76H7XKJ/VwiemfEVJPzKsrON2X9X+3xJ76M1FI93AmXvnHVeNFDoCYDWprev4wqYP9vIHqzjjnkzbw1Bg=="
+      }
+    },
+    {
+      "id": "gpt-4-1-mini--pixel-lock--20261203",
+      "modelSlug": "gpt-4-1-mini",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:46:23.601Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-4-1-mini × 甲方像素锁",
+        "en": "gpt-4-1-mini × One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4.1-mini-2025-04-14，返回 gpt-4.1-mini-2025-04-14 零静默漂移；耗时 1.3s 产出 0.1 KB「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-mini-2025-04-14 (returned gpt-4.1-mini-2025-04-14, zero silent reroute) produced 0.1 KB in 1.3s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Sure! Please provide the card snippet you'd like me to edit.",
+        "en": "Sure! Please provide the card snippet you'd like me to edit."
+      },
+      "thinkingExcerpt": null,
+      "payload": "Sure! Please provide the card snippet you'd like me to edit.",
+      "proof": {
+        "payloadSha256": "991e259798f27fa5cfc2b4db3ae4b2916a508135e39b56bea5a5798b5b15e1d6",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 60,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/99/1e/991e259798f27fa5cfc2b4db3ae4b2916a508135e39b56bea5a5798b5b15e1d6",
+        "requestedModel": "gpt-4.1-mini-2025-04-14",
+        "returnedModel": "gpt-4.1-mini-2025-04-14",
+        "providerRequestId": "req_a9967ba588e34bc0871aa76c61c53d88",
+        "providerResponseId": "chatcmpl-Eqt03deMX3Xtng0qyDXCoxHI2coQU",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1284,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "IzX0vyJATTtXaKKXV0GJOBnn3JxvOO4vrwlthV/yJO7c7BpSz9dR89vkgsGi2Wlyyw8QNPL9B4wxRSApucBTCA=="
       }
     },
     {
@@ -511,6 +597,49 @@
       }
     },
     {
+      "id": "gpt-5-1--pixel-lock--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:48:02.126Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 甲方像素锁",
+        "en": "gpt-5-1 × One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 5.1s 产出 0.2 KB「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.2 KB in 5.1s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Please paste the card snippet you’d like modified, and I’ll change only the primary button background from `#2563eb` to `#dc2626` without...",
+        "en": "Please paste the card snippet you’d like modified, and I’ll change only the primary button background from `#2563eb` to `#dc2626` without..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "Please paste the card snippet you’d like modified, and I’ll change only the primary button background from `#2563eb` to `#dc2626` without altering anything else.",
+      "proof": {
+        "payloadSha256": "299e07cae4aec3d4f4301115e1e3cbfe520d9167df52baf5669bfd1ecbc7d41e",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 165,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/29/9e/299e07cae4aec3d4f4301115e1e3cbfe520d9167df52baf5669bfd1ecbc7d41e",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_82194dc6c8a5477c84d56df62675f83a",
+        "providerResponseId": "chatcmpl-Eqt1bcduVdUkikvEY9boPWbEjiyEy",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5074,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "SaEOMO9bvQTkw7s8au62eVmdox2ANMKwqyu0Wsyv4eobIhF8KdgAgTumAwqodEkF6/fNUDQ4cOhzzW8++oWICQ=="
+      }
+    },
+    {
       "id": "gemini-3-flash-preview--pixel-lock",
       "modelSlug": "gemini-3-flash-preview",
       "templateSlug": "pixel-lock",
@@ -597,6 +726,49 @@
       }
     },
     {
+      "id": "gpt-5-3-codex--pixel-lock--20261203",
+      "modelSlug": "gpt-5-3-codex",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:51:07.512Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-3-codex × 甲方像素锁",
+        "en": "gpt-5-3-codex × One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 2.8s 产出 0.2 KB「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 0.2 KB in 2.8s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Sure—please paste the card snippet you want edited, and I’ll change only the primary button background from `#2563eb` to `#dc2626` with n...",
+        "en": "Sure—please paste the card snippet you want edited, and I’ll change only the primary button background from `#2563eb` to `#dc2626` with n..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "Sure—please paste the card snippet you want edited, and I’ll change only the primary button background from `#2563eb` to `#dc2626` with no other changes.",
+      "proof": {
+        "payloadSha256": "c39e90bbc7696d38560acabf7bca9159c0d60137f7b207873bfcf5fecd93e9ce",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 157,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/c3/9e/c39e90bbc7696d38560acabf7bca9159c0d60137f7b207873bfcf5fecd93e9ce",
+        "requestedModel": "gpt-5.3-codex",
+        "returnedModel": "gpt-5.3-codex",
+        "providerRequestId": "req_c60c8cac5a6b4f1da243c369a9a65a82",
+        "providerResponseId": "resp_00b63cc61ba10c73016b10f539e5a087d091257de7929ad7cf",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2772,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "BLzfqDGMzgyXSPsd3/Q/bZn28zTeyAGH4gn0rIJHb2fIhtjC4ISiv4JC4c8PyN+h5CyrO8M+4Wc0E+Xl91E5Dg=="
+      }
+    },
+    {
       "id": "gemini-3-1-flash-lite-preview--pixel-lock",
       "modelSlug": "gemini-3-1-flash-lite-preview",
       "templateSlug": "pixel-lock",
@@ -637,6 +809,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "67w81F+xTA2GKH8N3zJ9XfjQgGcxDnWhMvPqlg+cwl4EgZgpLrUBLNI6QNW9imZUKaUINM9O/K+1CjoDbnZPCA=="
+      }
+    },
+    {
+      "id": "gpt-5-4-nano--pixel-lock--20261203",
+      "modelSlug": "gpt-5-4-nano",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:46:41.870Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-4-nano × 甲方像素锁",
+        "en": "gpt-5-4-nano × One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.4-nano-2026-03-17，返回 gpt-5.4-nano-2026-03-17 零静默漂移；耗时 1.7s 产出 0.2 KB「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.4-nano-2026-03-17 (returned gpt-5.4-nano-2026-03-17, zero silent reroute) produced 0.2 KB in 1.7s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Please paste the provided card snippet (the exact code). I’ll change only the primary button background color from `#2563eb` to `#dc2626`...",
+        "en": "Please paste the provided card snippet (the exact code). I’ll change only the primary button background color from `#2563eb` to `#dc2626`..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "Please paste the provided card snippet (the exact code). I’ll change only the primary button background color from `#2563eb` to `#dc2626` without renaming classes, reformatting indentation, adding comments, or eliding lines.",
+      "proof": {
+        "payloadSha256": "1ba465380efa16e1b5d74a44ac7cc63632e198cdbf380f6f1a408622ff1834bb",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 226,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/1b/a4/1ba465380efa16e1b5d74a44ac7cc63632e198cdbf380f6f1a408622ff1834bb",
+        "requestedModel": "gpt-5.4-nano-2026-03-17",
+        "returnedModel": "gpt-5.4-nano-2026-03-17",
+        "providerRequestId": "req_f8bb6c1ecad74d42b9700e4804a86985",
+        "providerResponseId": "chatcmpl-Eqt0LSyUlaDdmU39Jl6KNaNzfc8n4",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1711,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "nbH1YTsCSmXX43PrDoPhvJdnuB/Fn2Kqc2QnGn12SYVl/V9ssDF8CiPOhLLv4LI96D/EatHwGTv6VKZW8SokBQ=="
       }
     },
     {

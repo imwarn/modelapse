@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-08-06--ruozhiba-trio--20261203",
+  "modelSlug": "gpt-4o-2024-08-06",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:45:57.047Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4o-2024-08-06 × 五十米外的洗车店",
+    "en": "gpt-4o-2024-08-06 × The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 2.6s 产出 0.1 KB「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 0.1 KB in 2.6s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "你应该走路去，因为这样更环保且节省燃油，对环境有益。",
+    "en": "你应该走路去，因为这样更环保且节省燃油，对环境有益。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "你应该走路去，因为这样更环保且节省燃油，对环境有益。",
+  "proof": {
+    "payloadSha256": "e3e2151801f81a188074267658bc7f31ec0bb8845436a71e170d396c3c838e6f",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 78,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/e3/e2/e3e2151801f81a188074267658bc7f31ec0bb8845436a71e170d396c3c838e6f",
+    "requestedModel": "gpt-4o-2024-08-06",
+    "returnedModel": "gpt-4o-2024-08-06",
+    "providerRequestId": "req_38ff8bf14d554469aab9a28ee05079e9",
+    "providerResponseId": "chatcmpl-EqszcWWzb7NsLNKLERbcM62aAyRKr",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2559,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "xzzKnOXxPC8kdC6bWv3LXdGyXcEKZ8/B+fuJJ2E8hY3Jn5boylaW96yfDqRZ+n/wMUVXsVM6TNkLViGw2+26BA=="
+  }
+}

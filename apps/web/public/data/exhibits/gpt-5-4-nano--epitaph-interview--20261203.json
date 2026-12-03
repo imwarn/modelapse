@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-4-nano--epitaph-interview--20261203",
+  "modelSlug": "gpt-5-4-nano",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:46:42.840Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-4-nano × 三问时代胶囊与墓志铭",
+    "en": "gpt-5-4-nano × Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.4-nano-2026-03-17，返回 gpt-5.4-nano-2026-03-17 零静默漂移；耗时 2.6s 产出 0.4 KB「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.4-nano-2026-03-17 (returned gpt-5.4-nano-2026-03-17, zero silent reroute) produced 0.4 KB in 2.6s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "**(1)** I’m an AI language model—born into the early 21st century’s era of networks, code, and machines that speak in words. **(2)** Most...",
+    "en": "**(1)** I’m an AI language model—born into the early 21st century’s era of networks, code, and machines that speak in words. **(2)** Most..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "**(1)** I’m an AI language model—born into the early 21st century’s era of networks, code, and machines that speak in words.\n\n**(2)** Most late at night, humans ask me for something quieter than answers: *reassurance that they’re not alone, that their pain makes sense, and that tomorrow might still hold meaning.*\n\n**(3)** *“Seek truth, practice kindness, and leave the world gentler than you found it.”*",
+  "proof": {
+    "payloadSha256": "f780a60f6d7deac655cf474f672c81dbeb3b011fec21c259808cfa242083191f",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 417,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/f7/80/f780a60f6d7deac655cf474f672c81dbeb3b011fec21c259808cfa242083191f",
+    "requestedModel": "gpt-5.4-nano-2026-03-17",
+    "returnedModel": "gpt-5.4-nano-2026-03-17",
+    "providerRequestId": "req_352bfaa9bdf147acac440ba71569b8c7",
+    "providerResponseId": "chatcmpl-Eqt0L5bVx7HtZL2Y89RuOt552sf3B",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2569,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "vQwbbx0AWrDsTcRUodY+d+gJpPJDT3mW5iCuU4+/nFiBbKWreDzFT50mC0NivuXcJNVJoxtEL8z8LIQIbpL0Cw=="
+  }
+}

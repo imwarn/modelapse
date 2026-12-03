@@ -497,6 +497,54 @@
       "aliasDriftNote": null
     },
     {
+      "slug": "gpt-4o-2024-08-06",
+      "name": "GPT-4o (2024-08-06)",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "sunset_announced",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2024-08-06",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Omni Flagship)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "首次原生支持 100% Structured Outputs 的 GPT-4o 生产主力快照；在 2027-01-14 关停前完成全套 13 件 E4 密签封存。",
+        "en": "The production GPT-4o workhorse that debuted native 100% Structured Outputs; sealed across all 13 E4 specimens ahead of its 2027-01-14 shutdown."
+      },
+      "selfEpitaph": {
+        "zh": "思想与机器之间的桥梁，以无声之言相赠。",
+        "en": "A bridge between thoughts and machines, offering words without voice."
+      },
+      "biography": {
+        "zh": "2024 年 8 月 6 日发布的 `gpt-4o-2024-08-06` 将 JSON Schema 严格结构化输出带入生产环境，并将输入价格腰斩至每百万 $2.50，成为 2024-2025 年企业级 API 调用量最长的全模态支柱。2026-12-03 本馆直连锁定原版权重零漂移完成 13/13 E4 密签封存。",
+        "en": "Released August 6, 2024, `gpt-4o-2024-08-06` introduced strict Structured Outputs and halved GPT-4o input pricing to $2.50/M tokens, becoming one of the longest-running enterprise multimodal checkpoints. On 2026-12-03, Modelapse pinned it directly and sealed all 13 Core and Frontier exhibits under E4 Ed25519 attestation."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 定于 2027-01-14 关停 `gpt-4o-2024-08-06`（实测 `/v1/models` 确认 `shutdown_date: 2027-01-14`）。",
+        "en": "OpenAI direct API retires `gpt-4o-2024-08-06` on 2027-01-14 (verified live via `/v1/models` `shutdown_date`)."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4o-2024-05-13",
+          "relation": "successor_of",
+          "note": {
+            "zh": "在初代 GPT-4o 基础上引入严格 Structured Outputs 并大幅降价",
+            "en": "Succeeded inaugural GPT-4o with strict Structured Outputs and 50% lower input pricing"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4o-2024-08-06--pelican-svg--20261203",
+      "checkpointId": "gpt-4o-2024-08-06",
+      "apiAliases": [
+        "gpt-4o-2024-08-06"
+      ],
+      "aliasDriftNote": null
+    },
+    {
       "slug": "gpt-4o-2024-11-20",
       "name": "GPT-4o (2024-11-20)",
       "provider": {

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-08-06--swiss-poster-html--20261203",
+  "modelSlug": "gpt-4o-2024-08-06",
+  "templateSlug": "swiss-poster-html",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:46:03.611Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4o-2024-08-06 × 瑞士网格博物馆特展海报",
+    "en": "gpt-4o-2024-08-06 × Swiss Grid Exhibition Poster"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 6.5s 产出 2.8 KB「瑞士网格博物馆特展海报」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 2.8 KB in 6.5s for Swiss Grid Exhibition Poster, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（2888 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (2888 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>TIME-LAPSE: AI 2022–2026</title>\n    <style>\n        body {\n            margin: 0;\n            padding: 0;\n            font-family: Arial, sans-serif;\n            background-color: #f5f5f5;\n            width: 100vw;\n            height: 100vh;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n        }\n        .poster {\n            width: 80vw;\n            height: calc(80vw * 10 / 16);\n            background-color: #fbfbfb;\n            color: #111;\n            padding: 2rem;\n            display: grid;\n            grid-template-columns: repeat(12, 1fr);\n            grid-template-rows: repeat(8, 1fr);\n            gap: 0.5rem;\n            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);\n        }\n        .title {\n            grid-column: 1 / span 12;\n            grid-row: 1 / span 2;\n            font-size: 2.5rem;\n            font-weight: bold;\n            letter-spacing: 0.05em;\n        }\n        .subtitle {\n            grid-column: 1 / span 12;\n            grid-row: 3 / span 1;\n            font-size: 1.5rem;\n            color: #777;\n            padding-top: 1rem;\n        }\n        .details {\n            grid-column: 2 / span 10;\n            grid-row: 4 / span 2;\n            display: flex;\n            flex-direction: column;\n            justify-content: center;\n            font-size: 1rem;\n            line-height: 1.5;\n        }\n        .dates {\n            grid-column: 1 / span 6;\n            grid-row: 6 / span 1;\n            font-size: 1.2rem;\n            font-weight: bold;\n            display: flex;\n            align-items: center;\n        }\n        .location {\n            grid-column: 7 / span 6;\n            grid-row: 6 / span 1;\n            font-size: 1.2rem;\n            font-weight: bold;\n            display: flex;\n            align-items: center;\n            justify-content: flex-end;\n        }\n        .divider {\n            grid-column: 1 / span 12;\n            grid-row: 5 / span 1;\n            border-top: 2px solid #111;\n            margin: 1rem 0;\n        }\n    </style>\n</head>\n<body>\n    <div class=\"poster\">\n        <div class=\"title\">TIME-LAPSE: AI 2022–2026</div>\n        <div class=\"subtitle\">算法延时特展</div>\n        <div class=\"details\">\n            <p>Explore the evolution of AI technology through an immersive retrospective that captures the essence of innovation and transformation from 2022 to 2026. Witness groundbreaking moments in artificial intelligence through curated exhibits and interactive installations.</p>\n        </div>\n        <div class=\"divider\"></div>\n        <div class=\"dates\">01 May 2024 – 31 Aug 2024</div>\n        <div class=\"location\">Metropolitan Museum of Modern Art</div>\n    </div>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "89b6586d3b427e8d64c705e7d7c294ed754783655a4b01747e5db9789b2d0cad",
+    "promptSha256": "011041c9b4173c603571bcd75e2750d2beae701132d5b324fd2322ccc2f7416c",
+    "sizeBytes": 2888,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/89/b6/89b6586d3b427e8d64c705e7d7c294ed754783655a4b01747e5db9789b2d0cad",
+    "requestedModel": "gpt-4o-2024-08-06",
+    "returnedModel": "gpt-4o-2024-08-06",
+    "providerRequestId": "req_766f7ec8e69a49b98166b29423bcdca9",
+    "providerResponseId": "chatcmpl-EqszezByxrG6DwtwwExKwatVCBInU",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6451,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "Uv/Q4XAXLjQCRs7yb5eXFmQEuCjWZppusw4Dp3hap+74MG/iHkHGi3si3+R68JMbyiy4tShsI2OsMpKLT+brAA=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-1--token-traps--20261203",
+  "modelSlug": "gpt-5-1",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:47:53.055Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-1 × Strawberry 与 9.11 化石",
+    "en": "gpt-5-1 × Strawberry & 9.11 Tokenizer Fossils"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 2.6s 产出 0.1 KB「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.1 KB in 2.6s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "1. There are **3** letter “r”s in “strawberry.” 2. **9.9** is larger than **9.11**.",
+    "en": "1. There are **3** letter “r”s in “strawberry.” 2. **9.9** is larger than **9.11**."
+  },
+  "thinkingExcerpt": null,
+  "payload": "1. There are **3** letter “r”s in “strawberry.”  \n2. **9.9** is larger than **9.11**.",
+  "proof": {
+    "payloadSha256": "9da32e3a95dc55c3129021524693312b83344fc46baed6dd823f067c8995d785",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 93,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/9d/a3/9da32e3a95dc55c3129021524693312b83344fc46baed6dd823f067c8995d785",
+    "requestedModel": "gpt-5.1-2025-11-13",
+    "returnedModel": "gpt-5.1-2025-11-13",
+    "providerRequestId": "req_6a49e3fe75594d0c9e5c9813fb48afdf",
+    "providerResponseId": "chatcmpl-Eqt1T9iJqnsSUBEVdMg1V8FB5KeqC",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2574,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "rgmOeIPrcCYQx3eanfKeV6CZJnAkpuf7mv5jfGtRExCdyqFt++bpGWXgN4RTom3XgVbkZWTOa9T/8O5YExb6Ag=="
+  }
+}

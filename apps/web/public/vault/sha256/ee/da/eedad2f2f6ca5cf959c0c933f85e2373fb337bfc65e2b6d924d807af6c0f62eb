@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 300 300" role="img" aria-label="Analog wall clock showing 8:47">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Clock body -->
+  <circle cx="150" cy="150" r="140" fill="#ffffff" stroke="#1f2937" stroke-width="6" filter="url(#shadow)"/>
+  <circle cx="150" cy="150" r="132" fill="none" stroke="#e5e7eb" stroke-width="2"/>
+
+  <!-- Hour markers -->
+  <g stroke="#111827" stroke-linecap="round">
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(30 150 150)"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(60 150 150)"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(90 150 150)"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(120 150 150)"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(150 150 150)"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(180 150 150)"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(210 150 150)"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(240 150 150)"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(270 150 150)"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(300 150 150)"/>
+    <line x1="150" y1="24" x2="150" y2="40" stroke-width="5" transform="rotate(330 150 150)"/>
+  </g>
+
+  <!-- Hands set to 8:47 -->
+  <!-- Minute hand: 47 * 6 = 282° -->
+  <line x1="150" y1="155" x2="150" y2="52"
+        stroke="#111827" stroke-width="6" stroke-linecap="round"
+        transform="rotate(282 150 150)"/>
+  <!-- Hour hand: (8 + 47/60) * 30 = 263.5° -->
+  <line x1="150" y1="158" x2="150" y2="88"
+        stroke="#111827" stroke-width="8" stroke-linecap="round"
+        transform="rotate(263.5 150 150)"/>
+
+  <!-- Center cap -->
+  <circle cx="150" cy="150" r="7" fill="#111827"/>
+  <circle cx="150" cy="150" r="3" fill="#f9fafb"/>
+</svg>

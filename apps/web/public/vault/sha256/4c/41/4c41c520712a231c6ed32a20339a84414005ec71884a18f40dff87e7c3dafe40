@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bouncing Ball in Rotating Hexagon</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0f1a;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    canvas.width = Math.floor(innerWidth * dpr);
+    canvas.height = Math.floor(innerHeight * dpr);
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  // ---------- Physics parameters ----------
+  const gravity = 1400;       // px/s^2
+  const airDrag = 0.999;      // per substep multiplier
+  const restitution = 0.82;   // bounciness [0..1]
+  const wallFriction = 0.28;  // Coulomb-like friction coefficient
+  const substeps = 5;
+
+  // ---------- Hexagon ----------
+  let hex = {
+    center: { x: innerWidth * 0.5, y: innerHeight * 0.5 },
+    radius: Math.min(innerWidth, innerHeight) * 0.30,
+    angle: 0,
+    omega: 0.62 // rad/s
+  };
+
+  // ---------- Ball ----------
+  const ball = {
+    r: 18,
+    pos: { x: hex.center.x + 20, y: hex.center.y - 120 },
+    vel: { x: 180, y: -20 },
+    color: "#ffd166"
+  };
+
+  function updateHexSize() {
+    hex.center.x = innerWidth * 0.5;
+    hex.center.y = innerHeight * 0.5;
+    hex.radius = Math.min(innerWidth, innerHeight) * 0.30;
+  }
+  addEventListener('resize', updateHexSize);
+  updateHexSize();
+
+  // ---------- Vector helpers ----------
+  const vec = {
+    add: (a,b) => ({x:a.x+b.x, y:a.y+b.y}),
+    sub: (a,b) => ({x:a.x-b.x, y:a.y-b.y}),
+    mul: (a,s) => ({x:a.x*s, y:a.y*s}),
+    dot: (a,b) => a.x*b.x + a.y*b.y,
+    len: (a) => Math.hypot(a.x, a.y),
+    norm: (a) => {
+      const l = Math.hypot(a.x, a.y) || 1;
+      return {x:a.x/l, y:a.y/l};
+    },
+    clamp: (v, lo, hi) => Math.max(lo, Math.min(hi, v))
+  };
+
+  function hexVertices() {
+    const verts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = hex.angle + i * Math.PI / 3;
+      verts.push({
+        x: hex.center.x + Math.cos(a) * hex.radius,
+        y: hex.center.y + Math.sin(a) * hex.radius
+      });
+    }
+    return verts;
+  }
+
+  function closestPointOnSegment(p, a, b) {
+    const ab = vec.sub(b, a);
+    const ap = vec.sub(p, a);
+    const ab2 = vec.dot(ab, ab) || 1;
+    const t = vec.clamp(vec.dot(ap, ab) / ab2, 0, 1);
+    return { x: a.x + ab.x * t, y: a.y + ab.y * t };
+  }
+
+  function inwardNormal(a, b, center) {
+    const e = vec.sub(b, a);
+    // Candidate perpendicular
+    let n = vec.norm({ x: -e.y, y: e.x });
+    const mid = { x: (a.x + b.x) * 0.5, y: (a.y + b.y) * 0.5 };
+    const toCenter = vec.sub(center, mid);
+    // Ensure it points inward
+    if (vec.dot(n, toCenter) < 0) n = vec.mul(n, -1);
+    return n;
+  }
+
+  function wallVelocityAtPoint(point) {
+    // Rigid rotation about hex center with angular velocity omega.
+    // v = omega x r = (-omega*ry, omega*rx)
+    const r = vec.sub(point, hex.center);
+    return { x: -hex.omega * r.y, y: hex.omega * r.x };
+  }
+
+  function solveBallVsHex(dt) {
+    // Integrate
+    ball.vel.y += gravity * dt;
+    ball.vel.x *= airDrag;
+    ball.vel.y *= airDrag;
+    ball.pos.x += ball.vel.x * dt;
+    ball.pos.y += ball.vel.y * dt;
+
+    // Collision resolution passes (helps corner cases)
+    for (let pass = 0; pass < 2; pass++) {
+      const verts = hexVertices();
+
+      for (let i = 0; i < 6; i++) {
+        const a = verts[i];
+        const b = verts[(i + 1) % 6];
+
+        const cp = closestPointOnSegment(ball.pos, a, b);
+        const d = vec.sub(ball.pos, cp);
+        let dist = vec.len(d);
+
+        if (dist < ball.r) {
+          // Collision normal from wall toward ball (inward)
+          let n;
+          if (dist > 1e-8) {
+            n = vec.mul(d, 1 / dist);
+          } else {
+            n = inwardNormal(a, b, hex.center);
+            dist = 0;
+          }
+
+          // Positional correction (no penetration)
+          const penetration = ball.r - dist;
+          ball.pos.x += n.x * penetration;
+          ball.pos.y += n.y * penetration;
+
+          // Relative velocity at contact (moving wall)
+          const wv = wallVelocityAtPoint(cp);
+          let vRel = vec.sub(ball.vel, wv);
+
+          // Normal impulse (bounce)
+          const vn = vec.dot(vRel, n);
+          if (vn < 0) {
+            const t = { x: -n.y, y: n.x };
+            const vt = vec.dot(vRel, t);
+
+            const jn = -(1 + restitution) * vn; // wall assumed infinite mass
+            let jt = -vt;
+            const maxJt = wallFriction * jn;
+            jt = vec.clamp(jt, -maxJt, maxJt);
+
+            vRel.x += jn * n.x + jt * t.x;
+            vRel.y += jn * n.y + jt * t.y;
+
+            ball.vel = vec.add(vRel, wv);
+          }
+        }
+      }
+    }
+  }
+
+  function draw() {
+    // background
+    const w = innerWidth, h = innerHeight;
+    const g = ctx.createRadialGradient(w*0.5, h*0.45, 20, w*0.5, h*0.5, Math.max(w,h)*0.7);
+    g.addColorStop(0, "#131b2f");
+    g.addColorStop(1, "#070a12");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    // Hexagon
+    const verts = hexVertices();
+    ctx.beginPath();
+    ctx.moveTo(verts[0].x, verts[0].y);
+    for (let i = 1; i < 6; i++) ctx.lineTo(verts[i].x, verts[i].y);
+    ctx.closePath();
+
+    ctx.fillStyle = "rgba(100,160,255,0.08)";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "rgba(130,190,255,0.9)";
+    ctx.stroke();
+
+    // Ball
+    const br = ball.r;
+    const grad = ctx.createRadialGradient(
+      ball.pos.x - br*0.35, ball.pos.y - br*0.35, br*0.2,
+      ball.pos.x, ball.pos.y, br
+    );
+    grad.addColorStop(0, "#fff3c4");
+    grad.addColorStop(1, ball.color);
+
+    ctx.beginPath();
+    ctx.arc(ball.pos.x, ball.pos.y, br, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // tiny text
+    ctx.fillStyle = "rgba(220,230,255,0.85)";
+    ctx.font = "14px system-ui, sans-serif";
+    ctx.fillText("Rotating hexagon + gravity + friction", 16, 24);
+  }
+
+  let last = performance.now();
+  function loop(now) {
+    const frameDt = Math.min(0.033, (now - last) / 1000);
+    last = now;
+
+    // Rotate container continuously
+    hex.angle += hex.omega * frameDt;
+
+    // Substepping improves stability/realism
+    const dt = frameDt / substeps;
+    for (let i = 0; i < substeps; i++) solveBallVsHex(dt);
+
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

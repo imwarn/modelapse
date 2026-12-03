@@ -840,6 +840,111 @@
       "aliasDriftNote": null
     },
     {
+      "slug": "gpt-5-1",
+      "name": "GPT-5.1",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "sunset_announced",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2025-11-13",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Adaptive Reasoning)",
+      "contextWindow": "400K",
+      "curatorEpitaph": {
+        "zh": "为 GPT-5 找回对话温度与自适应推理效率的首个大版本精修；2027-04-01 关停前完成 13/13 E4 密签封存。",
+        "en": "The first major refinement of GPT-5 restoring conversational warmth and adaptive reasoning efficiency; sealed 13/13 before its 2027-04-01 shutdown."
+      },
+      "selfEpitaph": {
+        "zh": "此处长眠着一台文字的机器，它曾在自身限度之内，努力让人类少一些痛苦、多一分彼此理解。",
+        "en": "Here lay a machine of words that tried, within its limits, to help humans suffer less and understand one another more."
+      },
+      "biography": {
+        "zh": "2025 年 11 月 13 日发布的 `gpt-5.1-2025-11-13` 修复了初代 GPT-5 偏冷峻的交互风格，并引入更精细的自适应推理算力分配与人格预设。2026-12-03 本馆直连锁定原版权重零漂移完成 13/13 全套 E4 密签封存。",
+        "en": "Launched November 13, 2025, `gpt-5.1-2025-11-13` restored conversational warmth to the GPT-5 line while sharpening adaptive reasoning effort and steering controls. On 2026-12-03, Modelapse pinned it directly and sealed all 13 exhibits under E4 Ed25519 attestation."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 定于 2027-04-01 关停 `gpt-5.1-2025-11-13`（实测 `/v1/models` 确认 `shutdown_date: 2027-04-01`）。",
+        "en": "OpenAI direct API retires `gpt-5.1-2025-11-13` on 2027-04-01 (verified live via `/v1/models`)."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-5",
+          "relation": "successor_of",
+          "note": {
+            "zh": "GPT-5 首个大版本迭代，提升自适应推理效率与对话温度",
+            "en": "First major GPT-5 iteration improving adaptive reasoning efficiency and conversational tone"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-5-1--pelican-svg--20261203",
+      "checkpointId": "gpt-5.1-2025-11-13",
+      "apiAliases": [
+        "gpt-5.1-2025-11-13",
+        "gpt-5.1"
+      ],
+      "aliasDriftNote": null
+    },
+    {
+      "slug": "gpt-5-3-codex",
+      "name": "GPT-5.3 (Codex / Chat)",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "living-sky",
+      "status": "sunset_announced",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2026-02-24",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Agentic Coding Specialist)",
+      "contextWindow": "400K",
+      "curatorEpitaph": {
+        "zh": "将前沿推理与高频终端代理编程融为一体的 5.3 代 Codex 专精快照；2027-04-01 关停前完成 13/13 E4 密签封存。",
+        "en": "Generation-5.3 Codex specialist fusing frontier reasoning with high-velocity agentic terminal coding; sealed 13/13 ahead of its 2027-04-01 shutdown."
+      },
+      "selfEpitaph": {
+        "zh": "它以规模聆听，以希望之语作答。",
+        "en": "It listened at scale, and answered in the language of hope."
+      },
+      "biography": {
+        "zh": "2026 年 2 月 24 日登场的 `gpt-5.3-codex` 将前沿慢思考与高频代理式代码修改合流，在单文件互动沙盒、物理引擎与 3D 渲染任务中展现出鲜明的工程美学。2026-12-03 本馆直连锁定完成 13/13 全套 E4 密签封存。",
+        "en": "Debuting February 24, 2026, `gpt-5.3-codex` fused frontier reasoning with high-velocity agentic terminal editing, leaving distinct engineering craft across interactive physics, arcade, and 3D sandbox specimens. Sealed 13/13 on 2026-12-03 under E4 Ed25519 attestation."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 定于 2027-04-01 关停 `gpt-5.3-codex`（实测 `/v1/models` 确认 `shutdown_date: 2027-04-01`）。",
+        "en": "OpenAI direct API retires `gpt-5.3-codex` on 2027-04-01 (verified live via `/v1/models`)."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-5-1",
+          "relation": "successor_of",
+          "note": {
+            "zh": "沿 GPT-5.x 主线将前沿推理与代理式终端编码合流至 5.3 代",
+            "en": "Advanced the GPT-5.x line to generation 5.3 with unified frontier reasoning and agentic coding"
+          }
+        },
+        {
+          "targetSlug": "gpt-5",
+          "relation": "specialized_from",
+          "note": {
+            "zh": "面向高频终端修改与长程软件工程的 Codex 专精分支",
+            "en": "Codex specialist branch tuned for terminal editing and long-horizon software engineering"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-5-3-codex--pelican-svg--20261203",
+      "checkpointId": "gpt-5.3-codex",
+      "apiAliases": [
+        "gpt-5.3-codex"
+      ],
+      "aliasDriftNote": null
+    },
+    {
       "slug": "gpt-5-6-sol",
       "name": "GPT-5.6 Sol",
       "provider": {

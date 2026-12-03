@@ -1,0 +1,79 @@
+<svg width="200" height="200" viewBox="0 0 200 200" 
+     xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Analog wall clock showing 8:47">
+  <!-- Clock face background -->
+  <circle cx="100" cy="100" r="95" fill="#fff" stroke="#333" stroke-width="4" />
+  
+  <!-- Hour marks -->
+  <g stroke="#333" stroke-width="4" stroke-linecap="round">
+    <!-- 12 marks -->
+    <line x1="100" y1="15" x2="100" y2="30" />
+    <line x1="143.3" y1="19.3" x2="134.3" y2="35" />
+    <line x1="179.7" y1="43.3" x2="168" y2="54" />
+    <line x1="195" y1="87" x2="180" y2="87" />
+    <line x1="179.7" y1="131" x2="168" y2="120" />
+    <line x1="143.3" y1="155" x2="134.3" y2="140" />
+    <line x1="100" y1="170" x2="100" y2="155" />
+    <line x1="56.7" y1="155" x2="65.7" y2="140" />
+    <line x1="20.3" y1="131" x2="32" y2="120" />
+    <line x1="5" y1="87" x2="20" y2="87" />
+    <line x1="20.3" y1="43.3" x2="32" y2="54" />
+    <line x1="56.7" y1="19.3" x2="65.7" y2="35" />
+  </g>
+  
+  <!-- Minute marks -->
+  <g stroke="#666" stroke-width="1.5">
+    <!-- 60 marks excluding hours -->
+    <!-- We'll draw all 60 marks, skipping where hour marks are -->
+    <!-- Using a small loop in JS would be easier, but here we hardcode several for clarity -->
+    <line x1="100" y1="10" x2="100" y2="15" />
+    
+    <line x1="116.8" y1="11.1" x2="114.2" y2="18" />
+    <line x1="133" y1="18" x2="127" y2="28" />
+    <line x1="147.5" y1="29.4" x2="140.5" y2="37.5" />
+    <line x1="159.8" y1="44.6" x2="153" y2="50" />
+    <line x1="168.7" y1="62.7" x2="164.5" y2="66.7" />
+    <line x1="173.2" y1="82.2" x2="171.5" y2="84.3" />
+    <line x1="173.2" y1="97.8" x2="172" y2="100" />
+    <line x1="170.6" y1="113.6" x2="167.9" y2="116.6" />
+    <line x1="164.8" y1="128" x2="159.5" y2="131.3" />
+    <line x1="155.7" y1="140.6" x2="149.3" y2="143" />
+    <line x1="143.8" y1="150.5" x2="137" y2="152" />
+    <line x1="130.3" y1="156.9" x2="124.7" y2="157.5" />
+    <line x1="115.8" y1="159.6" x2="111.1" y2="159" />
+    <line x1="101" y1="158.6" x2="97" y2="157" />
+    <line x1="86.1" y1="154.9" x2="82" y2="152" />
+    <line x1="72.8" y1="147.7" x2="69" y2="143" />
+    <line x1="61.4" y1="138" x2="58.3" y2="133" />
+    <line x1="52.8" y1="125.8" x2="50.5" y2="120" />
+    <line x1="47.5" y1="111.9" x2="46" y2="106" />
+    <line x1="45.7" y1="97.1" x2="45.5" y2="92" />
+    <line x1="47.3" y1="82.5" x2="49.3" y2="78" />
+    <line x1="52.4" y1="69.2" x2="55.7" y2="66" />
+    <line x1="60.7" y1="57.6" x2="64.7" y2="55.3" />
+    <line x1="71.9" y1="48.7" x2="76.2" y2="47.5" />
+    <line x1="85.3" y1="42.9" x2="89.7" y2="42" />
+    <line x1="99.8" y1="40.3" x2="104.5" y2="40.3" />
+  </g>
+  
+  <!-- Clock center dot -->
+  <circle cx="100" cy="100" r="5" fill="#333" />
+  
+  <!-- Hour hand -->
+  <!-- Angle for hour hand:
+       At 8:47, hour angle = 30*hour + 0.5*minutes = 30*8 + 0.5*47 = 240 + 23.5 = 263.5 degrees
+       SVG rotates clockwise from 12 o'clock, degrees from vertical = 0deg at 12 o'clock,
+       so rotate(263.5) means the hour hand points slightly before 9 o'clock
+  -->
+  <line x1="100" y1="100" x2="100" y2="55" stroke="#000" stroke-width="6" stroke-linecap="round" 
+        transform="rotate(263.5 100 100)" />
+  
+  <!-- Minute hand -->
+  <!-- Angle for minute hand:
+       minutes * 6 = 47 * 6 = 282 degrees
+       So minute hand rotate(282) from 12 o'clock
+  -->
+  <line x1="100" y1="100" x2="100" y2="30" stroke="#000" stroke-width="4" stroke-linecap="round" 
+        transform="rotate(282 100 100)" />
+  
+  <!-- Optional: second hand hidden or omitted for a static time -->
+</svg>

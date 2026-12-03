@@ -1,0 +1,139 @@
+<svg width="1000" height="260" viewBox="0 0 1000 260" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .panel-bg {
+      fill: #fdfdfd;
+      stroke: #d0d0d0;
+      stroke-width: 2;
+    }
+    .line-tag {
+      fill: #00a870;
+    }
+    .line-tag-text-cn {
+      font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size: 18px;
+      fill: #ffffff;
+      font-weight: 600;
+    }
+    .line-tag-text-en {
+      font-family: "Segoe UI",system-ui,sans-serif;
+      font-size: 12px;
+      fill: #e9fff3;
+    }
+    .title-text-main {
+      font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size: 28px;
+      fill: #111111;
+      font-weight: 600;
+    }
+    .title-text-sub {
+      font-family: "Segoe UI","Helvetica Neue",Arial,sans-serif;
+      font-size: 16px;
+      fill: #555555;
+    }
+    .station-line {
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+    .station-circle {
+      stroke-width: 3;
+    }
+    .station-text-cn {
+      font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size: 18px;
+      text-anchor: middle;
+    }
+    .station-text-en {
+      font-family: "Segoe UI","Helvetica Neue",Arial,sans-serif;
+      font-size: 13px;
+      text-anchor: middle;
+      fill: #555555;
+    }
+    .status-passed {
+      stroke: #bbbbbb;
+      fill: #e5e5e5;
+    }
+    .status-current {
+      stroke: #00a870;
+      fill: #ffffff;
+    }
+    .status-next {
+      stroke: #333333;
+      fill: #ffffff;
+    }
+    .line-passed {
+      stroke: #c0c0c0;
+    }
+    .line-active {
+      stroke: #00a870;
+    }
+    .meta-text {
+      font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size: 16px;
+      fill: #111111;
+    }
+    .meta-label {
+      font-weight: 600;
+    }
+    .exit-box {
+      fill: #111111;
+    }
+    .exit-text {
+      font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      font-size: 16px;
+      fill: #ffffff;
+      font-weight: 600;
+    }
+  </style>
+
+  <!-- 背景灯箱 -->
+  <rect x="20" y="20" width="960" height="220" rx="18" ry="18" class="panel-bg"/>
+
+  <!-- 左上角：线路信息 -->
+  <g transform="translate(50,45)">
+    <rect x="0" y="0" width="110" height="40" rx="6" ry="6" class="line-tag"/>
+    <text x="18" y="24" class="line-tag-text-cn">7号线</text>
+    <text x="18" y="24" class="line-tag-text-en" dy="12">Line 7</text>
+  </g>
+
+  <!-- 中部：当前站名称 -->
+  <g transform="translate(0,0)">
+    <text x="500" y="90" text-anchor="middle" class="title-text-main">春风里</text>
+    <text x="500" y="115" text-anchor="middle" class="title-text-sub">Chunfengli</text>
+  </g>
+
+  <!-- 线路轴线与站点 -->
+  <!-- 线路主轴：y = 160 -->
+  <!-- 已过站（左）到当前站 -->
+  <line x1="220" y1="160" x2="500" y2="160" class="station-line line-passed"/>
+  <!-- 当前站到下一站（右） -->
+  <line x1="500" y1="160" x2="780" y2="160" class="station-line line-active"/>
+
+  <!-- 已过站：云桥 -->
+  <g transform="translate(220,160)">
+    <circle r="9" class="station-circle status-passed"/>
+    <text x="0" y="-18" class="station-text-cn" fill="#a0a0a0">云桥</text>
+  </g>
+
+  <!-- 当前站：春风里 -->
+  <g transform="translate(500,160)">
+    <circle r="12" class="station-circle status-current"/>
+    <circle r="4" fill="#00a870"/>
+    <text x="0" y="32" class="station-text-cn" fill="#111111">春风里</text>
+  </g>
+
+  <!-- 下一站：青禾 -->
+  <g transform="translate(780,160)">
+    <circle r="9" class="station-circle status-next"/>
+    <text x="0" y="-18" class="station-text-cn" fill="#111111">青禾</text>
+  </g>
+
+  <!-- 右侧：出入口与目的地方向 -->
+  <g transform="translate(620,55)">
+    <!-- 出口方块 -->
+    <rect x="0" y="0" width="34" height="34" rx="3" ry="3" class="exit-box"/>
+    <text x="17" y="23" text-anchor="middle" class="exit-text">B</text>
+
+    <!-- 文本：B口 · 春风里美术馆 -->
+    <text x="46" y="11" class="meta-text meta-label">B口 · 春风里美术馆</text>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1-mini--literary-persona--20261203",
+  "modelSlug": "gpt-4-1-mini",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:46:20.130Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4-1-mini × 深夜改按钮 · 鲁迅笔意",
+    "en": "gpt-4-1-mini × Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4.1-mini-2025-04-14，返回 gpt-4.1-mini-2025-04-14 零静默漂移；耗时 4.6s 产出 0.7 KB「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-mini-2025-04-14 (returned gpt-4.1-mini-2025-04-14, zero silent reroute) produced 0.7 KB in 4.6s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "深夜十一点，灯火尚明。案头屏幕映着那抹反复无常的红。按键，改了第十三遍颜色。昨日是朱砂，今日却成了暗猩红。产品经理神色凝重，指尖轻点间，仿佛牵动着无数行将生死的代码。旁人不解，低声劝道：“色彩已够分明，莫要徒增纷扰。”他却漠然一笑，道：“按钮之色，乃用户之魂，斤斤计较，才是...",
+    "en": "深夜十一点，灯火尚明。案头屏幕映着那抹反复无常的红。按键，改了第十三遍颜色。昨日是朱砂，今日却成了暗猩红。产品经理神色凝重，指尖轻点间，仿佛牵动着无数行将生死的代码。旁人不解，低声劝道：“色彩已够分明，莫要徒增纷扰。”他却漠然一笑，道：“按钮之色，乃用户之魂，斤斤计较，才是..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "深夜十一点，灯火尚明。案头屏幕映着那抹反复无常的红。按键，改了第十三遍颜色。昨日是朱砂，今日却成了暗猩红。产品经理神色凝重，指尖轻点间，仿佛牵动着无数行将生死的代码。旁人不解，低声劝道：“色彩已够分明，莫要徒增纷扰。”他却漠然一笑，道：“按钮之色，乃用户之魂，斤斤计较，才是敬业。”如此百般雕琢，仿佛色能言语，能解用户心结。然界面仍旧冷冰冰，何曾因一抹红而温暖过？灯光渐暗，改色不停，夜深人静，唯有那恒久不变的按钮，静默依旧。世人或许不知，这第十三次的颜色改变，正是现代幻象的缩影，一场无休止的雕琢与自我安慰。",
+  "proof": {
+    "payloadSha256": "b95dcd5d64c73fbe0bda8c1d3f3922d901995bfcdb8f71286d75d8d97f690870",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 765,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/b9/5d/b95dcd5d64c73fbe0bda8c1d3f3922d901995bfcdb8f71286d75d8d97f690870",
+    "requestedModel": "gpt-4.1-mini-2025-04-14",
+    "returnedModel": "gpt-4.1-mini-2025-04-14",
+    "providerRequestId": "req_420dc65f110f490d8629bfa53b2746ec",
+    "providerResponseId": "chatcmpl-EqszxIK1BvHcREmSzNYLfAS5fP9Xi",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4613,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "VY3bC9oB42F33+kV4xcy5Gc3m7cIIUXiaXkKnbhc3mSHcfIwIEk7wsXY8OELM1Qke4Q8cDaMy3HyMIuZvSpJBA=="
+  }
+}

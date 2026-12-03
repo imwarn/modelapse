@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-3-codex--pelican-svg--20261203",
+  "modelSlug": "gpt-5-3-codex",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:50:31.082Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-3-codex × 鹈鹕骑自行车",
+    "en": "gpt-5-3-codex × Pelican Riding a Bicycle"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 24.3s 产出 4.9 KB「鹈鹕骑自行车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 4.9 KB in 24.3s for Pelican Riding a Bicycle, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（5051 字节）",
+    "en": "Live-sealed SVG vector exhibit (5051 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 500\" width=\"900\" height=\"500\">\n  <defs>\n    <style>\n      .line { stroke:#2b2b2b; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; fill:none; }\n      .thin { stroke:#2b2b2b; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; fill:none; }\n      .metal { stroke:#3d4f6b; stroke-width:8; stroke-linecap:round; stroke-linejoin:round; fill:none; }\n      .pelican-body { fill:#f2f2f2; stroke:#2b2b2b; stroke-width:4; }\n      .pelican-wing { fill:#d9d9d9; stroke:#2b2b2b; stroke-width:3; }\n      .beak-top { fill:#f4b14f; stroke:#2b2b2b; stroke-width:3; }\n      .beak-pouch { fill:#f7d08a; stroke:#2b2b2b; stroke-width:3; }\n      .foot { fill:#f4a261; stroke:#2b2b2b; stroke-width:3; }\n      .tire { fill:#1f1f1f; }\n      .rim { fill:#f7f7f7; stroke:#2b2b2b; stroke-width:4; }\n      .spoke { stroke:#9aa3ad; stroke-width:2; }\n    </style>\n  </defs>\n\n  <!-- Ground -->\n  <line x1=\"40\" y1=\"430\" x2=\"860\" y2=\"430\" stroke=\"#c7d2da\" stroke-width=\"4\"/>\n\n  <!-- Bicycle wheels -->\n  <g>\n    <circle class=\"tire\" cx=\"230\" cy=\"360\" r=\"90\"/>\n    <circle class=\"rim\" cx=\"230\" cy=\"360\" r=\"72\"/>\n    <circle class=\"tire\" cx=\"610\" cy=\"360\" r=\"90\"/>\n    <circle class=\"rim\" cx=\"610\" cy=\"360\" r=\"72\"/>\n\n    <!-- Spokes left -->\n    <g>\n      <line class=\"spoke\" x1=\"230\" y1=\"360\" x2=\"230\" y2=\"288\"/>\n      <line class=\"spoke\" x1=\"230\" y1=\"360\" x2=\"230\" y2=\"432\"/>\n      <line class=\"spoke\" x1=\"230\" y1=\"360\" x2=\"158\" y2=\"360\"/>\n      <line class=\"spoke\" x1=\"230\" y1=\"360\" x2=\"302\" y2=\"360\"/>\n      <line class=\"spoke\" x1=\"230\" y1=\"360\" x2=\"179\" y2=\"309\"/>\n      <line class=\"spoke\" x1=\"230\" y1=\"360\" x2=\"281\" y2=\"309\"/>\n      <line class=\"spoke\" x1=\"230\" y1=\"360\" x2=\"179\" y2=\"411\"/>\n      <line class=\"spoke\" x1=\"230\" y1=\"360\" x2=\"281\" y2=\"411\"/>\n    </g>\n\n    <!-- Spokes right -->\n    <g>\n      <line class=\"spoke\" x1=\"610\" y1=\"360\" x2=\"610\" y2=\"288\"/>\n      <line class=\"spoke\" x1=\"610\" y1=\"360\" x2=\"610\" y2=\"432\"/>\n      <line class=\"spoke\" x1=\"610\" y1=\"360\" x2=\"538\" y2=\"360\"/>\n      <line class=\"spoke\" x1=\"610\" y1=\"360\" x2=\"682\" y2=\"360\"/>\n      <line class=\"spoke\" x1=\"610\" y1=\"360\" x2=\"559\" y2=\"309\"/>\n      <line class=\"spoke\" x1=\"610\" y1=\"360\" x2=\"661\" y2=\"309\"/>\n      <line class=\"spoke\" x1=\"610\" y1=\"360\" x2=\"559\" y2=\"411\"/>\n      <line class=\"spoke\" x1=\"610\" y1=\"360\" x2=\"661\" y2=\"411\"/>\n    </g>\n  </g>\n\n  <!-- Bicycle frame -->\n  <g>\n    <line class=\"metal\" x1=\"230\" y1=\"360\" x2=\"390\" y2=\"260\"/>\n    <line class=\"metal\" x1=\"390\" y1=\"260\" x2=\"515\" y2=\"360\"/>\n    <line class=\"metal\" x1=\"230\" y1=\"360\" x2=\"515\" y2=\"360\"/>\n    <line class=\"metal\" x1=\"390\" y1=\"260\" x2=\"355\" y2=\"360\"/>\n    <line class=\"metal\" x1=\"355\" y1=\"360\" x2=\"610\" y2=\"360\"/>\n    <line class=\"metal\" x1=\"390\" y1=\"260\" x2=\"610\" y2=\"250\"/>\n    <line class=\"metal\" x1=\"610\" y1=\"250\" x2=\"610\" y2=\"360\"/>\n    <line class=\"metal\" x1=\"355\" y1=\"360\" x2=\"320\" y2=\"310\"/>\n\n    <!-- Handlebar -->\n    <line class=\"line\" x1=\"610\" y1=\"250\" x2=\"680\" y2=\"230\"/>\n    <line class=\"line\" x1=\"680\" y1=\"230\" x2=\"710\" y2=\"245\"/>\n\n    <!-- Seat -->\n    <ellipse cx=\"370\" cy=\"245\" rx=\"35\" ry=\"10\" fill=\"#2b2b2b\"/>\n\n    <!-- Crank -->\n    <circle cx=\"355\" cy=\"360\" r=\"16\" fill=\"#c9d1d9\" stroke=\"#2b2b2b\" stroke-width=\"4\"/>\n    <line class=\"line\" x1=\"355\" y1=\"360\" x2=\"392\" y2=\"382\"/>\n    <line class=\"line\" x1=\"355\" y1=\"360\" x2=\"323\" y2=\"338\"/>\n    <rect x=\"390\" y=\"378\" width=\"24\" height=\"8\" rx=\"3\" fill=\"#2b2b2b\"/>\n    <rect x=\"299\" y=\"334\" width=\"24\" height=\"8\" rx=\"3\" fill=\"#2b2b2b\"/>\n  </g>\n\n  <!-- Pelican -->\n  <g transform=\"translate(0,-10)\">\n    <!-- Body -->\n    <ellipse class=\"pelican-body\" cx=\"395\" cy=\"185\" rx=\"85\" ry=\"60\"/>\n    <!-- Tail -->\n    <path class=\"pelican-wing\" d=\"M315 190 Q280 175 270 195 Q290 215 320 210 Z\"/>\n    <!-- Wing -->\n    <path class=\"pelican-wing\" d=\"M365 175 Q410 140 450 175 Q420 225 360 215 Z\"/>\n    <!-- Neck -->\n    <path class=\"pelican-body\" d=\"M455 165 Q495 130 525 150 Q505 170 500 205 Q470 210 445 200 Q460 185 455 165 Z\"/>\n    <!-- Head -->\n    <ellipse class=\"pelican-body\" cx=\"540\" cy=\"145\" rx=\"34\" ry=\"28\"/>\n    <!-- Eye -->\n    <circle cx=\"552\" cy=\"140\" r=\"4\" fill=\"#2b2b2b\"/>\n    <!-- Beak top -->\n    <path class=\"beak-top\" d=\"M560 148 Q660 130 725 148 Q664 166 560 160 Z\"/>\n    <!-- Beak pouch -->\n    <path class=\"beak-pouch\" d=\"M560 160 Q640 190 705 170 Q640 220 560 176 Z\"/>\n    <!-- Head stripe -->\n    <path class=\"thin\" d=\"M520 128 Q540 116 562 130\"/>\n\n    <!-- Legs/feet on pedals -->\n    <path class=\"line\" d=\"M380 235 Q365 285 335 340\"/>\n    <path class=\"line\" d=\"M420 235 Q445 290 400 384\"/>\n    <ellipse class=\"foot\" cx=\"335\" cy=\"342\" rx=\"14\" ry=\"8\"/>\n    <ellipse class=\"foot\" cx=\"402\" cy=\"386\" rx=\"14\" ry=\"8\"/>\n\n    <!-- Wing tip holding handlebar -->\n    <path class=\"line\" d=\"M445 190 Q530 170 650 235\"/>\n    <circle cx=\"650\" cy=\"235\" r=\"6\" fill=\"#f2f2f2\" stroke=\"#2b2b2b\" stroke-width=\"3\"/>\n  </g>\n\n  <!-- Fun motion lines -->\n  <path d=\"M95 325 q30 -10 55 0\" class=\"thin\" opacity=\"0.35\"/>\n  <path d=\"M735 320 q30 -12 58 0\" class=\"thin\" opacity=\"0.35\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "df456381aae7f5414a8e7d80bbb1ce259c6279b1782ef1ff97203667b036b79b",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 5051,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/df/45/df456381aae7f5414a8e7d80bbb1ce259c6279b1782ef1ff97203667b036b79b",
+    "requestedModel": "gpt-5.3-codex",
+    "returnedModel": "gpt-5.3-codex",
+    "providerRequestId": "req_df809097d07842e18947664b0014d94c",
+    "providerResponseId": "resp_0d4a0c66cb3bf904016b10f50046cc87d086ac5a9a0c2a1f62",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 24297,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "o+kfDx64jOCtKAD2moE3wczjyDcdnxknbvWVLhhSgconVnndAqXmazxFAuXEw6fQsi3Ue+bjHcbx9sGWE01aAw=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-3-codex--literary-persona--20261203",
+  "modelSlug": "gpt-5-3-codex",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:51:03.223Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-3-codex × 深夜改按钮 · 鲁迅笔意",
+    "en": "gpt-5-3-codex × Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 7.5s 产出 0.4 KB「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 0.4 KB in 7.5s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "夜里十一点，街口卖粥的已收了摊，楼上灯还亮着。产品经理端着半凉的茶，盯住那一枚按钮，像郎中摸脉。红嫌躁，蓝嫌冷，灰又嫌死气；改来改去，到第十三次，才说“这回像样”。众人便点头，继续敲字。键盘声细碎，像秋夜的虫叫。天亮后上线，用户只问一句：能不能点。",
+    "en": "夜里十一点，街口卖粥的已收了摊，楼上灯还亮着。产品经理端着半凉的茶，盯住那一枚按钮，像郎中摸脉。红嫌躁，蓝嫌冷，灰又嫌死气；改来改去，到第十三次，才说“这回像样”。众人便点头，继续敲字。键盘声细碎，像秋夜的虫叫。天亮后上线，用户只问一句：能不能点。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "夜里十一点，街口卖粥的已收了摊，楼上灯还亮着。产品经理端着半凉的茶，盯住那一枚按钮，像郎中摸脉。红嫌躁，蓝嫌冷，灰又嫌死气；改来改去，到第十三次，才说“这回像样”。众人便点头，继续敲字。键盘声细碎，像秋夜的虫叫。天亮后上线，用户只问一句：能不能点。",
+  "proof": {
+    "payloadSha256": "2fa18e29126f5cda68f73fc550c17005d265ee44474f8f2b0581324be8f80df1",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 372,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/2f/a1/2fa18e29126f5cda68f73fc550c17005d265ee44474f8f2b0581324be8f80df1",
+    "requestedModel": "gpt-5.3-codex",
+    "returnedModel": "gpt-5.3-codex",
+    "providerRequestId": "req_edb53a0bdb2b4894ae6baa70e4e4c2ff",
+    "providerResponseId": "resp_0d535953924c4f3f016b10f5310f0c87d09ac158dd035f9630",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7459,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "EOXvsaS82ictZmc7ZKSvuxqeYxHYbLPhKZC3Xnjqm+UoGhlSfWeD2hxfWF4U7uJV/8epmp/QukeMI5rjuNeVDA=="
+  }
+}

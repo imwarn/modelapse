@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RETRO HIGHWAY RACER (1980s)</title>
+  <style>
+    :root{ color-scheme: dark; }
+    html,body{ height:100%; margin:0; background:#05060a; }
+    body{
+      display:flex; align-items:center; justify-content:center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      overflow:hidden;
+    }
+    .wrap{
+      width:min(980px, 100vw);
+      display:flex; flex-direction:column; align-items:center; gap:10px;
+    }
+    canvas{
+      width:min(980px, 98vw);
+      height:auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background:#000;
+      border: 2px solid #1b2140;
+      box-shadow:
+        0 0 0 2px rgba(0,255,255,0.06),
+        0 0 30px rgba(0,180,255,0.18);
+    }
+    .hint{
+      color:#b8c7ff;
+      font-size:13px;
+      opacity:.9;
+      text-align:center;
+      line-height:1.35;
+      padding:0 10px;
+    }
+    kbd{
+      background:rgba(140,180,255,.12);
+      border:1px solid rgba(140,180,255,.35);
+      border-bottom-color: rgba(140,180,255,.18);
+      padding:2px 6px;
+      border-radius:6px;
+      box-shadow: 0 2px 0 rgba(0,0,0,.25) inset;
+    }
+    .small{
+      color:#93a0d8; font-size:12px; opacity:.9;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="c" width="320" height="240"></canvas>
+  <div class="hint">
+    <div><kbd>←</kbd>/<kbd>A</kbd> &nbsp; <kbd>→</kbd>/<kbd>D</kbd> move lanes &nbsp; <kbd>Space</kbd> start/restart &nbsp; <kbd>P</kbd> pause</div>
+    <div class="small">Procedural 80s arcade highway racer — no external assets.</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d', { alpha:false });
+  ctx.imageSmoothingEnabled = false;
+
+  const W = canvas.width, H = canvas.height;
+  const CX = W/2;
+  const TOP = 18, BOTTOM = H - 26;
+
+  // --- Utilities ---
+  const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+  const lerp = (a,b,t)=>a+(b-a)*t;
+  const rand = (a,b)=>a+Math.random()*(b-a);
+  const irand = (a,b)=>Math.floor(rand(a,b+1));
+  const mod = (n,m)=>((n%m)+m)%m;
+
+  function roundedRect(x,y,w,h,r,fill,stroke){
+    x|=0; y|=0; w|=0; h|=0; r|=0;
+    ctx.beginPath();
+    const rr = Math.min(r, w/2, h/2);
+    ctx.moveTo(x+rr,y);
+    ctx.arcTo(x+w,y,x+w,y+h,rr);
+    ctx.arcTo(x+w,y+h,x,y+h,rr);
+    ctx.arcTo(x,y+h,x,y,rr);
+    ctx.arcTo(x,y,x+w,y,rr);
+    if (fill){ ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+
+  // --- Retro palette ---
+  const PAL = {
+    bg0:'#05060a',
+    bg1:'#0b1030',
+    roadDark:'#0a0f12',
+    roadMid:'#0e1518',
+    roadEdge:'#1fe6ff',
+    lane:'#ffd24a',
+    laneDim:'#a77b2a',
+    hud:'#bcd6ff',
+    hud2:'#76f7ff',
+    player:'#35ff7a',
+    player2:'#0a7d3a',
+    skyGlow:'#0c2a55',
+    text:'#e8f0ff',
+    crash:'#ff3b4e'
+  };
+
+  // --- Stars (procedural) ---
+  const stars = Array.from({length:70}, () => ({
+    x: Math.random()*W,
+    y: Math.random()*H*0.55,
+    s: Math.random()<0.15 ? 2 : 1,
+    p: Math.random()*Math.PI*2
+  }));
+
+  // --- Game state ---
+  const LANES = 5;
+  const LANE_MIN = -2, LANE_MAX = 2;
+
+  const player = {
+    lane: 0,
+    laneTarget: 0,
+    invuln: 0
+  };
+
+  let traffic = [];
+  let keys = Object.create(null);
+
+  let started = false;
+  let paused = false;
+  let gameOver = false;
+
+  let lastT = 0;
+
+  // Speed / scoring
+  const BASE_SPEED = 0.95;  // depth units / sec multiplier (handled below)
+  const MAX_SPEED = 3.3;
+  let speed = BASE_SPEED;
+  let distance = 0; // "meters"
+  let score = 0;
+
+  let roadTravel = 0; // stripe motion
+  let spawnTimer = 0;
+
+  // Highscore
+  const HIGH_KEY = 'retro_highway_highscore_v1';
+  let best = Number(localStorage.getItem(HIGH_KEY) || 0);
+
+  // --- Audio (tiny synth; no assets) ---
+  let audioCtx = null;
+  function beep(freq=440, dur=0.07, type='square', vol=0.05){
+    try{
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const t0 = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol, t0+0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t0); osc.stop(t0+dur+0.01);
+    }catch(e){}
+  }
+
+  // --- Input ---
+  function setKey(e, on){
+    const k = e.key.toLowerCase();
+    keys[k] = on;
+    // prevent arrow scrolling
+    if (['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k)) e.preventDefault();
+  }
+
+  window.addEventListener('keydown', (e) => {
+    setKey(e,true);
+    const k = e.key.toLowerCase();
+
+    if (k === 'p'){
+      if (started && !gameOver) paused = !paused;
+      if (paused) beep(220,0.06,'triangle',0.04);
+      else beep(330,0.06,'triangle',0.04);
+      return;
+    }
+
+    if (k === 'r'){
+      restart();
+      return;
+    }
+
+    if (k === ' ' || k === 'spacebar'){
+      if (!started || gameOver){
+        restart();
+      }
+      return;
+    }
+
+    if (!started) return;
+
+    // Lane changes
+    if (k === 'arrowleft' || k === 'a') player.laneTarget = clamp(player.laneTarget - 1, LANE_MIN, LANE_MAX);
+    if (k === 'arrowright' || k === 'd') player.laneTarget = clamp(player.laneTarget + 1, LANE_MIN, LANE_MAX);
+  }, { passive:false });
+
+  window.addEventListener('keyup', (e) => setKey(e,false));
+
+  // --- Depth mapping helpers ---
+  function halfRoadAtZ(z){
+    // z=1 far => small, z=0 near => large
+    const farHalf = 28;
+    const nearHalf = 130;
+    return lerp(farHalf, nearHalf, 1 - z);
+  }
+
+  function yAtZ(z){
+    // Nonlinear perspective
+    const t = Math.pow(clamp(z,0,1), 1.25);
+    return lerp(BOTTOM, TOP, t);
+  }
+
+  function scaleAtZ(z){
+    return 0.35 + (1 - z) * 1.25;
+  }
+
+  function projectLane(lane, z){
+    const halfRoad = halfRoadAtZ(z);
+    const laneN = lane / (LANES-1)/0.5; // quick remap; not used directly
+    // Lanes range -2..2, convert to -1..1:
+    const u = lane / 2; // -1..1
+    const x = CX + u * (halfRoad * 0.82);
+    return x;
+  }
+
+  // --- Drawing primitives ---
+  function drawCar(x,y,w,h, body, trim, windowC, stripe=false){
+    // Outline
+    ctx.fillStyle = trim;
+    roundedRect(x - (w*0.06), y - (h*0.02), w + (w*0.12), h + (h*0.06), Math.max(2, (w*0.15)|0), trim, null);
+
+    // Body
+    ctx.fillStyle = body;
+    roundedRect(x, y, w, h, Math.max(2, (w*0.18)|0));
+
+    // Inner shading
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    roundedRect(x+1, y+1, w-2, Math.max(2, (h*0.55)|0), 2);
+
+    // Windows
+    ctx.fillStyle = windowC;
+    const ww = Math.max(4, (w*0.56)|0);
+    const wh = Math.max(3, (h*0.26)|0);
+    roundedRect(x + (w-ww)/2|0, y + (h*0.28)|0, ww|0, wh|0, 2);
+
+    // Headlights / grille
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.fillRect((x+w*0.1)|0, (y+h*0.62)|0, Math.max(2,(w*0.12)|0), 2);
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillRect((x+w*0.78)|0, (y+h*0.62)|0, Math.max(2,(w*0.10)|0), 2);
+
+    // Wheels
+    ctx.fillStyle = '#0a0a10';
+    const wheelY = (y+h*0.86)|0;
+    const wheelR = Math.max(2, (w*0.09)|0);
+    const wx1 = (x + w*0.22)|0;
+    const wx2 = (x + w*0.72)|0;
+    ctx.fillRect(wx1-wheelR/2|0, wheelY-wheelR/2|0, wheelR, wheelR);
+    ctx.fillRect(wx2-wheelR/2|0, wheelY-wheelR/2|0, wheelR, wheelR);
+
+    // Optional stripe
+    if (stripe){
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      ctx.fillRect((x+w*0.5)|0, (y+h*0.1)|0, 2, Math.max(3,(h*0.7)|0));
+    }
+  }
+
+  function drawRoad(){
+    // Background gradient sky
+    const g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0, PAL.bg1);
+    g.addColorStop(0.4, PAL.bg0);
+    g.addColorStop(1, '#000000');
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,W,H);
+
+    // Sky glow strip
+    ctx.fillStyle = 'rgba(16, 90, 190, 0.18)';
+    ctx.fillRect(0,0,W,65);
+
+    // Stars
+    ctx.fillStyle = '#eaf5ff';
+    for (const st of stars){
+      const tw = 0.45 + 0.55*Math.sin(st.p + distance*0.01);
+      const alpha = 0.15 + 0.85*tw* (st.s===2 ? 0.85 : 0.55);
+      ctx.globalAlpha = alpha;
+      ctx.fillRect(st.x|0, st.y|0, st.s, st.s);
+    }
+    ctx.globalAlpha = 1;
+
+    // Road segments as polygons
+    const segs = 14;
+    for (let i=0;i<segs;i++){
+      const z1 = 1 - i/segs;
+      const z2 = 1 - (i+1)/segs;
+      const y1 = yAtZ(z1);
+      const y2 = yAtZ(z2);
+      const hw1 = halfRoadAtZ(z1);
+      const hw2 = halfRoadAtZ(z2);
+
+      // Color pulse for faux asphalt
+      const pulse = (i%2===0) ? 1 : 0.85;
+
+      ctx.fillStyle = `rgba(10, 15, 18, ${0.75*pulse})`;
+      ctx.beginPath();
+      ctx.moveTo((CX-hw1)|0, y1|0);
+      ctx.lineTo((CX+hw1)|0, y1|0);
+      ctx.lineTo((CX+hw2)|0, y2|0);
+      ctx.lineTo((CX-hw2)|0, y2|0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Road edges
+      ctx.strokeStyle = 'rgba(31,230,255,0.13)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo((CX-hw1)|0, y1|0);
+      ctx.lineTo((CX-hw2)|0, y2|0);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo((CX+hw1)|0, y1|0);
+      ctx.lineTo((CX+hw2)|0, y2|0);
+      ctx.stroke();
+    }
+
+    // Lane stripes moving
+    const stripes = 26;
+    const spacing = 1/stripes; // in "depth fraction"
+    const travel = roadTravel % 1; // 0..1
+
+    for (let i=0;i<stripes;i++){
+      const frac = (i*spacing + travel) % 1;
+      const z = 1 - frac; // near when frac->1
+      if (z < 0.02) continue;
+
+      const y = yAtZ(z);
+      const halfRoad = halfRoadAtZ(z);
+      const w = Math.max(2, (halfRoad*0.035)|0);
+      const h = Math.max(6, (3 + (1-z)*20)|0);
+
+      // Center line
+      const x = (CX - w/2)|0;
+      ctx.fillStyle = (i%2===0) ? 'rgba(255,210,74,0.95)' : 'rgba(255,210,74,0.6)';
+      ctx.fillRect(x, (y - h*0.5)|0, w, h);
+      // Glow
+      ctx.fillStyle = 'rgba(255,210,74,0.18)';
+      ctx.fillRect((x - 1)|0, (y - h*0.5)|0, w+2, h);
+    }
+  }
+
+  function drawPlayer(){
+    const z = 0.085; // fixed near position
+    const y = yAtZ(z);
+    const scale = scaleAtZ(z);
+
+    const halfRoad = halfRoadAtZ(z);
+    const x = projectLane(player.lane, z);
+
+    const w = Math.max(16, (18*scale)|0);
+    const h = Math.max(22, (30*scale)|0);
+    const drawX = (x - w/2)|0;
+    const drawY = (y - h*0.95)|0;
+
+    // Invulnerability flicker
+    const flicker = player.invuln > 0 && (Math.floor(distance*10) % 2 === 0);
+    if (flicker){
+      ctx.globalAlpha = 0.35;
+    }
+
+    // Neon underglow
+    ctx.fillStyle = 'rgba(53,255,122,0.18)';
+    ctx.fillRect((drawX - 6)|0, (drawY + h - 6)|0, (w + 12)|0, 4);
+
+    drawCar(drawX, drawY, w, h, PAL.player, PAL.player2, 'rgba(120,255,200,0.9)', true);
+
+    if (flicker) ctx.globalAlpha = 1;
+  }
+
+  function drawTraffic(){
+    for (const t of traffic){
+      const z = t.z;
+      if (z <= 0.01) continue;
+
+      const y = yAtZ(z);
+      const x = projectLane(t.lane, z);
+
+      const s = scaleAtZ(z);
+      const w = Math.max(12, (t.w0*s)|0);
+      const h = Math.max(18, (t.h0*s)|0);
+
+      const drawX = (x - w/2)|0;
+      const drawY = (y - h*0.95)|0;
+
+      const stripe = (t.type===1);
+      drawCar(drawX, drawY, w, h, t.body, t.trim, t.win, stripe);
+    }
+  }
+
+  function drawHUD(){
+    // Scanline overlay + vignette
+    ctx.save();
+    ctx.globalAlpha = 1;
+
+    // Vignette
+    const vg = ctx.createRadialGradient(CX, H*0.7, 20, CX, H*0.7, Math.max(W,H));
+    vg.addColorStop(0,'rgba(0,0,0,0)');
+    vg.addColorStop(1,'rgba(0,0,0,0.65)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0,0,W,H);
+
+    // Scanlines
+    ctx.globalAlpha = 0.18;
+    ctx.fillStyle = '#000';
+    for (let y=0; y<H; y+=2){
+      ctx.fillRect(0,y,W,1);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    // HUD text
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillRect(8, 7, W-16, 22);
+
+    ctx.fillStyle = PAL.hud;
+    ctx.font = '12px ui-monospace, monospace';
+    ctx.fillText(`SCORE ${score.toString().padStart(6,'0')}`, 16, 22);
+
+    ctx.fillStyle = PAL.hud2;
+    ctx.fillText(`SPD ${(speed*100/10).toFixed(0)} `, W-96, 22);
+
+    // Lane marker
+    const y0 = H-62;
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillRect(8, y0, W-16, 42);
+
+    for (let i=LANE_MIN; i<=LANE_MAX; i++){
+      const z = 0.25; // use to place marker in "screen-space"
+      const x = projectLane(i, z);
+      const px = (x)|0;
+      const isP = (i === player.lane);
+      ctx.fillStyle = isP ? 'rgba(53,255,122,0.95)' : 'rgba(188,214,255,0.65)';
+      ctx.fillRect(px-4, y0+10, 8, isP? 8 : 6);
+    }
+
+    // Best
+    ctx.fillStyle = 'rgba(188,214,255,0.9)';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.fillText(`BEST ${best.toString().padStart(6,'0')}`, 16, y0+35);
+
+    // Message for states
+    if (!started){
+      drawCenterMessage(
+        'RETRO HIGHWAY RACER\n' +
+        'AVOID TRAFFIC • CLIMB SPEED\n\n' +
+        '←/→ (or A/D) Move lanes\nSPACE Start  •  P Pause',
+        'cyan'
+      );
+    } else if (paused){
+      drawCenterMessage('PAUSED\nPress P to resume', 'yellow');
+    } else if (gameOver){
+      drawCenterMessage(
+        `CRASH!\nSCORE ${score}\n\nSPACE Restart\nR Restart`,
+        'red'
+      );
+    }
+  }
+
+  function drawCenterMessage(text, tone){
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Background plate
+    const lines = text.split('\n');
+    const lineH = 14;
+    const boxW = 250;
+    const boxH = lines.length*lineH + 18;
+    const bx = (W-boxW)/2|0;
+    const by = (H-boxH)/2|0;
+
+    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+    ctx.fillRect(bx,by,boxW,boxH);
+
+    ctx.strokeStyle = 'rgba(130,190,255,0.35)';
+    ctx.lineWidth = 2;
+    roundedRect(bx,by,boxW,boxH,10, null, ctx.strokeStyle);
+
+    const color = tone==='cyan' ? '#76f7ff' : tone==='yellow' ? '#ffe27a' : '#ff6b7a';
+    ctx.fillStyle = color;
+
+    ctx.font = '14px ui-monospace, monospace';
+    let y = by + boxH/2 - (lines.length-1)*lineH/2 + 2;
+
+    // Blinking when crash
+    const blink = (gameOver && (Math.floor(distance*6)%2===0));
+    for (const ln of lines){
+      if (ln.trim()==='' ) { y += lineH; continue; }
+      ctx.globalAlpha = blink ? 0.75 : 1;
+      ctx.fillText(ln, W/2, y);
+      y += lineH;
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+
+  function pickTrafficCar(){
+    // A few body palettes
+    const options = [
+      { body:'#ff4d6d', trim:'#2a0711', win:'rgba(255,190,200,0.55)' }, // red
+      { body:'#4d8dff', trim:'#071126', win:'rgba(200,230,255,0.55)' }, // blue
+      { body:'#ffd24a', trim:'#2b1a06', win:'rgba(255,240,200,0.55)' }, // yellow
+      { body:'#b56bff', trim:'#1b082a', win:'rgba(235,205,255,0.55)' }, // purple
+      { body:'#30f0c2', trim:'#05201a', win:'rgba(170,255,245,0.55)' }, // teal
+      { body:'#ffffff', trim:'#0b0b12', win:'rgba(210,230,255,0.45)' }, // white-ish
+      { body:'#ff7a2f', trim:'#2a1205', win:'rgba(255,210,185,0.55)' }, // orange
+    ];
+    const base = options[irand(0, options.length-1)];
+    const type = Math.random()<0.35 ? 1 : 0; // stripe vs not
+    // sizes depend slightly
+    const w0 = irand(15, 20);
+    const h0 = irand(24, 32);
+    return { ...base, type, w0, h0 };
+  }
+
+  function spawnTraffic(){
+    const gapBase = lerp(0.85, 0.45, clamp((speed-BASE_SPEED)/(MAX_SPEED-BASE_SPEED),0,1));
+    const gapRand = rand(0.0, 0.6);
+    spawnTimer = gapBase + gapRand;
+
+    // Choose a lane. Occasionally "match" player lane to increase tension.
+    const pMatchChance = clamp(0.22 + (speed-BASE_SPEED)*0.12, 0.18, 0.55);
+    let lane;
+    if (Math.random() < pMatchChance){
+      lane = player.lane;
+    } else {
+      // pick different lane
+      const candidates = [];
+      for (let L=LANE_MIN; L<=LANE_MAX; L++){
+        if (L !== player.lane) candidates.push(L);
+      }
+      lane = candidates[irand(0, candidates.length-1)];
+    }
+
+    const car = pickTrafficCar();
+    traffic.push({
+      lane,
+      z: 1.06,
+      body: car.body,
+      trim: car.trim,
+      win: car.win,
+      type: car.type,
+      w0: car.w0,
+      h0: car.h0
+    });
+  }
+
+  function restart(){
+    started = true;
+    paused = false;
+    gameOver = false;
+
+    traffic = [];
+    player.lane = 0;
+    player.laneTarget = 0;
+    player.invuln = 0;
+
+    distance = 0;
+    score = 0;
+
+    roadTravel = 0;
+    speed = BASE_SPEED;
+    spawnTimer = 0.25;
+
+    // Slight intro sounds
+    beep(392,0.08,'square',0.05);
+    setTimeout(()=>beep(523,0.08,'square',0.045), 60);
+
+    lastT = performance.now();
+  }
+
+  // --- Collision ---
+  function checkCollisions(){
+    // Consider collisions when traffic reaches near zone
+    const playerLane = player.lane;
+    if (player.invuln > 0) return;
+
+    for (let i=0;i<traffic.length;i++){
+      const t = traffic[i];
+      if (t.z < 0.13){
+        if (t.lane === playerLane){
+          // crash
+          gameOver = true;
+          started = true;
+          paused = false;
+
+          beep(130,0.12,'square',0.07);
+          setTimeout(()=>beep(80,0.20,'sawtooth',0.05), 80);
+          setTimeout(()=>beep(60,0.22,'square',0.05), 160);
+
+          if (score > best){
+            best = score;
+            localStorage.setItem(HIGH_KEY, String(best));
+          }
+          return;
+        } else {
+          // pass safely
+          // (no action; traffic removed by update)
+        }
+      }
+    }
+  }
+
+  // --- Update ---
+  function update(dt){
+    if (!started || paused || gameOver) return;
+
+    // Lane control via held keys
+    // (Allows smooth repeated input if user holds key)
+    const leftHeld = keys['arrowleft'] || keys['a'];
+    const rightHeld = keys['arrowright'] || keys['d'];
+    // Use edge-trigger-ish behavior: if held, nudge toward target each frame with a cooldown
+    // We'll do a small "tap" rate limiting.
+    // Simple: use a tiny timer stored on player.
+    if (player._moveCooldown === undefined) player._moveCooldown = 0;
+    player._moveCooldown -= dt;
+
+    if (leftHeld && player._moveCooldown <= 0){
+      player.laneTarget = clamp(player.laneTarget - 1, LANE_MIN, LANE_MAX);
+      player._moveCooldown = 0.12;
+      beep(300,0.04,'triangle',0.03);
+    }
+    if (rightHeld && player._moveCooldown <= 0){
+      player.laneTarget = clamp(player.laneTarget + 1, LANE_MIN, LANE_MAX);
+      player._moveCooldown = 0.12;
+      beep(340,0.04,'triangle',0.03);
+    }
+
+    // Smooth-ish snapping (but still arcade)
+    player.lane = player.laneTarget;
+
+    if (player.invuln > 0) player.invuln = Math.max(0, player.invuln - dt);
+
+    // Speed & progression
+    distance += dt * (10 + speed*14); // "meters"
+    speed = clamp(BASE_SPEED + (distance/500)*1.35, BASE_SPEED, MAX_SPEED);
+
+    // Road motion
+    roadTravel += dt * (0.22 + speed*0.18);
+
+    // Score
+    score = Math.max(0, Math.floor(distance * 2.2));
+
+    // Spawn traffic
+    spawnTimer -= dt;
+    while (spawnTimer <= 0){
+      spawnTraffic();
+      spawnTimer += 0.0001; // just to keep loop safe
+      // next spawn timer set inside spawnTraffic()
+      // but our while would loop incorrectly; handle by breaking once:
+      break;
+    }
+    // if spawnTimer already adjusted by spawnTraffic, ok.
+
+    // Move traffic toward player
+    const dz = dt * (0.55 + speed * 0.85);
+    for (let i=traffic.length-1;i>=0;i--){
+      traffic[i].z -= dz;
+      if (traffic[i].z < -0.08){
+        traffic.splice(i,1);
+      }
+    }
+
+    // Collision
+    checkCollisions();
+
+    // Keep traffic count bounded
+    if (traffic.length > 18){
+      traffic.splice(0, traffic.length - 18);
+    }
+  }
+
+  // --- Render ---
+  function render(){
+    ctx.clearRect(0,0,W,H);
+    drawRoad();
+    drawTraffic();
+    drawPlayer();
+    drawHUD();
+  }
+
+  // --- Main loop ---
+  function frame(t){
+    const dt = clamp((t - lastT)/1000, 0, 0.05);
+    lastT = t;
+
+    if (!started){
+      // Idle animation: still draw background & a drifting feel
+      // (so it looks alive before starting)
+      roadTravel += dt*0.12;
+      distance += dt*0.2;
+      render();
+      requestAnimationFrame(frame);
+      return;
+    }
+
+    update(dt);
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  // Start immediately on load (but show title)
+  started = false;
+  gameOver = false;
+  paused = false;
+  restart(); // also sets started true; we want title first though. Let's correct:
+  // Show title instead of immediate gameplay:
+  started = false;
+  gameOver = false;
+  paused = false;
+
+  // Pre-place some cars for a nicer intro "horizon"
+  traffic = [];
+  speed = BASE_SPEED;
+  distance = 0;
+  score = 0;
+  roadTravel = 0;
+  spawnTimer = 0.9;
+  player.lane = 0;
+  player.laneTarget = 0;
+  player.invuln = 0;
+
+  // Put some distant traffic without starting timer (optional)
+  for (let i=0;i<7;i++){
+    const lane = irand(LANE_MIN, LANE_MAX);
+    const car = pickTrafficCar();
+    traffic.push({ lane, z: 0.6 + Math.random()*0.45, ...car });
+  }
+
+  // Ensure title appears
+  render();
+
+  requestAnimationFrame((t)=>{ lastT = t; requestAnimationFrame(frame); });
+
+})();
+</script>
+</body>
+</html>

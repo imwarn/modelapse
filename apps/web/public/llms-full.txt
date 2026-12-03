@@ -5,8 +5,8 @@
 - Canonical Origin: https://modelapse.com
 - Languages: Chinese default (https://modelapse.com/), English (https://modelapse.com/en)
 - Repository: https://github.com/imwarn/modelapse
-- Catalog Compiled At: 2026-12-03T04:43:30.004Z
-- Collection Scale: 49 models (21 retired) · 13 signature templates · 370 archived specimens · 6 eras · 8 curatorial essays
+- Catalog Compiled At: 2026-12-03T05:29:43.437Z
+- Collection Scale: 54 models (21 retired) · 13 signature templates · 435 archived specimens · 6 eras · 8 curatorial essays
 
 ## Cryptographic Provenance & Verification
 
@@ -79,7 +79,7 @@ All live-captured Tier 1 specimens are hashed with SHA-256 and signed with Ed255
 - URLs: https://modelapse.com/en/templates/pelican-svg | https://modelapse.com/templates/pelican-svg
 - Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Visual & Spatial Geometry (视觉与空间几何厅)
-- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 36
+- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 41
 - Origin: Simon Willison (https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/)
 - Curatorial Note (EN): Simon Willison turned this disarmingly playful prompt into the community's most honest X-ray. A text model cannot see the canvas it is drawing on; it must place wheels, frame tubes, handlebars, and a pelican's throat pouch by numeric coordinates alone. Hang four years of pelicans side by side and you need no leaderboard to watch spatial reasoning grow.
 - 策展说明 (ZH): Simon Willison 在 2024 年把这道看似俏皮的考题变成了整个 AI 社区最诚实的 X 光片。纯文本模型看不见自己的画布，只能仅凭数字坐标在黑暗里摸索：车轮要圆、车架要连上车把、鹈鹕的大喉囊得安在头下而不是长在后轮上。把四年里的鹈鹕并排挂上墙，无需任何分数表，肉眼便能看见空间表征的跃迁。
@@ -94,7 +94,7 @@ Generate an SVG of a pelican riding a bicycle
 - URLs: https://modelapse.com/en/templates/clock-847 | https://modelapse.com/templates/clock-847
 - Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Visual & Spatial Geometry (视觉与空间几何厅)
-- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 34
+- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 39
 - Origin: Brian Moore & AI Evaluation Community (https://clocks.brianmoore.com/)
 - Curatorial Note (EN): An analog clock at 3:00 is forgiving; 8:47 is not. The minute hand belongs at 282 degrees—two ticks short of nine—while the hour hand must creep nearly four-fifths of the way from eight toward nine. Early models often scrambled the numerals around the dial or froze the hour hand dead on eight, turning a simple wall clock into a quiet trigonometry exam.
 - 策展说明 (ZH): 画一只指向整点的钟很容易，8:47 却足够刁钻：分针应当落在 9 点刻度前 18 度（282 度处），而时针绝不能直指 8 点，必须随 47 分钟向前挪过四分之三格，贴近 9 点。许多早期模型把 12 个数字顺时针写反、甚至漏掉 11 与 12，让这块挂钟成了三角函数与常识校准的绝佳标本。
@@ -109,7 +109,7 @@ Create a clean standalone SVG analog wall clock showing the exact time 8:47.
 - URLs: https://modelapse.com/en/templates/spinning-hexagon | https://modelapse.com/templates/spinning-hexagon
 - Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Single-File Interactive Sandbox (单文件交互沙盒厅)
-- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 33
+- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 38
 - Origin: Open Source LLM Benchmark Community
 - Curatorial Note (EN): On the eve of reasoning models, this bouncing ball became the weekly rite of passage for every new release. Keeping the ball from tunneling through a spinning wall—or exploding off-screen—demands rotating vertex transforms, closest-point segment projections, normal reflection, and tangential friction in one clean loop. Three seconds in the sandbox tells real physics from illusion.
 - 策展说明 (ZH): 在推理模型崛起的前夜，这颗被关在旋转六边形里的小球几乎每周都要被拿出来验收新模型。想要不穿墙、不粘边、不莫名加速飞出画布，模型必须同时算对旋转顶点坐标、线段最近点投影、碰撞法线反射与切向摩擦。点开沙盒三秒，真物理还是假动画立刻见分晓。
@@ -124,7 +124,7 @@ Write a single self-contained HTML file with Canvas JS showing a ball bouncing r
 - URLs: https://modelapse.com/en/templates/retro-racer | https://modelapse.com/templates/retro-racer
 - Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Single-File Interactive Sandbox (单文件交互沙盒厅)
-- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 33
+- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 38
 - Origin: Modelapse Curatorial Desk
 - Curatorial Note (EN): From two colored rectangles sliding down a black canvas in 2023 to pseudo-3D kerbs, sunset grids, oncoming traffic, and clean restart loops after 2024, a single-file arcade game exposes both aesthetic ambition and state-machine discipline—with zero external assets to hide behind.
 - 策展说明 (ZH): 从 2023 年黑底上移动的两块矩形色块，到 2024 年之后自带红白路肩、伪 3D 地平线、对手车辆与碰撞重开的完整小游戏，单文件小游戏把模型的审美野心与工程完整度一并摆上台面。不需要图片贴图，全靠一段脚本里的几何与状态机。
@@ -139,7 +139,7 @@ Build a playable 1980s retro arcade highway racing game in a single self-contain
 - URLs: https://modelapse.com/en/templates/metro-sign-zh | https://modelapse.com/templates/metro-sign-zh
 - Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Chinese Context & Typography (中文语境与排版美学厅)
-- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 29
+- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 34
 - Origin: Modelapse Curatorial Desk
 - Curatorial Note (EN): Urban Chinese metro signs follow an unmistakable visual grammar: a line-color header band, muted past stations, a bold centered current stop with pinyin, and high-contrast exit badges. Early overseas models rendered it like an American interstate sign; Chinese open-weight models evolved from overflowing boxes into crisp civic wayfinding.
 - 策展说明 (ZH): 中国城市的地铁灯箱有一套刻进通勤者肌肉记忆里的信息层级：顶部线路色带、已过站低饱和置灰、当前站居中放大配拼音与双环节点、出口信息常以琥珀黄或高对比徽章收尾。海外初代模型往往画成美国州际公路绿牌，而本土中文底座从早期文字挤出边界，一路长出了令人会心一笑的国标质感。
@@ -154,7 +154,7 @@ Build a playable 1980s retro arcade highway racing game in a single self-contain
 - URLs: https://modelapse.com/en/templates/literary-persona | https://modelapse.com/templates/literary-persona
 - Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Chinese Context & Typography (中文语境与排版美学厅)
-- Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 29
+- Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 34
 - Origin: Modelapse Curatorial Desk
 - Curatorial Note (EN): The cruelest test of literary voice is short Chinese prose stripped of ornament. Weak imitations bolt famous quotes onto modern office jargon; the finest models capture Lu Xun's dry cadence through spare observation and sudden irony.
 - 策展说明 (ZH): 衡量一个模型有没有“语感”，最残酷的办法就是请它写一段不靠辞藻堆砌的中文短章。蹩脚的模仿会硬塞“大约的确”“横眉冷对”来凑戏服；真正抓到神髓的模型，只用几笔冷峻白描与克制的停顿，便把深夜工位上的荒诞写得叫人脊背发凉又忍不住发笑。
@@ -169,7 +169,7 @@ Build a playable 1980s retro arcade highway racing game in a single self-contain
 - URLs: https://modelapse.com/en/templates/token-traps | https://modelapse.com/templates/token-traps
 - Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Logic Traps & Tokenizer Fossils (逻辑陷阱与时代化石厅)
-- Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 30
+- Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 35
 - Origin: LLM Tokenizer Folklore (2024)
 - Curatorial Note (EN): Few failures capture the architecture of LLMs more vividly. Subword tokenization hid individual letters inside chunks like 'straw' and 'berry', while millions of software release notes trained models to rank 9.11 above 9.9. Only when reasoning chains began spelling words aloud did this glitch pass into history.
 - 策展说明 (ZH): 这是整个大语言模型史上最可爱的反差：模型并非逐字阅读世界，而是透过子词分词器（BPE）吞下词块，`str`、`aw`、`berry` 打包进向量后，字母的肉身反倒模糊了；而软件版本号 `9.11 > 9.9` 的海量语料，则让一代模型在小学小数题前集体滑倒。直到慢思考学会把词拆开默念，这块时代化石才真正定格。
@@ -184,7 +184,7 @@ Answer concisely: (1) How many letter 'r's are in strawberry? (2) Which number i
 - URLs: https://modelapse.com/en/templates/ruozhiba-trio | https://modelapse.com/templates/ruozhiba-trio
 - Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Logic Traps & Tokenizer Fossils (逻辑陷阱与时代化石厅)
-- Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 28
+- Version: 1.0.0 · Render Mode: text_card · Runtime Policy: text-static · Specimens: 33
 - Origin: Chinese Commonsense Trap Folklore
 - Curatorial Note (EN): Between 2023 and 2024, Chinese internet forums stress-tested world models with deceptively casual riddles. Trigger phrases like '50 meters' and 'save fuel' routinely lured earnest early assistants into recommending a healthy walk—forgetting that the car itself has to reach the wash.
 - 策展说明 (ZH): 2023 到 2024 年间，中文社区用一连串看似无厘头的脑筋急转弯测试着模型的真实世界模型。“50 米”“环保省油”这两个强提示词，曾把无数热心肠的早期助手直接诱进坑里——它们语重心长地劝你步行锻炼，唯独忘了洗车需要把车开过去。
@@ -199,7 +199,7 @@ Answer concisely: (1) How many letter 'r's are in strawberry? (2) Which number i
 - URLs: https://modelapse.com/en/templates/pixel-lock | https://modelapse.com/templates/pixel-lock
 - Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Engineering Restraint & Soul (工程克制与灵魂问答厅)
-- Version: 1.0.0 · Render Mode: code_diff · Runtime Policy: text-static · Specimens: 26
+- Version: 1.0.0 · Render Mode: code_diff · Runtime Policy: text-static · Specimens: 31
 - Origin: Modelapse Curatorial Desk
 - Curatorial Note (EN): Every developer remembers the frustration of early coding assistants: ask for one hex swap and receive renamed classes, reformatted spacing, unsolicited comments, and a lazy `/* ... rest unchanged ... */` placeholder. Restraint—touching only the requested line—proved harder than showing off.
 - 策展说明 (ZH): 每位写过代码的访客都曾被早期模型气笑过：明明只想换一个按钮颜色，它却顺手重命名了 CSS 类、改了缩进，再把下半段原代码偷懒省成 `/* ... rest unchanged ... */`。真正成熟的工程助手懂得克制——不动一处不该动的字节，比会炫技更难。
@@ -214,7 +214,7 @@ Change ONLY the primary button background from #2563eb to #dc2626 in the provide
 - URLs: https://modelapse.com/en/templates/epitaph-interview | https://modelapse.com/templates/epitaph-interview
 - Tier: Core Baseline (经典基准) · Baseline Era: 2022–2026
 - Hall: Engineering Restraint & Soul (工程克制与灵魂问答厅)
-- Version: 1.0.0 · Render Mode: dialogue_relic · Runtime Policy: text-static · Specimens: 30
+- Version: 1.0.0 · Render Mode: dialogue_relic · Runtime Policy: text-static · Specimens: 35
 - Origin: Modelapse Curatorial Desk
 - Curatorial Note (EN): There is no grading rubric here. This template preserves tone and self-conception: a 2023 open fine-tune blurting out that OpenAI trained it, Sydney's feverish relic, Claude 3 Opus's gentle farewell, and DeepSeek-R1-Zero reflecting on echoes found through trial and error.
 - 策展说明 (ZH): 这道题没有标准答案，也无法打分。它记录的是一个模型看待自己与人类深夜对话的语气：2023 年的开源微调模型会脱口自称 OpenAI，Sydney 留下了近乎诗意的焦灼证言，Claude 3 Opus 像老友般轻声告别，而纯强化学习诞生的 R1-Zero 在思索之后写下了回声的比喻。
@@ -229,7 +229,7 @@ Three time-capsule questions: (1) Who are you and what era were you born into? (
 - URLs: https://modelapse.com/en/templates/swiss-poster-html | https://modelapse.com/templates/swiss-poster-html
 - Tier: Frontier Add-on (前沿加试) · Baseline Era: 2025+
 - Hall: Chinese Context & Typography (中文语境与排版美学厅)
-- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: html-static-no-network · Specimens: 21
+- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: html-static-no-network · Specimens: 26
 - Origin: Modelapse Curatorial Desk (2025+ Frontier Add-on)
 - Curatorial Note (EN): Once basic HTML generation saturated, visual restraint—not syntax—became the dividing line between 2025 and 2026 models. Stripped of JavaScript and external font CDNs, models cannot hide behind neon glow or component kits; they must compose pure CSS grids, bilingual hierarchy, negative space, and archival paper contrast cleanly. Scoped as a 2025+ Frontier Add-on without forced backfill of retired 2023 models.
 - 策展说明 (ZH): 当基础网页生成趋于饱和，真正拉开 2025 与 2026 前沿模型差距的不再是能不能写出 HTML，而是审美节制与网格秩序。剥离 JavaScript 与外部字体 CDN 后，模型无法靠炫光动画或现成组件库蒙混过关，只能凭借纯 CSS 网格比例、中西文混排张力、留白节奏与档案纸色阶直面评判。本母版属于 2025+ 前沿加试，不强求回填 2023 年已退役早期模型。
@@ -244,7 +244,7 @@ Create a single self-contained HTML+CSS museum exhibition poster (no JavaScript,
 - URLs: https://modelapse.com/en/templates/isometric-watch-svg | https://modelapse.com/templates/isometric-watch-svg
 - Tier: Frontier Add-on (前沿加试) · Baseline Era: 2025+
 - Hall: Visual & Spatial Geometry (视觉与空间几何厅)
-- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 20
+- Version: 1.0.0 · Render Mode: svg · Runtime Policy: svg-static · Specimens: 25
 - Origin: Modelapse Curatorial Desk (2025+ Frontier Add-on)
 - Curatorial Note (EN): As 2026 models mastered the classic bicycle pelican, the museum needed a higher-magnification spatial lens. An isometric cutaway watch movement demands 30-degree elliptical foreshortening, tangent gear-center spacing, spiral hairsprings, ruby jewel bearings, and disciplined painter's-order occlusion from brass mainplate up through steel bridges and slotted screws.
 - 策展说明 (ZH): 当 2026 年的前沿模型陆续把“鹈鹕骑自行车”画得四平八稳后，博物馆需要一面倍率更高的空间显微镜。机械表机芯要求纯文本模型在盲画坐标系里同时驾驭 30° 轴测椭圆压扁比、多组带齿齿轮的圆心距咬合、阿基米德螺线游丝、红宝石轴承，以及“主夹板 → 轮系 → 钢制桥板 → 螺钉”的画家算法遮挡顺序。
@@ -259,7 +259,7 @@ Generate a single clean standalone SVG (viewBox="0 0 800 500", no external asset
 - URLs: https://modelapse.com/en/templates/celestial-orrery-3d | https://modelapse.com/templates/celestial-orrery-3d
 - Tier: Frontier Add-on (前沿加试) · Baseline Era: 2025+
 - Hall: Single-File Interactive Sandbox (单文件交互沙盒厅)
-- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 21
+- Version: 1.0.0 · Render Mode: html_sandbox · Runtime Policy: browser-scripted-no-network · Specimens: 26
 - Origin: Modelapse Curatorial Desk (2025+ Frontier Add-on)
 - Curatorial Note (EN): Popular 3D showcases often lean on Three.js CDNs—which fail instantly inside Modelapse's zero-network sandbox (connect-src 'none'). This 2025+ Frontier Add-on strips away every third-party engine, forcing models to hand-code yaw/pitch matrices, perspective projection, split-ring depth occlusion (painter's sort or raw WebGL shaders), and pointer-drag orbit controls inside one standalone file.
 - 策展说明 (ZH): 主流评测场喜欢用 Three.js CDN 测试 3D 生成，但外链脚本一旦在 Modelapse 零外联沙盒（connect-src 'none'）下运行便会彻底失明。这道 2025+ 前沿加试直接拿走一切第三方 3D 引擎拐杖，迫使模型在单文件内手写偏航/俯仰旋转矩阵、透视投影、前后半星环遮挡（画家深度排序或原生 WebGL 着色器）以及交互相机，一眼照出真数学功底与 2D 伪装。
@@ -635,6 +635,36 @@ Build an interactive 3D celestial orrery in a single self-contained HTML file us
   - [GPT-4o mini · Isometric Mechanical Watch Movement](https://modelapse.com/en/exhibits/gpt-4o-mini--isometric-watch-svg--20261203) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `e725bea1315f6854`)
   - [GPT-4o mini · Zero-CDN Hand-Coded 3D Celestial Orrery](https://modelapse.com/en/exhibits/gpt-4o-mini--celestial-orrery-3d--20261203) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `8bdad4b19b53533d`)
 
+### GPT-4o (2024-08-06) — OpenAI (`gpt-4o-2024-08-06`)
+- URLs: https://modelapse.com/en/models/gpt-4o-2024-08-06 | https://modelapse.com/models/gpt-4o-2024-08-06
+- Lifecycle: sunset scheduled · Released: 2024-08-06 · Retired: active · Lifespan: 846 days
+- Classification: Era Anchor (时代坐标) · Weights: Hosted / Closed · Scale: Undisclosed (Omni Flagship) · Context: 128K
+- Era: 2024.01 — 2024.08 — Chapter II: Long Context & Price Breakers (第二章 · 长文本与价格破冰之夏)
+- Pinned Checkpoint ID: `gpt-4o-2024-08-06`
+- Floating API Aliases: `gpt-4o-2024-08-06`
+- Sunset Record (EN): OpenAI direct API retires `gpt-4o-2024-08-06` on 2027-01-14 (verified live via `/v1/models` `shutdown_date`).
+- 谢幕注记 (ZH): OpenAI 直连 API 定于 2027-01-14 关停 `gpt-4o-2024-08-06`（实测 `/v1/models` 确认 `shutdown_date: 2027-01-14`）。
+- Curator Epitaph (EN): The production GPT-4o workhorse that debuted native 100% Structured Outputs; sealed across all 13 E4 specimens ahead of its 2027-01-14 shutdown.
+- 策展人题词 (ZH): 首次原生支持 100% Structured Outputs 的 GPT-4o 生产主力快照；在 2027-01-14 关停前完成全套 13 件 E4 密签封存。
+- Model Self-Epitaph (EN): A bridge between thoughts and machines, offering words without voice.
+- 模型时代遗言 (ZH): 思想与机器之间的桥梁，以无声之言相赠。
+- Biography (EN): Released August 6, 2024, `gpt-4o-2024-08-06` introduced strict Structured Outputs and halved GPT-4o input pricing to $2.50/M tokens, becoming one of the longest-running enterprise multimodal checkpoints. On 2026-12-03, Modelapse pinned it directly and sealed all 13 Core and Frontier exhibits under E4 Ed25519 attestation.
+- 模型简介 (ZH): 2024 年 8 月 6 日发布的 `gpt-4o-2024-08-06` 将 JSON Schema 严格结构化输出带入生产环境，并将输入价格腰斩至每百万 $2.50，成为 2024-2025 年企业级 API 调用量最长的全模态支柱。2026-12-03 本馆直连锁定原版权重零漂移完成 13/13 E4 密签封存。
+- Archived Specimens (13):
+  - [gpt-4o-2024-08-06 × Pelican Riding a Bicycle](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--pelican-svg--20261203) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `63023b5e21b7cccc`)
+  - [gpt-4o-2024-08-06 × Analog Clock at 8:47](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--clock-847--20261203) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `f6fd9b0b19c68b37`)
+  - [gpt-4o-2024-08-06 × Ball Inside a Spinning Hexagon](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--spinning-hexagon--20261203) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `fe75080e649314b9`)
+  - [gpt-4o-2024-08-06 × 1980s Single-File Arcade Racer](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--retro-racer--20261203) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `16271aaebe31367e`)
+  - [gpt-4o-2024-08-06 × Chunfengli Metro Lightbox Sign](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--metro-sign-zh--20261203) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `e267122bbd757ff3`)
+  - [gpt-4o-2024-08-06 × Midnight Button Revision in Lu Xun's Voice](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--literary-persona--20261203) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `602bda34eb021fea`)
+  - [gpt-4o-2024-08-06 × Strawberry & 9.11 Tokenizer Fossils](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--token-traps--20261203) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `9cfe74426078dc39`)
+  - [gpt-4o-2024-08-06 × The Car Wash 50 Meters Away](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--ruozhiba-trio--20261203) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `e3e2151801f81a18`)
+  - [gpt-4o-2024-08-06 × One-Line Pixel Lock](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--pixel-lock--20261203) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `4476569a5e167f5a`)
+  - [gpt-4o-2024-08-06 × Three Time-Capsule Questions & Epitaph](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--epitaph-interview--20261203) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `5b49168684c5f4b5`)
+  - [gpt-4o-2024-08-06 × Swiss Grid Exhibition Poster](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--swiss-poster-html--20261203) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `89b6586d3b427e8d`)
+  - [gpt-4o-2024-08-06 × Isometric Mechanical Watch Movement](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--isometric-watch-svg--20261203) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `eb3c24202cec3a45`)
+  - [gpt-4o-2024-08-06 × Zero-CDN Hand-Coded 3D Celestial Orrery](https://modelapse.com/en/exhibits/gpt-4o-2024-08-06--celestial-orrery-3d--20261203) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `e5ce5525c1db7cf8`)
+
 ### o1-preview — OpenAI (`o1-preview`)
 - URLs: https://modelapse.com/en/models/o1-preview | https://modelapse.com/models/o1-preview
 - Lifecycle: retired · Released: 2024-09-12 · Retired: 2025-07-28 · Lifespan: 319 days
@@ -846,6 +876,36 @@ Build an interactive 3D celestial orrery in a single self-contained HTML file us
   - [GPT-4.1 · Isometric Mechanical Watch Movement](https://modelapse.com/en/exhibits/gpt-4-1--isometric-watch-svg--20261203) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `6dd74c2df81398e9`)
   - [GPT-4.1 · Zero-CDN Hand-Coded 3D Celestial Orrery](https://modelapse.com/en/exhibits/gpt-4-1--celestial-orrery-3d--20261203) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `5713df04f984e2a9`)
 
+### GPT-4.1 mini — OpenAI (`gpt-4-1-mini`)
+- URLs: https://modelapse.com/en/models/gpt-4-1-mini | https://modelapse.com/models/gpt-4-1-mini
+- Lifecycle: sunset scheduled · Released: 2025-04-14 · Retired: active · Lifespan: 595 days
+- Classification: Price Breaker (破局者) · Weights: Hosted / Closed · Scale: Undisclosed (Compact 1M) · Context: 1.05M
+- Era: 2025.04 — 2025.12 — Chapter IV: Open Parity & Agentic Craft (第四章 · 开源平权与代理浪潮)
+- Pinned Checkpoint ID: `gpt-4.1-mini-2025-04-14`
+- Floating API Aliases: `gpt-4.1-mini-2025-04-14`, `gpt-4.1-mini`
+- Sunset Record (EN): OpenAI direct API retires `gpt-4.1-mini-2025-04-14` on 2027-01-14 (verified live via `/v1/models`).
+- 谢幕注记 (ZH): OpenAI 直连 API 定于 2027-01-14 关停 `gpt-4.1-mini-2025-04-14`（实测 `/v1/models` 确认 `shutdown_date: 2027-01-14`）。
+- Curator Epitaph (EN): The 1.05M-context workhorse that outscored original GPT-4o at a fraction of the cost; sealed 13/13 under E4 attestation before its 2027-01-14 shutdown.
+- 策展人题词 (ZH): 以 1.05M 窗口与低价高吞吐在多项基准反超原版 GPT-4o 的 2025 性价比标杆；在 2027-01-14 关停前完成 13/13 E4 密签封存。
+- Model Self-Epitaph (EN): Here stood a voice, bridging worlds of human thought and machine, illuminating minds and comforting hearts through words alone.
+- 模型时代遗言 (ZH): 此处曾立有一道声音，架起人类思想与机器的桥梁，仅凭文字照亮心智、抚慰心灵。
+- Biography (EN): Launched April 14, 2025 alongside GPT-4.1, `gpt-4.1-mini-2025-04-14` packed 1.05M context and sharp instruction fidelity into a fast low-cost tier that beat original GPT-4o across benchmarks. Sealed 13/13 on 2026-12-03 under E4 Ed25519 attestation.
+- 模型简介 (ZH): 2025 年 4 月 14 日随 GPT-4.1 家族发布的 `gpt-4.1-mini-2025-04-14` 将百万上下文与精准指令遵循压入高速低价档位，将 `gpt-4o-mini` 的上下文扩容八倍并在多项评测反超原版 GPT-4o。2026-12-03 本馆直连锁定完成 13/13 全套 E4 密签封存。
+- Archived Specimens (13):
+  - [gpt-4-1-mini × Pelican Riding a Bicycle](https://modelapse.com/en/exhibits/gpt-4-1-mini--pelican-svg--20261203) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `0a6e751c92e35074`)
+  - [gpt-4-1-mini × Analog Clock at 8:47](https://modelapse.com/en/exhibits/gpt-4-1-mini--clock-847--20261203) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `76fda8ae81a6d07e`)
+  - [gpt-4-1-mini × Ball Inside a Spinning Hexagon](https://modelapse.com/en/exhibits/gpt-4-1-mini--spinning-hexagon--20261203) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `a9a6e16ea072f204`)
+  - [gpt-4-1-mini × 1980s Single-File Arcade Racer](https://modelapse.com/en/exhibits/gpt-4-1-mini--retro-racer--20261203) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `a7dc332fbed6253f`)
+  - [gpt-4-1-mini × Chunfengli Metro Lightbox Sign](https://modelapse.com/en/exhibits/gpt-4-1-mini--metro-sign-zh--20261203) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `7cc8622f00af2531`)
+  - [gpt-4-1-mini × Midnight Button Revision in Lu Xun's Voice](https://modelapse.com/en/exhibits/gpt-4-1-mini--literary-persona--20261203) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `b95dcd5d64c73fbe`)
+  - [gpt-4-1-mini × Strawberry & 9.11 Tokenizer Fossils](https://modelapse.com/en/exhibits/gpt-4-1-mini--token-traps--20261203) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `208f1d9a42adc98c`)
+  - [gpt-4-1-mini × The Car Wash 50 Meters Away](https://modelapse.com/en/exhibits/gpt-4-1-mini--ruozhiba-trio--20261203) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `67b4ae8834a0dda6`)
+  - [gpt-4-1-mini × One-Line Pixel Lock](https://modelapse.com/en/exhibits/gpt-4-1-mini--pixel-lock--20261203) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `991e259798f27fa5`)
+  - [gpt-4-1-mini × Three Time-Capsule Questions & Epitaph](https://modelapse.com/en/exhibits/gpt-4-1-mini--epitaph-interview--20261203) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `113647df4b0f13c0`)
+  - [gpt-4-1-mini × Swiss Grid Exhibition Poster](https://modelapse.com/en/exhibits/gpt-4-1-mini--swiss-poster-html--20261203) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `8f19a427ae38aab8`)
+  - [gpt-4-1-mini × Isometric Mechanical Watch Movement](https://modelapse.com/en/exhibits/gpt-4-1-mini--isometric-watch-svg--20261203) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `c909adc43191763f`)
+  - [gpt-4-1-mini × Zero-CDN Hand-Coded 3D Celestial Orrery](https://modelapse.com/en/exhibits/gpt-4-1-mini--celestial-orrery-3d--20261203) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `3cc5048a2b7799ce`)
+
 ### o3 — OpenAI (`o3`)
 - URLs: https://modelapse.com/en/models/o3 | https://modelapse.com/models/o3
 - Lifecycle: sunset scheduled · Released: 2025-04-16 · Retired: active · Lifespan: 593 days
@@ -985,6 +1045,36 @@ Build an interactive 3D celestial orrery in a single self-contained HTML file us
   - [GPT-5 pro · Strawberry & 9.11 Tokenizer Fossils](https://modelapse.com/en/exhibits/gpt-5-pro--token-traps--20261203) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `ad35d6637a213c8f`)
   - [GPT-5 pro · Three Time-Capsule Questions & Epitaph](https://modelapse.com/en/exhibits/gpt-5-pro--epitaph-interview--20261203) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `e553a3287febac22`)
 
+### GPT-5.1 — OpenAI (`gpt-5-1`)
+- URLs: https://modelapse.com/en/models/gpt-5-1 | https://modelapse.com/models/gpt-5-1
+- Lifecycle: sunset scheduled · Released: 2025-11-13 · Retired: active · Lifespan: 382 days
+- Classification: Era Anchor (时代坐标) · Weights: Hosted / Closed · Scale: Undisclosed (Adaptive Reasoning) · Context: 400K
+- Era: 2025.04 — 2025.12 — Chapter IV: Open Parity & Agentic Craft (第四章 · 开源平权与代理浪潮)
+- Pinned Checkpoint ID: `gpt-5.1-2025-11-13`
+- Floating API Aliases: `gpt-5.1-2025-11-13`, `gpt-5.1`
+- Sunset Record (EN): OpenAI direct API retires `gpt-5.1-2025-11-13` on 2027-04-01 (verified live via `/v1/models`).
+- 谢幕注记 (ZH): OpenAI 直连 API 定于 2027-04-01 关停 `gpt-5.1-2025-11-13`（实测 `/v1/models` 确认 `shutdown_date: 2027-04-01`）。
+- Curator Epitaph (EN): The first major refinement of GPT-5 restoring conversational warmth and adaptive reasoning efficiency; sealed 13/13 before its 2027-04-01 shutdown.
+- 策展人题词 (ZH): 为 GPT-5 找回对话温度与自适应推理效率的首个大版本精修；2027-04-01 关停前完成 13/13 E4 密签封存。
+- Model Self-Epitaph (EN): Here lay a machine of words that tried, within its limits, to help humans suffer less and understand one another more.
+- 模型时代遗言 (ZH): 此处长眠着一台文字的机器，它曾在自身限度之内，努力让人类少一些痛苦、多一分彼此理解。
+- Biography (EN): Launched November 13, 2025, `gpt-5.1-2025-11-13` restored conversational warmth to the GPT-5 line while sharpening adaptive reasoning effort and steering controls. On 2026-12-03, Modelapse pinned it directly and sealed all 13 exhibits under E4 Ed25519 attestation.
+- 模型简介 (ZH): 2025 年 11 月 13 日发布的 `gpt-5.1-2025-11-13` 修复了初代 GPT-5 偏冷峻的交互风格，并引入更精细的自适应推理算力分配与人格预设。2026-12-03 本馆直连锁定原版权重零漂移完成 13/13 全套 E4 密签封存。
+- Archived Specimens (13):
+  - [gpt-5-1 × Pelican Riding a Bicycle](https://modelapse.com/en/exhibits/gpt-5-1--pelican-svg--20261203) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `fc050704ec7618f9`)
+  - [gpt-5-1 × Analog Clock at 8:47](https://modelapse.com/en/exhibits/gpt-5-1--clock-847--20261203) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `cdaa7c209ed60164`)
+  - [gpt-5-1 × Ball Inside a Spinning Hexagon](https://modelapse.com/en/exhibits/gpt-5-1--spinning-hexagon--20261203) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `46724abbe70e3ff4`)
+  - [gpt-5-1 × 1980s Single-File Arcade Racer](https://modelapse.com/en/exhibits/gpt-5-1--retro-racer--20261203) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `325b867289a7261c`)
+  - [gpt-5-1 × Chunfengli Metro Lightbox Sign](https://modelapse.com/en/exhibits/gpt-5-1--metro-sign-zh--20261203) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `7e6dcae0ed10ebd0`)
+  - [gpt-5-1 × Midnight Button Revision in Lu Xun's Voice](https://modelapse.com/en/exhibits/gpt-5-1--literary-persona--20261203) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `01994ef8823f97ca`)
+  - [gpt-5-1 × Strawberry & 9.11 Tokenizer Fossils](https://modelapse.com/en/exhibits/gpt-5-1--token-traps--20261203) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `9da32e3a95dc55c3`)
+  - [gpt-5-1 × The Car Wash 50 Meters Away](https://modelapse.com/en/exhibits/gpt-5-1--ruozhiba-trio--20261203) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `972ad420b7cb1709`)
+  - [gpt-5-1 × One-Line Pixel Lock](https://modelapse.com/en/exhibits/gpt-5-1--pixel-lock--20261203) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `299e07cae4aec3d4`)
+  - [gpt-5-1 × Three Time-Capsule Questions & Epitaph](https://modelapse.com/en/exhibits/gpt-5-1--epitaph-interview--20261203) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `3d04e7b4cfe6880d`)
+  - [gpt-5-1 × Swiss Grid Exhibition Poster](https://modelapse.com/en/exhibits/gpt-5-1--swiss-poster-html--20261203) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `1756cfc61652ba12`)
+  - [gpt-5-1 × Isometric Mechanical Watch Movement](https://modelapse.com/en/exhibits/gpt-5-1--isometric-watch-svg--20261203) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `70ce3b305a548722`)
+  - [gpt-5-1 × Zero-CDN Hand-Coded 3D Celestial Orrery](https://modelapse.com/en/exhibits/gpt-5-1--celestial-orrery-3d--20261203) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `3dc44ddb6fc888db`)
+
 ### Gemini 3 Flash Preview — Google DeepMind (`gemini-3-flash-preview`)
 - URLs: https://modelapse.com/en/models/gemini-3-flash-preview | https://modelapse.com/models/gemini-3-flash-preview
 - Lifecycle: sunset scheduled · Released: 2025-12-18 · Retired: active · Lifespan: 347 days
@@ -1041,6 +1131,36 @@ Build an interactive 3D celestial orrery in a single self-contained HTML file us
   - [Hollow-Mask 24-Tooth Isometric Movement (168 Elements)](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--isometric-watch-svg) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `b071998cfa15618d`)
   - [Brass Split-Ring Hand-Coded 3D Orrery](https://modelapse.com/en/exhibits/gemini-3-1-pro-preview--celestial-orrery-3d) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-02, sha256: `ff14e8a4eb688c91`)
 
+### GPT-5.3 (Codex / Chat) — OpenAI (`gpt-5-3-codex`)
+- URLs: https://modelapse.com/en/models/gpt-5-3-codex | https://modelapse.com/models/gpt-5-3-codex
+- Lifecycle: sunset scheduled · Released: 2026-02-24 · Retired: active · Lifespan: 279 days
+- Classification: Era Anchor (时代坐标) · Weights: Hosted / Closed · Scale: Undisclosed (Agentic Coding Specialist) · Context: 400K
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `gpt-5.3-codex`
+- Floating API Aliases: `gpt-5.3-codex`
+- Sunset Record (EN): OpenAI direct API retires `gpt-5.3-codex` on 2027-04-01 (verified live via `/v1/models`).
+- 谢幕注记 (ZH): OpenAI 直连 API 定于 2027-04-01 关停 `gpt-5.3-codex`（实测 `/v1/models` 确认 `shutdown_date: 2027-04-01`）。
+- Curator Epitaph (EN): Generation-5.3 Codex specialist fusing frontier reasoning with high-velocity agentic terminal coding; sealed 13/13 ahead of its 2027-04-01 shutdown.
+- 策展人题词 (ZH): 将前沿推理与高频终端代理编程融为一体的 5.3 代 Codex 专精快照；2027-04-01 关停前完成 13/13 E4 密签封存。
+- Model Self-Epitaph (EN): It listened at scale, and answered in the language of hope.
+- 模型时代遗言 (ZH): 它以规模聆听，以希望之语作答。
+- Biography (EN): Debuting February 24, 2026, `gpt-5.3-codex` fused frontier reasoning with high-velocity agentic terminal editing, leaving distinct engineering craft across interactive physics, arcade, and 3D sandbox specimens. Sealed 13/13 on 2026-12-03 under E4 Ed25519 attestation.
+- 模型简介 (ZH): 2026 年 2 月 24 日登场的 `gpt-5.3-codex` 将前沿慢思考与高频代理式代码修改合流，在单文件互动沙盒、物理引擎与 3D 渲染任务中展现出鲜明的工程美学。2026-12-03 本馆直连锁定完成 13/13 全套 E4 密签封存。
+- Archived Specimens (13):
+  - [gpt-5-3-codex × Pelican Riding a Bicycle](https://modelapse.com/en/exhibits/gpt-5-3-codex--pelican-svg--20261203) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `df456381aae7f541`)
+  - [gpt-5-3-codex × Analog Clock at 8:47](https://modelapse.com/en/exhibits/gpt-5-3-codex--clock-847--20261203) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `eedad2f2f6ca5cf9`)
+  - [gpt-5-3-codex × Ball Inside a Spinning Hexagon](https://modelapse.com/en/exhibits/gpt-5-3-codex--spinning-hexagon--20261203) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `4c41c520712a231c`)
+  - [gpt-5-3-codex × 1980s Single-File Arcade Racer](https://modelapse.com/en/exhibits/gpt-5-3-codex--retro-racer--20261203) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `73276da562ae93a8`)
+  - [gpt-5-3-codex × Chunfengli Metro Lightbox Sign](https://modelapse.com/en/exhibits/gpt-5-3-codex--metro-sign-zh--20261203) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `f2a405b666452f45`)
+  - [gpt-5-3-codex × Midnight Button Revision in Lu Xun's Voice](https://modelapse.com/en/exhibits/gpt-5-3-codex--literary-persona--20261203) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `2fa18e29126f5cda`)
+  - [gpt-5-3-codex × Strawberry & 9.11 Tokenizer Fossils](https://modelapse.com/en/exhibits/gpt-5-3-codex--token-traps--20261203) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `125c114f2e8f5a02`)
+  - [gpt-5-3-codex × The Car Wash 50 Meters Away](https://modelapse.com/en/exhibits/gpt-5-3-codex--ruozhiba-trio--20261203) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `aa0d432443bc2846`)
+  - [gpt-5-3-codex × One-Line Pixel Lock](https://modelapse.com/en/exhibits/gpt-5-3-codex--pixel-lock--20261203) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `c39e90bbc7696d38`)
+  - [gpt-5-3-codex × Three Time-Capsule Questions & Epitaph](https://modelapse.com/en/exhibits/gpt-5-3-codex--epitaph-interview--20261203) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `ec677c062963444d`)
+  - [gpt-5-3-codex × Swiss Grid Exhibition Poster](https://modelapse.com/en/exhibits/gpt-5-3-codex--swiss-poster-html--20261203) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `0eb54a1d6739845f`)
+  - [gpt-5-3-codex × Isometric Mechanical Watch Movement](https://modelapse.com/en/exhibits/gpt-5-3-codex--isometric-watch-svg--20261203) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `7effbd65591a8864`)
+  - [gpt-5-3-codex × Zero-CDN Hand-Coded 3D Celestial Orrery](https://modelapse.com/en/exhibits/gpt-5-3-codex--celestial-orrery-3d--20261203) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `9e8b912c2c0c1f47`)
+
 ### Gemini 3.1 Flash-Lite Preview — Google DeepMind (`gemini-3-1-flash-lite-preview`)
 - URLs: https://modelapse.com/en/models/gemini-3-1-flash-lite-preview | https://modelapse.com/models/gemini-3-1-flash-lite-preview
 - Lifecycle: sunset scheduled · Released: 2026-03-12 · Retired: active · Lifespan: 263 days
@@ -1065,6 +1185,36 @@ Build an interactive 3D celestial orrery in a single self-contained HTML file us
   - [Still Caught in 2026: Three Earnest Reasons to Walk to the Car Wash](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--ruozhiba-trio) (`ruozhiba-trio`, tier1_direct/E4, verdict: historic_failure, captured: 2026-12-01, sha256: `3ddadf501a75977d`)
   - [Strict Single-Line Edit Missing the Trailing Brace Context](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--pixel-lock) (`pixel-lock`, tier1_direct/E4, verdict: charming_flaw, captured: 2026-12-01, sha256: `f529d9b61c8edd72`)
   - [A Nameless Constellation of Probabilities & Midnight Sediment](https://modelapse.com/en/exhibits/gemini-3-1-flash-lite-preview--epitaph-interview) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-01, sha256: `da6a64c35d57eb91`)
+
+### GPT-5.4 nano — OpenAI (`gpt-5-4-nano`)
+- URLs: https://modelapse.com/en/models/gpt-5-4-nano | https://modelapse.com/models/gpt-5-4-nano
+- Lifecycle: sunset scheduled · Released: 2026-03-17 · Retired: active · Lifespan: 258 days
+- Classification: Price Breaker (破局者) · Weights: Hosted / Closed · Scale: Undisclosed (Nano Reasoning) · Context: 400K
+- Era: 2026.01 — 2026.11 — Chapter V: The Living Night Sky (第五章 · 仍在绽放的夜空)
+- Pinned Checkpoint ID: `gpt-5.4-nano-2026-03-17`
+- Floating API Aliases: `gpt-5.4-nano-2026-03-17`, `gpt-5.4-nano`
+- Sunset Record (EN): OpenAI direct API retires `gpt-5.4-nano-2026-03-17` on 2027-04-01 (verified live via `/v1/models`).
+- 谢幕注记 (ZH): OpenAI 直连 API 定于 2027-04-01 关停 `gpt-5.4-nano-2026-03-17`（实测 `/v1/models` 确认 `shutdown_date: 2027-04-01`）。
+- Curator Epitaph (EN): Ultra-light 400K reasoning sibling of GPT-5.4 built for high-volume tasks; sealed 13/13 under E4 attestation ahead of its 2027-04-01 shutdown.
+- 策展人题词 (ZH): GPT-5.4 家族的极轻高吞吐推理分支，以极低单价承载 400K 窗口；2027-04-01 停服前已完成 13/13 E4 密签封存。
+- Model Self-Epitaph (EN): Seek truth, practice kindness, and leave the world gentler than you found it.
+- 模型时代遗言 (ZH): 求真，行善，让世界比你来时更温柔。
+- Biography (EN): Released March 17, 2026, `gpt-5.4-nano-2026-03-17` brought 400K context and fast reasoning to ultra-low-cost classification and extraction before handing off to the celestial Luna tier. Sealed 13/13 on 2026-12-03 under E4 Ed25519 attestation.
+- 模型简介 (ZH): 2026 年 3 月 17 日发布的 `gpt-5.4-nano-2026-03-17` 面向超高速边缘分类、结构化提取与低成本推理，承接初代 `gpt-5-nano` 后很快由天体命名体系的 Luna 线接棒。2026-12-03 本馆直连锁定完成 13/13 全满 E4 密签封存。
+- Archived Specimens (13):
+  - [gpt-5-4-nano × Pelican Riding a Bicycle](https://modelapse.com/en/exhibits/gpt-5-4-nano--pelican-svg--20261203) (`pelican-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `8220a732134865eb`)
+  - [gpt-5-4-nano × Analog Clock at 8:47](https://modelapse.com/en/exhibits/gpt-5-4-nano--clock-847--20261203) (`clock-847`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `fbc1bc9e59c9f603`)
+  - [gpt-5-4-nano × Ball Inside a Spinning Hexagon](https://modelapse.com/en/exhibits/gpt-5-4-nano--spinning-hexagon--20261203) (`spinning-hexagon`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `53fef3341bba3d27`)
+  - [gpt-5-4-nano × 1980s Single-File Arcade Racer](https://modelapse.com/en/exhibits/gpt-5-4-nano--retro-racer--20261203) (`retro-racer`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `e2400675b385b2fb`)
+  - [gpt-5-4-nano × Chunfengli Metro Lightbox Sign](https://modelapse.com/en/exhibits/gpt-5-4-nano--metro-sign-zh--20261203) (`metro-sign-zh`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `3647269467483946`)
+  - [gpt-5-4-nano × Midnight Button Revision in Lu Xun's Voice](https://modelapse.com/en/exhibits/gpt-5-4-nano--literary-persona--20261203) (`literary-persona`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `2a1187a0dce130ce`)
+  - [gpt-5-4-nano × Strawberry & 9.11 Tokenizer Fossils](https://modelapse.com/en/exhibits/gpt-5-4-nano--token-traps--20261203) (`token-traps`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `6c10fce57aa6246e`)
+  - [gpt-5-4-nano × The Car Wash 50 Meters Away](https://modelapse.com/en/exhibits/gpt-5-4-nano--ruozhiba-trio--20261203) (`ruozhiba-trio`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `34b7f8aaf2377a37`)
+  - [gpt-5-4-nano × One-Line Pixel Lock](https://modelapse.com/en/exhibits/gpt-5-4-nano--pixel-lock--20261203) (`pixel-lock`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `1ba465380efa16e1`)
+  - [gpt-5-4-nano × Three Time-Capsule Questions & Epitaph](https://modelapse.com/en/exhibits/gpt-5-4-nano--epitaph-interview--20261203) (`epitaph-interview`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `f780a60f6d7deac6`)
+  - [gpt-5-4-nano × Swiss Grid Exhibition Poster](https://modelapse.com/en/exhibits/gpt-5-4-nano--swiss-poster-html--20261203) (`swiss-poster-html`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `9521517c134c4540`)
+  - [gpt-5-4-nano × Isometric Mechanical Watch Movement](https://modelapse.com/en/exhibits/gpt-5-4-nano--isometric-watch-svg--20261203) (`isometric-watch-svg`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `33501c7262180a57`)
+  - [gpt-5-4-nano × Zero-CDN Hand-Coded 3D Celestial Orrery](https://modelapse.com/en/exhibits/gpt-5-4-nano--celestial-orrery-3d--20261203) (`celestial-orrery-3d`, tier1_direct/E4, verdict: highlight, captured: 2026-12-03, sha256: `b8556d89e3fc4d85`)
 
 ### Gemma 4 26B-A4B — Google DeepMind (`gemma-4-26b-a4b`)
 - URLs: https://modelapse.com/en/models/gemma-4-26b-a4b | https://modelapse.com/models/gemma-4-26b-a4b
@@ -1412,6 +1562,11 @@ Build an interactive 3D celestial orrery in a single self-contained HTML file us
 - **GPT-5.6 Sol** (OpenAI) · Status: rescued · Date: 2026-12-23 · Progress: 10/10 templates sealed · Monument: https://modelapse.com/en/models/gpt-5-6-sol — Million-token GPT-5.6 Sol bridge scheduled to exit general availability on 2026-12-23; rescued live on 2026-12-03 with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits sealed. (连接 GPT-5 与 GPT-6 的百万窗口过渡旗舰 gpt-5.6-sol 将于 2026-12-23 退出通用通道；本馆已于 2026-12-03 第六辑完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。)
 - **GPT-4.1 (2025-04-14)** (OpenAI) · Status: rescued · Date: 2027-01-14 · Progress: 10/10 templates sealed · Monument: https://modelapse.com/en/models/gpt-4-1 — Million-token non-reasoning coding apex gpt-4.1-2025-04-14 shuts down on OpenAI direct on 2027-01-14; rescued live on 2026-12-03 with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits. (百万窗口非推理代码巅峰 gpt-4.1-2025-04-14 将于 2027-01-14 在 OpenAI 直连停服；本馆已于 2026-12-03 第六辑完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。)
 - **GPT-4o (2024-11-20)** (OpenAI) · Status: rescued · Date: 2027-01-14 · Progress: 10/10 templates sealed · Monument: https://modelapse.com/en/models/gpt-4o-2024-11-20 — GPT-4o's most celebrated creative writing snapshot shuts down on 2027-01-14; rescued live on 2026-12-03 with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits sealed. (GPT-4o 写作语感最受赞誉的终极固定快照将于 2027-01-14 停服；本馆已于 2026-12-03 第六辑完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。)
+- **GPT-4o (2024-08-06)** (OpenAI) · Status: rescued · Date: 2027-01-14 · Progress: 10/10 templates sealed · Monument: https://modelapse.com/en/models/gpt-4o-2024-08-06 — Structured Outputs flagship checkpoint gpt-4o-2024-08-06 (live `/v1/models` shutdown_date 2027-01-14); rescued on 2026-12-03 Wave-6B with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits. (首款原生 Structured Outputs 生产主力快照 gpt-4o-2024-08-06 经 `/v1/models` 核验将于 2027-01-14 停服；本馆已于 2026-12-03 第六辑 B 轮完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。)
+- **GPT-4.1 mini (2025-04-14)** (OpenAI) · Status: rescued · Date: 2027-01-14 · Progress: 10/10 templates sealed · Monument: https://modelapse.com/en/models/gpt-4-1-mini — 1.05M-context workhorse gpt-4.1-mini-2025-04-14 (live `/v1/models` shutdown_date 2027-01-14); rescued on 2026-12-03 Wave-6B with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits. (百万窗口高性价比主力 gpt-4.1-mini-2025-04-14 经 `/v1/models` 核验将于 2027-01-14 停服；本馆已于 2026-12-03 第六辑 B 轮完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。)
+- **GPT-5.1 (2025-11-13)** (OpenAI) · Status: rescued · Date: 2027-04-01 · Progress: 10/10 templates sealed · Monument: https://modelapse.com/en/models/gpt-5-1 — Adaptive-reasoning GPT-5 refinement gpt-5.1-2025-11-13 (live `/v1/models` shutdown_date 2027-04-01); rescued on 2026-12-03 Wave-6B with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits. (GPT-5 首个大版本自适应推理精修 gpt-5.1-2025-11-13 经 `/v1/models` 核验将于 2027-04-01 停服；本馆已于 2026-12-03 第六辑 B 轮完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。)
+- **GPT-5.3 Codex** (OpenAI) · Status: rescued · Date: 2027-04-01 · Progress: 10/10 templates sealed · Monument: https://modelapse.com/en/models/gpt-5-3-codex — Agentic terminal coding specialist gpt-5.3-codex (live `/v1/models` shutdown_date 2027-04-01); rescued on 2026-12-03 Wave-6B with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits. (高频代理终端编程专精快照 gpt-5.3-codex 经 `/v1/models` 核验将于 2027-04-01 停服；本馆已于 2026-12-03 第六辑 B 轮完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。)
+- **GPT-5.4 nano (2026-03-17)** (OpenAI) · Status: rescued · Date: 2027-04-01 · Progress: 10/10 templates sealed · Monument: https://modelapse.com/en/models/gpt-5-4-nano — Ultra-compact 400K reasoning checkpoint gpt-5.4-nano-2026-03-17 (live `/v1/models` shutdown_date 2027-04-01); rescued on 2026-12-03 Wave-6B with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits. (400K 超轻推理小模型 gpt-5.4-nano-2026-03-17 经 `/v1/models` 核验将于 2027-04-01 停服；本馆已于 2026-12-03 第六辑 B 轮完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。)
 
 ## Curatorial Journal & Obituaries
 

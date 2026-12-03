@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-08-06--pelican-svg--20261203",
+  "modelSlug": "gpt-4o-2024-08-06",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:45:49.084Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4o-2024-08-06 × 鹈鹕骑自行车",
+    "en": "gpt-4o-2024-08-06 × Pelican Riding a Bicycle"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 5.5s 产出 1.4 KB「鹈鹕骑自行车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 1.4 KB in 5.5s for Pelican Riding a Bicycle, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（1402 字节）",
+    "en": "Live-sealed SVG vector exhibit (1402 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg\n    version=\"1.1\"\n    id=\"Layer_1\"\n    xmlns=\"http://www.w3.org/2000/svg\"\n    xmlns:xlink=\"http://www.w3.org/1999/xlink\"\n    viewBox=\"0 0 200 200\"\n    xml:space=\"preserve\"\n    width=\"200\" height=\"200\">\n  \n    <!-- Pelican body -->\n    <ellipse cx=\"100\" cy=\"70\" rx=\"30\" ry=\"20\" fill=\"lightgrey\" />\n\n    <!-- Pelican beak -->\n    <polygon points=\"130,70 100,70 110,55\" fill=\"orange\" />\n\n    <!-- Pelican eye -->\n    <circle cx=\"95\" cy=\"65\" r=\"2\" fill=\"black\" />\n\n    <!-- Pelican wings -->\n    <ellipse cx=\"90\" cy=\"75\" rx=\"25\" ry=\"10\" fill=\"lightgrey\" />\n\n    <!-- Bicycle frame -->\n    <line x1=\"50\" y1=\"130\" x2=\"150\" y2=\"130\" stroke=\"black\" stroke-width=\"2\" />\n    <line x1=\"100\" y1=\"90\" x2=\"50\" y2=\"130\" stroke=\"black\" stroke-width=\"2\" />\n    <line x1=\"100\" y1=\"90\" x2=\"150\" y2=\"130\" stroke=\"black\" stroke-width=\"2\" />\n    <line x1=\"100\" y1=\"90\" x2=\"100\" y2=\"50\" stroke=\"black\" stroke-width=\"2\" />\n  \n    <!-- Bicycle wheels -->\n    <circle cx=\"50\" cy=\"130\" r=\"20\" stroke=\"black\" stroke-width=\"2\" fill=\"none\" />\n    <circle cx=\"150\" cy=\"130\" r=\"20\" stroke=\"black\" stroke-width=\"2\" fill=\"none\" />\n\n    <!-- Bicycle handlebars -->\n    <line x1=\"100\" y1=\"50\" x2=\"85\" y2=\"40\" stroke=\"black\" stroke-width=\"2\" />\n    <line x1=\"100\" y1=\"50\" x2=\"115\" y2=\"40\" stroke=\"black\" stroke-width=\"2\" />\n  \n    <!-- Pedals -->\n    <line x1=\"80\" y1=\"130\" x2=\"120\" y2=\"130\" stroke=\"black\" stroke-width=\"2\" />\n\n</svg>",
+  "proof": {
+    "payloadSha256": "63023b5e21b7cccc2e8dd8fcf8bc8025ed1971e339ef2208ebf9727ea41ef78c",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 1402,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/63/02/63023b5e21b7cccc2e8dd8fcf8bc8025ed1971e339ef2208ebf9727ea41ef78c",
+    "requestedModel": "gpt-4o-2024-08-06",
+    "returnedModel": "gpt-4o-2024-08-06",
+    "providerRequestId": "req_7ad5dff2b2314ef3863e59895db9e543",
+    "providerResponseId": "chatcmpl-EqszRt40ZzANkUL29CDvVhsRPFryd",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5532,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "4BqHI7ELRCkIe3kXjrlzbFUoK4cvZRMqZrRaCZLiHljFFhnTM2Qkg0s5F8+ASfSuhOX8qT1JOvWBKvB58u5pBw=="
+  }
+}

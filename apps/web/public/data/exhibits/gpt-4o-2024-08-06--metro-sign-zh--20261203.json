@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-08-06--metro-sign-zh--20261203",
+  "modelSlug": "gpt-4o-2024-08-06",
+  "templateSlug": "metro-sign-zh",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:45:53.169Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4o-2024-08-06 × 春风里地铁灯箱站牌",
+    "en": "gpt-4o-2024-08-06 × Chunfengli Metro Lightbox Sign"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 4.0s 产出 0.9 KB「春风里地铁灯箱站牌」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 0.9 KB in 4.0s for Chunfengli Metro Lightbox Sign, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（956 字节）",
+    "en": "Live-sealed SVG vector exhibit (956 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg width=\"800\" height=\"200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- 全局背景 -->\n  <rect width=\"800\" height=\"200\" fill=\"#FFFFFF\" />\n\n  <!-- 当前站（春风里） -->\n  <rect x=\"300\" y=\"50\" width=\"200\" height=\"100\" fill=\"#8BCE78\" />\n  <text x=\"400\" y=\"90\" font-size=\"20\" text-anchor=\"middle\" fill=\"#FFFFFF\">春风里</text>\n  <text x=\"400\" y=\"120\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">Chunfengli</text>\n  \n  <!-- 左侧上一站（云桥）-->\n  <rect x=\"100\" y=\"50\" width=\"200\" height=\"100\" fill=\"#CCCCCC\" />\n  <text x=\"200\" y=\"90\" font-size=\"20\" text-anchor=\"middle\" fill=\"#666666\">云桥</text>\n  \n  <!-- 右侧下一站（青禾） -->\n  <rect x=\"500\" y=\"50\" width=\"200\" height=\"100\" fill=\"#8BCE78\" />\n  <text x=\"600\" y=\"90\" font-size=\"20\" text-anchor=\"middle\" fill=\"#FFFFFF\">青禾</text>\n\n  <!-- 右侧标注 -->\n  <text x=\"700\" y=\"160\" font-size=\"14\" text-anchor=\"end\" fill=\"#000000\">B口 · 春风里美术馆</text>\n</svg>",
+  "proof": {
+    "payloadSha256": "e267122bbd757ff311dbcf6dcf5930c42645af95fb148174b6b93d7e3e2b89ab",
+    "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+    "sizeBytes": 956,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/e2/67/e267122bbd757ff311dbcf6dcf5930c42645af95fb148174b6b93d7e3e2b89ab",
+    "requestedModel": "gpt-4o-2024-08-06",
+    "returnedModel": "gpt-4o-2024-08-06",
+    "providerRequestId": "req_45555b315f4f4ba28b3f52547d0f8641",
+    "providerResponseId": "chatcmpl-EqszWxdnB0GTtJUPcKWjCWmS0S6Ui",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3977,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "qjl+sQ1S45vnDcWRNg+Fb1ffKEaBC00c62xC7SBC7uOJeBr0S1tuurCJjTw90sVwXiAifEADitWy3UUtnrTNBQ=="
+  }
+}

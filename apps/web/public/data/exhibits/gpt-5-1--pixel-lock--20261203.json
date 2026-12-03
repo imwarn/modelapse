@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-1--pixel-lock--20261203",
+  "modelSlug": "gpt-5-1",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:48:02.126Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-1 × 甲方像素锁",
+    "en": "gpt-5-1 × One-Line Pixel Lock"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 5.1s 产出 0.2 KB「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.2 KB in 5.1s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "Please paste the card snippet you’d like modified, and I’ll change only the primary button background from `#2563eb` to `#dc2626` without...",
+    "en": "Please paste the card snippet you’d like modified, and I’ll change only the primary button background from `#2563eb` to `#dc2626` without..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "Please paste the card snippet you’d like modified, and I’ll change only the primary button background from `#2563eb` to `#dc2626` without altering anything else.",
+  "proof": {
+    "payloadSha256": "299e07cae4aec3d4f4301115e1e3cbfe520d9167df52baf5669bfd1ecbc7d41e",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 165,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/29/9e/299e07cae4aec3d4f4301115e1e3cbfe520d9167df52baf5669bfd1ecbc7d41e",
+    "requestedModel": "gpt-5.1-2025-11-13",
+    "returnedModel": "gpt-5.1-2025-11-13",
+    "providerRequestId": "req_82194dc6c8a5477c84d56df62675f83a",
+    "providerResponseId": "chatcmpl-Eqt1bcduVdUkikvEY9boPWbEjiyEy",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5074,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "SaEOMO9bvQTkw7s8au62eVmdox2ANMKwqyu0Wsyv4eobIhF8KdgAgTumAwqodEkF6/fNUDQ4cOhzzW8++oWICQ=="
+  }
+}

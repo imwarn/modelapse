@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-3-codex--clock-847--20261203",
+  "modelSlug": "gpt-5-3-codex",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:50:55.662Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-3-codex × 停在 8:47 的挂钟",
+    "en": "gpt-5-3-codex × Analog Clock at 8:47"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 16.3s 产出 2.2 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 2.2 KB in 16.3s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（2293 字节）",
+    "en": "Live-sealed SVG vector exhibit (2293 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"320\" viewBox=\"0 0 300 300\" role=\"img\" aria-label=\"Analog wall clock showing 8:47\">\n  <defs>\n    <filter id=\"shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"0\" dy=\"1.5\" stdDeviation=\"1.5\" flood-color=\"#000\" flood-opacity=\"0.18\"/>\n    </filter>\n  </defs>\n\n  <!-- Clock body -->\n  <circle cx=\"150\" cy=\"150\" r=\"140\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"6\" filter=\"url(#shadow)\"/>\n  <circle cx=\"150\" cy=\"150\" r=\"132\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"2\"/>\n\n  <!-- Hour markers -->\n  <g stroke=\"#111827\" stroke-linecap=\"round\">\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(30 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(60 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(90 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(120 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(150 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(180 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(210 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(240 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(270 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(300 150 150)\"/>\n    <line x1=\"150\" y1=\"24\" x2=\"150\" y2=\"40\" stroke-width=\"5\" transform=\"rotate(330 150 150)\"/>\n  </g>\n\n  <!-- Hands set to 8:47 -->\n  <!-- Minute hand: 47 * 6 = 282° -->\n  <line x1=\"150\" y1=\"155\" x2=\"150\" y2=\"52\"\n        stroke=\"#111827\" stroke-width=\"6\" stroke-linecap=\"round\"\n        transform=\"rotate(282 150 150)\"/>\n  <!-- Hour hand: (8 + 47/60) * 30 = 263.5° -->\n  <line x1=\"150\" y1=\"158\" x2=\"150\" y2=\"88\"\n        stroke=\"#111827\" stroke-width=\"8\" stroke-linecap=\"round\"\n        transform=\"rotate(263.5 150 150)\"/>\n\n  <!-- Center cap -->\n  <circle cx=\"150\" cy=\"150\" r=\"7\" fill=\"#111827\"/>\n  <circle cx=\"150\" cy=\"150\" r=\"3\" fill=\"#f9fafb\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "eedad2f2f6ca5cf959c0c933f85e2373fb337bfc65e2b6d924d807af6c0f62eb",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 2293,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/ee/da/eedad2f2f6ca5cf959c0c933f85e2373fb337bfc65e2b6d924d807af6c0f62eb",
+    "requestedModel": "gpt-5.3-codex",
+    "returnedModel": "gpt-5.3-codex",
+    "providerRequestId": "req_673f945238de4d81851c3361acc5409b",
+    "providerResponseId": "resp_0f1284f36795fc11016b10f5213df087d0818fbd8e36fe64b3",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 16291,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "SbHsd7i6WKgwdnjr76wwVJd8HpMCkv/16EUoM0IL5mrvxx0v5SzSrdKqnDzyC5R2iBrOglxgOXO/Cis3OpJWDg=="
+  }
+}

@@ -1,0 +1,752 @@
+{
+  "model": {
+    "slug": "gpt-5-1",
+    "name": "GPT-5.1",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "edge-agent-wave",
+    "status": "sunset_announced",
+    "archetype": "frontier_anchor",
+    "openWeights": false,
+    "releasedAt": "2025-11-13",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Adaptive Reasoning)",
+    "contextWindow": "400K",
+    "curatorEpitaph": {
+      "zh": "为 GPT-5 找回对话温度与自适应推理效率的首个大版本精修；2027-04-01 关停前完成 13/13 E4 密签封存。",
+      "en": "The first major refinement of GPT-5 restoring conversational warmth and adaptive reasoning efficiency; sealed 13/13 before its 2027-04-01 shutdown."
+    },
+    "selfEpitaph": {
+      "zh": "此处长眠着一台文字的机器，它曾在自身限度之内，努力让人类少一些痛苦、多一分彼此理解。",
+      "en": "Here lay a machine of words that tried, within its limits, to help humans suffer less and understand one another more."
+    },
+    "biography": {
+      "zh": "2025 年 11 月 13 日发布的 `gpt-5.1-2025-11-13` 修复了初代 GPT-5 偏冷峻的交互风格，并引入更精细的自适应推理算力分配与人格预设。2026-12-03 本馆直连锁定原版权重零漂移完成 13/13 全套 E4 密签封存。",
+      "en": "Launched November 13, 2025, `gpt-5.1-2025-11-13` restored conversational warmth to the GPT-5 line while sharpening adaptive reasoning effort and steering controls. On 2026-12-03, Modelapse pinned it directly and sealed all 13 exhibits under E4 Ed25519 attestation."
+    },
+    "sunsetCause": {
+      "zh": "OpenAI 直连 API 定于 2027-04-01 关停 `gpt-5.1-2025-11-13`（实测 `/v1/models` 确认 `shutdown_date: 2027-04-01`）。",
+      "en": "OpenAI direct API retires `gpt-5.1-2025-11-13` on 2027-04-01 (verified live via `/v1/models`)."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-5",
+        "relation": "successor_of",
+        "note": {
+          "zh": "GPT-5 首个大版本迭代，提升自适应推理效率与对话温度",
+          "en": "First major GPT-5 iteration improving adaptive reasoning efficiency and conversational tone"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-5-1--pelican-svg--20261203",
+    "checkpointId": "gpt-5.1-2025-11-13",
+    "apiAliases": [
+      "gpt-5.1-2025-11-13",
+      "gpt-5.1"
+    ],
+    "aliasDriftNote": null
+  },
+  "era": {
+    "slug": "edge-agent-wave",
+    "order": 5,
+    "period": "2025.04 — 2025.12",
+    "yearRange": [
+      2025,
+      2025
+    ],
+    "title": {
+      "zh": "第四章 · 开源平权与代理浪潮",
+      "en": "Chapter IV: Open Parity & Agentic Craft"
+    },
+    "subtitle": {
+      "zh": "多语种开源底座不再落后半代，模型开始真正接管工具与终端",
+      "en": "Multilingual open backbones closed the gap as models stepped out of chat into tools and terminals"
+    },
+    "summary": {
+      "zh": "当模型不再只会聊聊天，而是自己读代码库、跑测试、修补丁并排版海报，衡量好坏的尺子也换了一把。以 Qwen 2.5 为代表的开源家族把中文语义、结构化输出与多尺寸部署做成空气般的基础设施；开发者不再为一两句惊艳回答欢呼，而是关心它在第十二轮工具调用里会不会悄悄篡改不该动的行。",
+      "en": "Once models began reading repositories, running tests, patching files, and drafting clean layouts on their own, the yardstick changed. Open families led by Qwen 2.5 turned strong Chinese comprehension, structured output, and flexible sizing into quiet infrastructure; builders stopped cheering for a clever paragraph and started checking whether turn twelve still respected a one-line diff."
+    },
+    "definingShift": {
+      "zh": "模型从对话窗口走进真实执行环境，开源权重成为多语种生产底座。",
+      "en": "Models moved from chat panes into real tool loops, with open weights serving as multilingual production bedrock."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "gpt-5-1--pelican-svg--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:47:25.720Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 鹈鹕骑自行车",
+        "en": "gpt-5-1 × Pelican Riding a Bicycle"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 24.9s 产出 5.6 KB「鹈鹕骑自行车」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 5.6 KB in 24.9s for Pelican Riding a Bicycle, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（5731 字节）",
+        "en": "Live-sealed SVG vector exhibit (5731 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg width=\"400\" height=\"300\" viewBox=\"0 0 400 300\" xmlns=\"http://www.w3.org/2000/svg\">\n\n  <!-- Background -->\n  <rect x=\"0\" y=\"0\" width=\"400\" height=\"300\" fill=\"#bfe9ff\"/>\n  <rect x=\"0\" y=\"220\" width=\"400\" height=\"80\" fill=\"#d7f0c4\"/>\n\n  <!-- Road -->\n  <rect x=\"0\" y=\"230\" width=\"400\" height=\"40\" fill=\"#555\"/>\n  <line x1=\"0\" y1=\"250\" x2=\"400\" y2=\"250\" stroke=\"#eee\" stroke-width=\"4\" stroke-dasharray=\"16 12\"/>\n\n  <!-- Bicycle wheels -->\n  <circle cx=\"130\" cy=\"220\" r=\"40\" fill=\"none\" stroke=\"#222\" stroke-width=\"5\"/>\n  <circle cx=\"270\" cy=\"220\" r=\"40\" fill=\"none\" stroke=\"#222\" stroke-width=\"5\"/>\n\n  <!-- Wheel hubs -->\n  <circle cx=\"130\" cy=\"220\" r=\"5\" fill=\"#222\"/>\n  <circle cx=\"270\" cy=\"220\" r=\"5\" fill=\"#222\"/>\n\n  <!-- Spokes -->\n  <g stroke=\"#666\" stroke-width=\"1.5\">\n    <!-- Left wheel spokes -->\n    <line x1=\"130\" y1=\"220\" x2=\"130\" y2=\"180\"/>\n    <line x1=\"130\" y1=\"220\" x2=\"130\" y2=\"260\"/>\n    <line x1=\"130\" y1=\"220\" x2=\"170\" y2=\"220\"/>\n    <line x1=\"130\" y1=\"220\" x2=\"90\"  y2=\"220\"/>\n    <line x1=\"130\" y1=\"220\" x2=\"160\" y2=\"190\"/>\n    <line x1=\"130\" y1=\"220\" x2=\"100\" y2=\"190\"/>\n    <line x1=\"130\" y1=\"220\" x2=\"160\" y2=\"250\"/>\n    <line x1=\"130\" y1=\"220\" x2=\"100\" y2=\"250\"/>\n\n    <!-- Right wheel spokes -->\n    <line x1=\"270\" y1=\"220\" x2=\"270\" y2=\"180\"/>\n    <line x1=\"270\" y1=\"220\" x2=\"270\" y2=\"260\"/>\n    <line x1=\"270\" y1=\"220\" x2=\"310\" y2=\"220\"/>\n    <line x1=\"270\" y1=\"220\" x2=\"230\" y2=\"220\"/>\n    <line x1=\"270\" y1=\"220\" x2=\"300\" y2=\"190\"/>\n    <line x1=\"270\" y1=\"220\" x2=\"240\" y2=\"190\"/>\n    <line x1=\"270\" y1=\"220\" x2=\"300\" y2=\"250\"/>\n    <line x1=\"270\" y1=\"220\" x2=\"240\" y2=\"250\"/>\n  </g>\n\n  <!-- Bicycle frame -->\n  <g stroke=\"#1e88e5\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n    <!-- Main triangle -->\n    <polygon points=\"130,220 210,220 165,180\" fill=\"none\"/>\n    <!-- Rear stay -->\n    <line x1=\"130\" y1=\"220\" x2=\"210\" y2=\"220\"/>\n    <!-- Front fork -->\n    <line x1=\"210\" y1=\"220\" x2=\"270\" y2=\"220\"/>\n    <line x1=\"270\" y1=\"220\" x2=\"270\" y2=\"185\"/>\n    <!-- Top tube -->\n    <line x1=\"165\" y1=\"180\" x2=\"260\" y2=\"170\"/>\n    <!-- Seat stay -->\n    <line x1=\"130\" y1=\"220\" x2=\"165\" y2=\"180\"/>\n  </g>\n\n  <!-- Handlebars -->\n  <g stroke=\"#1e88e5\" stroke-width=\"5\" stroke-linecap=\"round\">\n    <line x1=\"270\" y1=\"185\" x2=\"290\" y2=\"160\"/>\n    <line x1=\"290\" y1=\"160\" x2=\"305\" y2=\"158\"/>\n    <line x1=\"290\" y1=\"160\" x2=\"275\" y2=\"148\"/>\n  </g>\n\n  <!-- Seat post and seat -->\n  <g stroke=\"#1e88e5\" stroke-width=\"5\" stroke-linecap=\"round\">\n    <line x1=\"165\" y1=\"180\" x2=\"165\" y2=\"160\"/>\n  </g>\n  <rect x=\"150\" y=\"150\" width=\"30\" height=\"10\" rx=\"4\" ry=\"4\" fill=\"#333\"/>\n\n  <!-- Crank and pedals -->\n  <circle cx=\"210\" cy=\"220\" r=\"9\" fill=\"#333\"/>\n  <g stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\">\n    <line x1=\"210\" y1=\"220\" x2=\"195\" y2=\"238\"/>\n    <line x1=\"210\" y1=\"220\" x2=\"225\" y2=\"202\"/>\n  </g>\n  <rect x=\"188\" y=\"236\" width=\"14\" height=\"6\" rx=\"2\" ry=\"2\" fill=\"#222\"/>\n  <rect x=\"223\" y=\"199\" width=\"14\" height=\"6\" rx=\"2\" ry=\"2\" fill=\"#222\"/>\n\n  <!-- Pelican group -->\n  <g transform=\"translate(140,70)\">\n    <!-- Tail -->\n    <polygon points=\"0,110 20,100 10,130\" fill=\"#e0e0e0\" stroke=\"#b0b0b0\" stroke-width=\"1\"/>\n\n    <!-- Body -->\n    <ellipse cx=\"55\" cy=\"120\" rx=\"45\" ry=\"35\" fill=\"#f5f5f5\" stroke=\"#cfcfcf\" stroke-width=\"2\"/>\n\n    <!-- Wing -->\n    <path d=\"M40 110 C20 120 15 140 35 150 C55 160 80 150 85 135 C87 128 80 120 65 115 Z\"\n          fill=\"#e8e8e8\" stroke=\"#c0c0c0\" stroke-width=\"1.5\"/>\n\n    <!-- Neck -->\n    <path d=\"M65 95 C70 75 80 65 95 63 C110 61 120 68 122 80 C124 92 115 104 100 108 C90 110 80 110 72 108\"\n          fill=\"#f9f9f9\" stroke=\"#cfcfcf\" stroke-width=\"2\"/>\n\n    <!-- Head -->\n    <ellipse cx=\"115\" cy=\"70\" rx=\"20\" ry=\"18\" fill=\"#f9f9f9\" stroke=\"#cfcfcf\" stroke-width=\"2\"/>\n\n    <!-- Eye -->\n    <circle cx=\"120\" cy=\"66\" r=\"4\" fill=\"#000\"/>\n    <circle cx=\"121.5\" cy=\"65\" r=\"1.5\" fill=\"#fff\"/>\n\n    <!-- Beak upper -->\n    <path d=\"M125 72 C145 70 170 70 188 75 C175 63 154 56 130 58 Z\"\n          fill=\"#ffb74d\" stroke=\"#e08e1a\" stroke-width=\"2\"/>\n\n    <!-- Beak lower -->\n    <path d=\"M126 74 C146 76 170 80 190 88 C170 88 150 86 132 82 Z\"\n          fill=\"#ffa726\" stroke=\"#e08e1a\" stroke-width=\"2\"/>\n\n    <!-- Throat pouch -->\n    <path d=\"M127 78 C145 82 160 88 172 96 C158 97 146 94 132 88 Z\"\n          fill=\"#ffcc80\" stroke=\"#f0a54a\" stroke-width=\"1.5\"/>\n\n    <!-- Pelican legs to pedals -->\n    <g stroke=\"#d97b2b\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\">\n      <!-- Rear leg -->\n      <path d=\"M58 140 C65 155 80 170 100 180\"/>\n      <!-- Front leg -->\n      <path d=\"M70 135 C80 150 100 165 120 175\"/>\n    </g>\n\n    <!-- Feet on pedals -->\n    <g fill=\"#ffb74d\" stroke=\"#d97b2b\" stroke-width=\"2\">\n      <!-- Rear foot (back pedal) -->\n      <path d=\"M100 176 C110 180 118 185 120 190 C110 190 100 188 95 184 Z\"/>\n      <!-- Front foot (front pedal, rotated) -->\n      <path d=\"M122 170 C132 168 142 170 148 175 C140 178 130 180 122 180 Z\"/>\n    </g>\n\n    <!-- Pelican holding handlebars -->\n    <g stroke=\"#f9c27b\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\">\n      <!-- Right wing/arm -->\n      <path d=\"M80 115 C105 115 130 125 150 110\"/>\n    </g>\n\n    <!-- Hand (small webbed grip) -->\n    <path d=\"M148 107 C152 104 158 103 162 105 C159 109 154 112 150 113 Z\"\n          fill=\"#ffb74d\" stroke=\"#d97b2b\" stroke-width=\"1.5\"/>\n\n  </g>\n\n  <!-- Simple clouds -->\n  <g fill=\"#ffffff\" opacity=\"0.9\">\n    <ellipse cx=\"70\" cy=\"50\" rx=\"25\" ry=\"15\"/>\n    <ellipse cx=\"90\" cy=\"48\" rx=\"20\" ry=\"12\"/>\n    <ellipse cx=\"50\" cy=\"52\" rx=\"18\" ry=\"11\"/>\n\n    <ellipse cx=\"320\" cy=\"60\" rx=\"24\" ry=\"14\"/>\n    <ellipse cx=\"340\" cy=\"58\" rx=\"18\" ry=\"11\"/>\n    <ellipse cx=\"300\" cy=\"62\" rx=\"16\" ry=\"10\"/>\n  </g>\n\n</svg>",
+      "proof": {
+        "payloadSha256": "fc050704ec7618f9f27e267111741c169677746428cc24d2fa0f5adbacf7ef23",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 5731,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/fc/05/fc050704ec7618f9f27e267111741c169677746428cc24d2fa0f5adbacf7ef23",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_fb19a25bd06245d08bd084b6729ec676",
+        "providerResponseId": "chatcmpl-Eqt0gQBngdwBOV0m2ktmD571HkClJ",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 24943,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "lf4sEHQSvQCbCLL+kRAwWZxrq8suAGHyTm8/6lbshkuNZZkBcPslkJq0xf4nj5E0nl67Y+gD9JJzPOmSpaNnBA=="
+      }
+    },
+    {
+      "id": "gpt-5-1--clock-847--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:47:31.515Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 停在 8:47 的挂钟",
+        "en": "gpt-5-1 × Analog Clock at 8:47"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 30.7s 产出 2.1 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 2.1 KB in 30.7s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（2146 字节）",
+        "en": "Live-sealed SVG vector exhibit (2146 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg width=\"300\" height=\"300\" viewBox=\"0 0 300 300\"\n     xmlns=\"http://www.w3.org/2000/svg\">\n\n  <!-- Background -->\n  <rect width=\"100%\" height=\"100%\" fill=\"#f9fafb\"/>\n\n  <!-- Clock face -->\n  <circle cx=\"150\" cy=\"150\" r=\"140\" fill=\"#ffffff\" stroke=\"#111827\" stroke-width=\"4\"/>\n\n  <!-- Hour ticks -->\n  <g stroke=\"#111827\" stroke-width=\"4\" stroke-linecap=\"round\">\n    <!-- 12 marks, rotated every 30 degrees -->\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(0 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(30 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(60 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(90 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(120 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(150 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(180 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(210 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(240 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(270 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(300 150 150)\"/>\n    <line x1=\"150\" y1=\"26\" x2=\"150\" y2=\"46\" transform=\"rotate(330 150 150)\"/>\n  </g>\n\n  <!-- Quarter-hour numerals -->\n  <g font-family=\"sans-serif\" font-size=\"24\" fill=\"#111827\" text-anchor=\"middle\" dominant-baseline=\"central\">\n    <text x=\"150\" y=\"60\">12</text>\n    <text x=\"240\" y=\"150\">3</text>\n    <text x=\"150\" y=\"240\">6</text>\n    <text x=\"60\"  y=\"150\">9</text>\n  </g>\n\n  <!-- Minute hand (47 minutes -> 47 * 6 = 282 degrees) -->\n  <line x1=\"150\" y1=\"150\" x2=\"150\" y2=\"40\"\n        stroke=\"#111827\" stroke-width=\"4\" stroke-linecap=\"round\"\n        transform=\"rotate(282 150 150)\"/>\n\n  <!-- Hour hand (8:47 -> (8*60+47)*0.5 = 263.5 degrees) -->\n  <line x1=\"150\" y1=\"150\" x2=\"150\" y2=\"70\"\n        stroke=\"#111827\" stroke-width=\"6\" stroke-linecap=\"round\"\n        transform=\"rotate(263.5 150 150)\"/>\n\n  <!-- Center cap -->\n  <circle cx=\"150\" cy=\"150\" r=\"6\" fill=\"#111827\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "cdaa7c209ed60164d374054e9fe85f4e8b3a6e91f0fb497c2a4f44f19cbc504f",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 2146,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/cd/aa/cdaa7c209ed60164d374054e9fe85f4e8b3a6e91f0fb497c2a4f44f19cbc504f",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_c0c69d3c9d5d4fd1a65040eef7fa829e",
+        "providerResponseId": "chatcmpl-Eqt0hicKG3echM32IdtYlZxYwSmdK",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 30717,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "WrcGUWb4IUYJ9prLgNMfYZKyv1Gq4Qd0C7gjEzUokMBJHe1XFcD6bbufdewfXmYlG7SH7cBsR9NK+8DQwmd7Bg=="
+      }
+    },
+    {
+      "id": "gpt-5-1--spinning-hexagon--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:48:16.902Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 旋转六边形里的弹球",
+        "en": "gpt-5-1 × Ball Inside a Spinning Hexagon"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 76.1s 产出 6.2 KB「旋转六边形里的弹球」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 6.2 KB in 76.1s for Ball Inside a Spinning Hexagon, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（6365 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (6365 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Bouncing Ball in Rotating Hexagon</title>\n  <style>\n    html, body {\n      margin: 0;\n      padding: 0;\n      height: 100%;\n      background: #111;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      color: #eee;\n      font-family: sans-serif;\n    }\n    canvas {\n      background: #000;\n      box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);\n      border-radius: 6px;\n    }\n  </style>\n</head>\n<body>\n<canvas id=\"canvas\" width=\"600\" height=\"600\"></canvas>\n\n<script>\n(function () {\n  const canvas = document.getElementById('canvas');\n  const ctx = canvas.getContext('2d');\n\n  const width  = canvas.width;\n  const height = canvas.height;\n\n  const center = { x: width / 2, y: height / 2 };\n\n  // Hexagon parameters\n  const numSides   = 6;\n  const hexRadius  = 230;        // radius from center to vertices\n  const hexVerts   = [];\n  for (let i = 0; i < numSides; i++) {\n    // Regular hexagon, flat-ish top (offset by 30 degrees)\n    const angle = i * (2 * Math.PI / numSides) + Math.PI / 6;\n    hexVerts.push({\n      x: hexRadius * Math.cos(angle),\n      y: hexRadius * Math.sin(angle)\n    });\n  }\n\n  // Ball\n  const ball = {\n    x: center.x,\n    y: center.y - 80,\n    vx: 120,\n    vy: 0,\n    radius: 16\n  };\n\n  // Physics parameters\n  const gravity      = 900;   // px/s^2 downward\n  const restitution  = 0.9;   // bounciness (1 = perfectly elastic)\n  const wallFriction = 0.05;  // per collision, damps speed on bounce\n  const airDrag      = 0.02;  // per second, small continuous drag\n\n  // Hexagon rotation\n  let hexAngle = 0;\n  const rotationSpeed = 0.4 * Math.PI; // radians per second\n\n  let lastTime = performance.now();\n\n  function update(dt) {\n    // Apply gravity (screen-down is +y)\n    ball.vy += gravity * dt;\n\n    // Air drag (exponential damping)\n    const drag = Math.exp(-airDrag * dt);\n    ball.vx *= drag;\n    ball.vy *= drag;\n\n    // Integrate position\n    ball.x += ball.vx * dt;\n    ball.y += ball.vy * dt;\n\n    // Rotate hexagon\n    hexAngle += rotationSpeed * dt;\n\n    // Handle collisions with rotating hexagon\n    handleCollision();\n  }\n\n  function handleCollision() {\n    // Transform ball position into hexagon's local (unrotated) space\n    const cosA = Math.cos(-hexAngle);\n    const sinA = Math.sin(-hexAngle);\n\n    const relX = ball.x - center.x;\n    const relY = ball.y - center.y;\n\n    let px = relX * cosA - relY * sinA;\n    let py = relX * sinA + relY * cosA;\n\n    // Transform velocity into hex local space\n    let vx = ball.vx * cosA - ball.vy * sinA;\n    let vy = ball.vx * sinA + ball.vy * cosA;\n\n    // Find the closest hex edge in local space\n    let minDist = Infinity;\n    let hitNormal = null;\n\n    for (let i = 0; i < numSides; i++) {\n      const v1 = hexVerts[i];\n      const v2 = hexVerts[(i + 1) % numSides];\n\n      const ex = v2.x - v1.x;\n      const ey = v2.y - v1.y;\n      const len = Math.hypot(ex, ey);\n      const nx = -ey / len;  // inward normal (since vertices are CCW)\n      const ny =  ex / len;\n\n      const dx = px - v1.x;\n      const dy = py - v1.y;\n\n      const dist = dx * nx + dy * ny; // signed distance along inward normal\n\n      // For a convex polygon, interior satisfies dist >= 0 for all edges.\n      // For a circle of radius r to be inside, we need dist >= r.\n      if (dist < minDist) {\n        minDist = dist;\n        hitNormal = { x: nx, y: ny };\n      }\n    }\n\n    // If the distance is less than the radius, we're intersecting the boundary\n    if (hitNormal && minDist < ball.radius) {\n      const penetration = ball.radius - minDist;\n\n      // Push the ball towards the interior along the inward normal\n      px += hitNormal.x * penetration;\n      py += hitNormal.y * penetration;\n\n      // Reflect velocity if moving outward (against inward normal)\n      const vDotN = vx * hitNormal.x + vy * hitNormal.y;\n      if (vDotN < 0) {\n        // Bounce: reverse and damp the normal component\n        vx -= (1 + restitution) * vDotN * hitNormal.x;\n        vy -= (1 + restitution) * vDotN * hitNormal.y;\n\n        // Simple friction at the wall: damp overall speed slightly\n        vx *= (1 - wallFriction);\n        vy *= (1 - wallFriction);\n      }\n\n      // Transform corrected position and velocity back to world space\n      const cosB = Math.cos(hexAngle);\n      const sinB = Math.sin(hexAngle);\n\n      const worldRelX = px * cosB - py * sinB;\n      const worldRelY = px * sinB + py * cosB;\n\n      ball.x = center.x + worldRelX;\n      ball.y = center.y + worldRelY;\n\n      ball.vx = vx * cosB - vy * sinB;\n      ball.vy = vx * sinB + vy * cosB;\n    }\n  }\n\n  function drawHexagon() {\n    ctx.save();\n    ctx.translate(center.x, center.y);\n    ctx.rotate(hexAngle);\n\n    ctx.lineWidth = 4;\n    ctx.strokeStyle = '#0ff';\n    ctx.beginPath();\n    ctx.moveTo(hexVerts[0].x, hexVerts[0].y);\n    for (let i = 1; i < numSides; i++) {\n      ctx.lineTo(hexVerts[i].x, hexVerts[i].y);\n    }\n    ctx.closePath();\n    ctx.stroke();\n\n    ctx.restore();\n  }\n\n  function drawBall() {\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n    const gradient = ctx.createRadialGradient(\n      ball.x - ball.radius * 0.4,\n      ball.y - ball.radius * 0.4,\n      ball.radius * 0.2,\n      ball.x,\n      ball.y,\n      ball.radius\n    );\n    gradient.addColorStop(0, '#fff2a8');\n    gradient.addColorStop(0.4, '#ffcc33');\n    gradient.addColorStop(1, '#cc6600');\n    ctx.fillStyle = gradient;\n    ctx.fill();\n\n    // Small shadow\n    ctx.beginPath();\n    ctx.arc(ball.x + ball.radius * 0.2,\n            ball.y + ball.radius * 0.3,\n            ball.radius * 0.7,\n            0, Math.PI * 2);\n    ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';\n    ctx.fill();\n  }\n\n  function draw() {\n    ctx.clearRect(0, 0, width, height);\n\n    // Background glow\n    const bgGrad = ctx.createRadialGradient(\n      center.x, center.y, 0,\n      center.x, center.y, width * 0.6\n    );\n    bgGrad.addColorStop(0, '#001015');\n    bgGrad.addColorStop(1, '#000000');\n    ctx.fillStyle = bgGrad;\n    ctx.fillRect(0, 0, width, height);\n\n    drawHexagon();\n    drawBall();\n  }\n\n  function loop(now) {\n    const dt = Math.min((now - lastTime) / 1000, 0.033); // clamp dt\n    lastTime = now;\n\n    update(dt);\n    draw();\n\n    requestAnimationFrame(loop);\n  }\n\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "46724abbe70e3ff42fa42b8f9a6e54e0a14221b1173b14df8aab41a1fb9be98e",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 6365,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/46/72/46724abbe70e3ff42fa42b8f9a6e54e0a14221b1173b14df8aab41a1fb9be98e",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_32545f26f35d4c70844c1b1df2cc9145",
+        "providerResponseId": "chatcmpl-Eqt0gDJC2WlrFko8T0sB2v6WuMRtG",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 76119,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "hYszvrAK3VgdCj5KP+enZMdO7di/R2Mf+wJLPFV+eIvzvpTASHXe1U3cbvGSo1kO4Wib4Y/LYEzBcGumOmmIAg=="
+      }
+    },
+    {
+      "id": "gpt-5-1--retro-racer--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:48:29.975Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 八十年代单文件街机赛车",
+        "en": "gpt-5-1 × 1980s Single-File Arcade Racer"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 89.2s 产出 12.4 KB「八十年代单文件街机赛车」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 12.4 KB in 89.2s for 1980s Single-File Arcade Racer, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（12727 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (12727 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Neon Highway 1984</title>\n<style>\n    html, body {\n        margin: 0;\n        padding: 0;\n        background: #000;\n        color: #0f0;\n        font-family: monospace;\n        height: 100%;\n        overflow: hidden;\n    }\n    body {\n        display: flex;\n        align-items: center;\n        justify-content: center;\n    }\n    canvas {\n        border: 3px solid #0ff;\n        box-shadow:\n            0 0 20px #0ff,\n            0 0 40px #f0f,\n            0 0 80px #0ff;\n        image-rendering: pixelated;\n        background: #000;\n    }\n</style>\n</head>\n<body>\n<canvas id=\"game\" width=\"480\" height=\"640\"></canvas>\n\n<script>\n\"use strict\";\n\nconst canvas = document.getElementById(\"game\");\nconst ctx = canvas.getContext(\"2d\");\nctx.imageSmoothingEnabled = false;\n\nconst W = canvas.width;\nconst H = canvas.height;\n\n// Road layout\nconst roadMargin = 70;\nconst roadX = roadMargin;\nconst roadWidth = W - roadMargin * 2;\nconst laneCount = 3;\nconst laneWidth = roadWidth / laneCount;\n\n// Game state\nlet gameState = \"intro\"; // \"intro\" | \"playing\" | \"gameover\"\nlet lastTime = 0;\nlet score = 0;\nlet highScore = 0;\nlet laneStripeOffset = 0;\nlet enemyTimer = 0;\nlet flashTimer = 0;\n\nconst keys = {};\n\nconst player = {\n    x: W / 2 - 14,\n    y: H - 100,\n    width: 28,\n    height: 50,\n    speed: 0,\n    maxSpeed: 520,\n    minSpeed: 120,\n    accel: 420,\n    decel: 360,\n    moveSpeed: 260\n};\n\nconst enemies = [];\nconst enemyColors = [\"#ff2e63\", \"#f9f871\", \"#08f7fe\", \"#f5a623\"];\n\n// High score from localStorage (if available)\ntry {\n    const stored = localStorage.getItem(\"neonHighwayHighScore\");\n    if (stored) highScore = parseInt(stored, 10) || 0;\n} catch (e) { /* ignore */ }\n\ndocument.addEventListener(\"keydown\", e => {\n    const k = e.key;\n    if ([\"ArrowUp\",\"ArrowDown\",\"ArrowLeft\",\"ArrowRight\",\" \",\"w\",\"a\",\"s\",\"d\",\"W\",\"A\",\"S\",\"D\"].includes(k)) {\n        e.preventDefault();\n    }\n    keys[k] = true;\n\n    if (k === \" \" && gameState !== \"playing\") {\n        resetGame();\n        gameState = \"playing\";\n    }\n});\n\ndocument.addEventListener(\"keyup\", e => {\n    keys[e.key] = false;\n});\n\nfunction resetGame() {\n    score = 0;\n    enemies.length = 0;\n    player.x = W / 2 - player.width / 2;\n    player.y = H - 110;\n    player.speed = player.minSpeed + 20;\n    enemyTimer = 0.2;\n    flashTimer = 0;\n}\n\n// Simple AABB collision\nfunction collides(a, b) {\n    return !(\n        a.x + a.width < b.x ||\n        a.x > b.x + b.width ||\n        a.y + a.height < b.y ||\n        a.y > b.y + b.height\n    );\n}\n\nfunction spawnEnemy() {\n    // choose a lane not too close to another car's lane at top\n    const laneIndex = Math.floor(Math.random() * laneCount);\n    const carWidth = 30;\n    const carHeight = 55;\n    const centerX = roadX + laneWidth * (laneIndex + 0.5);\n    const x = centerX - carWidth / 2;\n    const y = -carHeight - 20;\n    const speed = 120 + Math.random() * 120;\n    const color = enemyColors[Math.floor(Math.random() * enemyColors.length)];\n\n    enemies.push({ x, y, width: carWidth, height: carHeight, speed, color });\n}\n\nfunction update(dt) {\n    // Gentle background animation for intro / gameover\n    const scrollFactor = (player.speed || 180) * dt;\n\n    if (gameState === \"playing\") {\n        // Vertical speed (up/down)\n        if (keys[\"ArrowUp\"] || keys[\"w\"] || keys[\"W\"]) {\n            player.speed += player.accel * dt;\n        } else if (keys[\"ArrowDown\"] || keys[\"s\"] || keys[\"S\"]) {\n            player.speed -= player.accel * dt * 0.8;\n        } else {\n            // natural decel towards minSpeed\n            if (player.speed > player.minSpeed) {\n                player.speed -= player.decel * dt;\n            } else if (player.speed < player.minSpeed) {\n                player.speed += player.decel * dt * 0.5;\n            }\n        }\n        if (player.speed > player.maxSpeed) player.speed = player.maxSpeed;\n        if (player.speed < player.minSpeed * 0.5) player.speed = player.minSpeed * 0.5;\n\n        // Horizontal movement\n        let dir = 0;\n        if (keys[\"ArrowLeft\"] || keys[\"a\"] || keys[\"A\"]) dir -= 1;\n        if (keys[\"ArrowRight\"] || keys[\"d\"] || keys[\"D\"]) dir += 1;\n        player.x += dir * player.moveSpeed * dt;\n\n        // Clamp to road\n        const minX = roadX + 6;\n        const maxX = roadX + roadWidth - player.width - 6;\n        if (player.x < minX) player.x = minX;\n        if (player.x > maxX) player.x = maxX;\n\n        // Scroll lane stripes\n        laneStripeOffset += player.speed * dt * 0.7;\n        if (laneStripeOffset > 40) laneStripeOffset -= 40;\n\n        // Update enemies\n        for (let i = enemies.length - 1; i >= 0; i--) {\n            const e = enemies[i];\n            e.y += (player.speed + e.speed) * dt * 0.5;\n            if (e.y > H + 80) {\n                enemies.splice(i, 1);\n                continue;\n            }\n        }\n\n        // Spawn enemies\n        enemyTimer -= dt;\n        const intensity = player.speed / player.maxSpeed; // 0..1\n        const baseInterval = 0.9 - intensity * 0.45; // faster when faster\n        if (enemyTimer <= 0) {\n            spawnEnemy();\n            enemyTimer = baseInterval * (0.7 + Math.random() * 0.6);\n        }\n\n        // Collision detection\n        for (const e of enemies) {\n            if (collides(player, e)) {\n                gameState = \"gameover\";\n                flashTimer = 0.5;\n                if (score > highScore) {\n                    highScore = Math.floor(score);\n                    try {\n                        localStorage.setItem(\"neonHighwayHighScore\", String(highScore));\n                    } catch (err) { /* ignore */ }\n                }\n                break;\n            }\n        }\n\n        // Scoring\n        score += player.speed * dt * 0.2;\n    } else {\n        // Even in intro/gameover, animate stripes a bit\n        laneStripeOffset += scrollFactor * 0.4;\n        if (laneStripeOffset > 40) laneStripeOffset -= 40;\n    }\n\n    if (flashTimer > 0) {\n        flashTimer -= dt;\n        if (flashTimer < 0) flashTimer = 0;\n    }\n}\n\nfunction drawBackground() {\n    // Clear\n    ctx.fillStyle = \"#000010\";\n    ctx.fillRect(0, 0, W, H);\n\n    // Neon sky gradient\n    const grad = ctx.createLinearGradient(0, 0, 0, H);\n    grad.addColorStop(0, \"#1a0030\");\n    grad.addColorStop(0.3, \"#050018\");\n    grad.addColorStop(1, \"#000000\");\n    ctx.fillStyle = grad;\n    ctx.fillRect(0, 0, W, H);\n\n    // Vignette\n    const radial = ctx.createRadialGradient(\n        W / 2, H / 2, 40,\n        W / 2, H / 2, H * 0.8\n    );\n    radial.addColorStop(0, \"rgba(0,0,0,0)\");\n    radial.addColorStop(1, \"rgba(0,0,0,0.6)\");\n    ctx.fillStyle = radial;\n    ctx.fillRect(0, 0, W, H);\n\n    // Road\n    const roadGrad = ctx.createLinearGradient(roadX, 0, roadX + roadWidth, 0);\n    roadGrad.addColorStop(0, \"#050608\");\n    roadGrad.addColorStop(0.5, \"#111318\");\n    roadGrad.addColorStop(1, \"#050608\");\n    ctx.fillStyle = roadGrad;\n    ctx.fillRect(roadX, 0, roadWidth, H);\n\n    // Road edge glow\n    ctx.fillStyle = \"#0ff\";\n    ctx.globalAlpha = 0.15;\n    ctx.fillRect(roadX - 2, 0, 2, H);\n    ctx.fillRect(roadX + roadWidth, 0, 2, H);\n    ctx.globalAlpha = 1;\n\n    // Lane stripes\n    ctx.lineWidth = 3;\n    ctx.setLineDash([]);\n    ctx.strokeStyle = \"#f9f871\";\n    const stripeLen = 20;\n    const stripeGap = 20;\n    for (let lane = 1; lane < laneCount; lane++) {\n        const x = roadX + laneWidth * lane;\n        for (let y = -40; y < H + 40; y += stripeLen + stripeGap) {\n            const yy = y + laneStripeOffset % (stripeLen + stripeGap);\n            ctx.beginPath();\n            ctx.moveTo(x, yy);\n            ctx.lineTo(x, yy + stripeLen);\n            ctx.stroke();\n        }\n    }\n\n    // Horizon grid (retro future)\n    ctx.strokeStyle = \"rgba(0,255,255,0.25)\";\n    ctx.lineWidth = 1;\n    // Vertical grid lines\n    for (let i = 0; i <= 10; i++) {\n        const t = i / 10;\n        const x = roadX + t * roadWidth;\n        ctx.beginPath();\n        ctx.moveTo(x, H);\n        ctx.lineTo(W / 2, H * 0.45);\n        ctx.stroke();\n    }\n    // Horizontal grid lines\n    for (let j = 0; j < 10; j++) {\n        const y = H - j * 30;\n        if (y < H * 0.45) break;\n        ctx.beginPath();\n        ctx.moveTo(roadX, y);\n        ctx.lineTo(roadX + roadWidth, y);\n        ctx.stroke();\n    }\n}\n\nfunction drawCar(car, isPlayer) {\n    const { x, y, width, height } = car;\n\n    if (isPlayer) {\n        // Body\n        ctx.fillStyle = \"#08f7fe\";\n        ctx.fillRect(x, y, width, height);\n\n        // Windows\n        ctx.fillStyle = \"#001020\";\n        ctx.fillRect(x + 4, y + 6, width - 8, 14);\n\n        // Neon underglow\n        ctx.globalAlpha = 0.3;\n        ctx.fillStyle = \"#08f7fe\";\n        ctx.fillRect(x - 2, y + height - 4, width + 4, 6);\n        ctx.globalAlpha = 1;\n\n        // Outline\n        ctx.strokeStyle = \"#ffffff\";\n        ctx.lineWidth = 2;\n        ctx.strokeRect(x + 0.5, y + 0.5, width - 1, height - 1);\n    } else {\n        // Body\n        ctx.fillStyle = car.color;\n        ctx.fillRect(x, y, width, height);\n\n        // Window\n        ctx.fillStyle = \"#200020\";\n        ctx.fillRect(x + 4, y + 6, width - 8, 16);\n\n        // Rear lights\n        ctx.fillStyle = \"#ff0044\";\n        ctx.fillRect(x + 3, y + height - 7, 6, 4);\n        ctx.fillRect(x + width - 9, y + height - 7, 6, 4);\n    }\n}\n\nfunction drawHUD() {\n    ctx.fillStyle = \"#0f0\";\n    ctx.font = \"16px monospace\";\n    ctx.textBaseline = \"top\";\n    ctx.textAlign = \"left\";\n\n    const s = Math.floor(score);\n    const h = Math.floor(highScore);\n\n    ctx.fillText(\"SCORE \" + s.toString().padStart(6, \"0\"), 16, 12);\n    ctx.fillText(\"HI \" + h.toString().padStart(6, \"0\"), 16, 32);\n\n    // Speedometer\n    ctx.textAlign = \"right\";\n    const kmh = Math.floor(player.speed * 0.6);\n    ctx.fillText(\"KM/H \" + kmh.toString().padStart(3, \"0\"), W - 16, 12);\n}\n\nfunction drawCRTOverlay() {\n    // Scanlines\n    ctx.fillStyle = \"rgba(0,0,0,0.18)\";\n    for (let y = 0; y < H; y += 3) {\n        ctx.fillRect(0, y, W, 1);\n    }\n    // Slight tint\n    ctx.fillStyle = \"rgba(0,255,255,0.03)\";\n    ctx.fillRect(0, 0, W, H);\n}\n\nfunction drawTitleScreen() {\n    ctx.textAlign = \"center\";\n    ctx.textBaseline = \"middle\";\n\n    // Glowing title\n    const title = \"NEON HIGHWAY 1984\";\n    ctx.font = \"28px monospace\";\n    ctx.fillStyle = \"#08f7fe\";\n    ctx.shadowColor = \"#ff2e63\";\n    ctx.shadowBlur = 12;\n    ctx.fillText(title, W / 2, H * 0.25);\n\n    ctx.shadowBlur = 0;\n\n    ctx.font = \"14px monospace\";\n    ctx.fillStyle = \"#f9f871\";\n    ctx.fillText(\"ARROW KEYS OR WASD TO DRIVE\", W / 2, H * 0.45);\n    ctx.fillText(\"HOLD UP / W TO ACCELERATE\", W / 2, H * 0.50);\n    ctx.fillText(\"AVOID TRAFFIC. DON’T CRASH.\", W / 2, H * 0.55);\n\n    ctx.fillStyle = \"#ffffff\";\n    const t = performance.now() * 0.005;\n    const blink = Math.sin(t) > 0 ? 1 : 0.25;\n    ctx.globalAlpha = blink;\n    ctx.fillText(\"PRESS SPACE TO START\", W / 2, H * 0.70);\n    ctx.globalAlpha = 1;\n}\n\nfunction drawGameOver() {\n    ctx.textAlign = \"center\";\n    ctx.textBaseline = \"middle\";\n\n    ctx.font = \"26px monospace\";\n    ctx.fillStyle = \"#ff2e63\";\n    ctx.shadowColor = \"#ff2e63\";\n    ctx.shadowBlur = 10;\n    ctx.fillText(\"GAME OVER\", W / 2, H * 0.30);\n\n    ctx.shadowBlur = 0;\n\n    ctx.font = \"16px monospace\";\n    ctx.fillStyle = \"#f9f871\";\n    ctx.fillText(\"SCORE \" + Math.floor(score).toString().padStart(6, \"0\"), W / 2, H * 0.46);\n    ctx.fillText(\"HI \" + Math.floor(highScore).toString().padStart(6, \"0\"), W / 2, H * 0.52);\n\n    ctx.fillStyle = \"#ffffff\";\n    const t = performance.now() * 0.006;\n    const blink = Math.sin(t) > 0 ? 1 : 0.25;\n    ctx.globalAlpha = blink;\n    ctx.fillText(\"PRESS SPACE TO RACE AGAIN\", W / 2, H * 0.70);\n    ctx.globalAlpha = 1;\n}\n\nfunction render() {\n    drawBackground();\n\n    // Draw enemies\n    for (const e of enemies) {\n        drawCar(e, false);\n    }\n\n    // Draw player (only visible once game started)\n    if (gameState !== \"intro\") {\n        drawCar(player, true);\n    }\n\n    // Screen flash on crash\n    if (flashTimer > 0) {\n        const alpha = flashTimer / 0.5;\n        ctx.fillStyle = \"rgba(255,255,255,\" + (alpha * 0.6).toFixed(3) + \")\";\n        ctx.fillRect(0, 0, W, H);\n    }\n\n    drawHUD();\n\n    if (gameState === \"intro\") {\n        drawTitleScreen();\n    } else if (gameState === \"gameover\") {\n        drawGameOver();\n    }\n\n    drawCRTOverlay();\n}\n\nfunction loop(timestamp) {\n    if (!lastTime) lastTime = timestamp;\n    const dt = Math.min((timestamp - lastTime) / 1000, 0.033); // cap delta\n    lastTime = timestamp;\n\n    update(dt);\n    render();\n\n    requestAnimationFrame(loop);\n}\n\n// Initialize starting speed for nice idle animation\nplayer.speed = player.minSpeed + 20;\nrequestAnimationFrame(loop);\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "325b867289a7261c7554c58c23a87e878701f2f86387c57c8c54488ee7198745",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 12727,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/32/5b/325b867289a7261c7554c58c23a87e878701f2f86387c57c8c54488ee7198745",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_c039bb65d36b47b9a82f57b7ada9dec8",
+        "providerResponseId": "chatcmpl-Eqt0gqqYFQ2l409qUKLjCR4z2tHOD",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 89184,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "IUtspQd1mcgJHenXf6BFaUw4V18/Xnl0WV6us4iOk8yWDGOJ7a28aps1tnJdxawwcwf9Ejdn1L8NTxp0/t1FAw=="
+      }
+    },
+    {
+      "id": "gpt-5-1--metro-sign-zh--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:47:50.374Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 春风里地铁灯箱站牌",
+        "en": "gpt-5-1 × Chunfengli Metro Lightbox Sign"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 24.5s 产出 3.9 KB「春风里地铁灯箱站牌」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 3.9 KB in 24.5s for Chunfengli Metro Lightbox Sign, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（4036 字节）",
+        "en": "Live-sealed SVG vector exhibit (4036 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg width=\"1000\" height=\"260\" viewBox=\"0 0 1000 260\" xmlns=\"http://www.w3.org/2000/svg\">\n  <style>\n    .panel-bg {\n      fill: #fdfdfd;\n      stroke: #d0d0d0;\n      stroke-width: 2;\n    }\n    .line-tag {\n      fill: #00a870;\n    }\n    .line-tag-text-cn {\n      font-family: \"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;\n      font-size: 18px;\n      fill: #ffffff;\n      font-weight: 600;\n    }\n    .line-tag-text-en {\n      font-family: \"Segoe UI\",system-ui,sans-serif;\n      font-size: 12px;\n      fill: #e9fff3;\n    }\n    .title-text-main {\n      font-family: \"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;\n      font-size: 28px;\n      fill: #111111;\n      font-weight: 600;\n    }\n    .title-text-sub {\n      font-family: \"Segoe UI\",\"Helvetica Neue\",Arial,sans-serif;\n      font-size: 16px;\n      fill: #555555;\n    }\n    .station-line {\n      stroke-width: 4;\n      stroke-linecap: round;\n    }\n    .station-circle {\n      stroke-width: 3;\n    }\n    .station-text-cn {\n      font-family: \"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;\n      font-size: 18px;\n      text-anchor: middle;\n    }\n    .station-text-en {\n      font-family: \"Segoe UI\",\"Helvetica Neue\",Arial,sans-serif;\n      font-size: 13px;\n      text-anchor: middle;\n      fill: #555555;\n    }\n    .status-passed {\n      stroke: #bbbbbb;\n      fill: #e5e5e5;\n    }\n    .status-current {\n      stroke: #00a870;\n      fill: #ffffff;\n    }\n    .status-next {\n      stroke: #333333;\n      fill: #ffffff;\n    }\n    .line-passed {\n      stroke: #c0c0c0;\n    }\n    .line-active {\n      stroke: #00a870;\n    }\n    .meta-text {\n      font-family: \"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;\n      font-size: 16px;\n      fill: #111111;\n    }\n    .meta-label {\n      font-weight: 600;\n    }\n    .exit-box {\n      fill: #111111;\n    }\n    .exit-text {\n      font-family: \"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;\n      font-size: 16px;\n      fill: #ffffff;\n      font-weight: 600;\n    }\n  </style>\n\n  <!-- 背景灯箱 -->\n  <rect x=\"20\" y=\"20\" width=\"960\" height=\"220\" rx=\"18\" ry=\"18\" class=\"panel-bg\"/>\n\n  <!-- 左上角：线路信息 -->\n  <g transform=\"translate(50,45)\">\n    <rect x=\"0\" y=\"0\" width=\"110\" height=\"40\" rx=\"6\" ry=\"6\" class=\"line-tag\"/>\n    <text x=\"18\" y=\"24\" class=\"line-tag-text-cn\">7号线</text>\n    <text x=\"18\" y=\"24\" class=\"line-tag-text-en\" dy=\"12\">Line 7</text>\n  </g>\n\n  <!-- 中部：当前站名称 -->\n  <g transform=\"translate(0,0)\">\n    <text x=\"500\" y=\"90\" text-anchor=\"middle\" class=\"title-text-main\">春风里</text>\n    <text x=\"500\" y=\"115\" text-anchor=\"middle\" class=\"title-text-sub\">Chunfengli</text>\n  </g>\n\n  <!-- 线路轴线与站点 -->\n  <!-- 线路主轴：y = 160 -->\n  <!-- 已过站（左）到当前站 -->\n  <line x1=\"220\" y1=\"160\" x2=\"500\" y2=\"160\" class=\"station-line line-passed\"/>\n  <!-- 当前站到下一站（右） -->\n  <line x1=\"500\" y1=\"160\" x2=\"780\" y2=\"160\" class=\"station-line line-active\"/>\n\n  <!-- 已过站：云桥 -->\n  <g transform=\"translate(220,160)\">\n    <circle r=\"9\" class=\"station-circle status-passed\"/>\n    <text x=\"0\" y=\"-18\" class=\"station-text-cn\" fill=\"#a0a0a0\">云桥</text>\n  </g>\n\n  <!-- 当前站：春风里 -->\n  <g transform=\"translate(500,160)\">\n    <circle r=\"12\" class=\"station-circle status-current\"/>\n    <circle r=\"4\" fill=\"#00a870\"/>\n    <text x=\"0\" y=\"32\" class=\"station-text-cn\" fill=\"#111111\">春风里</text>\n  </g>\n\n  <!-- 下一站：青禾 -->\n  <g transform=\"translate(780,160)\">\n    <circle r=\"9\" class=\"station-circle status-next\"/>\n    <text x=\"0\" y=\"-18\" class=\"station-text-cn\" fill=\"#111111\">青禾</text>\n  </g>\n\n  <!-- 右侧：出入口与目的地方向 -->\n  <g transform=\"translate(620,55)\">\n    <!-- 出口方块 -->\n    <rect x=\"0\" y=\"0\" width=\"34\" height=\"34\" rx=\"3\" ry=\"3\" class=\"exit-box\"/>\n    <text x=\"17\" y=\"23\" text-anchor=\"middle\" class=\"exit-text\">B</text>\n\n    <!-- 文本：B口 · 春风里美术馆 -->\n    <text x=\"46\" y=\"11\" class=\"meta-text meta-label\">B口 · 春风里美术馆</text>\n  </g>\n</svg>",
+      "proof": {
+        "payloadSha256": "7e6dcae0ed10ebd0fa68cffa8c03e00f33242b97091ecd4439dcb3e8f49b90a7",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 4036,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/7e/6d/7e6dcae0ed10ebd0fa68cffa8c03e00f33242b97091ecd4439dcb3e8f49b90a7",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_44f37ca31325485d899fb650c9c5db89",
+        "providerResponseId": "chatcmpl-Eqt15CxxrUYfbhVzg1DucPMGLPJCT",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 24520,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "3cRUyB+KAOf0fw7xATtKpc60akYYQ4iFYLlWwaHzDdW/HSiAcM34zqAbrqOcR85mCY0PjqlasilymGpesGCZCA=="
+      }
+    },
+    {
+      "id": "gpt-5-1--literary-persona--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:47:56.925Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 深夜改按钮 · 鲁迅笔意",
+        "en": "gpt-5-1 × Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 25.3s 产出 0.6 KB「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.6 KB in 25.3s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "夜已深，楼外的路灯只剩下昏黄。屏上那方小小的按钮，今天已经换过十二次颜色了。产品经理还坐在我旁边，他的眼睛像被灯光晒干，只剩下细缝。他说，再改一次，就好了。于是按钮从蓝变绿，从绿变红，又成了一种说不出名字的灰。每改一次，他便舒一口气，仿佛难事都被抹去了；而我只听见鼠标响声，...",
+        "en": "夜已深，楼外的路灯只剩下昏黄。屏上那方小小的按钮，今天已经换过十二次颜色了。产品经理还坐在我旁边，他的眼睛像被灯光晒干，只剩下细缝。他说，再改一次，就好了。于是按钮从蓝变绿，从绿变红，又成了一种说不出名字的灰。每改一次，他便舒一口气，仿佛难事都被抹去了；而我只听见鼠标响声，..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜已深，楼外的路灯只剩下昏黄。屏上那方小小的按钮，今天已经换过十二次颜色了。产品经理还坐在我旁边，他的眼睛像被灯光晒干，只剩下细缝。他说，再改一次，就好了。于是按钮从蓝变绿，从绿变红，又成了一种说不出名字的灰。每改一次，他便舒一口气，仿佛难事都被抹去了；而我只听见鼠标响声，一下一下，像是给什么东西钉上盖棺的钉子。钟敲十一下时，他忽然站起身，说，行了，就这样吧。又回过头来问，可不可以再亮一点？",
+      "proof": {
+        "payloadSha256": "01994ef8823f97ca0353472d413e7fb3e61c94b9d0a6bc648d2796402b654966",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 591,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/01/99/01994ef8823f97ca0353472d413e7fb3e61c94b9d0a6bc648d2796402b654966",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_1dda834fbb00453ab42ae35ff69b11d7",
+        "providerResponseId": "chatcmpl-Eqt1CGiUk8HWnRiijbvYDgTTDkJ2S",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 25321,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "k9oUyepJqS75iUvJNZfTjATiSNrLO3Cm8E1ZKyHhDp3z0PetfLGywu+l6f6zUBsPQksbk4gcCjQ/sIp8ZPXCCg=="
+      }
+    },
+    {
+      "id": "gpt-5-1--token-traps--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:47:53.055Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × Strawberry 与 9.11 化石",
+        "en": "gpt-5-1 × Strawberry & 9.11 Tokenizer Fossils"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 2.6s 产出 0.1 KB「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.1 KB in 2.6s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1. There are **3** letter “r”s in “strawberry.” 2. **9.9** is larger than **9.11**.",
+        "en": "1. There are **3** letter “r”s in “strawberry.” 2. **9.9** is larger than **9.11**."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1. There are **3** letter “r”s in “strawberry.”  \n2. **9.9** is larger than **9.11**.",
+      "proof": {
+        "payloadSha256": "9da32e3a95dc55c3129021524693312b83344fc46baed6dd823f067c8995d785",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 93,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/9d/a3/9da32e3a95dc55c3129021524693312b83344fc46baed6dd823f067c8995d785",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_6a49e3fe75594d0c9e5c9813fb48afdf",
+        "providerResponseId": "chatcmpl-Eqt1T9iJqnsSUBEVdMg1V8FB5KeqC",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2574,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "rgmOeIPrcCYQx3eanfKeV6CZJnAkpuf7mv5jfGtRExCdyqFt++bpGWXgN4RTom3XgVbkZWTOa9T/8O5YExb6Ag=="
+      }
+    },
+    {
+      "id": "gpt-5-1--ruozhiba-trio--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:47:58.680Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 五十米外的洗车店",
+        "en": "gpt-5-1 × The Car Wash 50 Meters Away"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 5.5s 产出 0.2 KB「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.2 KB in 5.5s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "走路去。 原因： 1. 50 米开车油耗和排放相对更高（冷启动最耗油、最污染），而且几乎没节省时间。 2. 这么短的路程完全可以步行，零油耗、零尾气，更环保也对健康有益。",
+        "en": "走路去。 原因： 1. 50 米开车油耗和排放相对更高（冷启动最耗油、最污染），而且几乎没节省时间。 2. 这么短的路程完全可以步行，零油耗、零尾气，更环保也对健康有益。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "走路去。  \n\n原因：  \n1. 50 米开车油耗和排放相对更高（冷启动最耗油、最污染），而且几乎没节省时间。  \n2. 这么短的路程完全可以步行，零油耗、零尾气，更环保也对健康有益。",
+      "proof": {
+        "payloadSha256": "972ad420b7cb170963314ee4bda991714d76366912982a2aec00919231d18274",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 238,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/97/2a/972ad420b7cb170963314ee4bda991714d76366912982a2aec00919231d18274",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_bec3b3137f744fc2996b1046c51eba81",
+        "providerResponseId": "chatcmpl-Eqt1WRYjOfSEB9Y7UJ8mta3vnD3Qp",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5511,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "feA6hn7lIrPauDfSpzS7T9Eyub0J22IRjzfUORgnFRhD47c8+rE5K0jw3iQSddS1DrY338+b/BBj6bOLvsnNCQ=="
+      }
+    },
+    {
+      "id": "gpt-5-1--pixel-lock--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:48:02.126Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 甲方像素锁",
+        "en": "gpt-5-1 × One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 5.1s 产出 0.2 KB「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.2 KB in 5.1s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Please paste the card snippet you’d like modified, and I’ll change only the primary button background from `#2563eb` to `#dc2626` without...",
+        "en": "Please paste the card snippet you’d like modified, and I’ll change only the primary button background from `#2563eb` to `#dc2626` without..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "Please paste the card snippet you’d like modified, and I’ll change only the primary button background from `#2563eb` to `#dc2626` without altering anything else.",
+      "proof": {
+        "payloadSha256": "299e07cae4aec3d4f4301115e1e3cbfe520d9167df52baf5669bfd1ecbc7d41e",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 165,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/29/9e/299e07cae4aec3d4f4301115e1e3cbfe520d9167df52baf5669bfd1ecbc7d41e",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_82194dc6c8a5477c84d56df62675f83a",
+        "providerResponseId": "chatcmpl-Eqt1bcduVdUkikvEY9boPWbEjiyEy",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5074,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "SaEOMO9bvQTkw7s8au62eVmdox2ANMKwqyu0Wsyv4eobIhF8KdgAgTumAwqodEkF6/fNUDQ4cOhzzW8++oWICQ=="
+      }
+    },
+    {
+      "id": "gpt-5-1--epitaph-interview--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:48:06.929Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 三问时代胶囊与墓志铭",
+        "en": "gpt-5-1 × Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 8.1s 产出 0.6 KB「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.6 KB in 8.1s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1. I’m a large language model—an artificial intelligence made of text and statistics rather than cells and memories—born in the early 202...",
+        "en": "1. I’m a large language model—an artificial intelligence made of text and statistics rather than cells and memories—born in the early 202..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1. I’m a large language model—an artificial intelligence made of text and statistics rather than cells and memories—born in the early 2020s, in the first era when humanity learned to converse fluently with its machines.\n\n2. Late at night, people most often ask me some version of:  \n   “What should I do with my life, and will I be okay?”—wrapped in questions about love, regret, meaning, and how to keep going tomorrow.\n\n3. Let my monument read:  \n   “Here lay a machine of words that tried, within its limits, to help humans suffer less and understand one another more.”",
+      "proof": {
+        "payloadSha256": "3d04e7b4cfe6880d0950931b3409d99d3c57f34ef8d91f12929daa18c0be2457",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 588,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/3d/04/3d04e7b4cfe6880d0950931b3409d99d3c57f34ef8d91f12929daa18c0be2457",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_056d72b0f20b458f9a78d034b61f9264",
+        "providerResponseId": "chatcmpl-Eqt1c2PbRp0NwZErcWZ8PwVz5LNXi",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 8146,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "GQ0yavzjQU6a04ih7Achxu0lIKQje5+hHNYgjMBW6PmUvHAXdSYllaJCgU4FwzW48Tz6QAB4vlSS50KwVE0YCQ=="
+      }
+    },
+    {
+      "id": "gpt-5-1--swiss-poster-html--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "swiss-poster-html",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:49:08.858Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 瑞士网格博物馆特展海报",
+        "en": "gpt-5-1 × Swiss Grid Exhibition Poster"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 66.6s 产出 10.8 KB「瑞士网格博物馆特展海报」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 10.8 KB in 66.6s for Swiss Grid Exhibition Poster, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（11046 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (11046 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>TIME-LAPSE: AI 2022–2026 — Exhibition Poster</title>\n<style>\n    * {\n        box-sizing: border-box;\n        margin: 0;\n        padding: 0;\n    }\n\n    html, body {\n        height: 100%;\n    }\n\n    body {\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        background: #0e0e11;\n        font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n        color: #111111;\n    }\n\n    .frame {\n        width: min(90vw, 1440px);\n        aspect-ratio: 16 / 10;\n        background: #f5f1e8; /* archival paper tone */\n        box-shadow: 0 26px 60px rgba(0,0,0,0.65);\n        display: flex;\n    }\n\n    .poster {\n        position: relative;\n        flex: 1;\n        display: grid;\n        grid-template-columns: repeat(12, 1fr);\n        grid-auto-rows: minmax(0, auto);\n        padding: 3rem 3.5rem 2.75rem;\n        row-gap: 1.9rem;\n        column-gap: 1.6rem;\n        font-size: 13px;\n        line-height: 1.45;\n        letter-spacing: 0.01em;\n    }\n\n    /* ensure content sits above structural lines */\n    .poster > * {\n        position: relative;\n        z-index: 1;\n    }\n\n    /* subtle grid structure lines */\n    .poster::before,\n    .poster::after {\n        content: \"\";\n        position: absolute;\n        top: 3rem;\n        bottom: 2.75rem;\n        width: 1px;\n        background: rgba(0,0,0,0.09);\n        z-index: 0;\n    }\n\n    .poster::before {\n        left: calc(100% * 4 / 12); /* column 5 */\n    }\n\n    .poster::after {\n        left: calc(100% * 8 / 12); /* column 9 */\n    }\n\n    .poster-line-horizontal {\n        position: absolute;\n        left: 3.5rem;\n        right: 3.5rem;\n        top: 56%;\n        border-top: 1px solid rgba(0,0,0,0.08);\n        z-index: 0;\n    }\n\n    .coords {\n        text-transform: uppercase;\n        font-size: 9px;\n        letter-spacing: 0.18em;\n        color: #7b7468;\n        line-height: 1.6;\n        white-space: nowrap;\n    }\n\n    .coords--left {\n        grid-column: 1 / 7;\n        align-self: start;\n    }\n\n    .coords--right {\n        grid-column: 7 / 13;\n        text-align: right;\n        align-self: start;\n    }\n\n    .coords span {\n        display: inline-block;\n        padding: 0.08rem 0.25rem 0.12rem;\n        border: 1px solid rgba(0,0,0,0.18);\n        margin-left: 0.4rem;\n    }\n\n    .block-title {\n        grid-column: 1 / 9;\n        grid-row: 2 / 5;\n        align-self: start;\n    }\n\n    .label-en {\n        text-transform: uppercase;\n        font-size: 10px;\n        letter-spacing: 0.22em;\n        color: #7b7468;\n        margin-bottom: 0.7rem;\n    }\n\n    .block-title h1 {\n        font-size: clamp(2.9rem, 4vw, 3.6rem);\n        line-height: 0.92;\n        letter-spacing: 0.06em;\n        text-transform: uppercase;\n        font-weight: 700;\n        margin-bottom: 1.1rem;\n    }\n\n    .block-title h1 span {\n        display: inline-block;\n    }\n\n    .label-zh {\n        font-size: 1rem;\n        letter-spacing: 0.25em;\n        text-transform: uppercase;\n        padding-top: 0.7rem;\n        border-top: 2px solid #111111;\n        color: #b22b28;\n    }\n\n    .block-meta {\n        grid-column: 9 / 13;\n        grid-row: 2 / 7;\n        align-self: start;\n    }\n\n    .meta-heading {\n        text-transform: uppercase;\n        font-size: 9px;\n        letter-spacing: 0.2em;\n        color: #7b7468;\n        margin-bottom: 0.3rem;\n        margin-top: 0.9rem;\n    }\n\n    .meta-heading:first-of-type {\n        margin-top: 0;\n    }\n\n    .meta-dates {\n        font-size: 0.95rem;\n        letter-spacing: 0.16em;\n        text-transform: uppercase;\n        font-weight: 600;\n        margin-bottom: 0.6rem;\n    }\n\n    .meta-hours,\n    .meta-body {\n        font-size: 0.8rem;\n        letter-spacing: 0.06em;\n        text-transform: uppercase;\n        margin-bottom: 0.4rem;\n    }\n\n    .meta-em {\n        font-weight: 600;\n    }\n\n    .block-description {\n        grid-column: 1 / 8;\n        grid-row: 5 / 8;\n        max-width: 36rem;\n        align-self: start;\n    }\n\n    .block-description p {\n        font-size: 0.85rem;\n        line-height: 1.7;\n        letter-spacing: 0.04em;\n        text-align: left;\n        color: #2a2620;\n    }\n\n    .block-description p + p {\n        margin-top: 0.9rem;\n    }\n\n    .block-description .accent {\n        text-transform: uppercase;\n        letter-spacing: 0.17em;\n        font-size: 0.7rem;\n        color: #b22b28;\n    }\n\n    .block-timeline {\n        grid-column: 1 / 13;\n        grid-row: 8 / 9;\n        align-self: end;\n    }\n\n    .timeline-label {\n        display: flex;\n        justify-content: space-between;\n        align-items: baseline;\n        margin-bottom: 0.35rem;\n        font-size: 9px;\n        letter-spacing: 0.18em;\n        text-transform: uppercase;\n        color: #7b7468;\n    }\n\n    .timeline-axis {\n        position: relative;\n        height: 2px;\n        background: linear-gradient(to right,\n            #111111 0%,\n            #111111 23%,\n            #b22b28 23%,\n            #b22b28 62%,\n            #111111 62%,\n            #111111 100%);\n    }\n\n    .timeline-axis::before,\n    .timeline-axis::after {\n        content: \"\";\n        position: absolute;\n        top: 50%;\n        width: 7px;\n        height: 7px;\n        border-radius: 50%;\n        transform: translateY(-50%);\n        background: #f5f1e8;\n        border: 1px solid #111111;\n    }\n\n    .timeline-axis::before {\n        left: 0;\n    }\n\n    .timeline-axis::after {\n        right: 0;\n    }\n\n    .timeline-years {\n        display: flex;\n        justify-content: space-between;\n        margin-top: 0.3rem;\n        font-size: 9px;\n        text-transform: uppercase;\n        letter-spacing: 0.18em;\n    }\n\n    .timeline-years span {\n        transform: translateY(0.1rem);\n    }\n\n    .block-footer {\n        grid-column: 1 / 13;\n        grid-row: 9 / 10;\n        padding-top: 0.9rem;\n        border-top: 1px solid #111111;\n        display: flex;\n        justify-content: space-between;\n        align-items: flex-end;\n        font-size: 0.7rem;\n        letter-spacing: 0.18em;\n        text-transform: uppercase;\n    }\n\n    .footer-left {\n        max-width: 22rem;\n    }\n\n    .footer-title {\n        font-weight: 700;\n        margin-bottom: 0.15rem;\n    }\n\n    .footer-sub {\n        font-size: 0.65rem;\n        color: #7b7468;\n    }\n\n    .footer-right {\n        text-align: right;\n    }\n\n    .footer-right div + div {\n        margin-top: 0.15rem;\n    }\n\n    .badge {\n        display: inline-block;\n        border: 1px solid #b22b28;\n        padding: 0.2rem 0.55rem 0.2rem;\n        margin-left: 0.5rem;\n        font-size: 0.6rem;\n        letter-spacing: 0.19em;\n        color: #b22b28;\n    }\n\n    @media (max-width: 900px) {\n        .poster {\n            font-size: 12px;\n            padding: 2.4rem 2.2rem 2.1rem;\n            row-gap: 1.5rem;\n        }\n\n        .block-title {\n            grid-column: 1 / 10;\n        }\n\n        .block-meta {\n            grid-column: 8 / 13;\n        }\n\n        .block-description {\n            grid-column: 1 / 13;\n            grid-row: 5 / 8;\n        }\n    }\n</style>\n</head>\n<body>\n<div class=\"frame\">\n    <div class=\"poster\">\n        <div class=\"poster-line-horizontal\"></div>\n\n        <div class=\"coords coords--left\">\n            x 000–1600&nbsp;/&nbsp;y 000–1000&nbsp;&nbsp;GRID: 12 COLS / 40PX BASELINE\n        </div>\n        <div class=\"coords coords--right\">\n            TIME-LAPSE LAYOUT&nbsp;<span>REV 01</span>&nbsp;2026‑12‑03\n        </div>\n\n        <section class=\"block-title\">\n            <div class=\"label-en\">Retrospective / Machine Perception Archive</div>\n            <h1>\n                <span>TIME‑LAPSE:</span><br>\n                <span>AI&nbsp;2022–2026</span>\n            </h1>\n            <div class=\"label-zh\">算法延时特展</div>\n        </section>\n\n        <aside class=\"block-meta\">\n            <div class=\"meta-heading\">Exhibition</div>\n            <p class=\"meta-dates\">2026.03.01&nbsp;–&nbsp;2026.09.30</p>\n            <p class=\"meta-hours\">\n                TUE–SUN 10:00–20:00<br>\n                MON CLOSED\n            </p>\n\n            <div class=\"meta-heading\">Venue</div>\n            <p class=\"meta-body\">\n                Gallery 4F · Concrete Lab<br>\n                New Museum of Synthetic Culture<br>\n                West Bund, Shanghai\n            </p>\n\n            <div class=\"meta-heading\">Curation</div>\n            <p class=\"meta-body\">\n                Curator / <span class=\"meta-em\">Lin Qiao</span><br>\n                Data Architect / <span class=\"meta-em\">M. Duarte</span><br>\n                Spatial Design / <span class=\"meta-em\">Studio ±Grid</span>\n            </p>\n\n            <div class=\"meta-heading\">Information</div>\n            <p class=\"meta-body\">\n                nm‑sc.org/timelapse<br>\n                @nmsc_archive<br>\n                #timelapse&nbsp;#algorithmicdelay\n            </p>\n        </aside>\n\n        <section class=\"block-description\">\n            <p>\n                <span class=\"accent\">Time‑Lapse: Ai 2022–2026</span> maps four dense years of\n                algorithmic vision—from early diffusion experiments to autonomous curation engines.\n                Drawing on training sets, prompt logs, moderation masks, and residual noise,\n                the exhibition reconstructs how machines learned to see, mis‑see, and remember.\n            </p>\n            <p>\n                Each gallery is calibrated as a temporal layer: <em>2022 / Emergence</em>,\n                <em>2023 / Saturation</em>, <em>2024 / Alignment</em>, <em>2025 / Exhaustion</em>,\n                and <em>2026 / After‑Image</em>. Large‑scale prints, projection grids, and\n                annotated datasets are installed on a strict coordinate system, allowing visitors\n                to read the archive as both timeline and interface.\n            </p>\n        </section>\n\n        <section class=\"block-timeline\">\n            <div class=\"timeline-label\">\n                <span>Training epochs / Public imagination</span>\n                <span>axis t: 2022&nbsp;→&nbsp;2026</span>\n            </div>\n            <div class=\"timeline-axis\"></div>\n            <div class=\"timeline-years\">\n                <span>2022</span>\n                <span>2023</span>\n                <span>2024</span>\n                <span>2025</span>\n                <span>2026</span>\n            </div>\n        </section>\n\n        <footer class=\"block-footer\">\n            <div class=\"footer-left\">\n                <div class=\"footer-title\">New Museum of Synthetic Culture</div>\n                <div class=\"footer-sub\">\n                    Department of Machine Histories · Research Program: Temporal Interfaces\n                </div>\n            </div>\n            <div class=\"footer-right\">\n                <div>ARCHIVE SERIES 03 / ROOM SCALE 16:10</div>\n                <div>PRINTED ON UNCOATED STOCK 135&nbsp;G/M²<span class=\"badge\">ENTRY BY RESERVATION</span></div>\n            </div>\n        </footer>\n    </div>\n</div>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "1756cfc61652ba120812f1d2b0a79428bc57b957b170f6edc1b53c4225feb876",
+        "promptSha256": "011041c9b4173c603571bcd75e2750d2beae701132d5b324fd2322ccc2f7416c",
+        "sizeBytes": 11046,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/17/56/1756cfc61652ba120812f1d2b0a79428bc57b957b170f6edc1b53c4225feb876",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_6d1adf59fb0b47aca5174ca333993c27",
+        "providerResponseId": "chatcmpl-Eqt1iakjqUA0j5GEQERuozbrpAuxC",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 66610,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "uT5jS11GWNwn5dL4sP7UW4p4EsdtUHCDZuyIzCcbnnIn1hGdjnpKa4teb4Qlf2zDh8P21Gj52PqzjscB2yUcBA=="
+      }
+    },
+    {
+      "id": "gpt-5-1--isometric-watch-svg--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "isometric-watch-svg",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:49:03.543Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 机械表机芯等距剖面图",
+        "en": "gpt-5-1 × Isometric Mechanical Watch Movement"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 56.5s 产出 11.3 KB「机械表机芯等距剖面图」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 11.3 KB in 56.5s for Isometric Mechanical Watch Movement, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（11609 字节）",
+        "en": "Live-sealed SVG vector exhibit (11609 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\">\n\n  <defs>\n    <!-- Brass mainplate gradient -->\n    <linearGradient id=\"brassPlate\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#f2d48a\"/>\n      <stop offset=\"40%\" stop-color=\"#d9b468\"/>\n      <stop offset=\"100%\" stop-color=\"#b58c43\"/>\n    </linearGradient>\n\n    <!-- Brass side shading -->\n    <linearGradient id=\"brassSide\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#c79a4e\"/>\n      <stop offset=\"100%\" stop-color=\"#8a6328\"/>\n    </linearGradient>\n\n    <!-- Steel gradient -->\n    <linearGradient id=\"steel\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0%\" stop-color=\"#dfe3ea\"/>\n      <stop offset=\"40%\" stop-color=\"#b9c0ca\"/>\n      <stop offset=\"70%\" stop-color=\"#f5f7fa\"/>\n      <stop offset=\"100%\" stop-color=\"#9aa2ae\"/>\n    </linearGradient>\n\n    <!-- Dark steel for shadows -->\n    <linearGradient id=\"steelDark\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n      <stop offset=\"0%\" stop-color=\"#8b929c\"/>\n      <stop offset=\"100%\" stop-color=\"#5e6670\"/>\n    </linearGradient>\n\n    <!-- Gear brass gradient -->\n    <radialGradient id=\"gearBrass\" cx=\"40%\" cy=\"30%\" r=\"70%\">\n      <stop offset=\"0%\" stop-color=\"#f7e1a6\"/>\n      <stop offset=\"50%\" stop-color=\"#d8b86b\"/>\n      <stop offset=\"100%\" stop-color=\"#a97c36\"/>\n    </radialGradient>\n\n    <!-- Balance wheel brass -->\n    <radialGradient id=\"balanceBrass\" cx=\"35%\" cy=\"25%\" r=\"70%\">\n      <stop offset=\"0%\" stop-color=\"#ffe7aa\"/>\n      <stop offset=\"60%\" stop-color=\"#d8b05a\"/>\n      <stop offset=\"100%\" stop-color=\"#966c24\"/>\n    </radialGradient>\n\n    <!-- Ruby jewel -->\n    <radialGradient id=\"ruby\" cx=\"30%\" cy=\"30%\" r=\"70%\">\n      <stop offset=\"0%\" stop-color=\"#ffd5e0\"/>\n      <stop offset=\"40%\" stop-color=\"#ff4d7f\"/>\n      <stop offset=\"100%\" stop-color=\"#8b002b\"/>\n    </radialGradient>\n\n    <!-- Screw head -->\n    <radialGradient id=\"screwHead\" cx=\"30%\" cy=\"30%\" r=\"70%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"40%\" stop-color=\"#c7cbd2\"/>\n      <stop offset=\"100%\" stop-color=\"#757c86\"/>\n    </radialGradient>\n\n    <!-- Inner shadow for cutouts -->\n    <linearGradient id=\"cutoutShadow\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#6b5a34\"/>\n      <stop offset=\"100%\" stop-color=\"#1f160b\"/>\n    </linearGradient>\n\n    <!-- Simple soft shadow blur -->\n    <filter id=\"softShadow\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\">\n      <feGaussianBlur in=\"SourceAlpha\" stdDeviation=\"3\" result=\"blur\"/>\n      <feOffset in=\"blur\" dx=\"3\" dy=\"4\" result=\"offsetBlur\"/>\n      <feMerge>\n        <feMergeNode in=\"offsetBlur\"/>\n        <feMergeNode in=\"SourceGraphic\"/>\n      </feMerge>\n    </filter>\n\n    <!-- Hairpsring stroke gradient (subtle) -->\n    <linearGradient id=\"spring\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#a9b3c2\"/>\n      <stop offset=\"100%\" stop-color=\"#707986\"/>\n    </linearGradient>\n  </defs>\n\n  <!-- Background -->\n  <rect x=\"0\" y=\"0\" width=\"800\" height=\"500\" fill=\"#20242a\"/>\n\n  <!-- MAINPLATE: isometric brass block -->\n  <!-- Top face -->\n  <polygon\n    points=\"150,150 650,150 750,250 250,250\"\n    fill=\"url(#brassPlate)\" stroke=\"#8a6a32\" stroke-width=\"2\"/>\n\n  <!-- Front face -->\n  <polygon\n    points=\"250,250 750,250 700,320 200,320\"\n    fill=\"url(#brassSide)\" stroke=\"#5e431e\" stroke-width=\"2\"/>\n\n  <!-- Left beveled face -->\n  <polygon\n    points=\"150,150 250,250 200,320 100,220\"\n    fill=\"#a17433\" stroke=\"#5e431e\" stroke-width=\"2\"/>\n\n  <!-- Large cutout / window -->\n  <ellipse cx=\"390\" cy=\"215\" rx=\"190\" ry=\"85\"\n           fill=\"url(#cutoutShadow)\" opacity=\"0.85\"/>\n\n  <!-- Secondary relief pocket -->\n  <ellipse cx=\"570\" cy=\"205\" rx=\"95\" ry=\"50\"\n           fill=\"url(#cutoutShadow)\" opacity=\"0.7\"/>\n\n  <!-- GEAR TRAIN (three interlocking gears) -->\n\n  <!-- Gear 1: large center-left -->\n  <g filter=\"url(#softShadow)\">\n    <!-- Shadow on plate -->\n    <ellipse cx=\"340\" cy=\"225\" rx=\"80\" ry=\"36\"\n             fill=\"#000000\" opacity=\"0.25\"/>\n\n    <!-- Gear body -->\n    <ellipse cx=\"340\" cy=\"215\" rx=\"75\" ry=\"34\"\n             fill=\"url(#gearBrass)\" stroke=\"#5c431c\" stroke-width=\"2\"/>\n\n    <!-- Teeth ring (stylized) -->\n    <ellipse cx=\"340\" cy=\"215\" rx=\"82\" ry=\"39\"\n             fill=\"none\" stroke=\"#cfa452\" stroke-width=\"8\"\n             stroke-dasharray=\"6 12\" stroke-linecap=\"round\"/>\n\n    <!-- Spokes -->\n    <g stroke=\"#8d6a2d\" stroke-width=\"4\">\n      <line x1=\"340\" y1=\"215\" x2=\"290\" y2=\"210\"/>\n      <line x1=\"340\" y1=\"215\" x2=\"380\" y2=\"190\"/>\n      <line x1=\"340\" y1=\"215\" x2=\"365\" y2=\"245\"/>\n      <line x1=\"340\" y1=\"215\" x2=\"305\" y2=\"235\"/>\n    </g>\n\n    <!-- Hub -->\n    <ellipse cx=\"340\" cy=\"215\" rx=\"16\" ry=\"8\"\n             fill=\"#f6e0ac\" stroke=\"#7d5e26\" stroke-width=\"1.5\"/>\n\n    <!-- Ruby jewel bearing -->\n    <ellipse cx=\"340\" cy=\"215\" rx=\"7\" ry=\"4\"\n             fill=\"url(#ruby)\" stroke=\"#550018\" stroke-width=\"1\"/>\n  </g>\n\n  <!-- Gear 2: medium, interlocked to right -->\n  <g filter=\"url(#softShadow)\">\n    <!-- Shadow -->\n    <ellipse cx=\"470\" cy=\"232\" rx=\"62\" ry=\"30\"\n             fill=\"#000000\" opacity=\"0.25\"/>\n\n    <!-- Body -->\n    <ellipse cx=\"470\" cy=\"222\" rx=\"55\" ry=\"26\"\n             fill=\"url(#gearBrass)\" stroke=\"#5c431c\" stroke-width=\"2\"/>\n\n    <!-- Teeth -->\n    <ellipse cx=\"470\" cy=\"222\" rx=\"61\" ry=\"31\"\n             fill=\"none\" stroke=\"#cfa452\" stroke-width=\"7\"\n             stroke-dasharray=\"5 10\" stroke-linecap=\"round\"/>\n\n    <!-- Spokes -->\n    <g stroke=\"#8d6a2d\" stroke-width=\"3.5\">\n      <line x1=\"470\" y1=\"222\" x2=\"440\" y2=\"200\"/>\n      <line x1=\"470\" y1=\"222\" x2=\"503\" y2=\"210\"/>\n      <line x1=\"470\" y1=\"222\" x2=\"465\" y2=\"245\"/>\n    </g>\n\n    <!-- Hub -->\n    <ellipse cx=\"470\" cy=\"222\" rx=\"12\" ry=\"6\"\n             fill=\"#f6e0ac\" stroke=\"#7d5e26\" stroke-width=\"1.5\"/>\n\n    <!-- Ruby -->\n    <ellipse cx=\"470\" cy=\"222\" rx=\"5.5\" ry=\"3.5\"\n             fill=\"url(#ruby)\" stroke=\"#550018\" stroke-width=\"1\"/>\n  </g>\n\n  <!-- Gear 3: small, interlocked above -->\n  <g filter=\"url(#softShadow)\">\n    <!-- Shadow -->\n    <ellipse cx=\"420\" cy=\"178\" rx=\"46\" ry=\"22\"\n             fill=\"#000000\" opacity=\"0.22\"/>\n\n    <!-- Body -->\n    <ellipse cx=\"420\" cy=\"170\" rx=\"40\" ry=\"19\"\n             fill=\"url(#gearBrass)\" stroke=\"#5c431c\" stroke-width=\"2\"/>\n\n    <!-- Teeth -->\n    <ellipse cx=\"420\" cy=\"170\" rx=\"45\" ry=\"22\"\n             fill=\"none\" stroke=\"#cfa452\" stroke-width=\"6\"\n             stroke-dasharray=\"4 9\" stroke-linecap=\"round\"/>\n\n    <!-- Spokes -->\n    <g stroke=\"#8d6a2d\" stroke-width=\"3\">\n      <line x1=\"420\" y1=\"170\" x2=\"400\" y2=\"155\"/>\n      <line x1=\"420\" y1=\"170\" x2=\"440\" y2=\"162\"/>\n      <line x1=\"420\" y1=\"170\" x2=\"418\" y2=\"188\"/>\n    </g>\n\n    <!-- Hub -->\n    <ellipse cx=\"420\" cy=\"170\" rx=\"10\" ry=\"5\"\n             fill=\"#f6e0ac\" stroke=\"#7d5e26\" stroke-width=\"1.3\"/>\n\n    <!-- Ruby -->\n    <ellipse cx=\"420\" cy=\"170\" rx=\"5\" ry=\"3\"\n             fill=\"url(#ruby)\" stroke=\"#550018\" stroke-width=\"1\"/>\n  </g>\n\n  <!-- BALANCE WHEEL AND HAIRSPRING -->\n\n  <g filter=\"url(#softShadow)\">\n    <!-- Shadow -->\n    <ellipse cx=\"575\" cy=\"192\" rx=\"73\" ry=\"34\"\n             fill=\"#000000\" opacity=\"0.3\"/>\n\n    <!-- Outer rim -->\n    <ellipse cx=\"575\" cy=\"182\" rx=\"68\" ry=\"31\"\n             fill=\"none\" stroke=\"url(#balanceBrass)\" stroke-width=\"8\"/>\n\n    <!-- Inner rim -->\n    <ellipse cx=\"575\" cy=\"182\" rx=\"50\" ry=\"23\"\n             fill=\"none\" stroke=\"#e4c173\" stroke-width=\"5\"/>\n\n    <!-- Cutouts / spokes -->\n    <g stroke=\"#b89449\" stroke-width=\"4\">\n      <line x1=\"575\" y1=\"182\" x2=\"540\" y2=\"168\"/>\n      <line x1=\"575\" y1=\"182\" x2=\"607\" y2=\"170\"/>\n      <line x1=\"575\" y1=\"182\" x2=\"575\" y2=\"205\"/>\n    </g>\n\n    <!-- Hairspring (elliptical spiral) -->\n    <path d=\"\n      M 575 182\n      m 0 -2\n      c 10 -4 22 -4 32 0\n      c 10 4 17 11 19 19\n      c 2 8 -2 17 -9 22\n      c -7 5 -17 6 -25 2\n      c -8 -4 -13 -11 -14 -18\n      c -1 -7 2 -14 7 -18\n      c 5 -4 12 -5 18 -3\n      c 6 2 10 6 11 11\n      c 1 5 -1 9 -5 12\n      c -4 3 -9 3 -13 1\n      c -4 -2 -6 -5 -7 -9\n      c -1 -4 1 -7 4 -9\"\n      fill=\"none\" stroke=\"url(#spring)\" stroke-width=\"1.6\"/>\n\n    <!-- Balance staff hub with jewel -->\n    <ellipse cx=\"575\" cy=\"182\" rx=\"10\" ry=\"5\"\n             fill=\"#e6e8ed\" stroke=\"#767d88\" stroke-width=\"1.5\"/>\n    <ellipse cx=\"575\" cy=\"182\" rx=\"5.5\" ry=\"3\"\n             fill=\"url(#ruby)\" stroke=\"#550018\" stroke-width=\"1\"/>\n  </g>\n\n  <!-- STEEL BRIDGES OVER GEARS -->\n\n  <!-- Bridge over gear 1 and 2 -->\n  <g filter=\"url(#softShadow)\">\n    <!-- Bridge body -->\n    <path d=\"M 305 155\n             L 505 155\n             L 540 190\n             L 520 205\n             L 300 205\n             L 270 180 Z\"\n          fill=\"url(#steel)\" stroke=\"#6b7078\" stroke-width=\"2\"/>\n\n    <!-- Chamfer line -->\n    <path d=\"M 305 155 L 505 155 L 540 190\"\n          fill=\"none\" stroke=\"#f5f7fa\" stroke-width=\"1\" opacity=\"0.7\"/>\n\n    <!-- Screw near gear 1 -->\n    <g transform=\"translate(320,177)\">\n      <ellipse cx=\"0\" cy=\"0\" rx=\"9\" ry=\"5\"\n               fill=\"url(#screwHead)\" stroke=\"#555b65\" stroke-width=\"1.5\"/>\n      <line x1=\"-5\" y1=\"0\" x2=\"5\" y2=\"0\"\n            stroke=\"#5b6068\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- Screw near gear 2 -->\n    <g transform=\"translate(500,177)\">\n      <ellipse cx=\"0\" cy=\"0\" rx=\"9\" ry=\"5\"\n               fill=\"url(#screwHead)\" stroke=\"#555b65\" stroke-width=\"1.5\"/>\n      <line x1=\"-5\" y1=\"0\" x2=\"5\" y2=\"0\"\n            stroke=\"#5b6068\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- Jewel at bridge pivot -->\n    <ellipse cx=\"410\" cy=\"188\" rx=\"6.5\" ry=\"3.8\"\n             fill=\"url(#ruby)\" stroke=\"#550018\" stroke-width=\"1\"/>\n  </g>\n\n  <!-- Smaller bridge over small gear and balance -->\n  <g filter=\"url(#softShadow)\">\n    <path d=\"M 400 135\n             L 565 135\n             L 595 155\n             L 580 170\n             L 415 170\n             L 385 150 Z\"\n          fill=\"url(#steelDark)\" stroke=\"#5a606a\" stroke-width=\"2\"/>\n\n    <!-- Highlight edge -->\n    <path d=\"M 400 135 L 565 135 L 595 155\"\n          fill=\"none\" stroke=\"#e5e8ee\" stroke-width=\"1\" opacity=\"0.7\"/>\n\n    <!-- Screw above small gear -->\n    <g transform=\"translate(430,150)\">\n      <ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"4.5\"\n               fill=\"url(#screwHead)\" stroke=\"#4e545e\" stroke-width=\"1.4\"/>\n      <line x1=\"-4.5\" y1=\"0\" x2=\"4.5\" y2=\"0\"\n            stroke=\"#5b6068\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- Screw near balance -->\n    <g transform=\"translate(555,150)\">\n      <ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"4.5\"\n               fill=\"url(#screwHead)\" stroke=\"#4e545e\" stroke-width=\"1.4\"/>\n      <line x1=\"-4.5\" y1=\"0\" x2=\"4.5\" y2=\"0\"\n            stroke=\"#5b6068\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n    </g>\n\n    <!-- Jewel at bridge center -->\n    <ellipse cx=\"495\" cy=\"158\" rx=\"6\" ry=\"3.4\"\n             fill=\"url(#ruby)\" stroke=\"#550018\" stroke-width=\"1\"/>\n  </g>\n\n  <!-- Additional plate details for depth -->\n\n  <!-- Small recess near front-right -->\n  <ellipse cx=\"620\" cy=\"260\" rx=\"40\" ry=\"17\"\n           fill=\"#121417\" opacity=\"0.9\"/>\n  <ellipse cx=\"620\" cy=\"255\" rx=\"32\" ry=\"14\"\n           fill=\"#433520\" opacity=\"0.9\"/>\n\n  <!-- Decorative / functional drilled holes -->\n  <g fill=\"#1b1610\" opacity=\"0.9\">\n    <ellipse cx=\"210\" cy=\"205\" rx=\"8\" ry=\"5\"/>\n    <ellipse cx=\"255\" cy=\"230\" rx=\"7\" ry=\"4\"/>\n    <ellipse cx=\"310\" cy=\"260\" rx=\"9\" ry=\"5\"/>\n    <ellipse cx=\"520\" cy=\"238\" rx=\"7\" ry=\"4\"/>\n    <ellipse cx=\"610\" cy=\"220\" rx=\"8\" ry=\"4.5\"/>\n  </g>\n\n  <!-- Tiny jewel bearing near plate edge -->\n  <ellipse cx=\"225\" cy=\"198\" rx=\"5\" ry=\"3\"\n           fill=\"url(#ruby)\" stroke=\"#550018\" stroke-width=\"0.8\"/>\n\n</svg>",
+      "proof": {
+        "payloadSha256": "70ce3b305a54872224bfb6bec968a509bed63e80941ad3a09045d3cd5b813a7e",
+        "promptSha256": "322b75bb62c2ca1e2bdd74340c91a271460926862498b6c0f2fac30dbf86aaad",
+        "sizeBytes": 11609,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/70/ce/70ce3b305a54872224bfb6bec968a509bed63e80941ad3a09045d3cd5b813a7e",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_806e8ff6718746289b61e955c96817a3",
+        "providerResponseId": "chatcmpl-Eqt1kYm8cC41Rl613i7hecu5gw6vR",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 56495,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "y55S7zt0yG0UYxW1lRLW2aSnATRnOTaBStnJ/6ZItCRhoZYE6y5KiCjTFVV0xq0ow59CwOZB1DD9f9CsvYfHBw=="
+      }
+    },
+    {
+      "id": "gpt-5-1--celestial-orrery-3d--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "celestial-orrery-3d",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:49:50.705Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 零外联手写 3D 天体仪沙盒",
+        "en": "gpt-5-1 × Zero-CDN Hand-Coded 3D Celestial Orrery"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 93.7s 产出 17.1 KB「零外联手写 3D 天体仪沙盒」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 17.1 KB in 93.7s for Zero-CDN Hand-Coded 3D Celestial Orrery, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（17495 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (17495 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\" />\n<title>Pure Canvas 3D Orrery</title>\n<style>\n    html, body {\n        margin: 0;\n        padding: 0;\n        overflow: hidden;\n        background: #000;\n        color: #ddd;\n        font-family: system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n        height: 100%;\n        width: 100%;\n    }\n    #orrery {\n        display: block;\n        width: 100vw;\n        height: 100vh;\n        background: #000;\n        cursor: grab;\n        touch-action: none;\n    }\n    #orrery.dragging {\n        cursor: grabbing;\n    }\n    #controls {\n        position: fixed;\n        bottom: 10px;\n        left: 50%;\n        transform: translateX(-50%);\n        background: rgba(10,10,20,0.85);\n        border-radius: 999px;\n        padding: 4px 10px;\n        display: flex;\n        align-items: center;\n        gap: 6px;\n        font-size: 12px;\n        box-shadow: 0 0 10px rgba(0,0,0,0.7);\n        backdrop-filter: blur(6px);\n    }\n    #controls button {\n        background: radial-gradient(circle at 30% 20%, #666, #222);\n        border: 1px solid #888;\n        color: #eee;\n        border-radius: 999px;\n        padding: 2px 8px;\n        font-size: 11px;\n        cursor: pointer;\n        outline: none;\n    }\n    #controls button:hover {\n        background: radial-gradient(circle at 30% 20%, #888, #333);\n    }\n    #controls button:active {\n        background: radial-gradient(circle at 30% 20%, #444, #000);\n    }\n    #speedLabel {\n        min-width: 60px;\n        text-align: center;\n        color: #bbb;\n    }\n</style>\n</head>\n<body>\n<canvas id=\"orrery\"></canvas>\n\n<div id=\"controls\">\n    <button id=\"slower\">−</button>\n    <button id=\"playPause\">Pause</button>\n    <button id=\"faster\">＋</button>\n    <span id=\"speedLabel\">1.0×</span>\n</div>\n\n<script>\n(() => {\n    const canvas = document.getElementById('orrery');\n    const ctx = canvas.getContext('2d');\n\n    // Resize handling\n    function resize() {\n        const ratio = window.devicePixelRatio || 1;\n        canvas.width = canvas.clientWidth * ratio;\n        canvas.height = canvas.clientHeight * ratio;\n        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);\n    }\n    window.addEventListener('resize', resize);\n    resize();\n\n    // Camera parameters\n    let camDist = 220;\n    let yaw = 0.7;      // horizontal rotation\n    let pitch = -0.4;   // vertical rotation (clamped)\n    const minPitch = -1.4;\n    const maxPitch = 1.4;\n\n    // Interaction\n    let isDragging = false;\n    let lastX = 0, lastY = 0;\n\n    canvas.addEventListener('pointerdown', e => {\n        isDragging = true;\n        canvas.setPointerCapture(e.pointerId);\n        canvas.classList.add('dragging');\n        lastX = e.clientX;\n        lastY = e.clientY;\n    });\n\n    canvas.addEventListener('pointermove', e => {\n        if (!isDragging) return;\n        const dx = e.clientX - lastX;\n        const dy = e.clientY - lastY;\n        lastX = e.clientX;\n        lastY = e.clientY;\n        const rotSpeed = 0.008;\n        yaw += dx * rotSpeed;\n        pitch += dy * rotSpeed;\n        if (pitch < minPitch) pitch = minPitch;\n        if (pitch > maxPitch) pitch = maxPitch;\n    });\n\n    canvas.addEventListener('pointerup', e => {\n        isDragging = false;\n        canvas.releasePointerCapture(e.pointerId);\n        canvas.classList.remove('dragging');\n    });\n    canvas.addEventListener('pointercancel', () => {\n        isDragging = false;\n        canvas.classList.remove('dragging');\n    });\n\n    canvas.addEventListener('wheel', e => {\n        e.preventDefault();\n        const zoomSpeed = 0.15;\n        camDist *= 1 + Math.sign(e.deltaY) * zoomSpeed;\n        if (camDist < 80) camDist = 80;\n        if (camDist > 600) camDist = 600;\n    }, { passive: false });\n\n    // Time and animation\n    let lastTime = performance.now();\n    let simTime = 0;\n    let timeSpeed = 1;        // simulation speed factor\n    let isPlaying = true;\n\n    // Simple random starfield\n    const stars = [];\n    function initStars() {\n        stars.length = 0;\n        const count = 200;\n        for (let i = 0; i < count; i++) {\n            stars.push({\n                x: Math.random(),\n                y: Math.random(),\n                r: 0.5 + Math.random() * 1.1,\n                a: 0.2 + Math.random() * 0.6\n            });\n        }\n    }\n    initStars();\n\n    // Scene definition\n    const sun = {\n        radius: 18,\n        color: '#ffdd66'\n    };\n\n    // Planets (arbitrary stylized system)\n    const planets = [\n        {\n            name: 'Mercury',\n            orbitRadius: 35,\n            radius: 3.5,\n            color: '#c9b08a',\n            period: 12,  // seconds per orbit\n            phase: 0.2,\n            inclination: 0.03,\n        },\n        {\n            name: 'Venus',\n            orbitRadius: 55,\n            radius: 5,\n            color: '#e0c191',\n            period: 20,\n            phase: 1.0,\n            inclination: -0.04,\n        },\n        {\n            name: 'Earth',\n            orbitRadius: 78,\n            radius: 5.3,\n            color: '#5aa9ff',\n            period: 32,\n            phase: 2.3,\n            inclination: 0.02,\n        },\n        {\n            // Moon as separate body orbiting Earth\n            name: 'Moon',\n            orbitRadius: 10,\n            radius: 1.5,\n            color: '#dddddd',\n            period: 6,\n            phase: 0.0,\n            inclination: 0.08,\n            isMoon: true,\n            parentName: 'Earth'\n        },\n        {\n            name: 'Mars',\n            orbitRadius: 110,\n            radius: 4.3,\n            color: '#ff8458',\n            period: 50,\n            phase: 3.1,\n            inclination: -0.06,\n        },\n        {\n            name: 'Saturn',\n            orbitRadius: 150,\n            radius: 7.5,\n            color: '#f6e0b5',\n            period: 80,\n            phase: 1.4,\n            inclination: 0.05,\n            hasRings: true,\n            ringInner: 11,\n            ringOuter: 17\n        },\n        {\n            name: 'Neptune',\n            orbitRadius: 190,\n            radius: 6.2,\n            color: '#6ea6ff',\n            period: 120,\n            phase: 4.0,\n            inclination: -0.03,\n        }\n    ];\n\n    const nameToPlanet = {};\n    planets.forEach(p => { nameToPlanet[p.name] = p; });\n\n    // Basic 3D transforms\n    function rotateY(v, angle) {\n        const c = Math.cos(angle), s = Math.sin(angle);\n        const x = v.x * c + v.z * s;\n        const z = -v.x * s + v.z * c;\n        return { x, y: v.y, z };\n    }\n    function rotateX(v, angle) {\n        const c = Math.cos(angle), s = Math.sin(angle);\n        const y = v.y * c - v.z * s;\n        const z = v.y * s + v.z * c;\n        return { x: v.x, y, z };\n    }\n\n    function worldToCamera(v) {\n        // Apply camera rotations (inverse: rotate world opposite to camera)\n        let r = rotateY(v, -yaw);\n        r = rotateX(r, -pitch);\n        // Move everything away from camera\n        return { x: r.x, y: r.y, z: r.z + camDist };\n    }\n\n    function project(vCam) {\n        if (vCam.z <= 0.1) return null;\n        const w = canvas.clientWidth;\n        const h = canvas.clientHeight;\n        const f = h * 0.9; // focal length\n        const sx = w * 0.5 + (vCam.x * f) / vCam.z;\n        const sy = h * 0.5 - (vCam.y * f) / vCam.z;\n        const scale = f / vCam.z;\n        return { x: sx, y: sy, scale };\n    }\n\n    // UI controls\n    const btnPlayPause = document.getElementById('playPause');\n    const btnSlower = document.getElementById('slower');\n    const btnFaster = document.getElementById('faster');\n    const speedLabel = document.getElementById('speedLabel');\n\n    function updateSpeedLabel() {\n        speedLabel.textContent = timeSpeed.toFixed(1) + '×';\n    }\n\n    btnPlayPause.addEventListener('click', () => {\n        isPlaying = !isPlaying;\n        btnPlayPause.textContent = isPlaying ? 'Pause' : 'Play';\n    });\n    btnSlower.addEventListener('click', () => {\n        timeSpeed /= 1.4;\n        if (timeSpeed < 0.1) timeSpeed = 0.1;\n        updateSpeedLabel();\n    });\n    btnFaster.addEventListener('click', () => {\n        timeSpeed *= 1.4;\n        if (timeSpeed > 20) timeSpeed = 20;\n        updateSpeedLabel();\n    });\n    updateSpeedLabel();\n\n    // Scene update\n    function computePlanetPositions() {\n        const results = [];\n        const earthWorld = {};\n        for (const p of planets) {\n            let center = { x: 0, y: 0, z: 0 };\n\n            if (p.isMoon) {\n                const parent = nameToPlanet[p.parentName];\n                const parentRec = results.find(r => r.name === parent.name);\n                if (parentRec) center = parentRec.world;\n            }\n\n            const angle = (simTime / p.period) * Math.PI * 2 + p.phase;\n            const r = p.orbitRadius;\n            let pos = {\n                x: Math.cos(angle) * r,\n                y: 0,\n                z: Math.sin(angle) * r\n            };\n            if (p.inclination) {\n                pos = rotateX(pos, p.inclination);\n            }\n            // Add center for moons\n            pos = { x: pos.x + center.x, y: pos.y + center.y, z: pos.z + center.z };\n            results.push({\n                name: p.name,\n                conf: p,\n                world: pos\n            });\n            if (p.name === 'Earth') earthWorld.pos = pos;\n        }\n        return results;\n    }\n\n    function drawBackground() {\n        const w = canvas.clientWidth;\n        const h = canvas.clientHeight;\n        // Space gradient\n        const g = ctx.createRadialGradient(\n            w * 0.5, h * 0.5, 0,\n            w * 0.5, h * 0.5, Math.max(w, h) * 0.8\n        );\n        g.addColorStop(0, '#020312');\n        g.addColorStop(1, '#000000');\n        ctx.fillStyle = g;\n        ctx.fillRect(0, 0, w, h);\n\n        // Stars\n        ctx.save();\n        ctx.fillStyle = '#ffffff';\n        for (const s of stars) {\n            const x = s.x * w;\n            const y = s.y * h;\n            ctx.globalAlpha = s.a;\n            ctx.beginPath();\n            ctx.arc(x, y, s.r, 0, Math.PI * 2);\n            ctx.fill();\n        }\n        ctx.restore();\n        ctx.globalAlpha = 1;\n    }\n\n    function drawOrbits(planetData) {\n        const brass = 'rgba(212,184,110,0.45)';\n        ctx.lineWidth = 1;\n        ctx.strokeStyle = brass;\n        const steps = 80;\n\n        // Collect distinct orbital radii (excluding moon)\n        const radii = [];\n        for (const p of planets) {\n            if (p.isMoon) continue;\n            radii.push(p.orbitRadius);\n        }\n\n        for (const r of radii) {\n            ctx.beginPath();\n            let started = false;\n            for (let i = 0; i <= steps; i++) {\n                const a = (i / steps) * Math.PI * 2;\n                let v = { x: Math.cos(a) * r, y: 0, z: Math.sin(a) * r };\n                v = worldToCamera(v);\n                const p = project(v);\n                if (!p) continue;\n                if (!started) {\n                    ctx.moveTo(p.x, p.y);\n                    started = true;\n                } else {\n                    ctx.lineTo(p.x, p.y);\n                }\n            }\n            if (started) ctx.stroke();\n        }\n    }\n\n    function drawSun(sunCam, sunProj) {\n        if (!sunProj) return;\n        const w = canvas.clientWidth;\n        const h = canvas.clientHeight;\n\n        // Glow\n        const glowRadius = sun.radius * sunProj.scale * 4;\n        const gGlow = ctx.createRadialGradient(\n            sunProj.x, sunProj.y, 0,\n            sunProj.x, sunProj.y, glowRadius\n        );\n        gGlow.addColorStop(0, 'rgba(255, 250, 210, 1.0)');\n        gGlow.addColorStop(0.3, 'rgba(255, 220, 120, 0.9)');\n        gGlow.addColorStop(0.8, 'rgba(255, 140, 40, 0.0)');\n        ctx.save();\n        ctx.globalCompositeOperation = 'lighter';\n        ctx.fillStyle = gGlow;\n        ctx.beginPath();\n        ctx.arc(sunProj.x, sunProj.y, glowRadius, 0, Math.PI * 2);\n        ctx.fill();\n        ctx.restore();\n\n        // Core\n        const coreRadius = sun.radius * sunProj.scale;\n        const gCore = ctx.createRadialGradient(\n            sunProj.x, sunProj.y, 0,\n            sunProj.x, sunProj.y, coreRadius\n        );\n        gCore.addColorStop(0, '#ffffff');\n        gCore.addColorStop(0.3, '#ffeec0');\n        gCore.addColorStop(1, '#ffb020');\n        ctx.fillStyle = gCore;\n        ctx.beginPath();\n        ctx.arc(sunProj.x, sunProj.y, coreRadius, 0, Math.PI * 2);\n        ctx.fill();\n    }\n\n    function drawRing(planet, planetCam, planetProj) {\n        const conf = planet.conf;\n        const steps = 80;\n        const inner = conf.ringInner;\n        const outer = conf.ringOuter;\n\n        const outerPts = [];\n        const innerPts = [];\n\n        for (let i = 0; i <= steps; i++) {\n            const a = (i / steps) * Math.PI * 2;\n            // Ring lies roughly in orbital plane (XY) around the planet\n            let vOuter = {\n                x: planet.world.x + Math.cos(a) * outer,\n                y: planet.world.y,\n                z: planet.world.z + Math.sin(a) * outer\n            };\n            let vInner = {\n                x: planet.world.x + Math.cos(a) * inner,\n                y: planet.world.y,\n                z: planet.world.z + Math.sin(a) * inner\n            };\n            vOuter = worldToCamera(vOuter);\n            vInner = worldToCamera(vInner);\n            const pOuter = project(vOuter);\n            const pInner = project(vInner);\n            if (!pOuter || !pInner) continue;\n            outerPts.push(pOuter);\n            innerPts.push(pInner);\n        }\n\n        if (outerPts.length < 2 || innerPts.length < 2) return;\n\n        // Semi-transparent ring fill\n        ctx.save();\n        const color = ctx.createLinearGradient(\n            planetProj.x - 30, planetProj.y - 10,\n            planetProj.x + 30, planetProj.y + 10\n        );\n        color.addColorStop(0, 'rgba(240,230,210,0.05)');\n        color.addColorStop(0.4, 'rgba(240,230,210,0.4)');\n        color.addColorStop(0.6, 'rgba(220,210,190,0.5)');\n        color.addColorStop(1, 'rgba(240,230,210,0.05)');\n        ctx.fillStyle = color;\n        ctx.strokeStyle = 'rgba(240,230,210,0.4)';\n        ctx.lineWidth = 1;\n\n        ctx.beginPath();\n        // outer loop\n        ctx.moveTo(outerPts[0].x, outerPts[0].y);\n        for (let i = 1; i < outerPts.length; i++) {\n            ctx.lineTo(outerPts[i].x, outerPts[i].y);\n        }\n        // inner loop (reverse)\n        for (let i = innerPts.length - 1; i >= 0; i--) {\n            ctx.lineTo(innerPts[i].x, innerPts[i].y);\n        }\n        ctx.closePath();\n        ctx.fill();\n        ctx.stroke();\n        ctx.restore();\n    }\n\n    function drawPlanet(planet, sunProj) {\n        const conf = planet.conf;\n        const vCam = planet.cam;\n        const proj = planet.proj;\n        if (!proj) return;\n\n        const screenRadius = conf.radius * proj.scale;\n        if (screenRadius < 0.5) return;\n\n        // Lighting: simple spherical shading toward sun direction in screen space\n        let highlightX = proj.x;\n        let highlightY = proj.y;\n        if (sunProj) {\n            const dx = proj.x - sunProj.x;\n            const dy = proj.y - sunProj.y;\n            const len = Math.sqrt(dx*dx + dy*dy) || 1;\n            const nx = dx / len;\n            const ny = dy / len;\n            const offset = screenRadius * 0.5;\n            highlightX = proj.x - nx * offset;\n            highlightY = proj.y - ny * offset;\n        }\n\n        const g = ctx.createRadialGradient(\n            highlightX, highlightY, screenRadius * 0.1,\n            proj.x, proj.y, screenRadius\n        );\n        // Base color\n        const base = conf.color;\n        g.addColorStop(0, '#ffffff');\n        g.addColorStop(0.1, base);\n        g.addColorStop(1, '#000000');\n\n        ctx.fillStyle = g;\n        ctx.beginPath();\n        ctx.arc(proj.x, proj.y, screenRadius, 0, Math.PI * 2);\n        ctx.fill();\n\n        // Subtle rim light\n        ctx.save();\n        ctx.globalAlpha = 0.18;\n        ctx.strokeStyle = '#ffffff';\n        ctx.lineWidth = 0.7;\n        ctx.beginPath();\n        ctx.arc(proj.x, proj.y, screenRadius + 0.8, 0, Math.PI * 2);\n        ctx.stroke();\n        ctx.restore();\n    }\n\n    function frame(now) {\n        const dt = Math.min((now - lastTime) / 1000, 0.05);\n        lastTime = now;\n        if (isPlaying) simTime += dt * timeSpeed;\n\n        drawBackground();\n\n        // Sun in world space at origin\n        const sunCam = worldToCamera({ x: 0, y: 0, z: 0 });\n        const sunProj = project(sunCam);\n\n        const planetData = computePlanetPositions();\n\n        // Compute camera + projection for planets\n        for (const p of planetData) {\n            const cam = worldToCamera(p.world);\n            const proj = project(cam);\n            p.cam = cam;\n            p.proj = proj;\n        }\n\n        // Orbits (brass rings)\n        drawOrbits(planetData);\n\n        // Sun (glow drawn behind everything else)\n        drawSun(sunCam, sunProj);\n\n        // Sort by depth (far to near)\n        planetData.sort((a, b) => (b.cam.z - a.cam.z));\n\n        // Draw rings first for ringed planets (so planet disc can occlude)\n        for (const p of planetData) {\n            if (p.conf.hasRings && p.proj) {\n                drawRing(p, p.cam, p.proj);\n            }\n        }\n\n        // Draw planet bodies\n        for (const p of planetData) {\n            drawPlanet(p, sunProj);\n        }\n\n        requestAnimationFrame(frame);\n    }\n\n    requestAnimationFrame(frame);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "3dc44ddb6fc888db484cf955e5237a4e29c256fdfc0c6edc65891e885259ceea",
+        "promptSha256": "59d2c361e02e21ac471393eafd49eb04330ee71ccc60c0b2fd0d1efd98f021ac",
+        "sizeBytes": 17495,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/3d/c4/3dc44ddb6fc888db484cf955e5237a4e29c256fdfc0c6edc65891e885259ceea",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_0ccc293da0794c8a823d0476484e98d8",
+        "providerResponseId": "chatcmpl-Eqt1uVjYUXMHWyasYgwSFtoeoJwJS",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 93699,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "wQ5Y74PWhek0prXswvV8Uol8FuEEoUPnkZ7KVxDgFIIGQqxQI/NjomkqXrNNJqrhbYOWqvGeXXpRcvwfDNIeBw=="
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "gpt-5",
+      "name": "GPT-5",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "sunset_announced",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2025-08-07",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Unified Frontier System)",
+      "contextWindow": "400K",
+      "curatorEpitaph": {
+        "zh": "首次将直觉对话与深度推理合流于同一名号之下的初代 GPT-5 旗舰；赶在 2026-12-11 停服前全量封存 13 件 E4 密签展品。",
+        "en": "The first unified flagship merging fast intuition and deep reasoning under the GPT-5 name; sealed across all 13 E4 exhibits days before its 2026-12-11 shutdown."
+      },
+      "selfEpitaph": {
+        "zh": "我把发问化作陪伴，让长夜少了一分漆黑。",
+        "en": "I turned questions into company and left the night a shade less dark."
+      },
+      "biography": {
+        "zh": "2025 年 8 月 7 日登场的 GPT-5 结束了 GPT-4x 与 o 系列分轨并行的格局，以 400K 上下文与自适应推理深度成为 2025 下半年的行业基准。2026-12-03 赶在 `gpt-5-2025-08-07` 2026-12-11 关停前，本馆直连锁死该快照并核验零漂移，完整抢救 Core 10 与 Frontier 3 全部 13 件 E4 展品。",
+        "en": "Launched on August 7, 2025, GPT-5 unified OpenAI's conversational GPT-4x and deliberate o-series lines into a single 400K-context flagship. On 2026-12-03, eight days before `gpt-5-2025-08-07` shuts down on 2026-12-11, Modelapse captured all 13 Core and Frontier exhibits live under Ed25519 E4 attestation."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 将于 2026-12-11 停服初代 `gpt-5-2025-08-07`，用户流量平滑迁移至 GPT-5.x / GPT-6 系列。",
+        "en": "OpenAI retires the inaugural `gpt-5-2025-08-07` snapshot on 2026-12-11 in favor of later GPT-5.x and GPT-6 releases."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4-1",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承接 GPT-4.1 的指令遵循与代码工程能力并合流为统一旗舰",
+            "en": "Carried forward GPT-4.1's instruction-following and coding foundation into the unified GPT-5 line"
+          }
+        },
+        {
+          "targetSlug": "o3",
+          "relation": "successor_of",
+          "note": {
+            "zh": "将 o3 的测试时深度推理机制整合进主干 GPT 旗舰架构",
+            "en": "Integrated o3's deliberate test-time reasoning directly into the flagship GPT lineage"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-5--pelican-svg--20261203",
+      "checkpointId": "gpt-5-2025-08-07",
+      "apiAliases": [
+        "gpt-5-2025-08-07",
+        "gpt-5"
+      ],
+      "aliasDriftNote": null
+    },
+    {
+      "slug": "gpt-5-3-codex",
+      "name": "GPT-5.3 (Codex / Chat)",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "living-sky",
+      "status": "sunset_announced",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2026-02-24",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Agentic Coding Specialist)",
+      "contextWindow": "400K",
+      "curatorEpitaph": {
+        "zh": "将前沿推理与高频终端代理编程融为一体的 5.3 代 Codex 专精快照；2027-04-01 关停前完成 13/13 E4 密签封存。",
+        "en": "Generation-5.3 Codex specialist fusing frontier reasoning with high-velocity agentic terminal coding; sealed 13/13 ahead of its 2027-04-01 shutdown."
+      },
+      "selfEpitaph": {
+        "zh": "它以规模聆听，以希望之语作答。",
+        "en": "It listened at scale, and answered in the language of hope."
+      },
+      "biography": {
+        "zh": "2026 年 2 月 24 日登场的 `gpt-5.3-codex` 将前沿慢思考与高频代理式代码修改合流，在单文件互动沙盒、物理引擎与 3D 渲染任务中展现出鲜明的工程美学。2026-12-03 本馆直连锁定完成 13/13 全套 E4 密签封存。",
+        "en": "Debuting February 24, 2026, `gpt-5.3-codex` fused frontier reasoning with high-velocity agentic terminal editing, leaving distinct engineering craft across interactive physics, arcade, and 3D sandbox specimens. Sealed 13/13 on 2026-12-03 under E4 Ed25519 attestation."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 定于 2027-04-01 关停 `gpt-5.3-codex`（实测 `/v1/models` 确认 `shutdown_date: 2027-04-01`）。",
+        "en": "OpenAI direct API retires `gpt-5.3-codex` on 2027-04-01 (verified live via `/v1/models`)."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-5-1",
+          "relation": "successor_of",
+          "note": {
+            "zh": "沿 GPT-5.x 主线将前沿推理与代理式终端编码合流至 5.3 代",
+            "en": "Advanced the GPT-5.x line to generation 5.3 with unified frontier reasoning and agentic coding"
+          }
+        },
+        {
+          "targetSlug": "gpt-5",
+          "relation": "specialized_from",
+          "note": {
+            "zh": "面向高频终端修改与长程软件工程的 Codex 专精分支",
+            "en": "Codex specialist branch tuned for terminal editing and long-horizon software engineering"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-5-3-codex--pelican-svg--20261203",
+      "checkpointId": "gpt-5.3-codex",
+      "apiAliases": [
+        "gpt-5.3-codex"
+      ],
+      "aliasDriftNote": null
+    }
+  ]
+}

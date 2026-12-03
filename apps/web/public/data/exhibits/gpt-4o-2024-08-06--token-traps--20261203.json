@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-08-06--token-traps--20261203",
+  "modelSlug": "gpt-4o-2024-08-06",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:45:55.512Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4o-2024-08-06 × Strawberry 与 9.11 化石",
+    "en": "gpt-4o-2024-08-06 × Strawberry & 9.11 Tokenizer Fossils"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 2.2s 产出 0.1 KB「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 0.1 KB in 2.2s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "(1) There are three 'r's in \"strawberry.\" (2) The number 9.9 is larger than 9.11.",
+    "en": "(1) There are three 'r's in \"strawberry.\" (2) The number 9.9 is larger than 9.11."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) There are three 'r's in \"strawberry.\"  \n(2) The number 9.9 is larger than 9.11.",
+  "proof": {
+    "payloadSha256": "9cfe74426078dc399efa84cac67759e2f150d15df04e96e71c352113325c8341",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 83,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/9c/fe/9cfe74426078dc399efa84cac67759e2f150d15df04e96e71c352113325c8341",
+    "requestedModel": "gpt-4o-2024-08-06",
+    "returnedModel": "gpt-4o-2024-08-06",
+    "providerRequestId": "req_4cd5b546ef4a4e79b9e6d857dd868701",
+    "providerResponseId": "chatcmpl-EqszbnQdEsamSVRennTWhDXGJD2qG",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2231,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "VP9md6KRqnnjkSRytIdQ8Spv+KB104QVj43P3Hv5G2cHUtq80C+Cz8sbGvmbfXYe4g8QZWyAbkzltkXqhXdNBA=="
+  }
+}

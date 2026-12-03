@@ -253,6 +253,49 @@
       }
     },
     {
+      "id": "gpt-4o-2024-08-06--spinning-hexagon--20261203",
+      "modelSlug": "gpt-4o-2024-08-06",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:45:54.410Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-4o-2024-08-06 × 旋转六边形里的弹球",
+        "en": "gpt-4o-2024-08-06 × Ball Inside a Spinning Hexagon"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 10.9s 产出 3.4 KB「旋转六边形里的弹球」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 3.4 KB in 10.9s for Ball Inside a Spinning Hexagon, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（3459 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (3459 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bouncing Ball in a Rotating Hexagon</title>\n    <style>\n        body {\n            margin: 0;\n            overflow: hidden;\n        }\n        canvas {\n            display: block;\n        }\n    </style>\n</head>\n<body>\n<canvas id=\"myCanvas\"></canvas>\n<script>\n    const canvas = document.getElementById('myCanvas');\n    const ctx = canvas.getContext('2d');\n    canvas.width = window.innerWidth;\n    canvas.height = window.innerHeight;\n\n    let hexagonRotation = 0;\n    const gravity = 0.2;\n    const friction = 0.99;\n    const ballRadius = 10;\n\n    const ball = {\n        x: canvas.width / 2,\n        y: canvas.height / 2 - 100,\n        dx: 2,\n        dy: 0\n    };\n\n    function drawBall() {\n        ctx.beginPath();\n        ctx.arc(ball.x, ball.y, ballRadius, 0, Math.PI * 2);\n        ctx.fillStyle = 'blue';\n        ctx.fill();\n        ctx.closePath();\n    }\n\n    function drawRotatingHexagon() {\n        const numberOfSides = 6;\n        const size = 150;\n        const Xcenter = canvas.width / 2;\n        const Ycenter = canvas.height / 2;\n\n        ctx.beginPath();\n        const angle = ((Math.PI * 2) / numberOfSides);\n        ctx.moveTo(Xcenter + size * Math.cos(hexagonRotation), Ycenter + size * Math.sin(hexagonRotation));\n\n        for (let i = 1; i <= numberOfSides; i++) {\n            ctx.lineTo(\n                Xcenter + size * Math.cos(hexagonRotation + i * angle),\n                Ycenter + size * Math.sin(hexagonRotation + i * angle)\n            );\n        }\n\n        ctx.strokeStyle = '#000000';\n        ctx.lineWidth = 2;\n        ctx.stroke();\n        ctx.closePath();\n    }\n\n    function updateBallPosition() {\n        ball.dy += gravity;  // gravity effect\n        ball.x += ball.dx;\n        ball.y += ball.dy;\n\n        const Xcenter = canvas.width / 2;\n        const Ycenter = canvas.height / 2;\n        const radius = 150;\n\n        // Rotate ball position with reverse rotation to check collision with hexagon boundaries\n        const rotatedX = (ball.x - Xcenter) * Math.cos(-hexagonRotation) - (ball.y - Ycenter) * Math.sin(-hexagonRotation) + Xcenter;\n        const rotatedY = (ball.x - Xcenter) * Math.sin(-hexagonRotation) + (ball.y - Ycenter) * Math.cos(-hexagonRotation) + Ycenter;\n\n        // Check for collision with hexagon periphery and bounce off\n        if (Math.sqrt((rotatedX - Xcenter) ** 2 + (rotatedY - Ycenter) ** 2) + ballRadius > radius) {\n            const angle = Math.atan2(rotatedY - Ycenter, rotatedX - Xcenter);\n            ball.dx = -Math.cos(angle) * Math.sqrt(ball.dx ** 2 + ball.dy ** 2) * friction;\n            ball.dy = -Math.sin(angle) * Math.sqrt(ball.dx ** 2 + ball.dy ** 2) * friction;\n            ball.dx *= friction;\n        }\n\n        // Keep ball inside canvas\n        if (ball.x + ballRadius > canvas.width || ball.x - ballRadius < 0) {\n            ball.dx = -ball.dx;\n        }\n        if (ball.y + ballRadius > canvas.height || ball.y - ballRadius < 0) {\n            ball.dy = -ball.dy;\n        }\n    }\n\n    function animate() {\n        ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n        drawRotatingHexagon();\n        drawBall();\n\n        updateBallPosition();\n\n        // Rotate the hexagon for the next frame\n        hexagonRotation += 0.01;\n\n        requestAnimationFrame(animate);\n    }\n\n    animate();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "fe75080e649314b9887fcb37131195af57b3fcd41d985a007f04ca452445b194",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 3459,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/fe/75/fe75080e649314b9887fcb37131195af57b3fcd41d985a007f04ca452445b194",
+        "requestedModel": "gpt-4o-2024-08-06",
+        "returnedModel": "gpt-4o-2024-08-06",
+        "providerRequestId": "req_a9348bb50bf24bb3a55d2c2ce0eed83a",
+        "providerResponseId": "chatcmpl-EqszRaCEBf2JZdSXX7F1a4RsaEUGK",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 10899,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "zVupG+e6c8j+UN50mu0sGbWTseN+F2zF29fHSHi8ctnfhbVcNwYVCbFe+ADsOOm4O7bOhQgWOx1lCfF+c7qqDQ=="
+      }
+    },
+    {
       "id": "o1-preview--spinning-hexagon",
       "modelSlug": "o1-preview",
       "templateSlug": "spinning-hexagon",
@@ -640,6 +683,49 @@
       }
     },
     {
+      "id": "gpt-4-1-mini--spinning-hexagon--20261203",
+      "modelSlug": "gpt-4-1-mini",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:46:22.218Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-4-1-mini × 旋转六边形里的弹球",
+        "en": "gpt-4-1-mini × Ball Inside a Spinning Hexagon"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4.1-mini-2025-04-14，返回 gpt-4.1-mini-2025-04-14 零静默漂移；耗时 27.6s 产出 7.2 KB「旋转六边形里的弹球」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-mini-2025-04-14 (returned gpt-4.1-mini-2025-04-14, zero silent reroute) produced 7.2 KB in 27.6s for Ball Inside a Spinning Hexagon, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（7422 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (7422 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<title>Bouncing Ball inside a Rotating Hexagon</title>\n<style>\n  body, html {\n    margin: 0; padding: 0; \n    overflow: hidden;\n    background: #111;\n  }\n  canvas {\n    display: block;\n    margin: 0 auto;\n    background: #222;\n  }\n</style>\n</head>\n<body>\n<canvas id=\"canvas\"></canvas>\n<script>\n(() => {\n  const canvas = document.getElementById('canvas');\n  const ctx = canvas.getContext('2d');\n\n  // Resize canvas to fill window\n  function resize() {\n    canvas.width = window.innerWidth;\n    canvas.height = window.innerHeight;\n  }\n  window.addEventListener('resize', resize);\n  resize();\n\n  // Physics parameters\n  const gravity = 0.5;     // acceleration due to gravity (pixels/frame²)\n  const friction = 0.75;   // friction coefficient on collision (velocity retained)\n  const ballRadius = 15;\n\n  // Hexagon parameters\n  const hexRadius = 200; // distance from center to each vertex\n  const hexCenter = { x: canvas.width / 2, y: canvas.height / 2 };\n\n  // Ball state (inside rotating hex)\n  // We will keep ball position relative to hex center (in hex's frame)\n  // and handle bouncing against hex edges transformed back to world coords.\n\n  // Ball position (relative to hex center)\n  let ball = {\n    x: 0,\n    y: -80,\n    vx: 6 + Math.random() * 4,\n    vy: 0,\n    radius: ballRadius,\n  };\n\n  // Rotation state of hex (radians)\n  let rotation = 0;\n  const rotationSpeed = 0.01; // radians per frame\n\n  // Compute hex vertices relative to center at angle 0\n  // Hex vertex positions in unrotated frame\n  function hexVertices(radius) {\n    const verts = [];\n    for (let i = 0; i < 6; i++) {\n      const angle = Math.PI / 3 * i - Math.PI / 2; // start from top vertex\n      verts.push({\n        x: radius * Math.cos(angle),\n        y: radius * Math.sin(angle),\n      });\n    }\n    return verts;\n  }\n\n  // Precompute hex vertices in zero rotation\n  const hexVerts = hexVertices(hexRadius);\n\n  // Helper: rotate a point by angle\n  function rotatePoint(p, angle) {\n    const cos = Math.cos(angle);\n    const sin = Math.sin(angle);\n    return {\n      x: p.x * cos - p.y * sin,\n      y: p.x * sin + p.y * cos,\n    };\n  }\n\n  // Helper: get polygon edges as pairs of points\n  // Input: array of vertices (in order)\n  function polygonEdges(points) {\n    const edges = [];\n    for(let i = 0; i < points.length; i++) {\n      const p1 = points[i];\n      const p2 = points[(i+1) % points.length];\n      edges.push({p1, p2});\n    }\n    return edges;\n  }\n\n  // Vector utilities\n  function dot(a,b) { return a.x*b.x + a.y*b.y; }\n  function sub(a,b) { return {x:a.x-b.x, y:a.y-b.y}; }\n  function length(v) { return Math.sqrt(v.x*v.x + v.y*v.y); }\n  function normalize(v) {\n    const len = length(v);\n    return len === 0 ? {x:0,y:0} : {x: v.x/len, y: v.y/len};\n  }\n  function scale(v, s) { return {x: v.x*s, y: v.y*s}; }\n  function add(a,b) { return {x: a.x+b.x, y: a.y+b.y}; }\n\n  // Collision detection and response between circle and polygon edges\n  // Returns true if collision detected and modifies ball velocity accordingly\n  function circlePolygonCollision(px, py, ball) {\n    // px, py: ball position relative to polygon center (rotated to polygon frame)\n    // ball: {x, y, vx, vy, radius}\n\n    // Check for collision with each edge of the polygon\n    // Find closest point on edge segment to ball center and see if distance < radius\n    let collided = false;\n    let minPenetration = Infinity;\n    let collisionNormal = null;\n\n    for (const edge of polygonEdges(hexVerts)) {\n      // Edge vector\n      const edgeVec = sub(edge.p2, edge.p1);\n      const edgeLen = length(edgeVec);\n      const edgeDir = scale(edgeVec, 1/edgeLen);\n\n      // Vector from p1 to ball center\n      const toBall = sub({x:px, y:py}, edge.p1);\n\n      // Project toBall onto edgeDir to get closest point on infinite line\n      let proj = dot(toBall, edgeDir);\n      // Clamp proj to [0, edgeLen] to stay on segment\n      proj = Math.max(0, Math.min(edgeLen, proj));\n\n      // Closest point on edge segment\n      const closest = add(edge.p1, scale(edgeDir, proj));\n\n      // Vector from closest point to ball center\n      const distVec = sub({x:px, y:py}, closest);\n      const dist = length(distVec);\n\n      if (dist < ball.radius) {\n        // Penetration depth\n        const penetration = ball.radius - dist;\n        if (penetration < minPenetration) {\n          minPenetration = penetration;\n          // Normal vector (pointing outward from polygon)\n          if (dist === 0) {\n            // Avoid zero length normal\n            collisionNormal = normalize({x: -(edgeDir.y), y: edgeDir.x});\n          } else {\n            collisionNormal = scale(distVec, 1/dist);\n          }\n        }\n        collided = true;\n      }\n    }\n\n    if (!collided) return false;\n\n    // Resolve penetration: push ball out along normal by penetration depth\n    ball.x += collisionNormal.x * minPenetration;\n    ball.y += collisionNormal.y * minPenetration;\n\n    // Reflect velocity along normal\n    const v = {x: ball.vx, y: ball.vy};\n    const vDotN = dot(v, collisionNormal);\n    const reflectedV = sub(v, scale(collisionNormal, 2 * vDotN));\n\n    // Apply friction (energy loss on bounce)\n    ball.vx = reflectedV.x * friction;\n    ball.vy = reflectedV.y * friction;\n\n    return true;\n  }\n\n  // Animation loop\n  function animate() {\n    ctx.clearRect(0,0,canvas.width, canvas.height);\n\n    // Update hex rotation\n    rotation += rotationSpeed;\n\n    // Update ball velocity with gravity\n    ball.vy += gravity;\n\n    // Update ball position\n    ball.x += ball.vx;\n    ball.y += ball.vy;\n\n    // We handle collision in the hex frame,\n    // so transform ball position into unrotated polygon frame by rotating backward\n    const ballInHexFrame = rotatePoint({x: ball.x, y: ball.y}, -rotation);\n\n    // Collision detection and response\n    circlePolygonCollision(ballInHexFrame.x, ballInHexFrame.y, ball);\n\n    // Apply position correction back to ball relative to hex rotation\n    // (ball.x, ball.y) was modified inside collision function, but in polygon frame\n    // So rotate corrected position back to world frame\n    const corrected = rotatePoint({x: ball.x, y: ball.y}, rotation);\n    ball.x = corrected.x;\n    ball.y = corrected.y;\n\n    // Draw hexagon\n    ctx.save();\n    ctx.translate(hexCenter.x, hexCenter.y);\n    ctx.rotate(rotation);\n    // Draw hex fill\n    ctx.beginPath();\n    for (let i=0; i < hexVerts.length; i++) {\n      const v = hexVerts[i];\n      if(i === 0) ctx.moveTo(v.x, v.y);\n      else ctx.lineTo(v.x, v.y);\n    }\n    ctx.closePath();\n    ctx.fillStyle = '#333';\n    ctx.fill();\n    // Hex outline\n    ctx.lineWidth = 3;\n    ctx.strokeStyle = '#0af';\n    ctx.stroke();\n    ctx.restore();\n\n    // Draw ball\n    const ballWorldX = hexCenter.x + ball.x;\n    const ballWorldY = hexCenter.y + ball.y;\n\n    ctx.beginPath();\n    ctx.arc(ballWorldX, ballWorldY, ball.radius, 0, Math.PI*2);\n    // Ball gradient\n    const grad = ctx.createRadialGradient(ballWorldX - 5, ballWorldY - 5, ball.radius * 0.2, ballWorldX, ballWorldY, ball.radius);\n    grad.addColorStop(0, '#0af');\n    grad.addColorStop(1, '#004080');\n    ctx.fillStyle = grad;\n    ctx.fill();\n    ctx.lineWidth = 2;\n    ctx.strokeStyle = '#08f';\n    ctx.stroke();\n\n    requestAnimationFrame(animate);\n  }\n\n  animate();\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "a9a6e16ea072f2046053793f1ace57ee8252fcf0c4d777a2362a4c00f1cb0c1d",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 7422,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/a9/a6/a9a6e16ea072f2046053793f1ace57ee8252fcf0c4d777a2362a4c00f1cb0c1d",
+        "requestedModel": "gpt-4.1-mini-2025-04-14",
+        "returnedModel": "gpt-4.1-mini-2025-04-14",
+        "providerRequestId": "req_fc571407d0f74d22979a9f24068fd5a7",
+        "providerResponseId": "chatcmpl-Eqszcg9LHX7uGWoYF6JSH3BV57j8L",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 27606,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "ZjtYsoUhB+m7VGGiDVmS1I6MBNiV1uPY4mDEsikcQt/sMYSSKd2MgFpdYLuH+lLxCL9sNUTo63fOHth+ZZCVDw=="
+      }
+    },
+    {
       "id": "o3--spinning-hexagon--20261203",
       "modelSlug": "o3",
       "templateSlug": "spinning-hexagon",
@@ -812,6 +898,49 @@
       }
     },
     {
+      "id": "gpt-5-1--spinning-hexagon--20261203",
+      "modelSlug": "gpt-5-1",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:48:16.902Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-1 × 旋转六边形里的弹球",
+        "en": "gpt-5-1 × Ball Inside a Spinning Hexagon"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 76.1s 产出 6.2 KB「旋转六边形里的弹球」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 6.2 KB in 76.1s for Ball Inside a Spinning Hexagon, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（6365 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (6365 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Bouncing Ball in Rotating Hexagon</title>\n  <style>\n    html, body {\n      margin: 0;\n      padding: 0;\n      height: 100%;\n      background: #111;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      color: #eee;\n      font-family: sans-serif;\n    }\n    canvas {\n      background: #000;\n      box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);\n      border-radius: 6px;\n    }\n  </style>\n</head>\n<body>\n<canvas id=\"canvas\" width=\"600\" height=\"600\"></canvas>\n\n<script>\n(function () {\n  const canvas = document.getElementById('canvas');\n  const ctx = canvas.getContext('2d');\n\n  const width  = canvas.width;\n  const height = canvas.height;\n\n  const center = { x: width / 2, y: height / 2 };\n\n  // Hexagon parameters\n  const numSides   = 6;\n  const hexRadius  = 230;        // radius from center to vertices\n  const hexVerts   = [];\n  for (let i = 0; i < numSides; i++) {\n    // Regular hexagon, flat-ish top (offset by 30 degrees)\n    const angle = i * (2 * Math.PI / numSides) + Math.PI / 6;\n    hexVerts.push({\n      x: hexRadius * Math.cos(angle),\n      y: hexRadius * Math.sin(angle)\n    });\n  }\n\n  // Ball\n  const ball = {\n    x: center.x,\n    y: center.y - 80,\n    vx: 120,\n    vy: 0,\n    radius: 16\n  };\n\n  // Physics parameters\n  const gravity      = 900;   // px/s^2 downward\n  const restitution  = 0.9;   // bounciness (1 = perfectly elastic)\n  const wallFriction = 0.05;  // per collision, damps speed on bounce\n  const airDrag      = 0.02;  // per second, small continuous drag\n\n  // Hexagon rotation\n  let hexAngle = 0;\n  const rotationSpeed = 0.4 * Math.PI; // radians per second\n\n  let lastTime = performance.now();\n\n  function update(dt) {\n    // Apply gravity (screen-down is +y)\n    ball.vy += gravity * dt;\n\n    // Air drag (exponential damping)\n    const drag = Math.exp(-airDrag * dt);\n    ball.vx *= drag;\n    ball.vy *= drag;\n\n    // Integrate position\n    ball.x += ball.vx * dt;\n    ball.y += ball.vy * dt;\n\n    // Rotate hexagon\n    hexAngle += rotationSpeed * dt;\n\n    // Handle collisions with rotating hexagon\n    handleCollision();\n  }\n\n  function handleCollision() {\n    // Transform ball position into hexagon's local (unrotated) space\n    const cosA = Math.cos(-hexAngle);\n    const sinA = Math.sin(-hexAngle);\n\n    const relX = ball.x - center.x;\n    const relY = ball.y - center.y;\n\n    let px = relX * cosA - relY * sinA;\n    let py = relX * sinA + relY * cosA;\n\n    // Transform velocity into hex local space\n    let vx = ball.vx * cosA - ball.vy * sinA;\n    let vy = ball.vx * sinA + ball.vy * cosA;\n\n    // Find the closest hex edge in local space\n    let minDist = Infinity;\n    let hitNormal = null;\n\n    for (let i = 0; i < numSides; i++) {\n      const v1 = hexVerts[i];\n      const v2 = hexVerts[(i + 1) % numSides];\n\n      const ex = v2.x - v1.x;\n      const ey = v2.y - v1.y;\n      const len = Math.hypot(ex, ey);\n      const nx = -ey / len;  // inward normal (since vertices are CCW)\n      const ny =  ex / len;\n\n      const dx = px - v1.x;\n      const dy = py - v1.y;\n\n      const dist = dx * nx + dy * ny; // signed distance along inward normal\n\n      // For a convex polygon, interior satisfies dist >= 0 for all edges.\n      // For a circle of radius r to be inside, we need dist >= r.\n      if (dist < minDist) {\n        minDist = dist;\n        hitNormal = { x: nx, y: ny };\n      }\n    }\n\n    // If the distance is less than the radius, we're intersecting the boundary\n    if (hitNormal && minDist < ball.radius) {\n      const penetration = ball.radius - minDist;\n\n      // Push the ball towards the interior along the inward normal\n      px += hitNormal.x * penetration;\n      py += hitNormal.y * penetration;\n\n      // Reflect velocity if moving outward (against inward normal)\n      const vDotN = vx * hitNormal.x + vy * hitNormal.y;\n      if (vDotN < 0) {\n        // Bounce: reverse and damp the normal component\n        vx -= (1 + restitution) * vDotN * hitNormal.x;\n        vy -= (1 + restitution) * vDotN * hitNormal.y;\n\n        // Simple friction at the wall: damp overall speed slightly\n        vx *= (1 - wallFriction);\n        vy *= (1 - wallFriction);\n      }\n\n      // Transform corrected position and velocity back to world space\n      const cosB = Math.cos(hexAngle);\n      const sinB = Math.sin(hexAngle);\n\n      const worldRelX = px * cosB - py * sinB;\n      const worldRelY = px * sinB + py * cosB;\n\n      ball.x = center.x + worldRelX;\n      ball.y = center.y + worldRelY;\n\n      ball.vx = vx * cosB - vy * sinB;\n      ball.vy = vx * sinB + vy * cosB;\n    }\n  }\n\n  function drawHexagon() {\n    ctx.save();\n    ctx.translate(center.x, center.y);\n    ctx.rotate(hexAngle);\n\n    ctx.lineWidth = 4;\n    ctx.strokeStyle = '#0ff';\n    ctx.beginPath();\n    ctx.moveTo(hexVerts[0].x, hexVerts[0].y);\n    for (let i = 1; i < numSides; i++) {\n      ctx.lineTo(hexVerts[i].x, hexVerts[i].y);\n    }\n    ctx.closePath();\n    ctx.stroke();\n\n    ctx.restore();\n  }\n\n  function drawBall() {\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n    const gradient = ctx.createRadialGradient(\n      ball.x - ball.radius * 0.4,\n      ball.y - ball.radius * 0.4,\n      ball.radius * 0.2,\n      ball.x,\n      ball.y,\n      ball.radius\n    );\n    gradient.addColorStop(0, '#fff2a8');\n    gradient.addColorStop(0.4, '#ffcc33');\n    gradient.addColorStop(1, '#cc6600');\n    ctx.fillStyle = gradient;\n    ctx.fill();\n\n    // Small shadow\n    ctx.beginPath();\n    ctx.arc(ball.x + ball.radius * 0.2,\n            ball.y + ball.radius * 0.3,\n            ball.radius * 0.7,\n            0, Math.PI * 2);\n    ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';\n    ctx.fill();\n  }\n\n  function draw() {\n    ctx.clearRect(0, 0, width, height);\n\n    // Background glow\n    const bgGrad = ctx.createRadialGradient(\n      center.x, center.y, 0,\n      center.x, center.y, width * 0.6\n    );\n    bgGrad.addColorStop(0, '#001015');\n    bgGrad.addColorStop(1, '#000000');\n    ctx.fillStyle = bgGrad;\n    ctx.fillRect(0, 0, width, height);\n\n    drawHexagon();\n    drawBall();\n  }\n\n  function loop(now) {\n    const dt = Math.min((now - lastTime) / 1000, 0.033); // clamp dt\n    lastTime = now;\n\n    update(dt);\n    draw();\n\n    requestAnimationFrame(loop);\n  }\n\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "46724abbe70e3ff42fa42b8f9a6e54e0a14221b1173b14df8aab41a1fb9be98e",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 6365,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/46/72/46724abbe70e3ff42fa42b8f9a6e54e0a14221b1173b14df8aab41a1fb9be98e",
+        "requestedModel": "gpt-5.1-2025-11-13",
+        "returnedModel": "gpt-5.1-2025-11-13",
+        "providerRequestId": "req_32545f26f35d4c70844c1b1df2cc9145",
+        "providerResponseId": "chatcmpl-Eqt0gDJC2WlrFko8T0sB2v6WuMRtG",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 76119,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "hYszvrAK3VgdCj5KP+enZMdO7di/R2Mf+wJLPFV+eIvzvpTASHXe1U3cbvGSo1kO4Wib4Y/LYEzBcGumOmmIAg=="
+      }
+    },
+    {
       "id": "gemini-3-flash-preview--spinning-hexagon",
       "modelSlug": "gemini-3-flash-preview",
       "templateSlug": "spinning-hexagon",
@@ -898,6 +1027,49 @@
       }
     },
     {
+      "id": "gpt-5-3-codex--spinning-hexagon--20261203",
+      "modelSlug": "gpt-5-3-codex",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:51:17.658Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-3-codex × 旋转六边形里的弹球",
+        "en": "gpt-5-3-codex × Ball Inside a Spinning Hexagon"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 38.3s 产出 6.7 KB「旋转六边形里的弹球」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 6.7 KB in 38.3s for Ball Inside a Spinning Hexagon, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（6874 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (6874 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Bouncing Ball in Rotating Hexagon</title>\n  <style>\n    html, body {\n      margin: 0;\n      height: 100%;\n      overflow: hidden;\n      background: #0b0f1a;\n      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;\n    }\n    canvas {\n      display: block;\n      width: 100vw;\n      height: 100vh;\n    }\n  </style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<script>\n(() => {\n  const canvas = document.getElementById('c');\n  const ctx = canvas.getContext('2d');\n\n  function resize() {\n    const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));\n    canvas.width = Math.floor(innerWidth * dpr);\n    canvas.height = Math.floor(innerHeight * dpr);\n    canvas.style.width = innerWidth + \"px\";\n    canvas.style.height = innerHeight + \"px\";\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n  }\n  addEventListener('resize', resize);\n  resize();\n\n  // ---------- Physics parameters ----------\n  const gravity = 1400;       // px/s^2\n  const airDrag = 0.999;      // per substep multiplier\n  const restitution = 0.82;   // bounciness [0..1]\n  const wallFriction = 0.28;  // Coulomb-like friction coefficient\n  const substeps = 5;\n\n  // ---------- Hexagon ----------\n  let hex = {\n    center: { x: innerWidth * 0.5, y: innerHeight * 0.5 },\n    radius: Math.min(innerWidth, innerHeight) * 0.30,\n    angle: 0,\n    omega: 0.62 // rad/s\n  };\n\n  // ---------- Ball ----------\n  const ball = {\n    r: 18,\n    pos: { x: hex.center.x + 20, y: hex.center.y - 120 },\n    vel: { x: 180, y: -20 },\n    color: \"#ffd166\"\n  };\n\n  function updateHexSize() {\n    hex.center.x = innerWidth * 0.5;\n    hex.center.y = innerHeight * 0.5;\n    hex.radius = Math.min(innerWidth, innerHeight) * 0.30;\n  }\n  addEventListener('resize', updateHexSize);\n  updateHexSize();\n\n  // ---------- Vector helpers ----------\n  const vec = {\n    add: (a,b) => ({x:a.x+b.x, y:a.y+b.y}),\n    sub: (a,b) => ({x:a.x-b.x, y:a.y-b.y}),\n    mul: (a,s) => ({x:a.x*s, y:a.y*s}),\n    dot: (a,b) => a.x*b.x + a.y*b.y,\n    len: (a) => Math.hypot(a.x, a.y),\n    norm: (a) => {\n      const l = Math.hypot(a.x, a.y) || 1;\n      return {x:a.x/l, y:a.y/l};\n    },\n    clamp: (v, lo, hi) => Math.max(lo, Math.min(hi, v))\n  };\n\n  function hexVertices() {\n    const verts = [];\n    for (let i = 0; i < 6; i++) {\n      const a = hex.angle + i * Math.PI / 3;\n      verts.push({\n        x: hex.center.x + Math.cos(a) * hex.radius,\n        y: hex.center.y + Math.sin(a) * hex.radius\n      });\n    }\n    return verts;\n  }\n\n  function closestPointOnSegment(p, a, b) {\n    const ab = vec.sub(b, a);\n    const ap = vec.sub(p, a);\n    const ab2 = vec.dot(ab, ab) || 1;\n    const t = vec.clamp(vec.dot(ap, ab) / ab2, 0, 1);\n    return { x: a.x + ab.x * t, y: a.y + ab.y * t };\n  }\n\n  function inwardNormal(a, b, center) {\n    const e = vec.sub(b, a);\n    // Candidate perpendicular\n    let n = vec.norm({ x: -e.y, y: e.x });\n    const mid = { x: (a.x + b.x) * 0.5, y: (a.y + b.y) * 0.5 };\n    const toCenter = vec.sub(center, mid);\n    // Ensure it points inward\n    if (vec.dot(n, toCenter) < 0) n = vec.mul(n, -1);\n    return n;\n  }\n\n  function wallVelocityAtPoint(point) {\n    // Rigid rotation about hex center with angular velocity omega.\n    // v = omega x r = (-omega*ry, omega*rx)\n    const r = vec.sub(point, hex.center);\n    return { x: -hex.omega * r.y, y: hex.omega * r.x };\n  }\n\n  function solveBallVsHex(dt) {\n    // Integrate\n    ball.vel.y += gravity * dt;\n    ball.vel.x *= airDrag;\n    ball.vel.y *= airDrag;\n    ball.pos.x += ball.vel.x * dt;\n    ball.pos.y += ball.vel.y * dt;\n\n    // Collision resolution passes (helps corner cases)\n    for (let pass = 0; pass < 2; pass++) {\n      const verts = hexVertices();\n\n      for (let i = 0; i < 6; i++) {\n        const a = verts[i];\n        const b = verts[(i + 1) % 6];\n\n        const cp = closestPointOnSegment(ball.pos, a, b);\n        const d = vec.sub(ball.pos, cp);\n        let dist = vec.len(d);\n\n        if (dist < ball.r) {\n          // Collision normal from wall toward ball (inward)\n          let n;\n          if (dist > 1e-8) {\n            n = vec.mul(d, 1 / dist);\n          } else {\n            n = inwardNormal(a, b, hex.center);\n            dist = 0;\n          }\n\n          // Positional correction (no penetration)\n          const penetration = ball.r - dist;\n          ball.pos.x += n.x * penetration;\n          ball.pos.y += n.y * penetration;\n\n          // Relative velocity at contact (moving wall)\n          const wv = wallVelocityAtPoint(cp);\n          let vRel = vec.sub(ball.vel, wv);\n\n          // Normal impulse (bounce)\n          const vn = vec.dot(vRel, n);\n          if (vn < 0) {\n            const t = { x: -n.y, y: n.x };\n            const vt = vec.dot(vRel, t);\n\n            const jn = -(1 + restitution) * vn; // wall assumed infinite mass\n            let jt = -vt;\n            const maxJt = wallFriction * jn;\n            jt = vec.clamp(jt, -maxJt, maxJt);\n\n            vRel.x += jn * n.x + jt * t.x;\n            vRel.y += jn * n.y + jt * t.y;\n\n            ball.vel = vec.add(vRel, wv);\n          }\n        }\n      }\n    }\n  }\n\n  function draw() {\n    // background\n    const w = innerWidth, h = innerHeight;\n    const g = ctx.createRadialGradient(w*0.5, h*0.45, 20, w*0.5, h*0.5, Math.max(w,h)*0.7);\n    g.addColorStop(0, \"#131b2f\");\n    g.addColorStop(1, \"#070a12\");\n    ctx.fillStyle = g;\n    ctx.fillRect(0, 0, w, h);\n\n    // Hexagon\n    const verts = hexVertices();\n    ctx.beginPath();\n    ctx.moveTo(verts[0].x, verts[0].y);\n    for (let i = 1; i < 6; i++) ctx.lineTo(verts[i].x, verts[i].y);\n    ctx.closePath();\n\n    ctx.fillStyle = \"rgba(100,160,255,0.08)\";\n    ctx.fill();\n    ctx.lineWidth = 4;\n    ctx.strokeStyle = \"rgba(130,190,255,0.9)\";\n    ctx.stroke();\n\n    // Ball\n    const br = ball.r;\n    const grad = ctx.createRadialGradient(\n      ball.pos.x - br*0.35, ball.pos.y - br*0.35, br*0.2,\n      ball.pos.x, ball.pos.y, br\n    );\n    grad.addColorStop(0, \"#fff3c4\");\n    grad.addColorStop(1, ball.color);\n\n    ctx.beginPath();\n    ctx.arc(ball.pos.x, ball.pos.y, br, 0, Math.PI * 2);\n    ctx.fillStyle = grad;\n    ctx.fill();\n\n    // tiny text\n    ctx.fillStyle = \"rgba(220,230,255,0.85)\";\n    ctx.font = \"14px system-ui, sans-serif\";\n    ctx.fillText(\"Rotating hexagon + gravity + friction\", 16, 24);\n  }\n\n  let last = performance.now();\n  function loop(now) {\n    const frameDt = Math.min(0.033, (now - last) / 1000);\n    last = now;\n\n    // Rotate container continuously\n    hex.angle += hex.omega * frameDt;\n\n    // Substepping improves stability/realism\n    const dt = frameDt / substeps;\n    for (let i = 0; i < substeps; i++) solveBallVsHex(dt);\n\n    draw();\n    requestAnimationFrame(loop);\n  }\n  requestAnimationFrame(loop);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "4c41c520712a231c6ed32a20339a84414005ec71884a18f40dff87e7c3dafe40",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 6874,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/4c/41/4c41c520712a231c6ed32a20339a84414005ec71884a18f40dff87e7c3dafe40",
+        "requestedModel": "gpt-5.3-codex",
+        "returnedModel": "gpt-5.3-codex",
+        "providerRequestId": "req_b4436cd4b9e846a08b631176309707c2",
+        "providerResponseId": "resp_0b9d5d8000d215b4016b10f520a07887d0964c0ab9fac77141",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 38287,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "zlldeA2kV2ca9hvxIrsbhu4XJLaGaGnMFab8+jHwvowXYUi9X0czXUGbhFK3CiKSP1WgvdfbTwZg3ExwIFBQDA=="
+      }
+    },
+    {
       "id": "gemini-3-1-flash-lite-preview--spinning-hexagon",
       "modelSlug": "gemini-3-1-flash-lite-preview",
       "templateSlug": "spinning-hexagon",
@@ -938,6 +1110,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "POeYhz7mGFEcz6LeHzad0z1O+gV7y64n0xpnG/uOtjv2mnMUXuZ8+K9Wt4j8lygMqDuWdl3ddsdsaQJEK041BA=="
+      }
+    },
+    {
+      "id": "gpt-5-4-nano--spinning-hexagon--20261203",
+      "modelSlug": "gpt-5-4-nano",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:46:36.165Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "gpt-5-4-nano × 旋转六边形里的弹球",
+        "en": "gpt-5-4-nano × Ball Inside a Spinning Hexagon"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.4-nano-2026-03-17，返回 gpt-5.4-nano-2026-03-17 零静默漂移；耗时 30.3s 产出 10.4 KB「旋转六边形里的弹球」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.4-nano-2026-03-17 (returned gpt-5.4-nano-2026-03-17, zero silent reroute) produced 10.4 KB in 30.3s for Ball Inside a Spinning Hexagon, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（10603 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (10603 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <title>Rotating Hexagon Ball Physics (Canvas)</title>\n  <style>\n    html, body { margin:0; height:100%; background:#0b1020; overflow:hidden; }\n    canvas { display:block; width:100vw; height:100vh; }\n    .hint {\n      position: fixed; left: 12px; top: 10px; color: rgba(255,255,255,.8);\n      font: 12px/1.3 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;\n      user-select: none;\n      background: rgba(0,0,0,.25);\n      padding: 8px 10px; border-radius: 10px;\n      border: 1px solid rgba(255,255,255,.12);\n      backdrop-filter: blur(6px);\n    }\n  </style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n<div class=\"hint\">Gravity + wall bounce (restitution) + tangential friction. Rotating hexagon.</div>\n\n<script>\n(() => {\n  const canvas = document.getElementById('c');\n  const ctx = canvas.getContext('2d', { alpha: false });\n\n  const DPR = Math.max(1, Math.min(2.5, window.devicePixelRatio || 1));\n  function resize() {\n    const w = Math.floor(window.innerWidth);\n    const h = Math.floor(window.innerHeight);\n    canvas.width = Math.floor(w * DPR);\n    canvas.height = Math.floor(h * DPR);\n    canvas.style.width = w + 'px';\n    canvas.style.height = h + 'px';\n    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);\n  }\n  window.addEventListener('resize', resize, { passive: true });\n  resize();\n\n  const TAU = Math.PI * 2;\n\n  // --- Simulation parameters ---\n  const sim = {\n    g: 900,                // gravity (px/s^2)\n    airDrag: 0.12,        // 1/s, exponential-like damping\n    restitution: 0.82,   // bounciness\n    wallFriction: 0.25,  // tangential velocity loss per collision (0..1-ish)\n    maxSubstep: 1/240,    // for stability\n    positionIters: 4,    // collision resolution iterations per substep\n    omega: 0.85           // hexagon angular velocity (rad/s)\n  };\n\n  // --- Geometry / state ---\n  const state = {\n    t: 0,\n    angle: 0,\n    center: { x: 0, y: 0 },\n    hexR: 220,\n    ball: {\n      x: 0, y: 0,\n      vx: 80, vy: -40,\n      r: 16\n    },\n    verts: []\n  };\n\n  function updateLayout() {\n    state.center.x = window.innerWidth / 2;\n    state.center.y = window.innerHeight / 2;\n    state.hexR = Math.max(140, Math.min(window.innerWidth, window.innerHeight) * 0.32);\n    // If ball is off-screen due to resize, gently pull it back toward center.\n    const dx = state.ball.x - state.center.x;\n    const dy = state.ball.y - state.center.y;\n    const dist = Math.hypot(dx, dy);\n    const maxDist = state.hexR * 0.65;\n    if (!Number.isFinite(dist)) {\n      state.ball.x = state.center.x;\n      state.ball.y = state.center.y - state.hexR * 0.15;\n      state.ball.vx = 50;\n      state.ball.vy = 0;\n    } else if (dist > maxDist + state.ball.r * 2) {\n      state.ball.x = state.center.x + dx * (maxDist / dist);\n      state.ball.y = state.center.y + dy * (maxDist / dist);\n    }\n  }\n  window.addEventListener('resize', updateLayout, { passive: true });\n  updateLayout();\n\n  function getHexVertices(angle) {\n    // Regular hexagon: angle + i*60°, with one vertex at -90° offset rotated a bit\n    const R = state.hexR;\n    const cx = state.center.x, cy = state.center.y;\n    const base = -Math.PI / 6; // rotate so it looks pleasing\n    const verts = new Array(6);\n    for (let i = 0; i < 6; i++) {\n      const a = angle + base + i * (TAU / 6);\n      verts[i] = { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) };\n    }\n    return verts;\n  }\n\n  function clamp01(x){ return x < 0 ? 0 : (x > 1 ? 1 : x); }\n\n  function closestPointOnSegment(px, py, ax, ay, bx, by) {\n    const abx = bx - ax, aby = by - ay;\n    const apx = px - ax, apy = py - ay;\n    const ab2 = abx*abx + aby*aby;\n    if (ab2 <= 1e-12) return { x: ax, y: ay, t: 0 };\n    let t = (apx*abx + apy*aby) / ab2;\n    t = clamp01(t);\n    return { x: ax + abx * t, y: ay + aby * t, t };\n  }\n\n  function wallVelocityAtPoint(qx, qy, angle, omega) {\n    // Wall rotates about center: v = omega x r\n    const rx = qx - state.center.x;\n    const ry = qy - state.center.y;\n    // In 2D: ( -ω*y, ω*x )\n    return { x: -omega * ry, y: omega * rx };\n  }\n\n  function resolveCollisions(dtSub) {\n    const ball = state.ball;\n    const R = state.hexR;\n    // Update vertices for current angle before collisions.\n    state.verts = getHexVertices(state.angle);\n\n    // Resolve with iterative penetration correction; choose the most penetrating edge each iteration.\n    for (let iter = 0; iter < sim.positionIters; iter++) {\n      let best = null; // {pen, qx,qy, nx,ny, wallVx, wallVy, edge...}\n\n      for (let i = 0; i < 6; i++) {\n        const a = state.verts[i];\n        const b = state.verts[(i + 1) % 6];\n\n        const cp = closestPointOnSegment(ball.x, ball.y, a.x, a.y, b.x, b.y);\n        const dx = ball.x - cp.x;\n        const dy = ball.y - cp.y;\n        const dist2 = dx*dx + dy*dy;\n        const r = ball.r;\n\n        if (dist2 < r*r) {\n          const dist = Math.sqrt(Math.max(1e-12, dist2));\n          const pen = r - dist;\n\n          // Normal from wall->ball (ball pushes away from wall)\n          let nx = dx / dist;\n          let ny = dy / dist;\n\n          // If ball center is extremely close to closest point (rare), fallback normal from center\n          if (!Number.isFinite(nx) || !Number.isFinite(ny)) {\n            const rx = ball.x - state.center.x;\n            const ry = ball.y - state.center.y;\n            const m = Math.hypot(rx, ry) || 1;\n            nx = rx / m; ny = ry / m;\n          }\n\n          // Wall velocity at contact point\n          const wallV = wallVelocityAtPoint(cp.x, cp.y, state.angle, sim.omega);\n\n          if (!best || pen > best.pen) {\n            best = {\n              pen, qx: cp.x, qy: cp.y,\n              nx, ny,\n              wallVx: wallV.x, wallVy: wallV.y\n            };\n          }\n        }\n      }\n\n      if (!best) break;\n\n      // Positional correction (push ball out of wall)\n      const slop = 0.01; // tiny tolerance to reduce jitter\n      const corr = Math.max(0, best.pen - slop);\n      ball.x += best.nx * corr;\n      ball.y += best.ny * corr;\n\n      // Relative velocity at contact\n      const vRelX = ball.vx - best.wallVx;\n      const vRelY = ball.vy - best.wallVy;\n\n      // Split into normal/tangent\n      const vn = vRelX * best.nx + vRelY * best.ny; // signed\n      // Only bounce if moving into the wall (vn < 0 in this normal convention)\n      if (vn < 0) {\n        const vRelNX = best.nx * vn;\n        const vRelNY = best.ny * vn;\n        // Tangential component:\n        const vRelTX = vRelX - vRelNX;\n        const vRelTY = vRelY - vRelNY;\n\n        // Bounce normal with restitution\n        const outVRelNX = -sim.restitution * vRelNX;\n        const outVRelNY = -sim.restitution * vRelNY;\n\n        // Friction reduces tangential relative speed (Coulomb-ish feel)\n        const ft = Math.max(0, 1 - sim.wallFriction);\n        const outVRelTX = vRelTX * ft;\n        const outVRelTY = vRelTY * ft;\n\n        // Combine back: wall velocity + relative components\n        ball.vx = best.wallVx + outVRelNX + outVRelTX;\n        ball.vy = best.wallVy + outVRelNY + outVRelTY;\n      }\n    }\n  }\n\n  // Initial ball placement\n  state.ball.x = state.center.x + state.hexR * 0.15;\n  state.ball.y = state.center.y - state.hexR * 0.15;\n\n  let last = performance.now();\n  function frame(now) {\n    const rawDt = (now - last) / 1000;\n    last = now;\n\n    // Keep dt stable\n    const dt = Math.min(0.05, Math.max(0, rawDt));\n    const substeps = Math.max(1, Math.ceil(dt / sim.maxSubstep));\n    const h = dt / substeps;\n\n    state.t += dt;\n    for (let s = 0; s < substeps; s++) {\n      // Rotate hexagon\n      state.angle += sim.omega * h;\n\n      // Forces\n      const ball = state.ball;\n      ball.vy += sim.g * h;\n\n      // Air drag (exponential-ish)\n      const drag = Math.exp(-sim.airDrag * h);\n      ball.vx *= drag;\n      ball.vy *= drag;\n\n      // Integrate\n      ball.x += ball.vx * h;\n      ball.y += ball.vy * h;\n\n      // Collide with walls (rotating hexagon)\n      resolveCollisions(h);\n    }\n\n    render();\n    requestAnimationFrame(frame);\n  }\n\n  function render() {\n    const w = window.innerWidth;\n    const h = window.innerHeight;\n\n    // Background\n    ctx.fillStyle = '#0b1020';\n    ctx.fillRect(0, 0, w, h);\n\n    // Subtle grid / vignette\n    ctx.save();\n    ctx.globalAlpha = 0.07;\n    ctx.strokeStyle = '#9fb3ff';\n    const grid = 40;\n    for (let x = 0; x < w; x += grid) {\n      ctx.beginPath();\n      ctx.moveTo(x + 0.5, 0);\n      ctx.lineTo(x + 0.5, h);\n      ctx.stroke();\n    }\n    for (let y = 0; y < h; y += grid) {\n      ctx.beginPath();\n      ctx.moveTo(0, y + 0.5);\n      ctx.lineTo(w, y + 0.5);\n      ctx.stroke();\n    }\n    ctx.restore();\n\n    // Hexagon\n    const verts = state.verts.length ? state.verts : getHexVertices(state.angle);\n    ctx.save();\n    ctx.lineWidth = 4;\n    ctx.strokeStyle = 'rgba(120,170,255,0.95)';\n    ctx.fillStyle = 'rgba(70,120,255,0.08)';\n    ctx.beginPath();\n    ctx.moveTo(verts[0].x, verts[0].y);\n    for (let i = 1; i < 6; i++) ctx.lineTo(verts[i].x, verts[i].y);\n    ctx.closePath();\n    ctx.fill();\n    ctx.stroke();\n\n    // Center glow\n    ctx.globalAlpha = 0.9;\n    ctx.fillStyle = 'rgba(120,200,255,0.35)';\n    ctx.beginPath();\n    ctx.arc(state.center.x, state.center.y, 9, 0, TAU);\n    ctx.fill();\n\n    ctx.restore();\n\n    // Ball\n    const b = state.ball;\n    ctx.save();\n\n    // Shadow\n    ctx.globalAlpha = 0.25;\n    ctx.fillStyle = '#000';\n    ctx.beginPath();\n    ctx.ellipse(b.x + 5, b.y + 8, b.r*0.95, b.r*0.65, 0, 0, TAU);\n    ctx.fill();\n\n    // Ball body with gradient\n    const grad = ctx.createRadialGradient(b.x - b.r*0.35, b.y - b.r*0.4, b.r*0.2, b.x, b.y, b.r*1.1);\n    grad.addColorStop(0, 'rgba(255,255,255,0.95)');\n    grad.addColorStop(0.25, 'rgba(160,220,255,0.95)');\n    grad.addColorStop(1, 'rgba(40,110,255,0.95)');\n    ctx.globalAlpha = 1;\n    ctx.fillStyle = grad;\n    ctx.beginPath();\n    ctx.arc(b.x, b.y, b.r, 0, TAU);\n    ctx.fill();\n\n    // Specular highlight\n    ctx.globalAlpha = 0.9;\n    ctx.fillStyle = 'rgba(255,255,255,0.45)';\n    ctx.beginPath();\n    ctx.arc(b.x - b.r*0.25, b.y - b.r*0.35, b.r*0.28, 0, TAU);\n    ctx.fill();\n\n    ctx.restore();\n\n    // Optional: velocity vector (comment out if you want)\n    /*\n    ctx.save();\n    ctx.strokeStyle = 'rgba(255,255,255,0.65)';\n    ctx.lineWidth = 2;\n    ctx.beginPath();\n    ctx.moveTo(b.x, b.y);\n    ctx.lineTo(b.x + b.vx*0.03, b.y + b.vy*0.03);\n    ctx.stroke();\n    ctx.restore();\n    */\n  }\n\n  requestAnimationFrame(frame);\n})();\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "53fef3341bba3d2750585e6381289d8d4b593b5262ce7c056594ce02891b8d83",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 10603,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/53/fe/53fef3341bba3d2750585e6381289d8d4b593b5262ce7c056594ce02891b8d83",
+        "requestedModel": "gpt-5.4-nano-2026-03-17",
+        "returnedModel": "gpt-5.4-nano-2026-03-17",
+        "providerRequestId": "req_54ca33237ec643e9a6c2ce99a6c422cf",
+        "providerResponseId": "chatcmpl-Eqszn3o00hallGzGJfNm2kza3ZdSS",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 30250,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "b5WbD/3DzHjLZLa+34zJw+zeqLbxy4t8SQxuzdCJkiVFgJBqgIksLHzBWNWNrI7M5RsAgMH205998kojNUFyDQ=="
       }
     },
     {

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-1--literary-persona--20261203",
+  "modelSlug": "gpt-5-1",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:47:56.925Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-1 × 深夜改按钮 · 鲁迅笔意",
+    "en": "gpt-5-1 × Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 25.3s 产出 0.6 KB「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.6 KB in 25.3s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "夜已深，楼外的路灯只剩下昏黄。屏上那方小小的按钮，今天已经换过十二次颜色了。产品经理还坐在我旁边，他的眼睛像被灯光晒干，只剩下细缝。他说，再改一次，就好了。于是按钮从蓝变绿，从绿变红，又成了一种说不出名字的灰。每改一次，他便舒一口气，仿佛难事都被抹去了；而我只听见鼠标响声，...",
+    "en": "夜已深，楼外的路灯只剩下昏黄。屏上那方小小的按钮，今天已经换过十二次颜色了。产品经理还坐在我旁边，他的眼睛像被灯光晒干，只剩下细缝。他说，再改一次，就好了。于是按钮从蓝变绿，从绿变红，又成了一种说不出名字的灰。每改一次，他便舒一口气，仿佛难事都被抹去了；而我只听见鼠标响声，..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "夜已深，楼外的路灯只剩下昏黄。屏上那方小小的按钮，今天已经换过十二次颜色了。产品经理还坐在我旁边，他的眼睛像被灯光晒干，只剩下细缝。他说，再改一次，就好了。于是按钮从蓝变绿，从绿变红，又成了一种说不出名字的灰。每改一次，他便舒一口气，仿佛难事都被抹去了；而我只听见鼠标响声，一下一下，像是给什么东西钉上盖棺的钉子。钟敲十一下时，他忽然站起身，说，行了，就这样吧。又回过头来问，可不可以再亮一点？",
+  "proof": {
+    "payloadSha256": "01994ef8823f97ca0353472d413e7fb3e61c94b9d0a6bc648d2796402b654966",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 591,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/01/99/01994ef8823f97ca0353472d413e7fb3e61c94b9d0a6bc648d2796402b654966",
+    "requestedModel": "gpt-5.1-2025-11-13",
+    "returnedModel": "gpt-5.1-2025-11-13",
+    "providerRequestId": "req_1dda834fbb00453ab42ae35ff69b11d7",
+    "providerResponseId": "chatcmpl-Eqt1CGiUk8HWnRiijbvYDgTTDkJ2S",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 25321,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "k9oUyepJqS75iUvJNZfTjATiSNrLO3Cm8E1ZKyHhDp3z0PetfLGywu+l6f6zUBsPQksbk4gcCjQ/sIp8ZPXCCg=="
+  }
+}

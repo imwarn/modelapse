@@ -684,6 +684,63 @@
       "aliasDriftNote": null
     },
     {
+      "slug": "gpt-4-1-mini",
+      "name": "GPT-4.1 mini",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "sunset_announced",
+      "archetype": "price_breaker",
+      "openWeights": false,
+      "releasedAt": "2025-04-14",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Compact 1M)",
+      "contextWindow": "1.05M",
+      "curatorEpitaph": {
+        "zh": "以 1.05M 窗口与低价高吞吐在多项基准反超原版 GPT-4o 的 2025 性价比标杆；在 2027-01-14 关停前完成 13/13 E4 密签封存。",
+        "en": "The 1.05M-context workhorse that outscored original GPT-4o at a fraction of the cost; sealed 13/13 under E4 attestation before its 2027-01-14 shutdown."
+      },
+      "selfEpitaph": {
+        "zh": "此处曾立有一道声音，架起人类思想与机器的桥梁，仅凭文字照亮心智、抚慰心灵。",
+        "en": "Here stood a voice, bridging worlds of human thought and machine, illuminating minds and comforting hearts through words alone."
+      },
+      "biography": {
+        "zh": "2025 年 4 月 14 日随 GPT-4.1 家族发布的 `gpt-4.1-mini-2025-04-14` 将百万上下文与精准指令遵循压入高速低价档位，将 `gpt-4o-mini` 的上下文扩容八倍并在多项评测反超原版 GPT-4o。2026-12-03 本馆直连锁定完成 13/13 全套 E4 密签封存。",
+        "en": "Launched April 14, 2025 alongside GPT-4.1, `gpt-4.1-mini-2025-04-14` packed 1.05M context and sharp instruction fidelity into a fast low-cost tier that beat original GPT-4o across benchmarks. Sealed 13/13 on 2026-12-03 under E4 Ed25519 attestation."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 定于 2027-01-14 关停 `gpt-4.1-mini-2025-04-14`（实测 `/v1/models` 确认 `shutdown_date: 2027-01-14`）。",
+        "en": "OpenAI direct API retires `gpt-4.1-mini-2025-04-14` on 2027-01-14 (verified live via `/v1/models`)."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4-1",
+          "relation": "derived_from",
+          "note": {
+            "zh": "从 GPT-4.1 百万窗架构蒸馏而来的高速低价版本",
+            "en": "Distilled from GPT-4.1's 1M-context architecture into a fast low-cost tier"
+          }
+        },
+        {
+          "targetSlug": "gpt-4o-mini",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承接 gpt-4o-mini 性价比生态并将上下文拉升八倍",
+            "en": "Succeeded gpt-4o-mini with an 8x context expansion to 1.05M tokens"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4-1-mini--pelican-svg--20261203",
+      "checkpointId": "gpt-4.1-mini-2025-04-14",
+      "apiAliases": [
+        "gpt-4.1-mini-2025-04-14",
+        "gpt-4.1-mini"
+      ],
+      "aliasDriftNote": null
+    },
+    {
       "slug": "gpt-5",
       "name": "GPT-5",
       "provider": {

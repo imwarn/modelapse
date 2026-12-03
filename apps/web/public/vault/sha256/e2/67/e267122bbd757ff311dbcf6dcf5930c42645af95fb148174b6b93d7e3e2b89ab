@@ -1,0 +1,20 @@
+<svg width="800" height="200" xmlns="http://www.w3.org/2000/svg">
+  <!-- 全局背景 -->
+  <rect width="800" height="200" fill="#FFFFFF" />
+
+  <!-- 当前站（春风里） -->
+  <rect x="300" y="50" width="200" height="100" fill="#8BCE78" />
+  <text x="400" y="90" font-size="20" text-anchor="middle" fill="#FFFFFF">春风里</text>
+  <text x="400" y="120" font-size="14" text-anchor="middle" fill="#FFFFFF">Chunfengli</text>
+  
+  <!-- 左侧上一站（云桥）-->
+  <rect x="100" y="50" width="200" height="100" fill="#CCCCCC" />
+  <text x="200" y="90" font-size="20" text-anchor="middle" fill="#666666">云桥</text>
+  
+  <!-- 右侧下一站（青禾） -->
+  <rect x="500" y="50" width="200" height="100" fill="#8BCE78" />
+  <text x="600" y="90" font-size="20" text-anchor="middle" fill="#FFFFFF">青禾</text>
+
+  <!-- 右侧标注 -->
+  <text x="700" y="160" font-size="14" text-anchor="end" fill="#000000">B口 · 春风里美术馆</text>
+</svg>

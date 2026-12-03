@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Neon Highway '86</title>
+  <style>
+    :root {
+      --bg: #050510;
+      --hud: #7ef9ff;
+      --accent: #ff4fd8;
+    }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: radial-gradient(circle at 50% 20%, #18183a 0%, #090914 45%, #030308 100%);
+      overflow: hidden;
+      font-family: "Courier New", monospace;
+    }
+    #game {
+      display: block;
+      margin: 0 auto;
+      width: min(100vw, 177.77vh);
+      height: min(56.25vw, 100vh);
+      image-rendering: pixelated;
+      box-shadow: 0 0 32px #00d9ff44, 0 0 80px #ff4fd822;
+      border: 2px solid #1f1f3f;
+      background: #000;
+    }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,0.03) 0px,
+          rgba(255,255,255,0.03) 1px,
+          rgba(0,0,0,0.00) 2px,
+          rgba(0,0,0,0.00) 4px
+        );
+      mix-blend-mode: screen;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="960" height="540"></canvas>
+  <div id="overlay"></div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("game");
+      const ctx = canvas.getContext("2d");
+
+      // --------------------------------------------------
+      // Core settings
+      // --------------------------------------------------
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const SEGMENT_LENGTH = 200;
+      const RUMBLE_LENGTH = 3;
+      const ROAD_WIDTH = 2000;
+      const LANES = 3;
+
+      const CAMERA_HEIGHT = 1000;
+      const FOV = 100;
+      const CAMERA_DEPTH = 1 / Math.tan((FOV * 0.5) * Math.PI / 180);
+      const PLAYER_Z = CAMERA_HEIGHT * CAMERA_DEPTH;
+
+      const DRAW_DISTANCE = 260;
+
+      const MAX_SPEED = SEGMENT_LENGTH * 2.9;  // world units / sec
+      const ACCEL = MAX_SPEED * 0.85;
+      const BRAKE = MAX_SPEED * 1.5;
+      const DECEL = MAX_SPEED * 0.35;
+      const OFFROAD_DECEL = MAX_SPEED * 0.9;
+      const STEER = 2.2;
+
+      // --------------------------------------------------
+      // Game state
+      // --------------------------------------------------
+      let segments = [];
+      let cars = [];
+      let trackLength = 0;
+
+      let position = 0; // camera z
+      let speed = 0;
+      let playerX = 0;  // -1 to +1 (and beyond)
+      let score = 0;
+      let best = 0;
+      let gameState = "start"; // start | running | gameover
+      let blink = 0;
+      let crashTimer = 0;
+
+      const keys = {};
+      window.addEventListener("keydown", (e) => {
+        keys[e.key.toLowerCase()] = true;
+        if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key)) e.preventDefault();
+      }, { passive: false });
+      window.addEventListener("keyup", (e) => keys[e.key.toLowerCase()] = false);
+
+      // --------------------------------------------------
+      // Helpers
+      // --------------------------------------------------
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeIn = (a, b, t) => a + (b - a) * Math.pow(t, 2);
+      const easeOut = (a, b, t) => a + (b - a) * (1 - Math.pow(1 - t, 2));
+      const easeInOut = (a, b, t) => a + (b - a) * ((-Math.cos(t * Math.PI) / 2) + 0.5);
+
+      function addSegment(curve = 0, y = 0) {
+        const n = segments.length;
+        segments.push({
+          index: n,
+          p1: { world: { x: 0, y, z: n * SEGMENT_LENGTH }, camera: {}, screen: {} },
+          p2: { world: { x: 0, y, z: (n + 1) * SEGMENT_LENGTH }, camera: {}, screen: {} },
+          curve,
+          colorPhase: Math.floor(n / RUMBLE_LENGTH) % 2
+        });
+      }
+
+      function addRoad(enter, hold, leave, curve, hill = 0) {
+        const startY = segments.length > 0 ? segments[segments.length - 1].p2.world.y : 0;
+        const endY = startY + Math.floor(hill) * SEGMENT_LENGTH;
+        const total = enter + hold + leave;
+
+        for (let n = 0; n < enter; n++) {
+          addSegment(easeIn(0, curve, n / enter), easeInOut(startY, endY, n / total));
+        }
+        for (let n = 0; n < hold; n++) {
+          addSegment(curve, easeInOut(startY, endY, (enter + n) / total));
+        }
+        for (let n = 0; n < leave; n++) {
+          addSegment(easeOut(curve, 0, n / leave), easeInOut(startY, endY, (enter + hold + n) / total));
+        }
+      }
+
+      function buildTrack() {
+        segments = [];
+        addRoad(30, 80, 30, 0.0, 0);
+        addRoad(40, 80, 40, 0.8, 0);
+        addRoad(20, 60, 20, -1.1, 0);
+        addRoad(20, 80, 20, 0.5, 0);
+        addRoad(25, 70, 25, -0.9, 0);
+        addRoad(30, 120, 30, 0, 0);
+        addRoad(15, 40, 15, 1.2, 0);
+        addRoad(20, 50, 20, -1.2, 0);
+        addRoad(20, 100, 20, 0.2, 0);
+        trackLength = segments.length * SEGMENT_LENGTH;
+      }
+
+      function findSegment(z) {
+        return segments[Math.floor(z / SEGMENT_LENGTH) % segments.length];
+      }
+
+      function project(p, cameraX, cameraY, cameraZ) {
+        p.camera.x = p.world.x - cameraX;
+        p.camera.y = p.world.y - cameraY;
+        p.camera.z = p.world.z - cameraZ;
+        p.screen.scale = CAMERA_DEPTH / p.camera.z;
+        p.screen.x = Math.round((W / 2) + (p.screen.scale * p.camera.x * W / 2));
+        p.screen.y = Math.round((H / 2) - (p.screen.scale * p.camera.y * H / 2));
+        p.screen.w = Math.round((p.screen.scale * ROAD_WIDTH * W / 2));
+      }
+
+      function drawPolygon(x1,y1,x2,y2,x3,y3,x4,y4,color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.lineTo(x4,y4);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawSegment(x1, y1, w1, x2, y2, w2, phase) {
+        const grassColor  = phase ? "#0d8a4a" : "#0b6f3c";
+        const rumbleColor = phase ? "#f8f8ff" : "#ff4fd8";
+        const roadColor   = phase ? "#5a5a84" : "#4a4a72";
+        const laneColor   = "#d8f7ff";
+
+        // grass
+        ctx.fillStyle = grassColor;
+        ctx.fillRect(0, y2, W, y1 - y2);
+
+        // rumble strips
+        drawPolygon(x1 - w1 * 1.15, y1, x1 - w1, y1, x2 - w2, y2, x2 - w2 * 1.15, y2, rumbleColor);
+        drawPolygon(x1 + w1, y1, x1 + w1 * 1.15, y1, x2 + w2 * 1.15, y2, x2 + w2, y2, rumbleColor);
+
+        // road
+        drawPolygon(x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2, roadColor);
+
+        // lane markers
+        if (phase) {
+          const laneW1 = w1 * 2 / LANES;
+          const laneW2 = w2 * 2 / LANES;
+          for (let lane = 1; lane < LANES; lane++) {
+            const lanex1 = x1 - w1 + laneW1 * lane;
+            const lanex2 = x2 - w2 + laneW2 * lane;
+            drawPolygon(
+              lanex1 - 2, y1, lanex1 + 2, y1,
+              lanex2 + 2, y2, lanex2 - 2, y2,
+              laneColor
+            );
+          }
+        }
+      }
+
+      function spawnCars(count = 28) {
+        cars = [];
+        const palette = ["#ffcf40", "#ff5ea8", "#66f7ff", "#ffffff", "#9cff66", "#ffa066"];
+        for (let i = 0; i < count; i++) {
+          cars.push({
+            offset: Math.random() * 1.6 - 0.8,
+            z: Math.random() * trackLength,
+            speed: MAX_SPEED * (0.28 + Math.random() * 0.45),
+            color: palette[i % palette.length]
+          });
+        }
+      }
+
+      function resetGame() {
+        position = 0;
+        speed = 0;
+        playerX = 0;
+        score = 0;
+        crashTimer = 0;
+        spawnCars();
+      }
+
+      function signedTrackDelta(a, b) {
+        let d = a - b;
+        if (d > trackLength / 2) d -= trackLength;
+        if (d < -trackLength / 2) d += trackLength;
+        return d;
+      }
+
+      function update(dt) {
+        blink += dt * 6;
+
+        if (gameState === "start") {
+          if (keys["enter"]) {
+            resetGame();
+            gameState = "running";
+          }
+          return;
+        }
+
+        if (gameState === "gameover") {
+          if (keys["enter"]) {
+            resetGame();
+            gameState = "running";
+          }
+          return;
+        }
+
+        // Controls
+        const up = keys["arrowup"] || keys["w"];
+        const down = keys["arrowdown"] || keys["s"];
+        const left = keys["arrowleft"] || keys["a"];
+        const right = keys["arrowright"] || keys["d"];
+
+        if (up) speed += ACCEL * dt;
+        else if (down) speed -= BRAKE * dt;
+        else speed -= DECEL * dt;
+
+        speed = clamp(speed, 0, MAX_SPEED);
+
+        const steerScale = (0.5 + speed / MAX_SPEED) * dt;
+        if (left) playerX -= STEER * steerScale;
+        if (right) playerX += STEER * steerScale;
+
+        if (Math.abs(playerX) > 1.1 && speed > MAX_SPEED * 0.2) {
+          speed -= OFFROAD_DECEL * dt * (Math.abs(playerX) - 1.05);
+        }
+        playerX = clamp(playerX, -1.8, 1.8);
+
+        position += speed * dt;
+        while (position >= trackLength) position -= trackLength;
+
+        // AI cars move
+        for (const car of cars) {
+          car.z += car.speed * dt;
+          if (car.z >= trackLength) {
+            car.z -= trackLength;
+            car.offset = Math.random() * 1.6 - 0.8;
+          }
+        }
+
+        // Collision check
+        const playerWorldZ = (position + PLAYER_Z) % trackLength;
+        for (const car of cars) {
+          const dz = signedTrackDelta(car.z, playerWorldZ);
+          if (Math.abs(dz) < 180) {
+            if (Math.abs(car.offset - playerX) < 0.22 && speed > car.speed * 0.55) {
+              crashTimer = 1.2;
+              gameState = "gameover";
+              best = Math.max(best, Math.floor(score));
+              break;
+            }
+          }
+        }
+
+        if (crashTimer > 0) crashTimer -= dt;
+        score += speed * dt * 0.08;
+      }
+
+      function drawBackground() {
+        // Sky
+        const g = ctx.createLinearGradient(0, 0, 0, H * 0.62);
+        g.addColorStop(0, "#2a1f5f");
+        g.addColorStop(0.5, "#482980");
+        g.addColorStop(1, "#ff4fd8");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        // Sun
+        ctx.beginPath();
+        ctx.arc(W * 0.5, H * 0.22, 64, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffcf70";
+        ctx.fill();
+
+        // Sun stripes
+        ctx.fillStyle = "#ff7faa";
+        for (let i = 0; i < 6; i++) {
+          const y = H * 0.22 - 40 + i * 14;
+          ctx.fillRect(W * 0.5 - 62, y, 124, 6);
+        }
+
+        // Horizon haze
+        const haze = ctx.createLinearGradient(0, H * 0.48, 0, H * 0.64);
+        haze.addColorStop(0, "#ff4fd800");
+        haze.addColorStop(1, "#111122");
+        ctx.fillStyle = haze;
+        ctx.fillRect(0, H * 0.45, W, H * 0.2);
+      }
+
+      function drawCars() {
+        // Draw from far to near
+        const playerWorldZ = position + PLAYER_Z;
+
+        const renderList = [];
+        for (const car of cars) {
+          let dz = car.z - position;
+          if (dz < 0) dz += trackLength;
+          if (dz <= 1 || dz > DRAW_DISTANCE * SEGMENT_LENGTH) continue;
+
+          const scale = CAMERA_DEPTH / dz;
+          const x = (W / 2) + scale * ((car.offset - playerX) * ROAD_WIDTH) * W / 2;
+          const y = (H / 2) + scale * (CAMERA_HEIGHT) * H / 2;
+          const w = scale * 180 * W / 2;
+          const h = w * 0.62;
+
+          renderList.push({ dz, x, y, w, h, color: car.color });
+        }
+
+        renderList.sort((a, b) => b.dz - a.dz);
+
+        for (const c of renderList) {
+          if (c.y > H + 40 || c.y < H * 0.25) continue;
+
+          ctx.fillStyle = "#00000055";
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y + c.h * 0.55, c.w * 0.55, c.h * 0.22, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = c.color;
+          ctx.fillRect(c.x - c.w * 0.5, c.y - c.h, c.w, c.h);
+
+          ctx.fillStyle = "#222";
+          ctx.fillRect(c.x - c.w * 0.34, c.y - c.h * 0.72, c.w * 0.68, c.h * 0.28);
+
+          ctx.fillStyle = "#ffe6f7";
+          ctx.fillRect(c.x - c.w * 0.42, c.y - c.h * 0.1, c.w * 0.16, c.h * 0.08);
+          ctx.fillRect(c.x + c.w * 0.26, c.y - c.h * 0.1, c.w * 0.16, c.h * 0.08);
+        }
+      }
+
+      function drawPlayerCar() {
+        const px = W * 0.5 + playerX * W * 0.26;
+        const py = H * 0.84;
+        const w = 82;
+        const h = 54;
+
+        ctx.fillStyle = "#00000088";
+        ctx.beginPath();
+        ctx.ellipse(px, py + h * 0.52, w * 0.55, h * 0.24, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // body
+        ctx.fillStyle = "#ff4fd8";
+        ctx.beginPath();
+        ctx.moveTo(px - w * 0.48, py + h * 0.35);
+        ctx.lineTo(px - w * 0.38, py - h * 0.15);
+        ctx.lineTo(px - w * 0.15, py - h * 0.45);
+        ctx.lineTo(px + w * 0.15, py - h * 0.45);
+        ctx.lineTo(px + w * 0.38, py - h * 0.15);
+        ctx.lineTo(px + w * 0.48, py + h * 0.35);
+        ctx.closePath();
+        ctx.fill();
+
+        // canopy
+        ctx.fillStyle = "#66f7ff";
+        ctx.beginPath();
+        ctx.moveTo(px - w * 0.22, py - h * 0.2);
+        ctx.lineTo(px - w * 0.1, py - h * 0.4);
+        ctx.lineTo(px + w * 0.1, py - h * 0.4);
+        ctx.lineTo(px + w * 0.22, py - h * 0.2);
+        ctx.closePath();
+        ctx.fill();
+
+        // lights
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(px - w * 0.42, py + h * 0.17, w * 0.11, h * 0.08);
+        ctx.fillRect(px + w * 0.31, py + h * 0.17, w * 0.11, h * 0.08);
+      }
+
+      function drawRoad() {
+        const baseSegment = findSegment(position);
+        const baseIndex = baseSegment.index;
+        let x = 0;
+        let dx = 0;
+        let maxY = H;
+
+        for (let n = 0; n < DRAW_DISTANCE; n++) {
+          const seg = segments[(baseIndex + n) % segments.length];
+          seg.looped = seg.index < baseIndex;
+
+          const camZ = position - (seg.looped ? trackLength : 0);
+
+          project(seg.p1, (playerX * ROAD_WIDTH) - x, CAMERA_HEIGHT, camZ);
+          project(seg.p2, (playerX * ROAD_WIDTH) - x - dx, CAMERA_HEIGHT, camZ);
+
+          x += dx;
+          dx += seg.curve;
+
+          if (seg.p1.camera.z <= CAMERA_DEPTH || seg.p2.screen.y >= seg.p1.screen.y || seg.p2.screen.y >= maxY) continue;
+
+          drawSegment(
+            seg.p1.screen.x, seg.p1.screen.y, seg.p1.screen.w,
+            seg.p2.screen.x, seg.p2.screen.y, seg.p2.screen.w,
+            seg.colorPhase
+          );
+
+          maxY = seg.p2.screen.y;
+        }
+      }
+
+      function drawHUD() {
+        ctx.fillStyle = "#00000077";
+        ctx.fillRect(12, 12, 260, 78);
+        ctx.strokeStyle = "#66f7ff88";
+        ctx.strokeRect(12, 12, 260, 78);
+
+        ctx.fillStyle = "#7ef9ff";
+        ctx.font = "20px 'Courier New', monospace";
+        ctx.fillText(`SCORE ${Math.floor(score).toString().padStart(6, "0")}`, 24, 40);
+        ctx.fillText(`BEST  ${Math.floor(best).toString().padStart(6, "0")}`, 24, 66);
+
+        const kmh = Math.floor((speed / MAX_SPEED) * 280);
+        ctx.fillStyle = "#ffcf70";
+        ctx.fillRect(W - 188, 12, 176, 78);
+        ctx.fillStyle = "#1b1030";
+        ctx.fillRect(W - 182, 18, 164, 66);
+        ctx.fillStyle = "#fff";
+        ctx.font = "24px 'Courier New', monospace";
+        ctx.fillText(`${kmh.toString().padStart(3, "0")} KM/H`, W - 172, 58);
+      }
+
+      function drawCenterMessage(title, sub) {
+        ctx.fillStyle = "#000000aa";
+        ctx.fillRect(W * 0.17, H * 0.26, W * 0.66, H * 0.42);
+        ctx.strokeStyle = "#ff4fd8";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(W * 0.17, H * 0.26, W * 0.66, H * 0.42);
+
+        ctx.fillStyle = "#66f7ff";
+        ctx.font = "bold 52px 'Courier New', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(title, W / 2, H * 0.40);
+
+        ctx.fillStyle = "#fff";
+        ctx.font = "20px 'Courier New', monospace";
+        ctx.fillText(sub, W / 2, H * 0.48);
+
+        if ((Math.floor(blink) % 2) === 0) {
+          ctx.fillStyle = "#ffcf70";
+          ctx.font = "24px 'Courier New', monospace";
+          ctx.fillText("PRESS ENTER", W / 2, H * 0.60);
+        }
+
+        ctx.fillStyle = "#d6d6ff";
+        ctx.font = "17px 'Courier New', monospace";
+        ctx.fillText("ARROWS / WASD: STEER + ACCEL / BRAKE", W / 2, H * 0.66);
+        ctx.textAlign = "left";
+      }
+
+      function render() {
+        drawBackground();
+        drawRoad();
+        drawCars();
+        drawPlayerCar();
+        drawHUD();
+
+        if (gameState === "start") {
+          drawCenterMessage("NEON HIGHWAY '86", "RETRO ARCADE RACING");
+        } else if (gameState === "gameover") {
+          drawCenterMessage("CRASH!", `FINAL SCORE ${Math.floor(score)}`);
+        }
+      }
+
+      // --------------------------------------------------
+      // Main loop
+      // --------------------------------------------------
+      let last = performance.now();
+      function frame(now) {
+        let dt = (now - last) / 1000;
+        if (dt > 0.1) dt = 0.1;
+        last = now;
+
+        update(dt);
+        render();
+        requestAnimationFrame(frame);
+      }
+
+      // Boot
+      buildTrack();
+      spawnCars();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

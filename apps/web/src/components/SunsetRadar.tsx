@@ -19,6 +19,7 @@ import { SourceArchiveBadge } from "./SourceArchiveBadge";
 
 const DONATE_RELIC_ISSUE_URL = `${REPOSITORY_URL}/issues/new?template=donate-relic.yml`;
 const CONTRIBUTING_GUIDE_URL = `${REPOSITORY_URL}/blob/main/CONTRIBUTING.md`;
+const INITIAL_VISIBLE_COUNT = 9;
 
 function renderStatusBadge(status: SunsetWatchStatus, locale: Locale) {
   if (status === "counting_down") {
@@ -59,6 +60,16 @@ export function SunsetRadar({
 }>) {
   const [watchItems, setWatchItems] =
     useState<readonly SunsetWatchEntry[]>(entries);
+  const [showAll, setShowAll] = useState(false);
+
+  const orderedItems = [
+    ...watchItems.filter((item) => item.status === "counting_down"),
+    ...watchItems.filter((item) => item.status !== "counting_down"),
+  ];
+  const visibleItems = showAll
+    ? orderedItems
+    : orderedItems.slice(0, INITIAL_VISIBLE_COUNT);
+  const hiddenCount = Math.max(0, orderedItems.length - visibleItems.length);
 
   useEffect(() => {
     setWatchItems(entries);
@@ -110,8 +121,9 @@ export function SunsetRadar({
       </div>
 
       {watchItems.length > 0 ? (
+        <>
         <div className="grid-3">
-          {watchItems.map((entry) => {
+          {visibleItems.map((entry) => {
             const pct = Math.min(
               100,
               Math.round(
@@ -199,6 +211,24 @@ export function SunsetRadar({
             );
           })}
         </div>
+        {orderedItems.length > INITIAL_VISIBLE_COUNT ? (
+          <div style={{ marginTop: "1rem", display: "flex", justifyContent: "center" }}>
+            <button
+              type="button"
+              className="action-btn action-btn--subtle"
+              onClick={() => setShowAll((prev) => !prev)}
+            >
+              {showAll
+                ? locale === "en"
+                  ? "Show fewer tracked windows"
+                  : "收起已封存监测窗口"
+                : locale === "en"
+                  ? `Show all ${orderedItems.length} tracked windows (+${hiddenCount} sealed)`
+                  : `展开全部 ${orderedItems.length} 条监测窗口（含其余 ${hiddenCount} 条已封存）`}
+            </button>
+          </div>
+        ) : null}
+        </>
       ) : null}
 
       <div className="relic-callout">

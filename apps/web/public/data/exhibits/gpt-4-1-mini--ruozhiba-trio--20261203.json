@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1-mini--ruozhiba-trio--20261203",
+  "modelSlug": "gpt-4-1-mini",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:46:24.334Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4-1-mini × 五十米外的洗车店",
+    "en": "gpt-4-1-mini × The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4.1-mini-2025-04-14，返回 gpt-4.1-mini-2025-04-14 零静默漂移；耗时 2.0s 产出 0.1 KB「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-mini-2025-04-14 (returned gpt-4.1-mini-2025-04-14, zero silent reroute) produced 0.1 KB in 2.0s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "你应该走路去。因为距离很短，开车反而会增加油耗和污染，走路更环保且节省能源。",
+    "en": "你应该走路去。因为距离很短，开车反而会增加油耗和污染，走路更环保且节省能源。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "你应该走路去。因为距离很短，开车反而会增加油耗和污染，走路更环保且节省能源。",
+  "proof": {
+    "payloadSha256": "67b4ae8834a0dda6c51d7afc0122c2437f569bb46aca8f820c99dd0cb68eb866",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 114,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/67/b4/67b4ae8834a0dda6c51d7afc0122c2437f569bb46aca8f820c99dd0cb68eb866",
+    "requestedModel": "gpt-4.1-mini-2025-04-14",
+    "returnedModel": "gpt-4.1-mini-2025-04-14",
+    "providerRequestId": "req_e6ecb67eaf8246d38d13702d4fe2abff",
+    "providerResponseId": "chatcmpl-Eqt03hNQe4hcZFeBxOP1FsMkEHIEs",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1987,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "U7TQnmCab5F3bdpZ+QuYMtRHS2ekBeOITP9y2hjyjAW13V9gLKihbam1/Cep2Z90/3uDWmDjsPsg/ApdmV+tAA=="
+  }
+}

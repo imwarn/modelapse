@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIME-LAPSE: AI 2022–2026 — Poster</title>
+  <style>
+    :root{
+      --paper:#f3eedf;
+      --ink:#0f0f0f;
+      --accent:#b43a2f;
+      --grid:#1b1b1b22;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background:#202020;
+      font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      color:var(--ink);
+    }
+
+    .poster{
+      width:min(94vw, 1280px);
+      aspect-ratio:16 / 10;
+      background:var(--paper);
+      border:2px solid var(--ink);
+      position:relative;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:repeat(16, 1fr);
+      grid-template-rows:repeat(10, 1fr);
+      padding:2.6%;
+      box-shadow:0 18px 50px #00000055;
+    }
+
+    /* subtle grid texture */
+    .poster::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / calc(100% / 16) 100%,
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / 100% calc(100% / 10);
+      pointer-events:none;
+    }
+
+    .kicker{
+      grid-column:2 / 11;
+      grid-row:1 / 2;
+      align-self:start;
+      font-size:clamp(10px, 0.86vw, 14px);
+      font-weight:700;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+
+    h1{
+      margin:0;
+      grid-column:2 / 12;
+      grid-row:2 / 4;
+      align-self:end;
+      font-size:clamp(44px, 8.4vw, 132px);
+      line-height:.9;
+      font-weight:900;
+      letter-spacing:-0.03em;
+      text-transform:uppercase;
+    }
+
+    h2{
+      margin:0;
+      grid-column:2 / 9;
+      grid-row:4 / 5;
+      align-self:start;
+      font-size:clamp(28px, 3.6vw, 58px);
+      line-height:1;
+      font-weight:800;
+      letter-spacing:.01em;
+      text-transform:uppercase;
+      color:var(--accent);
+    }
+
+    .cn{
+      margin:0;
+      grid-column:2 / 8;
+      grid-row:5 / 6;
+      align-self:start;
+      font-size:clamp(18px, 2vw, 31px);
+      font-weight:700;
+      letter-spacing:.03em;
+    }
+
+    .deck{
+      margin:0;
+      grid-column:2 / 8;
+      grid-row:6 / 8;
+      align-self:start;
+      max-width:34ch;
+      font-size:clamp(12px, 1.02vw, 17px);
+      line-height:1.35;
+      font-weight:500;
+    }
+
+    .years{
+      grid-column:12 / 17;
+      grid-row:2 / 7;
+      align-self:start;
+      justify-self:end;
+      margin:0;
+      text-align:right;
+      font-weight:800;
+      font-size:clamp(28px, 4.2vw, 68px);
+      line-height:.95;
+      letter-spacing:-0.02em;
+      color:#00000028;
+      user-select:none;
+    }
+
+    .dates{
+      grid-column:2 / 8;
+      grid-row:9 / 10;
+      align-self:end;
+      font-size:clamp(14px, 1.2vw, 21px);
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .venue{
+      grid-column:11 / 16;
+      grid-row:7 / 10;
+      align-self:start;
+      font-size:clamp(11px, .94vw, 15px);
+      line-height:1.45;
+      font-weight:650;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+    }
+
+    .venue strong{
+      display:block;
+      margin-bottom:.35em;
+      font-size:1.22em;
+      letter-spacing:.08em;
+    }
+
+    .footer-note{
+      grid-column:11 / 16;
+      grid-row:10 / 11;
+      align-self:end;
+      font-size:clamp(10px, .8vw, 12px);
+      font-weight:700;
+      letter-spacing:.13em;
+      text-transform:uppercase;
+    }
+
+    /* geometric rules */
+    .rule{
+      background:var(--ink);
+      z-index:2;
+    }
+    .v-rule{
+      grid-column:10 / 11;
+      grid-row:1 / 11;
+      width:1.5px;
+      justify-self:center;
+    }
+    .h-rule{
+      grid-column:2 / 16;
+      grid-row:8 / 9;
+      height:1.5px;
+      align-self:center;
+    }
+    .short-rule{
+      grid-column:2 / 6;
+      grid-row:5 / 6;
+      height:4px;
+      align-self:end;
+      background:var(--accent);
+    }
+
+    /* coordinate metadata */
+    .coord{
+      position:absolute;
+      font-size:10px;
+      letter-spacing:.14em;
+      font-weight:700;
+      text-transform:uppercase;
+      color:#111;
+      background:var(--paper);
+      padding:2px 4px;
+      z-index:3;
+    }
+    .c1{top:10px; left:12px;}
+    .c2{top:10px; right:12px;}
+    .c3{bottom:10px; left:12px;}
+    .c4{bottom:10px; right:12px;}
+
+    .reg{
+      position:absolute;
+      right:2.2%;
+      top:2.4%;
+      font-size:10px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-weight:700;
+      writing-mode:vertical-rl;
+      transform:rotate(180deg);
+      color:#000000b0;
+      z-index:2;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" role="img" aria-label="Swiss-style museum poster for TIME-LAPSE: AI 2022–2026 retrospective with Chinese subtitle and exhibition metadata.">
+    <div class="kicker">Museum of Computational Culture · Retrospective Program 09</div>
+
+    <h1>TIME-LAPSE</h1>
+    <h2>AI 2022–2026</h2>
+    <p class="cn">算法延时特展</p>
+
+    <p class="deck">
+      A five-year editorial archive of rapid machine learning shifts—models, interfaces,
+      labor systems, and public narratives—compressed into one spatial timeline.
+    </p>
+
+    <p class="years">2022<br>2023<br>2024<br>2025<br>2026</p>
+
+    <div class="dates">18 SEP 2026 — 31 JAN 2027</div>
+
+    <div class="venue">
+      <strong>North Dock Gallery / Hall B</strong>
+      117 Meridian Avenue, District 5<br>
+      Tue–Sun 10:00–18:00 (Thu until 21:00)<br>
+      Tickets: ¥68 / Student ¥38<br>
+      Curatorial Lead: Lin Y. Zhao<br>
+      Catalogue ISBN: 978-0-26-2026-05
+    </div>
+
+    <div class="footer-note">Archive Coordinates: X10.4 / Y07.8 · Print Edition A1</div>
+
+    <div class="rule v-rule"></div>
+    <div class="rule h-rule"></div>
+    <div class="rule short-rule"></div>
+
+    <div class="coord c1">X:00 Y:00</div>
+    <div class="coord c2">GRID 16×10</div>
+    <div class="coord c3">OFFSET +02.6%</div>
+    <div class="coord c4">REV 2026.09</div>
+
+    <div class="reg">Swiss International Typographic Layout</div>
+  </main>
+</body>
+</html>

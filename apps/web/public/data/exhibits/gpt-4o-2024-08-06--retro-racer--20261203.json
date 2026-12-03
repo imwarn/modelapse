@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-08-06--retro-racer--20261203",
+  "modelSlug": "gpt-4o-2024-08-06",
+  "templateSlug": "retro-racer",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:45:58.350Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4o-2024-08-06 × 八十年代单文件街机赛车",
+    "en": "gpt-4o-2024-08-06 × 1980s Single-File Arcade Racer"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 14.8s 产出 3.0 KB「八十年代单文件街机赛车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 3.0 KB in 14.8s for 1980s Single-File Arcade Racer, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（3088 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (3088 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Retro Highway Racing Game</title>\n<style>\n  body { margin: 0; overflow: hidden; background: black; color: white; font-family: Arial, sans-serif; }\n  canvas { display: block; margin: auto; background: #333; }\n  #hud { position: absolute; top: 10px; right: 20px; font-size: 18px; }\n</style>\n</head>\n<body>\n<canvas id=\"gameCanvas\" width=\"400\" height=\"600\"></canvas>\n<div id=\"hud\">Score: <span id=\"score\">0</span></div>\n<script>\n  const canvas = document.getElementById(\"gameCanvas\");\n  const ctx = canvas.getContext(\"2d\");\n\n  const roadWidth = 200;\n  const roadX = (canvas.width - roadWidth) / 2;\n  const playerWidth = 30, playerHeight = 60;\n  let playerX = (canvas.width - playerWidth) / 2;\n  const playerY = canvas.height - playerHeight - 10;\n  const lanes = [roadX + 20, roadX + (roadWidth / 2) - 15, roadX + roadWidth - 50];\n  let score = 0;\n  let gameRunning = true;\n\n  let objects = [];\n  let objectSpeed = 2;\n\n  document.addEventListener(\"keydown\", (e) => {\n    if (!gameRunning) return;\n    if (e.key === \"ArrowLeft\" && playerX > roadX) {\n      playerX -= lanes[1] - lanes[0];\n    } else if (e.key === \"ArrowRight\" && playerX < roadX + roadWidth - playerWidth) {\n      playerX += lanes[1] - lanes[0];\n    }\n  });\n\n  function createObject() {\n    const lane = Math.floor(Math.random() * 3);\n    objects.push({ x: lanes[lane], y: -playerHeight });\n  }\n\n  function updateObjects() {\n    for (let obj of objects) {\n      obj.y += objectSpeed;\n    }\n    objects = objects.filter(obj => obj.y < canvas.height);\n  }\n\n  function drawRoad() {\n    ctx.fillStyle = \"#555\";\n    ctx.fillRect(roadX, 0, roadWidth, canvas.height);\n    ctx.strokeStyle = \"#FFF\";\n    ctx.lineWidth = 4;\n    ctx.setLineDash([20, 15]);\n    ctx.beginPath();\n    ctx.moveTo(roadX + roadWidth / 3, 0);\n    ctx.lineTo(roadX + roadWidth / 3, canvas.height);\n    ctx.moveTo(roadX + 2 * roadWidth / 3, 0);\n    ctx.lineTo(roadX + 2 * roadWidth / 3, canvas.height);\n    ctx.stroke();\n  }\n\n  function drawPlayer() {\n    ctx.fillStyle = \"#FF0\";\n    ctx.fillRect(playerX, playerY, playerWidth, playerHeight);\n  }\n\n  function drawObjects() {\n    ctx.fillStyle = \"#F00\";\n    for (let obj of objects) {\n      ctx.fillRect(obj.x, obj.y, playerWidth, playerHeight);\n      // Check collision\n      if (obj.y + playerHeight > playerY && obj.x < playerX + playerWidth && obj.x + playerWidth > playerX) {\n        gameRunning = false;\n        ctx.fillStyle = \"#FFF\";\n        ctx.font = \"30px Arial\";\n        ctx.fillText(\"Game Over!\", canvas.width / 2 - 70, canvas.height / 2);\n      }\n    }\n  }\n\n  function gameLoop() {\n    if (!gameRunning) return;\n    \n    ctx.clearRect(0, 0, canvas.width, canvas.height);\n    drawRoad();\n    drawPlayer();\n    drawObjects();\n    \n    updateObjects();\n    score += 1;\n    document.getElementById(\"score\").textContent = score;\n    \n    if (Math.random() < 0.02) createObject();\n    \n    requestAnimationFrame(gameLoop);\n  }\n\n  gameLoop();\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "16271aaebe31367ecea537f321e11fa47add88c2c6b3b6a64edc41430c8c7874",
+    "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+    "sizeBytes": 3088,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/16/27/16271aaebe31367ecea537f321e11fa47add88c2c6b3b6a64edc41430c8c7874",
+    "requestedModel": "gpt-4o-2024-08-06",
+    "returnedModel": "gpt-4o-2024-08-06",
+    "providerRequestId": "req_7878b3d5303f438eb4099ba4cf166f0b",
+    "providerResponseId": "chatcmpl-EqszS4Yl0bDXYWTpqS184dC8XiSyP",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 14824,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "iaNLjPpmzUG/eiJRtUdbohhFm97TrSQotsakMxWgsqFjKJgS61jcZ5lLGtRjlRN6+hbzesoU2HLIs9XTlKg0BA=="
+  }
+}

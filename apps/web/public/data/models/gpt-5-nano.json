@@ -683,6 +683,55 @@
         "gpt-5-mini"
       ],
       "aliasDriftNote": null
+    },
+    {
+      "slug": "gpt-5-4-nano",
+      "name": "GPT-5.4 nano",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "living-sky",
+      "status": "sunset_announced",
+      "archetype": "price_breaker",
+      "openWeights": false,
+      "releasedAt": "2026-03-17",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Nano Reasoning)",
+      "contextWindow": "400K",
+      "curatorEpitaph": {
+        "zh": "GPT-5.4 家族的极轻高吞吐推理分支，以极低单价承载 400K 窗口；2027-04-01 停服前已完成 13/13 E4 密签封存。",
+        "en": "Ultra-light 400K reasoning sibling of GPT-5.4 built for high-volume tasks; sealed 13/13 under E4 attestation ahead of its 2027-04-01 shutdown."
+      },
+      "selfEpitaph": {
+        "zh": "求真，行善，让世界比你来时更温柔。",
+        "en": "Seek truth, practice kindness, and leave the world gentler than you found it."
+      },
+      "biography": {
+        "zh": "2026 年 3 月 17 日发布的 `gpt-5.4-nano-2026-03-17` 面向超高速边缘分类、结构化提取与低成本推理，承接初代 `gpt-5-nano` 后很快由天体命名体系的 Luna 线接棒。2026-12-03 本馆直连锁定完成 13/13 全满 E4 密签封存。",
+        "en": "Released March 17, 2026, `gpt-5.4-nano-2026-03-17` brought 400K context and fast reasoning to ultra-low-cost classification and extraction before handing off to the celestial Luna tier. Sealed 13/13 on 2026-12-03 under E4 Ed25519 attestation."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 定于 2027-04-01 关停 `gpt-5.4-nano-2026-03-17`（实测 `/v1/models` 确认 `shutdown_date: 2027-04-01`）。",
+        "en": "OpenAI direct API retires `gpt-5.4-nano-2026-03-17` on 2027-04-01 (verified live via `/v1/models`)."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-5-nano",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承接初代 gpt-5-nano 并引入 5.4 代推理效率优化",
+            "en": "Succeeded inaugural gpt-5-nano with generation-5.4 reasoning efficiency"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-5-4-nano--pelican-svg--20261203",
+      "checkpointId": "gpt-5.4-nano-2026-03-17",
+      "apiAliases": [
+        "gpt-5.4-nano-2026-03-17",
+        "gpt-5.4-nano"
+      ],
+      "aliasDriftNote": null
     }
   ]
 }

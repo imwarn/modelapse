@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1d23"/>
+      <stop offset="1" stop-color="#0f1115"/>
+    </linearGradient>
+
+    <linearGradient id="brassTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8b66c"/>
+      <stop offset="0.55" stop-color="#b78f4a"/>
+      <stop offset="1" stop-color="#8f6d36"/>
+    </linearGradient>
+    <linearGradient id="brassSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a763b"/>
+      <stop offset="1" stop-color="#5d4523"/>
+    </linearGradient>
+
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7dde4"/>
+      <stop offset="0.5" stop-color="#9ca8b5"/>
+      <stop offset="1" stop-color="#6f7b89"/>
+    </linearGradient>
+
+    <linearGradient id="gearGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0c178"/>
+      <stop offset="0.5" stop-color="#b18845"/>
+      <stop offset="1" stop-color="#7e612f"/>
+    </linearGradient>
+
+    <radialGradient id="ruby" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#ffb3c6"/>
+      <stop offset="0.35" stop-color="#d9456f"/>
+      <stop offset="1" stop-color="#6f0d24"/>
+    </radialGradient>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+
+    <g id="screw">
+      <circle r="6.2" fill="url(#steel)" stroke="#4e5a66" stroke-width="1"/>
+      <line x1="-3.2" y1="0" x2="3.2" y2="0" stroke="#3f4852" stroke-width="1.4" stroke-linecap="round"/>
+      <circle r="1" fill="#c8d0d8" opacity="0.7"/>
+    </g>
+
+    <g id="gear">
+      <g fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <circle r="44"/>
+        <g>
+          <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+          <use href="#t20" transform="rotate(20)"/>
+        </g>
+      </g>
+      <g id="t20" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t40" transform="rotate(20)"/>
+      </g>
+      <g id="t40" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t60" transform="rotate(20)"/>
+      </g>
+      <g id="t60" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t80" transform="rotate(20)"/>
+      </g>
+      <g id="t80" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t100" transform="rotate(20)"/>
+      </g>
+      <g id="t100" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t120" transform="rotate(20)"/>
+      </g>
+      <g id="t120" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t140" transform="rotate(20)"/>
+      </g>
+      <g id="t140" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t160" transform="rotate(20)"/>
+      </g>
+      <g id="t160" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t180" transform="rotate(20)"/>
+      </g>
+      <g id="t180" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t200" transform="rotate(20)"/>
+      </g>
+      <g id="t200" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t220" transform="rotate(20)"/>
+      </g>
+      <g id="t220" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t240" transform="rotate(20)"/>
+      </g>
+      <g id="t240" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t260" transform="rotate(20)"/>
+      </g>
+      <g id="t260" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t280" transform="rotate(20)"/>
+      </g>
+      <g id="t280" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t300" transform="rotate(20)"/>
+      </g>
+      <g id="t300" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t320" transform="rotate(20)"/>
+      </g>
+      <g id="t320" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+        <use href="#t340" transform="rotate(20)"/>
+      </g>
+      <g id="t340" fill="url(#gearGrad)" stroke="#6f5428" stroke-width="1">
+        <rect x="-3.8" y="-56" width="7.6" height="14" rx="1.2"/>
+      </g>
+
+      <circle r="33" fill="#c39b57" stroke="#6f5428" stroke-width="1"/>
+      <circle r="10" fill="#8d6b36" stroke="#614923" stroke-width="1"/>
+      <g stroke="#7d6030" stroke-width="2" stroke-linecap="round">
+        <line x1="0" y1="-29" x2="0" y2="29"/>
+        <line x1="-25" y1="-14" x2="25" y2="14"/>
+        <line x1="-25" y1="14" x2="25" y2="-14"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <g transform="translate(120,45) skewX(-30) scale(1,0.78)" filter="url(#softShadow)">
+    <!-- Mainplate thickness -->
+    <path d="M70 86 L540 86 Q575 86 595 113 L638 198 L618 352 Q610 392 566 404 L130 404 Q88 404 75 366 L52 190 Q45 135 70 86 Z"
+          fill="url(#brassSide)" stroke="#4d3a1f" stroke-width="2"/>
+
+    <!-- Mainplate top with cutaway -->
+    <path fill-rule="evenodd"
+      d="M60 72 L530 72 Q565 72 586 98 L628 183 L608 338 Q600 378 556 390 L120 390 Q78 390 64 352 L42 176 Q36 122 60 72 Z
+         M153 154 L446 154 Q482 154 500 175 L523 220 Q533 242 523 267 L495 325 Q480 346 448 350 L178 350 Q152 350 142 331 L122 257 Q113 224 122 198 L136 171 Q143 158 153 154 Z"
+      fill="url(#brassTop)" stroke="#5e4725" stroke-width="2.2"/>
+
+    <path d="M153 154 L446 154 Q482 154 500 175 L523 220 Q533 242 523 267 L495 325 Q480 346 448 350 L178 350 Q152 350 142 331 L122 257 Q113 224 122 198 L136 171 Q143 158 153 154 Z"
+          fill="#3c2d17" opacity="0.4"/>
+
+    <!-- Gear train -->
+    <g>
+      <g transform="translate(230,260)">
+        <use href="#gear"/>
+        <circle r="6" fill="url(#ruby)" stroke="#421020" stroke-width="1"/>
+      </g>
+      <g transform="translate(312,206) scale(0.78)">
+        <use href="#gear"/>
+        <circle r="6" fill="url(#ruby)" stroke="#421020" stroke-width="1"/>
+      </g>
+      <g transform="translate(366,262) scale(0.60)">
+        <use href="#gear"/>
+        <circle r="6" fill="url(#ruby)" stroke="#421020" stroke-width="1"/>
+      </g>
+      <g transform="translate(418,214) scale(0.46)">
+        <use href="#gear"/>
+        <circle r="5.5" fill="url(#ruby)" stroke="#421020" stroke-width="1"/>
+      </g>
+    </g>
+
+    <!-- Balance wheel and hairspring -->
+    <g transform="translate(500,255)">
+      <circle r="58" fill="none" stroke="#9aa6b2" stroke-width="10"/>
+      <circle r="58" fill="none" stroke="#4d5863" stroke-width="1.5"/>
+      <circle r="44" fill="none" stroke="#6f7b88" stroke-width="2"/>
+      <g stroke="#aeb8c2" stroke-width="2">
+        <line x1="-44" y1="0" x2="44" y2="0"/>
+        <line x1="0" y1="-44" x2="0" y2="44"/>
+        <line x1="-31" y1="-31" x2="31" y2="31"/>
+        <line x1="-31" y1="31" x2="31" y2="-31"/>
+      </g>
+      <g fill="none" stroke="#9aa6b2" stroke-width="1.6" stroke-linecap="round">
+        <circle r="6"/>
+        <circle r="12"/>
+        <circle r="18"/>
+        <circle r="24"/>
+        <circle r="30"/>
+      </g>
+      <path d="M30 0 L44 -8" stroke="#b8c2cb" stroke-width="2"/>
+      <circle r="7" fill="url(#ruby)" stroke="#421020" stroke-width="1"/>
+    </g>
+
+    <!-- Bridge shadows for occlusion -->
+    <path d="M165 170 L454 170 Q484 170 498 189 L514 220 Q524 241 516 259 L498 302 Q486 324 459 329 L188 329 Q168 329 159 314 L145 267 Q137 242 144 219 L157 190 Q161 178 165 170 Z"
+          fill="#000" opacity="0.27"/>
+    <ellipse cx="500" cy="255" rx="78" ry="58" fill="#000" opacity="0.23"/>
+
+    <!-- Steel bridges -->
+    <path d="M174 160 L438 160 Q468 160 483 180 L494 207 Q501 224 495 239 L478 286 Q468 306 442 311 L195 311 Q176 311 167 297 L156 256 Q150 236 155 217 L165 184 Q169 169 174 160 Z"
+          fill="url(#steel)" stroke="#4d5863" stroke-width="2"/>
+
+    <path d="M458 187 Q487 169 515 176 Q536 181 547 198 Q559 218 551 241 Q543 265 519 281 Q490 300 459 294 Q433 289 423 268 Q413 245 422 222 Q431 200 458 187 Z"
+          fill="url(#steel)" stroke="#4d5863" stroke-width="2"/>
+
+    <!-- Jewel bearings on bridges -->
+    <circle cx="230" cy="260" r="7.5" fill="url(#ruby)" stroke="#421020" stroke-width="1"/>
+    <circle cx="312" cy="206" r="7" fill="url(#ruby)" stroke="#421020" stroke-width="1"/>
+    <circle cx="366" cy="262" r="6.8" fill="url(#ruby)" stroke="#421020" stroke-width="1"/>
+    <circle cx="500" cy="255" r="8" fill="url(#ruby)" stroke="#421020" stroke-width="1"/>
+
+    <!-- Slotted screws -->
+    <use href="#screw" x="188" y="186"/>
+    <use href="#screw" x="290" y="174"/>
+    <use href="#screw" x="408" y="184"/>
+    <use href="#screw" x="470" y="226"/>
+    <use href="#screw" x="451" y="286"/>
+    <use href="#screw" x="204" y="300"/>
+    <use href="#screw" x="534" y="212"/>
+  </g>
+</svg>

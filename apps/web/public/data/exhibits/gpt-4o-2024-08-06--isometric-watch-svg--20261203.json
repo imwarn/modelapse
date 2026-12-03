@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-08-06--isometric-watch-svg--20261203",
+  "modelSlug": "gpt-4o-2024-08-06",
+  "templateSlug": "isometric-watch-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:46:10.049Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4o-2024-08-06 × 机械表机芯等距剖面图",
+    "en": "gpt-4o-2024-08-06 × Isometric Mechanical Watch Movement"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 12.2s 产出 3.0 KB「机械表机芯等距剖面图」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 3.0 KB in 12.2s for Isometric Mechanical Watch Movement, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（3039 字节）",
+    "en": "Live-sealed SVG vector exhibit (3039 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 800 500\" xmlns=\"http://www.w3.org/2000/svg\">\n  <defs>\n    <linearGradient id=\"gearGradient\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" style=\"stop-color:#AAA;stop-opacity:1\" />\n      <stop offset=\"100%\" style=\"stop-color:#666;stop-opacity:1\" />\n    </linearGradient>\n    <linearGradient id=\"brassGradient\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" style=\"stop-color:#cca94b;stop-opacity:1\" />\n      <stop offset=\"100%\" style=\"stop-color:#8d742f;stop-opacity:1\" />\n    </linearGradient>\n  </defs>\n  <!-- Brass Mainplate -->\n  <ellipse cx=\"400\" cy=\"250\" rx=\"350\" ry=\"190\" fill=\"url(#brassGradient)\" stroke=\"gold\" stroke-width=\"2\"/>\n\n  <!-- Gears -->\n  <!-- Gear 1 -->\n  <g transform=\"translate(300,200) rotate(10)\">\n    <circle cx=\"0\" cy=\"0\" r=\"60\" fill=\"url(#gearGradient)\" />\n    <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"red\" /> <!-- Jewel bearing -->\n    <path d=\"M-15,-60 L15,-60 L0,-70 Z\" fill=\"#555\"/>\n    <path d=\"M-15,60 L15,60 L0,70 Z\" fill=\"#555\"/>\n    <path d=\"M-60,-15 L-60,15 L-70,0 Z\" fill=\"#555\"/>\n    <path d=\"M60,-15 L60,15 L70,0 Z\" fill=\"#555\"/>\n  </g>\n  \n  <!-- Gear 2 -->\n  <g transform=\"translate(450,150) rotate(-20)\">\n    <circle cx=\"0\" cy=\"0\" r=\"40\" fill=\"url(#gearGradient)\" />\n    <circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"red\" /> <!-- Jewel bearing -->\n    <path d=\"M-10,-40 L10,-40 L0,-50 Z\" fill=\"#555\"/>\n    <path d=\"M-10,40 L10,40 L0,50 Z\" fill=\"#555\"/>\n    <path d=\"M-40,-10 L-40,10 L-50,0 Z\" fill=\"#555\"/>\n    <path d=\"M40,-10 L40,10 L50,0 Z\" fill=\"#555\"/>\n  </g>\n\n  <!-- Gear 3 -->\n  <g transform=\"translate(600,300) rotate(30)\">\n    <circle cx=\"0\" cy=\"0\" r=\"50\" fill=\"url(#gearGradient)\" />\n    <circle cx=\"0\" cy=\"0\" r=\"9\" fill=\"red\" /> <!-- Jewel bearing -->\n    <path d=\"M-12,-50 L12,-50 L0,-60 Z\" fill=\"#555\"/>\n    <path d=\"M-12,50 L12,50 L0,60 Z\" fill=\"#555\"/>\n    <path d=\"M-50,-12 L-50,12 L-60,0 Z\" fill=\"#555\"/>\n    <path d=\"M50,-12 L50,12 L60,0 Z\" fill=\"#555\"/>\n  </g>\n\n  <!-- Balance Wheel with Hairspring -->\n  <g transform=\"translate(400,400)\">\n    <ellipse cx=\"0\" cy=\"0\" rx=\"45\" ry=\"45\" fill=\"none\" stroke=\"#666\" stroke-width=\"2\" />\n    <ellipse cx=\"0\" cy=\"0\" rx=\"40\" ry=\"20\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\" />\n    <path d=\"M-40,-1 Q0,-15 40,0 T80,0\" fill=\"none\" stroke=\"#333\" stroke-width=\"1\" />\n    <circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"red\" /> <!-- Jewel bearing -->\n  </g>\n\n  <!-- Steel Bridges and Screws -->\n  <!-- Bridge 1 -->\n  <rect x=\"260\" y=\"180\" width=\"80\" height=\"10\" rx=\"5\" ry=\"5\" fill=\"#444\" />\n  <circle cx=\"270\" cy=\"185\" r=\"3\" fill=\"gold\" />\n  <rect x=\"270\" y=\"180\" width=\"6\" height=\"10\" fill=\"black\"/>\n  \n  <!-- Bridge 2 -->\n  <rect x=\"410\" y=\"130\" width=\"60\" height=\"10\" rx=\"5\" ry=\"5\" fill=\"#444\" />\n  <circle cx=\"420\" cy=\"135\" r=\"3\" fill=\"gold\" />\n  <rect x=\"420\" y=\"130\" width=\"6\" height=\"10\" fill=\"black\"/>\n  \n  <!-- Bridge 3 -->\n  <rect x=\"560\" y=\"280\" width=\"70\" height=\"10\" rx=\"5\" ry=\"5\" fill=\"#444\" />\n  <circle cx=\"570\" cy=\"285\" r=\"3\" fill=\"gold\" />\n  <rect x=\"570\" y=\"280\" width=\"6\" height=\"10\" fill=\"black\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "eb3c24202cec3a452936b4193bd1f962286b6ea4b976d45463f5f5d0495d95ab",
+    "promptSha256": "322b75bb62c2ca1e2bdd74340c91a271460926862498b6c0f2fac30dbf86aaad",
+    "sizeBytes": 3039,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/eb/3c/eb3c24202cec3a452936b4193bd1f962286b6ea4b976d45463f5f5d0495d95ab",
+    "requestedModel": "gpt-4o-2024-08-06",
+    "returnedModel": "gpt-4o-2024-08-06",
+    "providerRequestId": "req_2b64099bf1c440b7ac56175de710a8fe",
+    "providerResponseId": "chatcmpl-Eqszf9fjx7SwFXs7NLkUh9b9Yihvs",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 12202,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "O9dvYU3n9UYl1WozmZQaeeb82vr13N4yDQNS5L3hE1MKo+YXGLGM+MUNuTLUPWuQwauPsdHsqMd+ALXyY4jpAQ=="
+  }
+}

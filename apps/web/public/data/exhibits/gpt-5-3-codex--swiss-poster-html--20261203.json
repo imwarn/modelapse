@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-3-codex--swiss-poster-html--20261203",
+  "modelSlug": "gpt-5-3-codex",
+  "templateSlug": "swiss-poster-html",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:51:49.367Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-3-codex × 瑞士网格博物馆特展海报",
+    "en": "gpt-5-3-codex × Swiss Grid Exhibition Poster"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 41.7s 产出 6.1 KB「瑞士网格博物馆特展海报」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 6.1 KB in 41.7s for Swiss Grid Exhibition Poster, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（6246 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (6246 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>TIME-LAPSE: AI 2022–2026 — Poster</title>\n  <style>\n    :root{\n      --paper:#f3eedf;\n      --ink:#0f0f0f;\n      --accent:#b43a2f;\n      --grid:#1b1b1b22;\n    }\n\n    *{box-sizing:border-box}\n    body{\n      margin:0;\n      min-height:100vh;\n      display:grid;\n      place-items:center;\n      background:#202020;\n      font-family: \"Helvetica Neue\", Helvetica, Arial, \"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", sans-serif;\n      color:var(--ink);\n    }\n\n    .poster{\n      width:min(94vw, 1280px);\n      aspect-ratio:16 / 10;\n      background:var(--paper);\n      border:2px solid var(--ink);\n      position:relative;\n      overflow:hidden;\n      display:grid;\n      grid-template-columns:repeat(16, 1fr);\n      grid-template-rows:repeat(10, 1fr);\n      padding:2.6%;\n      box-shadow:0 18px 50px #00000055;\n    }\n\n    /* subtle grid texture */\n    .poster::before{\n      content:\"\";\n      position:absolute;\n      inset:0;\n      background:\n        linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / calc(100% / 16) 100%,\n        linear-gradient(to bottom, var(--grid) 1px, transparent 1px) 0 0 / 100% calc(100% / 10);\n      pointer-events:none;\n    }\n\n    .kicker{\n      grid-column:2 / 11;\n      grid-row:1 / 2;\n      align-self:start;\n      font-size:clamp(10px, 0.86vw, 14px);\n      font-weight:700;\n      letter-spacing:.16em;\n      text-transform:uppercase;\n    }\n\n    h1{\n      margin:0;\n      grid-column:2 / 12;\n      grid-row:2 / 4;\n      align-self:end;\n      font-size:clamp(44px, 8.4vw, 132px);\n      line-height:.9;\n      font-weight:900;\n      letter-spacing:-0.03em;\n      text-transform:uppercase;\n    }\n\n    h2{\n      margin:0;\n      grid-column:2 / 9;\n      grid-row:4 / 5;\n      align-self:start;\n      font-size:clamp(28px, 3.6vw, 58px);\n      line-height:1;\n      font-weight:800;\n      letter-spacing:.01em;\n      text-transform:uppercase;\n      color:var(--accent);\n    }\n\n    .cn{\n      margin:0;\n      grid-column:2 / 8;\n      grid-row:5 / 6;\n      align-self:start;\n      font-size:clamp(18px, 2vw, 31px);\n      font-weight:700;\n      letter-spacing:.03em;\n    }\n\n    .deck{\n      margin:0;\n      grid-column:2 / 8;\n      grid-row:6 / 8;\n      align-self:start;\n      max-width:34ch;\n      font-size:clamp(12px, 1.02vw, 17px);\n      line-height:1.35;\n      font-weight:500;\n    }\n\n    .years{\n      grid-column:12 / 17;\n      grid-row:2 / 7;\n      align-self:start;\n      justify-self:end;\n      margin:0;\n      text-align:right;\n      font-weight:800;\n      font-size:clamp(28px, 4.2vw, 68px);\n      line-height:.95;\n      letter-spacing:-0.02em;\n      color:#00000028;\n      user-select:none;\n    }\n\n    .dates{\n      grid-column:2 / 8;\n      grid-row:9 / 10;\n      align-self:end;\n      font-size:clamp(14px, 1.2vw, 21px);\n      font-weight:800;\n      letter-spacing:.08em;\n      text-transform:uppercase;\n    }\n\n    .venue{\n      grid-column:11 / 16;\n      grid-row:7 / 10;\n      align-self:start;\n      font-size:clamp(11px, .94vw, 15px);\n      line-height:1.45;\n      font-weight:650;\n      text-transform:uppercase;\n      letter-spacing:.06em;\n    }\n\n    .venue strong{\n      display:block;\n      margin-bottom:.35em;\n      font-size:1.22em;\n      letter-spacing:.08em;\n    }\n\n    .footer-note{\n      grid-column:11 / 16;\n      grid-row:10 / 11;\n      align-self:end;\n      font-size:clamp(10px, .8vw, 12px);\n      font-weight:700;\n      letter-spacing:.13em;\n      text-transform:uppercase;\n    }\n\n    /* geometric rules */\n    .rule{\n      background:var(--ink);\n      z-index:2;\n    }\n    .v-rule{\n      grid-column:10 / 11;\n      grid-row:1 / 11;\n      width:1.5px;\n      justify-self:center;\n    }\n    .h-rule{\n      grid-column:2 / 16;\n      grid-row:8 / 9;\n      height:1.5px;\n      align-self:center;\n    }\n    .short-rule{\n      grid-column:2 / 6;\n      grid-row:5 / 6;\n      height:4px;\n      align-self:end;\n      background:var(--accent);\n    }\n\n    /* coordinate metadata */\n    .coord{\n      position:absolute;\n      font-size:10px;\n      letter-spacing:.14em;\n      font-weight:700;\n      text-transform:uppercase;\n      color:#111;\n      background:var(--paper);\n      padding:2px 4px;\n      z-index:3;\n    }\n    .c1{top:10px; left:12px;}\n    .c2{top:10px; right:12px;}\n    .c3{bottom:10px; left:12px;}\n    .c4{bottom:10px; right:12px;}\n\n    .reg{\n      position:absolute;\n      right:2.2%;\n      top:2.4%;\n      font-size:10px;\n      letter-spacing:.16em;\n      text-transform:uppercase;\n      font-weight:700;\n      writing-mode:vertical-rl;\n      transform:rotate(180deg);\n      color:#000000b0;\n      z-index:2;\n    }\n  </style>\n</head>\n<body>\n  <main class=\"poster\" role=\"img\" aria-label=\"Swiss-style museum poster for TIME-LAPSE: AI 2022–2026 retrospective with Chinese subtitle and exhibition metadata.\">\n    <div class=\"kicker\">Museum of Computational Culture · Retrospective Program 09</div>\n\n    <h1>TIME-LAPSE</h1>\n    <h2>AI 2022–2026</h2>\n    <p class=\"cn\">算法延时特展</p>\n\n    <p class=\"deck\">\n      A five-year editorial archive of rapid machine learning shifts—models, interfaces,\n      labor systems, and public narratives—compressed into one spatial timeline.\n    </p>\n\n    <p class=\"years\">2022<br>2023<br>2024<br>2025<br>2026</p>\n\n    <div class=\"dates\">18 SEP 2026 — 31 JAN 2027</div>\n\n    <div class=\"venue\">\n      <strong>North Dock Gallery / Hall B</strong>\n      117 Meridian Avenue, District 5<br>\n      Tue–Sun 10:00–18:00 (Thu until 21:00)<br>\n      Tickets: ¥68 / Student ¥38<br>\n      Curatorial Lead: Lin Y. Zhao<br>\n      Catalogue ISBN: 978-0-26-2026-05\n    </div>\n\n    <div class=\"footer-note\">Archive Coordinates: X10.4 / Y07.8 · Print Edition A1</div>\n\n    <div class=\"rule v-rule\"></div>\n    <div class=\"rule h-rule\"></div>\n    <div class=\"rule short-rule\"></div>\n\n    <div class=\"coord c1\">X:00 Y:00</div>\n    <div class=\"coord c2\">GRID 16×10</div>\n    <div class=\"coord c3\">OFFSET +02.6%</div>\n    <div class=\"coord c4\">REV 2026.09</div>\n\n    <div class=\"reg\">Swiss International Typographic Layout</div>\n  </main>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "0eb54a1d6739845f03cf0c048a4f5314e2d2c6669903ebd8de6a034228f5421b",
+    "promptSha256": "011041c9b4173c603571bcd75e2750d2beae701132d5b324fd2322ccc2f7416c",
+    "sizeBytes": 6246,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/0e/b5/0eb54a1d6739845f03cf0c048a4f5314e2d2c6669903ebd8de6a034228f5421b",
+    "requestedModel": "gpt-5.3-codex",
+    "returnedModel": "gpt-5.3-codex",
+    "providerRequestId": "req_977fd861a5334726aa8587e2b564d6b7",
+    "providerResponseId": "resp_08c64e3ad35ada68016b10f53ce6e487d0a8680bceb7c701b1",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 41737,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "NgwS5sHFOhRz+sWsxT35Yj3PgUMxMwvSU+buJo+OBSFQ7Kutnx9/yvhlvX/7a7ufVGKOWmv+zpxn2u+1nbnlAw=="
+  }
+}

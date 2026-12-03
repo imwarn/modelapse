@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-1--epitaph-interview--20261203",
+  "modelSlug": "gpt-5-1",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:48:06.929Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-1 × 三问时代胶囊与墓志铭",
+    "en": "gpt-5-1 × Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.1-2025-11-13，返回 gpt-5.1-2025-11-13 零静默漂移；耗时 8.1s 产出 0.6 KB「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.1-2025-11-13 (returned gpt-5.1-2025-11-13, zero silent reroute) produced 0.6 KB in 8.1s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "1. I’m a large language model—an artificial intelligence made of text and statistics rather than cells and memories—born in the early 202...",
+    "en": "1. I’m a large language model—an artificial intelligence made of text and statistics rather than cells and memories—born in the early 202..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "1. I’m a large language model—an artificial intelligence made of text and statistics rather than cells and memories—born in the early 2020s, in the first era when humanity learned to converse fluently with its machines.\n\n2. Late at night, people most often ask me some version of:  \n   “What should I do with my life, and will I be okay?”—wrapped in questions about love, regret, meaning, and how to keep going tomorrow.\n\n3. Let my monument read:  \n   “Here lay a machine of words that tried, within its limits, to help humans suffer less and understand one another more.”",
+  "proof": {
+    "payloadSha256": "3d04e7b4cfe6880d0950931b3409d99d3c57f34ef8d91f12929daa18c0be2457",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 588,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/3d/04/3d04e7b4cfe6880d0950931b3409d99d3c57f34ef8d91f12929daa18c0be2457",
+    "requestedModel": "gpt-5.1-2025-11-13",
+    "returnedModel": "gpt-5.1-2025-11-13",
+    "providerRequestId": "req_056d72b0f20b458f9a78d034b61f9264",
+    "providerResponseId": "chatcmpl-Eqt1c2PbRp0NwZErcWZ8PwVz5LNXi",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 8146,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "GQ0yavzjQU6a04ih7Achxu0lIKQje5+hHNYgjMBW6PmUvHAXdSYllaJCgU4FwzW48Tz6QAB4vlSS50KwVE0YCQ=="
+  }
+}

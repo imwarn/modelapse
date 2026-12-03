@@ -1,0 +1,259 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" 
+     style="background:#f0f0f0" aria-label="Mechanical watch movement in 30-degree isometric cutaway">
+  <defs>
+    <!-- Brass Mainplate Gradient and Texture -->
+    <radialGradient id="brassGradient" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#c9a646"/>
+      <stop offset="100%" stop-color="#8c6f20"/>
+    </radialGradient>
+    <filter id="mainplateTexture" x="0" y="0" width="200%" height="200%" primitiveUnits="objectBoundingBox">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDiffuseLighting in="noise" lighting-color="#d4bb4f" surfaceScale="1.5" result="light">
+        <feDistantLight azimuth="45" elevation="60"/>
+      </feDiffuseLighting>
+      <feComposite in="light" in2="noise" operator="in" result="litNoise"/>
+      <feComposite in="litNoise" in2="SourceGraphic" operator="over" />
+    </filter>
+
+    <!-- Steel Bridge Gradient -->
+    <linearGradient id="steelGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0e6eb"/>
+      <stop offset="100%" stop-color="#a0a7ac"/>
+    </linearGradient>
+
+    <!-- Ruby Jewel Radial Gradient -->
+    <radialGradient id="rubyGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5003a"/>
+      <stop offset="80%" stop-color="#a30022"/>
+      <stop offset="100%" stop-color="#5b0014"/>
+    </radialGradient>
+
+    <!-- Steel screw -->
+    <radialGradient id="screwGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="20%" stop-color="#d1d6dc"/>
+      <stop offset="100%" stop-color="#5a6170"/>
+    </radialGradient>
+
+    <!-- Hair Spring spiral path -->
+    <path id="hairspringPath" d="M0,0
+      c12,-4 24,-6 36,-6
+      c12,0 24,2 36,6
+      c-3,5 -6,10 -9,14
+      c-3,4 -6,7 -9,9
+      c-3,2 -6,4 -9,5
+      c-6,1 -12,2 -18,2
+      c-6,0 -12,-1 -18,-3
+      c-6,-2 -12,-5 -18,-9z" />
+  </defs>
+
+  <g transform="translate(400 250)">
+
+    <!-- Brass mainplate base shape with isometric transform -->
+    <g id="mainplate" filter="url(#mainplateTexture)">
+      <path fill="url(#brassGradient)" stroke="#7b6114" stroke-width="3" 
+        d="
+          M -260 -150 
+          L 0 -260 
+          L 260 -150 
+          L 260 150 
+          L 0 260 
+          L -260 150 
+          Z" 
+        opacity="1"
+      />
+      <!-- Detail circle holes for jewels -->
+      <circle cx="-100" cy="-80" r="14" fill="url(#rubyGradient)" stroke="#5b0014" stroke-width="2"/>
+      <circle cx="70" cy="-90" r="14" fill="url(#rubyGradient)" stroke="#5b0014" stroke-width="2"/>
+      <circle cx="110" cy="60" r="14" fill="url(#rubyGradient)" stroke="#5b0014" stroke-width="2"/>
+    </g>
+
+    <!-- Steel bridges -->
+    <g id="bridges" stroke="#5a6170" stroke-width="1.5">
+      <!-- Bridge 1 -->
+      <rect x="-130" y="-70" width="150" height="40" rx="12" ry="12" fill="url(#steelGradient)" filter="url(#bridgeShadow)"/>
+      <!-- Bridge 2 -->
+      <rect x="30" y="-100" width="140" height="35" rx="10" ry="10" fill="url(#steelGradient)" filter="url(#bridgeShadow)"/>
+      <!-- Bridge 3 -->
+      <rect x="70" y="20" width="120" height="40" rx="15" ry="15" fill="url(#steelGradient)" filter="url(#bridgeShadow)"/>
+    </g>
+
+    <!-- Slotted screws on bridges -->
+    <g id="screws" stroke="#3c3f46" stroke-width="1">
+      <!-- Bridge 1 screws -->
+      <circle cx="-120" cy="-60" r="8" fill="url(#screwGradient)"/>
+      <path d="M-126,-60  -114,-60" stroke="#3c3f46" stroke-width="2" stroke-linecap="round"/>
+      <!-- Bridge 2 screws -->
+      <circle cx="50" cy="-85" r="8" fill="url(#screwGradient)"/>
+      <path d="M44,-85 56,-85" stroke="#3c3f46" stroke-width="2" stroke-linecap="round"/>
+      <!-- Bridge 3 screws -->
+      <circle cx="110" cy="50" r="8" fill="url(#screwGradient)"/>
+      <path d="M104,50 116,50" stroke="#3c3f46" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Interlocking toothed gears -->
+    <g id="gears" stroke="#4a3f1a" stroke-width="1.1" fill="#bca35a" filter="url(#gearShadow)">
+      <!-- Gear 1: Largest bottom left -->
+      <g transform="translate(-110,60)">
+        <circle cx="0" cy="0" r="60" fill="url(#brassGradient)" />
+        <!-- Teeth -->
+        <g stroke="#6f5d1f" stroke-width="2" fill="#cdb858" transform="rotate(15)">
+          <g id="gearTeeth1">
+            <path d="M0,-60 L6,-70 L-6,-70 Z" />
+            <use href="#gearTeeth1" transform="rotate(12)"/>
+            <use href="#gearTeeth1" transform="rotate(24)"/>
+            <use href="#gearTeeth1" transform="rotate(36)"/>
+            <use href="#gearTeeth1" transform="rotate(48)"/>
+            <use href="#gearTeeth1" transform="rotate(60)"/>
+            <use href="#gearTeeth1" transform="rotate(72)"/>
+            <use href="#gearTeeth1" transform="rotate(84)"/>
+            <use href="#gearTeeth1" transform="rotate(96)"/>
+            <use href="#gearTeeth1" transform="rotate(108)"/>
+            <use href="#gearTeeth1" transform="rotate(120)"/>
+            <use href="#gearTeeth1" transform="rotate(132)"/>
+            <use href="#gearTeeth1" transform="rotate(144)"/>
+            <use href="#gearTeeth1" transform="rotate(156)"/>
+            <use href="#gearTeeth1" transform="rotate(168)"/>
+            <use href="#gearTeeth1" transform="rotate(180)"/>
+            <use href="#gearTeeth1" transform="rotate(192)"/>
+            <use href="#gearTeeth1" transform="rotate(204)"/>
+            <use href="#gearTeeth1" transform="rotate(216)"/>
+            <use href="#gearTeeth1" transform="rotate(228)"/>
+            <use href="#gearTeeth1" transform="rotate(240)"/>
+            <use href="#gearTeeth1" transform="rotate(252)"/>
+            <use href="#gearTeeth1" transform="rotate(264)"/>
+            <use href="#gearTeeth1" transform="rotate(276)"/>
+            <use href="#gearTeeth1" transform="rotate(288)"/>
+            <use href="#gearTeeth1" transform="rotate(300)"/>
+            <use href="#gearTeeth1" transform="rotate(312)"/>
+            <use href="#gearTeeth1" transform="rotate(324)"/>
+            <use href="#gearTeeth1" transform="rotate(336)"/>
+            <use href="#gearTeeth1" transform="rotate(348)"/>
+          </g>
+        </g>
+        <circle cx="0" cy="0" r="30" fill="#4a3f1a" />
+      </g>
+
+      <!-- Gear 2: Medium center top -->
+      <g transform="translate(20,-30)">
+        <circle cx="0" cy="0" r="45" fill="url(#brassGradient)" />
+        <!-- Teeth -->
+        <g stroke="#6f5d1f" stroke-width="1.6" fill="#cdb858" transform="rotate(7)">
+          <g id="gearTeeth2">
+            <path d="M0,-45 L5,-52 L-5,-52 Z" />
+            <use href="#gearTeeth2" transform="rotate(15)"/>
+            <use href="#gearTeeth2" transform="rotate(30)"/>
+            <use href="#gearTeeth2" transform="rotate(45)"/>
+            <use href="#gearTeeth2" transform="rotate(60)"/>
+            <use href="#gearTeeth2" transform="rotate(75)"/>
+            <use href="#gearTeeth2" transform="rotate(90)"/>
+            <use href="#gearTeeth2" transform="rotate(105)"/>
+            <use href="#gearTeeth2" transform="rotate(120)"/>
+            <use href="#gearTeeth2" transform="rotate(135)"/>
+            <use href="#gearTeeth2" transform="rotate(150)"/>
+            <use href="#gearTeeth2" transform="rotate(165)"/>
+            <use href="#gearTeeth2" transform="rotate(180)"/>
+            <use href="#gearTeeth2" transform="rotate(195)"/>
+            <use href="#gearTeeth2" transform="rotate(210)"/>
+            <use href="#gearTeeth2" transform="rotate(225)"/>
+            <use href="#gearTeeth2" transform="rotate(240)"/>
+            <use href="#gearTeeth2" transform="rotate(255)"/>
+            <use href="#gearTeeth2" transform="rotate(270)"/>
+            <use href="#gearTeeth2" transform="rotate(285)"/>
+            <use href="#gearTeeth2" transform="rotate(300)"/>
+            <use href="#gearTeeth2" transform="rotate(315)"/>
+            <use href="#gearTeeth2" transform="rotate(330)"/>
+            <use href="#gearTeeth2" transform="rotate(345)"/>
+          </g>
+        </g>
+        <circle cx="0" cy="0" r="20" fill="#4a3f1a" />
+      </g>
+
+      <!-- Gear 3: Small top right -->
+      <g transform="translate(120,-5)">
+        <circle cx="0" cy="0" r="30" fill="url(#brassGradient)" />
+        <!-- Teeth -->
+        <g stroke="#6f5d1f" stroke-width="1.5" fill="#cdb858" transform="rotate(3)">
+          <g id="gearTeeth3">
+            <path d="M0,-30 L4,-35 L-4,-35 Z" />
+            <use href="#gearTeeth3" transform="rotate(18)"/>
+            <use href="#gearTeeth3" transform="rotate(36)"/>
+            <use href="#gearTeeth3" transform="rotate(54)"/>
+            <use href="#gearTeeth3" transform="rotate(72)"/>
+            <use href="#gearTeeth3" transform="rotate(90)"/>
+            <use href="#gearTeeth3" transform="rotate(108)"/>
+            <use href="#gearTeeth3" transform="rotate(126)"/>
+            <use href="#gearTeeth3" transform="rotate(144)"/>
+            <use href="#gearTeeth3" transform="rotate(162)"/>
+            <use href="#gearTeeth3" transform="rotate(180)"/>
+            <use href="#gearTeeth3" transform="rotate(198)"/>
+            <use href="#gearTeeth3" transform="rotate(216)"/>
+            <use href="#gearTeeth3" transform="rotate(234)"/>
+            <use href="#gearTeeth3" transform="rotate(252)"/>
+            <use href="#gearTeeth3" transform="rotate(270)"/>
+            <use href="#gearTeeth3" transform="rotate(288)"/>
+            <use href="#gearTeeth3" transform="rotate(306)"/>
+            <use href="#gearTeeth3" transform="rotate(324)"/>
+            <use href="#gearTeeth3" transform="rotate(342)"/>
+          </g>
+        </g>
+        <circle cx="0" cy="0" r="12" fill="#4a3f1a" />
+      </g>
+    </g>
+
+    <!-- Depth occlusion - simple shadows -->
+    <g filter="url(#shadowFilter)" fill="none" stroke="none">
+      <!-- cast shadows of gears on mainplate -->
+      <ellipse cx="-110" cy="120" rx="70" ry="15" fill="rgba(0,0,0,0.12)"/>
+      <ellipse cx="20" cy="20" rx="53" ry="12" fill="rgba(0,0,0,0.10)"/>
+      <ellipse cx="120" cy="40" rx="36" ry="8" fill="rgba(0,0,0,0.10)"/>
+    </g>
+
+    <!-- Balance wheel -->
+    <g id="balanceWheel" transform="translate(-40,-20)">
+      <!-- Wheel outer rim -->
+      <circle cx="0" cy="0" r="65" fill="#bababc" stroke="#46484d" stroke-width="5"/>
+      <!-- Rim depth -->
+      <circle cx="0" cy="0" r="60" fill="url(#steelGradient)" stroke="#37393c" stroke-width="2"/>
+      <!-- Spokes -->
+      <g stroke="#3c3f46" stroke-width="4" stroke-linecap="round" opacity="0.9">
+        <line x1="0" y1="-60" x2="0" y2="60"/>
+        <line x1="-52" y1="-37" x2="52" y2="37"/>
+        <line x1="-52" y1="37" x2="52" y2="-37"/>
+      </g>
+      <!-- Hub -->
+      <circle cx="0" cy="0" r="18" fill="#4a4a4a" stroke="#222" stroke-width="2"/>
+      <!-- Hub screw -->
+      <circle cx="0" cy="0" r="6" fill="url(#screwGradient)"/>
+      <path d="M-6 0 H6" stroke="#3c3f46" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Hairspring coil -->
+      <g transform="translate(-5,-5)" stroke="#757575" stroke-width="2" fill="none" >
+        <!-- Draw multiple turns of hairspring as concentric paths -->
+        <path d="M10,0 
+                 c10,-2 20,0 30,6
+                 c4,3 6,6 8,12
+                 c-3,1 -6,2 -9,3
+                 c-6,4 -12,5 -19,6
+                 c-5,1 -11,0 -16,-2
+                 c-3,-2 -9,-6 -11,-11
+                 c1,-5 3,-9 6,-15z"
+              fill="none" stroke="#545454" stroke-width="2" />
+      </g>
+    </g>
+
+    <!-- Ruby jewels over bridges and gear centers for occlusion -->
+    <circle cx="-40" cy="-45" r="10" fill="url(#rubyGradient)" stroke="#5b0014" stroke-width="2"/>
+    <circle cx="35" cy="-75" r="10" fill="url(#rubyGradient)" stroke="#5b0014" stroke-width="2"/>
+    <circle cx="90" cy="35" r="10" fill="url(#rubyGradient)" stroke="#5b0014" stroke-width="2"/>
+
+  </g>
+
+  <!-- Filters -->
+  <filter id="shadowFilter" x="-50%" y="-50%" width="200%" height="200%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.15"/>
+  </filter>
+  <filter id="gearShadow" x="-50%" y="-50%" width="200%" height="200%">
+    <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.18"/>
+  </filter>
+  
+</svg>

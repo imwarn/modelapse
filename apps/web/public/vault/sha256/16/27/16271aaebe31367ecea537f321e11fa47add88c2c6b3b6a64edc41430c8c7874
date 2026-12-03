@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retro Highway Racing Game</title>
+<style>
+  body { margin: 0; overflow: hidden; background: black; color: white; font-family: Arial, sans-serif; }
+  canvas { display: block; margin: auto; background: #333; }
+  #hud { position: absolute; top: 10px; right: 20px; font-size: 18px; }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="400" height="600"></canvas>
+<div id="hud">Score: <span id="score">0</span></div>
+<script>
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const roadWidth = 200;
+  const roadX = (canvas.width - roadWidth) / 2;
+  const playerWidth = 30, playerHeight = 60;
+  let playerX = (canvas.width - playerWidth) / 2;
+  const playerY = canvas.height - playerHeight - 10;
+  const lanes = [roadX + 20, roadX + (roadWidth / 2) - 15, roadX + roadWidth - 50];
+  let score = 0;
+  let gameRunning = true;
+
+  let objects = [];
+  let objectSpeed = 2;
+
+  document.addEventListener("keydown", (e) => {
+    if (!gameRunning) return;
+    if (e.key === "ArrowLeft" && playerX > roadX) {
+      playerX -= lanes[1] - lanes[0];
+    } else if (e.key === "ArrowRight" && playerX < roadX + roadWidth - playerWidth) {
+      playerX += lanes[1] - lanes[0];
+    }
+  });
+
+  function createObject() {
+    const lane = Math.floor(Math.random() * 3);
+    objects.push({ x: lanes[lane], y: -playerHeight });
+  }
+
+  function updateObjects() {
+    for (let obj of objects) {
+      obj.y += objectSpeed;
+    }
+    objects = objects.filter(obj => obj.y < canvas.height);
+  }
+
+  function drawRoad() {
+    ctx.fillStyle = "#555";
+    ctx.fillRect(roadX, 0, roadWidth, canvas.height);
+    ctx.strokeStyle = "#FFF";
+    ctx.lineWidth = 4;
+    ctx.setLineDash([20, 15]);
+    ctx.beginPath();
+    ctx.moveTo(roadX + roadWidth / 3, 0);
+    ctx.lineTo(roadX + roadWidth / 3, canvas.height);
+    ctx.moveTo(roadX + 2 * roadWidth / 3, 0);
+    ctx.lineTo(roadX + 2 * roadWidth / 3, canvas.height);
+    ctx.stroke();
+  }
+
+  function drawPlayer() {
+    ctx.fillStyle = "#FF0";
+    ctx.fillRect(playerX, playerY, playerWidth, playerHeight);
+  }
+
+  function drawObjects() {
+    ctx.fillStyle = "#F00";
+    for (let obj of objects) {
+      ctx.fillRect(obj.x, obj.y, playerWidth, playerHeight);
+      // Check collision
+      if (obj.y + playerHeight > playerY && obj.x < playerX + playerWidth && obj.x + playerWidth > playerX) {
+        gameRunning = false;
+        ctx.fillStyle = "#FFF";
+        ctx.font = "30px Arial";
+        ctx.fillText("Game Over!", canvas.width / 2 - 70, canvas.height / 2);
+      }
+    }
+  }
+
+  function gameLoop() {
+    if (!gameRunning) return;
+    
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawRoad();
+    drawPlayer();
+    drawObjects();
+    
+    updateObjects();
+    score += 1;
+    document.getElementById("score").textContent = score;
+    
+    if (Math.random() < 0.02) createObject();
+    
+    requestAnimationFrame(gameLoop);
+  }
+
+  gameLoop();
+</script>
+</body>
+</html>

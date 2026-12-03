@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bouncing Ball inside a Rotating Hexagon</title>
+<style>
+  body, html {
+    margin: 0; padding: 0; 
+    overflow: hidden;
+    background: #111;
+  }
+  canvas {
+    display: block;
+    margin: 0 auto;
+    background: #222;
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<script>
+(() => {
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  // Resize canvas to fill window
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Physics parameters
+  const gravity = 0.5;     // acceleration due to gravity (pixels/frame²)
+  const friction = 0.75;   // friction coefficient on collision (velocity retained)
+  const ballRadius = 15;
+
+  // Hexagon parameters
+  const hexRadius = 200; // distance from center to each vertex
+  const hexCenter = { x: canvas.width / 2, y: canvas.height / 2 };
+
+  // Ball state (inside rotating hex)
+  // We will keep ball position relative to hex center (in hex's frame)
+  // and handle bouncing against hex edges transformed back to world coords.
+
+  // Ball position (relative to hex center)
+  let ball = {
+    x: 0,
+    y: -80,
+    vx: 6 + Math.random() * 4,
+    vy: 0,
+    radius: ballRadius,
+  };
+
+  // Rotation state of hex (radians)
+  let rotation = 0;
+  const rotationSpeed = 0.01; // radians per frame
+
+  // Compute hex vertices relative to center at angle 0
+  // Hex vertex positions in unrotated frame
+  function hexVertices(radius) {
+    const verts = [];
+    for (let i = 0; i < 6; i++) {
+      const angle = Math.PI / 3 * i - Math.PI / 2; // start from top vertex
+      verts.push({
+        x: radius * Math.cos(angle),
+        y: radius * Math.sin(angle),
+      });
+    }
+    return verts;
+  }
+
+  // Precompute hex vertices in zero rotation
+  const hexVerts = hexVertices(hexRadius);
+
+  // Helper: rotate a point by angle
+  function rotatePoint(p, angle) {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    return {
+      x: p.x * cos - p.y * sin,
+      y: p.x * sin + p.y * cos,
+    };
+  }
+
+  // Helper: get polygon edges as pairs of points
+  // Input: array of vertices (in order)
+  function polygonEdges(points) {
+    const edges = [];
+    for(let i = 0; i < points.length; i++) {
+      const p1 = points[i];
+      const p2 = points[(i+1) % points.length];
+      edges.push({p1, p2});
+    }
+    return edges;
+  }
+
+  // Vector utilities
+  function dot(a,b) { return a.x*b.x + a.y*b.y; }
+  function sub(a,b) { return {x:a.x-b.x, y:a.y-b.y}; }
+  function length(v) { return Math.sqrt(v.x*v.x + v.y*v.y); }
+  function normalize(v) {
+    const len = length(v);
+    return len === 0 ? {x:0,y:0} : {x: v.x/len, y: v.y/len};
+  }
+  function scale(v, s) { return {x: v.x*s, y: v.y*s}; }
+  function add(a,b) { return {x: a.x+b.x, y: a.y+b.y}; }
+
+  // Collision detection and response between circle and polygon edges
+  // Returns true if collision detected and modifies ball velocity accordingly
+  function circlePolygonCollision(px, py, ball) {
+    // px, py: ball position relative to polygon center (rotated to polygon frame)
+    // ball: {x, y, vx, vy, radius}
+
+    // Check for collision with each edge of the polygon
+    // Find closest point on edge segment to ball center and see if distance < radius
+    let collided = false;
+    let minPenetration = Infinity;
+    let collisionNormal = null;
+
+    for (const edge of polygonEdges(hexVerts)) {
+      // Edge vector
+      const edgeVec = sub(edge.p2, edge.p1);
+      const edgeLen = length(edgeVec);
+      const edgeDir = scale(edgeVec, 1/edgeLen);
+
+      // Vector from p1 to ball center
+      const toBall = sub({x:px, y:py}, edge.p1);
+
+      // Project toBall onto edgeDir to get closest point on infinite line
+      let proj = dot(toBall, edgeDir);
+      // Clamp proj to [0, edgeLen] to stay on segment
+      proj = Math.max(0, Math.min(edgeLen, proj));
+
+      // Closest point on edge segment
+      const closest = add(edge.p1, scale(edgeDir, proj));
+
+      // Vector from closest point to ball center
+      const distVec = sub({x:px, y:py}, closest);
+      const dist = length(distVec);
+
+      if (dist < ball.radius) {
+        // Penetration depth
+        const penetration = ball.radius - dist;
+        if (penetration < minPenetration) {
+          minPenetration = penetration;
+          // Normal vector (pointing outward from polygon)
+          if (dist === 0) {
+            // Avoid zero length normal
+            collisionNormal = normalize({x: -(edgeDir.y), y: edgeDir.x});
+          } else {
+            collisionNormal = scale(distVec, 1/dist);
+          }
+        }
+        collided = true;
+      }
+    }
+
+    if (!collided) return false;
+
+    // Resolve penetration: push ball out along normal by penetration depth
+    ball.x += collisionNormal.x * minPenetration;
+    ball.y += collisionNormal.y * minPenetration;
+
+    // Reflect velocity along normal
+    const v = {x: ball.vx, y: ball.vy};
+    const vDotN = dot(v, collisionNormal);
+    const reflectedV = sub(v, scale(collisionNormal, 2 * vDotN));
+
+    // Apply friction (energy loss on bounce)
+    ball.vx = reflectedV.x * friction;
+    ball.vy = reflectedV.y * friction;
+
+    return true;
+  }
+
+  // Animation loop
+  function animate() {
+    ctx.clearRect(0,0,canvas.width, canvas.height);
+
+    // Update hex rotation
+    rotation += rotationSpeed;
+
+    // Update ball velocity with gravity
+    ball.vy += gravity;
+
+    // Update ball position
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+
+    // We handle collision in the hex frame,
+    // so transform ball position into unrotated polygon frame by rotating backward
+    const ballInHexFrame = rotatePoint({x: ball.x, y: ball.y}, -rotation);
+
+    // Collision detection and response
+    circlePolygonCollision(ballInHexFrame.x, ballInHexFrame.y, ball);
+
+    // Apply position correction back to ball relative to hex rotation
+    // (ball.x, ball.y) was modified inside collision function, but in polygon frame
+    // So rotate corrected position back to world frame
+    const corrected = rotatePoint({x: ball.x, y: ball.y}, rotation);
+    ball.x = corrected.x;
+    ball.y = corrected.y;
+
+    // Draw hexagon
+    ctx.save();
+    ctx.translate(hexCenter.x, hexCenter.y);
+    ctx.rotate(rotation);
+    // Draw hex fill
+    ctx.beginPath();
+    for (let i=0; i < hexVerts.length; i++) {
+      const v = hexVerts[i];
+      if(i === 0) ctx.moveTo(v.x, v.y);
+      else ctx.lineTo(v.x, v.y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#333';
+    ctx.fill();
+    // Hex outline
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#0af';
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw ball
+    const ballWorldX = hexCenter.x + ball.x;
+    const ballWorldY = hexCenter.y + ball.y;
+
+    ctx.beginPath();
+    ctx.arc(ballWorldX, ballWorldY, ball.radius, 0, Math.PI*2);
+    // Ball gradient
+    const grad = ctx.createRadialGradient(ballWorldX - 5, ballWorldY - 5, ball.radius * 0.2, ballWorldX, ballWorldY, ball.radius);
+    grad.addColorStop(0, '#0af');
+    grad.addColorStop(1, '#004080');
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#08f';
+    ctx.stroke();
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+})();
+</script>
+</body>
+</html>

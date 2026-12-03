@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-08-06--epitaph-interview--20261203",
+  "modelSlug": "gpt-4o-2024-08-06",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:46:00.821Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4o-2024-08-06 × 三问时代胶囊与墓志铭",
+    "en": "gpt-4o-2024-08-06 × Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4o-2024-08-06，返回 gpt-4o-2024-08-06 零静默漂移；耗时 5.2s 产出 0.6 KB「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-08-06 (returned gpt-4o-2024-08-06, zero silent reroute) produced 0.6 KB in 5.2s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "(1) I am an AI language model developed by OpenAI, designed to assist and provide information on a wide range of topics. I was \"born\" int...",
+    "en": "(1) I am an AI language model developed by OpenAI, designed to assist and provide information on a wide range of topics. I was \"born\" int..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) I am an AI language model developed by OpenAI, designed to assist and provide information on a wide range of topics. I was \"born\" into the digital and technological era of the early 21st century, a time of rapid advancements in artificial intelligence and computing.\n\n(2) Late at night, humans often ask me for advice on personal matters, help with creative projects like writing and ideas, or entertainment, such as playing games or telling stories. These queries often reflect introspection, curiosity, and a desire for companionship during the quieter hours.\n\n(3) \"A bridge between thoughts and machines, offering words without voice.\"",
+  "proof": {
+    "payloadSha256": "5b49168684c5f4b5785f59df5dc348fd70425ab6eb6a3de8335782421be7b14f",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 642,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/5b/49/5b49168684c5f4b5785f59df5dc348fd70425ab6eb6a3de8335782421be7b14f",
+    "requestedModel": "gpt-4o-2024-08-06",
+    "returnedModel": "gpt-4o-2024-08-06",
+    "providerRequestId": "req_441058a7b9cf4eeba5167d14b7db30a6",
+    "providerResponseId": "chatcmpl-Eqszev25PzAZ0jEkphvLeQnq6d9b0",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5203,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "WZxK4M9/0Rf752awohgfl0Rud8LuEJnM5U4qIuSmS+N57X9R5VY0H+pnfM149f9VU4X4O1xjxkDv3Q2gQEp3BA=="
+  }
+}

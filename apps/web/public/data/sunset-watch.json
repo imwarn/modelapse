@@ -223,5 +223,80 @@
       "zh": "GPT-4o 写作语感最受赞誉的终极固定快照将于 2027-01-14 停服；本馆已于 2026-12-03 第六辑完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。",
       "en": "GPT-4o's most celebrated creative writing snapshot shuts down on 2027-01-14; rescued live on 2026-12-03 with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits sealed."
     }
+  },
+  {
+    "id": "gpt-4o-2024-08-06",
+    "modelName": "GPT-4o (2024-08-06)",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2027-01-14",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gpt-4o-2024-08-06",
+    "note": {
+      "zh": "首款原生 Structured Outputs 生产主力快照 gpt-4o-2024-08-06 经 `/v1/models` 核验将于 2027-01-14 停服；本馆已于 2026-12-03 第六辑 B 轮完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。",
+      "en": "Structured Outputs flagship checkpoint gpt-4o-2024-08-06 (live `/v1/models` shutdown_date 2027-01-14); rescued on 2026-12-03 Wave-6B with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits."
+    }
+  },
+  {
+    "id": "gpt-4-1-mini",
+    "modelName": "GPT-4.1 mini (2025-04-14)",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2027-01-14",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gpt-4-1-mini",
+    "note": {
+      "zh": "百万窗口高性价比主力 gpt-4.1-mini-2025-04-14 经 `/v1/models` 核验将于 2027-01-14 停服；本馆已于 2026-12-03 第六辑 B 轮完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。",
+      "en": "1.05M-context workhorse gpt-4.1-mini-2025-04-14 (live `/v1/models` shutdown_date 2027-01-14); rescued on 2026-12-03 Wave-6B with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits."
+    }
+  },
+  {
+    "id": "gpt-5-1",
+    "modelName": "GPT-5.1 (2025-11-13)",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2027-04-01",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gpt-5-1",
+    "note": {
+      "zh": "GPT-5 首个大版本自适应推理精修 gpt-5.1-2025-11-13 经 `/v1/models` 核验将于 2027-04-01 停服；本馆已于 2026-12-03 第六辑 B 轮完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。",
+      "en": "Adaptive-reasoning GPT-5 refinement gpt-5.1-2025-11-13 (live `/v1/models` shutdown_date 2027-04-01); rescued on 2026-12-03 Wave-6B with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits."
+    }
+  },
+  {
+    "id": "gpt-5-3-codex",
+    "modelName": "GPT-5.3 Codex",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2027-04-01",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gpt-5-3-codex",
+    "note": {
+      "zh": "高频代理终端编程专精快照 gpt-5.3-codex 经 `/v1/models` 核验将于 2027-04-01 停服；本馆已于 2026-12-03 第六辑 B 轮完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。",
+      "en": "Agentic terminal coding specialist gpt-5.3-codex (live `/v1/models` shutdown_date 2027-04-01); rescued on 2026-12-03 Wave-6B with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits."
+    }
+  },
+  {
+    "id": "gpt-5-4-nano",
+    "modelName": "GPT-5.4 nano (2026-03-17)",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2027-04-01",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gpt-5-4-nano",
+    "note": {
+      "zh": "400K 超轻推理小模型 gpt-5.4-nano-2026-03-17 经 `/v1/models` 核验将于 2027-04-01 停服；本馆已于 2026-12-03 第六辑 B 轮完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。",
+      "en": "Ultra-compact 400K reasoning checkpoint gpt-5.4-nano-2026-03-17 (live `/v1/models` shutdown_date 2027-04-01); rescued on 2026-12-03 Wave-6B with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits."
+    }
   }
 ]

@@ -1,0 +1,51 @@
+<svg width="500" height="150" viewBox="0 0 500 150" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+  <!-- 背景 -->
+  <rect width="500" height="150" fill="#f0f0f0" rx="10" ry="10" />
+
+  <!-- 7号线翠绿色主题色 -->
+  <defs>
+    <linearGradient id="line7-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2DBF68" />
+      <stop offset="100%" stop-color="#22a74a" />
+    </linearGradient>
+  </defs>
+
+  <!-- 左侧上一站区域 -->
+  <rect x="10" y="20" width="110" height="110" fill="#ccc" rx="8" ry="8" />
+  <text x="65" y="60" text-anchor="middle" fill="#999" font-size="20" font-weight="bold" >云桥</text>
+
+  <!-- 左侧上一站英文（置灰） -->
+  <text x="65" y="90" text-anchor="middle" fill="#999" font-size="14" >Yunqiao</text>
+
+  <!-- 中间当前站背景区 -->
+  <rect x="130" y="20" width="180" height="110" fill="url(#line7-grad)" rx="12" ry="12" />
+
+  <!-- 当前站中文 -->
+  <text x="220" y="65" text-anchor="middle" fill="#fff" font-size="36" font-weight="bold" letter-spacing="2">春风里</text>
+
+  <!-- 当前站拼音 -->
+  <text x="220" y="100" text-anchor="middle" fill="#e0f0df" font-size="20" font-weight="600" letter-spacing="1">Chunfengli</text>
+
+  <!-- 中间当前站编号与线路 -->
+  <circle cx="165" cy="55" r="22" fill="#1a7d31" />
+  <text x="165" y="62" fill="#fff" font-size="24" font-weight="900" text-anchor="middle" dominant-baseline="middle" font-family="Arial">7</text>
+
+  <!-- 右侧下一站区域 -->
+  <rect x="320" y="20" width="110" height="60" fill="#fff" rx="8" ry="8" stroke="#2DBF68" stroke-width="2" />
+  <text x="375" y="55" text-anchor="middle" fill="#2DBF68" font-size="22" font-weight="700">青禾</text>
+
+  <!-- 右侧下一站英文 -->
+  <text x="375" y="80" text-anchor="middle" fill="#2DBF68" font-size="14">Qinghe</text>
+
+  <!-- 右侧站口信息区域 -->
+  <rect x="320" y="85" width="110" height="45" fill="#2DBF68" rx="8" ry="8" />
+  <text x="375" y="115" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">B口 · 春风里美术馆</text>
+
+  <!-- 分割线 -->
+  <line x1="130" y1="20" x2="130" y2="130" stroke="#d0d0d0" stroke-width="1" />
+  <line x1="310" y1="20" x2="310" y2="130" stroke="#d0d0d0" stroke-width="1" />
+
+  <!-- 箭头 -->
+  <polygon points="120,75 130,65 130,85" fill="#999" />
+  <polygon points="310,45 320,55 310,65" fill="#2DBF68" />
+</svg>

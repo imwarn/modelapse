@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1-mini--pixel-lock--20261203",
+  "modelSlug": "gpt-4-1-mini",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:46:23.601Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-4-1-mini × 甲方像素锁",
+    "en": "gpt-4-1-mini × One-Line Pixel Lock"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-01-14）：直连锁定 gpt-4.1-mini-2025-04-14，返回 gpt-4.1-mini-2025-04-14 零静默漂移；耗时 1.3s 产出 0.1 KB「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-mini-2025-04-14 (returned gpt-4.1-mini-2025-04-14, zero silent reroute) produced 0.1 KB in 1.3s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "Sure! Please provide the card snippet you'd like me to edit.",
+    "en": "Sure! Please provide the card snippet you'd like me to edit."
+  },
+  "thinkingExcerpt": null,
+  "payload": "Sure! Please provide the card snippet you'd like me to edit.",
+  "proof": {
+    "payloadSha256": "991e259798f27fa5cfc2b4db3ae4b2916a508135e39b56bea5a5798b5b15e1d6",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 60,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/99/1e/991e259798f27fa5cfc2b4db3ae4b2916a508135e39b56bea5a5798b5b15e1d6",
+    "requestedModel": "gpt-4.1-mini-2025-04-14",
+    "returnedModel": "gpt-4.1-mini-2025-04-14",
+    "providerRequestId": "req_a9967ba588e34bc0871aa76c61c53d88",
+    "providerResponseId": "chatcmpl-Eqt03deMX3Xtng0qyDXCoxHI2coQU",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1284,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "IzX0vyJATTtXaKKXV0GJOBnn3JxvOO4vrwlthV/yJO7c7BpSz9dR89vkgsGi2Wlyyw8QNPL9B4wxRSApucBTCA=="
+  }
+}

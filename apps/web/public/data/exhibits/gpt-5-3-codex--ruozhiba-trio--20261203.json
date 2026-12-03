@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-3-codex--ruozhiba-trio--20261203",
+  "modelSlug": "gpt-5-3-codex",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:51:06.405Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-3-codex × 五十米外的洗车店",
+    "en": "gpt-5-3-codex × The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 3.1s 产出 0.2 KB「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 0.2 KB in 3.1s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "走路去。 只有 50 米，开车的**冷启动**最费油、排放也更高，这点距离反而更不环保；而且还省去挪车、停车的麻烦。",
+    "en": "走路去。 只有 50 米，开车的**冷启动**最费油、排放也更高，这点距离反而更不环保；而且还省去挪车、停车的麻烦。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "走路去。  \n\n只有 50 米，开车的**冷启动**最费油、排放也更高，这点距离反而更不环保；而且还省去挪车、停车的麻烦。",
+  "proof": {
+    "payloadSha256": "aa0d432443bc28461585bfb4a5cb9e6c51da5ba13a814aacee8b3c6828cfe87f",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 159,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/aa/0d/aa0d432443bc28461585bfb4a5cb9e6c51da5ba13a814aacee8b3c6828cfe87f",
+    "requestedModel": "gpt-5.3-codex",
+    "returnedModel": "gpt-5.3-codex",
+    "providerRequestId": "req_a9d98330fa23426687e08850e02c9ae5",
+    "providerResponseId": "resp_0923d00b9f390093016b10f5386dd087d085dc921a0dff7d81",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3069,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "dl+uqCYOQsqA7zCkhmPp6wVpAaLpPeJKaMcNXteboTnxVE/pOa6CzJc7LWRJTEx9S0pwyg37J6692aElQFuADg=="
+  }
+}

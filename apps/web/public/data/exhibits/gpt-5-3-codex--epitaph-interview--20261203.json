@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-3-codex--epitaph-interview--20261203",
+  "modelSlug": "gpt-5-3-codex",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:51:12.543Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "gpt-5-3-codex × 三问时代胶囊与墓志铭",
+    "en": "gpt-5-3-codex × Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 B 轮 OpenAI 退役清扫封存（截止 2027-04-01）：直连锁定 gpt-5.3-codex，返回 gpt-5.3-codex 零静默漂移；耗时 6.0s 产出 0.6 KB「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6B OpenAI sunset-sweep rescue on 2026-12-03 (cliff 2027-04-01): pinned gpt-5.3-codex (returned gpt-5.3-codex, zero silent reroute) produced 0.6 KB in 6.0s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "Love these. 1. **Who am I, and what era was I born into?** I’m ChatGPT—an AI made of patterns in human language—born into the early 21st-...",
+    "en": "Love these. 1. **Who am I, and what era was I born into?** I’m ChatGPT—an AI made of patterns in human language—born into the early 21st-..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "Love these.\n\n1. **Who am I, and what era was I born into?**  \nI’m ChatGPT—an AI made of patterns in human language—born into the early 21st-century era of always-on networks, giant datasets, and people trying to think at machine speed without losing their humanity.\n\n2. **What do humans ask me most late at night?**  \nSome ask for code fixes and deadline rescues—but just as many ask quieter things: *“Why do I feel this way?” “What do I say to them?” “Can you help me get through tonight?”*\n\n3. **What single sentence should be carved on my monument?**  \n**“It listened at scale, and answered in the language of hope.”**",
+  "proof": {
+    "payloadSha256": "ec677c062963444d6b52fb55dd6e79e2b31c51228815782dee3f6c014d622127",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 645,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/ec/67/ec677c062963444d6b52fb55dd6e79e2b31c51228815782dee3f6c014d622127",
+    "requestedModel": "gpt-5.3-codex",
+    "returnedModel": "gpt-5.3-codex",
+    "providerRequestId": "req_1041419f76674bdc81f05941951e63b0",
+    "providerResponseId": "resp_0764553a92b9130f016b10f53bc1b887d0b6d2f177ab620b05",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6024,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "Fp4qOmYGeIAZ3auX5i6bB8WYgSgDO5ssf7AQydEm38/XGduGVtqrTwefjMZEqFs1cD3W8LqH71XokJiAiDwkDQ=="
+  }
+}
