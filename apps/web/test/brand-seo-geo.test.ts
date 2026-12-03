@@ -441,6 +441,21 @@ describe("GEO llms*.txt, _headers & prerendered build verification", () => {
       expect(orreryHtml).toContain('aria-label="面包屑导航"');
     }
 
+    for (const [svgTemplate, maxBytes] of [
+      ["isometric-watch-svg", 150_000],
+      ["metro-sign-zh", 150_000],
+      ["pelican-svg", 180_000],
+    ] as const) {
+      const tplPath = resolve(DIST_CLIENT_DIR, "templates", svgTemplate, "index.html");
+      if (existsSync(tplPath)) {
+        const tplHtml = readFileSync(tplPath, "utf8");
+        expect(Buffer.byteLength(tplHtml)).toBeLessThan(maxBytes);
+        expect(tplHtml).toContain('loading="lazy"');
+        expect(tplHtml).toContain("/sandbox/");
+        expect(tplHtml).toContain(".svg");
+      }
+    }
+
     const modelPath = resolve(
       DIST_CLIENT_DIR,
       "models",
@@ -777,6 +792,24 @@ describe("Phase 1 & Phase 2: /curators colophon, /compare blind test & /models S
     );
     expect(crossLangHtml).toContain("Original in Chinese");
     expect(crossLangHtml).toContain("Companion");
+
+    const lazySvgHtml = renderToStaticMarkup(
+      createElement(ExhibitStageView, {
+        exhibit: {
+          id: "claude-3-7-sonnet--pelican-svg",
+          modelSlug: "claude-3-7-sonnet",
+          templateSlug: "pelican-svg",
+          renderMode: "svg",
+          title: { zh: "几何鹈鹕", en: "Geometric Pelican" },
+          excerpt: { zh: "摘要", en: "Excerpt" },
+          payload: "",
+          proof: { payloadSha256: "e".repeat(64), sizeBytes: 4096 },
+        },
+        locale: "en",
+      }),
+    );
+    expect(lazySvgHtml).toContain(`src="/sandbox/${"e".repeat(64)}.svg"`);
+    expect(lazySvgHtml).toContain('loading="lazy"');
 
     const blindWithoutTranslationHtml = renderToStaticMarkup(
       createElement(ExhibitStageView, {

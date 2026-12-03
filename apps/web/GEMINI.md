@@ -8,7 +8,7 @@
 - `tsconfig.json`: TypeScript 编译配置，显式排除退役的 `src/routes` 与 `src/modelapse.ts`
 - `tsr.config.json`: TanStack Router CLI 路由扫描配置（`./src/pages` -> `./src/routeTree.gen.ts`）
 - `vite.config.ts`: `cloudflareWorkersClientShim` + `cloudflare` + `tanstackStart`（预渲染与纯净 Sitemap，过滤 `?`/`#`/非页面资产并注入双语 `zh-CN`/`en`/`x-default` `alternateRefs`）+ `viteReact` 构建管线
-- `scripts/prune-dist-client.mjs`: 预渲染结束后清理 `dist/client/pages.json` 与冗余 `dist/client/og/**/*.svg`，并将 `pages.json` 写入 `dist/client/.assetsignore`
+- `scripts/prune-dist-client.mjs`: 预渲染结束后清理 `dist/client/pages.json` 与冗余 `dist/client/og/**/*.svg`，把 139 张 SVG 展品实体化为不可变静态 `dist/client/sandbox/<sha256>.svg`（零 Worker CPU 直出），并将 `pages.json` 写入 `dist/client/.assetsignore`
 - `vitest.config.ts`: 独立 Node 单元测试配置，避免加载 Cloudflare Vite 插件
 - `wrangler.jsonc`: Cloudflare Workers 边缘入口配置（`src/server.ts`，关闭 `workers_dev: false` 防止预览域重复收录、开启 `assets.html_handling: "drop-trailing-slash"`、启用日志与全量追踪 `traces`，零线上 D1 绑定，预留 `EXHIBIT_VAULT` R2 扩展位）
 - `public/_headers`: Cloudflare Workers Static Assets 静态资产响应头规则（零 Worker CPU 附加 `X-Frame-Options: DENY`、frame/base CSP、`COOP`/`CORP` 与缓存策略，覆盖 `/assets/*`、`/vault/*`、`/fonts/*` 不可变缓存，`/data/*`、`/favicon.*`/`/apple-touch-icon.png`/`/icon-*.png`/`/site.webmanifest`/`/og/*` 跨域可读资源及 `/llms*.txt` `text/plain; charset=utf-8` 精准响应头）
@@ -53,7 +53,7 @@
 - `src/components/SiteShell.tsx`: 全站共享外壳，含 `skip-link`、`<BrandMark />` 锁合、单 `<nav>` 7 项桌面单行/移动端（`<960px`）合成层平滑抽屉（`>=44px` 热区 + 客户端 `inert` 焦点防穿透守卫）、保留 query/hash 的双语切换、SVG 日/月图标双主题切换与本地化三栏页脚
 - `src/components/JsonLdScript.tsx`: 确定性 `key` 的正文内 Schema.org `application/ld+json` 脚本组件，消除 `<HeadContent />` 动态增删 `<head>` 脚本风险
 - `src/components/EvolutionStage.tsx`: “一题观四年”延时胶片时间轴与一键延时播放主舞台（兼容首页瘦身 DTO `initialCheckpoints` + 单件 `initialExhibit` 按需拉取静态分片与母版页全量 `initialExhibits`，含 `380ms`/`1450ms` 步进与 GPU 节拍条 1:1 同步、锁高骨架加载态，尊重 `prefers-reduced-motion` 并支持切标签页/手动操作自动暂停与纯水平 `scrollLeft` 对齐）
-- `src/components/ExhibitStageView.tsx`: 通用展品画框（消费 `ExhibitPreviewDTO`），支持带确定性 `key` 与 `translate="no"` 的内联 SVG、零外联隔离 `iframe` 沙盒、文学/对话跨语种原件与双语伴读切换（盲测态防泄密隔离）、代码 Diff 渲染，并支持交互后静态标本的固定机位轻显影（`revealOnChange`）与盲测无障碍标题遮罩（`blindLabel`）
+- `src/components/ExhibitStageView.tsx`: 通用展品画框（消费 `ExhibitPreviewDTO`），支持带确定性 `key` 与 `translate="no"` 的内联 SVG 或轻量 `/sandbox/:sha256.svg` 懒加载 `<img>`（自动保留 `currentColor` 标本内联）、零外联隔离 `iframe` 沙盒、文学/对话跨语种原件与双语伴读切换（盲测态防泄密隔离）、代码 Diff 渲染，并支持交互后静态标本的固定机位轻显影（`revealOnChange`）与盲测无障碍标题遮罩（`blindLabel`）
 - `src/components/LineageToolbar.tsx`: 从 `LineageGraphView.tsx` 拆分的顶栏控制条组件（馆藏碑林/完整编年史切换、加载/回退提示、P0–P3 留痕优先级筛选栏、缩放/适应/同代开关与边/节点图例）
 - `src/components/LineageGraphView.tsx`: 零第三方依赖交互式 SVG 模型血缘进化大图谱（支持馆藏碑林 39 座与完整编年史 384 座双模式、P0–P3 优先级幽灵节点、原生 2D 惯性滚动 + 鼠标抓手拖拽 + 光标锚定缩放 + 高泳道顶部对齐快捷直达 + 点击高亮完整祖先/后代路径 + 蒸馏/分叉/同代边渲染）
 - `src/components/LineageInspector.tsx`: 从 `LineageGraphView.tsx` 拆分的聚焦模型血缘详情检视栏（兼容馆藏纪念碑详情直链与未入馆编年史节点的 P0–P3 抢救理由/采集通道/倒计时/Checkpoint IDs/防 404 贡献引导）与零 404 移动端原生 `<details>` 按品牌折叠速览组件

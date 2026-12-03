@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on react, @modelapse/domain Locale, ../lib/i18n, ../lib/museum-types ExhibitPreviewDTO & inferTextArtifactLanguage, and ../lib/theme
- * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG, zero-network isolated iframe sandbox, literary/dialogue text with cross-locale bilingual companion reading toggle, and syntax-highlighted code diff with optional fixed-tripod opacity reveal
+ * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG or lazy `/sandbox/:sha256.svg` image plates, zero-network isolated iframe sandbox, literary/dialogue text with cross-locale bilingual companion reading toggle, and syntax-highlighted code diff with optional fixed-tripod opacity reveal
  * [POS]: apps/web/src/components core specimen canvas reused by EvolutionStage, ExhibitCard, ModelMonumentPage, ExhibitDetailPage, and CompareStagePage
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -63,16 +63,34 @@ export function ExhibitStageView({
   const accessibleTitle = blindLabel ?? t(exhibit.title, locale);
 
   if (exhibit.renderMode === "svg") {
+    if (exhibit.payload.trim().length > 0) {
+      return (
+        <div key={`${exhibit.id}-svg`} className={frameClass}>
+          <div
+            key={exhibit.id}
+            className={`svg-plate${revealSuffix}`}
+            role="img"
+            aria-label={accessibleTitle}
+            translate="no"
+            dangerouslySetInnerHTML={{ __html: exhibit.payload }}
+          />
+        </div>
+      );
+    }
+
     return (
       <div key={`${exhibit.id}-svg`} className={frameClass}>
-        <div
-          key={exhibit.id}
-          className={`svg-plate${revealSuffix}`}
-          role="img"
-          aria-label={accessibleTitle}
-          translate="no"
-          dangerouslySetInnerHTML={{ __html: exhibit.payload }}
-        />
+        <div key={exhibit.id} className={`svg-plate${revealSuffix}`}>
+          <img
+            className="svg-plate__img"
+            src={`/sandbox/${exhibit.proof.payloadSha256}.svg`}
+            alt={accessibleTitle}
+            width={800}
+            height={500}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
     );
   }

@@ -24,6 +24,7 @@ import {
   readSunsetWatchOnServer,
 } from "./content-json-server";
 import {
+  selectCompareExhibits,
   type CuratorsManifest,
   type ExhibitPreviewDTO,
   type HomeEraBrief,
@@ -222,10 +223,40 @@ function toHomeEraBrief(era: EraChapter, locale?: Locale): HomeEraBrief {
   };
 }
 
+interface ExhibitDtoOptions {
+  readonly inlineSvg?: boolean | undefined;
+}
+
+function shouldInlineSvgPayload(
+  exhibit: MuseumExhibit,
+  inlineSvgRequested: boolean,
+): boolean {
+  if (exhibit.renderMode !== "svg") {
+    return false;
+  }
+  if (inlineSvgRequested) {
+    return true;
+  }
+  // Keep SVGs that rely on host CSS `currentColor` inline so dark/light themes remain legible.
+  return exhibit.payload.includes("currentColor");
+}
+
 function toExhibitPreviewDTO(
   exhibit: MuseumExhibit,
   locale?: Locale,
+  options?: ExhibitDtoOptions,
 ): ExhibitPreviewDTO {
+  const keepSvgPayload = shouldInlineSvgPayload(
+    exhibit,
+    options?.inlineSvg ?? true,
+  );
+  const slimmedPayload =
+    exhibit.renderMode === "html_sandbox"
+      ? ""
+      : exhibit.renderMode === "svg" && !keepSvgPayload
+        ? ""
+        : exhibit.payload;
+
   return {
     id: exhibit.id,
     modelSlug: exhibit.modelSlug,
@@ -233,8 +264,8 @@ function toExhibitPreviewDTO(
     renderMode: exhibit.renderMode,
     title: projectText(exhibit.title, locale),
     excerpt: projectText(exhibit.excerpt, locale),
-    // HTML sandboxes render via /sandbox/:sha256 iframe; omit raw HTML payload from SSR hydration.
-    payload: exhibit.renderMode === "html_sandbox" ? "" : exhibit.payload,
+    // HTML sandboxes & offloaded SVG exhibits render via /sandbox/:sha256(.svg); omit raw payload from SSR hydration.
+    payload: slimmedPayload,
     ...(exhibit.payloadLanguage !== undefined
       ? { payloadLanguage: exhibit.payloadLanguage }
       : {}),
@@ -251,9 +282,10 @@ function toExhibitPreviewDTO(
 function toStageExhibitDTO(
   exhibit: MuseumExhibit,
   locale?: Locale,
+  options?: ExhibitDtoOptions,
 ): StageExhibitDTO {
   return {
-    ...toExhibitPreviewDTO(exhibit, locale),
+    ...toExhibitPreviewDTO(exhibit, locale, options),
     provenanceTier: exhibit.provenanceTier,
     evidenceLevel: exhibit.evidenceLevel,
     capturedAt: exhibit.capturedAt,
@@ -551,7 +583,7 @@ export const getErasPageDataFn = createServerFn({ method: "GET" })
         .slice(0, 2);
 
       exhibitsByEra[era.slug] = eraRawExhibits.map((exhibit) =>
-        toStageExhibitDTO(exhibit, locale),
+        toStageExhibitDTO(exhibit, locale, { inlineSvg: era.order <= 1 }),
       );
 
       for (const exhibit of eraRawExhibits) {
@@ -629,8 +661,8 @@ export const getModelDetailDataFn = createServerFn({ method: "GET" })
     const rawEra = getEraBySlug(rawModel.eraSlug);
     const era = rawEra ? projectEraChapter(rawEra, locale) : null;
     const rawExhibits = getExhibitsForModel(rawModel.slug);
-    const exhibits = rawExhibits.map((exhibit) =>
-      toStageExhibitDTO(exhibit, locale),
+    const exhibits = rawExhibits.map((exhibit, index) =>
+      toStageExhibitDTO(exhibit, locale, { inlineSvg: index < 2 }),
     );
     const lineageTargets: Record<string, ModelBrief> = {};
     for (const edge of rawModel.lineage) {
@@ -724,8 +756,8 @@ export const getTemplateDetailDataFn = createServerFn({ method: "GET" })
 
     const template = projectExhibitTemplate(rawTemplate, locale);
     const rawExhibits = getChronologicalExhibitsForTemplate(rawTemplate.slug);
-    const exhibits = rawExhibits.map((exhibit) =>
-      toStageExhibitDTO(exhibit, locale),
+    const exhibits = rawExhibits.map((exhibit, index) =>
+      toStageExhibitDTO(exhibit, locale, { inlineSvg: index === 0 }),
     );
     const modelsBySlug: Record<string, ModelBrief> = {};
     for (const exhibit of rawExhibits) {
@@ -903,11 +935,17 @@ export const getCompareBootstrapFn = createServerFn({ method: "GET" })
     }
 
     const initialTemplateSlug = templates[0]?.slug ?? "";
-    const initialExhibits = initialTemplateSlug
-      ? getChronologicalExhibitsForTemplate(initialTemplateSlug).map((exhibit) =>
-          toStageExhibitDTO(exhibit, locale),
-        )
+    const rawInitialExhibits = initialTemplateSlug
+      ? getChronologicalExhibitsForTemplate(initialTemplateSlug)
       : [];
+    const defaultSelectedIds = new Set(
+      selectCompareExhibits(rawInitialExhibits).map((exhibit) => exhibit.id),
+    );
+    const initialExhibits = rawInitialExhibits.map((exhibit) =>
+      toStageExhibitDTO(exhibit, locale, {
+        inlineSvg: defaultSelectedIds.has(exhibit.id),
+      }),
+    );
 
     return {
       templates,

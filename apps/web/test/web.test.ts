@@ -157,6 +157,12 @@ describe("zero-network /sandbox/:sha256 endpoint", () => {
 
     expect(response?.status).toBe(200);
     expect(response?.headers.get("Content-Type")).toContain("image/svg+xml");
+    const svgExtResponse = await handleSandboxRequest(
+      new Request(`https://modelapse.com/sandbox/${sha}.svg`),
+    );
+    expect(svgExtResponse?.status).toBe(200);
+    expect(svgExtResponse?.headers.get("Content-Type")).toContain("image/svg+xml");
+
     const body = await response!.text();
     expect(body).not.toContain('<meta name="color-scheme"');
     expect(body).toContain("<svg");

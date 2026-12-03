@@ -24,7 +24,7 @@ export interface SandboxEnv {
   readonly EXHIBIT_VAULT?: SandboxR2Bucket | undefined;
 }
 
-const SANDBOX_PATH_REGEX = /^\/sandbox\/([a-f0-9]{64})\/?$/i;
+const SANDBOX_PATH_REGEX = /^\/sandbox\/([a-f0-9]{64})(?:\.svg)?\/?$/i;
 
 const EXHIBITS_BY_SHA256 = new Map<string, MuseumExhibit>();
 for (const exhibit of Object.values(MUSEUM_EXHIBITS_BY_ID)) {

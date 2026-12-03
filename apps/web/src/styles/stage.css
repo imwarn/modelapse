@@ -529,18 +529,22 @@
   overflow: hidden;
 }
 
-.svg-plate svg {
+.svg-plate svg,
+.svg-plate__img {
   width: 100%;
   height: auto;
   max-height: 360px;
   display: block;
+  object-fit: contain;
 }
 
-.specimen-frame--compact .svg-plate svg {
+.specimen-frame--compact .svg-plate svg,
+.specimen-frame--compact .svg-plate__img {
   max-height: 215px;
 }
 
-.specimen-frame--tall .svg-plate svg {
+.specimen-frame--tall .svg-plate svg,
+.specimen-frame--tall .svg-plate__img {
   max-height: 520px;
 }
 
