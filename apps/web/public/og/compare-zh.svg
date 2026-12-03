@@ -56,6 +56,6 @@
   <circle cx="600" cy="389" r="30" fill="#131924" stroke="#E5A93C" stroke-width="2"/>
   <text x="600" y="396" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" fill="#E5A93C">VS</text>
   <line x1="88" y1="522" x2="1112" y2="522" stroke="#1C2536" stroke-width="1.5"/>
-  <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">39 座纪念碑 · 237 件可并置标本</text>
+  <text x="88" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" fill="#737F96">49 座纪念碑 · 370 件可并置标本</text>
   <text x="1112" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#E5A93C">modelapse.com/compare</text>
 </svg>

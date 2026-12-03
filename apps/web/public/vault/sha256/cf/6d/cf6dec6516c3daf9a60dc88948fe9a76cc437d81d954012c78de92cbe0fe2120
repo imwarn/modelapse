@@ -1,0 +1,44 @@
+<svg width="800" height="420" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" aria-label="Pelican riding a bicycle">
+  <!-- Wheels -->
+  <circle cx="170" cy="260" r="60" fill="none" stroke="#333" stroke-width="8"/>
+  <circle cx="520" cy="260" r="60" fill="none" stroke="#333" stroke-width="8"/>
+
+  <!-- Bicycle frame (stylized) -->
+  <!-- bottom back to bottom bracket -->
+  <line x1="170" y1="260" x2="260" y2="260" stroke="#333" stroke-width="8" />
+  <!-- bottom bracket to front wheel -->
+  <line x1="260" y1="260" x2="520" y2="200" stroke="#333" stroke-width="8" />
+  <!-- seat tube (to seat) -->
+  <line x1="260" y1="200" x2="260" y2="260" stroke="#333" stroke-width="8" />
+  <!-- top tube (seat to head) -->
+  <line x1="260" y1="200" x2="520" y2="200" stroke="#333" stroke-width="8" />
+  <!-- down tube (head to BB) -->
+  <line x1="520" y1="200" x2="260" y2="260" stroke="#333" stroke-width="8" />
+  <!-- seat stays (to back wheel) -->
+  <line x1="260" y1="200" x2="170" y2="260" stroke="#333" stroke-width="8" />
+  <!-- front fork to front wheel -->
+  <line x1="520" y1="200" x2="520" y2="260" stroke="#333" stroke-width="8" />
+  <!-- handlebars -->
+  <line x1="520" y1="180" x2="580" y2="170" stroke="#333" stroke-width="6"/>
+  <line x1="520" y1="180" x2="540" y2="150" stroke="#333" stroke-width="6"/>
+
+  <!-- Pelican (rider) -->
+  <!-- Pelican body (on the seat) -->
+  <ellipse cx="260" cy="210" rx="68" ry="28" fill="#fff" stroke="#bbb" stroke-width="2"/>
+  <!-- Neck (curved) -->
+  <path d="M230 190 C240 170, 260 160, 290 150" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  <!-- Head -->
+  <circle cx="300" cy="140" r="22" fill="#fff" stroke="#bbb" stroke-width="2"/>
+  <!-- Eye -->
+  <circle cx="293" cy="135" r="4" fill="#000"/>
+  <!-- Beak (long, forward) -->
+  <polygon points="316,142 360,152 336,170" fill="#FF8C00"/>
+  <!-- Wing (stylized) -->
+  <path d="M260 170 C250 190, 230 200, 250 210 C 270 214, 290 205, 302 196 C 312 186, 315 178, 305 172 Z" fill="#C0C0C0" stroke="#A0A0A0" stroke-width="2"/>
+
+  <!-- Pelican legs and pedals (suggest pedaling) -->
+  <line x1="260" y1="260" x2="240" y2="300" stroke="#FF8C00" stroke-width="6"/>
+  <line x1="260" y1="260" x2="290" y2="300" stroke="#FF8C00" stroke-width="6"/>
+  <circle cx="240" cy="300" r="6" fill="#FF8C00"/>
+  <circle cx="290" cy="300" r="6" fill="#FF8C00"/>
+</svg>

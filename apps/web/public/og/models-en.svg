@@ -41,13 +41,13 @@
     <text x="122" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="700" letter-spacing="3" fill="#E5A93C">MODELAPSE</text>
     <line x1="266" y1="73" x2="266" y2="94" stroke="#253145" stroke-width="1.5"/>
     <text x="282" y="90" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#A4AEBF">MODEL ARCHIVE</text>
-    <rect x="987" y="66" width="125" height="31" rx="16" fill="#C86D5E" fill-opacity="0.18" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="1049.5" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">39 MODELS</text>
+    <rect x="987" y="66" width="125" height="31" rx="16" fill="#C86D5E" fill-opacity="0.18" stroke="#C86D5E" stroke-opacity="0.72" stroke-width="1.2"/><text x="1049.5" y="86.75" text-anchor="middle" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#C86D5E">49 MODELS</text>
   </g>
   <text x="88" y="170" font-family="'Songti SC', 'Noto Serif SC', Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#ECE8DF">AI Model Monuments Archive</text>
   <text x="88" y="222" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#A4AEBF">Lifespans, lineage graphs, curatorial epitaphs, and verifiable output specimens for</text>
   <text x="88" y="250" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" fill="#A4AEBF">iconic model checkpoints.</text>
   <rect x="88" y="286" width="242" height="104" rx="10" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
-  <text x="110" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#ECE8DF">39</text>
+  <text x="110" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#ECE8DF">49</text>
   <text x="110" y="370" font-family="'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#A4AEBF">TOTAL MODELS</text>
   <rect x="348" y="286" width="242" height="104" rx="10" fill="#0D131D" stroke="#253145" stroke-width="1.2"/>
   <text x="370" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="38" font-weight="700" fill="#C86D5E">21</text>

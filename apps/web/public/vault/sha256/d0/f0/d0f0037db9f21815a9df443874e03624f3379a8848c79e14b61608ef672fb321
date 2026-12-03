@@ -1,0 +1,19 @@
+<svg width="400" height="200" xmlns="http://www.w3.org/2000/svg" style="border: 1px solid #cccccc;">
+  <!-- 背景 -->
+  <rect width="100%" height="100%" rx="10" ry="10" fill="#ffffff" stroke="#d9d9d9" stroke-width="1"/>
+
+  <!-- 当前站 -->
+  <text x="200" y="80" font-family="Arial" font-size="24" fill="#009688" text-anchor="middle">春风里 Chunfengli</text>
+
+  <!-- 上一站 -->
+  <text x="100" y="130" font-family="Arial" font-size="20" fill="#a9a9a9" text-anchor="middle">云桥</text>
+  
+  <!-- 下一站 -->
+  <text x="300" y="130" font-family="Arial" font-size="20" fill="#000000" text-anchor="middle">青禾</text>
+  
+  <!-- 出口标识 -->
+  <text x="300" y="170" font-family="Arial" font-size="16" fill="#000000" text-anchor="end">B口 · 春风里美术馆</text>
+
+  <!-- 分隔线 -->
+  <line x1="50" y1="115" x2="350" y2="115" stroke="#eeeeee" stroke-width="1" />
+</svg>

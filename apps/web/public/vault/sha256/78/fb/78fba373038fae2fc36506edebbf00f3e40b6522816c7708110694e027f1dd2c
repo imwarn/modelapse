@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <!-- Background -->
+  <rect width="800" height="500" fill="#f5f5f5"/>
+
+  <!-- Brass Mainplate -->
+  <path d="M150,350 l300,-180 l200,115 l-300,180 z" fill="#b9925a" stroke="#704d2a" stroke-width="2"/>
+
+  <!-- Steel Bridges -->
+  <path d="M260,270 l80,-50 l25,15 l-80,50 z" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <path d="M380,200 l100,-60 l25,15 l-100,60 z" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+  <path d="M220,330 l120,-70 l20,12 l-120,70 z" fill="#c0c0c0" stroke="#808080" stroke-width="1"/>
+
+  <!-- Slotted Screws -->
+  <circle cx="285" cy="250" r="5" fill="#808080" />
+  <line x1="280" y1="250" x2="290" y2="250" stroke="#606060" stroke-width="2"/>
+  <circle cx="400" cy="160" r="5" fill="#808080" />
+  <line x1="395" y1="160" x2="405" y2="160" stroke="#606060" stroke-width="2"/>
+  <circle cx="260" cy="320" r="5" fill="#808080" />
+  <line x1="255" y1="320" x2="265" y2="320" stroke="#606060" stroke-width="2"/>
+
+  <!-- Gears -->
+  <circle cx="220" cy="260" r="40" fill="#d4c5a8" stroke="#917d64" stroke-width="2"/>
+  <polygon points="
+      220,220 230,240 250,240 240,260 250,280 230,280 
+      220,300 210,280 190,280 200,260 190,240 210,240
+      " fill="#bfb59d"/>
+  <circle cx="220" cy="260" r="5" fill="#b31a24" />
+
+  <circle cx="380" cy="180" r="30" fill="#d4c5a8" stroke="#917d64" stroke-width="2"/>
+  <polygon points="
+      380,150 388,165 398,170 388,175 398,190 388,185
+      380,210 372,185 362,190 372,175 362,170 372,165
+      " fill="#bfb59d"/>
+  <circle cx="380" cy="180" r="5" fill="#b31a24" />
+
+  <circle cx="280" cy="320" r="20" fill="#d4c5a8" stroke="#917d64" stroke-width="2"/>
+  <polygon points="
+      280,300 288,308 280,315 272,308
+      " fill="#bfb59d"/>
+  <circle cx="280" cy="320" r="3" fill="#b31a24" />
+
+  <!-- Balance Wheel with Hairspring -->
+  <circle cx="500" cy="100" r="50" fill="#d4c5a8" stroke="#917d64" stroke-width="2"/>
+  <circle cx="500" cy="100" r="3" fill="#b31a24" />
+  <path d="M500,100 m-30,0 a30,30 0 1,1 60,0 a30,30 0 1,1 -60,0" 
+    fill="none" stroke="#4d4d4d" stroke-width="1"/>
+
+</svg>

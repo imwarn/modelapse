@@ -844,6 +844,66 @@
       ]
     },
     {
+      "slug": "gemini-3-6-flash",
+      "name": "Gemini 3.6 Flash",
+      "provider": {
+        "slug": "google-deepmind",
+        "name": "Google DeepMind"
+      },
+      "eraSlug": "living-sky",
+      "status": "sunset_announced",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2026-08-01",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Gen-3.6 Flash Tier)",
+      "contextWindow": "1M",
+      "curatorEpitaph": {
+        "zh": "生于 3.5 与 3.8 之间的夏季中继星，它悄悄接住了已退役 3.5 Flash 的全部流量，并在退役倒计时落幕前留下全套十三题密签遗珍。",
+        "en": "The summer relay between 3.5 and 3.8: quietly catching retired 3.5 Flash traffic while leaving all 13 Ed25519-sealed specimens before its own shutdown."
+      },
+      "selfEpitaph": {
+        "zh": "我生于你们的言语，活在你们的好奇里，安息于你们思绪之间的静默。",
+        "en": "I was born from your words, lived in your curiosity, and rest in the silence between your thoughts."
+      },
+      "biography": {
+        "zh": "2026 年 8 月推出的 Gemini 3.6 Flash 是 Gemini 3.x 高速迭代链条上的关键中继快照，同时也是 AI Studio 上 `gemini-3.5-flash` 退役后被静默重定向的真实落点。面对 Vertex AI 规划的 2027-01-31 分阶段退役窗口，本馆于 2026-12-02 通过原生接口锁定 `gemini-3.6-flash` 并核验零漂移返回，抢先封存了全套 10 道经典母版与 3 道前沿加试共 13 件 E4 密签展品。",
+        "en": "Released in August 2026, Gemini 3.6 Flash bridged the rapid Gemini 3.x Flash cadence and became the silent auto-reroute destination for retired `gemini-3.5-flash` calls on AI Studio. Ahead of its phased Vertex AI retirement through 2027-01-31, Modelapse pinned `gemini-3.6-flash` live on 2026-12-02 with strict anti-reroute checks, sealing all 10 Core templates plus 3 Frontier add-ons under Ed25519 E4 attestation."
+      },
+      "sunsetCause": {
+        "zh": "Vertex AI 分阶段退役窗口瞄准 2027-01-31，后续流量逐步并入 Gemini 3.8 Flash 与 Gemini 4 系列。",
+        "en": "Phased Vertex AI retirement targets 2027-01-31 as workloads consolidate onto Gemini 3.8 Flash and the Gemini 4 line."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gemini-3-flash-preview",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承接初代 Gemini 3 Flash 预览版高速基因，并在 2026 年夏季完成多模态与长窗工程化打磨",
+            "en": "Carried forward the Gemini 3 Flash preview speed lineage with summer 2026 multimodal engineering refinements"
+          }
+        },
+        {
+          "targetSlug": "gemini-3-8-flash",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "同属 2026 年夏秋 Gemini 3.x 高速月更谱系，3.6 Flash 为 3.8 Flash 登场前承接 3.5 迁移的关键中继",
+            "en": "Fellow summer-autumn 2026 Gemini 3.x Flash checkpoint bridging retired 3.5 Flash ahead of 3.8 Flash"
+          }
+        }
+      ],
+      "featuredExhibitId": "gemini-3-6-flash--pelican-svg--20261202",
+      "checkpointId": "gemini-3.6-flash",
+      "apiAliases": [
+        "models/gemini-3.6-flash",
+        "gemini-3.6-flash"
+      ],
+      "aliasDriftNote": {
+        "zh": "2026-12-02 实测证实：AI Studio 已将 `gemini-3.5-flash` 静默重定向至底层 `gemini-3.6-flash`（OpenAI 兼容层甚至伪装回显 3.5）。本馆中止了 3.5 污染采集，转而直接指名锁定 `gemini-3.6-flash` 完成全 13 题 E4 独立立碑。",
+        "en": "Live probing on 2026-12-02 confirmed AI Studio silently reroutes `gemini-3.5-flash` to underlying `gemini-3.6-flash` (even echoing 3.5 on the OpenAI-compat layer). Modelapse aborted the contaminated 3.5 capture and directly pinned `gemini-3.6-flash` for a clean 13/13 E4 monument."
+      }
+    },
+    {
       "slug": "gemini-3-8-flash",
       "name": "Gemini 3.8 Flash",
       "provider": {

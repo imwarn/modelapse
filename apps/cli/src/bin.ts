@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/domain 与本地 ./schema.js、./openai-compatible.js、./capture.js、./sources.js、./compiler.js
- * [OUTPUT]: 提供 modelapse 可执行 CLI（validate、build-site、capture、import-relic、sources archive、--help）并导出 runCli 函数便于测试
+ * [INPUT]: 依赖 node:crypto、node:fs/promises、node:path、@modelapse/domain、@modelapse/evidence-transport、@modelapse/provider-openai 与本地 ./schema.js、./openai-compatible.js、./capture.js、./sources.js、./compiler.js
+ * [OUTPUT]: 提供 modelapse 可执行 CLI（validate、build-site、capture（含 Responses API、--reasoning-effort、环境变量签名密钥自动加载与防静默重定向守卫）、import-relic、sources archive、--help）并导出 runCli 函数便于测试
  * [POS]: apps/cli 的命令行调度入口，负责参数解析、仓库根目录探测与标准输出/退出码控制
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
+import { createPrivateKey, createPublicKey } from "node:crypto";
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -15,15 +16,25 @@ import type {
   ExhibitVerdict,
   ProvenanceTier,
 } from "@modelapse/domain";
-import { captureLiveExhibit, createRelicExhibit } from "./capture.js";
+import {
+  EnvironmentCredentialResolver,
+  type FetchLike,
+} from "@modelapse/evidence-transport";
+import { OpenAIResponsesAdapter } from "@modelapse/provider-openai";
+import {
+  captureLiveExhibit,
+  createRelicExhibit,
+  resolvePrivateKeyPemFromEnv,
+} from "./capture.js";
 import { compileMuseumSiteData, validateMuseumRepository } from "./compiler.js";
 import {
   OPENAI_COMPATIBLE_PRESETS,
   createOpenAiCompatibleAdapter,
   createPresetOpenAiCompatibleAdapter,
+  isOpenAiResponsesOnlyModel,
   type OpenAiCompatiblePresetName,
 } from "./openai-compatible.js";
-import { templateListSchema } from "./schema.js";
+import { signingKeyRegistrySchema, templateListSchema } from "./schema.js";
 import { archiveMuseumSources } from "./sources.js";
 
 /* ========================================================================== */
@@ -150,6 +161,15 @@ Common options:
   --root <dir>             Repository root directory (auto-detected if omitted)
   --out <file>             Write JSON output to file instead of stdout
   --stream                 Use SSE streaming aggregation during capture (prevents long-reasoning gateway timeouts)
+  --api-mode <mode>        OpenAI API mode: chat | responses (auto-selects responses for o3-pro*/gpt-5-pro*)
+  --reasoning-effort <lvl> Reasoning effort for thinking models (low | medium | high | xhigh)
+  --key-file <file>        Ed25519 private key PEM file (falls back to MODELAPSE_SIGNING_KEY_PEM_B64 env)
+  --key-env <var>          Custom env var holding raw or base64 Ed25519 private key PEM
+  --api-version <ver>      Optional query api-version (e.g. classic Azure OpenAI endpoints)
+  --auth-header <name>     Use custom auth header (e.g. api-key) instead of Bearer
+  --expected-model <id>    Expected returned model ID for silent-reroute guard (defaults to --model)
+  --strict-model-match     Fail closed if returned model diverges from requested/expected model (default on)
+  --no-strict-model-match  Disable fail-closed returned model identity verification
   --timeout-ms <ms>        Request timeout in milliseconds (capture / sources archive)
   --no-generated-ts        Skip writing apps/web/src/generated/museum-snapshot.ts (build-site)
 `;
@@ -225,9 +245,34 @@ async function handleBuildSite(
   return 0;
 }
 
+async function resolveRegisteredKeyId(
+  repoRoot: string,
+  privateKeyPem: string,
+): Promise<string | undefined> {
+  try {
+    const raw = JSON.parse(
+      await readFile(resolve(repoRoot, "content", "signing-keys.json"), "utf8"),
+    ) as unknown;
+    const registry = signingKeyRegistrySchema.parse(raw);
+    const derivedPublicPem = createPublicKey(createPrivateKey(privateKeyPem))
+      .export({ type: "spki", format: "pem" })
+      .toString()
+      .trim();
+    return registry.keys.find(
+      (entry) => entry.publicKeyPem.trim() === derivedPublicPem,
+    )?.keyId;
+  } catch {
+    return undefined;
+  }
+}
+
 async function handleCapture(
   flags: ReadonlyMap<string, string | boolean>,
   stdout: (line: string) => void,
+  runtime: {
+    readonly fetch?: FetchLike | undefined;
+    readonly env?: Readonly<Record<string, string | undefined>> | undefined;
+  } = {},
 ): Promise<number> {
   const repoRoot = await resolveRepoRoot(getStringFlag(flags, "root"));
   const providerSlug = requireStringFlag(flags, "provider");
@@ -252,6 +297,8 @@ async function handleCapture(
     | ExecutionPath
     | undefined;
   const credentialEnvOverride = getStringFlag(flags, "api-key-env");
+  const apiVersionOverride = getStringFlag(flags, "api-version");
+  const authHeaderOverride = getStringFlag(flags, "auth-header");
   const streamEnabled = flags.get("stream") === true;
   const timeoutRaw = getStringFlag(flags, "timeout-ms");
   const timeoutMs =
@@ -259,38 +306,102 @@ async function handleCapture(
       ? Number(timeoutRaw)
       : undefined;
 
-  const adapter = isPresetName(providerSlug)
-    ? createPresetOpenAiCompatibleAdapter(providerSlug, {
-        ...(baseUrlOverride ? { baseUrl: baseUrlOverride } : {}),
-        ...(displayNameOverride ? { displayName: displayNameOverride } : {}),
-        ...(executionPathOverride ? { executionPath: executionPathOverride } : {}),
-        ...(credentialEnvOverride ? { credentialName: credentialEnvOverride } : {}),
-        ...(streamEnabled ? { stream: true } : {}),
-      })
-    : createOpenAiCompatibleAdapter({
-        slug: providerSlug,
-        displayName: displayNameOverride ?? providerSlug,
-        baseUrl: requireStringFlag(flags, "base-url"),
-        executionPath: executionPathOverride ?? "first_party_direct",
-        ...(credentialEnvOverride ? { credentialName: credentialEnvOverride } : {}),
-        ...(streamEnabled ? { stream: true } : {}),
-      });
+  const apiModeRaw = getStringFlag(flags, "api-mode");
+  if (
+    apiModeRaw !== undefined &&
+    apiModeRaw !== "auto" &&
+    apiModeRaw !== "chat" &&
+    apiModeRaw !== "responses"
+  ) {
+    throw new Error(
+      `Invalid --api-mode "${apiModeRaw}" (expected "auto", "chat", or "responses")`,
+    );
+  }
+  const isOpenAiFamilyProvider =
+    providerSlug === "openai" || providerSlug === "azure-openai";
+  const resolvedApiMode: "chat" | "responses" =
+    apiModeRaw === "chat" || apiModeRaw === "responses"
+      ? apiModeRaw
+      : isOpenAiFamilyProvider && isOpenAiResponsesOnlyModel(requestedModel)
+        ? "responses"
+        : "chat";
+
+  const defaultAzureExecutionPath: ExecutionPath | undefined =
+    providerSlug === "azure-openai" ? "cloud_hosted" : undefined;
+  const defaultAzureCredentialEnv =
+    providerSlug === "azure-openai" ? "AZURE_OPENAI_API_KEY" : undefined;
+  const resolvedCredentialEnv =
+    credentialEnvOverride ?? defaultAzureCredentialEnv;
+
+  const adapter =
+    resolvedApiMode === "responses"
+      ? new OpenAIResponsesAdapter({
+          ...(providerSlug === "openai"
+            ? baseUrlOverride
+              ? { baseUrl: baseUrlOverride }
+              : {}
+            : { baseUrl: requireStringFlag(flags, "base-url") }),
+          providerSlug,
+          executionPath:
+            executionPathOverride ??
+            defaultAzureExecutionPath ??
+            "first_party_direct",
+          credentialName: resolvedCredentialEnv ?? "OPENAI_API_KEY",
+          ...(authHeaderOverride ? { authHeader: authHeaderOverride } : {}),
+          ...(apiVersionOverride ? { apiVersion: apiVersionOverride } : {}),
+          ...(streamEnabled ? { stream: true } : {}),
+        })
+      : isPresetName(providerSlug)
+        ? createPresetOpenAiCompatibleAdapter(providerSlug, {
+            ...(baseUrlOverride ? { baseUrl: baseUrlOverride } : {}),
+            ...(displayNameOverride ? { displayName: displayNameOverride } : {}),
+            ...(executionPathOverride ? { executionPath: executionPathOverride } : {}),
+            ...(credentialEnvOverride ? { credentialName: credentialEnvOverride } : {}),
+            ...(authHeaderOverride ? { authHeader: authHeaderOverride } : {}),
+            ...(apiVersionOverride ? { apiVersion: apiVersionOverride } : {}),
+            ...(streamEnabled ? { stream: true } : {}),
+          })
+        : createOpenAiCompatibleAdapter({
+            slug: providerSlug,
+            displayName: displayNameOverride ?? providerSlug,
+            baseUrl: requireStringFlag(flags, "base-url"),
+            executionPath:
+              executionPathOverride ??
+              defaultAzureExecutionPath ??
+              "first_party_direct",
+            ...(resolvedCredentialEnv
+              ? { credentialName: resolvedCredentialEnv }
+              : {}),
+            ...(authHeaderOverride ? { authHeader: authHeaderOverride } : {}),
+            ...(apiVersionOverride ? { apiVersion: apiVersionOverride } : {}),
+            ...(streamEnabled ? { stream: true } : {}),
+          });
 
   const keyFile = getStringFlag(flags, "key-file");
+  const keyEnv = getStringFlag(flags, "key-env");
   const privateKeyPem = keyFile
     ? await readFile(resolve(keyFile), "utf8")
-    : undefined;
+    : resolvePrivateKeyPemFromEnv({
+        ...(runtime.env ? { env: runtime.env } : {}),
+        ...(keyEnv ? { envVarName: keyEnv } : {}),
+      });
 
   const temperatureRaw = getStringFlag(flags, "temperature");
   const maxTokensRaw = getStringFlag(flags, "max-tokens");
+  const reasoningEffortRaw = getStringFlag(flags, "reasoning-effort");
   const runConfig =
-    temperatureRaw !== undefined || maxTokensRaw !== undefined
+    temperatureRaw !== undefined ||
+    maxTokensRaw !== undefined ||
+    reasoningEffortRaw !== undefined
       ? {
           ...(temperatureRaw !== undefined
             ? { temperature: Number(temperatureRaw) }
             : {}),
           ...(maxTokensRaw !== undefined
             ? { maxOutputTokens: Number(maxTokensRaw) }
+            : {}),
+          ...(reasoningEffortRaw !== undefined
+            ? { reasoningEffort: reasoningEffortRaw }
             : {}),
         }
       : undefined;
@@ -299,8 +410,21 @@ async function handleCapture(
   const tier = getStringFlag(flags, "tier") as ProvenanceTier | undefined;
   const verdict = getStringFlag(flags, "verdict") as ExhibitVerdict | undefined;
   const collector = getStringFlag(flags, "collector");
-  const keyId = getStringFlag(flags, "key-id");
+  const explicitKeyId = getStringFlag(flags, "key-id");
+  const keyId =
+    explicitKeyId ??
+    (privateKeyPem
+      ? await resolveRegisteredKeyId(repoRoot, privateKeyPem)
+      : undefined);
   const weightsRevision = getStringFlag(flags, "weights-revision");
+  const expectedModel = getStringFlag(flags, "expected-model");
+  const strictFlag = flags.get("strict-model-match");
+  const strictModelMatch =
+    flags.get("no-strict-model-match") === true ||
+    strictFlag === "false" ||
+    strictFlag === "0"
+      ? false
+      : true;
 
   const result = await captureLiveExhibit({
     adapter,
@@ -316,6 +440,12 @@ async function handleCapture(
     ...(keyId ? { keyId } : {}),
     ...(weightsRevision ? { weightsRevision } : {}),
     ...(timeoutMs !== undefined ? { timeoutMs } : {}),
+    ...(runtime.env
+      ? { credentials: new EnvironmentCredentialResolver(runtime.env) }
+      : {}),
+    ...(runtime.fetch ? { fetch: runtime.fetch } : {}),
+    strictModelMatch,
+    ...(expectedModel ? { expectedModel } : {}),
   });
 
   await writeOrPrintJson(getStringFlag(flags, "out"), result.exhibit, stdout);
@@ -436,6 +566,8 @@ export async function runCli(
   io: {
     readonly stdout?: (line: string) => void;
     readonly stderr?: (line: string) => void;
+    readonly fetch?: FetchLike | undefined;
+    readonly env?: Readonly<Record<string, string | undefined>> | undefined;
   } = {},
 ): Promise<number> {
   const stdout = io.stdout ?? ((line: string) => console.log(line));
@@ -459,7 +591,10 @@ export async function runCli(
       case "build-site":
         return await handleBuildSite(flags, stdout);
       case "capture":
-        return await handleCapture(flags, stdout);
+        return await handleCapture(flags, stdout, {
+          fetch: io.fetch,
+          env: io.env,
+        });
       case "import-relic":
         return await handleImportRelic(flags, stdout);
       case "archive-sources":

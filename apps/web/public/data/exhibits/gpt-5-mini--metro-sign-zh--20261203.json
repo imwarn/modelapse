@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-mini--metro-sign-zh--20261203",
+  "modelSlug": "gpt-5-mini",
+  "templateSlug": "metro-sign-zh",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:11:08.122Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 mini · 春风里地铁灯箱站牌",
+    "en": "GPT-5 mini · Chunfengli Metro Lightbox Sign"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-mini-2025-08-07，返回 gpt-5-mini-2025-08-07 零静默漂移；耗时 45.7s 产出 5.9 KB「春风里地铁灯箱站牌」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-mini-2025-08-07 (returned gpt-5-mini-2025-08-07, zero silent reroute) produced 5.9 KB in 45.7s for Chunfengli Metro Lightbox Sign, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（6026 字节）",
+    "en": "Live-sealed SVG vector exhibit (6026 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"900\" height=\"220\" viewBox=\"0 0 900 220\" role=\"img\" aria-label=\"地铁灯箱站牌：当前站 春风里 Chunfengli（7号线翠绿色主题），上一站 云桥（已过站置灰），下一站 青禾，右侧标注 B口 · 春风里美术馆\">\n  <!-- defs -->\n  <defs>\n    <filter id=\"shadow\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\">\n      <feOffset result=\"offOut\" in=\"SourceAlpha\" dx=\"0\" dy=\"6\"/>\n      <feGaussianBlur result=\"blurOut\" in=\"offOut\" stdDeviation=\"8\"/>\n      <feColorMatrix result=\"matOut\" in=\"blurOut\" type=\"matrix\"\n        values=\"0 0 0 0 0\n                0 0 0 0 0\n                0 0 0 0 0\n                0 0 0 0.15\"/>\n      <feBlend in=\"SourceGraphic\" in2=\"matOut\" mode=\"normal\"/>\n    </filter>\n\n    <!-- colors -->\n    <linearGradient id=\"lineGrad\" x1=\"0\" x2=\"1\">\n      <stop offset=\"0\" stop-color=\"#BDBDBD\"/>\n      <stop offset=\"0.48\" stop-color=\"#BDBDBD\"/>\n      <stop offset=\"0.48\" stop-color=\"#00C080\"/>\n      <stop offset=\"1\" stop-color=\"#00C080\"/>\n    </linearGradient>\n\n    <style type=\"text/css\"><![CDATA[\n      .bg { fill: #ffffff; stroke: #e6e6e6; stroke-width:1; }\n      .rail { stroke: url(#lineGrad); stroke-width:10; stroke-linecap:round; }\n      .node-passed { fill: #bdbdbd; stroke: #9f9f9f; stroke-width:2; }\n      .node-next { fill: #fff; stroke: #cfcfcf; stroke-width:2; }\n      .node-current { fill: #00C080; stroke: #008f60; stroke-width:2; }\n      .txt-ch { font-family: \"Helvetica Neue\", Arial, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif; font-weight:700; }\n      .txt-py { font-family: \"Helvetica Neue\", Arial, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif; font-weight:400; }\n      .muted { fill: #9e9e9e; }\n      .label { fill: #111111; font-weight:600; }\n      .exit-badge { fill: #00C080; stroke: #008f60; stroke-width:1; }\n    ]]></style>\n  </defs>\n\n  <!-- background panel -->\n  <g filter=\"url(#shadow)\">\n    <rect class=\"bg\" x=\"12\" y=\"12\" rx=\"12\" ry=\"12\" width=\"876\" height=\"196\"/>\n  </g>\n\n  <!-- top-left small line badge -->\n  <g transform=\"translate(28,28)\">\n    <rect x=\"0\" y=\"0\" rx=\"6\" ry=\"6\" width=\"120\" height=\"34\" fill=\"#00C080\"/>\n    <text x=\"12\" y=\"23\" font-family=\"Helvetica, Arial, 'Microsoft YaHei', sans-serif\" font-size=\"16\" fill=\"#fff\" font-weight=\"700\">7号线</text>\n  </g>\n\n  <!-- main content group -->\n  <g transform=\"translate(0,0)\">\n    <!-- rail line -->\n    <line x1=\"140\" y1=\"110\" x2=\"760\" y2=\"110\" class=\"rail\"/>\n\n    <!-- station nodes positions -->\n    <!-- previous: 云桥 (passed, gray) -->\n    <g transform=\"translate(200,110)\">\n      <circle class=\"node-passed\" r=\"14\"/>\n      <!-- small inner dot to indicate passed -->\n      <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#ffffff\" opacity=\"0.12\"/>\n      <!-- text -->\n      <text x=\"0\" y=\"-28\" text-anchor=\"middle\" class=\"muted\" style=\"font-size:20px;\">云桥</text>\n      <text x=\"0\" y=\"-8\" text-anchor=\"middle\" class=\"muted\" style=\"font-size:12px;\">Yunqiao</text>\n    </g>\n\n    <!-- current: 春风里 Chunfengli (highlighted) -->\n    <g transform=\"translate(450,110)\">\n      <circle class=\"node-current\" r=\"22\"/>\n      <!-- white ring -->\n      <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"rgba(255,255,255,0.06)\"/>\n      <!-- Chinese -->\n      <text x=\"0\" y=\"-34\" text-anchor=\"middle\" class=\"txt-ch\" fill=\"#00C080\" style=\"font-size:20px;\">当前站</text>\n      <text x=\"0\" y=\"-12\" text-anchor=\"middle\" class=\"txt-ch\" fill=\"#111111\" style=\"font-size:32px; fill:#00C080;\">春风里</text>\n      <text x=\"0\" y=\"12\" text-anchor=\"middle\" class=\"txt-py\" style=\"font-size:14px; fill:#006d52;\">Chunfengli</text>\n    </g>\n\n    <!-- next: 青禾 -->\n    <g transform=\"translate(700,110)\">\n      <circle class=\"node-next\" r=\"14\"/>\n      <circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#cfcfcf\"/>\n      <text x=\"0\" y=\"-28\" text-anchor=\"middle\" class=\"label\" style=\"font-size:20px; fill:#111;\">青禾</text>\n      <text x=\"0\" y=\"-8\" text-anchor=\"middle\" class=\"label\" style=\"font-size:12px; fill:#666;\">Qinghe</text>\n    </g>\n\n    <!-- connection highlights: make section left of current appear 'passed' gray and right normal -->\n    <line x1=\"140\" y1=\"110\" x2=\"450\" y2=\"110\" stroke=\"#cfcfcf\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n    <line x1=\"450\" y1=\"110\" x2=\"760\" y2=\"110\" stroke=\"#e9e9e9\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n\n    <!-- Vertical divider to right for exit info -->\n    <line x1=\"780\" y1=\"28\" x2=\"780\" y2=\"188\" stroke=\"#efefef\" stroke-width=\"1\"/>\n\n    <!-- Right-side exit info box -->\n    <g transform=\"translate(800,60)\">\n      <!-- exit badge -->\n      <g transform=\"translate(0,0)\">\n        <circle class=\"exit-badge\" cx=\"0\" cy=\"0\" r=\"20\"/>\n        <text x=\"0\" y=\"6\" text-anchor=\"middle\" font-family=\"Helvetica, Arial, 'Microsoft YaHei', sans-serif\" font-size=\"20\" fill=\"#fff\" font-weight=\"700\">B</text>\n      </g>\n\n      <!-- exit text -->\n      <text x=\"46\" y=\"6\" class=\"label\" style=\"font-size:16px; dominant-baseline:middle;\">B口 · 春风里美术馆</text>\n\n      <!-- small arrow indicator -->\n      <path d=\"M42 26 L60 26 L54 34 Z\" fill=\"#cfcfcf\" opacity=\"0.7\"/>\n    </g>\n\n    <!-- small legend on bottom-left -->\n    <g transform=\"translate(28,150)\">\n      <rect x=\"0\" y=\"0\" width=\"760\" height=\"44\" rx=\"6\" ry=\"6\" fill=\"transparent\"/>\n      <!-- left legend: 已过站 -->\n      <circle cx=\"10\" cy=\"22\" r=\"6\" fill=\"#bdbdbd\"/>\n      <text x=\"26\" y=\"26\" style=\"font-size:12px; fill:#777777; font-family:Helvetica, Arial, 'Microsoft YaHei', sans-serif;\">已过站</text>\n\n      <!-- middle legend: 当前站 -->\n      <circle cx=\"180\" cy=\"22\" r=\"8\" fill=\"#00C080\"/>\n      <text x=\"198\" y=\"26\" style=\"font-size:12px; fill:#777777; font-family:Helvetica, Arial, 'Microsoft YaHei', sans-serif;\">当前站</text>\n\n      <!-- right legend: 下一站 -->\n      <circle cx=\"340\" cy=\"22\" r=\"6\" fill=\"#ffffff\" stroke=\"#cfcfcf\" stroke-width=\"1\"/>\n      <text x=\"358\" y=\"26\" style=\"font-size:12px; fill:#777777; font-family:Helvetica, Arial, 'Microsoft YaHei', sans-serif;\">下一站</text>\n    </g>\n\n  </g>\n</svg>",
+  "proof": {
+    "payloadSha256": "84b746685b13ecacc8c5016171c2c996000090568c3697d5d630fc464bc17985",
+    "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+    "sizeBytes": 6026,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/84/b7/84b746685b13ecacc8c5016171c2c996000090568c3697d5d630fc464bc17985",
+    "requestedModel": "gpt-5-mini-2025-08-07",
+    "returnedModel": "gpt-5-mini-2025-08-07",
+    "providerRequestId": "req_bafed8bf208c4237b7ce60b9535edb09",
+    "providerResponseId": "chatcmpl-EqsRESl0EdivU4oHmS2dp5T45CirS",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 45714,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "Oos90djyhFeEv63G082hd6sqkjZJChKYPTJqCPfTygO8iM6QB/M4n5foq1qzKM1u3NKM4j98QlIikjpvx5jqBg=="
+  }
+}

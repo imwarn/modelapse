@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-mini--retro-racer--20261203",
+  "modelSlug": "gpt-4o-mini",
+  "templateSlug": "retro-racer",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:35.230Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o mini · 八十年代单文件街机赛车",
+    "en": "GPT-4o mini · 1980s Single-File Arcade Racer"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 13.0s 产出 3.7 KB「八十年代单文件街机赛车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 3.7 KB in 13.0s for 1980s Single-File Arcade Racer, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（3757 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (3757 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Retro Arcade Highway Racing</title>\n    <style>\n        body {\n            background-color: #000; /* Background color */\n            color: #fff; /* Text color */\n            font-family: 'Courier New', Courier, monospace; /* Font style */\n            overflow: hidden; /* Hide scrollbar */\n        }\n        canvas {\n            display: block;\n            margin: 0 auto;\n            background: #444; /* Canvas color */\n            border: 2px solid #fff; /* Border */\n        }\n        #score {\n            text-align: center;\n            font-size: 24px;\n        }\n    </style>\n</head>\n<body>\n    <div id=\"score\">Score: 0</div>\n    <canvas id=\"gameCanvas\" width=\"400\" height=\"600\"></canvas>\n    <script>\n        const canvas = document.getElementById(\"gameCanvas\");\n        const ctx = canvas.getContext(\"2d\");\n        const carWidth = 40;\n        const carHeight = 80;\n        const enemyWidth = 40;\n        const enemyHeight = 80;\n        let carX = (canvas.width - carWidth) / 2; // Player car position\n        let score = 0;\n        let enemies = [];\n        let gameSpeed = 2;\n        let keys = {};\n\n        // Create enemy cars\n        function createEnemy() {\n            const enemyX = Math.random() * (canvas.width - enemyWidth);\n            const enemyY = -enemyHeight;\n            enemies.push({ x: enemyX, y: enemyY });\n        }\n\n        // Update game state\n        function update() {\n            if (keys['ArrowLeft'] && carX > 0) carX -= 5; // Move left\n            if (keys['ArrowRight'] && carX < canvas.width - carWidth) carX += 5; // Move right\n\n            // Update enemy positions\n            for (let i = 0; i < enemies.length; i++) {\n                enemies[i].y += gameSpeed;\n                if (enemies[i].y > canvas.height) {\n                    enemies.splice(i, 1);\n                    score++; // Increase score for passing an enemy\n                    i--;\n                }\n\n                // Check for collision\n                if (enemies[i].y + enemyHeight > canvas.height - 100 && // Only check for collision with the player car\n                    enemies[i].y < canvas.height - 100 + carHeight &&\n                    enemies[i].x < carX + carWidth &&\n                    enemies[i].x + enemyWidth > carX) {\n                    alert(\"Game Over! Your score: \" + score);\n                    document.location.reload(); // Reload the game\n                }\n            }\n\n            // Draw everything\n            draw();\n            scoreField();\n        }\n\n        // Draw player car and enemies\n        function draw() {\n            ctx.clearRect(0, 0, canvas.width, canvas.height);\n            ctx.fillStyle = \"#00F\";\n            ctx.fillRect(carX, canvas.height - 100, carWidth, carHeight); // Player car\n            ctx.fillStyle = \"#F00\"; // Enemy car color\n            for (let enemy of enemies) {\n                ctx.fillRect(enemy.x, enemy.y, enemyWidth, enemyHeight);\n            }\n        }\n\n        // Display score\n        function scoreField() {\n            document.getElementById(\"score\").innerText = \"Score: \" + score;\n        }\n\n        // Game loop\n        function gameLoop() {\n            update();\n            requestAnimationFrame(gameLoop);\n        }\n\n        // Listen for keyboard events\n        window.addEventListener(\"keydown\", (e) => {\n            keys[e.key] = true;\n        });\n        window.addEventListener(\"keyup\", (e) => {\n            keys[e.key] = false;\n        });\n\n        // Start the game\n        setInterval(createEnemy, 2000); // Create new enemy every 2 seconds\n        gameLoop();\n    </script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "eefa84e9b3d936160e2201f408d4dbb32c3caee4567bd5108b02c1b9043e4715",
+    "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+    "sizeBytes": 3757,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/ee/fa/eefa84e9b3d936160e2201f408d4dbb32c3caee4567bd5108b02c1b9043e4715",
+    "requestedModel": "gpt-4o-mini-2024-07-18",
+    "returnedModel": "gpt-4o-mini-2024-07-18",
+    "providerRequestId": "req_ca81dab5c727404790811e914477ffea",
+    "providerResponseId": "chatcmpl-EqsV6pU3KHdYQ5S44NUsw4hIuDxP9",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 13018,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "QxjWHXk8s9TixD3sQzYrsiBPojB68dICqo7di2Hwvc3PbkqMvW93/tSlq2CVSv6TCGBr7Jln++z0HNfmdrkcDQ=="
+  }
+}

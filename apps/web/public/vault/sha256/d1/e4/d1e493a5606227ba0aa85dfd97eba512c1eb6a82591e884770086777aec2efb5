@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9c66a"/>
+      <stop offset="0.5" stop-color="#d4a93b"/>
+      <stop offset="1" stop-color="#b7821f"/>
+    </linearGradient>
+
+    <linearGradient id="brassEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6de98"/>
+      <stop offset="1" stop-color="#c18716"/>
+    </linearGradient>
+
+    <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f7fa"/>
+      <stop offset="0.5" stop-color="#cfd6db"/>
+      <stop offset="1" stop-color="#9aa3aa"/>
+    </linearGradient>
+
+    <radialGradient id="jewelGrad" cx="40%" cy="30%">
+      <stop offset="0" stop-color="#ff7fb8"/>
+      <stop offset="0.5" stop-color="#c72a67"/>
+      <stop offset="1" stop-color="#7b002c"/>
+    </radialGradient>
+
+    <linearGradient id="gearSteel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfefe"/>
+      <stop offset="0.4" stop-color="#d8dde0"/>
+      <stop offset="1" stop-color="#9fa7ab"/>
+    </linearGradient>
+
+    <!-- Soft shadow filter for depth -->
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+      <feOffset in="blur" dx="0" dy="6" result="off"/>
+      <feComponentTransfer in="off" result="shadow">
+        <feFuncA type="linear" slope="0.25"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Crisp edge shadow for occlusion -->
+    <filter id="edgeShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+
+    <!-- Slight emboss for metal -->
+    <filter id="emboss" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="2" specularConstant="0.3" specularExponent="20" lighting-color="#fff" result="spec">
+        <fePointLight x="-5000" y="-10000" z="20000"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Reusable small slotted screw -->
+    <g id="screw">
+      <circle cx="0" cy="0" r="8" fill="#2b2b2b" stroke="#111" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="6.8" fill="url(#steelGrad)"/>
+      <rect x="-6" y="-1.1" width="12" height="2.2" fill="#222" rx="0.6"/>
+      <rect x="-6" y="-0.6" width="12" height="1.2" fill="#ffffff" opacity="0.12"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="#f3f5f6"/>
+
+  <!-- Global isometric-ish transform group (simulates 30°) -->
+  <g transform="translate(120,60) skewX(-30) scale(1,0.92)">
+
+    <!-- Mainplate (brass) -->
+    <g filter="url(#softShadow)">
+      <rect x="0" y="0" width="560" height="380" rx="28" fill="url(#brassGrad)" stroke="url(#brassEdge)" stroke-width="3"/>
+      <!-- subtle machining texture -->
+      <g opacity="0.08" transform="translate(10,12)">
+        <path d="M0 10 L560 10" stroke="#000" stroke-width="0.6" />
+        <path d="M0 30 L560 30" stroke="#000" stroke-width="0.4" />
+        <path d="M0 50 L560 50" stroke="#000" stroke-width="0.35" />
+      </g>
+    </g>
+
+    <!-- Cutaway triangular wedge to reveal movement -->
+    <g>
+      <!-- cutout interior depth (plate thickness) -->
+      <path d="M180 40 L380 120 L260 300 L140 220 Z" fill="#c0a34d" opacity="1"/>
+      <!-- inner cavity floor (dark, showing inside) -->
+      <path d="M186 48 L386 128 L268 308 L150 228 Z" fill="#86703a"/>
+      <!-- bevel rim to indicate thickness -->
+      <path d="M180 40 L220 34 L400 118 L380 120 L260 300 L140 220 Z" fill="rgba(0,0,0,0.08)"/>
+      <!-- inner edge highlight -->
+      <path d="M184 44 L224 38 L404 122 L384 124 L264 304 L144 224 Z" fill="rgba(255,255,255,0.06)"/>
+    </g>
+
+    <!-- Ruby jewel bearings in mainplate (some around cutout) -->
+    <g>
+      <!-- left jewel -->
+      <g transform="translate(112,142)">
+        <circle r="12" fill="#3a1222" />
+        <circle r="9" fill="url(#jewelGrad)" stroke="#330014" stroke-width="1.2"/>
+        <circle r="3.2" cx="-2" cy="-2" fill="rgba(255,255,255,0.65)"/>
+        <circle r="12.6" fill="none" stroke="#000" stroke-opacity="0.08"/>
+      </g>
+
+      <!-- right jewel near big gear -->
+      <g transform="translate(372,186)">
+        <circle r="12" fill="#3a1222" />
+        <circle r="9" fill="url(#jewelGrad)" stroke="#330014" stroke-width="1.2"/>
+        <circle r="3.2" cx="-1.8" cy="-2.2" fill="rgba(255,255,255,0.65)"/>
+      </g>
+
+      <!-- small jewel under balance spring -->
+      <g transform="translate(220,100)">
+        <circle r="8" fill="#3a1222" />
+        <circle r="6" fill="url(#jewelGrad)" stroke="#330014" stroke-width="1"/>
+        <circle r="2.2" cx="-1" cy="-1" fill="rgba(255,255,255,0.7)"/>
+      </g>
+    </g>
+
+    <!-- GEAR GROUPS inside the cutaway -->
+    <g filter="url(#edgeShadow)">
+      <!-- Small gear (left) -->
+      <g id="gear-small" transform="translate(200,218)">
+        <!-- gear body -->
+        <circle r="22" fill="url(#gearSteel)" stroke="#6e7072" stroke-width="1.6"/>
+        <!-- teeth: 12 teeth -->
+        <g fill="#dfe6e8" stroke="#9aa3a8" stroke-width="0.9">
+          <g>
+            <rect x="-4" y="-34" width="8" height="14" rx="1.2" transform="rotate(0) translate(0,0)"/>
+          </g>
+          <g transform="rotate(30)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+          <g transform="rotate(60)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+          <g transform="rotate(90)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+          <g transform="rotate(120)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+          <g transform="rotate(150)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+          <g transform="rotate(180)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+          <g transform="rotate(210)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+          <g transform="rotate(240)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+          <g transform="rotate(270)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+          <g transform="rotate(300)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+          <g transform="rotate(330)"><rect x="-4" y="-34" width="8" height="14" rx="1.2"/></g>
+        </g>
+        <!-- center arbor -->
+        <circle r="6" fill="#2b2b2b"/>
+      </g>
+
+      <!-- Medium gear (center) -->
+      <g id="gear-mid" transform="translate(270,170)">
+        <circle r="36" fill="url(#gearSteel)" stroke="#6e7072" stroke-width="1.8"/>
+        <!-- 16 teeth -->
+        <g fill="#e9eef0" stroke="#9aa3ab" stroke-width="0.9">
+          <g transform="rotate(0)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(22.5)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(45)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(67.5)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(90)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(112.5)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(135)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(157.5)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(180)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(202.5)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(225)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(247.5)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(270)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(292.5)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(315)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+          <g transform="rotate(337.5)"><rect x="-6" y="-54" width="12" height="18" rx="1.4"/></g>
+        </g>
+        <circle r="9" fill="#2b2b2b"/>
+      </g>
+
+      <!-- Big gear (right) -->
+      <g id="gear-big" transform="translate(360,210)">
+        <circle r="56" fill="url(#gearSteel)" stroke="#6e7072" stroke-width="1.8"/>
+        <!-- 20 teeth -->
+        <g fill="#f0f4f6" stroke="#9aa3ab" stroke-width="1">
+          <g transform="rotate(0)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(18)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(36)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(54)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(72)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(90)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(108)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(126)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(144)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(162)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(180)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(198)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(216)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(234)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(252)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(270)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(288)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(306)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(324)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+          <g transform="rotate(342)"><rect x="-8" y="-86" width="16" height="22" rx="1.6"/></g>
+        </g>
+        <circle r="12" fill="#2b2b2b"/>
+      </g>
+    </g>
+
+    <!-- Support screws and jewel countersinks on plate edge near gears -->
+    <g>
+      <!-- countersink around right jewel -->
+      <ellipse cx="372" cy="186" rx="18" ry="10" fill="rgba(0,0,0,0.08)"/>
+      <ellipse cx="372" cy="186" rx="16" ry="8" fill="rgba(255,255,255,0.03)"/>
+    </g>
+
+    <!-- Steel bridges crossing gears -->
+    <g filter="url(#softShadow)">
+      <!-- Bridge across medium & small gears -->
+      <g transform="translate(0,0)">
+        <path d="M160 118 L330 150 L344 166 L176 200 Z" fill="url(#steelGrad)" stroke="#bfc7cb" stroke-width="1.6" filter="url(#emboss)"/>
+        <!-- slotted screws holding bridge -->
+        <use href="#screw" transform="translate(174,128)"/>
+        <use href="#screw" transform="translate(306,168)"/>
+        <!-- slot highlights -->
+        <rect x="170" y="126" width="24" height="2.6" fill="#ffffff" opacity="0.12" transform="skewX(-12)"/>
+      </g>
+
+      <!-- Bridge across big gear -->
+      <g transform="translate(0,0)">
+        <path d="M310 190 L480 212 L468 232 L302 216 Z" fill="url(#steelGrad)" stroke="#bfc7cb" stroke-width="1.6" filter="url(#emboss)"/>
+        <use href="#screw" transform="translate(358,200)"/>
+        <use href="#screw" transform="translate(420,215)"/>
+      </g>
+
+      <!-- small decorative bridge near top (holds balance wheel pivot) -->
+      <g transform="translate(0,0)">
+        <path d="M208 86 L248 88 L246 102 L206 100 Z" fill="url(#steelGrad)" stroke="#bfc7cb" stroke-width="1.4" filter="url(#emboss)"/>
+        <use href="#screw" transform="translate(218,90)"/>
+        <use href="#screw" transform="translate(236,96)"/>
+      </g>
+    </g>
+
+    <!-- Balance wheel assembly with hairspring (overlapping gears and plate) -->
+    <g filter="url(#edgeShadow)">
+      <!-- Balance wheel ring -->
+      <g transform="translate(228,86)">
+        <circle r="36" fill="none" stroke="#c08c3a" stroke-width="6" />
+        <circle r="28" fill="#e6b85f" stroke="#b77b2a" stroke-width="1.6"/>
+        <!-- spokes -->
+        <g stroke="#6a4a2a" stroke-width="2" stroke-linecap="round">
+          <line x1="-20" y1="-6" x2="20" y2="-6"/>
+          <line x1="-8" y1="-24" x2="8" y2="24" transform="rotate(30)"/>
+        </g>
+        <!-- screw in center -->
+        <circle r="6" fill="#2b2b2b"/>
+      </g>
+
+      <!-- Hairspring (spiral) drawn with a path -->
+      <g transform="translate(228,86)" fill="none" stroke="#cfcdf0" stroke-width="1.6" stroke-linecap="round">
+        <path d="M12,0
+                 c-2,3 -5,6 -9,8
+                 c-4,2 -9,3 -14,2
+                 c-4,-1 -8,-3 -10,-6
+                 c1,5 4,9 8,12
+                 c4,3 9,5 14,5
+                 c6,0 11,-2 15,-6
+                 c4,-4 6,-9 5,-14
+                 c-1,-5 -5,-8 -9,-8
+                 M22,-4 c-1,3 -3,6 -6,8" transform="scale(1.1)"/>
+      </g>
+
+      <!-- small regulator pin -->
+      <path d="M254 72 L258 98" stroke="#6a6a6c" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Occlusion details: ensure bridges cast crisp shadows over gears -->
+    <g opacity="0.85">
+      <path d="M162 118 L330 150 L344 166 L176 200 Z" fill="rgba(0,0,0,0.06)"/>
+      <path d="M310 190 L480 212 L468 232 L302 216 Z" fill="rgba(0,0,0,0.06)"/>
+      <path d="M208 86 L248 88 L246 102 L206 100 Z" fill="rgba(0,0,0,0.06)"/>
+    </g>
+
+    <!-- Additional descriptive screws on the plate edges -->
+    <g>
+      <use href="#screw" transform="translate(68,64) scale(0.9)"/>
+      <use href="#screw" transform="translate(520,44) scale(0.9)"/>
+      <use href="#screw" transform="translate(520,320) scale(0.9)"/>
+      <use href="#screw" transform="translate(56,320) scale(0.9)"/>
+    </g>
+
+    <!-- subtle vignette on mainplate rim -->
+    <g opacity="0.08">
+      <rect x="-6" y="-6" width="572" height="392" rx="30" fill="#000"/>
+    </g>
+
+    <!-- small labels (very subtle, not required) - omitted for a clean visual -->
+
+  </g>
+</svg>

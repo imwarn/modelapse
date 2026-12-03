@@ -1,11 +1,11 @@
 /**
- * [INPUT]: depends on react, @modelapse/domain Locale, ./LineageInspector, ../lib/i18n, ../lib/lineage-graph, and ../lib/museum-server ModelDirectoryRow
- * [OUTPUT]: exports LineageGraphView interactive 2D-scrollable/drag-pannable & pointer-zoomable SVG evolutionary lineage DAG with swimlane quick-jump and ancestor/descendant path highlighting
+ * [INPUT]: depends on react, @modelapse/domain Locale & ChronicleModelEntry, ./LineageInspector, ./LineageToolbar, ../lib/i18n, ../lib/lineage-graph, and ../lib/museum-server ModelDirectoryRow
+ * [OUTPUT]: exports LineageGraphView interactive 2D-scrollable/drag-pannable & pointer-zoomable SVG evolutionary lineage DAG supporting both Archived Monuments (39) and Full Chronicle Map (384) with P0–P3 ghost nodes
  * [POS]: apps/web/src/components zero-dependency interactive visualization paired with ModelsDirectoryPage (/models?view=tree)
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
-import type { Locale } from "@modelapse/domain";
+import type { ChronicleModelEntry, Locale } from "@modelapse/domain";
 import {
   useId,
   useMemo,
@@ -15,17 +15,26 @@ import {
   type PointerEvent,
   type WheelEvent,
 } from "react";
-import { RELATION_LABELS, UI_COPY, t } from "../lib/i18n";
+import { UI_COPY, t } from "../lib/i18n";
 import {
   DAG_NODE_HEIGHT,
   DAG_NODE_WIDTH,
+  buildChronicleLineageGraph,
   buildLineageGraph,
+  computeLaneScrollTop,
   computeLineageHighlight,
+  countChroniclePriorities,
   type LineageGraphEdge,
   type LineageGraphNode,
+  type LineagePriorityFilter,
 } from "../lib/lineage-graph";
 import type { ModelDirectoryRow } from "../lib/museum-server";
 import { LineageInspector, LineageMobileSummary } from "./LineageInspector";
+import {
+  LineageToolbar,
+  type ChronicleLoadState,
+  type LineageScopeMode,
+} from "./LineageToolbar";
 
 const MIN_ZOOM = 0.35;
 const MAX_ZOOM = 2.1;
@@ -78,7 +87,7 @@ function buildEdgePath(
 function renderLifecycleGlyph(node: LineageGraphNode) {
   const gx = node.x + DAG_NODE_WIDTH - 16;
   const gy = node.y + 16;
-  if (node.model.status === "retired") {
+  if (node.status === "retired") {
     return (
       <rect
         x={gx - 3.5}
@@ -90,7 +99,20 @@ function renderLifecycleGlyph(node: LineageGraphNode) {
       />
     );
   }
-  if (node.model.status === "sunset_announced") {
+  if (node.status === "weights_archived") {
+    return (
+      <rect
+        x={gx - 3.6}
+        y={gy - 3.6}
+        width={7.2}
+        height={7.2}
+        fill="none"
+        stroke="var(--cobalt)"
+        strokeWidth={1.6}
+      />
+    );
+  }
+  if (node.status === "sunset_announced") {
     return (
       <circle
         cx={gx}
@@ -105,11 +127,37 @@ function renderLifecycleGlyph(node: LineageGraphNode) {
   return <circle cx={gx} cy={gy} r={3.8} fill="var(--accent)" />;
 }
 
+function resolveEdgeMarker(
+  edge: LineageGraphEdge,
+  markerPrefix: string,
+): string | undefined {
+  if (edge.kind === "peer") {
+    return undefined;
+  }
+  if (
+    edge.relation === "derived_from" ||
+    edge.relation === "distilled_from" ||
+    edge.relation === "forked_from"
+  ) {
+    return `url(#${markerPrefix}-cobalt)`;
+  }
+  if (edge.relation === "replacement_for") {
+    return `url(#${markerPrefix}-ember)`;
+  }
+  return `url(#${markerPrefix}-accent)`;
+}
+
 export interface LineageGraphViewProps {
   readonly locale: Locale;
   readonly allRows: readonly ModelDirectoryRow[];
   readonly matchingSlugs: ReadonlySet<string>;
   readonly hasActiveFilter: boolean;
+  readonly scope?: LineageScopeMode;
+  readonly chronicleEntries?: readonly ChronicleModelEntry[] | null;
+  readonly chronicleLoadState?: ChronicleLoadState;
+  readonly priorityFilter?: LineagePriorityFilter;
+  readonly onChangeScope?: (next: LineageScopeMode) => void;
+  readonly onChangePriorityFilter?: (next: LineagePriorityFilter) => void;
 }
 
 export function LineageGraphView({
@@ -117,6 +165,12 @@ export function LineageGraphView({
   allRows,
   matchingSlugs,
   hasActiveFilter,
+  scope = "archived",
+  chronicleEntries = null,
+  chronicleLoadState = "idle",
+  priorityFilter = "all",
+  onChangeScope,
+  onChangePriorityFilter,
 }: LineageGraphViewProps) {
   const markerPrefix = useId().replace(/:/g, "");
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -135,25 +189,55 @@ export function LineageGraphView({
   const [showPeers, setShowPeers] = useState(false);
   const [focusedSlug, setFocusedSlug] = useState<string | null>(null);
 
-  const graph = useMemo(
-    () =>
-      buildLineageGraph(
-        allRows,
-        hasActiveFilter ? matchingSlugs : undefined,
-      ),
-    [allRows, hasActiveFilter, matchingSlugs],
+  const effectiveScope: LineageScopeMode =
+    scope === "chronicle" && chronicleEntries && chronicleEntries.length > 0
+      ? "chronicle"
+      : "archived";
+
+  const archivedSlugSet = useMemo(
+    () => new Set(allRows.map((row) => row.model.slug)),
+    [allRows],
   );
+
+  const priorityCounts = useMemo(
+    () =>
+      chronicleEntries && chronicleEntries.length > 0
+        ? countChroniclePriorities(archivedSlugSet, chronicleEntries)
+        : null,
+    [archivedSlugSet, chronicleEntries],
+  );
+
+  const graph = useMemo(() => {
+    const activeMatching = hasActiveFilter ? matchingSlugs : undefined;
+    if (effectiveScope === "chronicle" && chronicleEntries) {
+      return buildChronicleLineageGraph(
+        allRows,
+        chronicleEntries,
+        activeMatching,
+      );
+    }
+    return buildLineageGraph(allRows, activeMatching);
+  }, [
+    allRows,
+    chronicleEntries,
+    effectiveScope,
+    hasActiveFilter,
+    matchingSlugs,
+  ]);
+
+  const effectiveFocusedSlug =
+    focusedSlug && graph.nodesBySlug[focusedSlug] ? focusedSlug : null;
 
   const highlight = useMemo(
     () =>
-      focusedSlug
-        ? computeLineageHighlight(graph, focusedSlug, showPeers)
+      effectiveFocusedSlug
+        ? computeLineageHighlight(graph, effectiveFocusedSlug, showPeers)
         : null,
-    [graph, focusedSlug, showPeers],
+    [graph, effectiveFocusedSlug, showPeers],
   );
 
-  const focusedNode = focusedSlug
-    ? (graph.nodesBySlug[focusedSlug] ?? null)
+  const focusedNode = effectiveFocusedSlug
+    ? (graph.nodesBySlug[effectiveFocusedSlug] ?? null)
     : null;
 
   const visibleEdges: readonly LineageGraphEdge[] = useMemo(
@@ -177,9 +261,13 @@ export function LineageGraphView({
     }
     const rect = el.getBoundingClientRect();
     const viewX =
-      anchorClientX !== undefined ? anchorClientX - rect.left : el.clientWidth / 2;
+      anchorClientX !== undefined
+        ? anchorClientX - rect.left
+        : el.clientWidth / 2;
     const viewY =
-      anchorClientY !== undefined ? anchorClientY - rect.top : el.clientHeight / 2;
+      anchorClientY !== undefined
+        ? anchorClientY - rect.top
+        : el.clientHeight / 2;
     const graphX = (el.scrollLeft + viewX) / zoom;
     const graphY = (el.scrollTop + viewY) / zoom;
 
@@ -220,9 +308,11 @@ export function LineageGraphView({
     if (!el) {
       return;
     }
-    const targetTop = Math.max(
-      0,
-      Math.round((laneY + laneHeight / 2) * zoom - el.clientHeight / 2),
+    const targetTop = computeLaneScrollTop(
+      laneY,
+      laneHeight,
+      zoom,
+      el.clientHeight,
     );
     el.scrollTo({
       top: targetTop,
@@ -331,13 +421,13 @@ export function LineageGraphView({
     ? [...highlight.ancestorSlugs]
         .map((slug) => graph.nodesBySlug[slug])
         .filter((node): node is LineageGraphNode => Boolean(node))
-        .sort((a, b) => a.model.releasedAt.localeCompare(b.model.releasedAt))
+        .sort((a, b) => a.releasedAt.localeCompare(b.releasedAt))
     : [];
   const descendantNodes = highlight
     ? [...highlight.descendantSlugs]
         .map((slug) => graph.nodesBySlug[slug])
         .filter((node): node is LineageGraphNode => Boolean(node))
-        .sort((a, b) => a.model.releasedAt.localeCompare(b.model.releasedAt))
+        .sort((a, b) => a.releasedAt.localeCompare(b.releasedAt))
     : [];
   const peerNodes = highlight
     ? [...highlight.peerSlugs]
@@ -351,81 +441,37 @@ export function LineageGraphView({
         className="lineage-dag-shell"
         aria-label={t(UI_COPY.filters.viewTree, locale)}
       >
-        <div className="lineage-dag-toolbar">
-          <div className="lineage-dag-controls">
-            <button
-              type="button"
-              className="ctrl-btn"
-              aria-label={t(UI_COPY.lineageGraph.zoomOut, locale)}
-              onClick={() => applyZoom(zoom - 0.15)}
-            >
-              −
-            </button>
-            <span
-              className="mono-stamp lineage-dag-zoom-label"
-              translate="no"
-            >
-              {Math.round(zoom * 100)}%
-            </span>
-            <button
-              type="button"
-              className="ctrl-btn"
-              aria-label={t(UI_COPY.lineageGraph.zoomIn, locale)}
-              onClick={() => applyZoom(zoom + 0.15)}
-            >
-              +
-            </button>
-            <button
-              type="button"
-              className="ctrl-btn"
-              onClick={handleFitGraph}
-            >
-              <span>{t(UI_COPY.lineageGraph.resetView, locale)}</span>
-            </button>
-            <button
-              type="button"
-              className={`tab-btn ${showPeers ? "is-active" : ""}`}
-              aria-pressed={showPeers}
-              onClick={() => setShowPeers((prev) => !prev)}
-            >
-              <span>{t(UI_COPY.lineageGraph.showPeers, locale)}</span>
-            </button>
-            {focusedSlug ? (
-              <button
-                type="button"
-                className="ctrl-btn"
-                onClick={() => setFocusedSlug(null)}
-              >
-                <span>{t(UI_COPY.lineageGraph.clearFocus, locale)}</span>
-              </button>
-            ) : null}
-          </div>
-
-          <div className="lineage-dag-legend" aria-hidden="true">
-            <span className="lineage-legend-item">
-              <span className="lineage-legend-line" />
-              {t(RELATION_LABELS.successor_of, locale)}
-            </span>
-            <span className="lineage-legend-item">
-              <span className="lineage-legend-line lineage-legend-line--derived" />
-              {t(RELATION_LABELS.derived_from, locale)}
-            </span>
-            <span className="lineage-legend-item">
-              <span className="lineage-legend-line lineage-legend-line--replacement" />
-              {t(RELATION_LABELS.replacement_for, locale)}
-            </span>
-            <span className="lineage-legend-item">
-              <span className="lineage-legend-line lineage-legend-line--specialized" />
-              {t(RELATION_LABELS.specialized_from, locale)}
-            </span>
-          </div>
-        </div>
+        <LineageToolbar
+          locale={locale}
+          scope={scope}
+          effectiveScope={effectiveScope}
+          chronicleLoadState={chronicleLoadState}
+          archivedCount={allRows.length}
+          chronicleCount={chronicleEntries ? chronicleEntries.length : null}
+          zoom={zoom}
+          showPeers={showPeers}
+          hasFocusedNode={effectiveFocusedSlug !== null}
+          priorityFilter={priorityFilter}
+          priorityCounts={priorityCounts}
+          onChangeScope={(next) => {
+            setFocusedSlug(null);
+            onChangeScope?.(next);
+          }}
+          onChangePriorityFilter={(next) => onChangePriorityFilter?.(next)}
+          onZoomOut={() => applyZoom(zoom - 0.15)}
+          onZoomIn={() => applyZoom(zoom + 0.15)}
+          onFitGraph={handleFitGraph}
+          onTogglePeers={() => setShowPeers((prev) => !prev)}
+          onClearFocus={() => setFocusedSlug(null)}
+        />
 
         {graph.lanes.length > 1 ? (
           <div
             className="lineage-lane-jumps"
             role="navigation"
-            aria-label={locale === "en" ? "Jump to brand swimlane" : "快速跳转品牌泳道"}
+            aria-label={
+              locale === "en" ? "Jump to brand swimlane" : "快速跳转品牌泳道"
+            }
           >
             <span className="mono-stamp">
               {locale === "en" ? "Jump lane:" : "泳道直达："}
@@ -466,6 +512,7 @@ export function LineageGraphView({
             width={Math.round(graph.width * zoom)}
             height={Math.round(graph.height * zoom)}
             viewBox={`0 0 ${graph.width} ${graph.height}`}
+            preserveAspectRatio="xMinYMin meet"
             role="img"
             aria-label={
               locale === "en"
@@ -577,20 +624,12 @@ export function LineageGraphView({
                   : hasActiveFilter &&
                     !from.matchesFilter &&
                     !to.matchesFilter;
-                const markerEnd =
-                  edge.kind === "peer"
-                    ? undefined
-                    : edge.relation === "derived_from"
-                      ? `url(#${markerPrefix}-cobalt)`
-                      : edge.relation === "replacement_for"
-                        ? `url(#${markerPrefix}-ember)`
-                        : `url(#${markerPrefix}-accent)`;
 
                 return (
                   <path
                     key={edge.id}
                     d={buildEdgePath(from, to, edge.kind)}
-                    markerEnd={markerEnd}
+                    markerEnd={resolveEdgeMarker(edge, markerPrefix)}
                     className={[
                       "lineage-edge",
                       `lineage-edge--${edge.relation}`,
@@ -603,9 +642,9 @@ export function LineageGraphView({
                 );
               })}
 
-              {/* Model nodes */}
+              {/* Model nodes (archived monuments + unarchived chronicle priority ghosts) */}
               {graph.nodes.map((node) => {
-                const isFocused = focusedSlug === node.slug;
+                const isFocused = effectiveFocusedSlug === node.slug;
                 const isRelated =
                   highlight !== null &&
                   !isFocused &&
@@ -615,7 +654,13 @@ export function LineageGraphView({
                   !highlight.activeNodeSlugs.has(node.slug);
                 const isFilteredOut =
                   highlight === null && hasActiveFilter && !node.matchesFilter;
-                const nodeMeta = `${node.model.releasedAt.slice(0, 7)} · ${truncateSvgLabel(node.model.provider.name, 14)}`;
+                const isGhost = node.archiveState === "unarchived";
+                const priority = node.chronicle?.preservation.priority ?? null;
+                const priorityClass =
+                  isGhost && priority
+                    ? `lineage-node--${priority.toLowerCase()}`
+                    : "";
+                const nodeMeta = `${node.releasedAt.slice(0, 7)} · ${truncateSvgLabel(node.provider.name, isGhost ? 11 : 14)}`;
 
                 return (
                   <g
@@ -623,9 +668,13 @@ export function LineageGraphView({
                     role="button"
                     tabIndex={0}
                     aria-pressed={isFocused}
-                    aria-label={`${node.model.name} (${node.model.provider.name}, ${node.model.releasedAt})`}
+                    aria-label={`${node.name} (${node.provider.name}, ${node.releasedAt}${priority && isGhost ? `, ${priority}` : ""})`}
                     className={[
                       "lineage-node",
+                      isGhost
+                        ? "lineage-node--chronicle"
+                        : "lineage-node--archived",
+                      priorityClass,
                       isFocused ? "is-focused" : "",
                       isRelated ? "is-related" : "",
                       isDimmed ? "is-dimmed" : "",
@@ -653,7 +702,7 @@ export function LineageGraphView({
                       y={node.y + 25}
                       className="lineage-node__name"
                     >
-                      {truncateSvgLabel(node.model.name, 20)}
+                      {truncateSvgLabel(node.name, 19)}
                     </text>
                     <text
                       x={node.x + 12}
@@ -662,6 +711,27 @@ export function LineageGraphView({
                     >
                       {nodeMeta}
                     </text>
+                    {isGhost && priority ? (
+                      <text
+                        x={node.x + DAG_NODE_WIDTH - 10}
+                        y={node.y + 46}
+                        textAnchor="end"
+                        className={`lineage-node__priority-tag lineage-node__priority-tag--${priority.toLowerCase()}`}
+                      >
+                        {priority}
+                      </text>
+                    ) : !isGhost &&
+                      effectiveScope === "chronicle" &&
+                      node.specimenCount > 0 ? (
+                      <text
+                        x={node.x + DAG_NODE_WIDTH - 10}
+                        y={node.y + 46}
+                        textAnchor="end"
+                        className="lineage-node__specimen-tag"
+                      >
+                        ★{node.specimenCount}
+                      </text>
+                    ) : null}
                   </g>
                 );
               })}
@@ -679,7 +749,11 @@ export function LineageGraphView({
         />
       </section>
 
-      <LineageMobileSummary locale={locale} graph={graph} />
+      <LineageMobileSummary
+        locale={locale}
+        graph={graph}
+        onSelectNode={focusAndCenterNode}
+      />
     </div>
   );
 }

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bouncing Ball in Rotating Hexagon</title>
+  <style>
+    html, body {
+      margin: 0;
+      overflow: hidden;
+      background: #111;
+    }
+    canvas {
+      display: block;
+      margin: 0 auto;
+      background: #222;
+    }
+  </style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+let W = window.innerWidth;
+let H = window.innerHeight;
+canvas.width = W;
+canvas.height = H;
+
+// Resize on window resize
+window.addEventListener('resize', () => {
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = W;
+  canvas.height = H;
+});
+
+// Hexagon parameters
+const HEX_RADIUS = Math.min(W, H) * 0.35;
+const HEX_CENTER = { x: W/2, y: H/2 };
+
+// Ball parameters
+const ball = {
+  r: 25,
+  pos: { x: 0, y: -HEX_RADIUS + 35 }, // Start near top of hexagon (in hexagon's local coordinates)
+  vel: { x: 90, y: 0 }, // initial speed in px/sec
+};
+
+// Physics constants
+const gravity = 900; // px/s^2
+const bounce_friction = 0.83; // how much speed is retained on collision
+const wall_friction = 0.98; // tangential friction on wall
+const dt_fixed = 1/60; // fixed timestep for consistent sim
+
+// Hexagon rotation
+let angle = 0;
+const ROTATION_SPEED = Math.PI/6; // radians per second
+
+function drawHexagon(center, radius, rotation) {
+  ctx.save();
+  ctx.translate(center.x, center.y);
+  ctx.rotate(rotation);
+  ctx.beginPath();
+  for (let i = 0; i <= 6; ++i) {
+    const a = Math.PI/3 * i;
+    const x = Math.cos(a) * radius;
+    const y = Math.sin(a) * radius;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.strokeStyle = "#4af";
+  ctx.lineWidth = 7;
+  ctx.shadowColor = "#5df";
+  ctx.shadowBlur = 15;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawBall(center, ballPos, rotation, r) {
+  // ballPos is in frame rotating with hexagon; transform to screen
+  // ballPos = {x, y} (local), rotation is angle of hexagon
+  const c = Math.cos(rotation);
+  const s = Math.sin(rotation);
+  const x = c*ballPos.x - s*ballPos.y + center.x;
+  const y = s*ballPos.x + c*ballPos.y + center.y;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 2*Math.PI);
+  ctx.fillStyle = "#f43";
+  ctx.shadowColor = "#fca";
+  ctx.shadowBlur = 24;
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#fff6";
+  ctx.stroke();
+  ctx.restore();
+}
+
+// Utility: point inside hexagon? Not needed; we detect wall collisions.
+
+function hexagonSideNormal(idx) {
+  // Returns normal vector (in local hex frame, rotated 0 at flat-on-top)
+  // Sides from 0 to 5, normal points outward.
+  // Each side is from angle a1 to a2
+  // The outward normal to side i is angle: alpha = Math.PI/3 * i + Math.PI/6
+  const a = Math.PI/3 * idx + Math.PI/6;
+  return { x: Math.cos(a), y: Math.sin(a) };
+}
+
+function hexagonSidePoints(radius, idx) {
+  // Returns endpoints of side idx (in local coordinates)
+  // Centered at (0,0)
+  const a1 = Math.PI/3 * idx;
+  const a2 = Math.PI/3 * (idx+1);
+  return [
+    { x: Math.cos(a1) * radius, y: Math.sin(a1) * radius },
+    { x: Math.cos(a2) * radius, y: Math.sin(a2) * radius }
+  ];
+}
+
+// Project point to line (infinite)
+function projectPointToLine(P, A, B) {
+  const APx = P.x - A.x;
+  const APy = P.y - A.y;
+  const ABx = B.x - A.x;
+  const ABy = B.y - A.y;
+  const ab2 = ABx*ABx + ABy*ABy;
+  const dot = APx*ABx + APy*ABy;
+  const t = dot / ab2;
+  return { x: A.x + ABx * t, y: A.y + ABy * t, t: t };
+}
+
+function reflectVelocity(vel, normal) {
+  // vel, normal: vectors (x, y), normal must be unit length
+  // v' = v - 2 (v·n) n
+  const vdotn = vel.x * normal.x + vel.y * normal.y;
+  return {
+    x: (vel.x - 2 * vdotn * normal.x) * bounce_friction,
+    y: (vel.y - 2 * vdotn * normal.y) * bounce_friction
+  };
+}
+
+function updatePhysics(dt) {
+  // dt in seconds
+  // Ball's position and velocity are in hexagon frame ("local" coords)
+  // Gravity is "down" in screen coordinates, which in hexagon frame is rotated by -angle
+  const g = gravity;
+
+  // Compute gravity direction in local (rotating with hexagon) frame
+  const gx = Math.sin(-angle) * g;
+  const gy = Math.cos(-angle) * g;
+
+  ball.vel.x += gx * dt;
+  ball.vel.y += gy * dt;
+
+  ball.pos.x += ball.vel.x * dt;
+  ball.pos.y += ball.vel.y * dt;
+
+  // Collision with hexagon sides:
+  // For each side, check distance from ball center to side:
+  // If less than r*(1+small_epsilon) and projected t in [0,1], it's colliding
+  let collided = false;
+  for (let i = 0; i < 6; ++i) {
+    const [A, B] = hexagonSidePoints(HEX_RADIUS - ball.r, i);
+    const normal = hexagonSideNormal(i);
+    // vector from A to ball center
+    const AP = { x: ball.pos.x - A.x, y: ball.pos.y - A.y };
+    // vector from A to B
+    const AB = { x: B.x - A.x, y: B.y - A.y };
+    const abLen2 = AB.x*AB.x + AB.y*AB.y;
+
+    // Project ball's center onto side
+    const t = (AP.x*AB.x + AP.y*AB.y) / abLen2;
+    // perpendicular distance from center to edge
+    let closest;
+    if (t < 0) {
+      closest = A;
+    } else if (t > 1) {
+      closest = B;
+    } else {
+      closest = { x: A.x + t*AB.x, y: A.y + t*AB.y };
+    }
+    const dx = ball.pos.x - closest.x;
+    const dy = ball.pos.y - closest.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+
+    if (dist < 0.0001) continue; // skip rare numerical corner cases
+    if (dist < 0.5) continue; // ignore near-corner nudge
+
+    // If the closest point is within ball.r of ball's center, and projection is on the wall
+    if (dist < ball.r + 0.01 && t >= 0 && t <= 1) {
+      // push out
+      const overlap = ball.r - dist + 0.04; // add a small fudge to avoid sticking
+      ball.pos.x += dx/dist * overlap;
+      ball.pos.y += dy/dist * overlap;
+
+      // reflect velocity
+      const vdotn = ball.vel.x * normal.x + ball.vel.y * normal.y;
+      const nscale = 2 * vdotn;
+      // Velocity split into normal and tangent
+      // To apply friction to tangent:
+      // tangent = vel - (vel·n) n
+      const tangent = {
+        x: ball.vel.x - vdotn * normal.x,
+        y: ball.vel.y - vdotn * normal.y,
+      };
+      tangent.x *= wall_friction;
+      tangent.y *= wall_friction;
+
+      const vnormal = {
+        x: -vdotn * normal.x * bounce_friction,
+        y: -vdotn * normal.y * bounce_friction,
+      };
+
+      ball.vel.x = tangent.x + vnormal.x;
+      ball.vel.y = tangent.y + vnormal.y;
+
+      collided = true;
+    }
+  }
+}
+
+let lastFrameTime;
+function animate(now) {
+  if (!lastFrameTime) lastFrameTime = now;
+  let elapsed = (now - lastFrameTime) / 1000;
+  // Clamp elapsed to avoid spiral-of-death on tab switch
+  if (elapsed > 0.08) elapsed = 0.08;
+  // Fixed timestep physics
+  let acc = 0;
+  acc += elapsed;
+  while (acc > dt_fixed) {
+    angle += ROTATION_SPEED * dt_fixed;
+    updatePhysics(dt_fixed);
+    acc -= dt_fixed;
+  }
+
+  // Draw ---
+  ctx.clearRect(0,0,W,H);
+
+  // Glow bg for effect
+  ctx.save();
+  ctx.globalAlpha = 0.33;
+  ctx.beginPath();
+  ctx.arc(HEX_CENTER.x, HEX_CENTER.y, HEX_RADIUS+50, 0, 2*Math.PI);
+  ctx.fillStyle = "#1666cf";
+  ctx.fill();
+  ctx.restore();
+
+  drawHexagon(HEX_CENTER, HEX_RADIUS, angle);
+  drawBall(HEX_CENTER, ball.pos, angle, ball.r);
+
+  lastFrameTime = now - acc*1000;
+  requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
+
+</script>
+</body>
+</html>

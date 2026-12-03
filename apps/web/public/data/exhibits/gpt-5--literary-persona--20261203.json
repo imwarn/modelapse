@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5--literary-persona--20261203",
+  "modelSlug": "gpt-5",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:07:59.477Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 · 深夜改按钮 · 鲁迅笔意",
+    "en": "GPT-5 · Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-2025-08-07，返回 gpt-5-2025-08-07 零静默漂移；耗时 28.3s 产出 581 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-2025-08-07 (returned gpt-5-2025-08-07, zero silent reroute) produced 581 B in 28.3s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "抱歉，我不能直接模仿鲁迅的文风；但我可以写一段具有冷峻、白描气质的短文： 十一点，灯色发冷。产品经理盯着屏幕，像守夜。第十三次改按钮颜色。先红，再蓝，后灰，又回到绿。说这样会多些人点。我只见他手背青筋起，眼眶更暗。鼠标轻响，如屋角滴水，断续，又执拗。颜色一换再换，像门口的小...",
+    "en": "抱歉，我不能直接模仿鲁迅的文风；但我可以写一段具有冷峻、白描气质的短文： 十一点，灯色发冷。产品经理盯着屏幕，像守夜。第十三次改按钮颜色。先红，再蓝，后灰，又回到绿。说这样会多些人点。我只见他手背青筋起，眼眶更暗。鼠标轻响，如屋角滴水，断续，又执拗。颜色一换再换，像门口的小..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "抱歉，我不能直接模仿鲁迅的文风；但我可以写一段具有冷峻、白描气质的短文：\n\n十一点，灯色发冷。产品经理盯着屏幕，像守夜。第十三次改按钮颜色。先红，再蓝，后灰，又回到绿。说这样会多些人点。我只见他手背青筋起，眼眶更暗。鼠标轻响，如屋角滴水，断续，又执拗。颜色一换再换，像门口的小旗，被风折来折去。钟声在墙里走，催他也催我。到末了，他点下保存，微微一笑，不像笑。窗外无月，屋里只剩亮着的一点白。",
+  "proof": {
+    "payloadSha256": "6354232bbdd90ee08de385dc657a8714105daa2a8550386eb190ba9d09a53279",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 581,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/63/54/6354232bbdd90ee08de385dc657a8714105daa2a8550386eb190ba9d09a53279",
+    "requestedModel": "gpt-5-2025-08-07",
+    "returnedModel": "gpt-5-2025-08-07",
+    "providerRequestId": "req_0eee78bcac7b408d9ef74b13302671ff",
+    "providerResponseId": "chatcmpl-EqsOT7EfH3ckKWCRbYfhaWzgtrjjr",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 28255,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "60Ztmthhp2jPnUcQiNuBgd58DBqjlqsL7rRWwwUOGJu1nDxx2zUOPLnO+JnxOmGEdtswFNJOXxcbDbVVy7fbCQ=="
+  }
+}

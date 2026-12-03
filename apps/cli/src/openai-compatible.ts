@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @modelapse/domain 的 ExecutionPath，依赖 @modelapse/provider-adapter 的 ProviderAdapter 与请求/响应契约
- * [OUTPUT]: 导出 createOpenAiCompatibleAdapter（支持标准 JSON 与长思考 SSE 流式聚合）、OPENAI_COMPATIBLE_PRESETS、createPresetOpenAiCompatibleAdapter、parseOpenAiSseTranscript 与 isLoopbackHostname
+ * [OUTPUT]: 导出 createOpenAiCompatibleAdapter（支持标准 JSON、长思考 SSE 流式聚合、OpenAI/Azure 推理模型 max_completion_tokens 与经典 Azure api-key/api-version 认证）、OPENAI_COMPATIBLE_PRESETS、createPresetOpenAiCompatibleAdapter、parseOpenAiSseTranscript、isOpenAiReasoningModel、isOpenAiResponsesOnlyModel 与 isLoopbackHostname
  * [POS]: apps/cli 的通用 OpenAI-Compatible 厂商适配器层，统一接入 OpenAI/DeepSeek/OpenRouter/Qwen/Gemini 与本地 Ollama（含 SSE 保活流式采编防网关超时）
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -26,6 +26,7 @@ export interface OpenAiCompatibleAdapterOptions {
   readonly baseUrl: string;
   readonly executionPath: ExecutionPath;
   readonly credentialName?: string | null;
+  readonly authHeader?: string;
   readonly extraHeaders?: Readonly<Record<string, string>>;
   readonly chatCompletionsPath?: string;
   readonly apiVersion?: string;
@@ -107,10 +108,59 @@ function defaultCredentialEnv(slug: string): string {
   return `${slug.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_API_KEY`;
 }
 
-function buildCompletionsUrl(baseUrl: string, pathSuffix: string): string {
-  const cleanBase = baseUrl.replace(/\/+$/, "");
+function stripModelPrefix(model: string): string {
+  const slashIdx = model.lastIndexOf("/");
+  return (slashIdx === -1 ? model : model.slice(slashIdx + 1)).trim();
+}
+
+export function isOpenAiReasoningModel(model: string): boolean {
+  const bare = stripModelPrefix(model);
+  return /^(?:o1|o3|o4|gpt-5|gpt-6)(?:$|[-._])/i.test(bare);
+}
+
+export function isOpenAiResponsesOnlyModel(model: string): boolean {
+  const bare = stripModelPrefix(model);
+  return /^(?:o1-pro|o3-pro|o3-deep-research|o4-mini-deep-research|gpt-5(?:\.\d+)?-pro)(?:$|[-._])/i.test(
+    bare,
+  );
+}
+
+function isAzureOpenAiHost(hostname: string): boolean {
+  return (
+    hostname.endsWith(".openai.azure.com") ||
+    hostname.endsWith(".services.ai.azure.com") ||
+    hostname.endsWith(".cognitiveservices.azure.com")
+  );
+}
+
+function usesOpenAiMaxCompletionTokens(
+  slug: string,
+  hostname: string,
+  model: string,
+): boolean {
+  const isOpenAiSurface =
+    slug === "openai" ||
+    slug === "azure-openai" ||
+    hostname === "api.openai.com" ||
+    isAzureOpenAiHost(hostname);
+  return isOpenAiSurface && isOpenAiReasoningModel(model);
+}
+
+function buildCompletionsUrl(
+  baseUrl: string,
+  pathSuffix: string,
+  apiVersion?: string,
+): string {
+  const parsed = new URL(baseUrl);
+  const cleanPath = parsed.pathname.replace(/\/+$/, "");
   const cleanSuffix = pathSuffix.startsWith("/") ? pathSuffix : `/${pathSuffix}`;
-  return `${cleanBase}${cleanSuffix}`;
+  if (!cleanPath.endsWith(cleanSuffix)) {
+    parsed.pathname = `${cleanPath}${cleanSuffix}`;
+  }
+  if (apiVersion && !parsed.searchParams.has("api-version")) {
+    parsed.searchParams.set("api-version", apiVersion);
+  }
+  return parsed.toString();
 }
 
 function formatMessageContent(
@@ -340,6 +390,7 @@ export function createOpenAiCompatibleAdapter(
   const completionsUrl = buildCompletionsUrl(
     options.baseUrl,
     options.chatCompletionsPath ?? "/chat/completions",
+    options.apiVersion,
   );
 
   const resolvedCredentialName =
@@ -349,11 +400,20 @@ export function createOpenAiCompatibleAdapter(
         ? null
         : defaultCredentialEnv(options.slug);
 
+  const normalizedHost = parsedBaseUrl.hostname.toLowerCase();
+  const isClassicAzureEndpoint =
+    (options.slug === "azure-openai" || isAzureOpenAiHost(normalizedHost)) &&
+    (parsedBaseUrl.searchParams.has("api-version") ||
+      options.apiVersion !== undefined ||
+      parsedBaseUrl.pathname.includes("/openai/deployments/"));
+  const resolvedAuthHeader =
+    options.authHeader ?? (isClassicAzureEndpoint ? "api-key" : undefined);
+
   const descriptor: ProviderAdapterDescriptor = {
     id: `${options.slug}-openai-compat-v1`,
     providerSlug: options.slug,
     executionPath: options.executionPath,
-    allowedHosts: [parsedBaseUrl.hostname.toLowerCase()],
+    allowedHosts: [normalizedHost],
     apiVersion: options.apiVersion ?? "chat-completions-v1",
     capabilities: {
       returned_model_metadata: "supported",
@@ -380,13 +440,23 @@ export function createOpenAiCompatibleAdapter(
         })),
       };
 
+      const useMaxCompletionTokens = usesOpenAiMaxCompletionTokens(
+        options.slug,
+        normalizedHost,
+        request.model,
+      );
+
       if (request.config?.maxOutputTokens !== undefined) {
-        body.max_tokens = request.config.maxOutputTokens;
+        if (useMaxCompletionTokens) {
+          body.max_completion_tokens = request.config.maxOutputTokens;
+        } else {
+          body.max_tokens = request.config.maxOutputTokens;
+        }
       }
-      if (request.config?.temperature !== undefined) {
+      if (!useMaxCompletionTokens && request.config?.temperature !== undefined) {
         body.temperature = request.config.temperature;
       }
-      if (request.config?.topP !== undefined) {
+      if (!useMaxCompletionTokens && request.config?.topP !== undefined) {
         body.top_p = request.config.topP;
       }
       if (options.stream === true) {
@@ -436,10 +506,16 @@ export function createOpenAiCompatibleAdapter(
         headers,
         ...(resolvedCredentialName
           ? {
-              auth: {
-                kind: "bearer" as const,
-                credentialName: resolvedCredentialName,
-              },
+              auth: resolvedAuthHeader
+                ? {
+                    kind: "header" as const,
+                    header: resolvedAuthHeader,
+                    credentialName: resolvedCredentialName,
+                  }
+                : {
+                    kind: "bearer" as const,
+                    credentialName: resolvedCredentialName,
+                  },
             }
           : {}),
         body: JSON.stringify(body),
@@ -447,6 +523,7 @@ export function createOpenAiCompatibleAdapter(
           responseHeaderAllowlist: [
             "content-type",
             "x-request-id",
+            "apim-request-id",
             "x-ds-trace-id",
             "eo-log-uuid",
             "server-timing",
@@ -470,6 +547,7 @@ export function createOpenAiCompatibleAdapter(
 
       const providerRequestId =
         capture.responseHeaders["x-request-id"] ??
+        capture.responseHeaders["apim-request-id"] ??
         capture.responseHeaders["x-ds-trace-id"] ??
         capture.responseHeaders["eo-log-uuid"];
 

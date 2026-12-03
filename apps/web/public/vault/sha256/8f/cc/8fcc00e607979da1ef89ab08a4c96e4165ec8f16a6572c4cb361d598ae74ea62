@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" aria-labelledby="titleDesc" role="img">
+  <title id="titleDesc">A stylized pelican riding a bicycle</title>
+
+  <!-- Background -->
+  <defs>
+    <linearGradient id="skyGrad" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#bfe9ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="beakGrad" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffb74d"/>
+      <stop offset="1" stop-color="#ff8a00"/>
+    </linearGradient>
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feOffset dx="0" dy="6" result="o"/>
+      <feBlend in="SourceGraphic" in2="o"/>
+    </filter>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#skyGrad)"/>
+
+  <!-- Ground -->
+  <ellipse cx="400" cy="520" rx="380" ry="60" fill="#d7f0d3"/>
+  <rect x="0" y="520" width="800" height="80" fill="#c7e9be"/>
+
+  <!-- Shadow under bicycle -->
+  <ellipse cx="400" cy="480" rx="220" ry="26" fill="#000" opacity="0.08"/>
+
+  <!-- Bicycle wheels -->
+  <g stroke-linecap="round" stroke-linejoin="round" stroke="#333" fill="none">
+    <!-- Left wheel -->
+    <g transform="translate(260,420)">
+      <circle r="90" fill="none" stroke="#111" stroke-width="10"/>
+      <circle r="74" fill="none" stroke="#ddd" stroke-width="6"/>
+      <!-- spokes -->
+      <g stroke="#666" stroke-width="2">
+        <line x1="0" y1="0" x2="0" y2="-90"/>
+        <line x1="0" y1="0" x2="63" y2="-63"/>
+        <line x1="0" y1="0" x2="90" y2="0"/>
+        <line x1="0" y1="0" x2="63" y2="63"/>
+        <line x1="0" y1="0" x2="0" y2="90"/>
+        <line x1="0" y1="0" x2="-63" y2="63"/>
+        <line x1="0" y1="0" x2="-90" y2="0"/>
+        <line x1="0" y1="0" x2="-63" y2="-63"/>
+      </g>
+      <circle r="10" fill="#444"/>
+    </g>
+
+    <!-- Right wheel -->
+    <g transform="translate(540,420)">
+      <circle r="90" fill="none" stroke="#111" stroke-width="10"/>
+      <circle r="74" fill="none" stroke="#ddd" stroke-width="6"/>
+      <!-- spokes -->
+      <g stroke="#666" stroke-width="2">
+        <line x1="0" y1="0" x2="0" y2="-90"/>
+        <line x1="0" y1="0" x2="63" y2="-63"/>
+        <line x1="0" y1="0" x2="90" y2="0"/>
+        <line x1="0" y1="0" x2="63" y2="63"/>
+        <line x1="0" y1="0" x2="0" y2="90"/>
+        <line x1="0" y1="0" x2="-63" y2="63"/>
+        <line x1="0" y1="0" x2="-90" y2="0"/>
+        <line x1="0" y1="0" x2="-63" y2="-63"/>
+      </g>
+      <circle r="10" fill="#444"/>
+    </g>
+  </g>
+
+  <!-- Bicycle frame -->
+  <g stroke="#2b2b2b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- frame connecting hubs and seat -->
+    <path d="M260 420 L360 290 L520 280 L540 420" />
+    <!-- down tube to crank -->
+    <path d="M520 280 L400 380" />
+    <!-- seat tube to crank -->
+    <path d="M360 290 L400 380" />
+    <!-- chainstay from rear hub to crank -->
+    <path d="M260 420 L400 380" stroke-width="6" />
+  </g>
+
+  <!-- Seat -->
+  <g transform="translate(345,260)">
+    <rect x="0" y="-8" width="70" height="16" rx="6" fill="#222" />
+    <rect x="8" y="-2" width="54" height="8" rx="4" fill="#444" />
+  </g>
+
+  <!-- Handlebars -->
+  <g stroke="#2b2b2b" stroke-width="8" stroke-linecap="round" fill="none">
+    <path d="M520 280 q30 -8 44 -22" />
+    <path d="M520 280 q16 -4 12 -28" />
+    <circle cx="564" cy="250" r="8" fill="#333" stroke="none"/>
+    <circle cx="532" cy="252" r="8" fill="#333" stroke="none"/>
+  </g>
+
+  <!-- Pedal/crank -->
+  <g stroke="#333" stroke-width="6" fill="#666" stroke-linecap="round">
+    <circle cx="400" cy="380" r="16" fill="#555" />
+    <!-- left pedal -->
+    <rect x="360" y="412" width="28" height="10" rx="3" transform="rotate(-8 374 417)" fill="#2b2b2b"/>
+    <!-- right pedal -->
+    <rect x="412" y="350" width="28" height="10" rx="3" transform="rotate(8 426 355)" fill="#2b2b2b"/>
+  </g>
+
+  <!-- Pelican group -->
+  <g transform="translate(360,230)" filter="none">
+    <!-- body -->
+    <ellipse cx="0" cy="10" rx="80" ry="55" fill="#ffffff" stroke="#c9c9c9" stroke-width="3"/>
+    <!-- wing -->
+    <path d="M-10 -5 q50 20 60 40 q-40 20 -80 10 q-20 -25 -20 -40 q10 -15 20 -10" fill="#f1f1f1" stroke="#d6d6d6" stroke-width="2"/>
+    <!-- tail -->
+    <path d="M75 20 q12 8 18 18 q-18 2 -34 -6 z" fill="#e9e9e9" stroke="#d0d0d0" stroke-width="2"/>
+    <!-- neck and head -->
+    <path d="M-40 -10 q10 -36 40 -36 q30 0 44 18 q-10 2 -14 6 q-36 18 -74 12 z" fill="#fff" stroke="#cfcfcf" stroke-width="3"/>
+    <!-- head circle refinement -->
+    <circle cx="-8" cy="-28" r="28" fill="#fff" stroke="#cfcfcf" stroke-width="3"/>
+    <!-- eye -->
+    <circle cx="-2" cy="-32" r="5" fill="#111"/>
+    <circle cx="0" cy="-34" r="2" fill="#fff"/>
+
+    <!-- beak upper -->
+    <path d="M12 -18 q90 12 120 44 q-8 10 -60 18 q-36 2 -66 -16 q-4 -18 6 -42 z" fill="url(#beakGrad)" stroke="#c76c00" stroke-width="2"/>
+    <!-- beak pouch -->
+    <path d="M40 8 q56 8 84 22 q-6 16 -46 20 q-42 -6 -74 -34 q-2 -6 10 -10 z" fill="#ffd69a" stroke="#e09a2a" stroke-width="2"/>
+    <!-- beak lines -->
+    <path d="M40 10 q36 6 80 18" stroke="#c76c00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+    <!-- legs -->
+    <g stroke="#ff9b3b" stroke-width="8" stroke-linecap="round" fill="none">
+      <!-- left leg down to left pedal -->
+      <path d="M-10 38 q6 10 12 22 q8 18 12 26" />
+      <!-- right leg down to right pedal -->
+      <path d="M18 36 q6 10 14 26 q8 18 12 24" />
+    </g>
+
+    <!-- feet (stylized) -->
+    <g fill="#ff9b3b" stroke="#c46e1a" stroke-width="2">
+      <ellipse cx="360" cy="480" rx="0" ry="0" fill-opacity="0"/>
+      <!-- we'll place feet relative to whole SVG using absolute positions -->
+    </g>
+  </g>
+
+  <!-- Pelican feet placed to pedals (absolute so they align) -->
+  <g fill="#ff9b3b" stroke="#c46e1a" stroke-width="2" stroke-linejoin="round">
+    <!-- left foot on lower-left pedal (approx) -->
+    <path d="M362 422 q10 4 18 2 q-6 8 -24 6 z" transform="translate(-2,0)"/>
+    <!-- right foot on upper-right pedal -->
+    <path d="M430 358 q14 -4 22 0 q-6 10 -26 8 z" transform="translate(-10,0)"/>
+  </g>
+
+  <!-- small decorative bits to tie pelican to seat/handle -->
+  <line x1="360" y1="260" x2="376" y2="282" stroke="#999" stroke-width="2" opacity="0.4"/>
+  <line x1="500" y1="258" x2="480" y2="270" stroke="#999" stroke-width="2" opacity="0.4"/>
+
+  <!-- playful caption -->
+  <text x="42" y="42" font-family="Verdana, Geneva, sans-serif" font-size="18" fill="#206b54">Pelican on a bicycle</text>
+</svg>

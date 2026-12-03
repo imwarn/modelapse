@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Retro 80s Highway Racer</title>
+<style>
+    html,body{
+        margin:0;
+        background:#000;
+        overflow:hidden;
+        font-family:Courier, monospace;
+        color:#0f0;
+    }
+    #hud{
+        position:absolute;
+        top:8px;left:8px;
+        font-size:20px;
+        line-height:24px;
+        pointer-events:none;
+        text-shadow:0 0 4px #0f0;
+    }
+    #gameover{
+        position:absolute;
+        inset:0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex-direction:column;
+        background:rgba(0,0,0,.8);
+        color:#ff0;
+        font-size:32px;
+        font-weight:bold;
+        text-shadow:0 0 6px #ff0;
+        visibility:hidden;
+    }
+    canvas{display:block;margin:0 auto;}
+</style>
+</head>
+<body>
+<canvas id="c" width="400" height="600"></canvas>
+
+<div id="hud">
+    SCORE&nbsp;<span id="score">0</span><br>
+    SPEED&nbsp;<span id="spd">0</span>
+</div>
+
+<div id="gameover">
+    <div>CRASH !!!</div>
+    <div style="font-size:18px;margin-top:16px;">Press ENTER to Restart</div>
+</div>
+
+<script>
+/* ==== BASIC CONSTANTS ==================================================== */
+const canvas = document.getElementById('c');
+const ctx     = canvas.getContext('2d');
+
+const W = canvas.width;
+const H = canvas.height;
+
+const ROAD_W      = 260;      // width of grey asphalt
+const LANE_W      = ROAD_W/3; // three lanes
+const ROAD_X      = (W-ROAD_W)/2;
+const CAR_W       = 40;
+const CAR_H       = 70;
+const LINE_H      = 40;
+const LINE_GAP    = 30;
+
+const ACCEL       = 0.15;     // acceleration when UP pressed
+const BRAKE       = 0.25;     // decel when DOWN pressed
+const MAX_SPEED   = 18;       // "units" per frame
+const MIN_SPEED   = 4;
+
+/* ==== HUD ELEMENTS ======================================================= */
+const scoreEl = document.getElementById('score');
+const spdEl   = document.getElementById('spd');
+const overEl  = document.getElementById('gameover');
+
+/* ==== GAME STATE ========================================================= */
+let player;
+let lines;
+let enemies;
+let keys;
+let speed;
+let score;
+let playing = true;
+let lastTime=0;
+
+/* ==== OBJECT FACTORIES =================================================== */
+function newPlayer(){
+    return {
+        x: ROAD_X + LANE_W*1 + (LANE_W-CAR_W)/2, // start middle lane
+        y: H - CAR_H - 20,
+        w: CAR_W,
+        h: CAR_H,
+        color:'#e22'
+    };
+}
+
+function newEnemy(lane, offsetY= -CAR_H){
+    return {
+        x: ROAD_X + LANE_W*lane + (LANE_W-CAR_W)/2,
+        y: offsetY,
+        w: CAR_W,
+        h: CAR_H,
+        color: ['#39f','#fc3','#f3f','#3ff','#f66'][Math.floor(Math.random()*5)]
+    };
+}
+
+function init(){
+    player = newPlayer();
+    lines = [];
+    for(let y=-LINE_H; y<H+LINE_H; y+=LINE_H+LINE_GAP){
+        lines.push({x:W/2-5,y});
+    }
+    enemies=[];
+    keys = {ArrowLeft:false,ArrowRight:false,ArrowUp:false,ArrowDown:false};
+    speed = 8;
+    score = 0;
+    playing = true;
+    overEl.style.visibility='hidden';
+    window.requestAnimationFrame(loop);
+}
+
+/* ==== INPUT HANDLERS ===================================================== */
+window.addEventListener('keydown',e=>{
+    if(playing){
+        if(keys.hasOwnProperty(e.code)) keys[e.code]=true;
+    }else if(e.code==='Enter'){
+        init();
+    }
+});
+window.addEventListener('keyup',e=>{
+    if(keys.hasOwnProperty(e.code)) keys[e.code]=false;
+});
+
+/* ==== MAIN LOOP ========================================================== */
+function loop(timestamp){
+    const dt = (timestamp-lastTime)||16;
+    lastTime = timestamp;
+    if(!playing) return;
+
+    update(dt/16); // normalize to ~60fps units
+    render();
+    window.requestAnimationFrame(loop);
+}
+
+/* ==== UPDATE ============================================================= */
+function update(step){
+    // speed changes
+    if(keys.ArrowUp)   speed = Math.min(speed+ACCEL*step, MAX_SPEED);
+    else               speed = Math.max(speed-0.05*step, MIN_SPEED); // friction
+    if(keys.ArrowDown) speed = Math.max(speed-BRAKE*step, MIN_SPEED);
+
+    // left / right
+    let dx = 0;
+    if(keys.ArrowLeft)  dx = -7*step;
+    if(keys.ArrowRight) dx =  7*step;
+    player.x = Math.max(ROAD_X, Math.min(player.x+dx, ROAD_X+ROAD_W-player.w));
+
+    // move road lines
+    for(let l of lines){
+        l.y += speed*step;
+        if(l.y > H) l.y = -LINE_H - LINE_GAP;
+    }
+
+    // spawn enemies
+    if(enemies.length<6 && Math.random()<0.02*step){
+        let lane = Math.floor(Math.random()*3);
+        // ensure not spawning directly over another enemy
+        if(!enemies.some(e=> e.lane===lane && e.y<150)){
+            let e=newEnemy(lane);
+            e.lane=lane;
+            enemies.push(e);
+        }
+    }
+
+    // move enemies & check collisions
+    for(let i=enemies.length-1;i>=0;i--){
+        let e=enemies[i];
+        e.y += speed*step;
+        if(e.y > H+CAR_H) enemies.splice(i,1); // passed
+        // collision
+        if(rectHit(player,e)){
+            playing=false;
+            overEl.style.visibility='visible';
+        }
+    }
+
+    // score increases with distance
+    score += speed*step*0.5;
+    scoreEl.textContent = Math.floor(score).toString().padStart(6,'0');
+    spdEl.textContent   = Math.floor(speed*10).toString(); // pseudo km/h
+}
+
+function rectHit(a,b){
+    return !(a.x+a.w < b.x || a.x > b.x+b.w || a.y+a.h < b.y || a.y > b.y+b.h);
+}
+
+/* ==== RENDER ============================================================= */
+function render(){
+    // clear
+    ctx.fillStyle='#060';
+    ctx.fillRect(0,0,W,H);
+
+    // road
+    ctx.fillStyle='#444';
+    ctx.fillRect(ROAD_X,0,ROAD_W,H);
+
+    // roadside glow
+    ctx.fillStyle='#0a0';
+    ctx.fillRect(ROAD_X-6,0,6,H);
+    ctx.fillRect(ROAD_X+ROAD_W,0,6,H);
+
+    // dashed center lines
+    ctx.fillStyle='#fff';
+    for(let l of lines){
+        ctx.fillRect(l.x,l.y,10,LINE_H);
+    }
+
+    // enemies
+    for(let e of enemies){
+        drawCar(e);
+    }
+
+    // player
+    drawCar(player,true);
+}
+
+function drawCar(car,isPlayer=false){
+    // body
+    ctx.fillStyle=car.color;
+    ctx.fillRect(car.x,car.y,car.w,car.h);
+
+    // windshield
+    ctx.fillStyle=isPlayer?'#0ff':'#fff';
+    ctx.fillRect(car.x+6,car.y+10,car.w-12,car.h/4);
+
+    // rear window
+    ctx.fillRect(car.x+6,car.y+car.h-18,car.w-12,8);
+}
+
+/* ==== START ============================================================== */
+init();
+</script>
+</body>
+</html>

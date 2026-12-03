@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>1980s Retro Highway Racer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #000;
+      font-family: "Press Start 2P", monospace, sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+    /* Simple pixel-art vibe font fallback if not available */
+    @font-face {
+      font-family: "Press Start 2P";
+      src: local("Press Start 2P"), local("PressStart2P"), url(data:font/woff2;base64,AACAA... placeholder ...) format("woff2");
+      /* Note: No external assets are used. This is a fallback hint; actual font may vary by user. */
+    }
+    #game {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      touch-action: none;
+      outline: none;
+      /* Prevent selection on double-click / right-click */
+      user-select: none;
+    }
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .panel {
+      text-align: center;
+      padding: 20px 28px;
+      background: rgba(0,0,0,0.55);
+      border: 2px solid rgba(255,255,255,0.25);
+      border-radius: 6px;
+      max-width: 90vw;
+      color: #fff;
+      font-family: monospace;
+      text-shadow: 0 1px 0 #000;
+      pointer-events: auto;
+    }
+    .panel h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      letter-spacing: 2px;
+    }
+    .panel p {
+      margin: 6px 0;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+    .hint {
+      opacity: 0.8;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <div class="panel" id="startPanel">
+      <h1>1980s RETRO HIGHWAY</h1>
+      <p>Use Arrow Keys or WASD to steer left/right. Up to accelerate.</p>
+      <p>Press Enter to Start</p>
+      <div class="hint">Tip: Dodge the neon cars, collect distance!</div>
+    </div>
+
+    <div class="panel" id="overPanel" style="display:none;">
+      <h1>GAME OVER</h1>
+      <p id="finalScore">Score: 0</p>
+      <p>Press Enter to Restart</p>
+    </div>
+  </div>
+
+  <script>
+    // 1980s retro highway racer - single-file, no assets
+
+    (function() {
+      const canvas = document.getElementById('game');
+      const ctx = canvas.getContext('2d');
+      const overlay = document.getElementById('overlay');
+      const startPanel = document.getElementById('startPanel');
+      const overPanel = document.getElementById('overPanel');
+      const finalScoreEl = document.getElementById('finalScore');
+
+      // State
+      let W = 0, H = 0;
+      let horizon = 0;
+      let bottom = 0;
+      let roadWidthTop = 0;
+      let roadWidthBottom = 0;
+
+      let keys = {};
+      let playing = false;
+      let gameOver = false;
+
+      // Player
+      const player = {
+        xNorm: 0,       // -1..1 relative to road center, for lateral position
+        w: 64,
+        h: 28,
+        color: '#ff2d2d',
+        speed: 0,
+        accel: 520,
+        maxSpeed: 900,
+        decel: 520
+      };
+
+      // Obstacles
+      const obstacles = [];
+
+      // Road aesthetics
+      const BG = { top: '#0a0b1a', mid: '#1a2a5a', bot: '#0a0a0a' };
+
+      // Gameplay
+      let spawnTimer = 0;
+      let score = 0;
+      let highScore = 0;
+
+      // Timing
+      let lastTime = performance.now();
+
+      // Utility
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+      // Resize handling (retina-friendly)
+      function resize() {
+        const dpr = Math.max(1, window.devicePixelRatio || 1);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        W = w; H = h;
+
+        // Road geometry adapts to screen
+        horizon = H * 0.28;
+        bottom = H;
+        roadWidthTop = W * 0.18;
+        roadWidthBottom = W * 0.88;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Input
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat) return;
+        keys[e.code] = true;
+
+        if (e.code === 'Enter') {
+          if (!playing) {
+            startGame();
+          } else if (gameOver) {
+            startGame();
+          }
+        }
+      });
+      window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+      // Start / Reset
+      function startGame() {
+        // reset world
+        player.xNorm = 0;
+        player.speed = 0;
+        score = 0;
+        obstacles.length = 0;
+        spawnTimer = 0;
+        gameOver = false;
+        playing = true;
+        overlay.style.pointerEvents = 'none';
+        startPanel.style.display = 'none';
+        overPanel.style.display = 'none';
+        overlay.style.display = 'block';
+        overlay.style.opacity = '1';
+        // hide the start panel visually
+        document.getElementById('startPanel').style.display = 'none';
+        // Ensure overlay exists for HUD
+        overlay.style.display = 'block';
+        overlay.style.opacity = '1';
+      }
+
+      // Draw helpers
+      function roadColor(depth) {
+        // subtle shading with depth (0 at horizon, 1 at bottom)
+        const t = depth;
+        // blend between two greys to give metallic road vibe
+        const r = Math.floor(40 + t * 80);
+        const g = Math.floor(40 + t * 90);
+        const b = Math.floor(40 + t * 60);
+        return `rgb(${r},${g},${b})`;
+      }
+
+      // Game loop
+      function loop(now) {
+        const dt = Math.min(0.033, (now - lastTime) / 1000);
+        lastTime = now;
+
+        update(dt);
+        draw();
+
+        requestAnimationFrame(loop);
+      }
+
+      // Update game logic
+      function update(dt) {
+        if (!playing) return;
+
+        // Player input - horizontal movement
+        let inputDX = 0;
+        if (keys['ArrowLeft'] || keys['KeyA']) inputDX -= 1;
+        if (keys['ArrowRight'] || keys['KeyD']) inputDX += 1;
+        if (inputDX !== 0) {
+          player.xNorm += inputDX * 1.4 * dt;
+        } else {
+          // gentle spring back toward center when not pressing
+          player.xNorm *= 0.92;
+        }
+        player.xNorm = clamp(player.xNorm, -1, 1);
+
+        // Acceleration / braking
+        if (keys['ArrowUp'] || keys['KeyW'] || keys['Space']) {
+          player.speed += player.accel * dt;
+        } else {
+          player.speed -= player.decel * dt;
+        }
+        player.speed = clamp(player.speed, 0, player.maxSpeed);
+
+        // Score over distance
+        score += player.speed * dt * 0.08;
+
+        // Spawn obstacles
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnObstacle();
+          spawnTimer = 0.6 + Math.random() * 0.9;
+        }
+
+        // Move obstacles toward the player (down the screen)
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const o = obstacles[i];
+          o.y += player.speed * dt * 0.9; // perspective-feel: faster as you go
+          if (o.y > bottom + 60) {
+            obstacles.splice(i, 1);
+          }
+        }
+
+        // Collision detection
+        const playerScreenX = W * 0.5 + player.xNorm * (roadWidthBottom * 0.5);
+        const playerScreenY = H - 100;
+        for (let i = 0; i < obstacles.length; i++) {
+          const o = obstacles[i];
+          // compute obstacle screen X depending on its lane and depth
+          const depth = clamp((o.y - horizon) / (bottom - horizon), 0, 1);
+          const roadWAtY = roadWidthTop + (roadWidthBottom - roadWidthTop) * depth;
+          const offsetLeftRight = {
+            '-1': -roadWAtY * 0.25,
+            '0': 0,
+            '1': roadWAtY * 0.25
+          };
+          const oX = W * 0.5 + offsetLeftRight[String(o.lane)];
+          // collision if close in both axes
+          const distX = Math.abs(playerScreenX - oX);
+          const distY = Math.abs(playerScreenY - o.y);
+          if (distX < (player.w * 0.5 + o.w * 0.5) && distY < (player.h * 0.5 + o.h * 0.5)) {
+            // Game over
+            gameOver = true;
+            playing = false;
+            highScore = Math.max(highScore, Math.floor(score));
+            finalScoreEl.textContent = "Score: " + Math.floor(score);
+            overPanel.style.display = 'block';
+            document.getElementById('startPanel').style.display = 'none';
+            overlay.style.display = 'block';
+            // reset overlay to show game over
+            return;
+          }
+        }
+
+        // Prepare for next frame: if game just ended, loop will exit early
+      }
+
+      function spawnObstacle() {
+        // Three lanes: -1 (left), 0 (center), 1 (right)
+        const lanes = [-1, 0, 1];
+        const lane = lanes[Math.floor(Math.random() * lanes.length)];
+        const o = {
+          y: horizon - (40 + Math.random() * 300), // start above horizon to enter screen
+          w: 42 + Math.floor(Math.random() * 10),
+          h: 26,
+          lane: lane,
+          color: lane === -1 ? '#66ff99' : lane === 0 ? '#a0a0ff' : '#ff66cc'
+        };
+        obstacles.push(o);
+      }
+
+      // Draw game world
+      function draw() {
+        // Background sky gradient
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, W, H);
+
+        // Simple gradient sky
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+        skyGrad.addColorStop(0.0, '#0a2a4a');
+        skyGrad.addColorStop(0.28, '#0a1a2a');
+        skyGrad.addColorStop(1.0, '#0a0a0a');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Horizon line (soft)
+        const horizonY = horizon;
+        ctx.fillStyle = 'rgba(0,0,0,0.15)';
+        ctx.fillRect(0, horizonY, W, 2);
+
+        // Draw the road as a series of horizontal stripes to create perspective
+        for (let y = horizon; y <= bottom; y++) {
+          const t = (y - horizon) / (bottom - horizon);
+          const roadW = roadWidthTop + (roadWidthBottom - roadWidthTop) * t;
+          const leftX = Math.round(W * 0.5 - roadW * 0.5);
+          const rightX = Math.round(W * 0.5 + roadW * 0.5);
+          // Road color shading
+          ctx.fillStyle = roadColor(t);
+          ctx.fillRect(leftX, y, rightX - leftX, 1);
+        }
+
+        // Optional center dashed line (perspective-style)
+        ctx.fillStyle = '#fff';
+        const dashEvery = 22;
+        for (let y = horizon; y <= bottom; y += dashEvery) {
+          // dash length scales a bit with depth
+          const t = (y - horizon) / (bottom - horizon);
+          const roadW = roadWidthTop + (roadWidthBottom - roadWidthTop) * t;
+          const dashW = Math.max(6, roadW * 0.04);
+          const cx = Math.round(W * 0.5);
+          ctx.fillRect(cx - dashW * 0.5, y, dashW, 2);
+        }
+
+        // Draw obstacles (other cars)
+        for (let i = 0; i < obstacles.length; i++) {
+          const o = obstacles[i];
+          const depth = clamp((o.y - horizon) / (bottom - horizon), 0, 1);
+          const roadWAtY = roadWidthTop + (roadWidthBottom - roadWidthTop) * depth;
+          const oX = W * 0.5 + ([-roadWAtY * 0.25, 0, roadWAtY * 0.25][o.lane + 1] || 0);
+          const oY = o.y;
+
+          ctx.fillStyle = o.color;
+          ctx.fillRect(oX - o.w * 0.5, oY - o.h * 0.5, o.w, o.h);
+        }
+
+        // Draw player car
+        const playerX = W * 0.5 + player.xNorm * (roadWidthBottom * 0.5);
+        const playerY = H - 100;
+        ctx.fillStyle = player.color;
+        ctx.fillRect(playerX - player.w * 0.5, playerY - player.h * 0.5, player.w, player.h);
+
+        // HUD (score, speed)
+        ctx.font = '16px monospace';
+        ctx.fillStyle = '#fff';
+        ctx.fillText('Score: ' + Math.floor(score), 18, 24);
+        ctx.fillText('Speed: ' + Math.floor(player.speed) + ' px/s', 18, 44);
+
+        // Speed bar (visual)
+        const barX = 18, barY = 52, barW = Math.min(240, W * 0.25), barH = 8;
+        ctx.fillStyle = '#333';
+        ctx.fillRect(barX, barY, barW, barH);
+        const pct = player.speed / player.maxSpeed;
+        ctx.fillStyle = '#0f9';
+        ctx.fillRect(barX, barY, barW * clamp(pct, 0, 1), barH);
+
+        // Overlay vignette to enhance retro feel
+        const vignette = ctx.createRadialGradient(W/2, H/2, Math.min(W,H)*0.2, W/2, H/2, Math.max(W,H)*0.6);
+        vignette.addColorStop(0, 'rgba(0,0,0,0)');
+        vignette.addColorStop(1, 'rgba(0,0,0,0.25)');
+        ctx.fillStyle = vignette;
+        ctx.fillRect(0,0,W,H);
+      }
+
+      // Init: show start screen
+      function showStart() {
+        playing = false;
+        gameOver = false;
+        startPanel.style.display = 'block';
+        overPanel.style.display = 'none';
+        overlay.style.display = 'block';
+        overlay.style.pointerEvents = 'none';
+        finalScoreEl.textContent = 'Score: 0';
+      }
+
+      // Start
+      showStart();
+      requestAnimationFrame(loop);
+      // Keyboard hint: Enter to start
+      // Actual start happens on Enter pressed
+
+      // Expose a couple of controls for accessibility (optional)
+      window.startRetroRacer = startGame;
+    })();
+  </script>
+</body>
+</html>

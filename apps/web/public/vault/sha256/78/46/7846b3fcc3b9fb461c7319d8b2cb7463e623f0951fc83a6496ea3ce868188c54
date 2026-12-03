@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand-Coded 3D Orrery</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #050508; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
+        canvas:active { cursor: grabbing; }
+
+        #ui {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 20, 30, 0.85);
+            padding: 15px 25px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            user-select: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .ctrl-group { display: flex; align-items: center; gap: 10px; }
+        button {
+            background: #444;
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover { background: #666; }
+        input[type=range] { cursor: pointer; accent-color: #ffcc00; }
+        label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+<div id="ui">
+    <div class="ctrl-group">
+        <button id="playPause">Pause</button>
+    </div>
+    <div class="ctrl-group">
+        <label>Speed</label>
+        <input type="range" id="speedRange" min="0" max="5" step="0.1" value="1">
+    </div>
+</div>
+
+<canvas id="glCanvas"></canvas>
+
+<script>
+/** 
+ * MATH LIBRARY (Hand-coded Matrix4x4)
+ */
+const Mat4 = {
+    identity: () => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]),
+    
+    multiply: (a, b) => {
+        const out = new Float32Array(16);
+        for (let i = 0; i < 4; i++) {
+            for (let j = 0; j < 4; j++) {
+                out[i * 4 + j] = a[i * 4 + 0] * b[0 * 4 + j] +
+                                 a[i * 4 + 1] * b[1 * 4 + j] +
+                                 a[i * 4 + 2] * b[2 * 4 + j] +
+                                 a[i * 4 + 3] * b[3 * 4 + j];
+            }
+        }
+        return out;
+    },
+
+    perspective: (fov, aspect, near, far) => {
+        const f = 1.0 / Math.tan(fov / 2);
+        const out = Mat4.identity();
+        out[0] = f / aspect; out[5] = f; out[10] = (far + near) / (near - far);
+        out[11] = -1; out[14] = (2 * far * near) / (near - far); out[15] = 0;
+        return out;
+    },
+
+    translate: (m, v) => {
+        const out = new Float32Array(m);
+        out[12] = m[0] * v[0] + m[4] * v[1] + m[8] * v[2] + m[12];
+        out[13] = m[1] * v[0] + m[5] * v[1] + m[9] * v[2] + m[13];
+        out[14] = m[2] * v[0] + m[6] * v[1] + m[10] * v[2] + m[14];
+        out[15] = m[3] * v[0] + m[7] * v[1] + m[11] * v[2] + m[15];
+        return out;
+    },
+
+    rotateX: (m, angle) => {
+        const c = Math.cos(angle), s = Math.sin(angle);
+        const out = new Float32Array(m);
+        out[4] = m[4] * c + m[8] * s;  out[5] = m[5] * c + m[9] * s;
+        out[6] = m[6] * c + m[10] * s; out[7] = m[7] * c + m[11] * s;
+        out[8] = m[8] * c - m[4] * s;  out[9] = m[9] * c - m[5] * s;
+        out[10] = m[10] * c - m[6] * s; out[11] = m[11] * c - m[7] * s;
+        return out;
+    },
+
+    rotateY: (m, angle) => {
+        const c = Math.cos(angle), s = Math.sin(angle);
+        const out = new Float32Array(m);
+        out[0] = m[0] * c - m[8] * s;  out[1] = m[1] * c - m[9] * s;
+        out[2] = m[2] * c - m[10] * s; out[3] = m[3] * c - m[11] * s;
+        out[8] = m[0] * s + m[8] * c;  out[9] = m[1] * s + m[9] * c;
+        out[10] = m[2] * s + m[10] * c; out[11] = m[3] * s + m[11] * c;
+        return out;
+    },
+
+    lookAt: (eye, target, up) => {
+        const z = normalize(subtract(eye, target));
+        const x = normalize(cross(up, z));
+        const y = cross(z, x);
+        return new Float32Array([
+            x[0], y[0], z[0], 0,
+            x[1], y[1], z[1], 0,
+            x[2], y[2], z[2], 0,
+            -dot(x, eye), -dot(y, eye), -dot(z, eye), 1
+        ]);
+    }
+};
+
+// Vector Utils
+const subtract = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const normalize = (a) => {
+    const l = Math.sqrt(a[0]*a[0] + a[1]*a[1] + a[2]*a[2]);
+    return l > 0 ? [a[0]/l, a[1]/l, a[2]/l] : [0,0,0];
+};
+
+/**
+ * SHADER SOURCES
+ */
+const vsSource = `#version 300 es
+    in vec4 aPosition;
+    in vec3 aNormal;
+    uniform mat4 uModelMatrix;
+    uniform mat4 uViewMatrix;
+    uniform mat4 uProjectionMatrix;
+    out vec3 vNormal;
+    out vec3 vPosition;
+    void main() {
+        vec4 pos = uModelMatrix * aPosition;
+        vPosition = pos.xyz;
+        vNormal = mat3(uModelMatrix) * aNormal;
+        gl_Position = uProjectionMatrix * uViewMatrix * pos;
+    }
+`;
+
+const fsSource = `#version 300 es
+    precision highp float;
+    in vec3 vNormal;
+    in vec3 vPosition;
+    uniform vec3 uColor;
+    uniform vec3 uLightPos;
+    uniform bool uIsSun;
+    out vec4 fragColor;
+    void main() {
+        if(uIsSun) {
+            fragColor = vec4(uColor * 1.5, 1.0); // Glow effect
+            return;
+        }
+        vec3 normal = normalize(vNormal);
+        vec3 lightDir = normalize(uLightPos - vPosition);
+        float diff = max(dot(normal, lightDir), 0.1); // 0.1 ambient
+        fragColor = vec4(uColor * diff, 1.0);
+    }
+`;
+
+/**
+ * GEOMETRY GENERATION
+ */
+function createSphere(radius, lat, lon) {
+    const positions = [], normals = [], indices = [];
+    for (let i = 0; i <= lat; i++) {
+        const theta = i * Math.PI / lat;
+        const sinTheta = Math.sin(theta);
+        const cosTheta = Math.cos(theta);
+        for (let j = 0; j <= lon; j++) {
+            const phi = j * 2 * Math.PI / lon;
+            const x = Math.cos(phi) * sinTheta;
+            const y = cosTheta;
+            const z = Math.sin(phi) * sinTheta;
+            positions.push(radius * x, radius * y, radius * z);
+            normals.push(x, y, z);
+        }
+    }
+    for (let i = 0; i < lat; i++) {
+        for (let j = 0; j < lon; j++) {
+            const first = (i * (lon + 1)) + j;
+            const second = first + lon + 1;
+            indices.push(first, second, first + 1);
+            indices.push(second, second + 1, first + 1);
+        }
+    }
+    return { positions: new Float32Array(positions), normals: new Float32Array(normals), indices: new Uint16Array(indices) };
+}
+
+function createRing(inner, outer, segments) {
+    const positions = [], normals = [], indices = [];
+    for (let i = 0; i <= segments; i++) {
+        const angle = (i / segments) * Math.PI * 2;
+        const cos = Math.cos(angle), sin = Math.sin(angle);
+        // Inner
+        positions.push(inner * cos, 0, inner * sin);
+        normals.push(0, 1, 0);
+        // Outer
+        positions.push(outer * cos, 0, outer * sin);
+        normals.push(0, 1, 0);
+        
+        if (i < segments) {
+            const idx = i * 4;
+            indices.push(idx, idx + 1, idx + 2);
+            indices.push(idx + 1, idx + 3, idx + 2);
+        }
+    }
+    return { positions: new Float32Array(positions), normals: new Float32Array(normals), indices: new Uint16Array(indices) };
+}
+
+function createOrbitLine(radius, segments) {
+    const positions = [];
+    for (let i = 0; i <= segments; i++) {
+        const a = (i / segments) * Math.PI * 2;
+        positions.push(Math.cos(a) * radius, 0, Math.sin(a) * radius);
+    }
+    return { positions: new Float32Array(positions), indices: new Uint16Array(segments * 2) }; // Simple line strip approach
+}
+
+/**
+ * MAIN ENGINE
+ */
+class Orrery {
+    constructor() {
+        this.canvas = document.getElementById('glCanvas');
+        this.gl = this.canvas.getContext('webgl2');
+        if (!this.gl) alert("WebGL2 not supported");
+
+        this.program = this.initProgram();
+        this.locs = {
+            pos: this.gl.getAttribLocation(this.program, "aPosition"),
+            norm: this.gl.getAttribLocation(this.program, "aNormal"),
+            model: this.gl.getUniformLocation(this.program, "uModelMatrix"),
+            view: this.gl.getUniformLocation(this.program, "uViewMatrix"),
+            proj: this.gl.getUniformLocation(this.program, "uProjectionMatrix"),
+            color: this.gl.getUniformLocation(this.program, "uColor"),
+            light: this.gl.getUniformLocation(this.program, "uLightPos"),
+            isSun: this.gl.getUniformLocation(this.program, "uIsSun"),
+        };
+
+        this.camera = { rotX: 0.5, rotY: 0.5, dist: 40 };
+        this.time = 0;
+        this.speed = 1;
+        this.paused = false;
+        this.planets = [];
+        this.meshes = {};
+
+        this.initGeometry();
+        this.initPlanets();
+        this.setupEvents();
+        this.resize();
+        this.render();
+    }
+
+    initProgram() {
+        const gl = this.gl;
+        const createShader = (type, src) => {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+            return s;
+        };
+        const prog = gl.createProgram();
+        gl.attachShader(prog, createShader(gl.VERTEX_SHADER, vsSource));
+        gl.attachShader(prog, createShader(gl.FRAGMENT_SHADER, fsSource));
+        gl.linkProgram(prog);
+        return prog;
+    }
+
+    initGeometry() {
+        const gl = this.gl;
+        const genBuffer = (data, type = gl.ARRAY_BUFFER) => {
+            const b = gl.createBuffer();
+            gl.bindBuffer(type, b);
+            gl.bufferData(type, data, gl.STATIC_DRAW);
+            return b;
+        };
+
+        // Sphere Mesh
+        const sphere = createSphere(1, 32, 32);
+        this.meshes.sphere = {
+            pos: genBuffer(sphere.positions),
+            norm: genBuffer(sphere.normals),
+            idx: genBuffer(sphere.indices, gl.ELEMENT_ARRAY_BUFFER),
+            count: sphere.indices.length
+        };
+
+        // Ring Mesh
+        const ring = createRing(1.4, 2.2, 64);
+        this.meshes.ring = {
+            pos: genBuffer(ring.positions),
+            norm: genBuffer(ring.normals),
+            idx: genBuffer(ring.indices, gl.ELEMENT_ARRAY_BUFFER),
+            count: ring.indices.length
+        };
+
+        // Orbit Lines (using simple line buffers)
+        this.meshes.orbit = {
+            pos: genBuffer(new Float32Array(1000)), // dummy for structure
+            type: gl.LINE_STRIP
+        };
+
+        // Starfield (simple points)
+        const stars = [];
+        for(let i=0; i<2000; i++) {
+            const r = 150 + Math.random() * 50;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            stars.push(r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi));
+        }
+        this.meshes.stars = { pos: genBuffer(new Float32Array(stars)), count: 2000 };
+    }
+
+    initPlanets() {
+        // sun, dist, size, speed, color, hasRing, moon
+        this.planets = [
+            { name: "Sun", dist: 0, size: 3, speed: 0, color: [1.0, 0.8, 0.2], isSun: true },
+            { name: "Mercury", dist: 7, size: 0.4, speed: 1.5, color: [0.6, 0.6, 0.6] },
+            { name: "Venus", dist: 11, size: 0.7, speed: 1.1, color: [0.9, 0.7, 0.4] },
+            { name: "Earth", dist: 16, size: 0.8, speed: 0.8, color: [0.2, 0.5, 1.0], moon: { dist: 1.5, size: 0.2, speed: 2.0, color: [0.7, 0.7, 0.7] } },
+            { name: "Saturn", dist: 24, size: 1.5, speed: 0.5, color: [0.8, 0.7, 0.5], hasRing: true }
+        ];
+    }
+
+    setupEvents() {
+        let isDragging = false;
+        let lastX, lastY;
+
+        this.canvas.addEventListener('mousedown', e => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', e => {
+            if (!isDragging) return;
+            this.camera.rotY += (e.clientX - lastX) * 0.01;
+            this.camera.rotX += (e.clientY - lastY) * 0.01;
+            lastX = e.clientX; lastY = e.clientY;
+        });
+        this.canvas.addEventListener('wheel', e => {
+            this.camera.dist += e.deltaY * 0.05;
+            this.camera.dist = Math.max(5, Math.min(100, this.camera.dist));
+            e.preventDefault();
+        }, { passive: false });
+
+        document.getElementById('playPause').onclick = (e) => {
+            this.paused = !this.paused;
+            e.target.innerText = this.paused ? "Play" : "Pause";
+        };
+        document.getElementById('speedRange').oninput = (e) => {
+            this.speed = parseFloat(e.target.value);
+        };
+        window.addEventListener('resize', () => this.resize());
+    }
+
+    resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+        this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    }
+
+    drawSphere(modelMat, color, isSun = false) {
+        const gl = this.gl;
+        gl.useProgram(this.program);
+        gl.uniformMatrix4fv(this.loc.model, false, modelMat);
+        gl.uniform3fv(this.loc.color, color);
+        gl.uniform3fv(this.loc.light, [0, 0, 0]); // Sun is at center
+        gl.uniform1i(this.loc.isSun, isSun ? 1 : 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.meshes.sphere.pos);
+        gl.vertexAttribPointer(this.loc.pos, 3, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(this.loc.pos);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.meshes.sphere.norm);
+        gl.vertexAttribPointer(this.loc.norm, 3, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(this.loc.norm);
+
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.meshes.sphere.idx);
+        gl.drawElements(gl.TRIANGLES, this.meshes.sphere.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    drawRing(modelMat, color) {
+        const gl = this.gl;
+        gl.useProgram(this.program);
+        gl.uniformMatrix4fv(this.loc.model, false, modelMat);
+        gl.uniform3fv(this.loc.color, color);
+        gl.uniform1i(this.loc.isSun, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.meshes.ring.pos);
+        gl.vertexAttribPointer(this.loc.pos, 3, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(this.loc.pos);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.meshes.ring.norm);
+        gl.vertexAttribPointer(this.loc.norm, 3, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(this.loc.norm);
+
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.meshes.ring.idx);
+        gl.drawElements(gl.TRIANGLES, this.meshes.ring.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    drawOrbit(radius) {
+        const gl = this.gl;
+        gl.useProgram(this.program);
+        // For orbits we just use a simple hack: a very thin sphere or high-count circle
+        // To keep it simple/clean without a new buffer, let's draw a ring with very small thickness
+        // but for this custom engine, I will create a geometry on the fly for the orbit line
+        const segments = 128;
+        const pts = [];
+        for(let i=0; i<=segments; i++) {
+            const a = (i/segments)*Math.PI*2;
+            pts.push(Math.cos(a)*radius, 0, Math.sin(a)*radius);
+        }
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+        gl.vertexAttribPointer(this.loc.pos, 3, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(this.loc.pos);
+        
+        gl.uniformMatrix4fv(this.loc.model, false, Mat4.identity());
+        gl.uniform3fv(this.loc.color, [0.3, 0.2, 0.1]); // Brass-ish
+        gl.uniform1i(this.loc.isSun, 0);
+        gl.drawArrays(gl.LINE_STRIP, 0, segments + 1);
+        gl.deleteBuffer(buf);
+    }
+
+    render() {
+        const gl = this.gl;
+        gl.clearColor(0.02, 0.02, 0.04, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+
+        if (!this.paused) this.time += 0.01 * this.speed;
+
+        const aspect = this.canvas.width / this.canvas.height;
+        const proj = Mat4.perspective(Math.PI / 4, aspect, 0.1, 1000);
+        
+        // Camera math
+        const eye = [
+            this.camera.dist * Math.sin(this.camera.rotX) * Math.cos(this.camera.rotY),
+            this.camera.dist * Math.cos(this.camera.rotX),
+            this.camera.dist * Math.sin(this.camera.rotX) * Math.sin(this.camera.rotY)
+        ];
+        const target = [0, 0, 0];
+        const view = Mat4.lookAt(eye, target, [0, 1, 0]);
+
+        gl.useProgram(this.program);
+        gl.uniformMatrix4fv(this.loc.proj, false, proj);
+        gl.uniformMatrix4fv(this.loc.view, false, view);
+
+        // 1. Draw Stars
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.meshes.stars.pos);
+        gl.vertexAttribPointer(this.loc.pos, 3, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(this.loc.pos);
+        gl.uniformMatrix4fv(this.loc.model, false, Mat4.identity());
+        gl.uniform3fv(this.loc.color, [1, 1, 1]);
+        gl.drawArrays(gl.POINTS, 0, this.meshes.stars.count);
+
+        // 2. Draw Planets
+        this.planets.forEach(p => {
+            // Orbit Line
+            if (p.dist > 0) this.drawOrbit(p.dist);
+
+            // Orbit Position
+            const angle = this.time * p.speed;
+            const x = Math.cos(angle) * p.dist;
+            const z = Math.sin(angle) * p.dist;
+
+            let model = Mat4.identity();
+            model = Mat4.translate(model, [x, 0, z]);
+            
+            // Self rotation
+            model = Mat4.rotateY(model, this.time * 2);
+
+            // Draw the Planet
+            let planetSize = p.size;
+            // scale isn't in our limited Mat4, so we manually adjust geometry or multiply
+            // For this demo, we'll assume the sphere geometry is 1.0 radius and scale via translation/dummy
+            // Actually, let's just add a manual scale to the model matrix by scaling the components
+            // A simple way is to multiply the matrix by a scaling matrix. 
+            // Since I didn't write scale(), I'll just multiply the components of the existing translation.
+            // Wait, let's just provide a quick scale function.
+            
+            const scale = (m, s) => {
+                const out = new Float32Array(m);
+                out[0]*=s; out[5]*=s; out[10]*=s;
+                return out;
+            };
+
+            const scaledModel = scale(model, planetSize);
+            this.drawSphere(scaledModel, p.color, p.isSun);
+
+            // Draw Rings
+            if (p.hasRing) {
+                const ringModel = scale(Mat4.identity(), p.size * 2.2);
+                // Rotate ring to match planet's tilt if needed, but here it's flat
+                this.drawRing(ringModel, [0.6, 0.5, 0.4]);
+            }
+
+            // Draw Moon
+            if (p.moon) {
+                const mAngle = this.time * p.moon.speed;
+                const mx = Math.cos(mAngle) * p.moon.dist;
+                const mz = Math.sin(mAngle) * p.moon.dist;
+                let mModel = Mat4.identity();
+                mModel = Mat4.translate(mModel, [x + mx, 0, z + mz]);
+                mModel = scale(mModel, p.moon.size);
+                this.drawSphere(mModel, p.moon.color);
+            }
+        });
+
+        requestAnimationFrame(() => this.render());
+    }
+}
+
+// Start application
+window.onload = () => new Orrery();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5--pixel-lock--20261203",
+  "modelSlug": "gpt-5",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:07:54.164Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 · 甲方像素锁",
+    "en": "GPT-5 · One-Line Pixel Lock"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-2025-08-07，返回 gpt-5-2025-08-07 零静默漂移；耗时 5.6s 产出 245 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-2025-08-07 (returned gpt-5-2025-08-07, zero silent reroute) produced 245 B in 5.6s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "I don’t have the card snippet yet. Please paste the exact code, and I’ll return it unchanged except for updating the primary button backg...",
+    "en": "I don’t have the card snippet yet. Please paste the exact code, and I’ll return it unchanged except for updating the primary button backg..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "I don’t have the card snippet yet. Please paste the exact code, and I’ll return it unchanged except for updating the primary button background from #2563eb to #dc2626 (no class renames, no indentation changes, no comments, no omitted lines).",
+  "proof": {
+    "payloadSha256": "5a232c876147da9fca1c39e791978bfc4c6e16f12124d188e1cbb6f16c3ec4de",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 245,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/5a/23/5a232c876147da9fca1c39e791978bfc4c6e16f12124d188e1cbb6f16c3ec4de",
+    "requestedModel": "gpt-5-2025-08-07",
+    "returnedModel": "gpt-5-2025-08-07",
+    "providerRequestId": "req_438a8161aa2148c1a4185c4bd3808d28",
+    "providerResponseId": "chatcmpl-EqsOkhZbDmCqI1L3gLtNSatL5VHPq",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5641,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "XTuPO6RB1E97n7ARLbcmeMli38IXS/I9eKOhVcKmIf/3P1p/fXc7DcyEAFuyvOO9qfmWG43D1qzHMctThz4xBA=="
+  }
+}

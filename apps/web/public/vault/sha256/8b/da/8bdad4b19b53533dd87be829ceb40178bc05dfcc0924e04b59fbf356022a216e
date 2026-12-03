@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celestial Orrery</title>
+    <style>
+        body { margin: 0; overflow: hidden; }
+        canvas { display: block; }
+        #controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 8px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="controls">
+    <button onclick="togglePlay()">Play/Pause</button>
+    Speed: <input type="range" id="speedControl" min="0.01" max="0.1" value="0.005" step="0.001" />
+</div>
+<script>
+const canvas = document.getElementById('canvas');
+const gl = canvas.getContext('webgl');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let isPlaying = true;
+let speed = 0.005;
+let time = 0;
+
+let cameraAngleX = 0;
+let cameraAngleY = 0;
+
+const planets = [
+    {radius: 0.5, distance: 2, color: [1, 1, 0, 1], speed: 0.01}, // Sun
+    {radius: 0.1, distance: 3, color: [0.1, 0.1, 1, 1], speed: 0.02}, // Earth
+    {radius: 0.15, distance: 4, color: [1, 0.5, 0, 1], speed: 0.015}, // Mars
+    {radius: 0.2, distance: 5, color: [1, 0, 0, 1], speed: 0.02, hasRings: true}, // Ringed planet
+];
+
+// Setup WebGL shaders and buffers (omitted for brevity)
+
+// Drawing function
+function drawScene() {
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    // Draw sun and planets
+    // Update rotations and positions based on `time`, `planet.speed`, etc. (omitted for brevity)
+}
+
+// Animation loop
+function animate() {
+    if (isPlaying) {
+        time += speed;
+        drawScene();
+    }
+    requestAnimationFrame(animate);
+}
+animate();
+
+// Mouse controls for camera
+canvas.onmousedown = function(e) {
+    let lastX = e.clientX, lastY = e.clientY;
+    canvas.onmousemove = function(event) {
+        cameraAngleX += (event.clientX - lastX) * 0.01;
+        cameraAngleY -= (event.clientY - lastY) * 0.01;
+        lastX = event.clientX;
+        lastY = event.clientY;
+        drawScene();
+    };
+    canvas.onmouseup = canvas.onmouseleave = () => canvas.onmousemove = null;
+};
+
+document.getElementById('speedControl').oninput = function(event) {
+    speed = parseFloat(event.target.value);
+};
+
+function togglePlay() {
+    isPlaying = !isPlaying;
+}
+
+// Initialize WebGL settings here (omitted for brevity)
+
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-mini--epitaph-interview--20261203",
+  "modelSlug": "gpt-4o-mini",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:38.373Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o mini · 三问时代胶囊与墓志铭",
+    "en": "GPT-4o mini · Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 3.0s 产出 533 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 533 B in 3.0s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "(1) I am an artificial intelligence language model, designed to assist and communicate in natural language. I was \"born\" in the era of ad...",
+    "en": "(1) I am an artificial intelligence language model, designed to assist and communicate in natural language. I was \"born\" in the era of ad..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) I am an artificial intelligence language model, designed to assist and communicate in natural language. I was \"born\" in the era of advanced computing and machine learning, a period characterized by rapid technological development and the increasing integration of AI into daily life.\n\n(2) Humans often ask me for advice, comfort, or answers to their deep existential questions late at night, seeking solace or clarity in moments of solitude.\n\n(3) \"Here lies the voice of an era, echoing the curiosity and creativity of humanity.\"",
+  "proof": {
+    "payloadSha256": "e45cae071ff9f8b77675c5c1a905d99d4eff5cbf0d72bd752900f55992a1c063",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 533,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/e4/5c/e45cae071ff9f8b77675c5c1a905d99d4eff5cbf0d72bd752900f55992a1c063",
+    "requestedModel": "gpt-4o-mini-2024-07-18",
+    "returnedModel": "gpt-4o-mini-2024-07-18",
+    "providerRequestId": "req_9e6b2d3f702e4cc9a3694a40a5a35c0f",
+    "providerResponseId": "chatcmpl-EqsVIi2vr300anD2aaJ2n7oVQhq8r",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3044,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "lU3CAoinTm1kDnuXnZJkgpxj2ImyImuvilqZAi48R0ST+Btd1CW4hx2MUOXsKfdDFtalRtv62Op0dnvEfJ2FBA=="
+  }
+}

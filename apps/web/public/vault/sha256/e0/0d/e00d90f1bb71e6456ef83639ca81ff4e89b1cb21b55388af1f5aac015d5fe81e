@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball in Rotating Hexagon</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            overflow: hidden;
+        }
+        canvas {
+            display: block;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Set canvas size
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const hexRadius = 200;
+    const hexCenter = { x: canvas.width / 2, y: canvas.height / 2 };
+    const ball = {
+        x: hexCenter.x,
+        y: hexCenter.y - hexRadius + 20, // Start above the hexagon
+        radius: 10,
+        velocityY: 0,
+        gravity: 0.5,
+        friction: 0.9
+    };
+
+    let angle = 0;
+
+    function drawHexagon() {
+        ctx.save();
+        ctx.translate(hexCenter.x, hexCenter.y);
+        ctx.rotate(angle);
+
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+            const x = hexRadius * Math.cos((Math.PI / 3) * i);
+            const y = hexRadius * Math.sin((Math.PI / 3) * i);
+            ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = 'white';
+        ctx.stroke();
+
+        ctx.restore();
+    }
+
+    function drawBall() {
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'red';
+        ctx.fill();
+        ctx.closePath();
+    }
+
+    function update() {
+        // Update physics
+        ball.velocityY += ball.gravity; // Apply gravity
+        ball.y += ball.velocityY; // Update position
+
+        // Check for collision with the hexagon walls
+        const angle = Math.atan2(ball.y - hexCenter.y, ball.x - hexCenter.x);
+        const nearestHexSideY = hexCenter.y + hexRadius * Math.sin(angle) - ball.radius;
+
+        if (ball.y + ball.radius >= nearestHexSideY) {
+            ball.y = nearestHexSideY; // Place ball on top of the hexagon
+            ball.velocityY *= -ball.friction; // Bounce with velocity less than original
+        }
+
+        // Rotate the hexagon continuously
+        angle += 0.01;
+        angle = angle % (Math.PI * 2); // Keep angle in range
+
+        // Clear the canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawHexagon();
+        drawBall();
+    }
+
+    function animate() {
+        update();
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+</body>
+</html>

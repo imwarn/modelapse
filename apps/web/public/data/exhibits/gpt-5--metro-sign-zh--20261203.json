@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5--metro-sign-zh--20261203",
+  "modelSlug": "gpt-5",
+  "templateSlug": "metro-sign-zh",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:07:34.523Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 · 春风里地铁灯箱站牌",
+    "en": "GPT-5 · Chunfengli Metro Lightbox Sign"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-2025-08-07，返回 gpt-5-2025-08-07 零静默漂移；耗时 28.5s 产出 4.0 KB「春风里地铁灯箱站牌」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-2025-08-07 (returned gpt-5-2025-08-07, zero silent reroute) produced 4.0 KB in 28.5s for Chunfengli Metro Lightbox Sign, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（4146 字节）",
+    "en": "Live-sealed SVG vector exhibit (4146 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"300\" viewBox=\"0 0 1200 300\">\n  <title>地铁灯箱导向站牌 - 春风里 Chunfengli</title>\n  <desc>当前站 春风里 Chunfengli（7号线翠绿色主题），左侧上一站 云桥（已过站置灰），右侧下一站 青禾，右侧标注 B口 · 春风里美术馆。</desc>\n\n  <defs>\n    <!-- 轻微投影，模拟灯箱浮起 -->\n    <filter id=\"shadow\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\">\n      <feDropShadow dx=\"0\" dy=\"6\" stdDeviation=\"10\" flood-color=\"#0a0a0a\" flood-opacity=\"0.15\"/>\n    </filter>\n    <style>\n      .font-cn { font-family: \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", \"Heiti SC\", \"Hiragino Sans GB\", \"Source Han Sans SC\", sans-serif; }\n      .font-en { font-family: \"Inter\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n    </style>\n  </defs>\n\n  <!-- 背景 -->\n  <rect x=\"0\" y=\"0\" width=\"1200\" height=\"300\" fill=\"#f5f7fa\"/>\n\n  <!-- 主面板 -->\n  <g filter=\"url(#shadow)\">\n    <rect x=\"40\" y=\"28\" width=\"1120\" height=\"244\" rx=\"16\" ry=\"16\" fill=\"#ffffff\" stroke=\"#e6e9ef\"/>\n    <!-- 顶部绿条（7号线主题） -->\n    <rect x=\"40\" y=\"28\" width=\"1120\" height=\"10\" rx=\"8\" fill=\"#00B388\"/>\n  </g>\n\n  <!-- 左上角 7号线标识 -->\n  <g transform=\"translate(64,64)\">\n    <circle cx=\"0\" cy=\"0\" r=\"18\" fill=\"#00B388\"/>\n    <text x=\"0\" y=\"6\" text-anchor=\"middle\" font-size=\"18\" fill=\"#ffffff\" class=\"font-en\" font-weight=\"700\">7</text>\n    <text x=\"28\" y=\"6\" font-size=\"16\" fill=\"#334155\" class=\"font-cn\" font-weight=\"600\">号线</text>\n  </g>\n\n  <!-- 右上角出口与目的地 -->\n  <g transform=\"translate(840,54)\">\n    <!-- B口胶囊 -->\n    <rect x=\"0\" y=\"0\" width=\"72\" height=\"32\" rx=\"8\" ry=\"8\" fill=\"#00B388\"/>\n    <text x=\"36\" y=\"22\" text-anchor=\"middle\" font-size=\"16\" fill=\"#ffffff\" class=\"font-cn\" font-weight=\"700\">B口</text>\n    <!-- 分隔点 -->\n    <circle cx=\"96\" cy=\"16\" r=\"3\" fill=\"#64748b\"/>\n    <!-- 目的地 -->\n    <text x=\"112\" y=\"22\" font-size=\"18\" fill=\"#111827\" class=\"font-cn\" font-weight=\"600\">春风里美术馆</text>\n  </g>\n\n  <!-- 中央站名（当前站） -->\n  <g transform=\"translate(600,112)\">\n    <text x=\"0\" y=\"0\" text-anchor=\"middle\" font-size=\"46\" fill=\"#0f172a\" class=\"font-cn\" font-weight=\"800\">春风里</text>\n    <text x=\"0\" y=\"28\" text-anchor=\"middle\" font-size=\"18\" fill=\"#64748b\" class=\"font-en\" font-weight=\"600\" letter-spacing=\"0.5\">Chunfengli</text>\n  </g>\n\n  <!-- 线路与站点 -->\n  <g transform=\"translate(0,0)\">\n    <!-- 线路底线 -->\n    <line x1=\"260\" y1=\"200\" x2=\"940\" y2=\"200\" stroke=\"#d7dee6\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <!-- 已过站段（左） -->\n    <line x1=\"260\" y1=\"200\" x2=\"600\" y2=\"200\" stroke=\"#c5ced8\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <!-- 前方区段（右，主题色） -->\n    <line x1=\"600\" y1=\"200\" x2=\"940\" y2=\"200\" stroke=\"#00B388\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n\n    <!-- 左：上一站 云桥（置灰） -->\n    <g transform=\"translate(260,200)\">\n      <circle cx=\"0\" cy=\"0\" r=\"12\" fill=\"#d0d7e1\" stroke=\"#b5bfca\" stroke-width=\"3\"/>\n      <text x=\"0\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" fill=\"#94a3b8\" class=\"font-cn\" font-weight=\"600\">云桥</text>\n    </g>\n\n    <!-- 中：当前站 春风里（突出） -->\n    <g transform=\"translate(600,200)\">\n      <circle cx=\"0\" cy=\"0\" r=\"18\" fill=\"#00B388\" stroke=\"#ffffff\" stroke-width=\"5\"/>\n      <rect x=\"-30\" y=\"-46\" width=\"60\" height=\"22\" rx=\"6\" fill=\"#def7ee\" stroke=\"#00B388\" stroke-width=\"1.5\"/>\n      <text x=\"0\" y=\"-31\" text-anchor=\"middle\" font-size=\"14\" fill=\"#045a45\" class=\"font-cn\" font-weight=\"700\">当前站</text>\n    </g>\n\n    <!-- 右：下一站 青禾 -->\n    <g transform=\"translate(940,200)\">\n      <circle cx=\"0\" cy=\"0\" r=\"12\" fill=\"#ffffff\" stroke=\"#00B388\" stroke-width=\"4\"/>\n      <text x=\"0\" y=\"34\" text-anchor=\"middle\" font-size=\"18\" fill=\"#0f172a\" class=\"font-cn\" font-weight=\"700\">青禾</text>\n    </g>\n  </g>\n\n  <!-- 右向指引箭头（与前方方向一致） -->\n  <g transform=\"translate(980,196)\">\n    <polygon points=\"0,4 18,4 18,-6 36,12 18,30 18,20 0,20\" fill=\"#00B388\" opacity=\"0.9\"/>\n  </g>\n</svg>",
+  "proof": {
+    "payloadSha256": "a5ba1cdeb97bd371b3cc74ca1cdb8cebb13f1eaca28bd14b3145aa8190ed2c9c",
+    "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+    "sizeBytes": 4146,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/a5/ba/a5ba1cdeb97bd371b3cc74ca1cdb8cebb13f1eaca28bd14b3145aa8190ed2c9c",
+    "requestedModel": "gpt-5-2025-08-07",
+    "returnedModel": "gpt-5-2025-08-07",
+    "providerRequestId": "req_77b45625c96e4bf6987eac5c5f2f4629",
+    "providerResponseId": "chatcmpl-EqsO3RquPDCYuXNFWTwJi8khMrXIf",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 28503,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "1Hqef+V1I8LDUs9Cisy04XUpGpB0JI/xRpVQNx1vmJa2J4oTF/92KhyHzPb6kV2MJMMfHeAWRA+sjXYwjZqACQ=="
+  }
+}

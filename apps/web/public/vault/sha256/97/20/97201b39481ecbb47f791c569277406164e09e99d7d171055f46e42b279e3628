@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Rotating Hexagon - Bouncing Ball</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #111;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+<canvas id="board"></canvas>
+
+<script>
+(() => {
+  // Canvas setup with HiDPI support
+  const canvas = document.getElementById('board');
+  const ctx = canvas.getContext('2d', { alpha: false });
+
+  function resize() {
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // World units are in CSS pixels (before multiplying by DPR)
+    worldW = window.innerWidth;
+    worldH = window.innerHeight;
+    centerX = worldW / 2;
+    centerY = worldH / 2;
+  }
+
+  let worldW = window.innerWidth;
+  let worldH = window.innerHeight;
+  let centerX = worldW / 2;
+  let centerY = worldH / 2;
+
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+
+  // Hexagon setup
+  const hexRadius = Math.min(worldW, worldH) * 0.35; // distance from center to vertex
+  let hexRot = 0; // radians
+  const hexRotSpeed = 0.6; // radians per second
+
+  // Ball (particle) setup
+  const ball = {
+    x: centerX,
+    y: centerY,
+    vx: 180, // px/s
+    vy: 0,   // px/s
+    r: 14
+  };
+
+  // Physics constants
+  const gravity = 1100;        // px/s^2
+  const restitution = 0.85;      // bounce energy loss
+  const friction = 0.15;         // tangential velocity loss at contact
+
+  // Helpers
+  function vec(x, y) { return { x, y }; }
+  function length(v) { return Math.hypot(v.x, v.y); }
+  function normalize(v) {
+    const L = length(v) || 1;
+    return { x: v.x / L, y: v.y / L };
+  }
+
+  // Build hex vertices in world space given current rotation
+  function buildHexVertices(cx, cy, radius, rot) {
+    const verts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = rot + i * Math.PI / 3;
+      verts.push({ x: cx + Math.cos(a) * radius, y: cy + Math.sin(a) * radius });
+    }
+    return verts;
+  }
+
+  // Closest point on segment AB to point P
+  function closestPointOnSegment(P, A, B) {
+    const ABx = B.x - A.x;
+    const ABy = B.y - A.y;
+    const len2 = ABx*ABx + ABy*ABy;
+    if (len2 === 0) return { x: A.x, y: A.y };
+    const t = ((P.x - A.x) * ABx + (P.y - A.y) * ABy) / len2;
+    const clamped = Math.max(0, Math.min(1, t));
+    return { x: A.x + clamped * ABx, y: A.y + clamped * ABy };
+  }
+
+  // Collision handling: circle vs moving edge (static in this frame, but hex rotates)
+  function resolveCollision(ball, A, B, interiorCenter) {
+    // Closest point on edge to circle center
+    const P = closestPointOnSegment({ x: ball.x, y: ball.y }, A, B);
+    const dx = ball.x - P.x;
+    const dy = ball.y - P.y;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist < ball.r) {
+      // Resolve penetration by pushing the ball away from the edge along normal from edge to center
+      let dir;
+      if (dist > 0) {
+        dir = { x: dx / dist, y: dy / dist };
+      } else {
+        // If exactly on edge, push toward interior by using interior normal
+        // Compute edge tangent
+        const ex = B.x - A.x;
+        const ey = B.y - A.y;
+        const t = normalize({ x: ex, y: ey });
+        // Two possible normals
+        const n1 = { x: -t.y, y: t.x };
+        // Choose the one pointing toward the interior
+        const M = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+        const toCenter = { x: interiorCenter.x - M.x, y: interiorCenter.y - M.y };
+        const dotVal = n1.x * toCenter.x + n1.y * toCenter.y;
+        dir = dotVal > 0 ? n1 : { x: -n1.x, y: -n1.y };
+        dir = normalize(dir);
+      }
+
+      const push = ball.r - dist;
+      ball.x += dir.x * push;
+      ball.y += dir.y * push;
+
+      // Compute edge interior normal (n_in) for reflection
+      // Edge tangent
+      const ex = B.x - A.x;
+      const ey = B.y - A.y;
+      const t_hat = normalize({ x: ex, y: ey });
+      // Candidate interior normal
+      const n1 = { x: -t_hat.y, y: t_hat.x };
+      const M = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+      const toCenter = { x: interiorCenter.x - M.x, y: interiorCenter.y - M.y };
+      const dotVal = n1.x * toCenter.x + n1.y * toCenter.y;
+      const n_in = dotVal > 0 ? n1 : { x: -n1.x, y: -n1.y };
+      // Normalize (should already be unit length, but ensure)
+      const n = normalize(n_in);
+
+      // Decompose velocity into normal and tangential components
+      const v = { x: ball.vx, y: ball.vy };
+      const v_n = v.x * n.x + v.y * n.y;
+      const v_t = { x: v.x - v_n * n.x, y: v.y - v_n * n.y };
+
+      // Post-collision velocities
+      const v_n_post = { x: -restitution * v_n * n.x, y: -restitution * v_n * n.y };
+      const v_t_post = { x: v_t.x * (1 - friction), y: v_t.y * (1 - friction) };
+
+      ball.vx = v_n_post.x + v_t_post.x;
+      ball.vy = v_n_post.y + v_t_post.y;
+
+      // Only handle one collision per frame to avoid jitter
+      return true;
+    }
+    return false;
+  }
+
+  // Draw hexagon filled with subtle color
+  function drawHexagon(verts) {
+    ctx.beginPath();
+    ctx.moveTo(verts[0].x, verts[0].y);
+    for (let i = 1; i < verts.length; i++) {
+      ctx.lineTo(verts[i].x, verts[i].y);
+    }
+    ctx.closePath();
+    // Hexagon fill
+    ctx.fillStyle = 'rgba(60, 120, 200, 0.25)';
+    ctx.fill();
+    // Hexagon stroke
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(60, 120, 200, 0.9)';
+    ctx.stroke();
+  }
+
+  // Small helper to draw center
+  function drawCenterMarker(cx, cy) {
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Animation loop with substeps for stability
+  let lastTime = performance.now();
+  function frame(now) {
+    const rawDt = Math.max(0, (now - lastTime) / 1000);
+    lastTime = now;
+
+    // Sub-step for stability
+    const maxDt = 0.016; // ~60fps
+    const steps = Math.max(1, Math.ceil(rawDt / maxDt));
+    const dt = rawDt / steps;
+
+    for (let s = 0; s < steps; s++) {
+      step(dt);
+    }
+
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  function step(dt) {
+    // Update rotation
+    hexRot += hexRotSpeed * dt;
+
+    // Update ball velocity with gravity
+    ball.vy += gravity * dt;
+
+    // Move ball
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+
+    // Build current hex and test collisions
+    const verts = buildHexVertices(centerX, centerY, hexRadius, hexRot);
+    // The interior center used for normal direction
+    const interiorCenter = { x: centerX, y: centerY };
+
+    // Check collisions with all edges; break after first collision handled
+    for (let i = 0; i < 6; i++) {
+      const A = verts[i];
+      const B = verts[(i + 1) % 6];
+      if (resolveCollision(ball, A, B, interiorCenter)) {
+        break;
+      }
+    }
+
+    // If the ball somehow left the hex (due to numerical issues), nudge it back
+    // Simple inside-check: if center is outside polygon, push back toward center
+    if (!pointInRegularHex(ball.x, ball.y, centerX, centerY, hexRadius, hexRot)) {
+      // Move toward center a bit
+      const toC = { x: centerX - ball.x, y: centerY - ball.y };
+      const cl = Math.hypot(toC.x, toC.y) || 1;
+      ball.x += (toC.x / cl) * Math.min(cl, 20 * dt);
+      ball.y += (toC.y / cl) * Math.min(cl, 20 * dt);
+      // Slightly damp velocity to avoid sticking
+      ball.vx *= 0.98;
+      ball.vy *= 0.98;
+    }
+  }
+
+  // Simple inside test for a point in a rotated regular hexagon
+  function pointInRegularHex(px, py, cx, cy, radius, rot) {
+    // Convert to local coordinates relative to center, rotate into canonical frame
+    const dx = px - cx;
+    const dy = py - cy;
+    const cos = Math.cos(-rot);
+    const sin = Math.sin(-rot);
+    const x = dx * cos - dy * sin;
+    const y = dx * sin + dy * cos;
+    // Regular hexagon in canonical orientation: max(abs(x), abs(y*sqrt(3)/2)) <= radius
+    // A straightforward method: compute distance to each edge in canonical hex
+    // We'll do a simple point-in-hexagon test using ray casting on the static hex.
+    // Build canonical hex vertices
+    const verts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3;
+      verts.push({ x: Math.cos(a) * radius, y: Math.sin(a) * radius });
+    }
+    // Ray casting
+    let inside = false;
+    for (let i = 0, j = verts.length - 1; i < verts.length; j = i++) {
+      const xi = verts[i].x, yi = verts[i].y;
+      const xj = verts[j].x, yj = verts[j].y;
+      const intersect = ((yi > y) !== (yj > y)) &&
+                        (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-6) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function render() {
+    // Clear
+    ctx.clearRect(0, 0, worldW, worldH);
+
+    // Draw rotating hexagon
+    const verts = buildHexVertices(centerX, centerY, hexRadius, hexRot);
+    drawHexagon(verts);
+
+    // Draw ball
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Optional: outline ball
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+    ctx.stroke();
+
+    // Optional: center marker
+    drawCenterMarker(centerX, centerY);
+  }
+
+  // Start animation
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

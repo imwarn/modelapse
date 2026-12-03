@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1--clock-847--20261203",
+  "modelSlug": "gpt-4-1",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:04.976Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4.1 · 停在 8:47 的挂钟",
+    "en": "GPT-4.1 · Analog Clock at 8:47"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 5.9s 产出 2.5 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 2.5 KB in 5.9s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（2603 字节）",
+    "en": "Live-sealed SVG vector exhibit (2603 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg width=\"240\" height=\"240\" viewBox=\"0 0 240 240\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Clock face -->\n  <circle cx=\"120\" cy=\"120\" r=\"110\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"4\"/>\n  \n  <!-- Tick marks -->\n  <g stroke=\"#222\" stroke-width=\"2\">\n    <!-- Hour ticks -->\n    <g>\n      <line x1=\"120\" y1=\"30\" x2=\"120\" y2=\"50\"/>\n      <line x1=\"120\" y1=\"190\" x2=\"120\" y2=\"210\"/>\n      <line x1=\"30\" y1=\"120\" x2=\"50\" y2=\"120\"/>\n      <line x1=\"190\" y1=\"120\" x2=\"210\" y2=\"120\"/>\n      <!-- Diagonal hour ticks -->\n      <line x1=\"63.4\" y1=\"63.4\" x2=\"76.57\" y2=\"76.57\"/>\n      <line x1=\"176.6\" y1=\"63.4\" x2=\"163.43\" y2=\"76.57\"/>\n      <line x1=\"63.4\" y1=\"176.6\" x2=\"76.57\" y2=\"163.43\"/>\n      <line x1=\"176.6\" y1=\"176.6\" x2=\"163.43\" y2=\"163.43\"/>\n      <!-- 2, 4, 8, 10 o'clock -->\n      <line x1=\"120\" y1=\"30\" x2=\"120\" y2=\"50\"/>\n      <line x1=\"218.3\" y1=\"120\" x2=\"198.3\" y2=\"120\"/>\n      <line x1=\"120\" y1=\"210\" x2=\"120\" y2=\"190\"/>\n      <line x1=\"21.7\" y1=\"120\" x2=\"41.7\" y2=\"120\"/>\n    </g>\n    <!-- Minute ticks -->\n    <g>\n      <!-- 60 minute ticks - just draw each except where hour tick marks are (for clarity only) -->\n      <g>\n        <!-- Generate minute tick marks -->\n        <!-- 12 ticks were already drawn -->\n        <g>\n          <line x1=\"120\" y1=\"34\" x2=\"120\" y2=\"42\"/>\n          <line x1=\"159.73\" y1=\"40.27\" x2=\"155.93\" y2=\"47.08\"/>\n          <line x1=\"192.92\" y1=\"74.07\" x2=\"185.74\" y2=\"78.18\"/>\n          <line x1=\"205.73\" y1=\"120\" x2=\"197.73\" y2=\"120\"/>\n          <line x1=\"192.92\" y1=\"165.93\" x2=\"185.74\" y2=\"161.82\"/>\n          <line x1=\"159.73\" y1=\"199.73\" x2=\"155.93\" y2=\"192.92\"/>\n          <line x1=\"120\" y1=\"206\" x2=\"120\" y2=\"198\"/>\n          <line x1=\"80.27\" y1=\"199.73\" x2=\"84.07\" y2=\"192.92\"/>\n          <line x1=\"47.08\" y1=\"165.93\" x2=\"54.26\" y2=\"161.82\"/>\n          <line x1=\"34.27\" y1=\"120\" x2=\"42.27\" y2=\"120\"/>\n          <line x1=\"47.08\" y1=\"74.07\" x2=\"54.26\" y2=\"78.18\"/>\n          <line x1=\"80.27\" y1=\"40.27\" x2=\"84.07\" y2=\"47.08\"/>\n        </g>\n      </g>\n    </g>\n  </g>\n  \n  <!-- Hour hand (angled at 8:47) -->\n  <!-- 8 hours and 47 minutes: hour_angle = (8 + 47/60)*30 -->\n  <!-- hour_angle = (8 + 0.7833)*30 = 263.5 degrees from 12 o'clock-->\n  <g>\n    <line x1=\"120\" y1=\"120\" x2=\"72.16\" y2=\"153.5\" stroke=\"#222\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  </g>\n  <!-- Minute hand (at 47 * 6 = 282deg from 12 o'clock) -->\n  <g>\n    <line x1=\"120\" y1=\"120\" x2=\"76.6\" y2=\"58.43\" stroke=\"#1a69d4\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Center circle -->\n  <circle cx=\"120\" cy=\"120\" r=\"7\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "3dfb41b5693e5a1fdc6f242157ade1aa901f7b572bb2be3d23adf1c6be04d229",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 2603,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/3d/fb/3dfb41b5693e5a1fdc6f242157ade1aa901f7b572bb2be3d23adf1c6be04d229",
+    "requestedModel": "gpt-4.1-2025-04-14",
+    "returnedModel": "gpt-4.1-2025-04-14",
+    "providerRequestId": "req_69cf72dda1014687932f95a51ae3f535",
+    "providerResponseId": "chatcmpl-EqsUijSQNszaRZ2fnOjYXyFyCgX70",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5931,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "vhAVDqZxseH9cVZvRGIKvhWiYi7Lkz9DvDTPI5GcL1yDXf7pm/71x6ljlasVmJKP4TwaSbhgacJeP1vKQiNuDg=="
+  }
+}

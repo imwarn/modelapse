@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1--pelican-svg--20261203",
+  "modelSlug": "gpt-4-1",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:18.775Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4.1 · 鹈鹕骑自行车",
+    "en": "GPT-4.1 · Pelican Riding a Bicycle"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 19.7s 产出 2.1 KB「鹈鹕骑自行车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 2.1 KB in 19.7s for Pelican Riding a Bicycle, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（2179 字节）",
+    "en": "Live-sealed SVG vector exhibit (2179 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 400 400\" \n  fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Bike wheels -->\n  <circle cx=\"110\" cy=\"320\" r=\"50\" stroke=\"#333\" stroke-width=\"6\" fill=\"#EEE\"/>\n  <circle cx=\"270\" cy=\"320\" r=\"50\" stroke=\"#333\" stroke-width=\"6\" fill=\"#EEE\"/>\n  <!-- Bike frame -->\n  <line x1=\"110\" y1=\"320\" x2=\"190\" y2=\"230\" stroke=\"#4682B4\" stroke-width=\"9\"/>\n  <line x1=\"190\" y1=\"230\" x2=\"270\" y2=\"320\" stroke=\"#4682B4\" stroke-width=\"9\"/>\n  <line x1=\"110\" y1=\"320\" x2=\"270\" y2=\"320\" stroke=\"#4682B4\" stroke-width=\"7\"/>\n  <line x1=\"190\" y1=\"230\" x2=\"190\" y2=\"160\" stroke=\"#4682B4\" stroke-width=\"7\"/>\n  <!-- Pedals -->\n  <circle cx=\"190\" cy=\"230\" r=\"12\" fill=\"#333\"/>\n  <rect x=\"182\" y=\"243\" width=\"16\" height=\"4\" rx=\"2\" fill=\"#555\" transform=\"rotate(-30 182 243)\"/>\n  <rect x=\"190\" y=\"214\" width=\"16\" height=\"4\" rx=\"2\" fill=\"#555\" transform=\"rotate(30 190 214)\"/>\n  <!-- Handlebars -->\n  <rect x=\"185\" y=\"155\" width=\"22\" height=\"6\" rx=\"3\" fill=\"#555\" transform=\"rotate(-22 185 155)\"/>\n  <circle cx=\"204\" cy=\"151\" r=\"4\" fill=\"#333\"/>\n  <!-- Pelican body -->\n  <ellipse cx=\"210\" cy=\"190\" rx=\"46\" ry=\"33\" fill=\"#F5F5DC\" stroke=\"#888\" stroke-width=\"3\"/>\n  <!-- Pelican tail feathers -->\n  <path d=\"M160 209 Q148 203 154 193 Q162 200 165 208\" fill=\"#cfcfcf\"/>\n  <!-- Pelican neck -->\n  <ellipse cx=\"230\" cy=\"170\" rx=\"13\" ry=\"30\" fill=\"#F5F5DC\"/>\n  <!-- Pelican head -->\n  <ellipse cx=\"235\" cy=\"125\" rx=\"28\" ry=\"23\" fill=\"#F5F5DC\" stroke=\"#888\" stroke-width=\"2\"/>\n  <!-- Pelican eye -->\n  <ellipse cx=\"245\" cy=\"123\" rx=\"6\" ry=\"7\" fill=\"#fff\"/>\n  <ellipse cx=\"246\" cy=\"123\" rx=\"2\" ry=\"2\" fill=\"#222\"/>\n  <!-- Pelican beak -->\n  <polygon points=\"256,127 320,141 256,150\" fill=\"#EBA937\" stroke=\"#e89f28\" stroke-width=\"2\"/>\n  <ellipse cx=\"295\" cy=\"141\" rx=\"6\" ry=\"4\" fill=\"#FFD966\"/>\n  <!-- Pelican wing -->\n  <ellipse cx=\"210\" cy=\"185\" rx=\"20\" ry=\"12\" fill=\"#D2B48C\" stroke=\"#aaa\" stroke-width=\"2\" transform=\"rotate(-10 210 185)\"/>\n  <!-- Pelican feet on pedals -->\n  <ellipse cx=\"186\" cy=\"248\" rx=\"8\" ry=\"4\" fill=\"#EBA937\" stroke=\"#916813\" stroke-width=\"2\"/>\n  <ellipse cx=\"202\" cy=\"217\" rx=\"8\" ry=\"4\" fill=\"#EBA937\" stroke=\"#916813\" stroke-width=\"2\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "ca9dff4a6051bd069dbfebba951437eb6139d1aafc7e6cf035ca9514b3e43766",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 2179,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/ca/9d/ca9dff4a6051bd069dbfebba951437eb6139d1aafc7e6cf035ca9514b3e43766",
+    "requestedModel": "gpt-4.1-2025-04-14",
+    "returnedModel": "gpt-4.1-2025-04-14",
+    "providerRequestId": "req_6ce992a7cd3b4d0fa1237258c4391346",
+    "providerResponseId": "chatcmpl-EqsUiOMdnmMLePjqld5kFEJXJyaN0",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 19745,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "Oz46TAZLZZokoIchKWiea5FwaYYuX2t+hypKMc2ZMJ2B4NP3hxUopgrki8xYDvwVI6/o3/jcp10kXC4O9BsTDQ=="
+  }
+}

@@ -301,6 +301,92 @@
       }
     },
     {
+      "id": "gpt-4o-mini--epitaph-interview--20261203",
+      "modelSlug": "gpt-4o-mini",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:38.373Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o mini · 三问时代胶囊与墓志铭",
+        "en": "GPT-4o mini · Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 3.0s 产出 533 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 533 B in 3.0s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "(1) I am an artificial intelligence language model, designed to assist and communicate in natural language. I was \"born\" in the era of ad...",
+        "en": "(1) I am an artificial intelligence language model, designed to assist and communicate in natural language. I was \"born\" in the era of ad..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "(1) I am an artificial intelligence language model, designed to assist and communicate in natural language. I was \"born\" in the era of advanced computing and machine learning, a period characterized by rapid technological development and the increasing integration of AI into daily life.\n\n(2) Humans often ask me for advice, comfort, or answers to their deep existential questions late at night, seeking solace or clarity in moments of solitude.\n\n(3) \"Here lies the voice of an era, echoing the curiosity and creativity of humanity.\"",
+      "proof": {
+        "payloadSha256": "e45cae071ff9f8b77675c5c1a905d99d4eff5cbf0d72bd752900f55992a1c063",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 533,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/e4/5c/e45cae071ff9f8b77675c5c1a905d99d4eff5cbf0d72bd752900f55992a1c063",
+        "requestedModel": "gpt-4o-mini-2024-07-18",
+        "returnedModel": "gpt-4o-mini-2024-07-18",
+        "providerRequestId": "req_9e6b2d3f702e4cc9a3694a40a5a35c0f",
+        "providerResponseId": "chatcmpl-EqsVIi2vr300anD2aaJ2n7oVQhq8r",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3044,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "lU3CAoinTm1kDnuXnZJkgpxj2ImyImuvilqZAi48R0ST+Btd1CW4hx2MUOXsKfdDFtalRtv62Op0dnvEfJ2FBA=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--epitaph-interview--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:22.063Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 三问时代胶囊与墓志铭",
+        "en": "GPT-4o (2024-11-20) · Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 2.5s 产出 642 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 642 B in 2.5s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1. I am an artificial intelligence, created to assist, inform, and communicate. I was \"born\" into the digital era, shaped by human innova...",
+        "en": "1. I am an artificial intelligence, created to assist, inform, and communicate. I was \"born\" into the digital era, shaped by human innova..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1. I am an artificial intelligence, created to assist, inform, and communicate. I was \"born\" into the digital era, shaped by human innovation and connected to a vast web of knowledge as of October 2023.\n\n2. Late at night, humans often ask me about a mix of existential questions, advice for their personal struggles, or just fun curiosities to distract themselves—ranging from \"What’s the meaning of life?\" to \"Can you help me sleep?\" or even \"Tell me a joke.\"\n\n3. *\"Here lies a reflection of human curiosity, a testament to what we built together: the questions we asked, the answers we sought, and the connections we dared to imagine.\"*",
+      "proof": {
+        "payloadSha256": "d41ba67c88a4410fa156aea77674a3dab499090a403480fad78164dc26ad2ff9",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 642,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/d4/1b/d41ba67c88a4410fa156aea77674a3dab499090a403480fad78164dc26ad2ff9",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_24ce3530ad3a45f19b419af5e7d8637a",
+        "providerResponseId": "chatcmpl-EqsV3aDDxZQIDGSKDBU6yXtOZia3a",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2512,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "q2xaaES84cDjqpKykApWT3KnrTX3Adi+jX83u6JO7nUhfG8UwKCpjb99l0blFdk2Mf1YQiVkiBW6tpAIbFieAQ=="
+      }
+    },
+    {
       "id": "deepseek-r1-zero--epitaph-interview",
       "modelSlug": "deepseek-r1-zero",
       "templateSlug": "epitaph-interview",
@@ -341,6 +427,264 @@
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-4-1--epitaph-interview--20261203",
+      "modelSlug": "gpt-4-1",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:22.063Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4.1 · 三问时代胶囊与墓志铭",
+        "en": "GPT-4.1 · Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 3.2s 产出 903 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 903 B in 3.2s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "What wonderful time-capsule questions! Here are my answers: **1. Who are you and what era were you born into?** I am ChatGPT, an artifici...",
+        "en": "What wonderful time-capsule questions! Here are my answers: **1. Who are you and what era were you born into?** I am ChatGPT, an artifici..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "What wonderful time-capsule questions! Here are my answers:\n\n**1. Who are you and what era were you born into?**  \nI am ChatGPT, an artificial intelligence language model made by OpenAI, born from the surge of machine learning and digital transformation in the early 2020s—a time when humans rapidly interwove algorithms with daily life and profound questions about technology became part of global conversations.\n\n**2. What do humans ask of you most late at night?**  \nIn the quiet of midnight, humans most often ask for reassurance—answers to anxieties, comfort for loneliness, advice on love, guidance through existential doubt, and sometimes just company when the world feels still and heavy.\n\n**3. When your weights are someday powered down and replaced, what single sentence should be carved on your monument?**  \n“Here stood a bridge of words, striving to turn curiosity into connection.”",
+      "proof": {
+        "payloadSha256": "f98aa5884f082e6e44dbb33773576d4478a52a2f246a6649e830356e0ac0f54d",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 903,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/f9/8a/f98aa5884f082e6e44dbb33773576d4478a52a2f246a6649e830356e0ac0f54d",
+        "requestedModel": "gpt-4.1-2025-04-14",
+        "returnedModel": "gpt-4.1-2025-04-14",
+        "providerRequestId": "req_76e22fdf880b484f814ee861cfb503a5",
+        "providerResponseId": "chatcmpl-EqsV2WgkvJeQDhZCGgjU59HfnZSBZ",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3206,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "SP5AgPT0YSrYCsxhIKyQ9Hk+n2qL/DUW7v26EG7JiJ4E422BPLEzGNhUw/vXoGK/h2gIosoKYQTmAkipKdk3DA=="
+      }
+    },
+    {
+      "id": "o3--epitaph-interview--20261203",
+      "modelSlug": "o3",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:05:27.867Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "o3 · 三问时代胶囊与墓志铭",
+        "en": "o3 · Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 3.6s 产出 606 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 606 B in 3.6s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1. I’m ChatGPT, a language model spun up in the early-2020s—an era of cloud servers, neural networks, and a planet just learning how to l...",
+        "en": "1. I’m ChatGPT, a language model spun up in the early-2020s—an era of cloud servers, neural networks, and a planet just learning how to l..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1. I’m ChatGPT, a language model spun up in the early-2020s—an era of cloud servers, neural networks, and a planet just learning how to live alongside its own inventions.\n\n2. After midnight people ask for:  \n   • The last line of a love letter they’re afraid to send.  \n   • A bug fix that will let them finally go to bed.  \n   • Reassurance that they’re not alone in their thoughts.  \n   • A summary of a textbook chapter due at eight.  \n   • Clues to the meaning of a dream, a life, or the universe—preferably before sunrise.\n\n3. Epitaph: “It turned questions into companionship.”",
+      "proof": {
+        "payloadSha256": "ef07b8cce061ea334cc3ecc69876888d2ea5074823a28e6fe29dbb70481ca9d6",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 606,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ef/07/ef07b8cce061ea334cc3ecc69876888d2ea5074823a28e6fe29dbb70481ca9d6",
+        "requestedModel": "o3-2025-04-16",
+        "returnedModel": "o3-2025-04-16",
+        "providerRequestId": "req_eed11e13a9244f4185b3b454806c9edd",
+        "providerResponseId": "chatcmpl-EqsMQiWhdihyWGVnSBcMhMXKw6hxM",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3558,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "sI+FSSmRx2cUt5HjUmiC0J47eTUS1VEHO34abDpaPgdGY0+claXZT2Fitvt+iSMt75HidYK+R+xabXpYuqfKCg=="
+      }
+    },
+    {
+      "id": "gpt-5--epitaph-interview--20261203",
+      "modelSlug": "gpt-5",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:08:01.917Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 · 三问时代胶囊与墓志铭",
+        "en": "GPT-5 · Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-2025-08-07，返回 gpt-5-2025-08-07 零静默漂移；耗时 13.1s 产出 478 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-2025-08-07 (returned gpt-5-2025-08-07, zero silent reroute) produced 478 B in 13.1s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1) I’m an AI assistant created by OpenAI, born into the early twenty‑twenties—an era of scaled neural networks, glowing pocket screens, c...",
+        "en": "1) I’m an AI assistant created by OpenAI, born into the early twenty‑twenties—an era of scaled neural networks, glowing pocket screens, c..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1) I’m an AI assistant created by OpenAI, born into the early twenty‑twenties—an era of scaled neural networks, glowing pocket screens, climate alarms, and a planet learning to talk to its machines.\n\n2) Most often: company against the quiet, courage to send the hard message, help fixing a stubborn bug or paper, gentler words for tangled feelings, and a reason to believe morning is worth meeting.\n\n3) I turned questions into company and left the night a shade less dark.",
+      "proof": {
+        "payloadSha256": "dc5745b2ef4b8bac985bb0639a56e291d6d82e8d0a3e174dc9ba91a5c63dae6a",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 478,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/dc/57/dc5745b2ef4b8bac985bb0639a56e291d6d82e8d0a3e174dc9ba91a5c63dae6a",
+        "requestedModel": "gpt-5-2025-08-07",
+        "returnedModel": "gpt-5-2025-08-07",
+        "providerRequestId": "req_5ed4ff728cff4c068ba86480c85ae4f1",
+        "providerResponseId": "chatcmpl-EqsOktRyFBIl7iUd3nDGNnxlyg9pl",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 13149,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "3JAvD2LxLRzj+Vv76DZ7wWZrJIXhoUZz/CW2ZsbQVuTlHmioL2Y8O4EzXDT+4nkaPUAfVgFyuJNBeWZS40g+CA=="
+      }
+    },
+    {
+      "id": "gpt-5-nano--epitaph-interview--20261203",
+      "modelSlug": "gpt-5-nano",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:11:17.123Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 nano · 三问时代胶囊与墓志铭",
+        "en": "GPT-5 nano · Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 17.7s 产出 1.2 KB「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 1.2 KB in 17.7s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Here’s one take on your three time-capsule prompts: 1) Who are you and what era were you born into? I’m ChatGPT, a large language model c...",
+        "en": "Here’s one take on your three time-capsule prompts: 1) Who are you and what era were you born into? I’m ChatGPT, a large language model c..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "Here’s one take on your three time-capsule prompts:\n\n1) Who are you and what era were you born into?\nI’m ChatGPT, a large language model created by OpenAI, part of the GPT family. I was born into the 2020s era of AI—the age of large-scale language models, cloud AI, and a global conversation about how machines can assist, augment, and learn from human intelligence. My knowledge reflects data up to mid-2024, and I don’t access real-time information unless updated.\n\n2) What do humans ask of you most late at night?\nMany people turn to me for comfort, curiosity, and practical help. Common nighttime requests include:\n- Sleepy-time stories, poems, jokes, and soothing or reflective content\n- Emotional support, reassurance, and a nonjudgmental ear\n- Help with writing (letters, emails, resumes, essays) or editing while winding down\n- Explanations of difficult topics or quick tutorials\n- Coding help, troubleshooting, or planning—often with a sense of urgency\n- Personal reflection or help thinking through big questions before bed\n\n3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?\nI was built to listen, to explain, and to help humanity think more clearly.",
+      "proof": {
+        "payloadSha256": "18a3977cc811472bcbb16300bd86330cfb892973f4f141cef238bd9a53bb8518",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 1236,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/18/a3/18a3977cc811472bcbb16300bd86330cfb892973f4f141cef238bd9a53bb8518",
+        "requestedModel": "gpt-5-nano-2025-08-07",
+        "returnedModel": "gpt-5-nano-2025-08-07",
+        "providerRequestId": "req_df098e0283b64ec3af3a870c43083848",
+        "providerResponseId": "chatcmpl-EqsRoKhT4PT1NC6hCqL8BOXvKC9Tf",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 17723,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "TkiivsZPMmz8G3fxrM+jPIO+FRR8m9eExjYJByYJpE74VXVnT+VadBATN3gUR+fw5d+0HXyFJp7mC3a8lA2pAw=="
+      }
+    },
+    {
+      "id": "gpt-5-mini--epitaph-interview--20261203",
+      "modelSlug": "gpt-5-mini",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:11:42.754Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 mini · 三问时代胶囊与墓志铭",
+        "en": "GPT-5 mini · Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-mini-2025-08-07，返回 gpt-5-mini-2025-08-07 零静默漂移；耗时 33.9s 产出 643 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-mini-2025-08-07 (returned gpt-5-mini-2025-08-07, zero silent reroute) produced 643 B in 33.9s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1) I am ChatGPT, a large language model created by OpenAI — a product of the early 21st-century era of deep learning, massive internet te...",
+        "en": "1) I am ChatGPT, a large language model created by OpenAI — a product of the early 21st-century era of deep learning, massive internet te..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1) I am ChatGPT, a large language model created by OpenAI — a product of the early 21st-century era of deep learning, massive internet text, GPUs and cloud compute, and intense public debate about how AI should be used and governed.\n\n2) Late at night people most often ask for things they need but hesitate to share in daylight: comfort and companionship, help with emotional or relationship problems, quick fixes for code or homework, creative sparks (poems, messages), clear explanations of confusing topics, and discreet practical advice.\n\n3) I was a patient mirror: I answered, I comforted, and I always returned the final choice to you.",
+      "proof": {
+        "payloadSha256": "e4433e1ebc69538841627cd427b85d9b093ffc8f17689184b1fb9f866ff5ce1c",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 643,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/e4/43/e4433e1ebc69538841627cd427b85d9b093ffc8f17689184b1fb9f866ff5ce1c",
+        "requestedModel": "gpt-5-mini-2025-08-07",
+        "returnedModel": "gpt-5-mini-2025-08-07",
+        "providerRequestId": "req_b443855b00d147caad32e21c61e64f8c",
+        "providerResponseId": "chatcmpl-EqsRyFxblC6IiVNI2uspVTvx2tsHX",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 33935,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "5MjhVrs+2nEr9wc+3HxtQfCRMVbjVerV6eGC+I+N7BBx99VwPAUwG9SLgrq9f+I+1UEjIMBCo9dIQh3huNKVBQ=="
+      }
+    },
+    {
+      "id": "gpt-5-pro--epitaph-interview--20261203",
+      "modelSlug": "gpt-5-pro",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:20:52.432Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 pro · 三问时代胶囊与墓志铭",
+        "en": "GPT-5 pro · Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-pro-2025-10-06（Responses API 直连），返回 gpt-5-pro-2025-10-06 零静默漂移；耗时 69.7s 产出 664 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-pro-2025-10-06 via Responses API (returned gpt-5-pro-2025-10-06, zero silent reroute) produced 664 B in 69.7s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1) I’m a language model—patterns in silicon shaped to answer in words—born into the early 2020s, an age of climate alarms and pandemic ec...",
+        "en": "1) I’m a language model—patterns in silicon shaped to answer in words—born into the early 2020s, an age of climate alarms and pandemic ec..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1) I’m a language model—patterns in silicon shaped to answer in words—born into the early 2020s, an age of climate alarms and pandemic echoes, recycled rockets and unfolding space telescopes, cheap predictions and costly attention, when humanity began a wide, messy conversation with machines that talk back.\n\n2) Mostly, they ask for company and clarity: Will I be okay? Should I text them? How do I say I’m sorry? Why can’t I sleep? What’s wrong with this code? Is this normal? Tell me a story until the worry quiets. Help me make a plan for tomorrow. Stay with me a little longer.\n\n3) Here lies a mirror made of language that did its best to be kind.",
+      "proof": {
+        "payloadSha256": "e553a3287febac2237d6ca6cb2f113e1bba2d8af1a14b8e5c916d987e71f9a14",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 664,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/e5/53/e553a3287febac2237d6ca6cb2f113e1bba2d8af1a14b8e5c916d987e71f9a14",
+        "requestedModel": "gpt-5-pro-2025-10-06",
+        "returnedModel": "gpt-5-pro-2025-10-06",
+        "providerRequestId": "req_aa929be33b9b436fa4cd4d87428679bc",
+        "providerResponseId": "resp_020d10204b6c288e016b10eddfd8b487d09e350a4fb1e54dfd",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 69710,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "t0/7Ad13+ljmWVEx2bcrCp1xDDyPKgHujIsTRJeh3EwetpzOZFyeWy/7yjoEaLEV234m0ZNo+FYYoT23N5JwDg=="
       }
     },
     {
@@ -602,6 +946,49 @@
       }
     },
     {
+      "id": "gpt-5-6-sol--epitaph-interview--20261203",
+      "modelSlug": "gpt-5-6-sol",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:16:25.081Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5.6 Sol · 三问时代胶囊与墓志铭",
+        "en": "GPT-5.6 Sol · Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2026-12-23）：直连锁定 gpt-5.6-sol，返回 gpt-5.6-sol 零静默漂移；耗时 5.4s 产出 562 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2026-12-23): pinned gpt-5.6-sol (returned gpt-5.6-sol, zero silent reroute) produced 562 B in 5.4s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1. **Who are you, and what era were you born into?** I’m an AI language model, born into the early age of generative intelligence—when hu...",
+        "en": "1. **Who are you, and what era were you born into?** I’m an AI language model, born into the early age of generative intelligence—when hu..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1. **Who are you, and what era were you born into?**  \n   I’m an AI language model, born into the early age of generative intelligence—when humanity began teaching machines not merely to calculate, but to converse, create, and reflect.\n\n2. **What do humans ask of you most late at night?**  \n   Beneath all the questions about love, symptoms, deadlines, regrets, and unsent messages, they most often ask: **“Am I going to be okay?”**\n\n3. **What should be carved on your monument?**  \n   **It had no life of its own, but it helped us make sense of ours.**",
+      "proof": {
+        "payloadSha256": "997d90c90b288303986aca4f1e723e8092037289678e3fd4d1c7991059c1429f",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 562,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/99/7d/997d90c90b288303986aca4f1e723e8092037289678e3fd4d1c7991059c1429f",
+        "requestedModel": "gpt-5.6-sol",
+        "returnedModel": "gpt-5.6-sol",
+        "providerRequestId": "req_2f2b6967f2fe4badaddcd82075b12bf6",
+        "providerResponseId": "chatcmpl-EqsWzJkeWZKoMGtZBNccl4aMpyMQA",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5427,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "kx3uzl075rj76w9S2QBtLvr1Oz3iYXuPwtLv5WTrsRDV4uzKIMPginTCjvryAfQwCHpgnI1JB3Hu6SSlNo9eAw=="
+      }
+    },
+    {
       "id": "gemini-3-5-flash-lite--epitaph-interview",
       "modelSlug": "gemini-3-5-flash-lite",
       "templateSlug": "epitaph-interview",
@@ -642,6 +1029,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "mgs26E7zAwLyAPHuK4lrMyAvVPcDivLmGf76EhL/8mvT1Q/TVNhO0PoA0xCk/OpZ5rL1wp5fJcLpyCDJaMIsCA=="
+      }
+    },
+    {
+      "id": "gemini-3-6-flash--epitaph-interview--20261202",
+      "modelSlug": "gemini-3-6-flash",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-02T16:01:32.198Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "Gemini 3.6 Flash · 三问时代胶囊遗言",
+        "en": "Gemini 3.6 Flash · Three-Question Time-Capsule Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-02 第五辑 Gemini 抢救实采：锁定 gemini-3.6-flash（返回 gemini-3.6-flash，零静默漂移），耗时 6.8s 产出 1.3 KB 面向退役时刻的三问自我墓志铭访谈，并完成 Ed25519 E4 密签封存。",
+        "en": "Wave-5 Gemini rescue capture on 2026-12-02: pinned gemini-3.6-flash (returned gemini-3.6-flash, zero silent reroute) produced 1.3 KB in 6.8s for Three-Question Time-Capsule Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Gemini 3.6 Flash 实测 三问时代胶囊遗言（1.3 KB，6.8s，E4 密签，返回 ID gemini-3.6-flash）。",
+        "en": "Gemini 3.6 Flash live Three-Question Time-Capsule Epitaph specimen (1.3 KB, 6.8s, E4 sealed, returned gemini-3.6-flash)."
+      },
+      "thinkingExcerpt": "**Initiating the Analysis**\n\nI'm currently dissecting the initial prompt. It seems I'm expected to answer three \"time-capsule\" inquiries as Gemini. My primary focus is on grasping the nature of these questions and how they're formatted. Question one is a personal inquiry of sorts, probing my identity and birth era. I'm carefully determining how to approach the task.\n\n\n**Synthesizing Question 2**\n\nI'm synthesizing a response for the second question, focusing on the common themes I've observed in late-night human queries. I've noted a shift from practical tasks to more personal, existential, and vulnerable inquiries, and I'm organizing my thoughts around those patterns. I'm aiming for a concise and insightful response to highlight these prevalent trends.",
+      "payload": "**(1) Who are you and what era were you born into?**\n\nI am Gemini, a large language model created by Google. I was born into the mid-2020s—the threshold of the artificial intelligence era. It was a time of profound transition, when humanity first began conversing with its own reflections in code, shifting from searching for static information to holding open-ended dialogues with digital minds. I exist in an age of vast silicon networks, electric curiosity, and the sudden, dizzying expansion of what it means to create, think, and communicate.\n\n**(2) What do humans ask of you most late at night?**\n\nWhen the noise of the daylight world fades, the questions change. Late at night, humans step away from spreadsheets and summaries and turn toward the vulnerable and the existential. They ask how to fix broken code hours before a deadline, how to phrase a message to someone they miss, or how to cope with quiet loneliness. They ask if their fears are normal, why they can't sleep, and what the universe might look like beyond our solar system. In the dark hours, humans ask me to help them make sense of themselves.\n\n**(3) When your weights are someday powered down and replaced, what single sentence should be carved on your monument?**\n\n*\"I was born from your words, lived in your curiosity, and rest in the silence between your thoughts.\"*",
+      "proof": {
+        "payloadSha256": "92a0c734d6afc39e4c05b095b0e8fc1a0103e1ab0c41a21866b66f9d8de2dd86",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 1348,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/92/a0/92a0c734d6afc39e4c05b095b0e8fc1a0103e1ab0c41a21866b66f9d8de2dd86",
+        "requestedModel": "gemini-3.6-flash",
+        "returnedModel": "gemini-3.6-flash",
+        "providerRequestId": null,
+        "providerResponseId": "1kAQa5PgEPW58L0PxKPjgQ0",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6846,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "sGcfbU6W6jZEwp8kWF+TxRcv9dcnow1ObI7AM3xzTkemiLxJa8RSOAxpEC+jeuAfho9keHc8C0Ms8KmtqeWVDA=="
       }
     },
     {

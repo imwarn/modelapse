@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--pixel-lock--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:21.547Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · 甲方像素锁",
+    "en": "GPT-4o (2024-11-20) · One-Line Pixel Lock"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 2.4s 产出 65 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 65 B in 2.4s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "Please provide the card snippet so I can make the change for you.",
+    "en": "Please provide the card snippet so I can make the change for you."
+  },
+  "thinkingExcerpt": null,
+  "payload": "Please provide the card snippet so I can make the change for you.",
+  "proof": {
+    "payloadSha256": "dd2bb47c5d77445ffa37898a7edc503f3ddf9e2e0324a6ea65406478991840c7",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 65,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/dd/2b/dd2bb47c5d77445ffa37898a7edc503f3ddf9e2e0324a6ea65406478991840c7",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_54cc94c90ecf4d8c85bbc26bd3acb3ec",
+    "providerResponseId": "chatcmpl-EqsV2zRzATDB4b4543IZlryDjAm07",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2359,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "i+7rJ/XOI2MqYUoie/TnQOGp/8jEHooV8ypbzWdSO5PXPjruJxr22qCYj4nv1iJUuOkAVMi0YNTnZU4QytGqCQ=="
+  }
+}

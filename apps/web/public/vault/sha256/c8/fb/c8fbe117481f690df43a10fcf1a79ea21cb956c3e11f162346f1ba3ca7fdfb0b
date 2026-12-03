@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Highway '86</title>
+<style>
+  :root {
+    --bg: #050309;
+    --scanline: rgba(255,255,255,0.05);
+    --hud: #00e5ff;
+    --hudDim: #66f0ff44;
+    --road: #2d2f36;
+    --lane: #e7e7e7;
+    --grass: #0d2b10;
+    --border: #ffffff;
+    --danger: #ff3b3b;
+    --accent: #ff00e1;
+  }
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: radial-gradient(1200px 800px at 50% -200px, #0a0a1a 0%, #050309 40%, #000 100%);
+    color: #e8f7ff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    letter-spacing: 0.5px;
+    user-select: none;
+    overflow: hidden;
+  }
+  .wrap {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  canvas {
+    width: 480px;
+    height: 720px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    box-shadow:
+      0 0 0 2px #0ff4 inset,
+      0 0 60px 10px #0ff2,
+      0 0 180px 10px #ff0a;
+    background: transparent;
+    border-radius: 10px;
+  }
+  /* CRT scanlines + subtle vignette */
+  .crt {
+    position: relative;
+  }
+  .crt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0) 0px,
+        rgba(0,0,0,0) 2px,
+        var(--scanline) 3px,
+        rgba(0,0,0,0) 4px
+      );
+    mix-blend-mode: overlay;
+    animation: flick 3s infinite steps(2);
+    border-radius: 10px;
+  }
+  .crt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.25) 80%, rgba(0,0,0,0.55) 100%);
+    border-radius: 10px;
+  }
+  @keyframes flick {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.55; }
+  }
+  .hud {
+    position: absolute;
+    top: 10px;
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 0 0 8px #00f8ff, 0 0 18px #00f8ff;
+    pointer-events: none;
+    font-size: 14px;
+  }
+  .hud span {
+    margin: 0 10px;
+  }
+  .footer {
+    position: absolute;
+    bottom: 8px;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    color: #9feaffaa;
+    text-shadow: 0 0 6px #00e5ff66;
+    pointer-events: none;
+  }
+  /* Responsive fit */
+  @media (min-aspect-ratio: 2/3) {
+    canvas { height: 90vh; width: auto; }
+  }
+  @media (max-aspect-ratio: 2/3) {
+    canvas { width: 92vw; height: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crt">
+    <canvas id="game" width="480" height="720"></canvas>
+    <div class="hud" id="hud"></div>
+    <div class="footer">Neon Highway '86 — Arrow keys to drive • Space = Start/Pause • R = Restart • M = Mute</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // Canvas setup
+  const W = 480, H = 720;
+  const canvas = document.getElementById("game");
+  const ctx = canvas.getContext("2d");
+  // Internal resolution fixed; CSS scales canvas. Enable crisp lines.
+  ctx.imageSmoothingEnabled = false;
+
+  // Colors/palette
+  const COLORS = {
+    bg: "#050309",
+    road: "#2d2f36",
+    lane: "#e7e7e7",
+    grass: "#0d2b10",
+    border: "#ffffff",
+    hud: "#00e5ff",
+    hudDim: "#66f0ff88",
+    danger: "#ff3b3b",
+    player: "#00f0a8",
+    playerTrim: "#0bffaa",
+    car1: "#ff005e",
+    car2: "#ffd300",
+    car3: "#00a7ff",
+    car4: "#a64dff",
+    car5: "#ff7a00",
+  };
+  const TRAFFIC_COLORS = [COLORS.car1, COLORS.car2, COLORS.car3, COLORS.car4, COLORS.car5];
+
+  // Road parameters
+  const LANES = 4;
+  const roadWidth = W * 0.66;
+  const roadLeft = (W - roadWidth) / 2;
+  const roadRight = roadLeft + roadWidth;
+  const laneW = roadWidth / LANES;
+  const borderW = 4;
+
+  // Player
+  const player = {
+    x: W/2, y: H*0.78,
+    w: 42, h: 68,
+    vx: 0,
+    ax: 1800,     // lateral accel px/s^2
+    maxVx: 320,
+    friction: 1800,
+    throttle: 0,
+    throttleUp: 0.65, // how fast you accelerate with Up
+    throttleDown: 1.2, // braking strength
+  };
+
+  // Speed model (arcadey)
+  const speed = {
+    pxMin: 80,
+    pxMax: 520,
+    px: 0,        // current pixels per second
+    target: 0,
+    accel: 280,   // how fast px speed chases target
+    displayKmhMin: 40,
+    displayKmhMax: 260,
+  };
+
+  // Scoring/difficulty
+  let score = 0;
+  let best = Number(localStorage.getItem("nh86_best") || 0);
+  let distanceMeters = 0;
+  let overtakes = 0;
+  let difficulty = 1; // scales traffic density over time
+
+  // Traffic
+  const cars = [];
+  let spawnTimer = 0;
+
+  // Dash lines animation
+  let dashOffset = 0;
+
+  // Game state
+  let state = "menu"; // "menu" | "playing" | "paused" | "crashed" | "gameover"
+  let crashTimer = 0;
+
+  // Input
+  const keys = Object.create(null);
+
+  // Audio (no external assets)
+  let audioCtx = null;
+  let muted = false;
+
+  function initAudio() {
+    if (!audioCtx) {
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch(e) {
+        audioCtx = null;
+      }
+    }
+  }
+  function beep(freq=440, dur=0.08, type="square", gain=0.03) {
+    if (muted || !audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    osc.type = type;
+    const g = audioCtx.createGain();
+    g.gain.value = gain;
+    osc.frequency.value = freq;
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  }
+
+  // Utility
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rand = (a=0, b=1) => a + Math.random() * (b - a);
+  const choice = arr => arr[(Math.random()*arr.length)|0];
+
+  // Input handlers
+  window.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    if (["arrowleft","arrowright","arrowup","arrowdown"," "].includes(e.key.toLowerCase())) e.preventDefault();
+
+    if (k === " "){ // space to start/pause
+      if (state === "menu" || state === "gameover") startGame();
+      else if (state === "playing") pauseGame();
+      else if (state === "paused") resumeGame();
+    }
+    if (k === "r") {
+      if (state !== "playing") startGame();
+    }
+    if (k === "m") {
+      muted = !muted;
+    }
+    if ((k === "enter" || k === "return") && (state === "menu" || state === "gameover")) {
+      startGame();
+    }
+    if ((k === "arrowup" || k === "arrowdown" || k === "arrowleft" || k === "arrowright") && state === "menu") {
+      startGame();
+    }
+    initAudio();
+  });
+  window.addEventListener("keyup", (e) => {
+    keys[e.key.toLowerCase()] = false;
+  });
+
+  function resetGame() {
+    cars.length = 0;
+    spawnTimer = 0;
+    distanceMeters = 0;
+    overtakes = 0;
+    score = 0;
+    difficulty = 1;
+
+    player.x = W/2;
+    player.vx = 0;
+    player.throttle = 0;
+
+    speed.target = speed.pxMin * 0.5;
+    speed.px = speed.pxMin * 0.5;
+
+    dashOffset = 0;
+  }
+
+  function startGame() {
+    resetGame();
+    state = "playing";
+    beep(880, 0.06, "triangle", 0.05);
+    beep(1320, 0.08, "square", 0.035);
+  }
+  function pauseGame() {
+    state = "paused";
+  }
+  function resumeGame() {
+    state = "playing";
+  }
+
+  function gameOver() {
+    state = "gameover";
+    best = Math.max(best, score|0);
+    localStorage.setItem("nh86_best", String(best|0));
+  }
+
+  function updateInput(dt) {
+    const left = keys["arrowleft"] || keys["a"];
+    const right = keys["arrowright"] || keys["d"];
+    const up = keys["arrowup"] || keys["w"];
+    const down = keys["arrowdown"] || keys["s"];
+
+    // Lateral movement
+    if (left && !right) {
+      player.vx -= player.ax * dt;
+    } else if (right && !left) {
+      player.vx += player.ax * dt;
+    } else {
+      // friction to center vx towards 0
+      if (player.vx > 0) player.vx = Math.max(0, player.vx - player.friction * dt);
+      else if (player.vx < 0) player.vx = Math.min(0, player.vx + player.friction * dt);
+    }
+    player.vx = clamp(player.vx, -player.maxVx, player.maxVx);
+    player.x += player.vx * dt;
+
+    // Clamp to road bounds (allow slight off-road with penalty)
+    const minX = roadLeft + borderW + player.w * 0.5 - 6;
+    const maxX = roadRight - borderW - player.w * 0.5 + 6;
+    player.x = clamp(player.x, minX - 22, maxX + 22);
+
+    // Throttle/speed control
+    const offRoad = (player.x < minX || player.x > maxX);
+    const throttleAccel = player.throttleUp * (offRoad ? 0.35 : 1);
+    const throttleBrake = player.throttleDown;
+
+    if (up && !down) {
+      player.throttle = clamp(player.throttle + throttleAccel * dt, 0, 1);
+    } else if (down && !up) {
+      player.throttle = clamp(player.throttle - throttleBrake * dt, 0, 1);
+    } else {
+      // natural drag
+      const drag = offRoad ? 0.55 : 0.25;
+      player.throttle = clamp(player.throttle - drag * dt, 0, 1);
+    }
+
+    // Target pixel speed from throttle
+    speed.target = lerp(speed.pxMin, speed.pxMax, player.throttle);
+    // Off-road speed penalty
+    if (offRoad) speed.target *= 0.55;
+
+    // Approach target
+    const chase = speed.accel + (player.throttle * 220);
+    if (speed.px < speed.target) speed.px = Math.min(speed.target, speed.px + chase * dt);
+    else if (speed.px > speed.target) speed.px = Math.max(speed.target, speed.px - (chase * 0.9) * dt);
+  }
+
+  function spawnTraffic(dt) {
+    // Spawn interval shrinks with distance/difficulty
+    const baseInterval = lerp(1.1, 0.42, clamp((distanceMeters/2000), 0, 1)) / difficulty;
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) {
+      const lane = (Math.random() * LANES) | 0;
+
+      // Avoid stacking: find closest car in chosen lane
+      let minY = Infinity;
+      for (const c of cars) {
+        if (c.lane === lane) minY = Math.min(minY, c.y);
+      }
+      if (minY > -200) {
+        const cx = roadLeft + laneW * (lane + 0.5);
+        const carW = rand(36, 46);
+        const carH = rand(58, 74);
+        const color = choice(TRAFFIC_COLORS);
+        // Opponent world speed as fraction of player's top speed
+        const opponentFactor = clamp(rand(0.45, 1.05) + (Math.random() < 0.15 ? 0.25 : 0), 0.35, 1.2);
+        const worldPx = lerp(speed.pxMin*0.5, speed.pxMax*0.95, opponentFactor);
+
+        cars.push({
+          lane,
+          x: cx,
+          y: -carH - rand(40, 140),
+          w: carW,
+          h: carH,
+          color,
+          worldPx, // car's absolute forward px/s
+          passed: false,
+          blink: Math.random() < 0.06 ? rand(0.15,0.35) : 0, // rare blinker light
+        });
+      }
+      spawnTimer = baseInterval * rand(0.85, 1.3);
+      // Increase density slowly
+      difficulty = clamp(difficulty + 0.0008, 1, 1.8);
+    }
+  }
+
+  function updateTraffic(dt) {
+    for (const c of cars) {
+      const rel = clamp(speed.px - c.worldPx, -600, 900);
+      c.y += (rel) * dt;
+
+      // Mark as overtaken for points
+      if (!c.passed && c.y > player.y + player.h * 0.5) {
+        c.passed = true;
+        overtakes++;
+        score += 75 + Math.max(0, ((speedDisplayKmh()-60)|0)); // reward faster overtakes
+        if (!muted) { beep(740, 0.03, "square", 0.025); beep(880, 0.03, "square", 0.02); }
+      }
+    }
+    // Remove off-screen cars
+    for (let i = cars.length - 1; i >= 0; i--) {
+      if (cars[i].y > H + 120 || cars[i].y < -H - 150) cars.splice(i, 1);
+    }
+  }
+
+  function checkCollisions() {
+    const p = { x: player.x - player.w/2 + 3, y: player.y - player.h/2 + 4, w: player.w - 6, h: player.h - 8 };
+    for (const c of cars) {
+      const r = { x: c.x - c.w/2 + 2, y: c.y - c.h/2 + 4, w: c.w - 4, h: c.h - 8 };
+      if (rectsOverlap(p, r)) {
+        triggerCrash();
+        return;
+      }
+    }
+  }
+
+  function rectsOverlap(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
+  function triggerCrash() {
+    if (state !== "playing") return;
+    state = "crashed";
+    crashTimer = 1.2;
+    if (!muted) {
+      beep(130, 0.15, "sawtooth", 0.06);
+      setTimeout(()=>beep(90, 0.2, "sawtooth", 0.06), 60);
+    }
+  }
+
+  function speedDisplayKmh() {
+    // Map current px speed to a nice arcade speedometer range
+    const t = clamp((speed.px - speed.pxMin) / (speed.pxMax - speed.pxMin), 0, 1);
+    return Math.round(lerp(speed.displayKmhMin, speed.displayKmhMax, t));
+  }
+
+  // Main loop
+  let last = 0;
+  function frame(t) {
+    const now = t / 1000;
+    const dt = Math.min(0.033, now - last) || 0.016;
+    last = now;
+
+    if (state === "playing") {
+      updateInput(dt);
+      spawnTraffic(dt);
+      updateTraffic(dt);
+
+      // Update dash scrolling and distance/score
+      dashOffset = (dashOffset + speed.px * dt) % 1000;
+
+      const kmh = speedDisplayKmh();
+      const metersThisFrame = (kmh * 1000 / 3600) * dt;
+      distanceMeters += metersThisFrame;
+      score += metersThisFrame * 0.9; // distance-based points
+
+      checkCollisions();
+    } else if (state === "crashed") {
+      // slow-mo slide and fade
+      crashTimer -= dt;
+      // damp speed quickly
+      speed.px = Math.max(0, speed.px - (speed.accel * 2.2) * dt);
+      dashOffset = (dashOffset + speed.px * dt) % 1000;
+      if (crashTimer <= 0) {
+        gameOver();
+      }
+    }
+
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  function drawRoad() {
+    // Grass
+    ctx.fillStyle = COLORS.grass;
+    ctx.fillRect(0, 0, roadLeft, H);
+    ctx.fillRect(roadRight, 0, W - roadRight, H);
+
+    // Subtle parallax ground stripes
+    ctx.globalAlpha = 0.08;
+    ctx.fillStyle = "#0affc0";
+    for (let y = (H - (dashOffset % 60)); y > -80; y -= 60) {
+      ctx.fillRect(0, y, W, 2);
+    }
+    ctx.globalAlpha = 1;
+
+    // Road body
+    ctx.fillStyle = COLORS.road;
+    ctx.fillRect(roadLeft, 0, roadWidth, H);
+
+    // Borders
+    ctx.fillStyle = COLORS.border;
+    ctx.fillRect(roadLeft - 1, 0, borderW, H);
+    ctx.fillRect(roadRight - borderW + 1, 0, borderW, H);
+
+    // Lane markers
+    const dashH = 22, gap = 28;
+    const pattern = dashH + gap;
+    const y0 = -((dashOffset) % pattern);
+    ctx.fillStyle = COLORS.lane;
+    for (let l = 1; l < LANES; l++) {
+      const x = roadLeft + laneW * l - 2;
+      for (let y = y0; y < H + dashH; y += pattern) {
+        ctx.fillRect(x, y, 4, dashH);
+      }
+    }
+  }
+
+  function drawCar(x, y, w, h, color, stripe="#ffffff", isPlayer=false, blink=0) {
+    // Body
+    roundRect(x - w/2, y - h/2, w, h, 6, color, true);
+    // Windows
+    const winH = h * 0.26;
+    roundRect(x - (w*0.62)/2, y - h*0.26, w*0.62, winH, 4, "#1c2a38", true);
+    // Stripe
+    ctx.fillStyle = stripe;
+    ctx.fillRect(x - 3, y - h/2 + 8, 6, h - 16);
+
+    // Wheels
+    ctx.fillStyle = "#0f0f12";
+    const wh = 8, ww = Math.max(8, w*0.38);
+    ctx.fillRect(x - w/2 - 2, y - h*0.3, ww, wh);
+    ctx.fillRect(x - w/2 - 2, y + h*0.3 - wh, ww, wh);
+    ctx.fillRect(x + w/2 - ww + 2, y - h*0.3, ww, wh);
+    ctx.fillRect(x + w/2 - ww + 2, y + h*0.3 - wh, ww, wh);
+
+    // Headlights/Taillights based on moving direction
+    if (isPlayer) {
+      // Glow effect
+      ctx.save();
+      ctx.shadowColor = COLORS.player;
+      ctx.shadowBlur = 12;
+      roundRect(x - w/2, y - h/2, w, h, 6, null, false, COLORS.player);
+      ctx.restore();
+
+      // Headlights
+      ctx.fillStyle = "#fff7b0";
+      ctx.globalAlpha = 0.9;
+      ctx.fillRect(x - w*0.36, y - h/2 - 2, w*0.28, 4);
+      ctx.fillRect(x + w*0.08, y - h/2 - 2, w*0.28, 4);
+      ctx.globalAlpha = 1;
+    } else {
+      // Random blinkers
+      if (blink > 0 && Math.sin(perfNow()*Math.PI/blink) > 0.6) {
+        ctx.fillStyle = "#ffb300";
+        ctx.fillRect(x - w/2 - 3, y - h*0.05, 6, 6);
+        ctx.fillRect(x + w/2 - 3, y - h*0.05, 6, 6);
+      }
+      // Taillights
+      ctx.fillStyle = "#ff2a2a";
+      ctx.fillRect(x - w*0.34, y + h/2 - 3, w*0.28, 4);
+      ctx.fillRect(x + w*0.06, y + h/2 - 3, w*0.28, 4);
+    }
+  }
+
+  function roundRect(x, y, w, h, r, fill, doFill=true, strokeColor=null) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    if (doFill) {
+      ctx.fillStyle = fill || "#fff";
+      ctx.fill();
+    }
+    if (strokeColor) {
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+  }
+
+  function render() {
+    // Clear
+    ctx.clearRect(0, 0, W, H);
+
+    // Backdrop glow horizon
+    const g = ctx.createLinearGradient(0, 0, 0, H*0.35);
+    g.addColorStop(0, "#5200ff22");
+    g.addColorStop(0.5, "transparent");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H*0.4);
+
+    drawRoad();
+
+    // Draw traffic
+    for (const c of cars) {
+      drawCar(c.x, c.y, c.w, c.h, c.color, "#fff", false, c.blink);
+    }
+
+    // Draw player
+    drawPlayer();
+
+    // HUD overlay and state overlays
+    drawHUD();
+
+    if (state === "menu") drawMenu();
+    if (state === "paused") drawPause();
+    if (state === "crashed") drawCrashFX();
+    if (state === "gameover") drawGameOver();
+  }
+
+  function drawPlayer() {
+    // Subtle lateral skid shadow
+    ctx.save();
+    ctx.globalAlpha = 0.2;
+    ctx.fillStyle = "#000";
+    const sx = player.x - player.w/2 + player.vx*0.04;
+    ctx.beginPath();
+    ctx.ellipse(sx + player.w/2, player.y + player.h*0.38, player.w*0.7, 8, 0, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+
+    drawCar(player.x, player.y, player.w, player.h, COLORS.player, COLORS.playerTrim, true);
+  }
+
+  function drawHUD() {
+    const kmh = speedDisplayKmh();
+    const hud = document.getElementById("hud");
+    const sStr = (score|0).toString().padStart(7, "0");
+    const bStr = (best|0).toString().padStart(7, "0");
+    const dStr = Math.floor(distanceMeters).toString().padStart(5, "0");
+    hud.innerHTML = `
+      <span style="color:${COLORS.hud}">SCORE ${sStr}</span>
+      <span style="color:${COLORS.hudDim}">BEST ${bStr}</span>
+      <span style="color:${COLORS.hud}">SPEED ${kmh} KM/H</span>
+      <span style="color:${COLORS.hudDim}">DIST ${dStr} M</span>
+      <span style="color:${COLORS.hud}">OVTK ${overtakes}</span>
+      <span style="color:${COLORS.hudDim}">${muted ? "MUTED" : "&nbsp;"}</span>
+    `;
+    // Bottom neon line
+    ctx.globalAlpha = 0.4;
+    ctx.fillStyle = "#00e5ff44";
+    ctx.fillRect(0, 36, W, 2);
+    ctx.globalAlpha = 1;
+  }
+
+  function centerText(txt, y, size=28, color="#e8f7ff", glow="#00e5ff") {
+    ctx.save();
+    ctx.font = `bold ${size}px ui-monospace, Menlo, Consolas, monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = color;
+    ctx.shadowColor = glow;
+    ctx.shadowBlur = 18;
+    ctx.fillText(txt, W/2, y);
+    ctx.restore();
+  }
+
+  function drawMenu() {
+    title();
+    centerText("Arrow Keys to Drive", H*0.48, 18, "#9feaff");
+    centerText("UP = Accelerate  •  DOWN = Brake", H*0.515, 16, "#9feaffaa");
+    centerText("SPACE = Start/Pause   •   R = Restart   •   M = Mute", H*0.555, 14, "#86ffe6aa", "#00ffaa");
+    pulseButton("PRESS SPACE TO START", H*0.62);
+    credit();
+  }
+
+  function title() {
+    centerText("NEON HIGHWAY '86", H*0.35, 40, "#ffffff", "#ff00e1");
+    centerText("RETRO ARCADE RACING", H*0.395, 16, "#ffb3ff", "#ff00e1");
+  }
+
+  function credit() {
+    ctx.save();
+    ctx.font = `bold 12px ui-monospace, Menlo, Consolas, monospace`;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#66f0ff88";
+    ctx.fillText("No external assets • Single-file HTML", W/2, H-28);
+    ctx.restore();
+  }
+
+  function pulseButton(text, y) {
+    const t = perfNow();
+    const alpha = 0.65 + 0.35*Math.sin(t*3.2);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    centerText(text, y, 20, "#00ffd5", "#00ffd5");
+    ctx.restore();
+  }
+
+  function drawPause() {
+    ctx.save();
+    ctx.fillStyle = "rgba(0,0,0,0.4)";
+    ctx.fillRect(0,0,W,H);
+    centerText("PAUSED", H*0.42, 36, "#ffffff", "#00e5ff");
+    pulseButton("PRESS SPACE TO RESUME", H*0.52);
+    ctx.restore();
+  }
+
+  function drawCrashFX() {
+    // Flash red overlay proportional to remaining crash timer
+    const a = clamp(crashTimer/1.2, 0, 1);
+    ctx.save();
+    ctx.fillStyle = `rgba(255, 0, 32, ${0.35*a})`;
+    ctx.fillRect(0,0,W,H);
+    ctx.restore();
+
+    if (crashTimer < 0.9) {
+      centerText("CRASH!", H*0.45, 44, "#ffffff", "#ff3b3b");
+    }
+  }
+
+  function drawGameOver() {
+    ctx.save();
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.fillRect(0,0,W,H);
+    ctx.restore();
+    centerText("GAME OVER", H*0.38, 44, "#ffffff", "#ff3b3b");
+    centerText(`FINAL SCORE ${score|0}`, H*0.46, 20, "#ffccff", "#ff00e1");
+    centerText(`BEST ${best|0}`, H*0.495, 16, "#a0ffe9", "#00ffa6");
+    pulseButton("PRESS R OR SPACE TO RESTART", H*0.58);
+    credit();
+  }
+
+  function perfNow() { return performance.now() / 1000; }
+
+  // Start loop
+  requestAnimationFrame(frame);
+
+  // Accessibility: click to start/resume
+  canvas.addEventListener("click", () => {
+    if (state === "menu" || state === "gameover") startGame();
+    else if (state === "paused") resumeGame();
+  });
+
+  // Prevent space from scrolling page on some browsers
+  window.addEventListener("keydown", (e)=>{
+    if (e.code === "Space") e.preventDefault();
+  }, { passive:false });
+
+})();
+</script>
+</body>
+</html>

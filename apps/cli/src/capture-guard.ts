@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @modelapse/domain 的 ExhibitRenderMode、ExhibitRuntimePolicy 与 RunConfig，依赖 @modelapse/provider-adapter 的 ProviderAdapter
- * [OUTPUT]: 导出 extractExhibitPayload、validateExhibitPayload（含 SVG 完整性、零外联 CDN 守卫与静态 HTML 无脚本校验）、isTransientHttpStatus、isGeminiThinkingCompatError、buildCompatFallbackAdapter 与 escalateCaptureRunConfig
+ * [OUTPUT]: 导出 extractExhibitPayload、validateExhibitPayload（含 SVG 完整性、零外联 CDN 守卫与静态 HTML 无脚本校验）、checkReturnedModelConsistency（防静默重定向与日期快照漂移守卫）、isTransientHttpStatus、isGeminiThinkingCompatError、buildCompatFallbackAdapter 与 escalateCaptureRunConfig
  * [POS]: apps/cli 的展品提取、XML/HTML 完整性与零外联 CSP 守卫，供 capture.ts 在真机 E4 批量采编中防截断、防坏包与处理厂商思考参数兼容回退
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -236,7 +236,7 @@ export function isGeminiThinkingCompatError(
 ): boolean {
   return (
     status === 400 &&
-    /thinking_config|thinking_level|include_thoughts|reasoning_effort|extra_body/i.test(
+    /thinking_config|thinking_level|include_thoughts|reasoning_effort|reasoning\.effort|unsupported parameter[^"]*['"]?reasoning|extra_body/i.test(
       responseBody,
     )
   );
@@ -254,6 +254,7 @@ export function buildCompatFallbackAdapter(
         const parsed = JSON.parse(prepared.body) as Record<string, unknown>;
         delete parsed.extra_body;
         delete parsed.reasoning_effort;
+        delete parsed.reasoning;
         return {
           ...prepared,
           body: JSON.stringify(parsed),
@@ -282,5 +283,72 @@ export function escalateCaptureRunConfig(
     ...current,
     maxOutputTokens: nextMaxOutputTokens,
     reasoningEffort: "low",
+  };
+}
+
+/* ========================================================================== */
+/* Silent Alias Reroute & Snapshot Drift Guard                                */
+/* ========================================================================== */
+
+export interface ModelIdentityCheckResult {
+  readonly ok: boolean;
+  readonly reason?: string;
+}
+
+function splitModelIdentity(raw: string): {
+  readonly normalized: string;
+  readonly base: string;
+  readonly dateToken: string | null;
+} {
+  const withoutNamespace = raw
+    .trim()
+    .toLowerCase()
+    .replace(/^.*\//, "")
+    .replace(/-latest$/, "");
+  const dateMatch = /-(\d{4}-\d{2}-\d{2}|\d{8}|\d{4})$/.exec(withoutNamespace);
+  if (dateMatch && dateMatch[1]) {
+    return {
+      normalized: withoutNamespace,
+      base: withoutNamespace.slice(0, -dateMatch[0].length),
+      dateToken: dateMatch[1],
+    };
+  }
+  return {
+    normalized: withoutNamespace,
+    base: withoutNamespace,
+    dateToken: null,
+  };
+}
+
+/**
+ * Verifies that a provider's returned model ID matches the requested model family
+ * and pinned snapshot date, blocking silent auto-reroutes (e.g. gemini-2.5-pro ->
+ * gemini-3.8-flash, grok-4-0709 -> grok-4.3, Azure AutoUpgrade gpt-4o -> gpt-5.1).
+ */
+export function checkReturnedModelConsistency(
+  requestedModel: string,
+  returnedModel: string | null | undefined,
+): ModelIdentityCheckResult {
+  if (!returnedModel || !returnedModel.trim()) {
+    return { ok: true };
+  }
+  const req = splitModelIdentity(requestedModel);
+  const ret = splitModelIdentity(returnedModel);
+
+  if (req.normalized === ret.normalized) {
+    return { ok: true };
+  }
+  if (req.base === ret.base) {
+    if (req.dateToken && ret.dateToken && req.dateToken !== ret.dateToken) {
+      return {
+        ok: false,
+        reason: `Snapshot date mismatch: requested "${requestedModel}" (${req.dateToken}) but provider returned "${returnedModel}" (${ret.dateToken})`,
+      };
+    }
+    return { ok: true };
+  }
+  return {
+    ok: false,
+    reason: `Silent model reroute/mismatch detected: requested "${requestedModel}" but provider returned "${returnedModel}"`,
   };
 }

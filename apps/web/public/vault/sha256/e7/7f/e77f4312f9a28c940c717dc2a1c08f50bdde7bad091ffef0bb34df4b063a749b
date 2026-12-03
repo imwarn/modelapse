@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ball bouncing in a rotating hexagon</title>
+<style>
+    html,body{margin:0;height:100%;background:#111;overflow:hidden}
+    canvas{display:block;margin:0 auto;background:#111}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<script>
+/********************************************************************
+ *  Rotating-hexagon “arena” with a gravitating, bouncing ball
+ *  – single self-contained HTML file, no external libraries –
+ ********************************************************************/
+
+const canvas   = document.getElementById('c');
+const ctx      = canvas.getContext('2d');
+let   W, H, CX, CY;
+
+function resize(){
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    CX = W/2;
+    CY = H/2;
+}
+window.addEventListener('resize',resize);
+resize();
+
+/*********  Hexagon geometry (in its own local coordinate frame)  */
+const HEX_RADIUS = 220;               // distance from center to each vertex
+const VERTICES   = [];                // CCW vertex list
+for(let i=0;i<6;i++){
+    const a = i*Math.PI/3;            // 0, 60°, 120° …
+    VERTICES.push({x:HEX_RADIUS*Math.cos(a),
+                   y:HEX_RADIUS*Math.sin(a)});
+}
+const EDGES = [];                     // edge = {p,q,normal}
+for(let i=0;i<6;i++){
+    const p = VERTICES[i];
+    const q = VERTICES[(i+1)%6];
+    const ex = q.x-p.x, ey=q.y-p.y;
+    // inward normal (rotate edge CCW and normalise)
+    const nx = -ey, ny = ex;
+    const len = Math.hypot(nx,ny);
+    EDGES.push({p,q,nx:nx/len,ny:ny/len});
+}
+
+/***************************  Ball state  ***************************/
+const BALL_R  = 15;
+let   x  = CX,            // world coordinates
+      y  = CY - 100,
+      vx = 4,
+      vy = 0;
+
+const GRAVITY    = 0.35;  // px / frame²
+const RESTITUTION= 0.85;  // energy kept after bounce
+
+/************************  Hexagon rotation  ***********************/
+let theta = 0;            // current angle
+const ROT_SPEED = 0.01;   // rad / frame
+
+/***********************  Helper: rotations  ***********************/
+function toLocal(px,py,cosT,sinT){            // world → local
+    const dx = px-CX, dy = py-CY;
+    return {x: dx*cosT + dy*sinT,
+            y:-dx*sinT + dy*cosT};
+}
+function toWorld(lx,ly,cosT,sinT){            // local → world
+    return {x: CX + lx*cosT - ly*sinT,
+            y: CY + lx*sinT + ly*cosT};
+}
+
+/****************************  MAIN LOOP  **************************/
+function step(){
+    requestAnimationFrame(step);
+
+    /*****  physics *****/
+    theta += ROT_SPEED;
+    const cosT = Math.cos(theta);
+    const sinT = Math.sin(theta);
+
+    // gravity
+    vy += GRAVITY;
+
+    // tentative advance
+    x += vx;
+    y += vy;
+
+    // express ball in the hexagon’s local frame
+    let  local = toLocal(x,y,cosT,sinT);
+    let  lvx   = vx*cosT + vy*sinT;
+    let  lvy   =-vx*sinT + vy*cosT;
+
+    // collide with each edge
+    for(const e of EDGES){
+        const dx = local.x - e.p.x;
+        const dy = local.y - e.p.y;
+        const dist = dx*e.nx + dy*e.ny;       // signed distance to edge
+
+        if(dist < BALL_R){                    // penetrating / touching
+            const vDotN = lvx*e.nx + lvy*e.ny;
+            if(vDotN < 0){                    // moving towards the wall
+                // push ball out of the wall
+                local.x -= (BALL_R - dist)*e.nx;
+                local.y -= (BALL_R - dist)*e.ny;
+
+                // reflect velocity
+                lvx -= (1+RESTITUTION)*vDotN*e.nx;
+                lvy -= (1+RESTITUTION)*vDotN*e.ny;
+            }
+        }
+    }
+
+    // convert back to world frame
+    const world = toWorld(local.x,local.y,cosT,sinT);
+    x  = world.x;
+    y  = world.y;
+    vx = lvx*cosT - lvy*sinT;
+    vy = lvx*sinT + lvy*cosT;
+
+    /*****  drawing *****/
+    ctx.clearRect(0,0,W,H);
+
+    // draw rotating hexagon
+    ctx.save();
+    ctx.translate(CX,CY);
+    ctx.rotate(theta);
+    ctx.strokeStyle = '#4EF';
+    ctx.lineWidth   = 4;
+    ctx.beginPath();
+    ctx.moveTo(VERTICES[0].x,VERTICES[0].y);
+    for(let i=1;i<6;i++) ctx.lineTo(VERTICES[i].x,VERTICES[i].y);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+
+    // draw ball
+    ctx.fillStyle = '#F44';
+    ctx.beginPath();
+    ctx.arc(x,y,BALL_R,0,Math.PI*2);
+    ctx.fill();
+}
+requestAnimationFrame(step);
+</script>
+</body>
+</html>

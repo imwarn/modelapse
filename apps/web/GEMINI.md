@@ -26,7 +26,8 @@
 - `src/lib/i18n.ts`: 双语前缀解析（默认中文根路径与 `/en`）、路径无缝切换、日期/存续刻度格式化、无 `@` 版本徽章与全站双语文案字典
 - `src/lib/museum-types.ts`: 客户端安全的轻量 DTO 类型（含首页精简契约 `StageCheckpointBrief`/`ExhibitPreviewDTO`/`StageExhibitDTO`/`HomeTemplateBrief`/`HomeEraBrief`）、经典对决预设清单、展品纯函数筛选器、盲测洗牌器（`shuffleBlindOrder`）、文本原语推断（`inferTextArtifactLanguage`）及 `sunset-watch.json`/`curators.json`/`sources.json` 校验解析器（零快照导入）
 - `src/lib/content-json-server.ts`: 服务端静态内容 JSON 读取层（Node `fs` + Vite eager `import.meta.glob` Workers 回退），统一封装 `sunset-watch.json`、`curators.json`、`sources.json` 读取与按路由 URL 裁剪（`pickSourcesForUrls`）
-- `src/lib/lineage-graph.ts`: 零第三方依赖的确定性模型血缘 DAG 布局引擎（`buildLineageGraph`）、上游祖先/下游后代/同代对照路径遍历器（`computeLineageHighlight`）与厂商筛选聚合器（`getProviderFilterOptions`）
+- `src/lib/lineage-graph.ts`: 零第三方依赖的确定性模型血缘 DAG 布局引擎（`buildLineageGraph` 与融合 39 座馆藏及 384 座全量编年史节点的 `buildChronicleLineageGraph`）、前夜至 2026 分桶器（`getTimeBucketKey`）、作用域安全筛选降级器（`resolveEffectiveDirectoryFilters`）、支持显式 `undefined` 清除的 URL 查询参数合并器（`mergeModelsDirectorySearch`）、泳道跳转定位器（`computeLaneScrollTop`）、上游祖先/下游后代/同代对照路径遍历器（`computeLineageHighlight`）及厂商/优先级聚合器
+- `src/lib/chronicle-client.ts`: 按需拉取 `/data/chronicle.json` 全量模型编年史的客户端函数与进程级单飞去重缓存，保障 `/models` 预渲染零首包膨胀
 - `src/lib/template-shard-client.ts`: 按需拉取 `/data/templates/:slug.json` 静态分片的客户端函数与进程级内存缓存
 - `src/lib/museum-data.ts`: 服务端纯内存馆藏索引选择器与对决台默认配对逻辑（仅由服务端与测试调用）
 - `src/lib/museum-server.ts`: 基于 `createServerFn({ method: "GET" })` 的全路由服务端最小 DTO 数据隔离层（首页仅内联第 0 帧展品、27 节点轻元数据与抢救雷达关联外链留档，详情页按需透传伴读译文与单条外链留档）
@@ -40,7 +41,7 @@
 - `src/styles/tokens.css`: 自托管 `@font-face` 声明、WCAG AA 校准暗夜天文台（`#0c1017`）× 暖棉档案纸（`#f6f4ee`）双主题令牌、`Archival Precision` 精简动效令牌（`--ease-archival`/`--ease-exit`/`--dur-quick`/`--dur-standard`/`--motion-sheen`/`--motion-pulse-min`）、`light-dark()` + `prefers-color-scheme` + `forced-colors` 回退及 CSS 驱动的主题切换分支
 - `src/styles/museum.css`: 全局重置、无障碍 `skip-link`、桌面单行（7 项顶栏 `<960px` 收折）与移动端无布局合成层平滑抽屉顶栏（含三杠变叉与按压触感）、三栏馆藏页脚、中英混排排版层级、非纯色几何状态徽章与首页精密统计铭牌样式
 - `src/styles/stage.css`: `EvolutionStage` 延时胶片时间轴（`scroll-snap` 胶片齿孔轨道、消除 1px 抖动的激活帧与同步 GPU `scaleX` 节拍条）、锁高异步骨架微光、`ExhibitStageView` 标本画框（含交互态固定机位轻显影）与操作/确认按钮样式，由 `exhibits.css` 顶部 `@import` 串联
-- `src/styles/features.css`: `/curators` 建馆模型接力档案、`/compare` 纯前端盲测模式与 `/models` 原生 2D 滚动交互式 SVG 进化大图谱及泳道直达条样式，由 `exhibits.css` 顶部 `@import` 串联
+- `src/styles/features.css`: `/curators` 建馆模型接力档案、`/compare` 纯前端盲测模式与 `/models` 原生 2D 滚动交互式 SVG 进化大图谱（含馆藏碑林/完整编年史切换条、P0–P3 优先级筛选、幽灵虚线节点、蒸馏/分叉边样式与编年史检视栏）及泳道直达条样式，由 `exhibits.css` 顶部 `@import` 串联
 - `src/styles/companion.css`: 展品展签标题比例、跨语种原件/双语伴读切换栏、防 404 外链 Top-Layer 锚定 Popover 浮层（含非锚定居中回退）、首屏以下 `content-visibility: auto` 延后渲染与桌面单行吸顶筛选栏（`@container directory-filter scroll-state(stuck: top)`）样式，由 `exhibits.css` 顶部 `@import` 串联
 - `src/styles/exhibits.css`: 串联 `./stage.css`、`./features.css` 与 `./companion.css`，提供网格展板卡、经典母版账本、断代粘性导航（含原生 `scroll-target-group` + `:is(:target-current, [aria-current="location"])` Scroll-Spy 高亮）、纪念碑生命条与快照流、原生可检索 `<details>` 抽屉、对决预设胶囊与锁高加载骨架、拔电抢救雷达倒计时轻柔纯透明度呼吸点与响应式断点
 
@@ -50,12 +51,13 @@
 - `src/components/JsonLdScript.tsx`: 确定性 `key` 的正文内 Schema.org `application/ld+json` 脚本组件，消除 `<HeadContent />` 动态增删 `<head>` 脚本风险
 - `src/components/EvolutionStage.tsx`: “一题观四年”延时胶片时间轴与一键延时播放主舞台（兼容首页瘦身 DTO `initialCheckpoints` + 单件 `initialExhibit` 按需拉取静态分片与母版页全量 `initialExhibits`，含 `380ms`/`1450ms` 步进与 GPU 节拍条 1:1 同步、锁高骨架加载态，尊重 `prefers-reduced-motion` 并支持切标签页/手动操作自动暂停与纯水平 `scrollLeft` 对齐）
 - `src/components/ExhibitStageView.tsx`: 通用展品画框（消费 `ExhibitPreviewDTO`），支持带确定性 `key` 与 `translate="no"` 的内联 SVG、零外联隔离 `iframe` 沙盒、文学/对话跨语种原件与双语伴读切换（盲测态防泄密隔离）、代码 Diff 渲染，并支持交互后静态标本的固定机位轻显影（`revealOnChange`）与盲测无障碍标题遮罩（`blindLabel`）
-- `src/components/LineageGraphView.tsx`: 零第三方依赖交互式 SVG 模型血缘进化大图谱（原生 2D 惯性滚动 + 鼠标抓手拖拽 + 光标锚定缩放 + 泳道快捷直达 + 点击高亮完整祖先/后代路径 + 同代对照线切换）
-- `src/components/LineageInspector.tsx`: 从 `LineageGraphView.tsx` 拆分的聚焦模型血缘详情检视栏（点击上下游胶囊自动居中定位节点）与移动端原生 `<details>` 按品牌折叠速览组件
+- `src/components/LineageToolbar.tsx`: 从 `LineageGraphView.tsx` 拆分的顶栏控制条组件（馆藏碑林/完整编年史切换、加载/回退提示、P0–P3 留痕优先级筛选栏、缩放/适应/同代开关与边/节点图例）
+- `src/components/LineageGraphView.tsx`: 零第三方依赖交互式 SVG 模型血缘进化大图谱（支持馆藏碑林 39 座与完整编年史 384 座双模式、P0–P3 优先级幽灵节点、原生 2D 惯性滚动 + 鼠标抓手拖拽 + 光标锚定缩放 + 高泳道顶部对齐快捷直达 + 点击高亮完整祖先/后代路径 + 蒸馏/分叉/同代边渲染）
+- `src/components/LineageInspector.tsx`: 从 `LineageGraphView.tsx` 拆分的聚焦模型血缘详情检视栏（兼容馆藏纪念碑详情直链与未入馆编年史节点的 P0–P3 抢救理由/采集通道/倒计时/Checkpoint IDs/防 404 贡献引导）与零 404 移动端原生 `<details>` 按品牌折叠速览组件
 - `src/components/SourceArchiveBadge.tsx`: 外层单一「官方公告 / 出处」按钮 + Top-Layer 原生 Popover 浮层组件（零卡片撑高与英文底栏拥挤，浮层内并列提供原始官方链接、防 404 留档摘录与 Wayback 镜像双入口，支持 `@supports (position-area)` 锚定与旧浏览器居中回退）
 - `src/components/ExhibitCard.tsx`: 网格展品标本陈列卡（消费轻量 `ModelBrief`/`HomeTemplateBrief` DTO，零内联样式与零静态快照导入）
 - `src/components/ProofDrawer.tsx`: 原生 `<details>` 存证验真抽屉（SHA-256、请求别名 vs 返回快照对比、厂商追踪/响应 ID、Ed25519 Cryptographic Seal 徽章、Prompt 与跨语种伴读译文、外部出处防 404 留档、原始源码与 `<think>` 推理流）
-- `src/components/SpecimenBadges.tsx`: 溯源火漆、评判、带几何形态区分的生命周期、原型、母版分层（`TemplateTierBadge`）与无 `@` 版本号徽章
+- `src/components/SpecimenBadges.tsx`: 溯源火漆、评判、带几何形态区分的生命周期（含 `weights_archived`）、留痕抢救分级（`PreservationPriorityBadge`）、原型、母版分层（`TemplateTierBadge`）与无 `@` 版本号徽章
 - `src/components/SunsetRadar.tsx`: 烟花抢救雷达展栏与社区考古遗物捐赠入口（展示 WCAG 非纯色几何状态点、倒计时纯透明度低频呼吸、倒计时/封存进度、官方公告防 404 留档与 GitHub `imwarn/modelapse` 捐赠引导）
 
 ## 双语公开路由 (`src/pages/`)
@@ -63,7 +65,7 @@
 - `src/pages/{-$locale}.tsx`: 双语前缀守卫（通过 `localeParamFor` 规范化可选参数）与 `SiteShell` 布局容器（`loader` 拉取轻量馆藏统计）
 - `src/pages/{-$locale}.index.tsx`: 博物馆大厅首页（精简水合 DTO、主舞台、已谢幕烟花墙、拔电抢救雷达、母版走廊、断代导览、策展志入口、PNG OG 与正文内 `WebSite`+`Organization` JSON-LD）
 - `src/pages/{-$locale}.eras.tsx`: AI 六章断代史时间长廊（粘性年代锚点配原生 `scroll-target-group` / `IntersectionObserver` Scroll-Spy 与 `tabIndex={-1}` 可聚焦章节、`/og/eras-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
-- `src/pages/{-$locale}.models.index.tsx`: AI 模型档案名录与交互式进化大图谱（生命周期/权重/厂商/断代筛选、名录卡片与 SVG 血缘图谱双视图切换、`?view=tree&provider=...` 查询同步、`/og/models-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
+- `src/pages/{-$locale}.models.index.tsx`: AI 模型档案名录与交互式进化大图谱（生命周期/权重/厂商/断代筛选、名录卡片与馆藏碑林/完整编年史 SVG 血缘图谱切换、按需加载 `/data/chronicle.json`、`?view=tree&scope=chronicle&provider=...` 查询同步、`/og/models-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
 - `src/pages/{-$locale}.models.$modelSlug.tsx`: 模型数字纪念碑详情页（生命刻度条、底层快照锚点与浮动 API 别名档案栏、双声道墓志铭、标本墙、谱系、正文内 `TechArticle`+`BreadcrumbList` JSON-LD 与模型专属 PNG OG 海报）
 - `src/pages/{-$locale}.templates.index.tsx`: 经典测试母版展厅（经典 10 题 / 2025+ 前沿加试层级筛选 + 五厅选择器配桌面端单行吸顶筛选栏、首屏下延后渲染、`/og/templates-{locale}.png` 与 `CollectionPage`+`BreadcrumbList` JSON-LD）
 - `src/pages/{-$locale}.templates.$templateSlug.tsx`: 母版专题一题跨代画廊（含 `TemplateTierBadge`、2025+ 前沿加试范围说明、母版专属 PNG OG 海报与 `Dataset`+`BreadcrumbList` JSON-LD）
@@ -78,5 +80,6 @@
 - `test/web.test.ts`: 扫描拦截、HTTPS 跳转、零外联沙盒 CSP/主题注入/缓存头、双语工具与可选参数、PNG OG/Twitter/x-default/JSON-LD、`JsonLdScript`、DOM 变异守卫、`robots.txt` 规范 Sitemap 与 GEO 附注、对决预设、分片缓存与抢救雷达解析单元测试
 - `test/brand-seo-geo.test.ts`: 品牌定位与 `BrandMark`、本地化页脚统计、`imwarn/modelapse` 仓库链接、Favicon/App Icons/Manifest/WOFF2/PNG OG 二进制尺寸校验、全套 Schema.org JSON-LD、`llms*.txt`/`_headers` 校验、Archival Precision 动效令牌/节拍同步/无障碍契约与预渲染首页体积瘦身及纯净 Sitemap 回归测试
 - `test/frontier-addons.test.ts`: 覆盖 Phase 4 两层母版（Core 10 + Frontier 3）、21 件 Wave 4 E4 Ed25519 密签标本（7×3 完整矩阵）、纯静态 HTML 双层零脚本隔离（`script-src 'none'` + `sandbox=""`）、首页舞台核心优先排序、6 张前沿母版 1200×630 PNG OG 与 `llms*.txt` 校验的回归测试套件
+- `test/lineage-chronicle.test.ts`: 覆盖全量编年史 DAG 合并（馆藏+幽灵节点）、前夜至 2026 分桶、150 节点压力与真实 384 节点多泳道零碰撞回归、跨馆藏/待采节点完整上下游高亮、作用域安全筛选降级、高泳道滚动对齐、`chronicle-client` 缓存与回退，以及 `LineageInspector`（防退役/仅公告日误报倒计时）与 `LineageMobileSummary` 零 404 SSR 标记的独立回归套件
 
 [PROTOCOL]: Update this header on change, then check GEMINI.md

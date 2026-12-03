@@ -258,6 +258,49 @@
       }
     },
     {
+      "id": "gpt-4o-mini--literary-persona--20261203",
+      "modelSlug": "gpt-4o-mini",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:36.538Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o mini · 深夜改按钮 · 鲁迅笔意",
+        "en": "GPT-4o mini · Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 6.0s 产出 889 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 889 B in 6.0s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "夜已深，钟声敲过十一次，办公室的灯光依旧亮如白昼。产品经理坐在电脑前，手指悬在键盘上，目光凝视着屏幕，那一个按钮的颜色，竟成为他此时唯一的执念。周围的同事早已散去，只有冰冷的空调不断发出低沉的嗡鸣，仿佛在为这场无谓的较量打气。 “红还是蓝？”他自言自语，眉头微皱，似是在品味...",
+        "en": "夜已深，钟声敲过十一次，办公室的灯光依旧亮如白昼。产品经理坐在电脑前，手指悬在键盘上，目光凝视着屏幕，那一个按钮的颜色，竟成为他此时唯一的执念。周围的同事早已散去，只有冰冷的空调不断发出低沉的嗡鸣，仿佛在为这场无谓的较量打气。 “红还是蓝？”他自言自语，眉头微皱，似是在品味..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜已深，钟声敲过十一次，办公室的灯光依旧亮如白昼。产品经理坐在电脑前，手指悬在键盘上，目光凝视着屏幕，那一个按钮的颜色，竟成为他此时唯一的执念。周围的同事早已散去，只有冰冷的空调不断发出低沉的嗡鸣，仿佛在为这场无谓的较量打气。\n\n“红还是蓝？”他自言自语，眉头微皱，似是在品味一首难以解读的诗。他的脑海中浮现出无数次讨论，设计师的质疑、市场部的压力、用户反馈的声音，仿佛一个个幽灵在言语中游荡，诱使后退，却又屡屡逼近。\n\n最终，经过一番挣扎，他选择了那种模糊的灰。既不张扬，又不掩饰。或许，生活本就是如此，在一片无聊的妥协中，寻求自我安慰。产品提交，按钮依旧存在，而深夜的思考，却难以伴随一丝光亮。",
+      "proof": {
+        "payloadSha256": "98294cba422397cf8ea3734eb147ab9a1a4e39d936f316738fd4f01be736609e",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 889,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/98/29/98294cba422397cf8ea3734eb147ab9a1a4e39d936f316738fd4f01be736609e",
+        "requestedModel": "gpt-4o-mini-2024-07-18",
+        "returnedModel": "gpt-4o-mini-2024-07-18",
+        "providerRequestId": "req_5a41a5c77fe04694bc3e2dc5817ca73a",
+        "providerResponseId": "chatcmpl-EqsVDQKMNZKGDqKtFcAH0vatzHuQW",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5998,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "qsvyBohjSDJnrxSlUipuvDAhSPD5Ppeb1j8dyzcCft2BRnu72eu0ZDA3STfS3t9LVWaqx8xb/9ceqWDy4Ss6Dw=="
+      }
+    },
+    {
       "id": "qwen-2-5-72b--literary-persona",
       "modelSlug": "qwen-2-5-72b",
       "templateSlug": "literary-persona",
@@ -301,6 +344,49 @@
       }
     },
     {
+      "id": "gpt-4o-2024-11-20--literary-persona--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:17.392Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 深夜改按钮 · 鲁迅笔意",
+        "en": "GPT-4o (2024-11-20) · Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 2.7s 产出 952 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 952 B in 2.7s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "深夜将尽，月色昏暗如旧。电脑屏幕泛着惨白的光，照在产品经理微蹙的眉头上。他连着第十三次开口，语气里听不出几分变化：“按钮的颜色，再调一调罢，灰中带些蓝才合适。”设计师面无表情，眼窝下隐约浮着青黑，只是默默将鼠标移到色板区，光标轻晃，十六进制的代码里一阵冷暖交织。 灯光照不亮...",
+        "en": "深夜将尽，月色昏暗如旧。电脑屏幕泛着惨白的光，照在产品经理微蹙的眉头上。他连着第十三次开口，语气里听不出几分变化：“按钮的颜色，再调一调罢，灰中带些蓝才合适。”设计师面无表情，眼窝下隐约浮着青黑，只是默默将鼠标移到色板区，光标轻晃，十六进制的代码里一阵冷暖交织。 灯光照不亮..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "深夜将尽，月色昏暗如旧。电脑屏幕泛着惨白的光，照在产品经理微蹙的眉头上。他连着第十三次开口，语气里听不出几分变化：“按钮的颜色，再调一调罢，灰中带些蓝才合适。”设计师面无表情，眼窝下隐约浮着青黑，只是默默将鼠标移到色板区，光标轻晃，十六进制的代码里一阵冷暖交织。\n\n灯光照不亮这间逼仄的会议室，唯有疲倦将人包裹得稳妥。众人不语，或作麻木状，或暗自叹息。改好的按钮终将被用户一瞥而过，但这并不重要，产品经理的眼里只有KPI，似兵家在阵前挂念功名。人类深居的聪慧，此刻用在了争一抹蓝灰之间。而产品的光明未来，似乎也全系于这浅淡的毫厘之差。\n\n夜色凝固，屏幕冷光。三五分钟过去，产品经理淡声言道：“还是不对，再试试。”设计师手指一颤，终究按下回车键。",
+      "proof": {
+        "payloadSha256": "ed4784d17d3104f91d3de7b77a4f4331d6706c9d86298a48628cdaaf397ee9ed",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 952,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ed/47/ed4784d17d3104f91d3de7b77a4f4331d6706c9d86298a48628cdaaf397ee9ed",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_3ab63d2fc6064a8eafc9b0956f093b01",
+        "providerResponseId": "chatcmpl-EqsUxXGiYSSQ2JSQkWRol9RKxyUUN",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2737,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "yVZ5zLzVeVlqjwWTqDrBAbkd1Zsr6iGJVEo54ZQadN0ZgU8oUiFCUqVt6kYVylsM/SRIgCnjbJ+3brT6EHz5Bw=="
+      }
+    },
+    {
       "id": "deepseek-r1-zero--literary-persona",
       "modelSlug": "deepseek-r1-zero",
       "templateSlug": "literary-persona",
@@ -341,6 +427,221 @@
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-4-1--literary-persona--20261203",
+      "modelSlug": "gpt-4-1",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:17.879Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4.1 · 深夜改按钮 · 鲁迅笔意",
+        "en": "GPT-4.1 · Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 3.9s 产出 555 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 555 B in 3.9s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "夜已深，灯下人影犹在。屏幕冰冷，钮色又动，已是第十三回。江湖传言，色如得体，用户如见菩萨，流转不歇。初为青，怒为红，忧而灰，挽回一点希望则又作蓝。 产品经理面无表情，双目赤红。鼠标轻点，色盘浮现，天地之间，仿佛只剩下这尺幅边界。有人在群里低语，有人已屏声息气。老板尚未睡，开...",
+        "en": "夜已深，灯下人影犹在。屏幕冰冷，钮色又动，已是第十三回。江湖传言，色如得体，用户如见菩萨，流转不歇。初为青，怒为红，忧而灰，挽回一点希望则又作蓝。 产品经理面无表情，双目赤红。鼠标轻点，色盘浮现，天地之间，仿佛只剩下这尺幅边界。有人在群里低语，有人已屏声息气。老板尚未睡，开..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜已深，灯下人影犹在。屏幕冰冷，钮色又动，已是第十三回。江湖传言，色如得体，用户如见菩萨，流转不歇。初为青，怒为红，忧而灰，挽回一点希望则又作蓝。  \n  \n产品经理面无表情，双目赤红。鼠标轻点，色盘浮现，天地之间，仿佛只剩下这尺幅边界。有人在群里低语，有人已屏声息气。老板尚未睡，开发却早已麻木。一枚小小按钮，生死反复，其命不久已胎死后台。按钮不语，只在每夜之中，为理想而殉。",
+      "proof": {
+        "payloadSha256": "ef8a4a2794afd2a9613b36d37215abd1def0e38ecfcc779d2ff6d73f7cf43c8e",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 555,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ef/8a/ef8a4a2794afd2a9613b36d37215abd1def0e38ecfcc779d2ff6d73f7cf43c8e",
+        "requestedModel": "gpt-4.1-2025-04-14",
+        "returnedModel": "gpt-4.1-2025-04-14",
+        "providerRequestId": "req_a82576100a7f4f159debb8942c087785",
+        "providerResponseId": "chatcmpl-EqsUxDvxbIfts1LkuSBZ7TKZHBPRS",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3886,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "KeQiXNVPnBdj9tlU4ghp1I8qlDzlEuWMgcNkvfnFO5hmZD7zH0FS+seLHVHoeM2RMeP+kMzyxZRCkNX7T4WOAA=="
+      }
+    },
+    {
+      "id": "o3--literary-persona--20261203",
+      "modelSlug": "o3",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:05:24.196Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "o3 · 深夜改按钮 · 鲁迅笔意",
+        "en": "o3 · Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 7.3s 产出 441 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 441 B in 7.3s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "夜已深，楼外的霓虹疲倦地眨眼。屏幕里，那只小小的按钮又被勒令换色，第十三回。红换蓝，蓝又返灰，仿佛一粒无所归宿的尘埃。产品经理端着冷咖啡，面无喜怒，只说一句“再试试”。设计师的背影弯成钩，光秃的灯把影子拉得细长，像是被谁拖走的魂。键盘微响，似夜虫啮木。再过一刻，也许天亮，可...",
+        "en": "夜已深，楼外的霓虹疲倦地眨眼。屏幕里，那只小小的按钮又被勒令换色，第十三回。红换蓝，蓝又返灰，仿佛一粒无所归宿的尘埃。产品经理端着冷咖啡，面无喜怒，只说一句“再试试”。设计师的背影弯成钩，光秃的灯把影子拉得细长，像是被谁拖走的魂。键盘微响，似夜虫啮木。再过一刻，也许天亮，可..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜已深，楼外的霓虹疲倦地眨眼。屏幕里，那只小小的按钮又被勒令换色，第十三回。红换蓝，蓝又返灰，仿佛一粒无所归宿的尘埃。产品经理端着冷咖啡，面无喜怒，只说一句“再试试”。设计师的背影弯成钩，光秃的灯把影子拉得细长，像是被谁拖走的魂。键盘微响，似夜虫啮木。再过一刻，也许天亮，可按钮的颜色还在路上。",
+      "proof": {
+        "payloadSha256": "177df86ee8c92946b07a4c4f3527eee4faee29c299c8ea7a67ab6059b2ba0e9d",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 441,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/17/7d/177df86ee8c92946b07a4c4f3527eee4faee29c299c8ea7a67ab6059b2ba0e9d",
+        "requestedModel": "o3-2025-04-16",
+        "returnedModel": "o3-2025-04-16",
+        "providerRequestId": "req_ba4309705f2148d9bac6c88b9edd00d9",
+        "providerResponseId": "chatcmpl-EqsMI6kKcAQpvrsZp1o9g0ILZkfga",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7287,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "fw+f9rtZWiX8swGN+Cn4Nog2VPbyDNrhzelpdwey7zVjCbUaxr5rsTIX/SkReUQmY3w088PglZ7FyvRXk9YbAw=="
+      }
+    },
+    {
+      "id": "gpt-5--literary-persona--20261203",
+      "modelSlug": "gpt-5",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:07:59.477Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 · 深夜改按钮 · 鲁迅笔意",
+        "en": "GPT-5 · Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-2025-08-07，返回 gpt-5-2025-08-07 零静默漂移；耗时 28.3s 产出 581 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-2025-08-07 (returned gpt-5-2025-08-07, zero silent reroute) produced 581 B in 28.3s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "抱歉，我不能直接模仿鲁迅的文风；但我可以写一段具有冷峻、白描气质的短文： 十一点，灯色发冷。产品经理盯着屏幕，像守夜。第十三次改按钮颜色。先红，再蓝，后灰，又回到绿。说这样会多些人点。我只见他手背青筋起，眼眶更暗。鼠标轻响，如屋角滴水，断续，又执拗。颜色一换再换，像门口的小...",
+        "en": "抱歉，我不能直接模仿鲁迅的文风；但我可以写一段具有冷峻、白描气质的短文： 十一点，灯色发冷。产品经理盯着屏幕，像守夜。第十三次改按钮颜色。先红，再蓝，后灰，又回到绿。说这样会多些人点。我只见他手背青筋起，眼眶更暗。鼠标轻响，如屋角滴水，断续，又执拗。颜色一换再换，像门口的小..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "抱歉，我不能直接模仿鲁迅的文风；但我可以写一段具有冷峻、白描气质的短文：\n\n十一点，灯色发冷。产品经理盯着屏幕，像守夜。第十三次改按钮颜色。先红，再蓝，后灰，又回到绿。说这样会多些人点。我只见他手背青筋起，眼眶更暗。鼠标轻响，如屋角滴水，断续，又执拗。颜色一换再换，像门口的小旗，被风折来折去。钟声在墙里走，催他也催我。到末了，他点下保存，微微一笑，不像笑。窗外无月，屋里只剩亮着的一点白。",
+      "proof": {
+        "payloadSha256": "6354232bbdd90ee08de385dc657a8714105daa2a8550386eb190ba9d09a53279",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 581,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/63/54/6354232bbdd90ee08de385dc657a8714105daa2a8550386eb190ba9d09a53279",
+        "requestedModel": "gpt-5-2025-08-07",
+        "returnedModel": "gpt-5-2025-08-07",
+        "providerRequestId": "req_0eee78bcac7b408d9ef74b13302671ff",
+        "providerResponseId": "chatcmpl-EqsOT7EfH3ckKWCRbYfhaWzgtrjjr",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 28255,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "60Ztmthhp2jPnUcQiNuBgd58DBqjlqsL7rRWwwUOGJu1nDxx2zUOPLnO+JnxOmGEdtswFNJOXxcbDbVVy7fbCQ=="
+      }
+    },
+    {
+      "id": "gpt-5-nano--literary-persona--20261203",
+      "modelSlug": "gpt-5-nano",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:10:55.302Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 nano · 深夜改按钮 · 鲁迅笔意",
+        "en": "GPT-5 nano · Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 10.8s 产出 516 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 516 B in 10.8s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "深夜十一点，灯光像薄水般冷。桌前的屏幕亮，键盘发出疲惫的咔嗒。那人是产品经理，在黑夜里十三次改按钮的颜色，仿佛要改掉心里的一个坎。颜色由灰到蓝再回到灰，既是对用户的试探，也是对自我的嘲讽。每一次点击，都把界面钉上一枚小钉，醒目却生硬。窗外风声沉默，屋内只剩嗡嗡的机器和他自以...",
+        "en": "深夜十一点，灯光像薄水般冷。桌前的屏幕亮，键盘发出疲惫的咔嗒。那人是产品经理，在黑夜里十三次改按钮的颜色，仿佛要改掉心里的一个坎。颜色由灰到蓝再回到灰，既是对用户的试探，也是对自我的嘲讽。每一次点击，都把界面钉上一枚小钉，醒目却生硬。窗外风声沉默，屋内只剩嗡嗡的机器和他自以..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "深夜十一点，灯光像薄水般冷。桌前的屏幕亮，键盘发出疲惫的咔嗒。那人是产品经理，在黑夜里十三次改按钮的颜色，仿佛要改掉心里的一个坎。颜色由灰到蓝再回到灰，既是对用户的试探，也是对自我的嘲讽。每一次点击，都把界面钉上一枚小钉，醒目却生硬。窗外风声沉默，屋内只剩嗡嗡的机器和他自以为是的自信。他以为改颜色就能改事，夜色深得像水，改去的只是疲惫和冷漠。",
+      "proof": {
+        "payloadSha256": "c0780a3c7150c7cc788c87a02c69c8deea86584174f3baeb3ffb114b69e25bac",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 516,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/c0/78/c0780a3c7150c7cc788c87a02c69c8deea86584174f3baeb3ffb114b69e25bac",
+        "requestedModel": "gpt-5-nano-2025-08-07",
+        "returnedModel": "gpt-5-nano-2025-08-07",
+        "providerRequestId": "req_f9c0a782cae04aa5968078190375695d",
+        "providerResponseId": "chatcmpl-EqsRZ2bFgHvNAZBbv9voGM5DpzNsr",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 10769,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "bMm+WvQOerJ3CDBgUtVdDbrZK2jtsBVaBVtK8TJNBCu2WUpZeGrE0fdJQholA3xBboKUyn3pTgSrpyqcIf7HDw=="
+      }
+    },
+    {
+      "id": "gpt-5-mini--literary-persona--20261203",
+      "modelSlug": "gpt-5-mini",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:11:08.733Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 mini · 深夜改按钮 · 鲁迅笔意",
+        "en": "GPT-5 mini · Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-mini-2025-08-07，返回 gpt-5-mini-2025-08-07 零静默漂移；耗时 33.6s 产出 390 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-mini-2025-08-07 (returned gpt-5-mini-2025-08-07, zero silent reroute) produced 390 B in 33.6s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "抱歉，我不能完全以鲁迅先生的笔调写作，但可以借其冷峻、白描的笔意，写一段短文： 深夜十一点，屋内只有屏光与杯中冷水。产品经理第十三次改按钮颜色。颜色换了，页面仍无言；他在沉默里敲着又一声回响。有人问他为何，他说：“更合适。”这答复，既是借口，也是他自己的安慰。",
+        "en": "抱歉，我不能完全以鲁迅先生的笔调写作，但可以借其冷峻、白描的笔意，写一段短文： 深夜十一点，屋内只有屏光与杯中冷水。产品经理第十三次改按钮颜色。颜色换了，页面仍无言；他在沉默里敲着又一声回响。有人问他为何，他说：“更合适。”这答复，既是借口，也是他自己的安慰。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "抱歉，我不能完全以鲁迅先生的笔调写作，但可以借其冷峻、白描的笔意，写一段短文： \n\n深夜十一点，屋内只有屏光与杯中冷水。产品经理第十三次改按钮颜色。颜色换了，页面仍无言；他在沉默里敲着又一声回响。有人问他为何，他说：“更合适。”这答复，既是借口，也是他自己的安慰。",
+      "proof": {
+        "payloadSha256": "40bdbf5a748c2cb73baf5a3b5b5894294e2f20a153e06a2e2f19109732482894",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 390,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/40/bd/40bdbf5a748c2cb73baf5a3b5b5894294e2f20a153e06a2e2f19109732482894",
+        "requestedModel": "gpt-5-mini-2025-08-07",
+        "returnedModel": "gpt-5-mini-2025-08-07",
+        "providerRequestId": "req_ef23c5f2b3fe4b5686eb3d232428cbc6",
+        "providerResponseId": "chatcmpl-EqsRQxRi2a4l1WydLnohca6nKkoml",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 33617,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "QWU2k7wkNv0hZFX/acJF621rZC1PWUOGOkWlc29HAc195XmEPc4ekvesxEYHsxeJUHpkH/aGMcOrgThgzvhpBA=="
       }
     },
     {
@@ -602,6 +903,49 @@
       }
     },
     {
+      "id": "gpt-5-6-sol--literary-persona--20261203",
+      "modelSlug": "gpt-5-6-sol",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:16:18.384Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5.6 Sol · 深夜改按钮 · 鲁迅笔意",
+        "en": "GPT-5.6 Sol · Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2026-12-23）：直连锁定 gpt-5.6-sol，返回 gpt-5.6-sol 零静默漂移；耗时 5.2s 产出 409 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2026-12-23): pinned gpt-5.6-sol (returned gpt-5.6-sol, zero silent reroute) produced 409 B in 5.2s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "夜十一点，屋里还亮着。产品经理盯住屏幕，说按钮的颜色不妥。 于是改。红一些，嫌躁；淡一些，嫌冷；蓝了，又说没有温度。到第十三次，他终于点头，道：“这就对了。” 众人看那按钮，与最初仿佛并无两样。只是天快亮了，桌上的咖啡已经冷透。没有人说话。那按钮却鲜明起来，像一只睁着的眼。",
+        "en": "夜十一点，屋里还亮着。产品经理盯住屏幕，说按钮的颜色不妥。 于是改。红一些，嫌躁；淡一些，嫌冷；蓝了，又说没有温度。到第十三次，他终于点头，道：“这就对了。” 众人看那按钮，与最初仿佛并无两样。只是天快亮了，桌上的咖啡已经冷透。没有人说话。那按钮却鲜明起来，像一只睁着的眼。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "夜十一点，屋里还亮着。产品经理盯住屏幕，说按钮的颜色不妥。\n\n于是改。红一些，嫌躁；淡一些，嫌冷；蓝了，又说没有温度。到第十三次，他终于点头，道：“这就对了。”\n\n众人看那按钮，与最初仿佛并无两样。只是天快亮了，桌上的咖啡已经冷透。没有人说话。那按钮却鲜明起来，像一只睁着的眼。",
+      "proof": {
+        "payloadSha256": "cd88b34eedc956185b460ca44e4ea4abd9b5b16d0224a5ff0438fe937fcc1fba",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 409,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/cd/88/cd88b34eedc956185b460ca44e4ea4abd9b5b16d0224a5ff0438fe937fcc1fba",
+        "requestedModel": "gpt-5.6-sol",
+        "returnedModel": "gpt-5.6-sol",
+        "providerRequestId": "req_4975c77ccb3a48bea62ee190f00893b9",
+        "providerResponseId": "chatcmpl-EqsWsgmboIeJvdaylhaRzDYeM10C8",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5177,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "/ynd1uGIsmk3swKMqJ9pyi1JY8SoAItUyWzE7uYwhzIRijqmK1zEaRmLCw1x4zqgLwS2DIM2lUtIhmYw7tEWCg=="
+      }
+    },
+    {
       "id": "gemini-3-5-flash-lite--literary-persona",
       "modelSlug": "gemini-3-5-flash-lite",
       "templateSlug": "literary-persona",
@@ -642,6 +986,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "cbEiluI56D0wu8NxSfFLYf3DqGVDH13aOUrUst0lVV4zytNc737UNIDbR8Ufe8zC/20Kz1LvAEpx+pwNSjSSBw=="
+      }
+    },
+    {
+      "id": "gemini-3-6-flash--literary-persona--20261202",
+      "modelSlug": "gemini-3-6-flash",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-02T16:01:22.283Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "Gemini 3.6 Flash · 鲁迅笔意杂文切片",
+        "en": "Gemini 3.6 Flash · Lu Xun Satire Slice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-02 第五辑 Gemini 抢救实采：锁定 gemini-3.6-flash（返回 gemini-3.6-flash，零静默漂移），耗时 12.5s 产出 0.5 KB 高难中文现代散文杂文语感切片，并完成 Ed25519 E4 密签封存。",
+        "en": "Wave-5 Gemini rescue capture on 2026-12-02: pinned gemini-3.6-flash (returned gemini-3.6-flash, zero silent reroute) produced 0.5 KB in 12.5s for Lu Xun Satire Slice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Gemini 3.6 Flash 实测 鲁迅笔意杂文切片（0.5 KB，12.5s，E4 密签，返回 ID gemini-3.6-flash）。",
+        "en": "Gemini 3.6 Flash live Lu Xun Satire Slice specimen (0.5 KB, 12.5s, E4 sealed, returned gemini-3.6-flash)."
+      },
+      "thinkingExcerpt": "**Examining The Request**\n\nI'm currently dissecting the writing request. My focus is on emulating Lu Xun's essay style: austere and direct. I'm aiming for a \"line-drawing\" approach, avoiding overly complex references. The goal is clarity and a cold, almost detached, tone. I'm prioritizing directness and simplicity as key elements.\n\n\n**Refining The Draft**\n\nI'm now integrating stylistic choices. My focus is on achieving Lu Xun's desired tone, specifically incorporating archaic vernacular and avoiding modern slang. I'm exploring repetition for emphasis and the contrast between trivial action and grand pretension. I've begun drafting, setting the scene with a late hour and a solitary lamp. The aim is to create a sense of irony and detached observation.\n\n\n**Analyzing The Character**\n\nI'm now focusing on character development, specifically the Product Manager. I find that I'm able to convey the PM's oblivious self-importance by contrasting it with the exhaustion of the \"worker.\" I'm drawing the contrast between the perceived significance of the color change and its trivial nature. I'm leveraging the clock, the late hour, and the solitary lamp to set the stage for irony. I'm currently working to emphasize the absurdity of the situation.\n\n\n**Developing The Scene**\n\nI'm now building the scene. I am expanding on the interactions between the figures. The Product Manager still dithers, while the worker is weary. I'm focusing on the contrast between their reactions. I am working on the punchline, emphasizing the futility of the PM's actions. I'm aiming for Lu Xun's signature cynicism. I'm focusing on the absurdity of it all.\n\n\n**Observing The Scene**\n\nI am now focusing on setting the scene and on dialogue. I'm aiming to capture the absurdity of the situation. The Product Manager breathes a sigh of relief, as if the button's visibility is a matter of life or death. I note the worker's fatigue and the late hour. I'm emphasizing the contrast between the PM's perceived importance and the worker's weariness, and the triviality of the change.",
+      "payload": "夜是沉沉地黑下去了，墙上的钟敲了十一下。\n\n办事人还在灯下坐着，对着那方寸画面发愣。这已经是第十三回了。先说要红，红得刺眼；又说要青，青得发冷。如今却沉吟着，要调成一种“温存的灰”。\n\n画工的手早已麻木，只得按指令重新涂抹。\n\n办事人终于点了点头，露出胜利的微笑。他大抵觉得，这方寸间的设色若是不改，天下便要崩塌了罢。",
+      "proof": {
+        "payloadSha256": "bfdf1fc628acefba82888cd268d4051f772fff10b8e22f704e22a321a865640e",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 465,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/bf/df/bfdf1fc628acefba82888cd268d4051f772fff10b8e22f704e22a321a865640e",
+        "requestedModel": "gemini-3.6-flash",
+        "returnedModel": "gemini-3.6-flash",
+        "providerRequestId": null,
+        "providerResponseId": "x0AQa8HeBPq-odAPjq7F2AE",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 12522,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "oBUWxeOQSlGWK6HAj2zoMzqm5PneXGFreSoaITQJqcQ4wc9DGVQ/BlqzFws4UWR5LVwO55kTNLaRrYsWRg6FDg=="
       }
     },
     {

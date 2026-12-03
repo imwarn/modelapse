@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Interactive 3D Celestial Orrery (Self-contained)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #000;
+      font-family: system-ui, Arial, sans-serif;
+      color: #ddd;
+      overflow: hidden;
+    }
+    #canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    /* Compact control bar at bottom */
+    #hud {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: rgba(10,10,10,0.7);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(2px);
+      z-index: 10;
+    }
+    #hud .group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button, .speedBtn {
+      background: #1e1e1e;
+      color: #e9e9e9;
+      border: 1px solid #555;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button:hover { background: #2a2a2a; }
+    .speedBtn.active {
+      background: #d0a35a;
+      color: #1a1400;
+      border-color: #865b0a;
+    }
+    #speedLabel { font-weight: bold; padding: 0 4px; }
+    #legend {
+      font-size: 12px;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="hud" aria-label="controls">
+    <div class="group" id="leftControls">
+      <button id="playPause" title="Play/Pause">Pause</button>
+      <span id="speedLabel" title="Current speed">1x</span>
+    </div>
+    <div class="group" id="speedControls">
+      <button class="speedBtn" data-speed="0.25" title="0.25x">0.25x</button>
+      <button class="speedBtn" data-speed="0.5" title="0.5x">0.5x</button>
+      <button class="speedBtn active" data-speed="1" title="1x">1x</button>
+      <button class="speedBtn" data-speed="2" title="2x">2x</button>
+      <button class="speedBtn" data-speed="4" title="4x">4x</button>
+    </div>
+  </div>
+
+  <script>
+    // Self-contained 3D Celestial Orrery
+    // Hand-coded 3D projection, shading, and interactions (no libraries)
+
+    // Canvas setup
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    let W = 0, H = 0;
+
+    // Camera / projection params (trackball-like)
+    let camDist = 12.0;           // distance of camera from origin along Z
+    let yaw = Math.PI * 0.25;      // horizontal rotation
+    let pitch = -Math.PI * 0.15;   // vertical rotation
+    const FOV_DEG = 60;
+    let fov = FOV_DEG * Math.PI / 180;
+
+    // Time / animation
+    let playing = true;
+    let time = 0;                   // in seconds
+    let speed = 1.0;                // playback speed multiplier
+    let lastTs = 0;
+
+    // Pointer drag for smooth 3D rotation
+    let dragging = false;
+    let lastX = 0, lastY = 0;
+    const ROT_SENS = 0.005;         // rotation sensitivity
+    const PITCH_LIMIT = Math.PI * 0.49;
+
+    // Scene data
+    // Planets (five total, including a ringed planet and a moon)
+    const planets = [
+      { name: 'Mercury', color: '#bfbfbf', radius: 0.22, orbitRadius: 2.0, tilt: 0.0, period: 8.0, ring: false },
+      { name: 'Venus',   color: '#e8c27a', radius: 0.28, orbitRadius: 3.0, tilt: 0.15, period: 12.0, ring: false },
+      { name: 'Earth',   color: '#4ec6ff', radius: 0.30, orbitRadius: 3.8, tilt: 0.0, period: 16.0, ring: false, hasMoon: true },
+      { name: 'Mars',    color: '#e0583a', radius: 0.25, orbitRadius: 5.0, tilt: 0.18, period: 20.0, ring: false },
+      { name: 'Saturn',  color: '#d6b25f', radius: 0.70, orbitRadius: 6.8, tilt: 0.28, period: 28.0, ring: true }
+    ];
+
+    // Moon orbiting Earth
+    const earthMoon = {
+      orbitRadius: 0.9,
+      tilt: 0.0,
+      period: 4.0, // seconds per orbit
+      radius: 0.12,
+      color: '#dddddd'
+    };
+
+    // Brass orbital rings around the Sun (subtle)
+    const brassRings = [
+      { radius: 1.25, tilt: 0.22 },
+      { radius: 2.0, tilt: 0.22 },
+      { radius: 3.0, tilt: -0.15 }
+    ];
+
+    // Cass: helpers
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function vec3(x=0,y=0,z=0){ return {x, y, z}; }
+    function add(a,b){ return { x: a.x+b.x, y: a.y+b.y, z: a.z+b.z }; }
+    function sub(a,b){ return { x: a.x-b.x, y: a.y-b.y, z: a.z-b.z }; }
+    function dot(a,b){ return a.x*b.x + a.y*b.y + a.z*b.z; }
+    function norm(v){ const m = Math.hypot(v.x, v.y, v.z) || 1; return {x: v.x/m, y: v.y/m, z: v.z/m}; }
+    function mul(v, s){ return {x: v.x*s, y: v.y*s, z: v.z*s}; }
+
+    // Projection: world -> camera -> screen
+    // Camera model: rotate world by yaw/pitch, then translate by -camPos = (0,0,camDist),
+    // then perspective with focal length derived from FOV.
+    function projectPoint(p, yaw, pitch, camDist, w, h) {
+      // Rotate around Y (yaw)
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      let x1 = p.x * cy - p.z * sy;
+      let z1 = p.x * sy + p.z * cy;
+
+      // Rotate around X (pitch)
+      const cx = Math.cos(pitch), sx = Math.sin(pitch);
+      let y1 = p.y * cx - z1 * sx;
+      let z2 = p.y * sx + z1 * cx;
+
+      // Translate by -camPos (camera at (0,0,camDist) in world coords)
+      const zCam = z2 - camDist;
+      // If behind camera, return null
+      if (zCam <= 0.0001) return null;
+
+      // Perspective projection
+      const f = (h * 0.5) / Math.tan(fov * 0.5);
+      const s = f / zCam;
+      const screenX = w * 0.5 + x1 * s;
+      const screenY = h * 0.5 - y1 * s;
+      return { x: screenX, y: screenY, z: zCam, world: p };
+    }
+
+    // Global resize
+    function resize() {
+      const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      canvas.width  = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // Rendering
+    function drawSun(screen) {
+      // Sun glow: large radial gradient with outer bloom
+      const cx = screen.x, cy = screen.y;
+      const r = Math.max(24, Math.min(120, 60 / Math.max(0.5, screen.z * 0.05)));
+      // Glow core
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 2);
+      g.addColorStop(0.0, 'rgba(255,210,120,1)');
+      g.addColorStop(0.25, 'rgba(255,180,60,0.8)');
+      g.addColorStop(0.6,  'rgba(255,120,20,0.35)');
+      g.addColorStop(1.0,  'rgba(255,60,0,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Small inner disk (solid glow)
+      const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      core.addColorStop(0, 'rgba(255,205,150,1)');
+      core.addColorStop(1, 'rgba(255,120,0,0.0)');
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Color helpers
+    function hexToRgb(hex) {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return m ? {
+        r: parseInt(m[1], 16),
+        g: parseInt(m[2], 16),
+        b: parseInt(m[3], 16)
+      } : { r: 255, g: 255, b: 255 };
+    }
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+
+    // Slight color shade adjust, from hex to rgb string
+    function shadeColor(hex, factor) {
+      const c = hexToRgb(hex);
+      const f = clamp01(factor);
+      const r = Math.round(c.r * f);
+      const g = Math.round(c.g * f);
+      const b = Math.round(c.b * f);
+      return `rgb(${r},${g},${b})`;
+    }
+
+    // Draw a lit sphere as a shaded disk
+    function drawPlanetDisk(center2D, screenZ, planetColor, sizePx, shadeFactor) {
+      if (!center2D) return;
+      // 2D radial shading with subtle gradient
+      const cx = center2D.x, cy = center2D.y;
+      const r = Math.max(2, sizePx);
+
+      // Radial gradient shading with base color tinted by shadeFactor
+      const base = shadeColor(planetColor, 0.9 * (0.5 + 0.5 * shadeFactor));
+      const g = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r);
+      g.addColorStop(0, base);
+      g.addColorStop(1, shadeColor(planetColor, 0.4));
+
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Thin outline for definition
+      ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+      ctx.lineWidth = Math.max(0.5, r * 0.04);
+      ctx.stroke();
+    }
+
+    // Moon drawing helper
+    function drawMoonDisk(center2D, sizePx) {
+      const cx = center2D.x, cy = center2D.y;
+      const r = Math.max(2, sizePx);
+      // Soft gray sphere
+      const g = ctx.createRadialGradient(cx, cy, r*0.1, cx, cy, r);
+      g.addColorStop(0, 'rgb(220,220,230)');
+      g.addColorStop(1, 'rgb(120,120,140)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+      ctx.lineWidth = Math.max(0.5, r * 0.04);
+      ctx.stroke();
+    }
+
+    // Initialize
+    function init() {
+      resize();
+      window.addEventListener('resize', resize);
+      // Pointer events for drag
+      canvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX; lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        yaw   += dx * ROT_SENS;
+        pitch -= dy * ROT_SENS;
+        pitch = clamp(pitch, -PITCH_LIMIT, PITCH_LIMIT);
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        dragging = false;
+        canvas.releasePointerCapture(e.pointerId);
+      });
+      // Wheel zoom
+      canvas.addEventListener('wheel', (e) => {
+        camDist += e.deltaY * 0.01;
+        camDist = clamp(camDist, 4.0, 60.0);
+        e.preventDefault();
+      }, { passive: false });
+
+      // Control bar
+      const playBtn = document.getElementById('playPause');
+      playBtn.addEventListener('click', () => {
+        playing = !playing;
+        playBtn.textContent = playing ? 'Pause' : 'Play';
+      });
+
+      const speedButtons = document.querySelectorAll('.speedBtn');
+      speedButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = parseFloat(btn.getAttribute('data-speed'));
+          speed = s;
+          document.getElementById('speedLabel').textContent = (s | 0) + 'x' // show integer if possible
+            || (s + 'x');
+          speedButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // Init: set earth's initial moon to visible
+      requestAnimationFrame(loop);
+    }
+
+    // Loop
+    function loop(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      if (playing) time += dt * speed;
+
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    // Rendering the scene
+    function render() {
+      // clear background
+      ctx.fillStyle = 'black';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Sun projection (origin)
+      const sunProj = projectPoint({x:0,y:0,z:0}, yaw, pitch, camDist, canvas.width, canvas.height);
+      // Draw subtle brass orbital rings around Sun (in 3D)
+      drawBrassRings();
+
+      // Draw planets in a simple painter's order (back to front) based on distance from Sun
+      // We'll gather their projected centers and depth, but for simplicity, draw in a fixed order
+      const earth = planets.find(p => p.name === 'Earth');
+      // EarthMoon computation
+      const earthIdx = planets.findIndex(p => p.name === 'Earth');
+      // First, draw planets in back-to-front order by orbit radius
+      const order = planets
+        .slice()
+        .sort((a,b) => a.orbitRadius - b.orbitRadius);
+
+      // We'll prepare positions
+      const drawn = [];
+
+      // Helper: 3D to 2D for a given planet
+      function planetWorldPosition(planet, t) {
+        // angle around Sun
+        const theta = (t / planet.period) * Math.PI * 2;
+        let x = Math.cos(theta) * planet.orbitRadius;
+        let z = Math.sin(theta) * planet.orbitRadius;
+        let y = 0;
+
+        // Tilt around X
+        const tilt = planet.tilt || 0;
+        const y2 = y * Math.cos(tilt) - z * Math.sin(tilt);
+        const z2 = y * Math.sin(tilt) + z * Math.cos(tilt);
+        const x2 = x;
+
+        return { x: x2, y: y2, z: z2 };
+      }
+
+      // Compute positions for each planet
+      for (const pl of order) {
+        const pos = planetWorldPosition(pl, time);
+        // 3D to 2D screen
+        const proj = projectPoint(pos, yaw, pitch, camDist, canvas.width, canvas.height);
+        if (!proj) continue;
+        // approx screen size
+        const size = Math.max(4, pl.radius * ((canvas.height * 0.8) / (proj.z * 0.8 + 1)));
+        // shading factor based on sun-view geometry
+        const toSun = norm({ x: -pos.x, y: -pos.y, z: -pos.z });
+        const camPos = { x: 0, y: 0, z: camDist };
+        const toCam = norm({ x: camPos.x - pos.x, y: camPos.y - pos.y, z: camPos.z - pos.z });
+        let d = dot(toSun, toCam);
+        d = (d + 1) / 2; // 0..1
+        const shade = 0.4 + 0.6 * d;
+
+        drawn.push({ type: 'planet', pl, pos, proj, size, shade });
+      }
+
+      // Draw a simple moon around Earth (if Earth exists)
+      // We render the Moon after Earth to appear slightly occulted by distance
+      const earthPlanet = planets.find(p => p.name === 'Earth');
+      if (earthPlanet && earthPlanet.hasMoon) {
+        // Calculate Earth's world pos (the one we computed inside loop; recompute here for clarity)
+        const thetaEarth = (time / earthPlanet.period) * Math.PI * 2;
+        let ex = Math.cos(thetaEarth) * earthPlanet.orbitRadius;
+        let ez = Math.sin(thetaEarth) * earthPlanet.orbitRadius;
+        let ey = 0;
+        const tiltE = earthPlanet.tilt || 0;
+        const ey2 = ey * Math.cos(tiltE) - ez * Math.sin(tiltE);
+        const ez2 = ey * Math.sin(tiltE) + ez * Math.cos(tiltE);
+        const ex2 = ex;
+        const earthWorld = { x: ex2, y: ey2, z: ez2 };
+
+        // Moon orbit around Earth
+        const thetaMoon = (time / earthMoon.period) * Math.PI * 2;
+        let mx = Math.cos(thetaMoon) * earthMoon.orbitRadius;
+        let mz = Math.sin(thetaMoon) * earthMoon.orbitRadius;
+        let my = 0;
+        const tiltMoon = earthMoon.tilt;
+        const my3 = my * Math.cos(tiltMoon) - mz * Math.sin(tiltMoon);
+        const mz3 = my * Math.sin(tiltMoon) + mz * Math.cos(tiltMoon);
+        const mx3 = mx;
+        const moonWorld = { x: earthWorld.x + mx3, y: earthWorld.y + my3, z: earthWorld.z + mz3 };
+
+        // Project Moon
+        const moonProj = projectPoint(moonWorld, yaw, pitch, camDist, canvas.width, canvas.height);
+        if (moonProj) {
+          // Moon shading
+          const camPos = { x: 0, y: 0, z: camDist };
+          const toSun = norm({ x: -moonWorld.x, y: -moonWorld.y, z: -moonWorld.z });
+          const toCam = norm({ x: camPos.x - moonWorld.x, y: camPos.y - moonWorld.y, z: camPos.z - moonWorld.z });
+          let d = dot(toSun, toCam);
+          d = (d + 1) / 2;
+          const shadeMoon = 0.6 + 0.4 * d;
+          drawPlanetDisk({ x: moonProj.x, y: moonProj.y }, moonProj.z, earthMoon.color, earthMoon.radius * (canvas.height * 0.9) / (moonProj.z * 0.8 + 1), shadeMoon);
+        }
+      }
+
+      // Draw planets (back to front)
+      drawn.sort((a,b) => b.proj.z - a.proj.z);
+      for (const item of drawn) {
+        const p = item;
+        // brightness factor
+        const baseColor = p.pl.color;
+        // Scale size based on screen depth
+        drawPlanetDisk({ x: p.proj.x, y: p.proj.y }, p.proj.z, baseColor, p.size * 4, p.shade);
+      }
+
+      // Draw Saturn's ring if present (after planet to overlap gracefully)
+      const saturn = planets.find(p => p.name === 'Saturn');
+      if (saturn) {
+        // Saturn position
+        const thetaSat = (time / saturn.period) * Math.PI * 2;
+        let sx = Math.cos(thetaSat) * saturn.orbitRadius;
+        let sz = Math.sin(thetaSat) * saturn.orbitRadius;
+        let sy = 0;
+        const tiltSat = saturn.tilt;
+        const sy2 = sy * Math.cos(tiltSat) - sz * Math.sin(tiltSat);
+        const sz2 = sy * Math.sin(tiltSat) + sz * Math.cos(tiltSat);
+        const sx2 = sx;
+
+        const satPos = { x: sx2, y: sy2, z: sz2 };
+
+        // Saturn visual center
+        const satProj = projectPoint(satPos, yaw, pitch, camDist, canvas.width, canvas.height);
+        if (satProj) {
+          // Ring radius in 3D
+          const ringR = 0.95;
+          const segs = 180;
+          ctx.lineWidth = 1.0;
+          ctx.strokeStyle = 'rgba(230,190,80,0.8)'; // brass-like
+          ctx.beginPath();
+          for (let i = 0; i <= segs; i++) {
+            const th = (i / segs) * Math.PI * 2;
+            // ring point in Saturn's local plane
+            let rx = Math.cos(th) * ringR;
+            let rz = Math.sin(th) * ringR;
+            // Tilt around X
+            const ry = rx * 0; // no extra local Y
+            const rrY = ry * Math.cos(saturn.tilt) - rz * Math.sin(saturn.tilt);
+            const rrZ = ry * Math.sin(saturn.tilt) + rz * Math.cos(saturn.tilt);
+            const rrX = rx;
+            const wPoint = { x: satPos.x + rrX, y: satPos.y + rrY, z: satPos.z + rrZ };
+            const wProj = projectPoint(wPoint, yaw, pitch, camDist, canvas.width, canvas.height);
+            if (!wProj) continue;
+            if (i === 0) ctx.moveTo(wProj.x, wProj.y);
+            else ctx.lineTo(wProj.x, wProj.y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // Sun glow (draw after rings)
+      if (sunProj) drawSun(sunProj);
+    }
+
+    // Draw brass rings around Sun (subtle)
+    function drawBrassRings() {
+      // Each ring is a circular path around origin with tilt
+      brassRings.forEach(r => {
+        const segs = 120;
+        ctx.lineWidth = Math.max(0.8, 0.6 * (canvas.height / 600));
+        ctx.strokeStyle = 'rgba(212, 150, 60, 0.35)'; // brass color
+        ctx.beginPath();
+        for (let i = 0; i <= segs; i++) {
+          const th = (i / segs) * Math.PI * 2;
+          // base circle in XZ plane
+          const x = Math.cos(th) * r.radius;
+          const z = Math.sin(th) * r.radius;
+          // tilt around X by r.tilt
+          const y = 0;
+          const y2 = y * Math.cos(r.tilt) - z * Math.sin(r.tilt);
+          const z2 = y * Math.sin(r.tilt) + z * Math.cos(r.tilt);
+          const x2 = x;
+          const world = { x: x2, y: y2, z: z2 };
+          const proj = projectPoint(world, yaw, pitch, camDist, canvas.width, canvas.height);
+          if (!proj) continue;
+          if (i === 0) ctx.moveTo(proj.x, proj.y);
+          else ctx.lineTo(proj.x, proj.y);
+        }
+        ctx.stroke();
+      });
+    }
+
+    // Start
+    init();
+  </script>
+</body>
+</html>

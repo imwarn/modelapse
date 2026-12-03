@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1--token-traps--20261203",
+  "modelSlug": "gpt-4-1",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:17.027Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4.1 · Strawberry 与 9.11 化石",
+    "en": "GPT-4.1 · Strawberry & 9.11 Tokenizer Fossils"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 1.6s 产出 83 B「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 83 B in 1.6s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "(1) There are **3** letter 'r's in \"strawberry.\" (2) **9.9** is larger than 9.11.",
+    "en": "(1) There are **3** letter 'r's in \"strawberry.\" (2) **9.9** is larger than 9.11."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) There are **3** letter 'r's in \"strawberry.\"  \n(2) **9.9** is larger than 9.11.",
+  "proof": {
+    "payloadSha256": "04fc83d1e59545bbc37d883cbdde47cce6a67c0c44bd87cdf79faeb5f14a760b",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 83,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/04/fc/04fc83d1e59545bbc37d883cbdde47cce6a67c0c44bd87cdf79faeb5f14a760b",
+    "requestedModel": "gpt-4.1-2025-04-14",
+    "returnedModel": "gpt-4.1-2025-04-14",
+    "providerRequestId": "req_a9fcb68bcbba46d0b899f0f5820e4503",
+    "providerResponseId": "chatcmpl-EqsUyu85bPcBcaLHNp9yAI2GAjG5M",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1638,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "5bH7mnvd0JyyWqPPmS4dN1oru7g641D96ybJ4/lky9zatYcOSI2COWfZZdoT0mD4eRrMWl1CJ8atpyD/zc5+Dg=="
+  }
+}

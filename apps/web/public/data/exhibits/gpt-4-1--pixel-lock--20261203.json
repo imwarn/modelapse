@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1--pixel-lock--20261203",
+  "modelSlug": "gpt-4-1",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:21.014Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4.1 · 甲方像素锁",
+    "en": "GPT-4.1 · One-Line Pixel Lock"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 3.0s 产出 722 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 722 B in 3.0s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "<div class=\"max-w-sm rounded overflow-hidden shadow-lg bg-white\"> <img class=\"w-full\" src=\"https://via.placeholder.com/400x200\" alt=\"Suns...",
+    "en": "<div class=\"max-w-sm rounded overflow-hidden shadow-lg bg-white\"> <img class=\"w-full\" src=\"https://via.placeholder.com/400x200\" alt=\"Suns..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<div class=\"max-w-sm rounded overflow-hidden shadow-lg bg-white\">\n  <img class=\"w-full\" src=\"https://via.placeholder.com/400x200\" alt=\"Sunset in the mountains\">\n  <div class=\"px-6 py-4\">\n    <div class=\"font-bold text-xl mb-2\">Mountain Sunset</div>\n    <p class=\"text-gray-700 text-base\">\n      Experience the beautiful sunset at the mountain peak with a panoramic view.\n    </p>\n  </div>\n  <div class=\"px-6 pt-4 pb-2 flex justify-between items-center\">\n    <button class=\"bg-dc2626 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded\">\n      Primary Action\n    </button>\n    <button class=\"bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded\">\n      Secondary Action\n    </button>\n  </div>\n</div>",
+  "proof": {
+    "payloadSha256": "f00f2b278466f520058f62fb0e84fba81c5a8408bdccfc0a849e808c322d9eeb",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 722,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/f0/0f/f00f2b278466f520058f62fb0e84fba81c5a8408bdccfc0a849e808c322d9eeb",
+    "requestedModel": "gpt-4.1-2025-04-14",
+    "returnedModel": "gpt-4.1-2025-04-14",
+    "providerRequestId": "req_4487b3a9a5fb4910980e5ca2fcf3f0d7",
+    "providerResponseId": "chatcmpl-EqsV17NMnGEGLTbFLaVwb2wq3JFoI",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3045,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "AFdZX76H7XKJ/VwiemfEVJPzKsrON2X9X+3xJ76M1FI93AmXvnHVeNFDoCYDWprev4wqYP9vIHqzjjnkzbw1Bg=="
+  }
+}

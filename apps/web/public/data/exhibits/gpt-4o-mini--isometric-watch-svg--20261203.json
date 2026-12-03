@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-mini--isometric-watch-svg--20261203",
+  "modelSlug": "gpt-4o-mini",
+  "templateSlug": "isometric-watch-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:48.860Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o mini · 机械表机芯等距剖面图",
+    "en": "GPT-4o mini · Isometric Mechanical Watch Movement"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 12.1s 产出 2.1 KB「机械表机芯等距剖面图」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 2.1 KB in 12.1s for Isometric Mechanical Watch Movement, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（2151 字节）",
+    "en": "Live-sealed SVG vector exhibit (2151 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg viewBox=\"0 0 800 500\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Mainplate -->\n  <rect x=\"150\" y=\"150\" width=\"500\" height=\"300\" fill=\"#D8B75B\" rx=\"10\" ry=\"10\" />\n  \n  <!-- Gears -->\n  <g fill=\"none\" stroke=\"#3F3F3F\" stroke-width=\"5\">\n    <circle cx=\"300\" cy=\"250\" r=\"60\" stroke=\"#7D7D7D\" fill=\"#B0B0B0\"/>\n    <circle cx=\"300\" cy=\"250\" r=\"50\" fill=\"none\" />\n    <line x1=\"300\" y1=\"250\" x2=\"300\" y2=\"190\" stroke=\"#3F3F3F\" />\n    <line x1=\"300\" y1=\"250\" x2=\"230\" y2=\"250\" stroke=\"#3F3F3F\" />\n    \n    <circle cx=\"470\" cy=\"250\" r=\"40\" stroke=\"#7D7D7D\" fill=\"#B0B0B0\"/>\n    <line x1=\"470\" y1=\"250\" x2=\"470\" y2=\"210\" stroke=\"#3F3F3F\" />\n    <line x1=\"470\" y1=\"250\" x2=\"430\" y2=\"250\" stroke=\"#3F3F3F\" />\n    \n    <circle cx=\"600\" cy=\"250\" r=\"25\" stroke=\"#7D7D7D\" fill=\"#B0B0B0\"/>\n    <line x1=\"600\" y1=\"250\" x2=\"600\" y2=\"230\" stroke=\"#3F3F3F\" />\n    <line x1=\"600\" y1=\"250\" x2=\"580\" y2=\"250\" stroke=\"#3F3F3F\" />\n  </g>\n\n  <!-- Balance Wheel with Hairspring -->\n  <circle cx=\"400\" cy=\"340\" r=\"30\" fill=\"#B0B0B0\" />\n  <line x1=\"400\" y1=\"340\" x2=\"400\" y2=\"280\" stroke=\"#FF0000\" />\n  <line x1=\"400\" y1=\"340\" x2=\"370\" y2=\"340\" stroke=\"#FF0000\" />\n\n  <!-- Ruby Jewels -->\n  <g fill=\"#FF2B2B\">\n    <circle cx=\"350\" cy=\"210\" r=\"6\"/>\n    <circle cx=\"430\" cy=\"210\" r=\"6\"/>\n    <circle cx=\"450\" cy=\"300\" r=\"6\"/>\n  </g>\n  \n  <!-- Steel Bridges -->\n  <rect x=\"330\" y=\"190\" width=\"140\" height=\"20\" fill=\"#A4A4A4\" rx=\"5\" />\n  <rect x=\"330\" y=\"290\" width=\"140\" height=\"20\" fill=\"#A4A4A4\" rx=\"5\" />\n\n  <!-- Slotted Screws -->\n  <g fill=\"#FFF\">\n    <rect x=\"340\" y=\"200\" width=\"5\" height=\"10\" />\n    <rect x=\"460\" y=\"200\" width=\"5\" height=\"10\" />\n  </g>\n  \n  <!-- Depth Occlusion -->\n  <rect x=\"0\" y=\"0\" width=\"800\" height=\"500\" fill-opacity=\"0\" filter=\"url(#f1)\" />\n  <defs>\n    <filter id=\"f1\" x=\"0\" y=\"0\">\n      <feFlood flood-color=\"black\" result=\"flood\"/>\n      <feComposite in=\"flood\" in2=\"SourceAlpha\" operator=\"in\" result=\"shadow\"/>\n      <feOffset dx=\"5\" dy=\"5\" result=\"offsetShadow\"/>\n      <feGaussianBlur in=\"offsetShadow\" stdDeviation=\"5\" result=\"blurShadow\"/>\n      <feBlend in=\"SourceGraphic\" in2=\"blurShadow\" mode=\"normal\"/>\n    </filter>\n  </defs>\n</svg>",
+  "proof": {
+    "payloadSha256": "e725bea1315f685472ee4352a1b411ee32ead0123b73a90b32d72914ee2460da",
+    "promptSha256": "322b75bb62c2ca1e2bdd74340c91a271460926862498b6c0f2fac30dbf86aaad",
+    "sizeBytes": 2151,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/e7/25/e725bea1315f685472ee4352a1b411ee32ead0123b73a90b32d72914ee2460da",
+    "requestedModel": "gpt-4o-mini-2024-07-18",
+    "returnedModel": "gpt-4o-mini-2024-07-18",
+    "providerRequestId": "req_fb9dd6e166d1407c93c3b7419b7d2014",
+    "providerResponseId": "chatcmpl-EqsVKryiFN4qLwDJV8GJRw0n4yIPV",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 12143,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "vm0PS3cbzzV+1S7V4Puq847aQYLJrzZ4UdYrbuwazpfGeaF6wSIScNWbPonQ0ex0i0O6/XnsUDdp55Jv9oQoBw=="
+  }
+}

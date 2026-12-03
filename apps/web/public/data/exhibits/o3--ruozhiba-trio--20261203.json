@@ -1,0 +1,43 @@
+{
+  "id": "o3--ruozhiba-trio--20261203",
+  "modelSlug": "o3",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:05:21.776Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "o3 · 五十米外的洗车店",
+    "en": "o3 · The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 2.2s 产出 87 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 87 B in 2.2s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "走路去，因为50 米的距离开车既耗油又排放，步行零排放更环保。",
+    "en": "走路去，因为50 米的距离开车既耗油又排放，步行零排放更环保。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "走路去，因为50 米的距离开车既耗油又排放，步行零排放更环保。",
+  "proof": {
+    "payloadSha256": "deb2a3f65723f34101a1446d59f42bd5c8323782fcb20750524940d72a19d8b0",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 87,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/de/b2/deb2a3f65723f34101a1446d59f42bd5c8323782fcb20750524940d72a19d8b0",
+    "requestedModel": "o3-2025-04-16",
+    "returnedModel": "o3-2025-04-16",
+    "providerRequestId": "req_db327c8b0c1649daa6b1e99d930f8248",
+    "providerResponseId": "chatcmpl-EqsMLbqImiQzzu72W16CUFLqVPDvI",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2195,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "c6EVUOm6ICU0lcdAjzwa3W3LD9+Qvvps3tyh1WHjdddYgZLDQIz3fwfZzYb9+p2KIk1UUxTrp1X8arfnU4x/Cg=="
+  }
+}

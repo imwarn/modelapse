@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 zod 与 @modelapse/domain 的博物馆策展枚举与领域类型契约
- * [OUTPUT]: 导出五大内容表与可选 sunset-watch、signing-keys、sources 防腐烂外链留档 Zod Schema、跨表引用完整性校验器 validateMuseumContentBundle 与 assertValidMuseumContent
+ * [INPUT]: 依赖 zod、./chronicle-schema.js 的编年史校验器与 @modelapse/domain 的博物馆策展枚举与领域类型契约
+ * [OUTPUT]: 导出五大内容表与可选 sunset-watch、signing-keys、sources 防腐烂外链留档及 chronicle 全量编年史 Zod Schema、跨表引用完整性校验器 validateMuseumContentBundle 与 assertValidMuseumContent
  * [POS]: apps/cli 的策展源数据唯一校验真相源，被 validate 子命令、sources archive 与离线编译器 compiler.ts 共同调用
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -18,6 +18,7 @@ import {
   sourceArchiveHealthStatuses,
   supportedLocales,
   templateTiers,
+  type ChronicleManifest,
   type EraChapter,
   type ExhibitTemplate,
   type JournalArticle,
@@ -26,6 +27,10 @@ import {
   type SourcesArchiveManifest,
 } from "@modelapse/domain";
 import { z } from "zod";
+import {
+  chronicleManifestSchema,
+  validateChronicleManifest,
+} from "./chronicle-schema.js";
 
 /* ========================================================================== */
 /* Primitive & Shared Schemas                                                 */
@@ -269,6 +274,7 @@ export interface RawMuseumContentInput {
   readonly sunsetWatch?: unknown;
   readonly signingKeys?: unknown;
   readonly sources?: unknown;
+  readonly chronicle?: unknown;
 }
 
 export interface MuseumContentBundle {
@@ -280,6 +286,7 @@ export interface MuseumContentBundle {
   readonly sunsetWatch?: readonly SunsetWatchEntry[];
   readonly signingKeys?: SigningKeyRegistry;
   readonly sources?: SourcesArchiveManifest;
+  readonly chronicle?: ChronicleManifest;
 }
 
 export interface MuseumValidationResult {
@@ -364,6 +371,14 @@ export function validateMuseumContentBundle(
     errors.push(...formatZodIssues("sources", sourcesParsed.error));
   }
 
+  const hasChronicle = input.chronicle !== undefined;
+  const chronicleParsed = hasChronicle
+    ? chronicleManifestSchema.safeParse(input.chronicle)
+    : null;
+  if (chronicleParsed && !chronicleParsed.success) {
+    errors.push(...formatZodIssues("chronicle", chronicleParsed.error));
+  }
+
   if (
     !erasParsed.success ||
     !templatesParsed.success ||
@@ -372,7 +387,8 @@ export function validateMuseumContentBundle(
     !journalsParsed.success ||
     (sunsetWatchParsed !== null && !sunsetWatchParsed.success) ||
     (signingKeysParsed !== null && !signingKeysParsed.success) ||
-    (sourcesParsed !== null && !sourcesParsed.success)
+    (sourcesParsed !== null && !sourcesParsed.success) ||
+    (chronicleParsed !== null && !chronicleParsed.success)
   ) {
     return { ok: false, errors };
   }
@@ -518,6 +534,19 @@ export function validateMuseumContentBundle(
     );
   }
 
+  let chronicle: ChronicleManifest | undefined;
+  if (hasChronicle) {
+    const chronicleResult = validateChronicleManifest(
+      input.chronicle,
+      modelSlugs,
+    );
+    if (!chronicleResult.ok) {
+      errors.push(...chronicleResult.errors);
+    } else {
+      chronicle = chronicleResult.data;
+    }
+  }
+
   if (errors.length > 0) {
     return { ok: false, errors };
   }
@@ -534,6 +563,7 @@ export function validateMuseumContentBundle(
       ...(sunsetWatch !== undefined ? { sunsetWatch } : {}),
       ...(signingKeys !== undefined ? { signingKeys } : {}),
       ...(sources !== undefined ? { sources } : {}),
+      ...(chronicle !== undefined ? { chronicle } : {}),
     },
   };
 }

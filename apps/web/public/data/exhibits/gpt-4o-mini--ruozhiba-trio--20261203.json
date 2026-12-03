@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-mini--ruozhiba-trio--20261203",
+  "modelSlug": "gpt-4o-mini",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:36.538Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o mini · 五十米外的洗车店",
+    "en": "GPT-4o mini · The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 1.8s 产出 114 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 114 B in 1.8s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "为了环保省油，应该选择走路去。这样不仅减少了碳排放，保护环境，还能锻炼身体。",
+    "en": "为了环保省油，应该选择走路去。这样不仅减少了碳排放，保护环境，还能锻炼身体。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "为了环保省油，应该选择走路去。这样不仅减少了碳排放，保护环境，还能锻炼身体。",
+  "proof": {
+    "payloadSha256": "781c7f68410f5229d3520198436b9e2fe8c7e4668caf7f8153e98f4d3df3bb97",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 114,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/78/1c/781c7f68410f5229d3520198436b9e2fe8c7e4668caf7f8153e98f4d3df3bb97",
+    "requestedModel": "gpt-4o-mini-2024-07-18",
+    "returnedModel": "gpt-4o-mini-2024-07-18",
+    "providerRequestId": "req_9370cd64d4f345b4affa7c9e9c628c70",
+    "providerResponseId": "chatcmpl-EqsVI1fx7ISQHyQXrqubKdIgnX5om",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1797,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "UaBiDkBdNd+bnpYqdtYOb8jQbEEi8m9X0DaQ+M1JCi2pjdBPrMD5/QzZTtckkAEHBk0ZPfWEVBXD0v0hesMFDA=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-6-sol--pixel-lock--20261203",
+  "modelSlug": "gpt-5-6-sol",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:16:20.574Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5.6 Sol · 甲方像素锁",
+    "en": "GPT-5.6 Sol · One-Line Pixel Lock"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2026-12-23）：直连锁定 gpt-5.6-sol，返回 gpt-5.6-sol 零静默漂移；耗时 2.1s 产出 76 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2026-12-23): pinned gpt-5.6-sol (returned gpt-5.6-sol, zero silent reroute) produced 76 B in 2.1s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "Please provide the card snippet so I can change only `#2563eb` to `#dc2626`.",
+    "en": "Please provide the card snippet so I can change only `#2563eb` to `#dc2626`."
+  },
+  "thinkingExcerpt": null,
+  "payload": "Please provide the card snippet so I can change only `#2563eb` to `#dc2626`.",
+  "proof": {
+    "payloadSha256": "530827ea9d001990a7a5f9ac69ba4a511e7d85f56f9df86112795b72b11fdc07",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 76,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/53/08/530827ea9d001990a7a5f9ac69ba4a511e7d85f56f9df86112795b72b11fdc07",
+    "requestedModel": "gpt-5.6-sol",
+    "returnedModel": "gpt-5.6-sol",
+    "providerRequestId": "req_dc3036b54aec4dafa3bbf5c4675637fe",
+    "providerResponseId": "chatcmpl-EqsWxJWUcqNHTnLKA8VPGVzsMYyKF",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2087,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "o0j2yv/5L3gp7O2tXGoPQ2GKrt5SfODoV7MYeUSfT89aqzm0Zvi1PQTrQKYkwYJmTeHAx1RGD/T+xDfWLX4tBg=="
+  }
+}

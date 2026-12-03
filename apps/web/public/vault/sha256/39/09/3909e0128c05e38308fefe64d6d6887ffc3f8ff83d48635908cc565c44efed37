@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+
+  <!-- ========== PALETTE & GRADIENTS ===================================== -->
+  <defs>
+    <!-- brass -->
+    <linearGradient id="brassTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"  stop-color="#e4c989"/>
+      <stop offset="100%" stop-color="#9d7b37"/>
+    </linearGradient>
+    <linearGradient id="brassSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c6a459"/>
+      <stop offset="100%" stop-color="#7a5f2c"/>
+    </linearGradient>
+
+    <!-- steel -->
+    <linearGradient id="steelTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"  stop-color="#e6ecf2"/>
+      <stop offset="100%" stop-color="#98a3ad"/>
+    </linearGradient>
+    <linearGradient id="steelSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfd6dc"/>
+      <stop offset="100%" stop-color="#6d7881"/>
+    </linearGradient>
+
+    <!-- gear body -->
+    <radialGradient id="gearBody" cx="45%" cy="45%" r="60%">
+      <stop offset="0%"  stop-color="#f2d08e"/>
+      <stop offset="100%" stop-color="#b58c48"/>
+    </radialGradient>
+
+    <!-- ruby jewel -->
+    <radialGradient id="ruby" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#ff6d8d"/>
+      <stop offset="80%" stop-color="#c0163d"/>
+      <stop offset="100%" stop-color="#4e0013"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ===================================================== MAINPLATE ==== -->
+  <!-- top face -->
+  <polygon points="150,120 540,120 690,230 300,230"
+           fill="url(#brassTop)" stroke="#806635" stroke-width="2"/>
+  <!-- left side -->
+  <polygon points="150,120 300,230 300,310 150,200"
+           fill="url(#brassSide)" stroke="#6e552a" stroke-width="2"/>
+  <!-- right side -->
+  <polygon points="540,120 690,230 690,310 540,200"
+           fill="url(#brassSide)" stroke="#6e552a" stroke-width="2"/>
+
+  <!-- ====================================================== GEARS ======= -->
+  <!-- reusable tooth -->
+  <g id="tooth">
+    <rect x="-4" y="-78" width="8" height="18" fill="#d7b56d" stroke="#8c6b2d" stroke-width="1"/>
+  </g>
+
+  <!-- ---------- LARGE CENTER GEAR -------------------------------------- -->
+  <g transform="translate(360 185) skewY(30) scale(1 0.55)">
+    <!-- teeth -->
+    <g id="gearLarge">
+      <use href="#tooth" transform="rotate(0)"/>
+      <use href="#tooth" transform="rotate(30)"/>
+      <use href="#tooth" transform="rotate(60)"/>
+      <use href="#tooth" transform="rotate(90)"/>
+      <use href="#tooth" transform="rotate(120)"/>
+      <use href="#tooth" transform="rotate(150)"/>
+      <use href="#tooth" transform="rotate(180)"/>
+      <use href="#tooth" transform="rotate(210)"/>
+      <use href="#tooth" transform="rotate(240)"/>
+      <use href="#tooth" transform="rotate(270)"/>
+      <use href="#tooth" transform="rotate(300)"/>
+      <use href="#tooth" transform="rotate(330)"/>
+      <!-- body -->
+      <circle r="60" fill="url(#gearBody)" stroke="#5f4320" stroke-width="4"/>
+      <!-- jewel pivot hole -->
+      <circle r="8" fill="url(#ruby)" stroke="#4e0013" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- ---------- SMALL RIGHT GEAR --------------------------------------- -->
+  <g transform="translate(510 265) skewY(30) scale(1 0.55) scale(.55)">
+    <use href="#gearLarge"/>
+  </g>
+
+  <!-- ---------- SMALL LOWER-LEFT GEAR ---------------------------------- -->
+  <g transform="translate(260 300) skewY(30) scale(1 0.55) scale(.45)">
+    <use href="#gearLarge"/>
+  </g>
+
+  <!-- =============================================== BALANCE ASSEMBLY === -->
+  <g transform="translate(200 155) skewY(30) scale(1 0.55)">
+    <!-- balance rim -->
+    <circle r="65" fill="none" stroke="#d8b56e" stroke-width="14"/>
+    <!-- spokes -->
+    <line x1="0" y1="0" x2="0" y2="-65" stroke="#d8b56e" stroke-width="6"/>
+    <line x1="0" y1="0" x2="56" y2="32" stroke="#d8b56e" stroke-width="6"/>
+    <line x1="0" y1="0" x2="-56" y2="32" stroke="#d8b56e" stroke-width="6"/>
+    <!-- hairspring -->
+    <path d="
+      M0,0
+      m0,-5  a5,5   0 1,1 5,5
+      m-5,-5 a10,10 0 1,1 10,10
+      m-10,-10 a15,15 0 1,1 15,15
+      m-15,-15 a20,20 0 1,1 20,20
+      m-20,-20 a25,25 0 1,1 25,25
+      " fill="none" stroke="#54646c" stroke-width="2"/>
+    <!-- jewel in balance staff -->
+    <circle r="7" fill="url(#ruby)" stroke="#4e0013" stroke-width="2"/>
+  </g>
+
+  <!-- ================================================ STEEL BRIDGES ===== -->
+  <!-- top bridge over center gear -->
+  <polygon points="260,160 375,160 395,195 280,195"
+           fill="url(#steelTop)" stroke="#62707a" stroke-width="2"/>
+  <!-- left side of bridge for depth -->
+  <polygon points="260,160 280,195 280,210 260,175"
+           fill="url(#steelSide)" stroke="#58646e" stroke-width="2"/>
+  <!-- right side of bridge -->
+  <polygon points="375,160 395,195 395,210 375,175"
+           fill="url(#steelSide)" stroke="#58646e" stroke-width="2"/>
+
+  <!-- smaller bridge securing small right gear -->
+  <polygon points="455,235 520,235 535,260 470,260"
+           fill="url(#steelTop)" stroke="#62707a" stroke-width="2"/>
+  <polygon points="455,235 470,260 470,272 455,247"
+           fill="url(#steelSide)" stroke="#58646e" stroke-width="2"/>
+  <polygon points="520,235 535,260 535,272 520,247"
+           fill="url(#steelSide)" stroke="#58646e" stroke-width="2"/>
+
+  <!-- =================================================== SCREWS ========= -->
+  <!-- function: screw top -->
+  <g id="screwTop">
+    <circle r="8" fill="url(#steelTop)" stroke="#48535c" stroke-width="2"/>
+    <line x1="-6" y1="0" x2="6" y2="0" stroke="#48535c" stroke-width="2"/>
+  </g>
+
+  <!-- screws on first bridge -->
+  <g transform="translate(290,175) skewY(30) scale(1 0.55)">
+    <use href="#screwTop"/>
+  </g>
+  <g transform="translate(370,175) skewY(30) scale(1 0.55)">
+    <use href="#screwTop"/>
+  </g>
+
+  <!-- screws on second bridge -->
+  <g transform="translate(480,250) skewY(30) scale(1 0.55)">
+    <use href="#screwTop"/>
+  </g>
+  <g transform="translate(515,250) skewY(30) scale(1 0.55)">
+    <use href="#screwTop"/>
+  </g>
+
+  <!-- spare jewels on mainplate -->
+  <circle cx="330" cy="210" r="6" fill="url(#ruby)" stroke="#4e0013" stroke-width="2"/>
+  <circle cx="610" cy="260" r="6" fill="url(#ruby)" stroke="#4e0013" stroke-width="2"/>
+
+</svg>

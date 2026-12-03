@@ -1,0 +1,54 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Mainplate -->
+  <rect x="150" y="150" width="500" height="300" fill="#D8B75B" rx="10" ry="10" />
+  
+  <!-- Gears -->
+  <g fill="none" stroke="#3F3F3F" stroke-width="5">
+    <circle cx="300" cy="250" r="60" stroke="#7D7D7D" fill="#B0B0B0"/>
+    <circle cx="300" cy="250" r="50" fill="none" />
+    <line x1="300" y1="250" x2="300" y2="190" stroke="#3F3F3F" />
+    <line x1="300" y1="250" x2="230" y2="250" stroke="#3F3F3F" />
+    
+    <circle cx="470" cy="250" r="40" stroke="#7D7D7D" fill="#B0B0B0"/>
+    <line x1="470" y1="250" x2="470" y2="210" stroke="#3F3F3F" />
+    <line x1="470" y1="250" x2="430" y2="250" stroke="#3F3F3F" />
+    
+    <circle cx="600" cy="250" r="25" stroke="#7D7D7D" fill="#B0B0B0"/>
+    <line x1="600" y1="250" x2="600" y2="230" stroke="#3F3F3F" />
+    <line x1="600" y1="250" x2="580" y2="250" stroke="#3F3F3F" />
+  </g>
+
+  <!-- Balance Wheel with Hairspring -->
+  <circle cx="400" cy="340" r="30" fill="#B0B0B0" />
+  <line x1="400" y1="340" x2="400" y2="280" stroke="#FF0000" />
+  <line x1="400" y1="340" x2="370" y2="340" stroke="#FF0000" />
+
+  <!-- Ruby Jewels -->
+  <g fill="#FF2B2B">
+    <circle cx="350" cy="210" r="6"/>
+    <circle cx="430" cy="210" r="6"/>
+    <circle cx="450" cy="300" r="6"/>
+  </g>
+  
+  <!-- Steel Bridges -->
+  <rect x="330" y="190" width="140" height="20" fill="#A4A4A4" rx="5" />
+  <rect x="330" y="290" width="140" height="20" fill="#A4A4A4" rx="5" />
+
+  <!-- Slotted Screws -->
+  <g fill="#FFF">
+    <rect x="340" y="200" width="5" height="10" />
+    <rect x="460" y="200" width="5" height="10" />
+  </g>
+  
+  <!-- Depth Occlusion -->
+  <rect x="0" y="0" width="800" height="500" fill-opacity="0" filter="url(#f1)" />
+  <defs>
+    <filter id="f1" x="0" y="0">
+      <feFlood flood-color="black" result="flood"/>
+      <feComposite in="flood" in2="SourceAlpha" operator="in" result="shadow"/>
+      <feOffset dx="5" dy="5" result="offsetShadow"/>
+      <feGaussianBlur in="offsetShadow" stdDeviation="5" result="blurShadow"/>
+      <feBlend in="SourceGraphic" in2="blurShadow" mode="normal"/>
+    </filter>
+  </defs>
+</svg>

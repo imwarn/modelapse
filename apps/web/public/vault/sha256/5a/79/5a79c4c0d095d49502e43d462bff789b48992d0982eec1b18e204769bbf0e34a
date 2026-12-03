@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TIME-LAPSE: AI 2022–2026 — Swiss Style Poster</title>
+<style>
+  :root{
+    --paper: #F3F0E6;
+    --ink: #0B0B0B;
+    --accent: #D2252B; /* archival vermilion */
+    --grid: rgba(0,0,0,0.10); /* hairline for grid */
+    --quiet: #5A5A5A;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Liberation Sans", sans-serif;
+    --gap: clamp(6px, 0.9vmin, 16px);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+
+  /* Center the 16:10 poster on the page */
+  .frame {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 2vmin;
+  }
+
+  #poster{
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: min(92vw, 1500px);
+    background: var(--paper);
+    /* strict asymmetric grid */
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    gap: var(--gap);
+    padding: clamp(16px, 2vmin, 28px);
+    /* faint gridlines tied to 16×10 system */
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.0), rgba(0,0,0,0.0)),
+      linear-gradient(to bottom, rgba(0,0,0,0.0), rgba(0,0,0,0.0)),
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size:
+      100% 100%, 100% 100%,
+      calc(100%/16) 100%, 100% calc(100%/10);
+    background-position: top left, top left, top left, top left;
+    overflow: hidden;
+  }
+
+  /* Registration corner crosses */
+  .corner{
+    position: absolute;
+    width: 18px; height: 18px;
+  }
+  .corner::before, .corner::after{
+    content: "";
+    position: absolute;
+    background: var(--ink);
+  }
+  .corner::before{ width: 1px; height: 18px; left: 50%; top: 0; transform: translateX(-50%); opacity: .45;}
+  .corner::after{ height: 1px; width: 18px; top: 50%; left: 0; transform: translateY(-50%); opacity: .45;}
+  .corner.tl{ left: 6px; top: 6px;}
+  .corner.tr{ right: 6px; top: 6px;}
+  .corner.bl{ left: 6px; bottom: 6px;}
+  .corner.br{ right: 6px; bottom: 6px;}
+
+  /* Coordinate scales (monospace, hairline) */
+  .scale{
+    position: absolute;
+    pointer-events: none;
+    font-family: var(--mono);
+    font-size: clamp(9px, .9vmin, 12px);
+    color: var(--quiet);
+    letter-spacing: .02em;
+    opacity: .9;
+  }
+  .scale.x{
+    left: clamp(12px, 1.2vmin, 18px);
+    right: clamp(12px, 1.2vmin, 18px);
+    display: flex;
+    justify-content: space-between;
+  }
+  .scale.x.top{ top: 6px; }
+  .scale.x.bottom{ bottom: 6px; }
+  .scale.y{
+    top: clamp(12px, 1.2vmin, 18px);
+    bottom: clamp(12px, 1.2vmin, 18px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .scale.y.right{ align-items: flex-end; }
+  .scale.y.left{ left: 6px; }
+  .scale.y.right{ right: 6px; }
+
+  /* Masthead */
+  .masthead{
+    grid-column: 2 / 8;
+    grid-row: 1 / 2;
+    align-self: start;
+  }
+  .kicker{
+    font-size: clamp(10px, 1.2vmin, 13px);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-weight: 700;
+  }
+  .subkicker{
+    margin-top: .25em;
+    font-size: clamp(10px, 1.1vmin, 12px);
+    color: var(--quiet);
+    letter-spacing: .06em;
+  }
+
+  /* Accent vertical rule anchoring the composition */
+  .v-accent{
+    grid-column: 1 / 2;
+    grid-row: 2 / 10;
+    justify-self: center;
+    align-self: stretch;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  /* Title system */
+  .title{
+    grid-column: 2 / 13;
+    grid-row: 2 / 5;
+    align-self: end;
+    line-height: .90;
+    margin: 0;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    font-size: clamp(28px, 8.6vmin, 128px);
+  }
+  .title .em{ color: var(--ink); }
+  .title .dash{
+    display: inline-block;
+    transform: translateY(-.03em) scaleX(.98);
+    opacity: .9;
+  }
+
+  .subtitle-cn{
+    grid-column: 2 / 10;
+    grid-row: 5 / 6;
+    align-self: start;
+    margin: 0;
+    padding-top: .6em;
+    border-top: 2px solid var(--ink);
+    font-weight: 600;
+    font-size: clamp(13px, 1.65vmin, 18px);
+    letter-spacing: .02em;
+  }
+
+  /* Rotated right-side datum */
+  .ai-stamp{
+    grid-column: 15 / 17;
+    grid-row: 3 / 9;
+    justify-self: end;
+    align-self: center;
+    font-weight: 800;
+    letter-spacing: .22em;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: clamp(12px, 2.3vmin, 28px);
+    transform: rotate(-90deg);
+    transform-origin: center right;
+    white-space: nowrap;
+  }
+
+  /* Dates block */
+  .dates{
+    grid-column: 2 / 9;
+    grid-row: 6 / 8;
+    align-self: start;
+  }
+  .dates .range{
+    font-weight: 800;
+    font-size: clamp(18px, 3.4vmin, 42px);
+    letter-spacing: .06em;
+    line-height: 1.05;
+    padding-bottom: .35em;
+    border-bottom: 3px solid var(--accent);
+    display: inline-block;
+  }
+  .dates .meta{
+    margin-top: .6em;
+    color: var(--quiet);
+    font-size: clamp(11px, 1.35vmin, 14px);
+    letter-spacing: .03em;
+    line-height: 1.4;
+  }
+
+  /* Information columns */
+  .info{
+    grid-column: 9 / 16;
+    grid-row: 6 / 10;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    column-gap: var(--gap);
+    row-gap: .35em;
+    align-content: start;
+  }
+  .label{
+    grid-column: span 2;
+    font-size: clamp(10px, 1.15vmin, 12px);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--quiet);
+    font-weight: 700;
+    align-self: start;
+    padding-top: .3em;
+  }
+  .value{
+    grid-column: span 4;
+    font-size: clamp(12px, 1.6vmin, 16px);
+    letter-spacing: .01em;
+    font-weight: 600;
+  }
+  .value .small{
+    display: block;
+    color: var(--quiet);
+    font-weight: 500;
+    font-size: .88em;
+    letter-spacing: .02em;
+    margin-top: .25em;
+    line-height: 1.35;
+  }
+
+  /* Footer line */
+  .footer{
+    grid-column: 2 / 16;
+    grid-row: 9 / 10;
+    align-self: end;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap);
+    border-top: 1px solid rgba(0,0,0,.25);
+    padding-top: .6em;
+    font-size: clamp(10px, 1.2vmin, 12px);
+    color: var(--quiet);
+    letter-spacing: .04em;
+  }
+  .footer strong{ color: var(--ink); font-weight: 800; letter-spacing: .06em; }
+  .nowrap{ white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <main id="poster" role="img" aria-label="TIME-LAPSE: AI 2022–2026 — 算法延时特展. A Swiss International Typographic Style poster on a 16:10 grid for a fictional retrospective with dates and museum metadata.">
+      <!-- Registration crosses -->
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <!-- Coordinate scales -->
+      <div class="scale x top">
+        <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+      </div>
+      <div class="scale x bottom">
+        <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+      </div>
+      <div class="scale y left">
+        <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+      </div>
+      <div class="scale y right">
+        <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+      </div>
+
+      <!-- Masthead -->
+      <header class="masthead">
+        <div class="kicker">Gridline Museum of Contemporary Systems</div>
+        <div class="subkicker">Basel · Hall B1 — Level −1 · CH-4051</div>
+      </header>
+
+      <!-- Vertical accent -->
+      <div class="v-accent" aria-hidden="true"></div>
+
+      <!-- Title -->
+      <h1 class="title">
+        <span class="em">TIME<span class="dash">–</span>LAPSE:</span>
+      </h1>
+
+      <!-- Rotated right-side datum -->
+      <div class="ai-stamp">AI 2022–2026</div>
+
+      <!-- Chinese subtitle -->
+      <p class="subtitle-cn">中文副题：算法延时特展</p>
+
+      <!-- Dates -->
+      <section class="dates" aria-label="Exhibition dates">
+        <div class="range">12&nbsp;MAR — 29&nbsp;SEP&nbsp;2026</div>
+        <div class="meta">
+          Preview 11&nbsp;Mar&nbsp;18:00 · Tue–Sun 10:00–18:00 · Thu late 20:00 · Mon closed
+        </div>
+      </section>
+
+      <!-- Info grid -->
+      <section class="info" aria-label="Gallery metadata">
+        <div class="label">Curatorial</div>
+        <div class="value">
+          Dr. Mira Löwy, Jonas Kehl
+          <span class="small">Research Fellows: N. Adebayo · L. Riera · Z. Chen</span>
+        </div>
+
+        <div class="label">Works</div>
+        <div class="value">
+          Training archives, prompt logs, artifacts and failure maps, 2022–2026
+          <span class="small">Selection spans vision, language, and generative systems across four cycles.</span>
+        </div>
+
+        <div class="label">Location</div>
+        <div class="value">
+          St. Johann-Vorstadt 15, Basel
+          <span class="small">47.5596° N, 7.5886° E · Tram 11 / Stop: Museumquartier</span>
+        </div>
+
+        <div class="label">Tickets</div>
+        <div class="value">
+          CHF&nbsp;18 / 12
+          <span class="small">Under 16 free · Students free Fri 17:00–20:00</span>
+        </div>
+
+        <div class="label">Catalogue</div>
+        <div class="value">
+          TIME‑LAPSE: AI 2022–2026 (GMCS, 256 pp)
+          <span class="small">Bilingual EN / 中文 · ISBN 978‑3‑000000‑26‑6</span>
+        </div>
+
+        <div class="label">Contact</div>
+        <div class="value">
+          gmcs.museum/timelapse
+          <span class="small">@gmcs · info@gmcs.museum</span>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="nowrap"><strong>TIME‑LAPSE: AI 2022–2026</strong> · A retrospective of machine perception and memory</div>
+        <div>© 2026 Gridline Museum of Contemporary Systems</div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

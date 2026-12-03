@@ -1,0 +1,39 @@
+<svg width="220" height="220" viewBox="0 0 200 200"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Clock face -->
+  <circle cx="100" cy="100" r="95" fill="white" stroke="black" stroke-width="4"/>
+
+  <!-- Move everything that follows to the centre of the clock -->
+  <g transform="translate(100 100)">
+
+    <!-- Hour marks -->
+    <g stroke="black" stroke-width="3">
+      <line x1="0" y1="-85" x2="0" y2="-95"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(30)"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(60)"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(90)"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(120)"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(150)"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(180)"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(210)"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(240)"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(270)"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(300)"/>
+      <line x1="0" y1="-85" x2="0" y2="-95" transform="rotate(330)"/>
+    </g>
+
+    <!-- Hour hand (8:47 ⇒ 263.5° clockwise from 12 o’clock) -->
+    <line x1="0" y1="0" x2="0" y2="-50"
+          stroke="black" stroke-width="6" stroke-linecap="round"
+          transform="rotate(263.5)"/>
+
+    <!-- Minute hand (47 minutes ⇒ 282° clockwise) -->
+    <line x1="0" y1="0" x2="0" y2="-70"
+          stroke="black" stroke-width="4" stroke-linecap="round"
+          transform="rotate(282)"/>
+
+    <!-- Center pivot -->
+    <circle cx="0" cy="0" r="5" fill="black"/>
+  </g>
+</svg>

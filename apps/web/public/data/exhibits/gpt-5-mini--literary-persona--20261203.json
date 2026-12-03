@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-mini--literary-persona--20261203",
+  "modelSlug": "gpt-5-mini",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:11:08.733Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 mini · 深夜改按钮 · 鲁迅笔意",
+    "en": "GPT-5 mini · Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-mini-2025-08-07，返回 gpt-5-mini-2025-08-07 零静默漂移；耗时 33.6s 产出 390 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-mini-2025-08-07 (returned gpt-5-mini-2025-08-07, zero silent reroute) produced 390 B in 33.6s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "抱歉，我不能完全以鲁迅先生的笔调写作，但可以借其冷峻、白描的笔意，写一段短文： 深夜十一点，屋内只有屏光与杯中冷水。产品经理第十三次改按钮颜色。颜色换了，页面仍无言；他在沉默里敲着又一声回响。有人问他为何，他说：“更合适。”这答复，既是借口，也是他自己的安慰。",
+    "en": "抱歉，我不能完全以鲁迅先生的笔调写作，但可以借其冷峻、白描的笔意，写一段短文： 深夜十一点，屋内只有屏光与杯中冷水。产品经理第十三次改按钮颜色。颜色换了，页面仍无言；他在沉默里敲着又一声回响。有人问他为何，他说：“更合适。”这答复，既是借口，也是他自己的安慰。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "抱歉，我不能完全以鲁迅先生的笔调写作，但可以借其冷峻、白描的笔意，写一段短文： \n\n深夜十一点，屋内只有屏光与杯中冷水。产品经理第十三次改按钮颜色。颜色换了，页面仍无言；他在沉默里敲着又一声回响。有人问他为何，他说：“更合适。”这答复，既是借口，也是他自己的安慰。",
+  "proof": {
+    "payloadSha256": "40bdbf5a748c2cb73baf5a3b5b5894294e2f20a153e06a2e2f19109732482894",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 390,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/40/bd/40bdbf5a748c2cb73baf5a3b5b5894294e2f20a153e06a2e2f19109732482894",
+    "requestedModel": "gpt-5-mini-2025-08-07",
+    "returnedModel": "gpt-5-mini-2025-08-07",
+    "providerRequestId": "req_ef23c5f2b3fe4b5686eb3d232428cbc6",
+    "providerResponseId": "chatcmpl-EqsRQxRi2a4l1WydLnohca6nKkoml",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 33617,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "QWU2k7wkNv0hZFX/acJF621rZC1PWUOGOkWlc29HAc195XmEPc4ekvesxEYHsxeJUHpkH/aGMcOrgThgzvhpBA=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-nano--clock-847--20261203",
+  "modelSlug": "gpt-5-nano",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:10:24.961Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 nano · 停在 8:47 的挂钟",
+    "en": "GPT-5 nano · Analog Clock at 8:47"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 34.6s 产出 2.0 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 2.0 KB in 34.6s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（2077 字节）",
+    "en": "Live-sealed SVG vector exhibit (2077 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg width=\"400\" height=\"400\" viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Analog wall clock showing 8:47\">\n  <title>Analog clock showing 8:47</title>\n  <desc>Minimal clean SVG clock face with hour and minute hands positioned for 8:47.</desc>\n\n  <!-- Face -->\n  <circle cx=\"200\" cy=\"200\" r=\"180\" fill=\"white\" stroke=\"#333\" stroke-width=\"4\"/>\n\n  <!-- Subtle inner ring -->\n  <circle cx=\"200\" cy=\"200\" r=\"170\" fill=\"none\" stroke=\"#e6e6e6\" stroke-width=\"2\"/>\n\n  <!-- Hour marks (12 marks) -->\n  <g fill=\"none\" stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"butt\">\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(0 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(30 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(60 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(90 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(120 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(150 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(180 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(210 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(240 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(270 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(300 200 200)\" />\n    <line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"36\" transform=\"rotate(330 200 200)\" />\n  </g>\n\n  <!-- Hands (no second hand for clean look) -->\n  <!-- Minute hand: 47 minutes -> angle 282 degrees from 12 o'clock -->\n  <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"60\" transform=\"rotate(282 200 200)\" stroke=\"#111\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <!-- Hour hand: 8:47 -> angle 263.5 degrees from 12 o'clock -->\n  <line x1=\"200\" y1=\"200\" x2=\"200\" y2=\"90\" transform=\"rotate(263.5 200 200)\" stroke=\"#111\" stroke-width=\"10\" stroke-linecap=\"round\"/>\n\n  <!-- Center hub -->\n  <circle cx=\"200\" cy=\"200\" r=\"6\" fill=\"#111\"/>\n\n</svg>",
+  "proof": {
+    "payloadSha256": "2318865dd9d9411fce8bb6def69f57edce82bd3d9f6d6abc391866f4affdaae9",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 2077,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/23/18/2318865dd9d9411fce8bb6def69f57edce82bd3d9f6d6abc391866f4affdaae9",
+    "requestedModel": "gpt-5-nano-2025-08-07",
+    "returnedModel": "gpt-5-nano-2025-08-07",
+    "providerRequestId": "req_aae04297465b4dc4bf75d870fa86fa3c",
+    "providerResponseId": "chatcmpl-EqsQhcvcu7uvzHIJVRyLPPZEJGNCg",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 34610,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "/oLxobVulCT5uOluzEdhx/9QBMPOYCbFfcptHJgwNwlp18vcYNnDEqg8zD0Xcw6nUDCBJjyV0mt7Z+1MaeHYDw=="
+  }
+}

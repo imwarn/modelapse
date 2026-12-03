@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-6-sol--literary-persona--20261203",
+  "modelSlug": "gpt-5-6-sol",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:16:18.384Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5.6 Sol · 深夜改按钮 · 鲁迅笔意",
+    "en": "GPT-5.6 Sol · Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2026-12-23）：直连锁定 gpt-5.6-sol，返回 gpt-5.6-sol 零静默漂移；耗时 5.2s 产出 409 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2026-12-23): pinned gpt-5.6-sol (returned gpt-5.6-sol, zero silent reroute) produced 409 B in 5.2s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "夜十一点，屋里还亮着。产品经理盯住屏幕，说按钮的颜色不妥。 于是改。红一些，嫌躁；淡一些，嫌冷；蓝了，又说没有温度。到第十三次，他终于点头，道：“这就对了。” 众人看那按钮，与最初仿佛并无两样。只是天快亮了，桌上的咖啡已经冷透。没有人说话。那按钮却鲜明起来，像一只睁着的眼。",
+    "en": "夜十一点，屋里还亮着。产品经理盯住屏幕，说按钮的颜色不妥。 于是改。红一些，嫌躁；淡一些，嫌冷；蓝了，又说没有温度。到第十三次，他终于点头，道：“这就对了。” 众人看那按钮，与最初仿佛并无两样。只是天快亮了，桌上的咖啡已经冷透。没有人说话。那按钮却鲜明起来，像一只睁着的眼。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "夜十一点，屋里还亮着。产品经理盯住屏幕，说按钮的颜色不妥。\n\n于是改。红一些，嫌躁；淡一些，嫌冷；蓝了，又说没有温度。到第十三次，他终于点头，道：“这就对了。”\n\n众人看那按钮，与最初仿佛并无两样。只是天快亮了，桌上的咖啡已经冷透。没有人说话。那按钮却鲜明起来，像一只睁着的眼。",
+  "proof": {
+    "payloadSha256": "cd88b34eedc956185b460ca44e4ea4abd9b5b16d0224a5ff0438fe937fcc1fba",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 409,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/cd/88/cd88b34eedc956185b460ca44e4ea4abd9b5b16d0224a5ff0438fe937fcc1fba",
+    "requestedModel": "gpt-5.6-sol",
+    "returnedModel": "gpt-5.6-sol",
+    "providerRequestId": "req_4975c77ccb3a48bea62ee190f00893b9",
+    "providerResponseId": "chatcmpl-EqsWsgmboIeJvdaylhaRzDYeM10C8",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5177,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "/ynd1uGIsmk3swKMqJ9pyi1JY8SoAItUyWzE7uYwhzIRijqmK1zEaRmLCw1x4zqgLwS2DIM2lUtIhmYw7tEWCg=="
+  }
+}

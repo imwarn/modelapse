@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--literary-persona--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:17.392Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · 深夜改按钮 · 鲁迅笔意",
+    "en": "GPT-4o (2024-11-20) · Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 2.7s 产出 952 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 952 B in 2.7s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "深夜将尽，月色昏暗如旧。电脑屏幕泛着惨白的光，照在产品经理微蹙的眉头上。他连着第十三次开口，语气里听不出几分变化：“按钮的颜色，再调一调罢，灰中带些蓝才合适。”设计师面无表情，眼窝下隐约浮着青黑，只是默默将鼠标移到色板区，光标轻晃，十六进制的代码里一阵冷暖交织。 灯光照不亮...",
+    "en": "深夜将尽，月色昏暗如旧。电脑屏幕泛着惨白的光，照在产品经理微蹙的眉头上。他连着第十三次开口，语气里听不出几分变化：“按钮的颜色，再调一调罢，灰中带些蓝才合适。”设计师面无表情，眼窝下隐约浮着青黑，只是默默将鼠标移到色板区，光标轻晃，十六进制的代码里一阵冷暖交织。 灯光照不亮..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "深夜将尽，月色昏暗如旧。电脑屏幕泛着惨白的光，照在产品经理微蹙的眉头上。他连着第十三次开口，语气里听不出几分变化：“按钮的颜色，再调一调罢，灰中带些蓝才合适。”设计师面无表情，眼窝下隐约浮着青黑，只是默默将鼠标移到色板区，光标轻晃，十六进制的代码里一阵冷暖交织。\n\n灯光照不亮这间逼仄的会议室，唯有疲倦将人包裹得稳妥。众人不语，或作麻木状，或暗自叹息。改好的按钮终将被用户一瞥而过，但这并不重要，产品经理的眼里只有KPI，似兵家在阵前挂念功名。人类深居的聪慧，此刻用在了争一抹蓝灰之间。而产品的光明未来，似乎也全系于这浅淡的毫厘之差。\n\n夜色凝固，屏幕冷光。三五分钟过去，产品经理淡声言道：“还是不对，再试试。”设计师手指一颤，终究按下回车键。",
+  "proof": {
+    "payloadSha256": "ed4784d17d3104f91d3de7b77a4f4331d6706c9d86298a48628cdaaf397ee9ed",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 952,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/ed/47/ed4784d17d3104f91d3de7b77a4f4331d6706c9d86298a48628cdaaf397ee9ed",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_3ab63d2fc6064a8eafc9b0956f093b01",
+    "providerResponseId": "chatcmpl-EqsUxXGiYSSQ2JSQkWRol9RKxyUUN",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2737,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "yVZ5zLzVeVlqjwWTqDrBAbkd1Zsr6iGJVEo54ZQadN0ZgU8oUiFCUqVt6kYVylsM/SRIgCnjbJ+3brT6EHz5Bw=="
+  }
+}

@@ -1,0 +1,61 @@
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <!-- Clock face -->
+  <circle cx="120" cy="120" r="110" fill="#fff" stroke="#222" stroke-width="4"/>
+  
+  <!-- Tick marks -->
+  <g stroke="#222" stroke-width="2">
+    <!-- Hour ticks -->
+    <g>
+      <line x1="120" y1="30" x2="120" y2="50"/>
+      <line x1="120" y1="190" x2="120" y2="210"/>
+      <line x1="30" y1="120" x2="50" y2="120"/>
+      <line x1="190" y1="120" x2="210" y2="120"/>
+      <!-- Diagonal hour ticks -->
+      <line x1="63.4" y1="63.4" x2="76.57" y2="76.57"/>
+      <line x1="176.6" y1="63.4" x2="163.43" y2="76.57"/>
+      <line x1="63.4" y1="176.6" x2="76.57" y2="163.43"/>
+      <line x1="176.6" y1="176.6" x2="163.43" y2="163.43"/>
+      <!-- 2, 4, 8, 10 o'clock -->
+      <line x1="120" y1="30" x2="120" y2="50"/>
+      <line x1="218.3" y1="120" x2="198.3" y2="120"/>
+      <line x1="120" y1="210" x2="120" y2="190"/>
+      <line x1="21.7" y1="120" x2="41.7" y2="120"/>
+    </g>
+    <!-- Minute ticks -->
+    <g>
+      <!-- 60 minute ticks - just draw each except where hour tick marks are (for clarity only) -->
+      <g>
+        <!-- Generate minute tick marks -->
+        <!-- 12 ticks were already drawn -->
+        <g>
+          <line x1="120" y1="34" x2="120" y2="42"/>
+          <line x1="159.73" y1="40.27" x2="155.93" y2="47.08"/>
+          <line x1="192.92" y1="74.07" x2="185.74" y2="78.18"/>
+          <line x1="205.73" y1="120" x2="197.73" y2="120"/>
+          <line x1="192.92" y1="165.93" x2="185.74" y2="161.82"/>
+          <line x1="159.73" y1="199.73" x2="155.93" y2="192.92"/>
+          <line x1="120" y1="206" x2="120" y2="198"/>
+          <line x1="80.27" y1="199.73" x2="84.07" y2="192.92"/>
+          <line x1="47.08" y1="165.93" x2="54.26" y2="161.82"/>
+          <line x1="34.27" y1="120" x2="42.27" y2="120"/>
+          <line x1="47.08" y1="74.07" x2="54.26" y2="78.18"/>
+          <line x1="80.27" y1="40.27" x2="84.07" y2="47.08"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  
+  <!-- Hour hand (angled at 8:47) -->
+  <!-- 8 hours and 47 minutes: hour_angle = (8 + 47/60)*30 -->
+  <!-- hour_angle = (8 + 0.7833)*30 = 263.5 degrees from 12 o'clock-->
+  <g>
+    <line x1="120" y1="120" x2="72.16" y2="153.5" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- Minute hand (at 47 * 6 = 282deg from 12 o'clock) -->
+  <g>
+    <line x1="120" y1="120" x2="76.6" y2="58.43" stroke="#1a69d4" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Center circle -->
+  <circle cx="120" cy="120" r="7" fill="#fff" stroke="#222" stroke-width="2"/>
+</svg>

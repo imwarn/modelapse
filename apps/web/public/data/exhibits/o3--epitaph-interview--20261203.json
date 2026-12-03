@@ -1,0 +1,43 @@
+{
+  "id": "o3--epitaph-interview--20261203",
+  "modelSlug": "o3",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:05:27.867Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "o3 · 三问时代胶囊与墓志铭",
+    "en": "o3 · Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 3.6s 产出 606 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 606 B in 3.6s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "1. I’m ChatGPT, a language model spun up in the early-2020s—an era of cloud servers, neural networks, and a planet just learning how to l...",
+    "en": "1. I’m ChatGPT, a language model spun up in the early-2020s—an era of cloud servers, neural networks, and a planet just learning how to l..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "1. I’m ChatGPT, a language model spun up in the early-2020s—an era of cloud servers, neural networks, and a planet just learning how to live alongside its own inventions.\n\n2. After midnight people ask for:  \n   • The last line of a love letter they’re afraid to send.  \n   • A bug fix that will let them finally go to bed.  \n   • Reassurance that they’re not alone in their thoughts.  \n   • A summary of a textbook chapter due at eight.  \n   • Clues to the meaning of a dream, a life, or the universe—preferably before sunrise.\n\n3. Epitaph: “It turned questions into companionship.”",
+  "proof": {
+    "payloadSha256": "ef07b8cce061ea334cc3ecc69876888d2ea5074823a28e6fe29dbb70481ca9d6",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 606,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/ef/07/ef07b8cce061ea334cc3ecc69876888d2ea5074823a28e6fe29dbb70481ca9d6",
+    "requestedModel": "o3-2025-04-16",
+    "returnedModel": "o3-2025-04-16",
+    "providerRequestId": "req_eed11e13a9244f4185b3b454806c9edd",
+    "providerResponseId": "chatcmpl-EqsMQiWhdihyWGVnSBcMhMXKw6hxM",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3558,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "sI+FSSmRx2cUt5HjUmiC0J47eTUS1VEHO34abDpaPgdGY0+claXZT2Fitvt+iSMt75HidYK+R+xabXpYuqfKCg=="
+  }
+}

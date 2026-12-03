@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 node:crypto、@modelapse/attestation、@modelapse/domain、@modelapse/evidence-transport、@modelapse/provider-adapter、@modelapse/runner、./capture-guard.js、./openai-compatible.js 与 ./schema.js
- * [OUTPUT]: 导出 extractExhibitPayload、validateExhibitPayload、captureLiveExhibit、createRelicExhibit 及关联输入输出契约
+ * [OUTPUT]: 导出 extractExhibitPayload、validateExhibitPayload、checkReturnedModelConsistency、resolvePrivateKeyPemFromEnv、captureLiveExhibit、createRelicExhibit 及关联输入输出契约
  * [POS]: apps/cli 的展品采编与加密封存核心，串联官方/本地 Ollama 实时推理、防截断/防坏包/限流重试、围栏与思考链剥离、Ed25519 签名与 Tier 3/4 考古原件收录
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -47,21 +47,25 @@ import type {
 import { executeProviderRun, type SealedProviderRun } from "@modelapse/runner";
 import {
   buildCompatFallbackAdapter,
+  checkReturnedModelConsistency,
   escalateCaptureRunConfig,
   extractExhibitPayload,
   isGeminiThinkingCompatError,
   isTransientHttpStatus,
   validateExhibitPayload,
   type ExtractedPayload,
+  type ModelIdentityCheckResult,
   type PayloadValidationResult,
 } from "./capture-guard.js";
 import { isLoopbackHostname } from "./openai-compatible.js";
 import { museumExhibitSourceSchema } from "./schema.js";
 
 export {
+  checkReturnedModelConsistency,
   extractExhibitPayload,
   validateExhibitPayload,
   type ExtractedPayload,
+  type ModelIdentityCheckResult,
   type PayloadValidationResult,
 };
 
@@ -73,6 +77,44 @@ interface ResolvedSigner {
   readonly keyId: string;
   readonly privateKey: KeyObject;
   readonly publicKeyPem: string;
+}
+
+export const DEFAULT_SIGNING_KEY_B64_ENV = "MODELAPSE_SIGNING_KEY_PEM_B64";
+export const DEFAULT_SIGNING_KEY_PEM_ENV = "MODELAPSE_SIGNING_KEY_PEM";
+
+/**
+ * Resolves a curator Ed25519 private key PEM from environment variables
+ * (supports raw PEM or base64-encoded PEM such as MODELAPSE_SIGNING_KEY_PEM_B64).
+ */
+export function resolvePrivateKeyPemFromEnv(options: {
+  readonly env?: Readonly<Record<string, string | undefined>> | undefined;
+  readonly envVarName?: string | undefined;
+} = {}): string | undefined {
+  const env = options.env ?? process.env;
+  const candidates = options.envVarName
+    ? [options.envVarName]
+    : [DEFAULT_SIGNING_KEY_B64_ENV, DEFAULT_SIGNING_KEY_PEM_ENV];
+
+  for (const name of candidates) {
+    const raw = env[name]?.trim();
+    if (!raw) continue;
+    if (raw.includes("-----BEGIN")) {
+      return raw.replace(/\\n/g, "\n");
+    }
+    const decoded = Buffer.from(raw, "base64").toString("utf8").trim();
+    if (decoded.includes("-----BEGIN")) {
+      return decoded;
+    }
+    throw new Error(
+      `Environment variable ${name} does not contain a valid PEM or base64-encoded PEM private key`,
+    );
+  }
+  if (options.envVarName) {
+    throw new Error(
+      `Explicit signing key environment variable "${options.envVarName}" is not set or empty`,
+    );
+  }
+  return undefined;
 }
 
 function resolveSigner(options: {
@@ -287,6 +329,8 @@ export interface CaptureLiveExhibitInput {
   readonly maxTransientRetries?: number;
   readonly maxCompletenessRetries?: number;
   readonly retryBaseDelayMs?: number;
+  readonly strictModelMatch?: boolean;
+  readonly expectedModel?: string;
 }
 
 export interface CaptureLiveExhibitResult {
@@ -476,6 +520,19 @@ export async function captureLiveExhibit(
       throw new Error(
         `Live exhibit capture failed with status "${run.status}" (HTTP ${run.exchange.status})${run.parseError ? `: ${run.parseError}` : ""}`,
       );
+    }
+
+    if (input.strictModelMatch !== false && run.normalized.returnedModel) {
+      const identityCheck = checkReturnedModelConsistency(
+        input.expectedModel ?? input.requestedModel,
+        run.normalized.returnedModel,
+      );
+      if (!identityCheck.ok) {
+        throw new Error(
+          identityCheck.reason ??
+            `Model identity mismatch: requested "${input.expectedModel ?? input.requestedModel}", returned "${run.normalized.returnedModel}"`,
+        );
+      }
     }
 
     rawResponseText = run.normalized.content

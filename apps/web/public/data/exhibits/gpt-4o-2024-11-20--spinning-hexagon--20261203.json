@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--spinning-hexagon--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "spinning-hexagon",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:26.048Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · 旋转六边形里的弹球",
+    "en": "GPT-4o (2024-11-20) · Ball Inside a Spinning Hexagon"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 8.7s 产出 3.9 KB「旋转六边形里的弹球」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 3.9 KB in 8.7s for Ball Inside a Spinning Hexagon, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（3943 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (3943 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Ball Bouncing in Rotating Hexagon</title>\n  <style>\n    body {\n      margin: 0;\n      overflow: hidden;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      background: #1a1a1a;\n    }\n    canvas {\n      display: block;\n    }\n  </style>\n</head>\n<body>\n<canvas id=\"canvas\"></canvas>\n<script>\n  const canvas = document.getElementById(\"canvas\");\n  const ctx = canvas.getContext(\"2d\");\n\n  canvas.width = window.innerWidth;\n  canvas.height = window.innerHeight;\n\n  const cw = canvas.width;\n  const ch = canvas.height;\n\n  // Ball properties\n  const ball = {\n    x: cw / 2,\n    y: ch / 2,\n    radius: 10,\n    color: '#ff5722',\n    vx: 2,\n    vy: -5,\n    gravity: 0.3,\n    friction: 0.9\n  };\n\n  // Hexagon properties\n  const hexagon = {\n    x: cw / 2,\n    y: ch / 2,\n    radius: 150,\n    sides: 6,\n    angle: 0,\n    rotationSpeed: 0.02,\n    color: '#00bcd4'\n  };\n\n  function drawHexagon() {\n    ctx.save();\n    ctx.translate(hexagon.x, hexagon.y);\n    ctx.rotate(hexagon.angle);\n    ctx.beginPath();\n    for (let i = 0; i < hexagon.sides; i++) {\n      const angle = (i * 2 * Math.PI) / hexagon.sides;\n      const x = hexagon.radius * Math.cos(angle);\n      const y = hexagon.radius * Math.sin(angle);\n      ctx.lineTo(x, y);\n    }\n    ctx.closePath();\n    ctx.strokeStyle = hexagon.color;\n    ctx.lineWidth = 3;\n    ctx.stroke();\n    ctx.restore();\n  }\n\n  function drawBall() {\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n    ctx.fillStyle = ball.color;\n    ctx.fill();\n    ctx.closePath();\n  }\n\n  function updateBall() {\n    ball.vy += ball.gravity;\n\n    // Move ball\n    ball.x += ball.vx;\n    ball.y += ball.vy;\n\n    // Check for collision with hexagon edges\n    let collided = false;\n\n    ctx.save();\n    ctx.translate(hexagon.x, hexagon.y);\n    ctx.rotate(hexagon.angle);\n    for (let i = 0; i < hexagon.sides; i++) {\n      const angle1 = (i * 2 * Math.PI) / hexagon.sides;\n      const angle2 = ((i + 1) * 2 * Math.PI) / hexagon.sides;\n\n      const x1 = hexagon.radius * Math.cos(angle1);\n      const y1 = hexagon.radius * Math.sin(angle1);\n      const x2 = hexagon.radius * Math.cos(angle2);\n      const y2 = hexagon.radius * Math.sin(angle2);\n\n      const dx = x2 - x1;\n      const dy = y2 - y1;\n\n      const len = Math.sqrt(dx * dx + dy * dy);\n      const nx = -dy / len;\n      const ny = dx / len;\n\n      const px = ball.x - hexagon.x - x1;\n      const py = ball.y - hexagon.y - y1;\n\n      const dist = px * nx + py * ny;\n      if (dist < ball.radius && !collided) {\n        ball.vx = (ball.vx - 2 * (ball.vx * nx + ball.vy * ny) * nx) * ball.friction;\n        ball.vy = (ball.vy - 2 * (ball.vx * nx + ball.vy * ny) * ny) * ball.friction;\n\n        collided = true;\n      }\n    }\n    ctx.restore();\n\n    // Prevent ball from escaping hexagon\n    if (!collided) {\n      const dx = ball.x - hexagon.x;\n      const dy = ball.y - hexagon.y;\n      const distFromCenter = Math.sqrt(dx * dx + dy * dy);\n      if (distFromCenter > hexagon.radius - ball.radius) {\n        const angle = Math.atan2(dy, dx);\n        ball.x = hexagon.x + (hexagon.radius - ball.radius) * Math.cos(angle);\n        ball.y = hexagon.y + (hexagon.radius - ball.radius) * Math.sin(angle);\n\n        ball.vx *= -ball.friction;\n        ball.vy *= -ball.friction;\n      }\n    }\n  }\n\n  function animate() {\n    ctx.clearRect(0, 0, cw, ch);\n\n    // Update hexagon rotation\n    hexagon.angle += hexagon.rotationSpeed;\n    drawHexagon();\n    drawBall();\n\n    updateBall();\n\n    requestAnimationFrame(animate);\n  }\n\n  animate();\n\n  window.addEventListener(\"resize\", () => {\n    canvas.width = window.innerWidth;\n    canvas.height = window.innerHeight;\n    hexagon.x = canvas.width / 2;\n    hexagon.y = canvas.height / 2;\n  });\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "cdde09c4e01cfdd7aafdee536569f1e2cdf897b6eaf1129e36b258ff52b485a0",
+    "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+    "sizeBytes": 3943,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/cd/de/cdde09c4e01cfdd7aafdee536569f1e2cdf897b6eaf1129e36b258ff52b485a0",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_309dc28b6eae4e4a83fd055db28e365b",
+    "providerResponseId": "chatcmpl-EqsUzVAIEL8FqYfZud8RV9fEdOTAx",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 8730,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "sBPokagRidszmr0bigaCbryQ4c4XP/zMkb0XiDDSh8S662LJJMJIyoQZLL4Im5iab3Bq5Dm6ulgzmxSDcgBzBA=="
+  }
+}

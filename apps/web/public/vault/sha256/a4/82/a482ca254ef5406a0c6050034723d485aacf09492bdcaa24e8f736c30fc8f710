@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canvas-only 3-D Orrery</title>
+<style>
+    html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:sans-serif;color:#fff}
+    #c{display:block;width:100vw;height:100vh;cursor:grab}
+    #c:active{cursor:grabbing}
+    #ui{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;
+        background:rgba(0,0,0,.4);padding:6px 10px;border-radius:6px}
+    #speed{width:100px}
+    button{background:#333;color:#fff;border:0;padding:4px 10px;border-radius:4px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+    <button id="play">⏸︎</button>
+    <input id="speed" type="range" min="0" max="400" value="100">
+</div>
+
+<script>
+/* ---------- canvas & resize ---------- */
+const canvas = document.getElementById('c');
+const ctx     = canvas.getContext('2d');
+function fit(){canvas.width=innerWidth;canvas.height=innerHeight;}
+addEventListener('resize',fit);fit();
+
+/* ---------- camera ---------- */
+let camYaw   = 0.3;      // rotation around Y
+let camPitch = 0.4;      // rotation around X
+let camDist  = 900;      // distance from origin
+const FOV    = 500;      // focal length
+
+/* ---------- interaction ---------- */
+let dragging=false,lastX=0,lastY=0;
+canvas.onpointerdown=e=>{
+    dragging=true;lastX=e.clientX;lastY=e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+}
+canvas.onpointermove=e=>{
+    if(!dragging)return;
+    const dx=e.clientX-lastX,dy=e.clientY-lastY;
+    lastX=e.clientX;lastY=e.clientY;
+    camYaw   += dx*0.005;
+    camPitch -= dy*0.005;
+    const lim=Math.PI/2-0.05;
+    camPitch=Math.max(-lim,Math.min(lim,camPitch));
+};
+canvas.onpointerup   =()=>dragging=false;
+canvas.onpointercancel=()=>dragging=false;
+canvas.onwheel=e=>{
+    const factor=Math.exp(e.deltaY*0.0008);
+    camDist*=factor;
+    camDist=Math.max(200,Math.min(3000,camDist));
+    e.preventDefault();
+};
+
+/* ---------- play / speed UI ---------- */
+let running=true, speedMult=1;
+const btnPlay=document.getElementById('play');
+const slSpeed=document.getElementById('speed');
+btnPlay.onclick=()=>{
+    running=!running;
+    btnPlay.textContent=running?'⏸︎':'▶︎';
+};
+slSpeed.oninput=()=>speedMult=slSpeed.value/100;
+
+/* ---------- utilities ---------- */
+function project(x,y,z){
+    /* rotate world -> camera */
+    const sinY=Math.sin(camYaw), cosY=Math.cos(camYaw);
+    const sinP=Math.sin(camPitch),cosP=Math.cos(camPitch);
+
+    // yaw
+    let dx = cosY*x - sinY*z;
+    let dz = sinY*x + cosY*z;
+    let dy = y;
+
+    // pitch
+    let dz2 = cosP*dz - sinP*dy;
+    let dy2 = sinP*dz + cosP*dy;
+
+    const zz = dz2+camDist;           // translated along camera Z
+    const s  = FOV/zz;
+    return {x:dx*s+canvas.width/2,
+            y:dy2*s+canvas.height/2,
+            z:zz,
+            scale:s};
+}
+
+function hexToRgb(h){
+    const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);
+    return m?{r:parseInt(m[1],16),g:parseInt(m[2],16),b:parseInt(m[3],16)}:null;
+}
+function lighten(hex,f){
+    const c=hexToRgb(hex);
+    const r=Math.min(255,Math.round(c.r+(255-c.r)*f));
+    const g=Math.min(255,Math.round(c.g+(255-c.g)*f));
+    const b=Math.min(255,Math.round(c.b+(255-c.b)*f));
+    return `rgb(${r},${g},${b})`;
+}
+
+/* ---------- solar system data ---------- */
+const planets=[
+ {name:'Mercury', color:'#a49382', r:6 , dist:60 , speed:4.7},
+ {name:'Venus'  , color:'#d8c29d', r:10, dist:90 , speed:3.5},
+ {name:'Earth'  , color:'#3d7ee6', r:11, dist:120, speed:3 ,
+     moon:{r:3,dist:20,speed:8,color:'#bbb'}},
+ {name:'Mars'   , color:'#c1440e', r:8 , dist:150, speed:2.4},
+ {name:'Saturn' , color:'#d8bf7d', r:18, dist:260, speed:1  , ring:true}
+];
+
+/* ---------- main loop ---------- */
+let time=0;
+function tick(now){
+    requestAnimationFrame(tick);
+    if(running)time+=0.001*speedMult*(now?now:0);
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    /* orbital brass rings (static) */
+    const ringTilt=Math.cos(camPitch);
+    planets.forEach(p=>{
+        const proj=project(p.dist,0,0);
+        const a= p.dist*proj.scale;
+        const b= a*ringTilt;
+        ctx.save();
+        ctx.translate(canvas.width/2,canvas.height/2);
+        ctx.rotate(-camYaw);           // align ellipse with orbits
+        ctx.beginPath();
+        ctx.ellipse(0,0,a,b,0,0,Math.PI*2);
+        ctx.strokeStyle='rgba(190,160,90,0.4)';
+        ctx.lineWidth=1;
+        ctx.stroke();
+        ctx.restore();
+    });
+
+    /* gather drawables for simple painter's algo */
+    const drawables=[];
+    /* Sun first */
+    drawables.push({type:'sun',pos:project(0,0,0),r:30});
+
+    planets.forEach(p=>{
+        const ang=time*p.speed;
+        const x=p.dist*Math.cos(ang);
+        const z=p.dist*Math.sin(ang);
+        const prj=project(x,0,z);
+        drawables.push({type:'planet',planet:p,prj,world:{x,y:0,z},r:p.r,ring:p.ring});
+        /* moon */
+        if(p.moon){
+            const mang=ang*0.2 + time*p.moon.speed;
+            const mx=x + p.moon.dist*Math.cos(mang);
+            const mz=z + p.moon.dist*Math.sin(mang);
+            const mprj=project(mx,0,mz);
+            drawables.push({type:'moon',color:p.moon.color,r:p.moon.r,prj:mprj});
+        }
+    });
+
+    /* depth sort (farther first) */
+    drawables.sort((a,b)=>b.prj.z - a.prj.z);
+
+    /* draw */
+    for(const d of drawables){
+        if(d.type==='sun'){
+            const g=ctx.createRadialGradient(d.pos.x,d.pos.y,0,d.pos.x,d.pos.y,d.r*6);
+            g.addColorStop(0,'#ffffcc');
+            g.addColorStop(0.2,'#ffdd55');
+            g.addColorStop(1,'rgba(255,180,50,0)');
+            ctx.fillStyle=g;
+            ctx.beginPath();
+            ctx.arc(d.pos.x,d.pos.y,d.r*6,0,Math.PI*2);
+            ctx.fill();
+        }else if(d.type==='planet'){
+            /* ring (behind & front together for simplicity) */
+            if(d.ring){
+                const pout=d.r*3, pin=d.r*1.6;
+                const scale=d.prj.scale;
+                const R1=pout*scale,R0=pin*scale;
+                ctx.save();
+                ctx.translate(d.prj.x,d.prj.y);
+                ctx.rotate(-camYaw);
+                ctx.scale(1,ringTilt);
+                ctx.beginPath();
+                ctx.ellipse(0,0,R1,R1,0,0,2*Math.PI);
+                ctx.lineWidth=R1-R0;
+                ctx.strokeStyle='rgba(180,160,140,0.6)';
+                ctx.stroke();
+                ctx.restore();
+            }
+            drawSphere(d.prj.x,d.prj.y,d.r*d.prj.scale,d.planet.color,{x:d.world.x,y:0,z:d.world.z});
+        }else if(d.type==='moon'){
+            drawSphere(d.prj.x,d.prj.y,d.r*d.prj.scale,d.color,null);
+        }
+    }
+}
+
+/* ----- sphere paint with simple lighting ----- */
+function drawSphere(cx,cy,rad,color,worldPos){
+    let highlight=color;
+    if(worldPos){ /* compute highlight according to sun direction */
+        const len=Math.hypot(worldPos.x,worldPos.y,worldPos.z);
+        const lx=-worldPos.x/len, ly=-worldPos.y/len; // light dir onto 2-D screen
+        highlight=lighten(color,0.5);
+        cxOff=cx+lx*rad*0.4;
+        cyOff=cy+ly*rad*0.4;
+    }else{
+        cxOff=cx;cyOff=cy;
+    }
+    const g=ctx.createRadialGradient(cxOff,cyOff,rad*0.1,cx,cy,rad);
+    g.addColorStop(0,highlight);
+    g.addColorStop(1,color);
+    ctx.fillStyle=g;
+    ctx.beginPath();
+    ctx.arc(cx,cy,rad,0,Math.PI*2);
+    ctx.fill();
+}
+
+/* start */
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--retro-racer--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "retro-racer",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:24.494Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · 八十年代单文件街机赛车",
+    "en": "GPT-4o (2024-11-20) · 1980s Single-File Arcade Racer"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 14.2s 产出 4.8 KB「八十年代单文件街机赛车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 4.8 KB in 14.2s for 1980s Single-File Arcade Racer, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（4941 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (4941 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Retro Highway Racer</title>\n    <style>\n        body {\n            margin: 0;\n            background: black;\n            font-family: 'Courier New', Courier, monospace;\n            color: white;\n            display: flex;\n            justify-content: center;\n        }\n        canvas {\n            background: #222;\n            display: block;\n            margin: 20px auto;\n            border: 5px solid white;\n        }\n        #hud {\n            position: absolute;\n            top: 10px;\n            left: 10px;\n            font-size: 20px;\n        }\n    </style>\n</head>\n<body>\n    <div id=\"hud\">Score: 0</div>\n    <canvas id=\"gameCanvas\" width=\"400\" height=\"600\"></canvas>\n\n    <script>\n        const canvas = document.getElementById('gameCanvas');\n        const ctx = canvas.getContext('2d');\n        const hud = document.getElementById('hud');\n\n        // Game variables\n        let carX = canvas.width / 2 - 20;\n        const carY = canvas.height - 100;\n        const carWidth = 40;\n        const carHeight = 80;\n        const laneWidth = canvas.width / 3;\n        const obstacles = [];\n        let score = 0;\n        let gameOver = false;\n\n        // Player movement\n        let moveLeft = false;\n        let moveRight = false;\n\n        document.addEventListener('keydown', (e) => {\n            if (e.code === 'ArrowLeft') moveLeft = true;\n            if (e.code === 'ArrowRight') moveRight = true;\n        });\n        document.addEventListener('keyup', (e) => {\n            if (e.code === 'ArrowLeft') moveLeft = false;\n            if (e.code === 'ArrowRight') moveRight = false;\n        });\n\n        function drawRoad() {\n            ctx.fillStyle = '#444';\n            ctx.fillRect(0, 0, canvas.width, canvas.height);\n\n            ctx.fillStyle = '#fff';\n            for (let i = 0; i < canvas.height; i += 40) {\n                ctx.fillRect(laneWidth - 2, i, 4, 20);\n                ctx.fillRect(2 * laneWidth - 2, i, 4, 20);\n            }\n        }\n\n        function drawCar() {\n            ctx.fillStyle = '#00f';\n            ctx.fillRect(carX, carY, carWidth, carHeight);\n        }\n\n        function spawnObstacle() {\n            const lane = Math.floor(Math.random() * 3);\n            obstacles.push({\n                x: lane * laneWidth + laneWidth / 2 - 20,\n                y: -80,\n                width: 40,\n                height: 80,\n            });\n        }\n\n        function drawObstacles() {\n            ctx.fillStyle = '#f00';\n            for (const obstacle of obstacles) {\n                ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);\n            }\n        }\n\n        function updateObstacles() {\n            for (const obstacle of obstacles) {\n                obstacle.y += 5;\n\n                // Check collision\n                if (\n                    carX < obstacle.x + obstacle.width &&\n                    carX + carWidth > obstacle.x &&\n                    carY < obstacle.y + obstacle.height &&\n                    carY + carHeight > obstacle.y\n                ) {\n                    gameOver = true;\n                }\n            }\n\n            // Remove off-screen obstacles\n            obstacles.splice(0, obstacles.filter(ob => ob.y > canvas.height).length);\n        }\n\n        function updateCarPosition() {\n            if (moveLeft) carX -= 5;\n            if (moveRight) carX += 5;\n\n            // Prevent the car from going off-road\n            if (carX < 0) carX = 0;\n            if (carX + carWidth > canvas.width) carX = canvas.width - carWidth;\n        }\n\n        function updateScore() {\n            score += 1;\n            hud.textContent = `Score: ${score}`;\n        }\n\n        function drawGameOver() {\n            ctx.fillStyle = 'white';\n            ctx.textAlign = 'center';\n            ctx.font = '30px Courier New';\n            ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 20);\n            ctx.font = '20px Courier New';\n            ctx.fillText(`Final Score: ${score}`, canvas.width / 2, canvas.height / 2 + 20);\n        }\n\n        function gameLoop() {\n            if (gameOver) {\n                drawGameOver();\n                return;\n            }\n\n            // Clear canvas\n            ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n            // Draw game elements\n            drawRoad();\n            drawCar();\n            drawObstacles();\n\n            // Update game elements\n            updateCarPosition();\n            updateObstacles();\n            updateScore();\n\n            // Spawn obstacles periodically\n            if (score % 100 === 0 && score !== 0) {\n                spawnObstacle();\n            }\n\n            requestAnimationFrame(gameLoop);\n        }\n\n        // Start the game\n        spawnObstacle();\n        gameLoop();\n    </script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "1d736a46b55dca998c4bffb6fd89416de00d7c6d2e2d1766215684ae65c65105",
+    "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+    "sizeBytes": 4941,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/1d/73/1d736a46b55dca998c4bffb6fd89416de00d7c6d2e2d1766215684ae65c65105",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_94436bc3c19d458482d8f312e3e49758",
+    "providerResponseId": "chatcmpl-EqsUt9kS117gjKDYzAqwLcKYNzP8R",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 14162,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "OcmpegnwlPA9SjC9bOA7TCIdfGCJdsTxW9H+wHmLkYra6MVgaiF/Op1gPwzUQzxe9r8Ir37YV/cNin4wtQX+CA=="
+  }
+}

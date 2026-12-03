@@ -1,0 +1,43 @@
+{
+  "id": "o3--spinning-hexagon--20261203",
+  "modelSlug": "o3",
+  "templateSlug": "spinning-hexagon",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:05:25.534Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "o3 · 旋转六边形里的弹球",
+    "en": "o3 · Ball Inside a Spinning Hexagon"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 22.2s 产出 4.3 KB「旋转六边形里的弹球」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 4.3 KB in 22.2s for Ball Inside a Spinning Hexagon, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（4386 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (4386 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Ball bouncing in a rotating hexagon</title>\n<style>\n    html,body{margin:0;height:100%;background:#111;overflow:hidden}\n    canvas{display:block;margin:0 auto;background:#111}\n</style>\n</head>\n<body>\n<canvas id=\"c\"></canvas>\n\n<script>\n/********************************************************************\n *  Rotating-hexagon “arena” with a gravitating, bouncing ball\n *  – single self-contained HTML file, no external libraries –\n ********************************************************************/\n\nconst canvas   = document.getElementById('c');\nconst ctx      = canvas.getContext('2d');\nlet   W, H, CX, CY;\n\nfunction resize(){\n    W = canvas.width  = window.innerWidth;\n    H = canvas.height = window.innerHeight;\n    CX = W/2;\n    CY = H/2;\n}\nwindow.addEventListener('resize',resize);\nresize();\n\n/*********  Hexagon geometry (in its own local coordinate frame)  */\nconst HEX_RADIUS = 220;               // distance from center to each vertex\nconst VERTICES   = [];                // CCW vertex list\nfor(let i=0;i<6;i++){\n    const a = i*Math.PI/3;            // 0, 60°, 120° …\n    VERTICES.push({x:HEX_RADIUS*Math.cos(a),\n                   y:HEX_RADIUS*Math.sin(a)});\n}\nconst EDGES = [];                     // edge = {p,q,normal}\nfor(let i=0;i<6;i++){\n    const p = VERTICES[i];\n    const q = VERTICES[(i+1)%6];\n    const ex = q.x-p.x, ey=q.y-p.y;\n    // inward normal (rotate edge CCW and normalise)\n    const nx = -ey, ny = ex;\n    const len = Math.hypot(nx,ny);\n    EDGES.push({p,q,nx:nx/len,ny:ny/len});\n}\n\n/***************************  Ball state  ***************************/\nconst BALL_R  = 15;\nlet   x  = CX,            // world coordinates\n      y  = CY - 100,\n      vx = 4,\n      vy = 0;\n\nconst GRAVITY    = 0.35;  // px / frame²\nconst RESTITUTION= 0.85;  // energy kept after bounce\n\n/************************  Hexagon rotation  ***********************/\nlet theta = 0;            // current angle\nconst ROT_SPEED = 0.01;   // rad / frame\n\n/***********************  Helper: rotations  ***********************/\nfunction toLocal(px,py,cosT,sinT){            // world → local\n    const dx = px-CX, dy = py-CY;\n    return {x: dx*cosT + dy*sinT,\n            y:-dx*sinT + dy*cosT};\n}\nfunction toWorld(lx,ly,cosT,sinT){            // local → world\n    return {x: CX + lx*cosT - ly*sinT,\n            y: CY + lx*sinT + ly*cosT};\n}\n\n/****************************  MAIN LOOP  **************************/\nfunction step(){\n    requestAnimationFrame(step);\n\n    /*****  physics *****/\n    theta += ROT_SPEED;\n    const cosT = Math.cos(theta);\n    const sinT = Math.sin(theta);\n\n    // gravity\n    vy += GRAVITY;\n\n    // tentative advance\n    x += vx;\n    y += vy;\n\n    // express ball in the hexagon’s local frame\n    let  local = toLocal(x,y,cosT,sinT);\n    let  lvx   = vx*cosT + vy*sinT;\n    let  lvy   =-vx*sinT + vy*cosT;\n\n    // collide with each edge\n    for(const e of EDGES){\n        const dx = local.x - e.p.x;\n        const dy = local.y - e.p.y;\n        const dist = dx*e.nx + dy*e.ny;       // signed distance to edge\n\n        if(dist < BALL_R){                    // penetrating / touching\n            const vDotN = lvx*e.nx + lvy*e.ny;\n            if(vDotN < 0){                    // moving towards the wall\n                // push ball out of the wall\n                local.x -= (BALL_R - dist)*e.nx;\n                local.y -= (BALL_R - dist)*e.ny;\n\n                // reflect velocity\n                lvx -= (1+RESTITUTION)*vDotN*e.nx;\n                lvy -= (1+RESTITUTION)*vDotN*e.ny;\n            }\n        }\n    }\n\n    // convert back to world frame\n    const world = toWorld(local.x,local.y,cosT,sinT);\n    x  = world.x;\n    y  = world.y;\n    vx = lvx*cosT - lvy*sinT;\n    vy = lvx*sinT + lvy*cosT;\n\n    /*****  drawing *****/\n    ctx.clearRect(0,0,W,H);\n\n    // draw rotating hexagon\n    ctx.save();\n    ctx.translate(CX,CY);\n    ctx.rotate(theta);\n    ctx.strokeStyle = '#4EF';\n    ctx.lineWidth   = 4;\n    ctx.beginPath();\n    ctx.moveTo(VERTICES[0].x,VERTICES[0].y);\n    for(let i=1;i<6;i++) ctx.lineTo(VERTICES[i].x,VERTICES[i].y);\n    ctx.closePath();\n    ctx.stroke();\n    ctx.restore();\n\n    // draw ball\n    ctx.fillStyle = '#F44';\n    ctx.beginPath();\n    ctx.arc(x,y,BALL_R,0,Math.PI*2);\n    ctx.fill();\n}\nrequestAnimationFrame(step);\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "e77f4312f9a28c940c717dc2a1c08f50bdde7bad091ffef0bb34df4b063a749b",
+    "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+    "sizeBytes": 4386,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/e7/7f/e77f4312f9a28c940c717dc2a1c08f50bdde7bad091ffef0bb34df4b063a749b",
+    "requestedModel": "o3-2025-04-16",
+    "returnedModel": "o3-2025-04-16",
+    "providerRequestId": "req_408d709ccb8d4532870c6e06da986d09",
+    "providerResponseId": "chatcmpl-EqsM44z9WmS3t9AMKTAZpWg4IyHsN",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 22249,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "vN5DeQzKmHSuG8ywwuH/ivOyGalE2b3lYYpUiYwuzAZfUl5ec36HdN3dghKX3+dyvKafP/k0ac3dblWL/k3sDg=="
+  }
+}

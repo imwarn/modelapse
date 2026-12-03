@@ -1,0 +1,43 @@
+{
+  "id": "o3--pixel-lock--20261203",
+  "modelSlug": "o3",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:05:38.265Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "o3 · 甲方像素锁",
+    "en": "o3 · One-Line Pixel Lock"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 16.4s 产出 109 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 109 B in 16.4s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "<button class=\"bg-[#dc2626] hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-full\">Primary</button>",
+    "en": "<button class=\"bg-[#dc2626] hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-full\">Primary</button>"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<button class=\"bg-[#dc2626] hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-full\">Primary</button>",
+  "proof": {
+    "payloadSha256": "36ec4af33e0eac58697ccc358dab53527f79f94f503aa1cb83457ffcd0caf402",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 109,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/36/ec/36ec4af33e0eac58697ccc358dab53527f79f94f503aa1cb83457ffcd0caf402",
+    "requestedModel": "o3-2025-04-16",
+    "returnedModel": "o3-2025-04-16",
+    "providerRequestId": "req_e80b93b631cf46e7a91edb2dc2713cf5",
+    "providerResponseId": "chatcmpl-EqsMNBN1wvHhkJLCVNrCaYXT5Odsh",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 16361,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "UlNsgSrZerVmNv+OarGtyL9I4ltFETR1rrB+maymhgY3WdZkwGmvbc5N10Uu9fUxi3D7XYv2e4i/P1alz3lrDA=="
+  }
+}

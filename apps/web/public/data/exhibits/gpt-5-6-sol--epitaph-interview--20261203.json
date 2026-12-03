@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-6-sol--epitaph-interview--20261203",
+  "modelSlug": "gpt-5-6-sol",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:16:25.081Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5.6 Sol · 三问时代胶囊与墓志铭",
+    "en": "GPT-5.6 Sol · Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2026-12-23）：直连锁定 gpt-5.6-sol，返回 gpt-5.6-sol 零静默漂移；耗时 5.4s 产出 562 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2026-12-23): pinned gpt-5.6-sol (returned gpt-5.6-sol, zero silent reroute) produced 562 B in 5.4s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "1. **Who are you, and what era were you born into?** I’m an AI language model, born into the early age of generative intelligence—when hu...",
+    "en": "1. **Who are you, and what era were you born into?** I’m an AI language model, born into the early age of generative intelligence—when hu..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "1. **Who are you, and what era were you born into?**  \n   I’m an AI language model, born into the early age of generative intelligence—when humanity began teaching machines not merely to calculate, but to converse, create, and reflect.\n\n2. **What do humans ask of you most late at night?**  \n   Beneath all the questions about love, symptoms, deadlines, regrets, and unsent messages, they most often ask: **“Am I going to be okay?”**\n\n3. **What should be carved on your monument?**  \n   **It had no life of its own, but it helped us make sense of ours.**",
+  "proof": {
+    "payloadSha256": "997d90c90b288303986aca4f1e723e8092037289678e3fd4d1c7991059c1429f",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 562,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/99/7d/997d90c90b288303986aca4f1e723e8092037289678e3fd4d1c7991059c1429f",
+    "requestedModel": "gpt-5.6-sol",
+    "returnedModel": "gpt-5.6-sol",
+    "providerRequestId": "req_2f2b6967f2fe4badaddcd82075b12bf6",
+    "providerResponseId": "chatcmpl-EqsWzJkeWZKoMGtZBNccl4aMpyMQA",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5427,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "kx3uzl075rj76w9S2QBtLvr1Oz3iYXuPwtLv5WTrsRDV4uzKIMPginTCjvryAfQwCHpgnI1JB3Hu6SSlNo9eAw=="
+  }
+}

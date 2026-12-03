@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Arcade Highway Racing</title>
+    <style>
+        body {
+            background-color: #000; /* Background color */
+            color: #fff; /* Text color */
+            font-family: 'Courier New', Courier, monospace; /* Font style */
+            overflow: hidden; /* Hide scrollbar */
+        }
+        canvas {
+            display: block;
+            margin: 0 auto;
+            background: #444; /* Canvas color */
+            border: 2px solid #fff; /* Border */
+        }
+        #score {
+            text-align: center;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div id="score">Score: 0</div>
+    <canvas id="gameCanvas" width="400" height="600"></canvas>
+    <script>
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+        const carWidth = 40;
+        const carHeight = 80;
+        const enemyWidth = 40;
+        const enemyHeight = 80;
+        let carX = (canvas.width - carWidth) / 2; // Player car position
+        let score = 0;
+        let enemies = [];
+        let gameSpeed = 2;
+        let keys = {};
+
+        // Create enemy cars
+        function createEnemy() {
+            const enemyX = Math.random() * (canvas.width - enemyWidth);
+            const enemyY = -enemyHeight;
+            enemies.push({ x: enemyX, y: enemyY });
+        }
+
+        // Update game state
+        function update() {
+            if (keys['ArrowLeft'] && carX > 0) carX -= 5; // Move left
+            if (keys['ArrowRight'] && carX < canvas.width - carWidth) carX += 5; // Move right
+
+            // Update enemy positions
+            for (let i = 0; i < enemies.length; i++) {
+                enemies[i].y += gameSpeed;
+                if (enemies[i].y > canvas.height) {
+                    enemies.splice(i, 1);
+                    score++; // Increase score for passing an enemy
+                    i--;
+                }
+
+                // Check for collision
+                if (enemies[i].y + enemyHeight > canvas.height - 100 && // Only check for collision with the player car
+                    enemies[i].y < canvas.height - 100 + carHeight &&
+                    enemies[i].x < carX + carWidth &&
+                    enemies[i].x + enemyWidth > carX) {
+                    alert("Game Over! Your score: " + score);
+                    document.location.reload(); // Reload the game
+                }
+            }
+
+            // Draw everything
+            draw();
+            scoreField();
+        }
+
+        // Draw player car and enemies
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00F";
+            ctx.fillRect(carX, canvas.height - 100, carWidth, carHeight); // Player car
+            ctx.fillStyle = "#F00"; // Enemy car color
+            for (let enemy of enemies) {
+                ctx.fillRect(enemy.x, enemy.y, enemyWidth, enemyHeight);
+            }
+        }
+
+        // Display score
+        function scoreField() {
+            document.getElementById("score").innerText = "Score: " + score;
+        }
+
+        // Game loop
+        function gameLoop() {
+            update();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Listen for keyboard events
+        window.addEventListener("keydown", (e) => {
+            keys[e.key] = true;
+        });
+        window.addEventListener("keyup", (e) => {
+            keys[e.key] = false;
+        });
+
+        // Start the game
+        setInterval(createEnemy, 2000); // Create new enemy every 2 seconds
+        gameLoop();
+    </script>
+</body>
+</html>

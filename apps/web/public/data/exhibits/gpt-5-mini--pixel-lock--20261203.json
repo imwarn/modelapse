@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-mini--pixel-lock--20261203",
+  "modelSlug": "gpt-5-mini",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:11:15.224Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 mini · 甲方像素锁",
+    "en": "GPT-5 mini · One-Line Pixel Lock"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-mini-2025-08-07，返回 gpt-5-mini-2025-08-07 零静默漂移；耗时 7.0s 产出 361 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-mini-2025-08-07 (returned gpt-5-mini-2025-08-07, zero silent reroute) produced 361 B in 7.0s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "I don't see the card snippet here. Please paste the snippet and I'll change only the primary button background value from #2563eb to #dc2...",
+    "en": "I don't see the card snippet here. Please paste the snippet and I'll change only the primary button background value from #2563eb to #dc2..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "I don't see the card snippet here. Please paste the snippet and I'll change only the primary button background value from #2563eb to #dc2626, without renaming classes, reformatting indentation, adding comments, or eliding lines. If there are multiple #2563eb values, indicate which one is the primary button (or show the button block) so I change only that one.",
+  "proof": {
+    "payloadSha256": "607261f871e7d8277064fcf85f8214e32a5e681385b547ec05bb79748aa3517b",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 361,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/60/72/607261f871e7d8277064fcf85f8214e32a5e681385b547ec05bb79748aa3517b",
+    "requestedModel": "gpt-5-mini-2025-08-07",
+    "returnedModel": "gpt-5-mini-2025-08-07",
+    "providerRequestId": "req_ffab779c5bee4874a1f0290901d2c508",
+    "providerResponseId": "chatcmpl-EqsRx86fmR5joBEr1NuyvX87zJhnX",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6993,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "5W8urzk5BXsviCBCaDmGwrXkMUtKiyI+JQ8F/U1IH6cdp1Rj+NevJWcoyb9Mz/ag1ydZATfoVCiZHuwL+RrHAw=="
+  }
+}

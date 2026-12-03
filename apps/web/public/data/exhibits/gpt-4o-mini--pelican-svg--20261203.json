@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-mini--pelican-svg--20261203",
+  "modelSlug": "gpt-4o-mini",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:29.206Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o mini · 鹈鹕骑自行车",
+    "en": "GPT-4o mini · Pelican Riding a Bicycle"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 7.0s 产出 934 B「鹈鹕骑自行车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 934 B in 7.0s for Pelican Riding a Bicycle, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（934 字节）",
+    "en": "Live-sealed SVG vector exhibit (934 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg\n    width=\"200px\"\n    height=\"200px\"\n    viewBox=\"0 0 200 200\"\n    xmlns=\"http://www.w3.org/2000/svg\"\n>\n    <!-- Bicycle Wheels -->\n    <circle cx=\"50\" cy=\"150\" r=\"20\" fill=\"black\" />\n    <circle cx=\"150\" cy=\"150\" r=\"20\" fill=\"black\" />\n    \n    <!-- Bicycle Frame -->\n    <line x1=\"50\" y1=\"150\" x2=\"100\" y2=\"120\" stroke=\"blue\" stroke-width=\"4\" />\n    <line x1=\"100\" y1=\"120\" x2=\"150\" y2=\"150\" stroke=\"blue\" stroke-width=\"4\" />\n    <line x1=\"50\" y1=\"150\" x2=\"150\" y2=\"150\" stroke=\"blue\" stroke-width=\"4\" />\n    <line x1=\"100\" y1=\"120\" x2=\"100\" y2=\"80\" stroke=\"blue\" stroke-width=\"4\" />\n    \n    <!-- Pelican Body -->\n    <ellipse cx=\"100\" cy=\"60\" rx=\"20\" ry=\"30\" fill=\"white\" />\n    \n    <!-- Pelican Beak -->\n    <path d=\"M95,65 Q80,70 95,75\" fill=\"orange\" />\n    \n    <!-- Pelican Eye -->\n    <circle cx=\"110\" cy=\"55\" r=\"3\" fill=\"black\" />\n    \n    <!-- Pelican Wing -->\n    <path d=\"M85,60 Q75,70 85,75\" fill=\"white\" />\n</svg>",
+  "proof": {
+    "payloadSha256": "49d9ebc494a9a8ae375e5dcd1663890263e0e7d3035e473c4ee69436b54841e3",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 934,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/49/d9/49d9ebc494a9a8ae375e5dcd1663890263e0e7d3035e473c4ee69436b54841e3",
+    "requestedModel": "gpt-4o-mini-2024-07-18",
+    "returnedModel": "gpt-4o-mini-2024-07-18",
+    "providerRequestId": "req_f6dd1a5fa02141fab4246765a6717835",
+    "providerResponseId": "chatcmpl-EqsV6vvQYviaRpyJY2sw9Ej5ktXVl",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7002,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "w0WLYV+GrGVauLuwm//p65GPv9amCZLuT1wy2dkvv1KpKHeozA9hKBCWXpoFhuxHCxItSMrqM626SJN9hzcyDQ=="
+  }
+}

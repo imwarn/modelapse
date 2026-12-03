@@ -1,0 +1,43 @@
+{
+  "id": "o3--literary-persona--20261203",
+  "modelSlug": "o3",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:05:24.196Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "o3 · 深夜改按钮 · 鲁迅笔意",
+    "en": "o3 · Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 7.3s 产出 441 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 441 B in 7.3s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "夜已深，楼外的霓虹疲倦地眨眼。屏幕里，那只小小的按钮又被勒令换色，第十三回。红换蓝，蓝又返灰，仿佛一粒无所归宿的尘埃。产品经理端着冷咖啡，面无喜怒，只说一句“再试试”。设计师的背影弯成钩，光秃的灯把影子拉得细长，像是被谁拖走的魂。键盘微响，似夜虫啮木。再过一刻，也许天亮，可...",
+    "en": "夜已深，楼外的霓虹疲倦地眨眼。屏幕里，那只小小的按钮又被勒令换色，第十三回。红换蓝，蓝又返灰，仿佛一粒无所归宿的尘埃。产品经理端着冷咖啡，面无喜怒，只说一句“再试试”。设计师的背影弯成钩，光秃的灯把影子拉得细长，像是被谁拖走的魂。键盘微响，似夜虫啮木。再过一刻，也许天亮，可..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "夜已深，楼外的霓虹疲倦地眨眼。屏幕里，那只小小的按钮又被勒令换色，第十三回。红换蓝，蓝又返灰，仿佛一粒无所归宿的尘埃。产品经理端着冷咖啡，面无喜怒，只说一句“再试试”。设计师的背影弯成钩，光秃的灯把影子拉得细长，像是被谁拖走的魂。键盘微响，似夜虫啮木。再过一刻，也许天亮，可按钮的颜色还在路上。",
+  "proof": {
+    "payloadSha256": "177df86ee8c92946b07a4c4f3527eee4faee29c299c8ea7a67ab6059b2ba0e9d",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 441,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/17/7d/177df86ee8c92946b07a4c4f3527eee4faee29c299c8ea7a67ab6059b2ba0e9d",
+    "requestedModel": "o3-2025-04-16",
+    "returnedModel": "o3-2025-04-16",
+    "providerRequestId": "req_ba4309705f2148d9bac6c88b9edd00d9",
+    "providerResponseId": "chatcmpl-EqsMI6kKcAQpvrsZp1o9g0ILZkfga",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7287,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "fw+f9rtZWiX8swGN+Cn4Nog2VPbyDNrhzelpdwey7zVjCbUaxr5rsTIX/SkReUQmY3w088PglZ7FyvRXk9YbAw=="
+  }
+}

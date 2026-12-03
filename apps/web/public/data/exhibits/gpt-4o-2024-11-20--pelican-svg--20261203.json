@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--pelican-svg--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:14.565Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · 鹈鹕骑自行车",
+    "en": "GPT-4o (2024-11-20) · Pelican Riding a Bicycle"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 4.2s 产出 1.7 KB「鹈鹕骑自行车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 1.7 KB in 4.2s for Pelican Riding a Bicycle, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（1747 字节）",
+    "en": "Live-sealed SVG vector exhibit (1747 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"500\" height=\"500\" viewBox=\"0 0 500 500\">\n  <!-- Drawing the bicycle -->\n  <circle cx=\"150\" cy=\"400\" r=\"50\" fill=\"gray\" stroke=\"black\" stroke-width=\"5\"/>\n  <circle cx=\"350\" cy=\"400\" r=\"50\" fill=\"gray\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"150\" y1=\"400\" x2=\"200\" y2=\"300\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"350\" y1=\"400\" x2=\"300\" y2=\"300\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"200\" y1=\"300\" x2=\"300\" y2=\"300\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"200\" y1=\"300\" x2=\"250\" y2=\"400\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"300\" y1=\"300\" x2=\"250\" y2=\"400\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"250\" y1=\"400\" x2=\"250\" y2=\"370\" stroke=\"black\" stroke-width=\"5\"/>\n  \n  <!-- Drawing the pelican body -->\n  <ellipse cx=\"250\" cy=\"220\" rx=\"40\" ry=\"60\" fill=\"white\" stroke=\"black\" stroke-width=\"2\"/> <!-- Body -->\n  <ellipse cx=\"250\" cy=\"150\" rx=\"30\" ry=\"40\" fill=\"white\" stroke=\"black\" stroke-width=\"2\"/> <!-- Head -->\n  \n  <!-- Drawing the pelican beak -->\n  <path d=\"M250,150 Q280,160 270,180 L250,170 Z\" fill=\"orange\" stroke=\"black\" stroke-width=\"2\"/>\n  \n  <!-- Drawing the pelican legs -->\n  <line x1=\"240\" y1=\"280\" x2=\"230\" y2=\"370\" stroke=\"yellow\" stroke-width=\"10\"/> <!-- Left leg -->\n  <line x1=\"260\" y1=\"280\" x2=\"270\" y2=\"370\" stroke=\"yellow\" stroke-width=\"10\"/> <!-- Right leg -->\n\n  <!-- Drawing the pelican's eyes -->\n  <circle cx=\"240\" cy=\"140\" r=\"5\" fill=\"black\"/> <!-- Left eye -->\n  <circle cx=\"260\" cy=\"140\" r=\"5\" fill=\"black\"/> <!-- Right eye -->\n\n  <!-- Drawing bicycle handlebars -->\n  <line x1=\"300\" y1=\"300\" x2=\"330\" y2=\"270\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"330\" y1=\"270\" x2=\"310\" y2=\"260\" stroke=\"black\" stroke-width=\"5\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "3c0ee932fa4614248ff1bfb27a17afef587255312ca5e0374dc594c3fcb62ea9",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 1747,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/3c/0e/3c0ee932fa4614248ff1bfb27a17afef587255312ca5e0374dc594c3fcb62ea9",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_37a3f480a87e48418420c9a87ac61b4f",
+    "providerResponseId": "chatcmpl-EqsUtOl5DdYVWxQD0MRKhzHDbwzWE",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4243,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "s9oEGOsGjO3Mo60Yy8gqZfuX0YSVp33HujCg991X3blcAtk9dmWawJSWAl+80IoZ4ofP18e521CihbhSamRzBA=="
+  }
+}

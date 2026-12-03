@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-nano--token-traps--20261203",
+  "modelSlug": "gpt-5-nano",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:10:55.301Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 nano · Strawberry 与 9.11 化石",
+    "en": "GPT-5 nano · Strawberry & 9.11 Tokenizer Fossils"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 5.9s 产出 24 B「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 24 B in 5.9s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "(1) 3 (2) 9.9 is larger.",
+    "en": "(1) 3 (2) 9.9 is larger."
+  },
+  "thinkingExcerpt": null,
+  "payload": "(1) 3\n(2) 9.9 is larger.",
+  "proof": {
+    "payloadSha256": "43eb9eef9b865742cc25c9e289071903252a115a6239f4761269e8d5fef846bf",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 24,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/43/eb/43eb9eef9b865742cc25c9e289071903252a115a6239f4761269e8d5fef846bf",
+    "requestedModel": "gpt-5-nano-2025-08-07",
+    "returnedModel": "gpt-5-nano-2025-08-07",
+    "providerRequestId": "req_f671cc6ccc0148caabaafc38b0a130c5",
+    "providerResponseId": "chatcmpl-EqsReqUrmLXXy78P39ykSyMgy0PC3",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5871,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "C3g4kVNPEPfyW5cRn3kPShsyBnjG4s9JfczPPwW1p3ZLBTK3wpQObQz4xQMvL65nx+gjQ4tONI/q3mnFUUpTDQ=="
+  }
+}

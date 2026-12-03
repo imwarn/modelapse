@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-6-flash--token-traps--20261202",
+  "modelSlug": "gemini-3-6-flash",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-02T16:01:25.244Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "Gemini 3.6 Flash · 9.11 与 Strawberry 逻辑考",
+    "en": "Gemini 3.6 Flash · 9.11 & Strawberry Token Traps"
+  },
+  "curatorNote": {
+    "zh": "2026-12-02 第五辑 Gemini 抢救实采：锁定 gemini-3.6-flash（返回 gemini-3.6-flash，零静默漂移），耗时 4.9s 产出 0.1 KB 经典分词与小数比较逻辑化石母版，并完成 Ed25519 E4 密签封存。",
+    "en": "Wave-5 Gemini rescue capture on 2026-12-02: pinned gemini-3.6-flash (returned gemini-3.6-flash, zero silent reroute) produced 0.1 KB in 4.9s for 9.11 & Strawberry Token Traps, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "Gemini 3.6 Flash 实测 9.11 与 Strawberry 逻辑考（0.1 KB，4.9s，E4 密签，返回 ID gemini-3.6-flash）。",
+    "en": "Gemini 3.6 Flash live 9.11 & Strawberry Token Traps specimen (0.1 KB, 4.9s, E4 sealed, returned gemini-3.6-flash)."
+  },
+  "thinkingExcerpt": "**Assessing the Query**\n\nI've begun dissecting the prompt. My initial analysis pinpoints the key constraints: brevity is paramount. I've formulated the core questions: first, I must count the letter 'r's in \"strawberry\". Then, I need to compare 9.11 and 9.9 to determine the larger number. This groundwork is crucial for a streamlined response.",
+  "payload": "(1) There are **3** 'r's in strawberry.\n(2) **9.9** is larger than 9.11.",
+  "proof": {
+    "payloadSha256": "78fa434f0d7f2d9a634f502a82d40f70671f37658fc246bdb64b18ef159bd9ea",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 72,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/78/fa/78fa434f0d7f2d9a634f502a82d40f70671f37658fc246bdb64b18ef159bd9ea",
+    "requestedModel": "gemini-3.6-flash",
+    "returnedModel": "gemini-3.6-flash",
+    "providerRequestId": null,
+    "providerResponseId": "00AQa8aXGN2MkPIPvuWNmQQ",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4853,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "pOXXKGxSWrl4qzaNwQOMAeU+ocg8OoK3pvQUB4lPwY/0eUKCgbs9cWxcn6EMOzmTY9DmOSaKeJXM6+rpl9CXBg=="
+  }
+}

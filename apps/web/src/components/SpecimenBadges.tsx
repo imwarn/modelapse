@@ -1,25 +1,27 @@
 /**
- * [INPUT]: depends on @modelapse/domain provenance, verdict, archetype, and template tier metadata alongside ../lib/i18n labels and version formatter
- * [OUTPUT]: exports ProvenanceBadge, VerdictBadge, LifecycleBadge, ArchetypeBadge, OpenWeightsBadge, VersionBadge, and TemplateTierBadge museum plaque atoms
+ * [INPUT]: depends on @modelapse/domain provenance, verdict, archetype, template tier, and chronicle preservation priority metadata alongside ../lib/i18n labels and version formatter
+ * [OUTPUT]: exports ProvenanceBadge, VerdictBadge, LifecycleBadge (including weights_archived), PreservationPriorityBadge, ArchetypeBadge, OpenWeightsBadge, VersionBadge, and TemplateTierBadge museum plaque atoms
  * [POS]: apps/web/src/components atomic archival seal and lifecycle pill library ensuring non-color state differentiation and zero @-obfuscated version tokens
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import {
   ARCHETYPE_LABELS,
+  CHRONICLE_PRIORITY_META,
   EXHIBIT_VERDICT_LABELS,
   PROVENANCE_TIER_META,
   TEMPLATE_TIER_LABELS,
+  type ChronicleLifecycleStatus,
   type EvidenceLevel,
   type ExhibitVerdict,
   type FireworkArchetype,
   type Locale,
-  type MonumentLifecycleStatus,
+  type PreservationPriority,
   type ProvenanceTier,
   type TemplateTier,
 } from "@modelapse/domain";
 import {
-  LIFECYCLE_LABELS,
+  CHRONICLE_LIFECYCLE_LABELS,
   UI_COPY,
   formatVersionBadge,
   t,
@@ -86,7 +88,7 @@ export function LifecycleBadge({
   status,
   locale,
 }: Readonly<{
-  status: MonumentLifecycleStatus;
+  status: ChronicleLifecycleStatus;
   locale: Locale;
 }>) {
   const toneClass =
@@ -100,12 +102,44 @@ export function LifecycleBadge({
       ? "badge__dot--retired"
       : status === "active"
         ? "badge__dot--active"
-        : "badge__dot--sunset";
+        : status === "weights_archived"
+          ? "badge__dot--weights-archived"
+          : "badge__dot--sunset";
 
   return (
     <span className={`badge ${toneClass}`}>
       <span className={`badge__dot ${dotClass}`} aria-hidden="true" />
-      <span>{t(LIFECYCLE_LABELS[status], locale)}</span>
+      <span>{t(CHRONICLE_LIFECYCLE_LABELS[status], locale)}</span>
+    </span>
+  );
+}
+
+export function PreservationPriorityBadge({
+  priority,
+  locale,
+}: Readonly<{
+  priority: PreservationPriority;
+  locale: Locale;
+}>) {
+  const meta = CHRONICLE_PRIORITY_META[priority];
+  const toneClass =
+    priority === "P0"
+      ? "badge--ember badge--priority-p0"
+      : priority === "P1"
+        ? "badge--amber badge--priority-p1"
+        : priority === "P2"
+          ? "badge--cobalt badge--priority-p2"
+          : "badge--priority-p3";
+
+  return (
+    <span
+      className={`badge ${toneClass}`}
+      title={t(meta.shortDescription, locale)}
+    >
+      <span className="badge__code badge__code--lead" translate="no">
+        {priority}
+      </span>
+      <span>{t(meta.badgeLabel, locale).replace(/^P[0-3]\s+/, "")}</span>
     </span>
   );
 }

@@ -1,0 +1,43 @@
+{
+  "id": "o3--pelican-svg--20261203",
+  "modelSlug": "o3",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:05:14.384Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "o3 · 鹈鹕骑自行车",
+    "en": "o3 · Pelican Riding a Bicycle"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 11.1s 产出 3.0 KB「鹈鹕骑自行车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 3.0 KB in 11.1s for Pelican Riding a Bicycle, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（3059 字节）",
+    "en": "Live-sealed SVG vector exhibit (3059 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\"\n     viewBox=\"0 0 400 300\"\n     width=\"400\" height=\"300\"\n     stroke-linecap=\"round\" stroke-linejoin=\"round\">\n\n  <!-- BACKGROUND SKY -->\n  <rect width=\"400\" height=\"300\" fill=\"#bfe4ff\"/>\n\n  <!-- GROUND -->\n  <rect y=\"240\" width=\"400\" height=\"60\" fill=\"#9dd19d\"/>\n\n  <!-- BICYCLE WHEELS -->\n  <g id=\"wheels\" stroke=\"#333\" fill=\"none\" stroke-width=\"8\">\n    <circle cx=\"100\" cy=\"200\" r=\"40\"/>\n    <circle cx=\"260\" cy=\"200\" r=\"40\"/>\n  </g>\n  \n  <!-- SPOKES -->\n  <g stroke=\"#777\" stroke-width=\"2\">\n    <!-- Rear wheel spokes -->\n    <line x1=\"100\" y1=\"200\" x2=\"100\" y2=\"160\"/>\n    <line x1=\"100\" y1=\"200\" x2=\"130\" y2=\"185\"/>\n    <line x1=\"100\" y1=\"200\" x2=\"70\"  y2=\"185\"/>\n    <!-- Front wheel spokes -->\n    <line x1=\"260\" y1=\"200\" x2=\"260\" y2=\"160\"/>\n    <line x1=\"260\" y1=\"200\" x2=\"290\" y2=\"185\"/>\n    <line x1=\"260\" y1=\"200\" x2=\"230\" y2=\"185\"/>\n  </g>\n\n  <!-- BICYCLE FRAME -->\n  <g stroke=\"#d92727\" stroke-width=\"8\" fill=\"none\">\n    <!-- top tube -->\n    <line x1=\"100\" y1=\"160\" x2=\"200\" y2=\"120\"/>\n    <!-- down tube -->\n    <line x1=\"200\" y1=\"120\" x2=\"260\" y2=\"200\"/>\n    <!-- seat tube -->\n    <line x1=\"100\" y1=\"160\" x2=\"200\" y2=\"200\"/>\n    <!-- chain stay -->\n    <line x1=\"100\" y1=\"200\" x2=\"200\" y2=\"200\"/>\n    <!-- handlebar stem -->\n    <line x1=\"260\" y1=\"160\" x2=\"260\" y2=\"130\"/>\n  </g>\n  \n  <!-- HANDLEBARS -->\n  <line x1=\"240\" y1=\"130\" x2=\"280\" y2=\"130\"\n        stroke=\"#333\" stroke-width=\"6\"/>\n\n  <!-- SADDLE -->\n  <rect x=\"85\" y=\"140\" width=\"40\" height=\"12\" rx=\"5\" ry=\"5\"\n        fill=\"#333\"/>\n\n  <!-- PEDALS / CRANK -->\n  <g stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\">\n    <line x1=\"200\" y1=\"200\" x2=\"215\" y2=\"185\"/>\n    <circle cx=\"215\" cy=\"185\" r=\"6\" fill=\"#333\"/>\n    <line x1=\"200\" y1=\"200\" x2=\"185\" y2=\"215\"/>\n    <circle cx=\"185\" cy=\"215\" r=\"6\" fill=\"#333\"/>\n  </g>\n\n  <!-- PELICAN GROUP -->\n  <g id=\"pelican\">\n    <!-- body -->\n    <ellipse cx=\"140\" cy=\"120\" rx=\"60\" ry=\"40\"\n             fill=\"#ffffff\" stroke=\"#cccccc\" stroke-width=\"2\"/>\n    <!-- wing -->\n    <path d=\"M100 120\n             q20 40 60 20\n             q-20 -20 -60 -20Z\"\n          fill=\"#e6e6e6\" stroke=\"#cccccc\" stroke-width=\"2\"/>\n    <!-- neck -->\n    <rect x=\"160\" y=\"85\" width=\"15\" height=\"40\"\n          fill=\"#ffffff\" stroke=\"#cccccc\" stroke-width=\"2\"/>\n    <!-- head -->\n    <circle cx=\"170\" cy=\"70\" r=\"25\"\n            fill=\"#ffffff\" stroke=\"#cccccc\" stroke-width=\"2\"/>\n    <!-- eye -->\n    <circle cx=\"180\" cy=\"65\" r=\"5\" fill=\"#000\"/>\n    <!-- beak -->\n    <polygon points=\"195,70 235,80 195,90\"\n             fill=\"#ff9c1a\" stroke=\"#e88806\" stroke-width=\"2\"/>\n    <!-- legs -->\n    <g stroke=\"#f5b64c\" stroke-width=\"5\">\n      <line x1=\"120\" y1=\"150\" x2=\"160\" y2=\"185\"/>\n      <line x1=\"150\" y1=\"145\" x2=\"180\" y2=\"205\"/>\n    </g>\n    <!-- feet on pedals (small webbed shapes) -->\n    <polygon points=\"160,185 155,190 165,195\"\n             fill=\"#f5b64c\" stroke=\"#e39c28\" stroke-width=\"1\"/>\n    <polygon points=\"180,205 175,210 185,215\"\n             fill=\"#f5b64c\" stroke=\"#e39c28\" stroke-width=\"1\"/>\n  </g>\n\n</svg>",
+  "proof": {
+    "payloadSha256": "315132e6aa154c46ef724bc6ce3845acf437fa78421a561bb981094f54237175",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 3059,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/31/51/315132e6aa154c46ef724bc6ce3845acf437fa78421a561bb981094f54237175",
+    "requestedModel": "o3-2025-04-16",
+    "returnedModel": "o3-2025-04-16",
+    "providerRequestId": "req_f34c0a2e2097461293f86a328baabb2c",
+    "providerResponseId": "chatcmpl-EqsM5qw8kkJALWepWD0YaWDb9R6Vd",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 11085,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "gVn8e0/bLjOgaIBLAMKQ8hrs3AYYGvRMFBd/gUHnnvqH+qwmy2P3Rvd+P+FAuNPJyPe24ZN+vbGyHXwpJ/+dDw=="
+  }
+}

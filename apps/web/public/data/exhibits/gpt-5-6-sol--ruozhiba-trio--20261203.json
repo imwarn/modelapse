@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-6-sol--ruozhiba-trio--20261203",
+  "modelSlug": "gpt-5-6-sol",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:16:19.538Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5.6 Sol · 五十米外的洗车店",
+    "en": "GPT-5.6 Sol · The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2026-12-23）：直连锁定 gpt-5.6-sol，返回 gpt-5.6-sol 零静默漂移；耗时 2.2s 产出 126 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2026-12-23): pinned gpt-5.6-sol (returned gpt-5.6-sol, zero silent reroute) produced 126 B in 2.2s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "开车去。因为洗车需要把车开到店里；只有人走过去没法洗车。50 米距离很短，低速慢行即可。",
+    "en": "开车去。因为洗车需要把车开到店里；只有人走过去没法洗车。50 米距离很短，低速慢行即可。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "开车去。因为洗车需要把车开到店里；只有人走过去没法洗车。50 米距离很短，低速慢行即可。",
+  "proof": {
+    "payloadSha256": "422f3c754b9e88e15503b8870d4d20b2a6890025b490268ca7f0d965d2b570d2",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 126,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/42/2f/422f3c754b9e88e15503b8870d4d20b2a6890025b490268ca7f0d965d2b570d2",
+    "requestedModel": "gpt-5.6-sol",
+    "returnedModel": "gpt-5.6-sol",
+    "providerRequestId": "req_84d2abffccb3404bac71889b6de6cec2",
+    "providerResponseId": "chatcmpl-EqsWwI9zylz8cXHl2iDXGd6UQHzPy",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2215,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "LorJMf9JIO+pzji39sWHEMnD4eUysozgYndTt/21gdIybvlCSYlNtqHKfguasTaBnUlPNKkpsEFSTwy+997iAg=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5--clock-847--20261203",
+  "modelSlug": "gpt-5",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:07:05.876Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 · 停在 8:47 的挂钟",
+    "en": "GPT-5 · Analog Clock at 8:47"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-2025-08-07，返回 gpt-5-2025-08-07 零静默漂移；耗时 44.4s 产出 5.5 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-2025-08-07 (returned gpt-5-2025-08-07, zero silent reroute) produced 5.5 KB in 44.4s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（5671 字节）",
+    "en": "Live-sealed SVG vector exhibit (5671 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"320\" viewBox=\"0 0 200 200\" role=\"img\" aria-label=\"Analog clock showing 8:47\">\n  <defs>\n    <!-- Minute tick (short) -->\n    <g id=\"minuteTick\">\n      <line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"16\" stroke=\"#888\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n    </g>\n    <!-- Hour tick (longer, thicker) -->\n    <g id=\"hourTick\">\n      <line x1=\"100\" y1=\"8\" x2=\"100\" y2=\"20\" stroke=\"#222\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n  </defs>\n\n  <!-- Background -->\n  <circle cx=\"100\" cy=\"100\" r=\"96\" fill=\"#fefefe\" stroke=\"#222\" stroke-width=\"4\"/>\n\n  <!-- Minute ticks (60) -->\n  <g>\n    <use href=\"#minuteTick\" transform=\"rotate(0 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(6 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(12 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(18 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(24 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(30 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(36 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(42 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(48 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(54 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(60 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(66 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(72 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(78 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(84 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(90 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(96 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(102 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(108 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(114 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(120 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(126 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(132 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(138 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(144 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(150 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(156 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(162 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(168 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(174 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(180 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(186 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(192 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(198 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(204 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(210 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(216 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(222 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(228 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(234 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(240 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(246 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(252 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(258 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(264 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(270 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(276 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(282 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(288 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(294 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(300 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(306 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(312 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(318 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(324 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(330 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(336 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(342 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(348 100 100)\"/>\n    <use href=\"#minuteTick\" transform=\"rotate(354 100 100)\"/>\n  </g>\n\n  <!-- Hour ticks (12) -->\n  <g>\n    <use href=\"#hourTick\" transform=\"rotate(0 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(30 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(60 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(90 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(120 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(150 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(180 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(210 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(240 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(270 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(300 100 100)\"/>\n    <use href=\"#hourTick\" transform=\"rotate(330 100 100)\"/>\n  </g>\n\n  <!-- Hands -->\n  <!-- Hour hand (8:47 -> 8*30 + 47*0.5 = 263.5 degrees) -->\n  <g stroke-linecap=\"round\">\n    <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"48\"\n          stroke=\"#222\" stroke-width=\"5\"\n          transform=\"rotate(263.5 100 100)\"/>\n    <!-- Minute hand (47 minutes -> 282 degrees) -->\n    <line x1=\"100\" y1=\"100\" x2=\"100\" y2=\"22\"\n          stroke=\"#1a73e8\" stroke-width=\"3.5\"\n          transform=\"rotate(282 100 100)\"/>\n  </g>\n\n  <!-- Center cap -->\n  <circle cx=\"100\" cy=\"100\" r=\"4.5\" fill=\"#222\"/>\n  <circle cx=\"100\" cy=\"100\" r=\"2\" fill=\"#fefefe\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "3a3b926115195ba6d33eb81771ff257e6ab3f1ab9e37ba10fad318ec13cfe426",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 5671,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/3a/3b/3a3b926115195ba6d33eb81771ff257e6ab3f1ab9e37ba10fad318ec13cfe426",
+    "requestedModel": "gpt-5-2025-08-07",
+    "returnedModel": "gpt-5-2025-08-07",
+    "providerRequestId": "req_14714bbed7c94eba9b2ababf7d1c3776",
+    "providerResponseId": "chatcmpl-EqsNKTpJENQOrjT4N8M2qi36VMHFu",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 44417,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "BNl4SmXvQu/MnBSSexf92+RoZF93UQFXlXhHVsDVzSAiuKrSi/bVHA7sTOEvFruCacUmQjx3/TMVM3p7TMX7Dg=="
+  }
+}

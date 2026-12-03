@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-nano--pelican-svg--20261203",
+  "modelSlug": "gpt-5-nano",
+  "templateSlug": "pelican-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:10:44.426Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 nano · 鹈鹕骑自行车",
+    "en": "GPT-5 nano · Pelican Riding a Bicycle"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 54.1s 产出 2.3 KB「鹈鹕骑自行车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 2.3 KB in 54.1s for Pelican Riding a Bicycle, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（2377 字节）",
+    "en": "Live-sealed SVG vector exhibit (2377 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg width=\"800\" height=\"420\" viewBox=\"0 0 800 420\" xmlns=\"http://www.w3.org/2000/svg\" aria-label=\"Pelican riding a bicycle\">\n  <!-- Wheels -->\n  <circle cx=\"170\" cy=\"260\" r=\"60\" fill=\"none\" stroke=\"#333\" stroke-width=\"8\"/>\n  <circle cx=\"520\" cy=\"260\" r=\"60\" fill=\"none\" stroke=\"#333\" stroke-width=\"8\"/>\n\n  <!-- Bicycle frame (stylized) -->\n  <!-- bottom back to bottom bracket -->\n  <line x1=\"170\" y1=\"260\" x2=\"260\" y2=\"260\" stroke=\"#333\" stroke-width=\"8\" />\n  <!-- bottom bracket to front wheel -->\n  <line x1=\"260\" y1=\"260\" x2=\"520\" y2=\"200\" stroke=\"#333\" stroke-width=\"8\" />\n  <!-- seat tube (to seat) -->\n  <line x1=\"260\" y1=\"200\" x2=\"260\" y2=\"260\" stroke=\"#333\" stroke-width=\"8\" />\n  <!-- top tube (seat to head) -->\n  <line x1=\"260\" y1=\"200\" x2=\"520\" y2=\"200\" stroke=\"#333\" stroke-width=\"8\" />\n  <!-- down tube (head to BB) -->\n  <line x1=\"520\" y1=\"200\" x2=\"260\" y2=\"260\" stroke=\"#333\" stroke-width=\"8\" />\n  <!-- seat stays (to back wheel) -->\n  <line x1=\"260\" y1=\"200\" x2=\"170\" y2=\"260\" stroke=\"#333\" stroke-width=\"8\" />\n  <!-- front fork to front wheel -->\n  <line x1=\"520\" y1=\"200\" x2=\"520\" y2=\"260\" stroke=\"#333\" stroke-width=\"8\" />\n  <!-- handlebars -->\n  <line x1=\"520\" y1=\"180\" x2=\"580\" y2=\"170\" stroke=\"#333\" stroke-width=\"6\"/>\n  <line x1=\"520\" y1=\"180\" x2=\"540\" y2=\"150\" stroke=\"#333\" stroke-width=\"6\"/>\n\n  <!-- Pelican (rider) -->\n  <!-- Pelican body (on the seat) -->\n  <ellipse cx=\"260\" cy=\"210\" rx=\"68\" ry=\"28\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/>\n  <!-- Neck (curved) -->\n  <path d=\"M230 190 C240 170, 260 160, 290 150\" fill=\"none\" stroke=\"#fff\" stroke-width=\"22\" stroke-linecap=\"round\"/>\n  <!-- Head -->\n  <circle cx=\"300\" cy=\"140\" r=\"22\" fill=\"#fff\" stroke=\"#bbb\" stroke-width=\"2\"/>\n  <!-- Eye -->\n  <circle cx=\"293\" cy=\"135\" r=\"4\" fill=\"#000\"/>\n  <!-- Beak (long, forward) -->\n  <polygon points=\"316,142 360,152 336,170\" fill=\"#FF8C00\"/>\n  <!-- Wing (stylized) -->\n  <path d=\"M260 170 C250 190, 230 200, 250 210 C 270 214, 290 205, 302 196 C 312 186, 315 178, 305 172 Z\" fill=\"#C0C0C0\" stroke=\"#A0A0A0\" stroke-width=\"2\"/>\n\n  <!-- Pelican legs and pedals (suggest pedaling) -->\n  <line x1=\"260\" y1=\"260\" x2=\"240\" y2=\"300\" stroke=\"#FF8C00\" stroke-width=\"6\"/>\n  <line x1=\"260\" y1=\"260\" x2=\"290\" y2=\"300\" stroke=\"#FF8C00\" stroke-width=\"6\"/>\n  <circle cx=\"240\" cy=\"300\" r=\"6\" fill=\"#FF8C00\"/>\n  <circle cx=\"290\" cy=\"300\" r=\"6\" fill=\"#FF8C00\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "cf6dec6516c3daf9a60dc88948fe9a76cc437d81d954012c78de92cbe0fe2120",
+    "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+    "sizeBytes": 2377,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/cf/6d/cf6dec6516c3daf9a60dc88948fe9a76cc437d81d954012c78de92cbe0fe2120",
+    "requestedModel": "gpt-5-nano-2025-08-07",
+    "returnedModel": "gpt-5-nano-2025-08-07",
+    "providerRequestId": "req_ef070fc0f7ab4944a33347462eb2ef45",
+    "providerResponseId": "chatcmpl-EqsQhK5TZnYTRWaq09Wcj4jcd8adB",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 54109,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "QreeouC0/AETQMaQHfnqOqzsLTC+WQ8MsZTRP8ocjy98aI6bog4s3Rs6qoZox1bv/UVDskxTxPXAOL8Np9L/CA=="
+  }
+}

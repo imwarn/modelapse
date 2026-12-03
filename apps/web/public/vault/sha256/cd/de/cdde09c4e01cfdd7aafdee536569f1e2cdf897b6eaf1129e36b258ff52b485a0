@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ball Bouncing in Rotating Hexagon</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #1a1a1a;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<script>
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const cw = canvas.width;
+  const ch = canvas.height;
+
+  // Ball properties
+  const ball = {
+    x: cw / 2,
+    y: ch / 2,
+    radius: 10,
+    color: '#ff5722',
+    vx: 2,
+    vy: -5,
+    gravity: 0.3,
+    friction: 0.9
+  };
+
+  // Hexagon properties
+  const hexagon = {
+    x: cw / 2,
+    y: ch / 2,
+    radius: 150,
+    sides: 6,
+    angle: 0,
+    rotationSpeed: 0.02,
+    color: '#00bcd4'
+  };
+
+  function drawHexagon() {
+    ctx.save();
+    ctx.translate(hexagon.x, hexagon.y);
+    ctx.rotate(hexagon.angle);
+    ctx.beginPath();
+    for (let i = 0; i < hexagon.sides; i++) {
+      const angle = (i * 2 * Math.PI) / hexagon.sides;
+      const x = hexagon.radius * Math.cos(angle);
+      const y = hexagon.radius * Math.sin(angle);
+      ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = hexagon.color;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBall() {
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+    ctx.fillStyle = ball.color;
+    ctx.fill();
+    ctx.closePath();
+  }
+
+  function updateBall() {
+    ball.vy += ball.gravity;
+
+    // Move ball
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+
+    // Check for collision with hexagon edges
+    let collided = false;
+
+    ctx.save();
+    ctx.translate(hexagon.x, hexagon.y);
+    ctx.rotate(hexagon.angle);
+    for (let i = 0; i < hexagon.sides; i++) {
+      const angle1 = (i * 2 * Math.PI) / hexagon.sides;
+      const angle2 = ((i + 1) * 2 * Math.PI) / hexagon.sides;
+
+      const x1 = hexagon.radius * Math.cos(angle1);
+      const y1 = hexagon.radius * Math.sin(angle1);
+      const x2 = hexagon.radius * Math.cos(angle2);
+      const y2 = hexagon.radius * Math.sin(angle2);
+
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+
+      const len = Math.sqrt(dx * dx + dy * dy);
+      const nx = -dy / len;
+      const ny = dx / len;
+
+      const px = ball.x - hexagon.x - x1;
+      const py = ball.y - hexagon.y - y1;
+
+      const dist = px * nx + py * ny;
+      if (dist < ball.radius && !collided) {
+        ball.vx = (ball.vx - 2 * (ball.vx * nx + ball.vy * ny) * nx) * ball.friction;
+        ball.vy = (ball.vy - 2 * (ball.vx * nx + ball.vy * ny) * ny) * ball.friction;
+
+        collided = true;
+      }
+    }
+    ctx.restore();
+
+    // Prevent ball from escaping hexagon
+    if (!collided) {
+      const dx = ball.x - hexagon.x;
+      const dy = ball.y - hexagon.y;
+      const distFromCenter = Math.sqrt(dx * dx + dy * dy);
+      if (distFromCenter > hexagon.radius - ball.radius) {
+        const angle = Math.atan2(dy, dx);
+        ball.x = hexagon.x + (hexagon.radius - ball.radius) * Math.cos(angle);
+        ball.y = hexagon.y + (hexagon.radius - ball.radius) * Math.sin(angle);
+
+        ball.vx *= -ball.friction;
+        ball.vy *= -ball.friction;
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, cw, ch);
+
+    // Update hexagon rotation
+    hexagon.angle += hexagon.rotationSpeed;
+    drawHexagon();
+    drawBall();
+
+    updateBall();
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    hexagon.x = canvas.width / 2;
+    hexagon.y = canvas.height / 2;
+  });
+</script>
+</body>
+</html>

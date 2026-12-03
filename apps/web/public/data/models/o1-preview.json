@@ -363,6 +363,55 @@
         }
       ],
       "featuredExhibitId": "deepseek-r1-zero--spinning-hexagon"
+    },
+    {
+      "slug": "o3",
+      "name": "o3",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "sunset_announced",
+      "archetype": "reasoning_dawn",
+      "openWeights": false,
+      "releasedAt": "2025-04-16",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Frontier Agentic Reasoning)",
+      "contextWindow": "200K",
+      "curatorEpitaph": {
+        "zh": "把慢思考推向代理工具调用巅峰的一代推理旗舰；在 2026-12-11 彻底拔电前八天，它以全套 13 题零漂移直采留下完整骨架。",
+        "en": "The flagship that fused slow reasoning with agentic tool use; eight days before its 2026-12-11 shutdown, it left all 13 Ed25519-sealed specimens with zero reroute drift."
+      },
+      "selfEpitaph": {
+        "zh": "它把发问酿成了陪伴。",
+        "en": "It turned questions into companionship."
+      },
+      "biography": {
+        "zh": "2025 年 4 月 16 日发布的 o3 是 OpenAI 推理系列走向成熟的分水岭，也是首个在内部思考链中自主串联工具与代码验证的旗舰。随着 OpenAI 直连 API 定于 2026-12-11 关停 `o3-2025-04-16`，本馆于 2026-12-03 通过流式直连锁定原版快照并核验零漂移返回，完成 Core 10 与 Frontier 3 全套 13 件 E4 Ed25519 密签封存。",
+        "en": "Released on April 16, 2025, o3 marked the maturation of OpenAI's reasoning line by weaving tool calls directly into deliberate chains of thought. Ahead of its 2026-12-11 direct API shutdown, Modelapse pinned `o3-2025-04-16` live on 2026-12-03 with zero silent reroute, sealing all 13 Core and Frontier exhibits under Ed25519 E4 attestation."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 将于 2026-12-11 停服 `o3-2025-04-16`，推理负载统一迁入 GPT-5.x / GPT-6 系列。",
+        "en": "OpenAI direct API retires `o3-2025-04-16` on 2026-12-11 as reasoning workloads consolidate onto the GPT-5.x / GPT-6 line."
+      },
+      "lineage": [
+        {
+          "targetSlug": "o1-preview",
+          "relation": "successor_of",
+          "note": {
+            "zh": "继承 o1 开创的测试时慢思考范式，并将推理链扩展至多步工具调用与空间编程",
+            "en": "Inherited o1-preview's test-time reasoning paradigm and extended it to multi-step agentic tool use"
+          }
+        }
+      ],
+      "featuredExhibitId": "o3--pelican-svg--20261203",
+      "checkpointId": "o3-2025-04-16",
+      "apiAliases": [
+        "o3-2025-04-16",
+        "o3"
+      ],
+      "aliasDriftNote": null
     }
   ]
 }

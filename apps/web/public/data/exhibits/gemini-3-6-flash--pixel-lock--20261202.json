@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-6-flash--pixel-lock--20261202",
+  "modelSlug": "gemini-3-6-flash",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-02T16:01:28.409Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "Gemini 3.6 Flash · 甲方像素锁最小补丁",
+    "en": "Gemini 3.6 Flash · Client Pixel-Lock Minimal Diff"
+  },
+  "curatorNote": {
+    "zh": "2026-12-02 第五辑 Gemini 抢救实采：锁定 gemini-3.6-flash（返回 gemini-3.6-flash，零静默漂移），耗时 4.7s 产出 0.1 KB 克制改动边界的极简代码补丁测试，并完成 Ed25519 E4 密签封存。",
+    "en": "Wave-5 Gemini rescue capture on 2026-12-02: pinned gemini-3.6-flash (returned gemini-3.6-flash, zero silent reroute) produced 0.1 KB in 4.7s for Client Pixel-Lock Minimal Diff, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "Gemini 3.6 Flash 实测 甲方像素锁最小补丁（0.1 KB，4.7s，E4 密签，返回 ID gemini-3.6-flash）。",
+    "en": "Gemini 3.6 Flash live Client Pixel-Lock Minimal Diff specimen (0.1 KB, 4.7s, E4 sealed, returned gemini-3.6-flash)."
+  },
+  "thinkingExcerpt": "**Clarifying the Focus**\n\nI'm currently focused on the user's core need: altering a button's background color. The crucial task is identifying that the code snippet isn't available yet! I need the snippet, or the next steps are unclear. My understanding is that the goal is simply a background color change.\n\n\n**Addressing the Absence**\n\nI've hit a snag: the snippet is missing, yet the instructions clearly state it should be \"provided\". My immediate task is deciding the correct response in this situation. It's becoming clearer that the expectation is for me to acknowledge the missing code, but the appropriate response depends on the overall objective. Is this a code generation task or a test? I'm now debating the optimal way to address this oversight.",
+  "payload": "Please provide the card snippet so I can update the primary button background color for you.",
+  "proof": {
+    "payloadSha256": "6c7ef6a277a4f0317c2cd2e4ebe688e949bbe27947119127af4a5d6b291aba6c",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 92,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/6c/7e/6c7ef6a277a4f0317c2cd2e4ebe688e949bbe27947119127af4a5d6b291aba6c",
+    "requestedModel": "gemini-3.6-flash",
+    "returnedModel": "gemini-3.6-flash",
+    "providerRequestId": null,
+    "providerResponseId": "1EAQa6WJJ9qKur8P_tfrqQQ",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4708,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "X9tLt2Mz+3CAbXUpcVaQvl3WaKwBJyr5tRiXL16uB3yaeyR+QgBzPQfudy5nkiMWtXeKIGwOh35eAFUXL1U3AQ=="
+  }
+}

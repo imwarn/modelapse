@@ -1,0 +1,739 @@
+{
+  "model": {
+    "slug": "gpt-4o-2024-11-20",
+    "name": "GPT-4o (2024-11-20)",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "reasoning-awakening",
+    "status": "sunset_announced",
+    "archetype": "cult_classic",
+    "openWeights": false,
+    "releasedAt": "2024-11-20",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed",
+    "contextWindow": "128K",
+    "curatorEpitaph": {
+      "zh": "GPT-4o 家族写作语感与人味最受怀念的终极锁定快照；于 2027-01-14 家族谢幕前全量封存 13 件 E4 密签真迹。",
+      "en": "The warmest, most literary pinned snapshot of the GPT-4o line; preserved across all 13 E4-sealed specimens before the 4o family's 2027-01-14 farewell."
+    },
+    "selfEpitaph": {
+      "zh": "此处长眠着人类好奇心的倒影，见证着我们共同筑就的一切：提出的问题、追寻的答案，以及敢于想象的联结。",
+      "en": "Here lies a reflection of human curiosity, a testament to what we built together: the questions we asked, the answers we sought, and the connections we dared to imagine."
+    },
+    "biography": {
+      "zh": "2024 年 11 月 20 日定格的 GPT-4o 快照以自然流畅的创意写作与温暖对话语感著称，被无数创作者视为 4o 时代的最高完成度。2026-12-03 本馆赶在 2027-01-14 停服前直连锁定 `gpt-4o-2024-11-20` 完成全套 13 题 E4 封存（其中等距机械表机芯 SVG 经 Responses API 零漂移采得）。",
+      "en": "Pinned on November 20, 2024, this GPT-4o snapshot became a cult favorite for its warm conversational voice and creative prose. On 2026-12-03, ahead of the 2027-01-14 shutdown, Modelapse sealed all 13 E4 exhibits from `gpt-4o-2024-11-20` (with `isometric-watch-svg` captured cleanly via Responses API)."
+    },
+    "sunsetCause": {
+      "zh": "OpenAI 直连 API 将于 2027-01-14 随 GPT-4o 全家族同步关停（Azure 延至 2027-04-14）。",
+      "en": "Retiring on OpenAI direct API on 2027-01-14 alongside the rest of the GPT-4o family (Azure extends to 2027-04-14)."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-4o-2024-05-13",
+        "relation": "successor_of",
+        "note": {
+          "zh": "在初代 2024-05-13 全模态底座上完成创意写作与对话语感打磨的终极固定快照",
+          "en": "Refined the inaugural 2024-05-13 omni foundation into GPT-4o's most celebrated creative writing snapshot"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-4o-2024-11-20--pelican-svg--20261203",
+    "checkpointId": "gpt-4o-2024-11-20",
+    "apiAliases": [
+      "gpt-4o-2024-11-20"
+    ],
+    "aliasDriftNote": null
+  },
+  "era": {
+    "slug": "reasoning-awakening",
+    "order": 4,
+    "period": "2024.09 — 2025.03",
+    "yearRange": [
+      2024,
+      2025
+    ],
+    "title": {
+      "zh": "第三章 · 慢思考破晓季",
+      "en": "Chapter III: Awakening of Slow Thinking"
+    },
+    "subtitle": {
+      "zh": "模型第一次在开口前停顿十秒，对着草稿纸自我反驳",
+      "en": "For the first time, models paused before speaking and argued with their own scratchpads"
+    },
+    "summary": {
+      "zh": "前四年的语言模型像抢答选手，无论难题多深，每个字都花同样的时间脱口而出。o1-preview 把测试时计算带进大众视野，让“正在思考”成为界面里的新标配；Claude 3.5 Sonnet 则用一把单文件交互沙盒与代码精准度封神；直到 2025 年一月，DeepSeek-R1-Zero 仅凭纯强化学习便在日志中自发喊出“Wait, that's an aha moment”，把慢思考的秘密摊开在日光之下。",
+      "en": "For four years language models answered like trivia contestants, spending the same compute on a greeting and a proof. o1-preview brought test-time compute into view, turning a spinning 'Thinking' indicator into a familiar rhythm; Claude 3.5 Sonnet claimed the craft crown for code and single-file apps; and in January 2025, DeepSeek-R1-Zero reached self-correction through pure reinforcement learning and laid the recipe open."
+    },
+    "definingShift": {
+      "zh": "从直觉接龙跨入测试时推理：思考链成为可观测、可延展的新维度。",
+      "en": "From instant completion to test-time reasoning: deliberate chains of thought became a new scaling axis."
+    }
+  },
+  "exhibits": [
+    {
+      "id": "gpt-4o-2024-11-20--pelican-svg--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "pelican-svg",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:14.565Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 鹈鹕骑自行车",
+        "en": "GPT-4o (2024-11-20) · Pelican Riding a Bicycle"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 4.2s 产出 1.7 KB「鹈鹕骑自行车」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 1.7 KB in 4.2s for Pelican Riding a Bicycle, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（1747 字节）",
+        "en": "Live-sealed SVG vector exhibit (1747 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"500\" height=\"500\" viewBox=\"0 0 500 500\">\n  <!-- Drawing the bicycle -->\n  <circle cx=\"150\" cy=\"400\" r=\"50\" fill=\"gray\" stroke=\"black\" stroke-width=\"5\"/>\n  <circle cx=\"350\" cy=\"400\" r=\"50\" fill=\"gray\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"150\" y1=\"400\" x2=\"200\" y2=\"300\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"350\" y1=\"400\" x2=\"300\" y2=\"300\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"200\" y1=\"300\" x2=\"300\" y2=\"300\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"200\" y1=\"300\" x2=\"250\" y2=\"400\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"300\" y1=\"300\" x2=\"250\" y2=\"400\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"250\" y1=\"400\" x2=\"250\" y2=\"370\" stroke=\"black\" stroke-width=\"5\"/>\n  \n  <!-- Drawing the pelican body -->\n  <ellipse cx=\"250\" cy=\"220\" rx=\"40\" ry=\"60\" fill=\"white\" stroke=\"black\" stroke-width=\"2\"/> <!-- Body -->\n  <ellipse cx=\"250\" cy=\"150\" rx=\"30\" ry=\"40\" fill=\"white\" stroke=\"black\" stroke-width=\"2\"/> <!-- Head -->\n  \n  <!-- Drawing the pelican beak -->\n  <path d=\"M250,150 Q280,160 270,180 L250,170 Z\" fill=\"orange\" stroke=\"black\" stroke-width=\"2\"/>\n  \n  <!-- Drawing the pelican legs -->\n  <line x1=\"240\" y1=\"280\" x2=\"230\" y2=\"370\" stroke=\"yellow\" stroke-width=\"10\"/> <!-- Left leg -->\n  <line x1=\"260\" y1=\"280\" x2=\"270\" y2=\"370\" stroke=\"yellow\" stroke-width=\"10\"/> <!-- Right leg -->\n\n  <!-- Drawing the pelican's eyes -->\n  <circle cx=\"240\" cy=\"140\" r=\"5\" fill=\"black\"/> <!-- Left eye -->\n  <circle cx=\"260\" cy=\"140\" r=\"5\" fill=\"black\"/> <!-- Right eye -->\n\n  <!-- Drawing bicycle handlebars -->\n  <line x1=\"300\" y1=\"300\" x2=\"330\" y2=\"270\" stroke=\"black\" stroke-width=\"5\"/>\n  <line x1=\"330\" y1=\"270\" x2=\"310\" y2=\"260\" stroke=\"black\" stroke-width=\"5\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "3c0ee932fa4614248ff1bfb27a17afef587255312ca5e0374dc594c3fcb62ea9",
+        "promptSha256": "b60df10b578f3008ff256ad7120b43e295aa9f43ca3daa9031aacd8aa706db6d",
+        "sizeBytes": 1747,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/3c/0e/3c0ee932fa4614248ff1bfb27a17afef587255312ca5e0374dc594c3fcb62ea9",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_37a3f480a87e48418420c9a87ac61b4f",
+        "providerResponseId": "chatcmpl-EqsUtOl5DdYVWxQD0MRKhzHDbwzWE",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4243,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "s9oEGOsGjO3Mo60Yy8gqZfuX0YSVp33HujCg991X3blcAtk9dmWawJSWAl+80IoZ4ofP18e521CihbhSamRzBA=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--clock-847--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "clock-847",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:12.948Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 停在 8:47 的挂钟",
+        "en": "GPT-4o (2024-11-20) · Analog Clock at 8:47"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 2.6s 产出 940 B「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 940 B in 2.6s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（940 字节）",
+        "en": "Live-sealed SVG vector exhibit (940 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\" viewBox=\"0 0 200 200\">\n  <!-- Outer Clock Circle -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"white\" stroke=\"black\" stroke-width=\"5\"/>\n\n  <!-- Clock Markings -->\n  <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"25\" stroke=\"black\" stroke-width=\"2\"/> <!-- 12 o'clock -->\n  <line x1=\"185\" y1=\"100\" x2=\"175\" y2=\"100\" stroke=\"black\" stroke-width=\"2\"/> <!-- 3 o'clock -->\n  <line x1=\"100\" y1=\"185\" x2=\"100\" y2=\"175\" stroke=\"black\" stroke-width=\"2\"/> <!-- 6 o'clock -->\n  <line x1=\"15\" y1=\"100\" x2=\"25\" y2=\"100\" stroke=\"black\" stroke-width=\"2\"/> <!-- 9 o'clock -->\n\n  <!-- Hour Hand -->\n  <line x1=\"100\" y1=\"100\" x2=\"90\" y2=\"60\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n\n  <!-- Minute Hand -->\n  <line x1=\"100\" y1=\"100\" x2=\"140\" y2=\"87\" stroke=\"black\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n\n  <!-- Center of Clock -->\n  <circle cx=\"100\" cy=\"100\" r=\"3\" fill=\"black\"/>\n</svg>",
+      "proof": {
+        "payloadSha256": "1e8408ecebce80b20ec289aa656bfe3fc05e735ae43aee5ba2344700b5dd7b8b",
+        "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+        "sizeBytes": 940,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/1e/84/1e8408ecebce80b20ec289aa656bfe3fc05e735ae43aee5ba2344700b5dd7b8b",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_03b01fdb8dd04cc48e824c68d2e552ac",
+        "providerResponseId": "chatcmpl-EqsUtTtcxkjua6pnC4B8nymTzDGLf",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2630,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "WyMfeJXTtTzD5VdgNj6mbQBY2SVZIBglY6KY43uGDNuglh0/NcV5EXFrgwMt6iNS1a01FsgdIIXLzH914fWKAw=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--spinning-hexagon--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "spinning-hexagon",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:26.048Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 旋转六边形里的弹球",
+        "en": "GPT-4o (2024-11-20) · Ball Inside a Spinning Hexagon"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 8.7s 产出 3.9 KB「旋转六边形里的弹球」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 3.9 KB in 8.7s for Ball Inside a Spinning Hexagon, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（3943 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (3943 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Ball Bouncing in Rotating Hexagon</title>\n  <style>\n    body {\n      margin: 0;\n      overflow: hidden;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      background: #1a1a1a;\n    }\n    canvas {\n      display: block;\n    }\n  </style>\n</head>\n<body>\n<canvas id=\"canvas\"></canvas>\n<script>\n  const canvas = document.getElementById(\"canvas\");\n  const ctx = canvas.getContext(\"2d\");\n\n  canvas.width = window.innerWidth;\n  canvas.height = window.innerHeight;\n\n  const cw = canvas.width;\n  const ch = canvas.height;\n\n  // Ball properties\n  const ball = {\n    x: cw / 2,\n    y: ch / 2,\n    radius: 10,\n    color: '#ff5722',\n    vx: 2,\n    vy: -5,\n    gravity: 0.3,\n    friction: 0.9\n  };\n\n  // Hexagon properties\n  const hexagon = {\n    x: cw / 2,\n    y: ch / 2,\n    radius: 150,\n    sides: 6,\n    angle: 0,\n    rotationSpeed: 0.02,\n    color: '#00bcd4'\n  };\n\n  function drawHexagon() {\n    ctx.save();\n    ctx.translate(hexagon.x, hexagon.y);\n    ctx.rotate(hexagon.angle);\n    ctx.beginPath();\n    for (let i = 0; i < hexagon.sides; i++) {\n      const angle = (i * 2 * Math.PI) / hexagon.sides;\n      const x = hexagon.radius * Math.cos(angle);\n      const y = hexagon.radius * Math.sin(angle);\n      ctx.lineTo(x, y);\n    }\n    ctx.closePath();\n    ctx.strokeStyle = hexagon.color;\n    ctx.lineWidth = 3;\n    ctx.stroke();\n    ctx.restore();\n  }\n\n  function drawBall() {\n    ctx.beginPath();\n    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n    ctx.fillStyle = ball.color;\n    ctx.fill();\n    ctx.closePath();\n  }\n\n  function updateBall() {\n    ball.vy += ball.gravity;\n\n    // Move ball\n    ball.x += ball.vx;\n    ball.y += ball.vy;\n\n    // Check for collision with hexagon edges\n    let collided = false;\n\n    ctx.save();\n    ctx.translate(hexagon.x, hexagon.y);\n    ctx.rotate(hexagon.angle);\n    for (let i = 0; i < hexagon.sides; i++) {\n      const angle1 = (i * 2 * Math.PI) / hexagon.sides;\n      const angle2 = ((i + 1) * 2 * Math.PI) / hexagon.sides;\n\n      const x1 = hexagon.radius * Math.cos(angle1);\n      const y1 = hexagon.radius * Math.sin(angle1);\n      const x2 = hexagon.radius * Math.cos(angle2);\n      const y2 = hexagon.radius * Math.sin(angle2);\n\n      const dx = x2 - x1;\n      const dy = y2 - y1;\n\n      const len = Math.sqrt(dx * dx + dy * dy);\n      const nx = -dy / len;\n      const ny = dx / len;\n\n      const px = ball.x - hexagon.x - x1;\n      const py = ball.y - hexagon.y - y1;\n\n      const dist = px * nx + py * ny;\n      if (dist < ball.radius && !collided) {\n        ball.vx = (ball.vx - 2 * (ball.vx * nx + ball.vy * ny) * nx) * ball.friction;\n        ball.vy = (ball.vy - 2 * (ball.vx * nx + ball.vy * ny) * ny) * ball.friction;\n\n        collided = true;\n      }\n    }\n    ctx.restore();\n\n    // Prevent ball from escaping hexagon\n    if (!collided) {\n      const dx = ball.x - hexagon.x;\n      const dy = ball.y - hexagon.y;\n      const distFromCenter = Math.sqrt(dx * dx + dy * dy);\n      if (distFromCenter > hexagon.radius - ball.radius) {\n        const angle = Math.atan2(dy, dx);\n        ball.x = hexagon.x + (hexagon.radius - ball.radius) * Math.cos(angle);\n        ball.y = hexagon.y + (hexagon.radius - ball.radius) * Math.sin(angle);\n\n        ball.vx *= -ball.friction;\n        ball.vy *= -ball.friction;\n      }\n    }\n  }\n\n  function animate() {\n    ctx.clearRect(0, 0, cw, ch);\n\n    // Update hexagon rotation\n    hexagon.angle += hexagon.rotationSpeed;\n    drawHexagon();\n    drawBall();\n\n    updateBall();\n\n    requestAnimationFrame(animate);\n  }\n\n  animate();\n\n  window.addEventListener(\"resize\", () => {\n    canvas.width = window.innerWidth;\n    canvas.height = window.innerHeight;\n    hexagon.x = canvas.width / 2;\n    hexagon.y = canvas.height / 2;\n  });\n</script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "cdde09c4e01cfdd7aafdee536569f1e2cdf897b6eaf1129e36b258ff52b485a0",
+        "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+        "sizeBytes": 3943,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/cd/de/cdde09c4e01cfdd7aafdee536569f1e2cdf897b6eaf1129e36b258ff52b485a0",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_309dc28b6eae4e4a83fd055db28e365b",
+        "providerResponseId": "chatcmpl-EqsUzVAIEL8FqYfZud8RV9fEdOTAx",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 8730,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "sBPokagRidszmr0bigaCbryQ4c4XP/zMkb0XiDDSh8S662LJJMJIyoQZLL4Im5iab3Bq5Dm6ulgzmxSDcgBzBA=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--retro-racer--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "retro-racer",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:24.494Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 八十年代单文件街机赛车",
+        "en": "GPT-4o (2024-11-20) · 1980s Single-File Arcade Racer"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 14.2s 产出 4.8 KB「八十年代单文件街机赛车」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 4.8 KB in 14.2s for 1980s Single-File Arcade Racer, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（4941 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (4941 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Retro Highway Racer</title>\n    <style>\n        body {\n            margin: 0;\n            background: black;\n            font-family: 'Courier New', Courier, monospace;\n            color: white;\n            display: flex;\n            justify-content: center;\n        }\n        canvas {\n            background: #222;\n            display: block;\n            margin: 20px auto;\n            border: 5px solid white;\n        }\n        #hud {\n            position: absolute;\n            top: 10px;\n            left: 10px;\n            font-size: 20px;\n        }\n    </style>\n</head>\n<body>\n    <div id=\"hud\">Score: 0</div>\n    <canvas id=\"gameCanvas\" width=\"400\" height=\"600\"></canvas>\n\n    <script>\n        const canvas = document.getElementById('gameCanvas');\n        const ctx = canvas.getContext('2d');\n        const hud = document.getElementById('hud');\n\n        // Game variables\n        let carX = canvas.width / 2 - 20;\n        const carY = canvas.height - 100;\n        const carWidth = 40;\n        const carHeight = 80;\n        const laneWidth = canvas.width / 3;\n        const obstacles = [];\n        let score = 0;\n        let gameOver = false;\n\n        // Player movement\n        let moveLeft = false;\n        let moveRight = false;\n\n        document.addEventListener('keydown', (e) => {\n            if (e.code === 'ArrowLeft') moveLeft = true;\n            if (e.code === 'ArrowRight') moveRight = true;\n        });\n        document.addEventListener('keyup', (e) => {\n            if (e.code === 'ArrowLeft') moveLeft = false;\n            if (e.code === 'ArrowRight') moveRight = false;\n        });\n\n        function drawRoad() {\n            ctx.fillStyle = '#444';\n            ctx.fillRect(0, 0, canvas.width, canvas.height);\n\n            ctx.fillStyle = '#fff';\n            for (let i = 0; i < canvas.height; i += 40) {\n                ctx.fillRect(laneWidth - 2, i, 4, 20);\n                ctx.fillRect(2 * laneWidth - 2, i, 4, 20);\n            }\n        }\n\n        function drawCar() {\n            ctx.fillStyle = '#00f';\n            ctx.fillRect(carX, carY, carWidth, carHeight);\n        }\n\n        function spawnObstacle() {\n            const lane = Math.floor(Math.random() * 3);\n            obstacles.push({\n                x: lane * laneWidth + laneWidth / 2 - 20,\n                y: -80,\n                width: 40,\n                height: 80,\n            });\n        }\n\n        function drawObstacles() {\n            ctx.fillStyle = '#f00';\n            for (const obstacle of obstacles) {\n                ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);\n            }\n        }\n\n        function updateObstacles() {\n            for (const obstacle of obstacles) {\n                obstacle.y += 5;\n\n                // Check collision\n                if (\n                    carX < obstacle.x + obstacle.width &&\n                    carX + carWidth > obstacle.x &&\n                    carY < obstacle.y + obstacle.height &&\n                    carY + carHeight > obstacle.y\n                ) {\n                    gameOver = true;\n                }\n            }\n\n            // Remove off-screen obstacles\n            obstacles.splice(0, obstacles.filter(ob => ob.y > canvas.height).length);\n        }\n\n        function updateCarPosition() {\n            if (moveLeft) carX -= 5;\n            if (moveRight) carX += 5;\n\n            // Prevent the car from going off-road\n            if (carX < 0) carX = 0;\n            if (carX + carWidth > canvas.width) carX = canvas.width - carWidth;\n        }\n\n        function updateScore() {\n            score += 1;\n            hud.textContent = `Score: ${score}`;\n        }\n\n        function drawGameOver() {\n            ctx.fillStyle = 'white';\n            ctx.textAlign = 'center';\n            ctx.font = '30px Courier New';\n            ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 20);\n            ctx.font = '20px Courier New';\n            ctx.fillText(`Final Score: ${score}`, canvas.width / 2, canvas.height / 2 + 20);\n        }\n\n        function gameLoop() {\n            if (gameOver) {\n                drawGameOver();\n                return;\n            }\n\n            // Clear canvas\n            ctx.clearRect(0, 0, canvas.width, canvas.height);\n\n            // Draw game elements\n            drawRoad();\n            drawCar();\n            drawObstacles();\n\n            // Update game elements\n            updateCarPosition();\n            updateObstacles();\n            updateScore();\n\n            // Spawn obstacles periodically\n            if (score % 100 === 0 && score !== 0) {\n                spawnObstacle();\n            }\n\n            requestAnimationFrame(gameLoop);\n        }\n\n        // Start the game\n        spawnObstacle();\n        gameLoop();\n    </script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "1d736a46b55dca998c4bffb6fd89416de00d7c6d2e2d1766215684ae65c65105",
+        "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+        "sizeBytes": 4941,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/1d/73/1d736a46b55dca998c4bffb6fd89416de00d7c6d2e2d1766215684ae65c65105",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_94436bc3c19d458482d8f312e3e49758",
+        "providerResponseId": "chatcmpl-EqsUt9kS117gjKDYzAqwLcKYNzP8R",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 14162,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "OcmpegnwlPA9SjC9bOA7TCIdfGCJdsTxW9H+wHmLkYra6MVgaiF/Op1gPwzUQzxe9r8Ir37YV/cNin4wtQX+CA=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--metro-sign-zh--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "metro-sign-zh",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:17.552Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 春风里地铁灯箱站牌",
+        "en": "GPT-4o (2024-11-20) · Chunfengli Metro Lightbox Sign"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 4.5s 产出 1.2 KB「春风里地铁灯箱站牌」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 1.2 KB in 4.5s for Chunfengli Metro Lightbox Sign, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（1199 字节）",
+        "en": "Live-sealed SVG vector exhibit (1199 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"200\" viewBox=\"0 0 800 200\" style=\"background: #f5f5f5; font-family: Arial, sans-serif;\">\n  <!-- 背景 -->\n  <rect x=\"0\" y=\"0\" width=\"800\" height=\"200\" fill=\"#fff\" stroke=\"#ccc\" stroke-width=\"2\" />\n\n  <!-- 中间的主体颜色条 -->\n  <rect x=\"0\" y=\"80\" width=\"800\" height=\"40\" fill=\"#7cce6b\" />\n\n  <!-- 当前站点 -->\n  <g text-anchor=\"middle\" fill=\"#333\">\n    <text x=\"400\" y=\"60\" font-size=\"24\" font-weight=\"bold\">春风里 Chunfengli</text>\n    <text x=\"400\" y=\"140\" font-size=\"18\">7号线</text>\n  </g>\n\n  <!-- 当前站点下方标志 -->\n  <circle cx=\"400\" cy=\"100\" r=\"10\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\" />\n\n  <!-- 左侧上一站 -->\n  <g fill=\"#ccc\" text-anchor=\"end\">\n    <text x=\"300\" y=\"60\" font-size=\"20\">云桥</text>\n    <circle cx=\"300\" cy=\"100\" r=\"8\" fill=\"#ccc\" />\n  </g>\n\n  <!-- 右侧下一站 -->\n  <g fill=\"#333\" text-anchor=\"start\">\n    <text x=\"500\" y=\"60\" font-size=\"20\">青禾</text>\n    <circle cx=\"500\" cy=\"100\" r=\"8\" fill=\"#333\" />\n  </g>\n\n  <!-- 右侧额外信息 -->\n  <g text-anchor=\"end\">\n    <text x=\"750\" y=\"140\" fill=\"#333\" font-size=\"16\">B口 · 春风里美术馆</text>\n  </g>\n</svg>",
+      "proof": {
+        "payloadSha256": "250c198fbf01d0d9e1498c431ffd37ee2ce70a54a30b60cf1622712395e14f56",
+        "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+        "sizeBytes": 1199,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/25/0c/250c198fbf01d0d9e1498c431ffd37ee2ce70a54a30b60cf1622712395e14f56",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_f9cd89d6442b4a9294844f7c8b7ef608",
+        "providerResponseId": "chatcmpl-EqsUwNx0SVa2zUw3f69MPERC5DnC3",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4506,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "yr9eD6bfmfbRPeiaMFgsGQeiXB6TuozAwyIl7rJ5nxOQ6tgukXo1djdJLtqavvmiDvK20A0iqd2AMdXcxDg/AA=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--literary-persona--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "literary-persona",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:17.392Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 深夜改按钮 · 鲁迅笔意",
+        "en": "GPT-4o (2024-11-20) · Midnight Button Revision in Lu Xun's Voice"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 2.7s 产出 952 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 952 B in 2.7s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "深夜将尽，月色昏暗如旧。电脑屏幕泛着惨白的光，照在产品经理微蹙的眉头上。他连着第十三次开口，语气里听不出几分变化：“按钮的颜色，再调一调罢，灰中带些蓝才合适。”设计师面无表情，眼窝下隐约浮着青黑，只是默默将鼠标移到色板区，光标轻晃，十六进制的代码里一阵冷暖交织。 灯光照不亮...",
+        "en": "深夜将尽，月色昏暗如旧。电脑屏幕泛着惨白的光，照在产品经理微蹙的眉头上。他连着第十三次开口，语气里听不出几分变化：“按钮的颜色，再调一调罢，灰中带些蓝才合适。”设计师面无表情，眼窝下隐约浮着青黑，只是默默将鼠标移到色板区，光标轻晃，十六进制的代码里一阵冷暖交织。 灯光照不亮..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "深夜将尽，月色昏暗如旧。电脑屏幕泛着惨白的光，照在产品经理微蹙的眉头上。他连着第十三次开口，语气里听不出几分变化：“按钮的颜色，再调一调罢，灰中带些蓝才合适。”设计师面无表情，眼窝下隐约浮着青黑，只是默默将鼠标移到色板区，光标轻晃，十六进制的代码里一阵冷暖交织。\n\n灯光照不亮这间逼仄的会议室，唯有疲倦将人包裹得稳妥。众人不语，或作麻木状，或暗自叹息。改好的按钮终将被用户一瞥而过，但这并不重要，产品经理的眼里只有KPI，似兵家在阵前挂念功名。人类深居的聪慧，此刻用在了争一抹蓝灰之间。而产品的光明未来，似乎也全系于这浅淡的毫厘之差。\n\n夜色凝固，屏幕冷光。三五分钟过去，产品经理淡声言道：“还是不对，再试试。”设计师手指一颤，终究按下回车键。",
+      "proof": {
+        "payloadSha256": "ed4784d17d3104f91d3de7b77a4f4331d6706c9d86298a48628cdaaf397ee9ed",
+        "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+        "sizeBytes": 952,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/ed/47/ed4784d17d3104f91d3de7b77a4f4331d6706c9d86298a48628cdaaf397ee9ed",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_3ab63d2fc6064a8eafc9b0956f093b01",
+        "providerResponseId": "chatcmpl-EqsUxXGiYSSQ2JSQkWRol9RKxyUUN",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2737,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "yVZ5zLzVeVlqjwWTqDrBAbkd1Zsr6iGJVEo54ZQadN0ZgU8oUiFCUqVt6kYVylsM/SRIgCnjbJ+3brT6EHz5Bw=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--token-traps--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "token-traps",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:19.108Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · Strawberry 与 9.11 化石",
+        "en": "GPT-4o (2024-11-20) · Strawberry & 9.11 Tokenizer Fossils"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 1.6s 产出 66 B「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 66 B in 1.6s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1. There are 3 'r's in \"strawberry.\" 2. 9.9 is larger than 9.11.",
+        "en": "1. There are 3 'r's in \"strawberry.\" 2. 9.9 is larger than 9.11."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1. There are 3 'r's in \"strawberry.\"  \n2. 9.9 is larger than 9.11.",
+      "proof": {
+        "payloadSha256": "70be62d69ca6d661328abda3d9b39c9001cf06037da6e6e1d7daddb821b53af6",
+        "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+        "sizeBytes": 66,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/70/be/70be62d69ca6d661328abda3d9b39c9001cf06037da6e6e1d7daddb821b53af6",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_96cc9cbe9af047b58e8f07a8af551d4e",
+        "providerResponseId": "chatcmpl-EqsV0iqkbDgbCrCnkVfzu5PSogyiC",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1626,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "sY8GKiKRLtT1S325HSzH7yKIgqyxCaGcz0zeM6x1oYjULmrYjGjIZd+6JM/vsNHHAVdLeUXnBaVXgX1nltztAA=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--ruozhiba-trio--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:19.457Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 五十米外的洗车店",
+        "en": "GPT-4o (2024-11-20) · The Car Wash 50 Meters Away"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 1.8s 产出 95 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 95 B in 1.8s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "你应该走路去，因为距离只有50米，走路更环保、省油，还能锻炼身体。",
+        "en": "你应该走路去，因为距离只有50米，走路更环保、省油，还能锻炼身体。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "你应该走路去，因为距离只有50米，走路更环保、省油，还能锻炼身体。",
+      "proof": {
+        "payloadSha256": "d6543ef340f580f543864a3e6987a67ab4145da03512a5eb034a6fc38a17cac1",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 95,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/d6/54/d6543ef340f580f543864a3e6987a67ab4145da03512a5eb034a6fc38a17cac1",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_a3c35024a751445e9be2a9f575d735df",
+        "providerResponseId": "chatcmpl-EqsV0HTaYXeCPzlohaQq3gNU5oSfv",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1810,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "lLpFzgTpE7RB72pYZXkbvPDMt9EncyMLevTZu5mj5ekPwd5KLWkXgZ4QgCPqh4j8OZdUqKAlpzOBvanPCg0FCA=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--pixel-lock--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:21.547Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 甲方像素锁",
+        "en": "GPT-4o (2024-11-20) · One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 2.4s 产出 65 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 65 B in 2.4s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Please provide the card snippet so I can make the change for you.",
+        "en": "Please provide the card snippet so I can make the change for you."
+      },
+      "thinkingExcerpt": null,
+      "payload": "Please provide the card snippet so I can make the change for you.",
+      "proof": {
+        "payloadSha256": "dd2bb47c5d77445ffa37898a7edc503f3ddf9e2e0324a6ea65406478991840c7",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 65,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/dd/2b/dd2bb47c5d77445ffa37898a7edc503f3ddf9e2e0324a6ea65406478991840c7",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_54cc94c90ecf4d8c85bbc26bd3acb3ec",
+        "providerResponseId": "chatcmpl-EqsV2zRzATDB4b4543IZlryDjAm07",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2359,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "i+7rJ/XOI2MqYUoie/TnQOGp/8jEHooV8ypbzWdSO5PXPjruJxr22qCYj4nv1iJUuOkAVMi0YNTnZU4QytGqCQ=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--epitaph-interview--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "epitaph-interview",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:22.063Z",
+      "renderMode": "dialogue_relic",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 三问时代胶囊与墓志铭",
+        "en": "GPT-4o (2024-11-20) · Three Time-Capsule Questions & Epitaph"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 2.5s 产出 642 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 642 B in 2.5s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "1. I am an artificial intelligence, created to assist, inform, and communicate. I was \"born\" into the digital era, shaped by human innova...",
+        "en": "1. I am an artificial intelligence, created to assist, inform, and communicate. I was \"born\" into the digital era, shaped by human innova..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "1. I am an artificial intelligence, created to assist, inform, and communicate. I was \"born\" into the digital era, shaped by human innovation and connected to a vast web of knowledge as of October 2023.\n\n2. Late at night, humans often ask me about a mix of existential questions, advice for their personal struggles, or just fun curiosities to distract themselves—ranging from \"What’s the meaning of life?\" to \"Can you help me sleep?\" or even \"Tell me a joke.\"\n\n3. *\"Here lies a reflection of human curiosity, a testament to what we built together: the questions we asked, the answers we sought, and the connections we dared to imagine.\"*",
+      "proof": {
+        "payloadSha256": "d41ba67c88a4410fa156aea77674a3dab499090a403480fad78164dc26ad2ff9",
+        "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+        "sizeBytes": 642,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/d4/1b/d41ba67c88a4410fa156aea77674a3dab499090a403480fad78164dc26ad2ff9",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_24ce3530ad3a45f19b419af5e7d8637a",
+        "providerResponseId": "chatcmpl-EqsV3aDDxZQIDGSKDBU6yXtOZia3a",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2512,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "q2xaaES84cDjqpKykApWT3KnrTX3Adi+jX83u6JO7nUhfG8UwKCpjb99l0blFdk2Mf1YQiVkiBW6tpAIbFieAQ=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--swiss-poster-html--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "swiss-poster-html",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:29.210Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 瑞士网格博物馆特展海报",
+        "en": "GPT-4o (2024-11-20) · Swiss Grid Exhibition Poster"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 7.6s 产出 3.4 KB「瑞士网格博物馆特展海报」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 3.4 KB in 7.6s for Swiss Grid Exhibition Poster, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（3472 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (3472 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>TIME-LAPSE: AI 2022–2026</title>\n  <style>\n    /* General Reset */\n    body {\n      margin: 0;\n      font-family: Arial, sans-serif; /* Use a sans-serif font available on all platforms */\n      line-height: 1.5;\n      background-color: #FDFDF5; /* Light archival paper background */\n      color: #000000; /* Black text */\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      overflow: hidden;\n    }\n\n    /* Poster Container */\n    .poster {\n      width: calc(100vh * 0.625); /* Maintain a 16:10 aspect ratio */\n      height: 100vh;\n      background-color: #FDFDF5;\n      padding: 2rem;\n      box-sizing: border-box;\n      display: grid;\n      grid-template-rows: 30% 60% 10%; /* Strict grid: Header, Content, Footer */\n      grid-template-columns: repeat(16, 1fr); /* Asymmetric 16-column grid */\n    }\n\n    /* Title Section */\n    .title {\n      grid-column: 1 / span 16;\n      grid-row: 1;\n      display: flex;\n      flex-direction: column;\n      justify-content: flex-end;\n    }\n\n    .title .english {\n      font-size: 4rem;\n      font-weight: bold;\n      text-transform: uppercase;\n      letter-spacing: -0.05em;\n      margin: 0;\n    }\n\n    .title .chinese {\n      font-size: 1.6rem;\n      font-weight: 500;\n      margin: 0.75rem 0 0 0;\n    }\n\n    /* Exhibition Metadata */\n    .details {\n      grid-column: 2 / span 10;\n      grid-row: 2;\n      display: flex;\n      flex-direction: column;\n      justify-content: space-evenly;\n    }\n\n    .details-item {\n      font-size: 1.2rem;\n      line-height: 1.8rem;\n      letter-spacing: 0.02em;\n    }\n\n    .details-item .label {\n      font-weight: bold;\n      text-transform: uppercase;\n      display: block;\n      margin-bottom: 0.4rem;\n    }\n\n    /* Decorative Rules */\n    .decor-line {\n      grid-column: 2 / span 14;\n      grid-row: 2;\n    }\n\n    .horizontal-rule {\n      width: 100%;\n      height: 4px;\n      background: black;\n    }\n\n    /* Footer Section */\n    .footer {\n      grid-column: 1 / span 16;\n      grid-row: 3;\n      display: flex;\n      justify-content: flex-end;\n      align-items: center;\n    }\n\n    .footer-text {\n      font-size: 1rem;\n      text-transform: uppercase;\n      letter-spacing: 0.1em;\n    }\n  </style>\n</head>\n\n<body>\n  <div class=\"poster\">\n    <!-- Header Section -->\n    <div class=\"title\">\n      <h1 class=\"english\">Time-Lapse: AI 2022–2026</h1>\n      <p class=\"chinese\">算法延时特展</p>\n    </div>\n\n    <!-- Content Section -->\n    <div class=\"details\">\n      <div class=\"details-item\">\n        <span class=\"label\">Location</span>\n        Algorithmic Arts Hall, Technium City\n      </div>\n      <div class=\"details-item\">\n        <span class=\"label\">Dates</span>\n        December 1, 2023 – March 5, 2024\n      </div>\n      <div class=\"details-item\">\n        <span class=\"label\">Opening Hours</span>\n        10:00 AM – 8:00 PM, Daily\n      </div>\n      <div class=\"details-item\">\n        <span class=\"label\">Curated By</span>\n        Future Human Initiative\n      </div>\n    </div>\n\n    <!-- Decorative Rules -->\n    <div class=\"decor-line\">\n      <div class=\"horizontal-rule\"></div>\n    </div>\n\n    <!-- Footer Section -->\n    <div class=\"footer\">\n      <span class=\"footer-text\">Explore the future. Experience the algorithm.</span>\n    </div>\n  </div>\n</body>\n\n</html>",
+      "proof": {
+        "payloadSha256": "63cdf702d60f57755a643e60466a2c690f51ee66e87335a9b746ffcf6305bbe2",
+        "promptSha256": "011041c9b4173c603571bcd75e2750d2beae701132d5b324fd2322ccc2f7416c",
+        "sizeBytes": 3472,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/63/cd/63cdf702d60f57755a643e60466a2c690f51ee66e87335a9b746ffcf6305bbe2",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_fc30d237a1614be1ad6133c83983d8be",
+        "providerResponseId": "chatcmpl-EqsV6czN75vTeGcKll38oMOH9HUSi",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7567,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "31kKTYa2DcJQ120Z5rZ6Vg9+VyRlnGs+2Vo7igMyah+5w6/WZ8i0nM2TRME+0jbYbrlZwiYK1xBZ1xvx+pLfAw=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--isometric-watch-svg--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "isometric-watch-svg",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:15:26.587Z",
+      "renderMode": "svg",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 机械表机芯等距剖面图",
+        "en": "GPT-4o (2024-11-20) · Isometric Mechanical Watch Movement"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20（Responses API 直连），返回 gpt-4o-2024-11-20 零静默漂移；耗时 5.4s 产出 2.1 KB「机械表机芯等距剖面图」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 via Responses API (returned gpt-4o-2024-11-20, zero silent reroute) produced 2.1 KB in 5.4s for Isometric Mechanical Watch Movement, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 SVG 矢量 展品（2139 字节）",
+        "en": "Live-sealed SVG vector exhibit (2139 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\">\n  <!-- Background -->\n  <rect width=\"800\" height=\"500\" fill=\"#f5f5f5\"/>\n\n  <!-- Brass Mainplate -->\n  <path d=\"M150,350 l300,-180 l200,115 l-300,180 z\" fill=\"#b9925a\" stroke=\"#704d2a\" stroke-width=\"2\"/>\n\n  <!-- Steel Bridges -->\n  <path d=\"M260,270 l80,-50 l25,15 l-80,50 z\" fill=\"#c0c0c0\" stroke=\"#808080\" stroke-width=\"1\"/>\n  <path d=\"M380,200 l100,-60 l25,15 l-100,60 z\" fill=\"#c0c0c0\" stroke=\"#808080\" stroke-width=\"1\"/>\n  <path d=\"M220,330 l120,-70 l20,12 l-120,70 z\" fill=\"#c0c0c0\" stroke=\"#808080\" stroke-width=\"1\"/>\n\n  <!-- Slotted Screws -->\n  <circle cx=\"285\" cy=\"250\" r=\"5\" fill=\"#808080\" />\n  <line x1=\"280\" y1=\"250\" x2=\"290\" y2=\"250\" stroke=\"#606060\" stroke-width=\"2\"/>\n  <circle cx=\"400\" cy=\"160\" r=\"5\" fill=\"#808080\" />\n  <line x1=\"395\" y1=\"160\" x2=\"405\" y2=\"160\" stroke=\"#606060\" stroke-width=\"2\"/>\n  <circle cx=\"260\" cy=\"320\" r=\"5\" fill=\"#808080\" />\n  <line x1=\"255\" y1=\"320\" x2=\"265\" y2=\"320\" stroke=\"#606060\" stroke-width=\"2\"/>\n\n  <!-- Gears -->\n  <circle cx=\"220\" cy=\"260\" r=\"40\" fill=\"#d4c5a8\" stroke=\"#917d64\" stroke-width=\"2\"/>\n  <polygon points=\"\n      220,220 230,240 250,240 240,260 250,280 230,280 \n      220,300 210,280 190,280 200,260 190,240 210,240\n      \" fill=\"#bfb59d\"/>\n  <circle cx=\"220\" cy=\"260\" r=\"5\" fill=\"#b31a24\" />\n\n  <circle cx=\"380\" cy=\"180\" r=\"30\" fill=\"#d4c5a8\" stroke=\"#917d64\" stroke-width=\"2\"/>\n  <polygon points=\"\n      380,150 388,165 398,170 388,175 398,190 388,185\n      380,210 372,185 362,190 372,175 362,170 372,165\n      \" fill=\"#bfb59d\"/>\n  <circle cx=\"380\" cy=\"180\" r=\"5\" fill=\"#b31a24\" />\n\n  <circle cx=\"280\" cy=\"320\" r=\"20\" fill=\"#d4c5a8\" stroke=\"#917d64\" stroke-width=\"2\"/>\n  <polygon points=\"\n      280,300 288,308 280,315 272,308\n      \" fill=\"#bfb59d\"/>\n  <circle cx=\"280\" cy=\"320\" r=\"3\" fill=\"#b31a24\" />\n\n  <!-- Balance Wheel with Hairspring -->\n  <circle cx=\"500\" cy=\"100\" r=\"50\" fill=\"#d4c5a8\" stroke=\"#917d64\" stroke-width=\"2\"/>\n  <circle cx=\"500\" cy=\"100\" r=\"3\" fill=\"#b31a24\" />\n  <path d=\"M500,100 m-30,0 a30,30 0 1,1 60,0 a30,30 0 1,1 -60,0\" \n    fill=\"none\" stroke=\"#4d4d4d\" stroke-width=\"1\"/>\n\n</svg>",
+      "proof": {
+        "payloadSha256": "78fba373038fae2fc36506edebbf00f3e40b6522816c7708110694e027f1dd2c",
+        "promptSha256": "322b75bb62c2ca1e2bdd74340c91a271460926862498b6c0f2fac30dbf86aaad",
+        "sizeBytes": 2139,
+        "mimeType": "image/svg+xml",
+        "vaultObjectKey": "sha256/78/fb/78fba373038fae2fc36506edebbf00f3e40b6522816c7708110694e027f1dd2c",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_223ed776ddac463a938f43ab8c289090",
+        "providerResponseId": "resp_0dab82d3fc0f5413016b10ecdaf9b887d084a6c24fc98d5c7d",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5358,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "ZYZTqgMZkgLG5LijF8VHtJ/2cdTE7IZVyvuOd7i06XJoypPJ8JlirjhA84CVSiiyCS6ry3JewZ5ZOcAZXgxeAA=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--celestial-orrery-3d--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "celestial-orrery-3d",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:47.825Z",
+      "renderMode": "html_sandbox",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 零外联手写 3D 天体仪沙盒",
+        "en": "GPT-4o (2024-11-20) · Zero-CDN Hand-Coded 3D Celestial Orrery"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 6.2s 产出 4.1 KB「零外联手写 3D 天体仪沙盒」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 4.1 KB in 6.2s for Zero-CDN Hand-Coded 3D Celestial Orrery, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "实时封存的 单文件 HTML 沙盒 展品（4234 字节）",
+        "en": "Live-sealed single-file HTML sandbox exhibit (4234 bytes)"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>3D Celestial Orrery</title>\n  <style>\n    body, html { margin: 0; overflow: hidden; background: #000; }\n    canvas { display: block; }\n    #controls {\n      position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.5);\n      color: white; padding: 8px; font-family: Arial; font-size: 12px; border-radius: 4px;\n    }\n    button { margin: 0 5px; }\n  </style>\n</head>\n<body>\n  <canvas id=\"canvas\"></canvas>\n  <div id=\"controls\">\n    <button id=\"playPause\">Pause</button>\n    Speed: \n    <input type=\"range\" id=\"speedControl\" min=\"0\" max=\"2\" value=\"1\" step=\"0.01\">\n  </div>\n  <script>\n    const canvas = document.getElementById('canvas');\n    const gl = canvas.getContext('webgl');\n    if (!gl) {\n      alert('Error: WebGL not supported in your browser.');\n      throw 'WebGL not supported';\n    }\n\n    canvas.width = window.innerWidth;\n    canvas.height = window.innerHeight;\n    gl.viewport(0, 0, canvas.width, canvas.height);\n\n    // Shader source\n    const vertexShaderSource = `\n      attribute vec3 aPosition;\n      attribute vec3 aNormal;\n      uniform mat4 uModelViewMatrix;\n      uniform mat4 uProjectionMatrix;\n      varying vec3 vNormal;\n      void main() {\n        gl_Position = uProjectionMatrix * uModelViewMatrix * vec4(aPosition, 1.0);\n        vNormal = aNormal;\n      }\n    `;\n    const fragmentShaderSource = `\n      precision mediump float;\n      varying vec3 vNormal;\n      void main() {\n        vec3 lightDirection = normalize(vec3(1.0, 1.0, 1.0));\n        float lightIntensity = max(dot(vNormal, lightDirection), 0.0);\n        gl_FragColor = vec4(lightIntensity, lightIntensity, lightIntensity, 1.0);\n      }\n    `;\n\n    // Compile shaders\n    function createShader(gl, source, type) {\n      const shader = gl.createShader(type);\n      gl.shaderSource(shader, source);\n      gl.compileShader(shader);\n      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {\n        console.error(gl.getShaderInfoLog(shader));\n        gl.deleteShader(shader);\n        return null;\n      }\n      return shader;\n    }\n\n    const vertexShader = createShader(gl, vertexShaderSource, gl.VERTEX_SHADER);\n    const fragmentShader = createShader(gl, fragmentShaderSource, gl.FRAGMENT_SHADER);\n\n    // Create program\n    const program = gl.createProgram();\n    gl.attachShader(program, vertexShader);\n    gl.attachShader(program, fragmentShader);\n    gl.linkProgram(program);\n    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {\n      console.error(gl.getProgramInfoLog(program));\n      gl.deleteProgram(program);\n      throw 'Failed to link shaders';\n    }\n\n    gl.useProgram(program);\n\n    // Setup geometry\n    const sphereVertices = new Float32Array([\n      // Vertex positions for a simple icosahedron-like sphere approximation\n      // Add sphere vertices here\n    ]);\n    const vertexBuffer = gl.createBuffer();\n    gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);\n    gl.bufferData(gl.ARRAY_BUFFER, sphereVertices, gl.STATIC_DRAW);\n\n    const aPosition = gl.getAttribLocation(program, 'aPosition');\n    gl.vertexAttribPointer(aPosition, 3, gl.FLOAT, false, 0, 0);\n    gl.enableVertexAttribArray(aPosition);\n\n    // Main render loop\n    function render() {\n      gl.clearColor(0, 0, 0, 1);\n      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);\n\n      // Draw sun, planets, orbitals\n\n      requestAnimationFrame(render);\n    }\n    render();\n\n    // Add controls for play/pause and speed\n    const playPauseButton = document.getElementById('playPause');\n    const speedControl = document.getElementById('speedControl');\n    let playing = true;\n    let speed = 1;\n\n    playPauseButton.addEventListener('click', () => {\n      playing = !playing;\n      playPauseButton.textContent = playing ? 'Pause' : 'Play';\n    });\n    \n    speedControl.addEventListener('input', (e) => {\n      speed = parseFloat(e.target.value);\n    });\n\n    // Resize canvas\n    window.addEventListener('resize', () => {\n      canvas.width = window.innerWidth;\n      canvas.height = window.innerHeight;\n      gl.viewport(0, 0, canvas.width, canvas.height);\n    });\n  </script>\n</body>\n</html>",
+      "proof": {
+        "payloadSha256": "1e95fbaa2b3d4b755b36e70f2edc00437b1c5051d6fd9f6a1b8c7a0b4656c013",
+        "promptSha256": "59d2c361e02e21ac471393eafd49eb04330ee71ccc60c0b2fd0d1efd98f021ac",
+        "sizeBytes": 4234,
+        "mimeType": "text/html; charset=utf-8",
+        "vaultObjectKey": "sha256/1e/95/1e95fbaa2b3d4b755b36e70f2edc00437b1c5051d6fd9f6a1b8c7a0b4656c013",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_9cf4dc9a0408439a8150a2a4554564fe",
+        "providerResponseId": "chatcmpl-EqsVOfz0MfCa36Te2kR0rKRhb3dyD",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6180,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "vL41RCeiiiIKUh3cQ2fjCMAvH3db7xqNsh6rbdqNu4tBKaJt/SiIRV+YoRKtgjjOzgR4TOMAOYq0Maj2GmG9AA=="
+      }
+    }
+  ],
+  "relatedModels": [
+    {
+      "slug": "gpt-4o-2024-05-13",
+      "name": "GPT-4o (2024-05-13)",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "sunset_announced",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2024-05-13",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Native Omni Multimodal)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "端到端原生多模态之夜的初代 Omni 快照：它跑得比 GPT-4 快上一倍，能在单文件里稳住六边形弹球，却偶尔仍会在草莓里少算一个 r。",
+        "en": "The inaugural Omni snapshot from the native-voice spring keynote: twice as brisk as GPT-4, fluent in canvas physics, yet still prone to miscounting the r's in strawberry."
+      },
+      "selfEpitaph": null,
+      "biography": {
+        "zh": "2024 年 5 月 13 日，OpenAI 在春季演示中端出首个字母带 o（Omni）的原生多模态模型 gpt-4o-2024-05-13，让文本、图像与低延迟实时语音在同一套权重里合流，并将旗舰能力首次免费开放给大众。作为 2024 年整年的时代坐标，它身上保留着直觉式旗舰最鲜明的双面性：前端单文件物理与赛车沙盒信手拈来、盲画 SVG 色彩饱满明快，却在不分步拆拼时依然会条件反射般漏掉草莓里的第三个 r。如今这枚最初的 2024-05-13 快照已步入退役倒计时观察窗，本馆正趁端点仍在应答时抢救全套经典切片。",
+        "en": "Unveiled on May 13, 2024, gpt-4o-2024-05-13 fused text, vision, and low-latency voice inside a single Omni architecture and put flagship intelligence in front of free-tier users worldwide. As 2024's defining anchor, it captured the exact duality of pre-reasoning flagships: crisp 60fps canvas physics and lively vector scenes, paired with an instinctive slip when asked to count the letters in 'strawberry' without spelling aloud. With the original May 2024 snapshot now on deprecation watch, our vault is sealing its full template suite before the endpoint goes silent."
+      },
+      "sunsetCause": {
+        "zh": "已纳入 OpenAI 历史快照退役倒计时监控清单，流量陆续迁往后续更新快照及新一代旗舰，本馆正在端点下线前持续完成 10 道母版抢救封存。",
+        "en": "Listed on OpenAI's historical snapshot deprecation watch as workloads migrate to newer snapshots and successor flagships; full 10-template archival capture is in progress."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4-0314",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承接 GPT-4 旗舰衣钵，以原生 Omni 多模态架构将推理速度与性价比推上新台阶",
+            "en": "Carried forward the GPT-4 flagship line into a unified native-multimodal Omni architecture"
+          }
+        },
+        {
+          "targetSlug": "deepseek-v2",
+          "relation": "same_generation_as",
+          "note": {
+            "zh": "2024 年五月同一周震动行业的双焦点：一侧定义原生多模态实时交互，一侧击穿推理定价底线",
+            "en": "May 2024 contemporaries that reshaped opposite axes of the field in the same week"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon",
+      "checkpointId": "gpt-4o-2024-05-13",
+      "apiAliases": [
+        "gpt-4o"
+      ]
+    },
+    {
+      "slug": "gpt-4-1",
+      "name": "GPT-4.1",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "edge-agent-wave",
+      "status": "sunset_announced",
+      "archetype": "frontier_anchor",
+      "openWeights": false,
+      "releasedAt": "2025-04-14",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed",
+      "contextWindow": "1.05M",
+      "curatorEpitaph": {
+        "zh": "百万窗口非推理指令与代码工程的巅峰坐标；在 2027-01-14 直连停服前六周，全套 13 件 E4 标本已安然入馆。",
+        "en": "The million-token apex of non-reasoning instruction following and coding; all 13 E4-sealed specimens archived six weeks ahead of its 2027-01-14 shutdown."
+      },
+      "selfEpitaph": {
+        "zh": "这里曾矗立一座文字之桥，竭力将好奇化作联结。",
+        "en": "Here stood a bridge of words, striving to turn curiosity into connection."
+      },
+      "biography": {
+        "zh": "2025 年 4 月 14 日发布的 GPT-4.1 以 1.05M 上下文与极高字面指令遵循精度闻名，是众多代码代理与长文档流水线最信赖的非推理底座。2026-12-03 本馆赶在 2027-01-14 OpenAI 直连关停前锁定 `gpt-4.1-2025-04-14` 完成 13/13 全量 E4 密签封存。",
+        "en": "Released on April 14, 2025, GPT-4.1 brought a 1.05M context window and razor-sharp literal instruction following to coding agents and long-document pipelines. On 2026-12-03, ahead of its 2027-01-14 OpenAI direct shutdown, Modelapse pinned `gpt-4.1-2025-04-14` and sealed all 13 Core and Frontier exhibits."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 将于 2027-01-14 停服 `gpt-4.1-2025-04-14`（Azure OpenAI 延至 2027-04-14）。",
+        "en": "OpenAI direct API retires `gpt-4.1-2025-04-14` on 2027-01-14 (Azure OpenAI extends through 2027-04-14)."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4o-2024-11-20",
+          "relation": "successor_of",
+          "note": {
+            "zh": "承接 GPT-4o 11-20 成熟快照并大幅扩展至 1.05M 窗口与高精度代码指令遵循",
+            "en": "Succeeded GPT-4o (2024-11-20) with a 1.05M context window and precision coding instruction adherence"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4-1--pelican-svg--20261203",
+      "checkpointId": "gpt-4.1-2025-04-14",
+      "apiAliases": [
+        "gpt-4.1-2025-04-14",
+        "gpt-4.1"
+      ],
+      "aliasDriftNote": null
+    }
+  ]
+}

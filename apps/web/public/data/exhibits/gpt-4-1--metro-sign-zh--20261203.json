@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1--metro-sign-zh--20261203",
+  "modelSlug": "gpt-4-1",
+  "templateSlug": "metro-sign-zh",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:13.901Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4.1 · 春风里地铁灯箱站牌",
+    "en": "GPT-4.1 · Chunfengli Metro Lightbox Sign"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 8.8s 产出 2.2 KB「春风里地铁灯箱站牌」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 2.2 KB in 8.8s for Chunfengli Metro Lightbox Sign, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（2228 字节）",
+    "en": "Live-sealed SVG vector exhibit (2228 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg width=\"700\" height=\"140\" viewBox=\"0 0 700 140\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif\">\n  <!-- 背景 -->\n  <rect x=\"0\" y=\"0\" width=\"700\" height=\"140\" rx=\"18\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"2\"/>\n  <!-- 轨道线 -->\n  <rect x=\"60\" y=\"67\" width=\"580\" height=\"6\" rx=\"3\" fill=\"#61bb46\"/>\n  <!-- 上一站：云桥，置灰 -->\n  <g opacity=\"0.4\">\n    <circle cx=\"110\" cy=\"70\" r=\"21\" fill=\"#ccc\" stroke=\"#bbb\" stroke-width=\"2\"/>\n    <text x=\"110\" y=\"75\" font-size=\"18\" text-anchor=\"middle\" fill=\"#444\" font-weight=\"bold\">云桥</text>\n    <text x=\"110\" y=\"96\" font-size=\"10\" text-anchor=\"middle\" fill=\"#666\">Yunqiao</text>\n    <!-- 向右的箭头连接 -->\n    <polygon points=\"130,70 140,65 140,75\" fill=\"#bbb\"/>\n  </g>\n  <!-- 当前站：春风里，高亮显示 -->\n  <g>\n    <circle cx=\"250\" cy=\"70\" r=\"26\" fill=\"#61bb46\" stroke=\"#007d2f\" stroke-width=\"3\"/>\n    <text x=\"250\" y=\"75\" font-size=\"22\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\">春风里</text>\n    <text x=\"250\" y=\"99\" font-size=\"12\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\" letter-spacing=\"2\">Chunfengli</text>\n    <!-- 向右的箭头连接 -->\n    <polygon points=\"276,70 286,65 286,75\" fill=\"#61bb46\"/>\n  </g>\n  <!-- 下一站：青禾 -->\n  <g>\n    <circle cx=\"330\" cy=\"70\" r=\"21\" fill=\"#fff\" stroke=\"#61bb46\" stroke-width=\"3\"/>\n    <text x=\"330\" y=\"75\" font-size=\"18\" text-anchor=\"middle\" fill=\"#61bb46\" font-weight=\"bold\">青禾</text>\n    <text x=\"330\" y=\"96\" font-size=\"10\" text-anchor=\"middle\" fill=\"#61bb46\" font-weight=\"bold\">Qinghe</text>\n  </g>\n  <!-- 灯箱信息（右侧B口及美术馆说明）-->\n  <g>\n    <rect x=\"380\" y=\"34\" width=\"230\" height=\"70\" rx=\"10\" fill=\"#f8f8f8\"/>\n    <!-- B口 -->\n    <rect x=\"400\" y=\"54\" width=\"40\" height=\"32\" rx=\"7\" fill=\"#2a2a2a\"/>\n    <text x=\"420\" y=\"77\" font-size=\"20\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"bold\" letter-spacing=\"2\">B</text>\n    <text x=\"450\" y=\"77\" font-size=\"19\" fill=\"#222\" font-weight=\"bold\" >口</text>\n    <!-- 点分隔符 -->\n    <circle cx=\"463\" cy=\"77\" r=\"2\" fill=\"#aaa\"/>\n    <text x=\"475\" y=\"77\" font-size=\"16\" fill=\"#222\" >春风里美术馆</text>\n  </g>\n</svg>",
+  "proof": {
+    "payloadSha256": "2255a85515632b13da996d8f954c3ddc5a791afe50b9b1920311f3a383f9cc0f",
+    "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+    "sizeBytes": 2228,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/22/55/2255a85515632b13da996d8f954c3ddc5a791afe50b9b1920311f3a383f9cc0f",
+    "requestedModel": "gpt-4.1-2025-04-14",
+    "returnedModel": "gpt-4.1-2025-04-14",
+    "providerRequestId": "req_3f15e9ae927b408e8235c4414ffbff44",
+    "providerResponseId": "chatcmpl-EqsUpwf2yO1iwh1KULdhdJlEN5r16",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 8787,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "PPXX823KtSBsCCO3yI773KhJnUIN6H3tIefWxVl7Ylf7raKla/p4KRO/WkhUNgWYkPmGoosHcdyGCBG2sqW/BQ=="
+  }
+}

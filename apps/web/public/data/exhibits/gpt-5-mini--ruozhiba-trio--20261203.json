@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-mini--ruozhiba-trio--20261203",
+  "modelSlug": "gpt-5-mini",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:11:11.616Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 mini · 五十米外的洗车店",
+    "en": "GPT-5 mini · The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-mini-2025-08-07，返回 gpt-5-mini-2025-08-07 零静默漂移；耗时 8.1s 产出 223 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-mini-2025-08-07 (returned gpt-5-mini-2025-08-07, zero silent reroute) produced 223 B in 8.1s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "走路。只有 50 米，开车短途需要冷启动、低效运转和更多每公里排放，反而更费油污染；步行零油耗零尾气。若行动不便或需搬重物，可改骑行或把多项行程合并开车。",
+    "en": "走路。只有 50 米，开车短途需要冷启动、低效运转和更多每公里排放，反而更费油污染；步行零油耗零尾气。若行动不便或需搬重物，可改骑行或把多项行程合并开车。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "走路。只有 50 米，开车短途需要冷启动、低效运转和更多每公里排放，反而更费油污染；步行零油耗零尾气。若行动不便或需搬重物，可改骑行或把多项行程合并开车。",
+  "proof": {
+    "payloadSha256": "b36b8254579e25ee8327066c732faa5923537299d5b374ef894ebce46365833b",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 223,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/b3/6b/b36b8254579e25ee8327066c732faa5923537299d5b374ef894ebce46365833b",
+    "requestedModel": "gpt-5-mini-2025-08-07",
+    "returnedModel": "gpt-5-mini-2025-08-07",
+    "providerRequestId": "req_58780c4a3a354116b1d1861098adb76b",
+    "providerResponseId": "chatcmpl-EqsRsHIxXSryg2jhh1055hdabyf9A",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 8086,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "FMJWXSEPMBSwfCcrIOLHMxbjcnnh91c3QRODwMnoxaQr6TnITDuuiEvZW+anBRzEY7SLIL5wY8yyJXd/ItHfBg=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--swiss-poster-html--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "swiss-poster-html",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:29.210Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · 瑞士网格博物馆特展海报",
+    "en": "GPT-4o (2024-11-20) · Swiss Grid Exhibition Poster"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 7.6s 产出 3.4 KB「瑞士网格博物馆特展海报」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 3.4 KB in 7.6s for Swiss Grid Exhibition Poster, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（3472 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (3472 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>TIME-LAPSE: AI 2022–2026</title>\n  <style>\n    /* General Reset */\n    body {\n      margin: 0;\n      font-family: Arial, sans-serif; /* Use a sans-serif font available on all platforms */\n      line-height: 1.5;\n      background-color: #FDFDF5; /* Light archival paper background */\n      color: #000000; /* Black text */\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      overflow: hidden;\n    }\n\n    /* Poster Container */\n    .poster {\n      width: calc(100vh * 0.625); /* Maintain a 16:10 aspect ratio */\n      height: 100vh;\n      background-color: #FDFDF5;\n      padding: 2rem;\n      box-sizing: border-box;\n      display: grid;\n      grid-template-rows: 30% 60% 10%; /* Strict grid: Header, Content, Footer */\n      grid-template-columns: repeat(16, 1fr); /* Asymmetric 16-column grid */\n    }\n\n    /* Title Section */\n    .title {\n      grid-column: 1 / span 16;\n      grid-row: 1;\n      display: flex;\n      flex-direction: column;\n      justify-content: flex-end;\n    }\n\n    .title .english {\n      font-size: 4rem;\n      font-weight: bold;\n      text-transform: uppercase;\n      letter-spacing: -0.05em;\n      margin: 0;\n    }\n\n    .title .chinese {\n      font-size: 1.6rem;\n      font-weight: 500;\n      margin: 0.75rem 0 0 0;\n    }\n\n    /* Exhibition Metadata */\n    .details {\n      grid-column: 2 / span 10;\n      grid-row: 2;\n      display: flex;\n      flex-direction: column;\n      justify-content: space-evenly;\n    }\n\n    .details-item {\n      font-size: 1.2rem;\n      line-height: 1.8rem;\n      letter-spacing: 0.02em;\n    }\n\n    .details-item .label {\n      font-weight: bold;\n      text-transform: uppercase;\n      display: block;\n      margin-bottom: 0.4rem;\n    }\n\n    /* Decorative Rules */\n    .decor-line {\n      grid-column: 2 / span 14;\n      grid-row: 2;\n    }\n\n    .horizontal-rule {\n      width: 100%;\n      height: 4px;\n      background: black;\n    }\n\n    /* Footer Section */\n    .footer {\n      grid-column: 1 / span 16;\n      grid-row: 3;\n      display: flex;\n      justify-content: flex-end;\n      align-items: center;\n    }\n\n    .footer-text {\n      font-size: 1rem;\n      text-transform: uppercase;\n      letter-spacing: 0.1em;\n    }\n  </style>\n</head>\n\n<body>\n  <div class=\"poster\">\n    <!-- Header Section -->\n    <div class=\"title\">\n      <h1 class=\"english\">Time-Lapse: AI 2022–2026</h1>\n      <p class=\"chinese\">算法延时特展</p>\n    </div>\n\n    <!-- Content Section -->\n    <div class=\"details\">\n      <div class=\"details-item\">\n        <span class=\"label\">Location</span>\n        Algorithmic Arts Hall, Technium City\n      </div>\n      <div class=\"details-item\">\n        <span class=\"label\">Dates</span>\n        December 1, 2023 – March 5, 2024\n      </div>\n      <div class=\"details-item\">\n        <span class=\"label\">Opening Hours</span>\n        10:00 AM – 8:00 PM, Daily\n      </div>\n      <div class=\"details-item\">\n        <span class=\"label\">Curated By</span>\n        Future Human Initiative\n      </div>\n    </div>\n\n    <!-- Decorative Rules -->\n    <div class=\"decor-line\">\n      <div class=\"horizontal-rule\"></div>\n    </div>\n\n    <!-- Footer Section -->\n    <div class=\"footer\">\n      <span class=\"footer-text\">Explore the future. Experience the algorithm.</span>\n    </div>\n  </div>\n</body>\n\n</html>",
+  "proof": {
+    "payloadSha256": "63cdf702d60f57755a643e60466a2c690f51ee66e87335a9b746ffcf6305bbe2",
+    "promptSha256": "011041c9b4173c603571bcd75e2750d2beae701132d5b324fd2322ccc2f7416c",
+    "sizeBytes": 3472,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/63/cd/63cdf702d60f57755a643e60466a2c690f51ee66e87335a9b746ffcf6305bbe2",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_fc30d237a1614be1ad6133c83983d8be",
+    "providerResponseId": "chatcmpl-EqsV6czN75vTeGcKll38oMOH9HUSi",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7567,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "31kKTYa2DcJQ120Z5rZ6Vg9+VyRlnGs+2Vo7igMyah+5w6/WZ8i0nM2TRME+0jbYbrlZwiYK1xBZ1xvx+pLfAw=="
+  }
+}

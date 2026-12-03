@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Highway Racer</title>
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            font-family: 'Courier New', Courier, monospace;
+            color: white;
+            display: flex;
+            justify-content: center;
+        }
+        canvas {
+            background: #222;
+            display: block;
+            margin: 20px auto;
+            border: 5px solid white;
+        }
+        #hud {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="hud">Score: 0</div>
+    <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const hud = document.getElementById('hud');
+
+        // Game variables
+        let carX = canvas.width / 2 - 20;
+        const carY = canvas.height - 100;
+        const carWidth = 40;
+        const carHeight = 80;
+        const laneWidth = canvas.width / 3;
+        const obstacles = [];
+        let score = 0;
+        let gameOver = false;
+
+        // Player movement
+        let moveLeft = false;
+        let moveRight = false;
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'ArrowLeft') moveLeft = true;
+            if (e.code === 'ArrowRight') moveRight = true;
+        });
+        document.addEventListener('keyup', (e) => {
+            if (e.code === 'ArrowLeft') moveLeft = false;
+            if (e.code === 'ArrowRight') moveRight = false;
+        });
+
+        function drawRoad() {
+            ctx.fillStyle = '#444';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#fff';
+            for (let i = 0; i < canvas.height; i += 40) {
+                ctx.fillRect(laneWidth - 2, i, 4, 20);
+                ctx.fillRect(2 * laneWidth - 2, i, 4, 20);
+            }
+        }
+
+        function drawCar() {
+            ctx.fillStyle = '#00f';
+            ctx.fillRect(carX, carY, carWidth, carHeight);
+        }
+
+        function spawnObstacle() {
+            const lane = Math.floor(Math.random() * 3);
+            obstacles.push({
+                x: lane * laneWidth + laneWidth / 2 - 20,
+                y: -80,
+                width: 40,
+                height: 80,
+            });
+        }
+
+        function drawObstacles() {
+            ctx.fillStyle = '#f00';
+            for (const obstacle of obstacles) {
+                ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+            }
+        }
+
+        function updateObstacles() {
+            for (const obstacle of obstacles) {
+                obstacle.y += 5;
+
+                // Check collision
+                if (
+                    carX < obstacle.x + obstacle.width &&
+                    carX + carWidth > obstacle.x &&
+                    carY < obstacle.y + obstacle.height &&
+                    carY + carHeight > obstacle.y
+                ) {
+                    gameOver = true;
+                }
+            }
+
+            // Remove off-screen obstacles
+            obstacles.splice(0, obstacles.filter(ob => ob.y > canvas.height).length);
+        }
+
+        function updateCarPosition() {
+            if (moveLeft) carX -= 5;
+            if (moveRight) carX += 5;
+
+            // Prevent the car from going off-road
+            if (carX < 0) carX = 0;
+            if (carX + carWidth > canvas.width) carX = canvas.width - carWidth;
+        }
+
+        function updateScore() {
+            score += 1;
+            hud.textContent = `Score: ${score}`;
+        }
+
+        function drawGameOver() {
+            ctx.fillStyle = 'white';
+            ctx.textAlign = 'center';
+            ctx.font = '30px Courier New';
+            ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 20);
+            ctx.font = '20px Courier New';
+            ctx.fillText(`Final Score: ${score}`, canvas.width / 2, canvas.height / 2 + 20);
+        }
+
+        function gameLoop() {
+            if (gameOver) {
+                drawGameOver();
+                return;
+            }
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw game elements
+            drawRoad();
+            drawCar();
+            drawObstacles();
+
+            // Update game elements
+            updateCarPosition();
+            updateObstacles();
+            updateScore();
+
+            // Spawn obstacles periodically
+            if (score % 100 === 0 && score !== 0) {
+                spawnObstacle();
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Start the game
+        spawnObstacle();
+        gameLoop();
+    </script>
+</body>
+</html>

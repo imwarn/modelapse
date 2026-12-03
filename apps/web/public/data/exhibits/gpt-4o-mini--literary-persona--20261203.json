@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-mini--literary-persona--20261203",
+  "modelSlug": "gpt-4o-mini",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:36.538Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o mini · 深夜改按钮 · 鲁迅笔意",
+    "en": "GPT-4o mini · Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 6.0s 产出 889 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 889 B in 6.0s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "夜已深，钟声敲过十一次，办公室的灯光依旧亮如白昼。产品经理坐在电脑前，手指悬在键盘上，目光凝视着屏幕，那一个按钮的颜色，竟成为他此时唯一的执念。周围的同事早已散去，只有冰冷的空调不断发出低沉的嗡鸣，仿佛在为这场无谓的较量打气。 “红还是蓝？”他自言自语，眉头微皱，似是在品味...",
+    "en": "夜已深，钟声敲过十一次，办公室的灯光依旧亮如白昼。产品经理坐在电脑前，手指悬在键盘上，目光凝视着屏幕，那一个按钮的颜色，竟成为他此时唯一的执念。周围的同事早已散去，只有冰冷的空调不断发出低沉的嗡鸣，仿佛在为这场无谓的较量打气。 “红还是蓝？”他自言自语，眉头微皱，似是在品味..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "夜已深，钟声敲过十一次，办公室的灯光依旧亮如白昼。产品经理坐在电脑前，手指悬在键盘上，目光凝视着屏幕，那一个按钮的颜色，竟成为他此时唯一的执念。周围的同事早已散去，只有冰冷的空调不断发出低沉的嗡鸣，仿佛在为这场无谓的较量打气。\n\n“红还是蓝？”他自言自语，眉头微皱，似是在品味一首难以解读的诗。他的脑海中浮现出无数次讨论，设计师的质疑、市场部的压力、用户反馈的声音，仿佛一个个幽灵在言语中游荡，诱使后退，却又屡屡逼近。\n\n最终，经过一番挣扎，他选择了那种模糊的灰。既不张扬，又不掩饰。或许，生活本就是如此，在一片无聊的妥协中，寻求自我安慰。产品提交，按钮依旧存在，而深夜的思考，却难以伴随一丝光亮。",
+  "proof": {
+    "payloadSha256": "98294cba422397cf8ea3734eb147ab9a1a4e39d936f316738fd4f01be736609e",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 889,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/98/29/98294cba422397cf8ea3734eb147ab9a1a4e39d936f316738fd4f01be736609e",
+    "requestedModel": "gpt-4o-mini-2024-07-18",
+    "returnedModel": "gpt-4o-mini-2024-07-18",
+    "providerRequestId": "req_5a41a5c77fe04694bc3e2dc5817ca73a",
+    "providerResponseId": "chatcmpl-EqsVDQKMNZKGDqKtFcAH0vatzHuQW",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5998,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "qsvyBohjSDJnrxSlUipuvDAhSPD5Ppeb1j8dyzcCft2BRnu72eu0ZDA3STfS3t9LVWaqx8xb/9ceqWDy4Ss6Dw=="
+  }
+}

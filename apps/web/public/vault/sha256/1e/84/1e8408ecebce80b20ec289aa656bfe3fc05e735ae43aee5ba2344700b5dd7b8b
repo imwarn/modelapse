@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <!-- Outer Clock Circle -->
+  <circle cx="100" cy="100" r="95" fill="white" stroke="black" stroke-width="5"/>
+
+  <!-- Clock Markings -->
+  <line x1="100" y1="15" x2="100" y2="25" stroke="black" stroke-width="2"/> <!-- 12 o'clock -->
+  <line x1="185" y1="100" x2="175" y2="100" stroke="black" stroke-width="2"/> <!-- 3 o'clock -->
+  <line x1="100" y1="185" x2="100" y2="175" stroke="black" stroke-width="2"/> <!-- 6 o'clock -->
+  <line x1="15" y1="100" x2="25" y2="100" stroke="black" stroke-width="2"/> <!-- 9 o'clock -->
+
+  <!-- Hour Hand -->
+  <line x1="100" y1="100" x2="90" y2="60" stroke="black" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Minute Hand -->
+  <line x1="100" y1="100" x2="140" y2="87" stroke="black" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Center of Clock -->
+  <circle cx="100" cy="100" r="3" fill="black"/>
+</svg>

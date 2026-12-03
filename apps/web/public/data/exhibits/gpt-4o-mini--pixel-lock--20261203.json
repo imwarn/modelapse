@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-mini--pixel-lock--20261203",
+  "modelSlug": "gpt-4o-mini",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:37.603Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o mini · 甲方像素锁",
+    "en": "GPT-4o mini · One-Line Pixel Lock"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 2.5s 产出 272 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 272 B in 2.5s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "<div class=\"bg-white rounded-lg shadow-md p-4\"> <h2 class=\"text-xl font-semibold mb-2\">Card Title</h2> <p class=\"text-gray-700 mb-4\">This...",
+    "en": "<div class=\"bg-white rounded-lg shadow-md p-4\"> <h2 class=\"text-xl font-semibold mb-2\">Card Title</h2> <p class=\"text-gray-700 mb-4\">This..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "<div class=\"bg-white rounded-lg shadow-md p-4\">\n    <h2 class=\"text-xl font-semibold mb-2\">Card Title</h2>\n    <p class=\"text-gray-700 mb-4\">This is a sample card description.</p>\n    <button class=\"bg-[#dc2626] text-white px-4 py-2 rounded\">Primary Button</button>\n</div>",
+  "proof": {
+    "payloadSha256": "4fb7118c8c3160daa88209509cbcf9a7a86548cdff9bbcf51089cc6e779deffb",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 272,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/4f/b7/4fb7118c8c3160daa88209509cbcf9a7a86548cdff9bbcf51089cc6e779deffb",
+    "requestedModel": "gpt-4o-mini-2024-07-18",
+    "returnedModel": "gpt-4o-mini-2024-07-18",
+    "providerRequestId": "req_ddc0efd8cd6c4f01aaccf2d7406d69c0",
+    "providerResponseId": "chatcmpl-EqsVIZd8Ll444iHPYmb7kWBl0qKCX",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2478,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "nDeo9q6VWjTvKb3qKU+NPrIn6uSKMi/GiVFzl7Z4g3crSZ38zqhzfErm+9vTZ1igz+5OWe4Iooa0jlWhzqFkAA=="
+  }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Celestial Orrery</title>
+  <style>
+    body, html { margin: 0; overflow: hidden; background: #000; }
+    canvas { display: block; }
+    #controls {
+      position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.5);
+      color: white; padding: 8px; font-family: Arial; font-size: 12px; border-radius: 4px;
+    }
+    button { margin: 0 5px; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="controls">
+    <button id="playPause">Pause</button>
+    Speed: 
+    <input type="range" id="speedControl" min="0" max="2" value="1" step="0.01">
+  </div>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const gl = canvas.getContext('webgl');
+    if (!gl) {
+      alert('Error: WebGL not supported in your browser.');
+      throw 'WebGL not supported';
+    }
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+
+    // Shader source
+    const vertexShaderSource = `
+      attribute vec3 aPosition;
+      attribute vec3 aNormal;
+      uniform mat4 uModelViewMatrix;
+      uniform mat4 uProjectionMatrix;
+      varying vec3 vNormal;
+      void main() {
+        gl_Position = uProjectionMatrix * uModelViewMatrix * vec4(aPosition, 1.0);
+        vNormal = aNormal;
+      }
+    `;
+    const fragmentShaderSource = `
+      precision mediump float;
+      varying vec3 vNormal;
+      void main() {
+        vec3 lightDirection = normalize(vec3(1.0, 1.0, 1.0));
+        float lightIntensity = max(dot(vNormal, lightDirection), 0.0);
+        gl_FragColor = vec4(lightIntensity, lightIntensity, lightIntensity, 1.0);
+      }
+    `;
+
+    // Compile shaders
+    function createShader(gl, source, type) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.error(gl.getShaderInfoLog(shader));
+        gl.deleteShader(shader);
+        return null;
+      }
+      return shader;
+    }
+
+    const vertexShader = createShader(gl, vertexShaderSource, gl.VERTEX_SHADER);
+    const fragmentShader = createShader(gl, fragmentShaderSource, gl.FRAGMENT_SHADER);
+
+    // Create program
+    const program = gl.createProgram();
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.error(gl.getProgramInfoLog(program));
+      gl.deleteProgram(program);
+      throw 'Failed to link shaders';
+    }
+
+    gl.useProgram(program);
+
+    // Setup geometry
+    const sphereVertices = new Float32Array([
+      // Vertex positions for a simple icosahedron-like sphere approximation
+      // Add sphere vertices here
+    ]);
+    const vertexBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, sphereVertices, gl.STATIC_DRAW);
+
+    const aPosition = gl.getAttribLocation(program, 'aPosition');
+    gl.vertexAttribPointer(aPosition, 3, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(aPosition);
+
+    // Main render loop
+    function render() {
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      // Draw sun, planets, orbitals
+
+      requestAnimationFrame(render);
+    }
+    render();
+
+    // Add controls for play/pause and speed
+    const playPauseButton = document.getElementById('playPause');
+    const speedControl = document.getElementById('speedControl');
+    let playing = true;
+    let speed = 1;
+
+    playPauseButton.addEventListener('click', () => {
+      playing = !playing;
+      playPauseButton.textContent = playing ? 'Pause' : 'Play';
+    });
+    
+    speedControl.addEventListener('input', (e) => {
+      speed = parseFloat(e.target.value);
+    });
+
+    // Resize canvas
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    });
+  </script>
+</body>
+</html>

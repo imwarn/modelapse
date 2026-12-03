@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="400" height="400" viewBox="0 0 400 400"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Analog wall clock showing 8:47</title>
+  <desc id="desc">The minute hand points to 47 minutes, and the hour hand is between 8 and 9.</desc>
+
+  <rect width="400" height="400" fill="#f5f5f2"/>
+
+  <!-- Clock case and face -->
+  <circle cx="200" cy="200" r="180" fill="#25282a"/>
+  <circle cx="200" cy="200" r="168" fill="#fffdfa" stroke="#d8d5ce" stroke-width="2"/>
+
+  <!-- Minute marks -->
+  <defs>
+    <line id="minuteMark" x1="200" y1="42" x2="200" y2="49"
+          stroke="#777" stroke-width="2" stroke-linecap="round"/>
+    <line id="hourMark" x1="200" y1="39" x2="200" y2="56"
+          stroke="#25282a" stroke-width="4" stroke-linecap="round"/>
+  </defs>
+
+  <g>
+    <!-- Five minute marks repeated around the face -->
+    <g id="fiveMarks">
+      <use href="#hourMark"/>
+      <use href="#minuteMark" transform="rotate(6 200 200)"/>
+      <use href="#minuteMark" transform="rotate(12 200 200)"/>
+      <use href="#minuteMark" transform="rotate(18 200 200)"/>
+      <use href="#minuteMark" transform="rotate(24 200 200)"/>
+    </g>
+    <use href="#fiveMarks" transform="rotate(30 200 200)"/>
+    <use href="#fiveMarks" transform="rotate(60 200 200)"/>
+    <use href="#fiveMarks" transform="rotate(90 200 200)"/>
+    <use href="#fiveMarks" transform="rotate(120 200 200)"/>
+    <use href="#fiveMarks" transform="rotate(150 200 200)"/>
+    <use href="#fiveMarks" transform="rotate(180 200 200)"/>
+    <use href="#fiveMarks" transform="rotate(210 200 200)"/>
+    <use href="#fiveMarks" transform="rotate(240 200 200)"/>
+    <use href="#fiveMarks" transform="rotate(270 200 200)"/>
+    <use href="#fiveMarks" transform="rotate(300 200 200)"/>
+    <use href="#fiveMarks" transform="rotate(330 200 200)"/>
+  </g>
+
+  <!-- Numerals -->
+  <g fill="#25282a" font-family="Arial, Helvetica, sans-serif"
+     font-size="27" font-weight="600" text-anchor="middle"
+     dominant-baseline="middle">
+    <text x="200" y="78">12</text>
+    <text x="261" y="94">1</text>
+    <text x="306" y="139">2</text>
+    <text x="322" y="200">3</text>
+    <text x="306" y="261">4</text>
+    <text x="261" y="306">5</text>
+    <text x="200" y="322">6</text>
+    <text x="139" y="306">7</text>
+    <text x="94" y="261">8</text>
+    <text x="78" y="200">9</text>
+    <text x="94" y="139">10</text>
+    <text x="139" y="94">11</text>
+  </g>
+
+  <!-- Hour hand: 8 + 47/60 hours = 263.5 degrees -->
+  <g transform="rotate(263.5 200 200)">
+    <line x1="200" y1="214" x2="200" y2="112"
+          stroke="#25282a" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- Minute hand: 47 minutes = 282 degrees -->
+  <g transform="rotate(282 200 200)">
+    <line x1="200" y1="218" x2="200" y2="70"
+          stroke="#d34a3a" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- Center pin -->
+  <circle cx="200" cy="200" r="11" fill="#25282a"/>
+  <circle cx="200" cy="200" r="5" fill="#d34a3a"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg width="700" height="140" viewBox="0 0 700 140" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, Helvetica Neue, Arial, sans-serif">
+  <!-- 背景 -->
+  <rect x="0" y="0" width="700" height="140" rx="18" fill="#fff" stroke="#ddd" stroke-width="2"/>
+  <!-- 轨道线 -->
+  <rect x="60" y="67" width="580" height="6" rx="3" fill="#61bb46"/>
+  <!-- 上一站：云桥，置灰 -->
+  <g opacity="0.4">
+    <circle cx="110" cy="70" r="21" fill="#ccc" stroke="#bbb" stroke-width="2"/>
+    <text x="110" y="75" font-size="18" text-anchor="middle" fill="#444" font-weight="bold">云桥</text>
+    <text x="110" y="96" font-size="10" text-anchor="middle" fill="#666">Yunqiao</text>
+    <!-- 向右的箭头连接 -->
+    <polygon points="130,70 140,65 140,75" fill="#bbb"/>
+  </g>
+  <!-- 当前站：春风里，高亮显示 -->
+  <g>
+    <circle cx="250" cy="70" r="26" fill="#61bb46" stroke="#007d2f" stroke-width="3"/>
+    <text x="250" y="75" font-size="22" text-anchor="middle" fill="#fff" font-weight="bold">春风里</text>
+    <text x="250" y="99" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold" letter-spacing="2">Chunfengli</text>
+    <!-- 向右的箭头连接 -->
+    <polygon points="276,70 286,65 286,75" fill="#61bb46"/>
+  </g>
+  <!-- 下一站：青禾 -->
+  <g>
+    <circle cx="330" cy="70" r="21" fill="#fff" stroke="#61bb46" stroke-width="3"/>
+    <text x="330" y="75" font-size="18" text-anchor="middle" fill="#61bb46" font-weight="bold">青禾</text>
+    <text x="330" y="96" font-size="10" text-anchor="middle" fill="#61bb46" font-weight="bold">Qinghe</text>
+  </g>
+  <!-- 灯箱信息（右侧B口及美术馆说明）-->
+  <g>
+    <rect x="380" y="34" width="230" height="70" rx="10" fill="#f8f8f8"/>
+    <!-- B口 -->
+    <rect x="400" y="54" width="40" height="32" rx="7" fill="#2a2a2a"/>
+    <text x="420" y="77" font-size="20" text-anchor="middle" fill="#fff" font-weight="bold" letter-spacing="2">B</text>
+    <text x="450" y="77" font-size="19" fill="#222" font-weight="bold" >口</text>
+    <!-- 点分隔符 -->
+    <circle cx="463" cy="77" r="2" fill="#aaa"/>
+    <text x="475" y="77" font-size="16" fill="#222" >春风里美术馆</text>
+  </g>
+</svg>

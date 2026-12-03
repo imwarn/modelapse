@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-nano--swiss-poster-html--20261203",
+  "modelSlug": "gpt-5-nano",
+  "templateSlug": "swiss-poster-html",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:12:54.850Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 nano · 瑞士网格博物馆特展海报",
+    "en": "GPT-5 nano · Swiss Grid Exhibition Poster"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 114.1s 产出 5.7 KB「瑞士网格博物馆特展海报」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 5.7 KB in 114.1s for Swiss Grid Exhibition Poster, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（5862 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (5862 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  <title>TIME-LAPSE: AI 2022–2026 — Poster</title>\n  <style>\n    /* Swiss/International Typography-inspired poster (no external fonts) */\n    :root {\n      --paper: #f7f2e5;        /* archival paper tone */\n      --ink: #0a0a0a;           /* strong black ink */\n      --accent: #b01212;        /* bold color accent (editorial red) */\n    }\n\n    * { box-sizing: border-box; }\n\n    html, body {\n      height: 100%;\n    }\n\n    body {\n      margin: 0;\n      background: #e8e0d3; /* slight paper tonal background surrounding the poster frame */\n      display: grid;\n      place-items: center;\n      font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;\n      color: var(--ink);\n    }\n\n    /* Poster frame: strict 16:10 frame with archival look */\n    .poster {\n      width: min(1100px, 92vw);\n      aspect-ratio: 16 / 10;\n      background: var(--paper);\n      position: relative;\n      border: 1px solid #000;\n      box-shadow: 0 0 0 1px rgba(0,0,0,.04) inset;\n      overflow: hidden;\n\n      /* Geometric grid overlay: strict asymmetric grid (12 columns x 8 rows) */\n      background-image:\n        linear-gradient(to right, rgba(0,0,0,.08) 1px, transparent 1px),\n        linear-gradient(to bottom, rgba(0,0,0,.08) 1px, transparent 1px);\n      background-size: calc(100% / 12) 100%, 100% calc(100% / 8);\n      background-position: 0 0, 0 0;\n      background-repeat: repeat;\n    }\n\n    /* Left spine / rule: a bold geometric accent line that establishes the asymmetric grid spine */\n    .accent {\n      position: absolute;\n      left: 0;\n      top: 0;\n      bottom: 0;\n      width: 9.5%;          /* spine width relative to frame for a Swiss feel */\n      background: var(--accent);\n      opacity: .92;\n      pointer-events: none;\n      z-index: 0;\n    }\n\n    /* Inner grid container: creates the editorial grid and content flow */\n    .grid {\n      position: relative;\n      height: 100%;\n      width: 100%;\n      display: grid;\n      grid-template-columns: repeat(12, 1fr);\n      grid-template-rows: repeat(8, 1fr);\n      padding: 34px 40px 34px 118px;  /* left gutter accommodates spine; side gutters as in Swiss layouts */\n      gap: 12px;\n      z-index: 1;\n    }\n\n    .grid-item {\n      color: var(--ink);\n    }\n\n    /* Typographic hierarchy (Swiss style: bold editorial) */\n    .title {\n      grid-column: 2 / span 9;    /* spans most of the width, starting after spine gutter */\n      grid-row: 1 / span 2;\n      font-weight: 900;\n      font-size: clamp(28px, 5vw, 72px);\n      line-height: 0.95;\n      text-transform: uppercase;\n      letter-spacing: 2px;\n    }\n\n    .subtitle {\n      grid-column: 2 / span 6;\n      grid-row: 3;\n      font-weight: 700;\n      font-size: clamp(12px, 2.8vw, 20px);\n      letter-spacing: .5px;\n      color: var(--ink);\n    }\n\n    .dates {\n      grid-column: 2 / span 4;\n      grid-row: 4;\n      font-size: 14px;\n      font-weight: 600;\n      padding-left: 8px;\n      border-left: 4px solid #111;\n    }\n\n    .excerpt {\n      grid-column: 2 / span 6;\n      grid-row: 5;\n      font-size: 14px;\n      line-height: 1.5;\n    }\n\n    .metaPanel {\n      grid-column: 9 / span 4;\n      grid-row: 2 / span 3;\n      align-self: start;\n      padding-left: 14px;\n      font-size: 12.5px;\n      line-height: 1.6;\n      color: var(--ink);\n    }\n\n    .metaPanel .label {\n      font-weight: 700;\n      text-transform: uppercase;\n      font-size: 9px;\n      letter-spacing: 1.8px;\n      display: block;\n      margin-bottom: 6px;\n    }\n\n    .axisNote {\n      grid-column: 2 / span 7;\n      grid-row: 7;\n      font-size: 11px;\n      color: var(--ink);\n      opacity: .9;\n      letter-spacing: .6px;\n    }\n\n    .credit {\n      grid-column: 9 / span 3;\n      grid-row: 7;\n      font-size: 11px;\n      text-transform: uppercase;\n      letter-spacing: .8px;\n      align-self: end;\n      justify-self: end;\n      padding-right: 6px;\n      opacity: .9;\n    }\n\n    /* Small responsive tweak for narrower viewports */\n    @media (max-width: 900px) {\n      .accent { width: 6%; }\n      .grid { padding: 28px 24px 28px 86px; }\n      .title { font-size: 38px; }\n      .dates { border-left-width: 3px; }\n    }\n  </style>\n</head>\n<body>\n  <section class=\"poster\" aria-label=\"TIME-LAPSE: AI 2022–2026 poster\">\n    <div class=\"accent\" aria-hidden=\"true\"></div>\n\n    <div class=\"grid\" role=\"grid\" aria-label=\"Grid content for Swiss-style poster\">\n      <h1 class=\"title grid-item\" style=\"grid-column: 2 / span 9; grid-row: 1 / span 2;\">\n        TIME-LAPSE: AI 2022–2026\n      </h1>\n\n      <div class=\"subtitle grid-item\" style=\"grid-column: 2 / span 6; grid-row: 3;\">\n        中文副题：算法延时特展\n      </div>\n\n      <div class=\"dates grid-item\" style=\"grid-column: 2 / span 4; grid-row: 4;\">\n        Exhibition dates: 2022.11.01 – 2026.12.31\n      </div>\n\n      <div class=\"excerpt grid-item\" style=\"grid-column: 2 / span 6; grid-row: 5;\">\n        A retrospective exploring time-based AI systems, algorithmic temporality, and the intersection of computation and craft.\n      </div>\n\n      <aside class=\"metaPanel grid-item\" style=\"grid-column: 9 / span 4; grid-row: 2 / span 3;\">\n        <span class=\"label\">Gallery</span>\n        <div>Archivum Time Repository</div>\n        <div>Address: 42 Grid Street, City</div>\n        <div style=\"margin-top:6px;\">Curator: Dr. Mei Chen</div>\n        <div>Designer: Studio S</div>\n      </aside>\n\n      <div class=\"axisNote grid-item\" style=\"grid-column: 2 / span 7; grid-row: 7;\">\n        Coordinates adhere to a strict modular grid; alignments reflect the archival editorial system.\n      </div>\n\n      <div class=\"credit grid-item\" style=\"grid-column: 9 / span 3; grid-row: 7;\">\n        Edition: 1 of 1\n      </div>\n    </div>\n  </section>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "270315329f6e8ac8e36d5378382fc42aea61ac99e5895d944a67d47a7d3b1e71",
+    "promptSha256": "011041c9b4173c603571bcd75e2750d2beae701132d5b324fd2322ccc2f7416c",
+    "sizeBytes": 5862,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/27/03/270315329f6e8ac8e36d5378382fc42aea61ac99e5895d944a67d47a7d3b1e71",
+    "requestedModel": "gpt-5-nano-2025-08-07",
+    "returnedModel": "gpt-5-nano-2025-08-07",
+    "providerRequestId": "req_e2ae83c7941542d0989a517c0530173f",
+    "providerResponseId": "chatcmpl-EqsRqTdYKpYHfujKngAKlO1cY7qeC",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 114097,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "9h1vrvnVZqvh/j3zW3YIU7wiO/q4YevDJEPWywxqdxaOl/Duv1/C1fmIlSJxT9Kgd9ifLb9Q6dChkYS4rPm0Bw=="
+  }
+}

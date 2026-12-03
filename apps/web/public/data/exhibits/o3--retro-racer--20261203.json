@@ -1,0 +1,43 @@
+{
+  "id": "o3--retro-racer--20261203",
+  "modelSlug": "o3",
+  "templateSlug": "retro-racer",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:05:19.466Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "o3 · 八十年代单文件街机赛车",
+    "en": "o3 · 1980s Single-File Arcade Racer"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 16.1s 产出 6.3 KB「八十年代单文件街机赛车」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 6.3 KB in 16.1s for 1980s Single-File Arcade Racer, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（6464 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (6464 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Retro 80s Highway Racer</title>\n<style>\n    html,body{\n        margin:0;\n        background:#000;\n        overflow:hidden;\n        font-family:Courier, monospace;\n        color:#0f0;\n    }\n    #hud{\n        position:absolute;\n        top:8px;left:8px;\n        font-size:20px;\n        line-height:24px;\n        pointer-events:none;\n        text-shadow:0 0 4px #0f0;\n    }\n    #gameover{\n        position:absolute;\n        inset:0;\n        display:flex;\n        align-items:center;\n        justify-content:center;\n        flex-direction:column;\n        background:rgba(0,0,0,.8);\n        color:#ff0;\n        font-size:32px;\n        font-weight:bold;\n        text-shadow:0 0 6px #ff0;\n        visibility:hidden;\n    }\n    canvas{display:block;margin:0 auto;}\n</style>\n</head>\n<body>\n<canvas id=\"c\" width=\"400\" height=\"600\"></canvas>\n\n<div id=\"hud\">\n    SCORE&nbsp;<span id=\"score\">0</span><br>\n    SPEED&nbsp;<span id=\"spd\">0</span>\n</div>\n\n<div id=\"gameover\">\n    <div>CRASH !!!</div>\n    <div style=\"font-size:18px;margin-top:16px;\">Press ENTER to Restart</div>\n</div>\n\n<script>\n/* ==== BASIC CONSTANTS ==================================================== */\nconst canvas = document.getElementById('c');\nconst ctx     = canvas.getContext('2d');\n\nconst W = canvas.width;\nconst H = canvas.height;\n\nconst ROAD_W      = 260;      // width of grey asphalt\nconst LANE_W      = ROAD_W/3; // three lanes\nconst ROAD_X      = (W-ROAD_W)/2;\nconst CAR_W       = 40;\nconst CAR_H       = 70;\nconst LINE_H      = 40;\nconst LINE_GAP    = 30;\n\nconst ACCEL       = 0.15;     // acceleration when UP pressed\nconst BRAKE       = 0.25;     // decel when DOWN pressed\nconst MAX_SPEED   = 18;       // \"units\" per frame\nconst MIN_SPEED   = 4;\n\n/* ==== HUD ELEMENTS ======================================================= */\nconst scoreEl = document.getElementById('score');\nconst spdEl   = document.getElementById('spd');\nconst overEl  = document.getElementById('gameover');\n\n/* ==== GAME STATE ========================================================= */\nlet player;\nlet lines;\nlet enemies;\nlet keys;\nlet speed;\nlet score;\nlet playing = true;\nlet lastTime=0;\n\n/* ==== OBJECT FACTORIES =================================================== */\nfunction newPlayer(){\n    return {\n        x: ROAD_X + LANE_W*1 + (LANE_W-CAR_W)/2, // start middle lane\n        y: H - CAR_H - 20,\n        w: CAR_W,\n        h: CAR_H,\n        color:'#e22'\n    };\n}\n\nfunction newEnemy(lane, offsetY= -CAR_H){\n    return {\n        x: ROAD_X + LANE_W*lane + (LANE_W-CAR_W)/2,\n        y: offsetY,\n        w: CAR_W,\n        h: CAR_H,\n        color: ['#39f','#fc3','#f3f','#3ff','#f66'][Math.floor(Math.random()*5)]\n    };\n}\n\nfunction init(){\n    player = newPlayer();\n    lines = [];\n    for(let y=-LINE_H; y<H+LINE_H; y+=LINE_H+LINE_GAP){\n        lines.push({x:W/2-5,y});\n    }\n    enemies=[];\n    keys = {ArrowLeft:false,ArrowRight:false,ArrowUp:false,ArrowDown:false};\n    speed = 8;\n    score = 0;\n    playing = true;\n    overEl.style.visibility='hidden';\n    window.requestAnimationFrame(loop);\n}\n\n/* ==== INPUT HANDLERS ===================================================== */\nwindow.addEventListener('keydown',e=>{\n    if(playing){\n        if(keys.hasOwnProperty(e.code)) keys[e.code]=true;\n    }else if(e.code==='Enter'){\n        init();\n    }\n});\nwindow.addEventListener('keyup',e=>{\n    if(keys.hasOwnProperty(e.code)) keys[e.code]=false;\n});\n\n/* ==== MAIN LOOP ========================================================== */\nfunction loop(timestamp){\n    const dt = (timestamp-lastTime)||16;\n    lastTime = timestamp;\n    if(!playing) return;\n\n    update(dt/16); // normalize to ~60fps units\n    render();\n    window.requestAnimationFrame(loop);\n}\n\n/* ==== UPDATE ============================================================= */\nfunction update(step){\n    // speed changes\n    if(keys.ArrowUp)   speed = Math.min(speed+ACCEL*step, MAX_SPEED);\n    else               speed = Math.max(speed-0.05*step, MIN_SPEED); // friction\n    if(keys.ArrowDown) speed = Math.max(speed-BRAKE*step, MIN_SPEED);\n\n    // left / right\n    let dx = 0;\n    if(keys.ArrowLeft)  dx = -7*step;\n    if(keys.ArrowRight) dx =  7*step;\n    player.x = Math.max(ROAD_X, Math.min(player.x+dx, ROAD_X+ROAD_W-player.w));\n\n    // move road lines\n    for(let l of lines){\n        l.y += speed*step;\n        if(l.y > H) l.y = -LINE_H - LINE_GAP;\n    }\n\n    // spawn enemies\n    if(enemies.length<6 && Math.random()<0.02*step){\n        let lane = Math.floor(Math.random()*3);\n        // ensure not spawning directly over another enemy\n        if(!enemies.some(e=> e.lane===lane && e.y<150)){\n            let e=newEnemy(lane);\n            e.lane=lane;\n            enemies.push(e);\n        }\n    }\n\n    // move enemies & check collisions\n    for(let i=enemies.length-1;i>=0;i--){\n        let e=enemies[i];\n        e.y += speed*step;\n        if(e.y > H+CAR_H) enemies.splice(i,1); // passed\n        // collision\n        if(rectHit(player,e)){\n            playing=false;\n            overEl.style.visibility='visible';\n        }\n    }\n\n    // score increases with distance\n    score += speed*step*0.5;\n    scoreEl.textContent = Math.floor(score).toString().padStart(6,'0');\n    spdEl.textContent   = Math.floor(speed*10).toString(); // pseudo km/h\n}\n\nfunction rectHit(a,b){\n    return !(a.x+a.w < b.x || a.x > b.x+b.w || a.y+a.h < b.y || a.y > b.y+b.h);\n}\n\n/* ==== RENDER ============================================================= */\nfunction render(){\n    // clear\n    ctx.fillStyle='#060';\n    ctx.fillRect(0,0,W,H);\n\n    // road\n    ctx.fillStyle='#444';\n    ctx.fillRect(ROAD_X,0,ROAD_W,H);\n\n    // roadside glow\n    ctx.fillStyle='#0a0';\n    ctx.fillRect(ROAD_X-6,0,6,H);\n    ctx.fillRect(ROAD_X+ROAD_W,0,6,H);\n\n    // dashed center lines\n    ctx.fillStyle='#fff';\n    for(let l of lines){\n        ctx.fillRect(l.x,l.y,10,LINE_H);\n    }\n\n    // enemies\n    for(let e of enemies){\n        drawCar(e);\n    }\n\n    // player\n    drawCar(player,true);\n}\n\nfunction drawCar(car,isPlayer=false){\n    // body\n    ctx.fillStyle=car.color;\n    ctx.fillRect(car.x,car.y,car.w,car.h);\n\n    // windshield\n    ctx.fillStyle=isPlayer?'#0ff':'#fff';\n    ctx.fillRect(car.x+6,car.y+10,car.w-12,car.h/4);\n\n    // rear window\n    ctx.fillRect(car.x+6,car.y+car.h-18,car.w-12,8);\n}\n\n/* ==== START ============================================================== */\ninit();\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "d96bb6d73ec72efa6fb26d06ff6b1de0f4b6175b5d04ff2f6538673e41d53a48",
+    "promptSha256": "00a31e51b0921fa90ed43eee21f0fe79f773e64b28f9e90eb4fbcccdbd12b1df",
+    "sizeBytes": 6464,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/d9/6b/d96bb6d73ec72efa6fb26d06ff6b1de0f4b6175b5d04ff2f6538673e41d53a48",
+    "requestedModel": "o3-2025-04-16",
+    "returnedModel": "o3-2025-04-16",
+    "providerRequestId": "req_badadef68e824648986fb4e6060ca69b",
+    "providerResponseId": "chatcmpl-EqsM5dhuIuMgQyuGrw7JPp6qNLfx9",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 16149,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "fSMNYfkoJfgwjNBKAEFLv5jZR8v2r50hBJKiO+HdqvG0aNwL/bcYS5AXefDwfgAC1Gi/ASjhV/yO07WyC85FCw=="
+  }
+}

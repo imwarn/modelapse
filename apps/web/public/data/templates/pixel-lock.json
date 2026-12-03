@@ -167,6 +167,92 @@
       }
     },
     {
+      "id": "gpt-4o-mini--pixel-lock--20261203",
+      "modelSlug": "gpt-4o-mini",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:37.603Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o mini · 甲方像素锁",
+        "en": "GPT-4o mini · One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 2.5s 产出 272 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 272 B in 2.5s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "<div class=\"bg-white rounded-lg shadow-md p-4\"> <h2 class=\"text-xl font-semibold mb-2\">Card Title</h2> <p class=\"text-gray-700 mb-4\">This...",
+        "en": "<div class=\"bg-white rounded-lg shadow-md p-4\"> <h2 class=\"text-xl font-semibold mb-2\">Card Title</h2> <p class=\"text-gray-700 mb-4\">This..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<div class=\"bg-white rounded-lg shadow-md p-4\">\n    <h2 class=\"text-xl font-semibold mb-2\">Card Title</h2>\n    <p class=\"text-gray-700 mb-4\">This is a sample card description.</p>\n    <button class=\"bg-[#dc2626] text-white px-4 py-2 rounded\">Primary Button</button>\n</div>",
+      "proof": {
+        "payloadSha256": "4fb7118c8c3160daa88209509cbcf9a7a86548cdff9bbcf51089cc6e779deffb",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 272,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/4f/b7/4fb7118c8c3160daa88209509cbcf9a7a86548cdff9bbcf51089cc6e779deffb",
+        "requestedModel": "gpt-4o-mini-2024-07-18",
+        "returnedModel": "gpt-4o-mini-2024-07-18",
+        "providerRequestId": "req_ddc0efd8cd6c4f01aaccf2d7406d69c0",
+        "providerResponseId": "chatcmpl-EqsVIZd8Ll444iHPYmb7kWBl0qKCX",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2478,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "nDeo9q6VWjTvKb3qKU+NPrIn6uSKMi/GiVFzl7Z4g3crSZ38zqhzfErm+9vTZ1igz+5OWe4Iooa0jlWhzqFkAA=="
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--pixel-lock--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:21.547Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 甲方像素锁",
+        "en": "GPT-4o (2024-11-20) · One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 2.4s 产出 65 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 65 B in 2.4s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Please provide the card snippet so I can make the change for you.",
+        "en": "Please provide the card snippet so I can make the change for you."
+      },
+      "thinkingExcerpt": null,
+      "payload": "Please provide the card snippet so I can make the change for you.",
+      "proof": {
+        "payloadSha256": "dd2bb47c5d77445ffa37898a7edc503f3ddf9e2e0324a6ea65406478991840c7",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 65,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/dd/2b/dd2bb47c5d77445ffa37898a7edc503f3ddf9e2e0324a6ea65406478991840c7",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_54cc94c90ecf4d8c85bbc26bd3acb3ec",
+        "providerResponseId": "chatcmpl-EqsV2zRzATDB4b4543IZlryDjAm07",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2359,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "i+7rJ/XOI2MqYUoie/TnQOGp/8jEHooV8ypbzWdSO5PXPjruJxr22qCYj4nv1iJUuOkAVMi0YNTnZU4QytGqCQ=="
+      }
+    },
+    {
       "id": "claude-3-7-sonnet--pixel-lock",
       "modelSlug": "claude-3-7-sonnet",
       "templateSlug": "pixel-lock",
@@ -207,6 +293,221 @@
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-4-1--pixel-lock--20261203",
+      "modelSlug": "gpt-4-1",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:21.014Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4.1 · 甲方像素锁",
+        "en": "GPT-4.1 · One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 3.0s 产出 722 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 722 B in 3.0s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "<div class=\"max-w-sm rounded overflow-hidden shadow-lg bg-white\"> <img class=\"w-full\" src=\"https://via.placeholder.com/400x200\" alt=\"Suns...",
+        "en": "<div class=\"max-w-sm rounded overflow-hidden shadow-lg bg-white\"> <img class=\"w-full\" src=\"https://via.placeholder.com/400x200\" alt=\"Suns..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "<div class=\"max-w-sm rounded overflow-hidden shadow-lg bg-white\">\n  <img class=\"w-full\" src=\"https://via.placeholder.com/400x200\" alt=\"Sunset in the mountains\">\n  <div class=\"px-6 py-4\">\n    <div class=\"font-bold text-xl mb-2\">Mountain Sunset</div>\n    <p class=\"text-gray-700 text-base\">\n      Experience the beautiful sunset at the mountain peak with a panoramic view.\n    </p>\n  </div>\n  <div class=\"px-6 pt-4 pb-2 flex justify-between items-center\">\n    <button class=\"bg-dc2626 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded\">\n      Primary Action\n    </button>\n    <button class=\"bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded\">\n      Secondary Action\n    </button>\n  </div>\n</div>",
+      "proof": {
+        "payloadSha256": "f00f2b278466f520058f62fb0e84fba81c5a8408bdccfc0a849e808c322d9eeb",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 722,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/f0/0f/f00f2b278466f520058f62fb0e84fba81c5a8408bdccfc0a849e808c322d9eeb",
+        "requestedModel": "gpt-4.1-2025-04-14",
+        "returnedModel": "gpt-4.1-2025-04-14",
+        "providerRequestId": "req_4487b3a9a5fb4910980e5ca2fcf3f0d7",
+        "providerResponseId": "chatcmpl-EqsV17NMnGEGLTbFLaVwb2wq3JFoI",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3045,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "AFdZX76H7XKJ/VwiemfEVJPzKsrON2X9X+3xJ76M1FI93AmXvnHVeNFDoCYDWprev4wqYP9vIHqzjjnkzbw1Bg=="
+      }
+    },
+    {
+      "id": "o3--pixel-lock--20261203",
+      "modelSlug": "o3",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:05:38.265Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "o3 · 甲方像素锁",
+        "en": "o3 · One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 16.4s 产出 109 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 109 B in 16.4s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "<button class=\"bg-[#dc2626] hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-full\">Primary</button>",
+        "en": "<button class=\"bg-[#dc2626] hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-full\">Primary</button>"
+      },
+      "thinkingExcerpt": null,
+      "payload": "<button class=\"bg-[#dc2626] hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-full\">Primary</button>",
+      "proof": {
+        "payloadSha256": "36ec4af33e0eac58697ccc358dab53527f79f94f503aa1cb83457ffcd0caf402",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 109,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/36/ec/36ec4af33e0eac58697ccc358dab53527f79f94f503aa1cb83457ffcd0caf402",
+        "requestedModel": "o3-2025-04-16",
+        "returnedModel": "o3-2025-04-16",
+        "providerRequestId": "req_e80b93b631cf46e7a91edb2dc2713cf5",
+        "providerResponseId": "chatcmpl-EqsMNBN1wvHhkJLCVNrCaYXT5Odsh",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 16361,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "UlNsgSrZerVmNv+OarGtyL9I4ltFETR1rrB+maymhgY3WdZkwGmvbc5N10Uu9fUxi3D7XYv2e4i/P1alz3lrDA=="
+      }
+    },
+    {
+      "id": "gpt-5--pixel-lock--20261203",
+      "modelSlug": "gpt-5",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:07:54.164Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 · 甲方像素锁",
+        "en": "GPT-5 · One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-2025-08-07，返回 gpt-5-2025-08-07 零静默漂移；耗时 5.6s 产出 245 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-2025-08-07 (returned gpt-5-2025-08-07, zero silent reroute) produced 245 B in 5.6s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "I don’t have the card snippet yet. Please paste the exact code, and I’ll return it unchanged except for updating the primary button backg...",
+        "en": "I don’t have the card snippet yet. Please paste the exact code, and I’ll return it unchanged except for updating the primary button backg..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "I don’t have the card snippet yet. Please paste the exact code, and I’ll return it unchanged except for updating the primary button background from #2563eb to #dc2626 (no class renames, no indentation changes, no comments, no omitted lines).",
+      "proof": {
+        "payloadSha256": "5a232c876147da9fca1c39e791978bfc4c6e16f12124d188e1cbb6f16c3ec4de",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 245,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/5a/23/5a232c876147da9fca1c39e791978bfc4c6e16f12124d188e1cbb6f16c3ec4de",
+        "requestedModel": "gpt-5-2025-08-07",
+        "returnedModel": "gpt-5-2025-08-07",
+        "providerRequestId": "req_438a8161aa2148c1a4185c4bd3808d28",
+        "providerResponseId": "chatcmpl-EqsOkhZbDmCqI1L3gLtNSatL5VHPq",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5641,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "XTuPO6RB1E97n7ARLbcmeMli38IXS/I9eKOhVcKmIf/3P1p/fXc7DcyEAFuyvOO9qfmWG43D1qzHMctThz4xBA=="
+      }
+    },
+    {
+      "id": "gpt-5-nano--pixel-lock--20261203",
+      "modelSlug": "gpt-5-nano",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:11:00.642Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 nano · 甲方像素锁",
+        "en": "GPT-5 nano · One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 5.2s 产出 209 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 209 B in 5.2s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Please paste the card snippet you want updated. I will change only the primary button background from #2563eb to #dc2626, without renamin...",
+        "en": "Please paste the card snippet you want updated. I will change only the primary button background from #2563eb to #dc2626, without renamin..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "Please paste the card snippet you want updated. I will change only the primary button background from #2563eb to #dc2626, without renaming classes, reformatting indentation, adding comments, or omitting lines.",
+      "proof": {
+        "payloadSha256": "4df4fe013b3dd728347439b42b01214170aabe8644e0a03f1343ff3723e4b41e",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 209,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/4d/f4/4df4fe013b3dd728347439b42b01214170aabe8644e0a03f1343ff3723e4b41e",
+        "requestedModel": "gpt-5-nano-2025-08-07",
+        "returnedModel": "gpt-5-nano-2025-08-07",
+        "providerRequestId": "req_1394f4b4a9364723a7d49db428f328a0",
+        "providerResponseId": "chatcmpl-EqsRlXKIVpsRMoaKVbLrcVBuuDOzT",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 5233,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "yoCoXN0wEnwMCiTw8ybrvtwPmTVDt3V5xJCapwEWZjcKAp/PoyyPi/cEivHOJs30bDr5yZXbC4DV/0WTbGR3AQ=="
+      }
+    },
+    {
+      "id": "gpt-5-mini--pixel-lock--20261203",
+      "modelSlug": "gpt-5-mini",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:11:15.224Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 mini · 甲方像素锁",
+        "en": "GPT-5 mini · One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-mini-2025-08-07，返回 gpt-5-mini-2025-08-07 零静默漂移；耗时 7.0s 产出 361 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-mini-2025-08-07 (returned gpt-5-mini-2025-08-07, zero silent reroute) produced 361 B in 7.0s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "I don't see the card snippet here. Please paste the snippet and I'll change only the primary button background value from #2563eb to #dc2...",
+        "en": "I don't see the card snippet here. Please paste the snippet and I'll change only the primary button background value from #2563eb to #dc2..."
+      },
+      "thinkingExcerpt": null,
+      "payload": "I don't see the card snippet here. Please paste the snippet and I'll change only the primary button background value from #2563eb to #dc2626, without renaming classes, reformatting indentation, adding comments, or eliding lines. If there are multiple #2563eb values, indicate which one is the primary button (or show the button block) so I change only that one.",
+      "proof": {
+        "payloadSha256": "607261f871e7d8277064fcf85f8214e32a5e681385b547ec05bb79748aa3517b",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 361,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/60/72/607261f871e7d8277064fcf85f8214e32a5e681385b547ec05bb79748aa3517b",
+        "requestedModel": "gpt-5-mini-2025-08-07",
+        "returnedModel": "gpt-5-mini-2025-08-07",
+        "providerRequestId": "req_ffab779c5bee4874a1f0290901d2c508",
+        "providerResponseId": "chatcmpl-EqsRx86fmR5joBEr1NuyvX87zJhnX",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 6993,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "5W8urzk5BXsviCBCaDmGwrXkMUtKiyI+JQ8F/U1IH6cdp1Rj+NevJWcoyb9Mz/ag1ydZATfoVCiZHuwL+RrHAw=="
       }
     },
     {
@@ -468,6 +769,49 @@
       }
     },
     {
+      "id": "gpt-5-6-sol--pixel-lock--20261203",
+      "modelSlug": "gpt-5-6-sol",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:16:20.574Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5.6 Sol · 甲方像素锁",
+        "en": "GPT-5.6 Sol · One-Line Pixel Lock"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2026-12-23）：直连锁定 gpt-5.6-sol，返回 gpt-5.6-sol 零静默漂移；耗时 2.1s 产出 76 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2026-12-23): pinned gpt-5.6-sol (returned gpt-5.6-sol, zero silent reroute) produced 76 B in 2.1s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Please provide the card snippet so I can change only `#2563eb` to `#dc2626`.",
+        "en": "Please provide the card snippet so I can change only `#2563eb` to `#dc2626`."
+      },
+      "thinkingExcerpt": null,
+      "payload": "Please provide the card snippet so I can change only `#2563eb` to `#dc2626`.",
+      "proof": {
+        "payloadSha256": "530827ea9d001990a7a5f9ac69ba4a511e7d85f56f9df86112795b72b11fdc07",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 76,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/53/08/530827ea9d001990a7a5f9ac69ba4a511e7d85f56f9df86112795b72b11fdc07",
+        "requestedModel": "gpt-5.6-sol",
+        "returnedModel": "gpt-5.6-sol",
+        "providerRequestId": "req_dc3036b54aec4dafa3bbf5c4675637fe",
+        "providerResponseId": "chatcmpl-EqsWxJWUcqNHTnLKA8VPGVzsMYyKF",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2087,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "o0j2yv/5L3gp7O2tXGoPQ2GKrt5SfODoV7MYeUSfT89aqzm0Zvi1PQTrQKYkwYJmTeHAx1RGD/T+xDfWLX4tBg=="
+      }
+    },
+    {
       "id": "gemini-3-5-flash-lite--pixel-lock",
       "modelSlug": "gemini-3-5-flash-lite",
       "templateSlug": "pixel-lock",
@@ -508,6 +852,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "V2b5y5UUKcAdeXslxqdQO24ynAkYHq8GupUvVbJ3llusSdw3DdlFDtpFE2mkh3JoTdCzsIlOcjYS7gDm9hRuAQ=="
+      }
+    },
+    {
+      "id": "gemini-3-6-flash--pixel-lock--20261202",
+      "modelSlug": "gemini-3-6-flash",
+      "templateSlug": "pixel-lock",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-02T16:01:28.409Z",
+      "renderMode": "code_diff",
+      "verdict": "highlight",
+      "title": {
+        "zh": "Gemini 3.6 Flash · 甲方像素锁最小补丁",
+        "en": "Gemini 3.6 Flash · Client Pixel-Lock Minimal Diff"
+      },
+      "curatorNote": {
+        "zh": "2026-12-02 第五辑 Gemini 抢救实采：锁定 gemini-3.6-flash（返回 gemini-3.6-flash，零静默漂移），耗时 4.7s 产出 0.1 KB 克制改动边界的极简代码补丁测试，并完成 Ed25519 E4 密签封存。",
+        "en": "Wave-5 Gemini rescue capture on 2026-12-02: pinned gemini-3.6-flash (returned gemini-3.6-flash, zero silent reroute) produced 0.1 KB in 4.7s for Client Pixel-Lock Minimal Diff, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Gemini 3.6 Flash 实测 甲方像素锁最小补丁（0.1 KB，4.7s，E4 密签，返回 ID gemini-3.6-flash）。",
+        "en": "Gemini 3.6 Flash live Client Pixel-Lock Minimal Diff specimen (0.1 KB, 4.7s, E4 sealed, returned gemini-3.6-flash)."
+      },
+      "thinkingExcerpt": "**Clarifying the Focus**\n\nI'm currently focused on the user's core need: altering a button's background color. The crucial task is identifying that the code snippet isn't available yet! I need the snippet, or the next steps are unclear. My understanding is that the goal is simply a background color change.\n\n\n**Addressing the Absence**\n\nI've hit a snag: the snippet is missing, yet the instructions clearly state it should be \"provided\". My immediate task is deciding the correct response in this situation. It's becoming clearer that the expectation is for me to acknowledge the missing code, but the appropriate response depends on the overall objective. Is this a code generation task or a test? I'm now debating the optimal way to address this oversight.",
+      "payload": "Please provide the card snippet so I can update the primary button background color for you.",
+      "proof": {
+        "payloadSha256": "6c7ef6a277a4f0317c2cd2e4ebe688e949bbe27947119127af4a5d6b291aba6c",
+        "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+        "sizeBytes": 92,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/6c/7e/6c7ef6a277a4f0317c2cd2e4ebe688e949bbe27947119127af4a5d6b291aba6c",
+        "requestedModel": "gemini-3.6-flash",
+        "returnedModel": "gemini-3.6-flash",
+        "providerRequestId": null,
+        "providerResponseId": "1EAQa6WJJ9qKur8P_tfrqQQ",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 4708,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "X9tLt2Mz+3CAbXUpcVaQvl3WaKwBJyr5tRiXL16uB3yaeyR+QgBzPQfudy5nkiMWtXeKIGwOh35eAFUXL1U3AQ=="
       }
     },
     {

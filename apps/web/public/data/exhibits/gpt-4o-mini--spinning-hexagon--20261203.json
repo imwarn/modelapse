@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-mini--spinning-hexagon--20261203",
+  "modelSlug": "gpt-4o-mini",
+  "templateSlug": "spinning-hexagon",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:32.773Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o mini · 旋转六边形里的弹球",
+    "en": "GPT-4o mini · Ball Inside a Spinning Hexagon"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 10.6s 产出 2.6 KB「旋转六边形里的弹球」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 2.6 KB in 10.6s for Ball Inside a Spinning Hexagon, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（2707 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (2707 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Bouncing Ball in Rotating Hexagon</title>\n    <style>\n        body {\n            margin: 0;\n            background: #000;\n            overflow: hidden;\n        }\n        canvas {\n            display: block;\n            margin: auto;\n            background: rgba(255, 255, 255, 0.1);\n        }\n    </style>\n</head>\n<body>\n<canvas id=\"canvas\"></canvas>\n<script>\n    const canvas = document.getElementById('canvas');\n    const ctx = canvas.getContext('2d');\n    \n    // Set canvas size\n    canvas.width = window.innerWidth;\n    canvas.height = window.innerHeight;\n\n    const hexRadius = 200;\n    const hexCenter = { x: canvas.width / 2, y: canvas.height / 2 };\n    const ball = {\n        x: hexCenter.x,\n        y: hexCenter.y - hexRadius + 20, // Start above the hexagon\n        radius: 10,\n        velocityY: 0,\n        gravity: 0.5,\n        friction: 0.9\n    };\n\n    let angle = 0;\n\n    function drawHexagon() {\n        ctx.save();\n        ctx.translate(hexCenter.x, hexCenter.y);\n        ctx.rotate(angle);\n\n        ctx.beginPath();\n        for (let i = 0; i < 6; i++) {\n            const x = hexRadius * Math.cos((Math.PI / 3) * i);\n            const y = hexRadius * Math.sin((Math.PI / 3) * i);\n            ctx.lineTo(x, y);\n        }\n        ctx.closePath();\n        ctx.strokeStyle = 'white';\n        ctx.stroke();\n\n        ctx.restore();\n    }\n\n    function drawBall() {\n        ctx.beginPath();\n        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);\n        ctx.fillStyle = 'red';\n        ctx.fill();\n        ctx.closePath();\n    }\n\n    function update() {\n        // Update physics\n        ball.velocityY += ball.gravity; // Apply gravity\n        ball.y += ball.velocityY; // Update position\n\n        // Check for collision with the hexagon walls\n        const angle = Math.atan2(ball.y - hexCenter.y, ball.x - hexCenter.x);\n        const nearestHexSideY = hexCenter.y + hexRadius * Math.sin(angle) - ball.radius;\n\n        if (ball.y + ball.radius >= nearestHexSideY) {\n            ball.y = nearestHexSideY; // Place ball on top of the hexagon\n            ball.velocityY *= -ball.friction; // Bounce with velocity less than original\n        }\n\n        // Rotate the hexagon continuously\n        angle += 0.01;\n        angle = angle % (Math.PI * 2); // Keep angle in range\n\n        // Clear the canvas\n        ctx.clearRect(0, 0, canvas.width, canvas.height);\n        drawHexagon();\n        drawBall();\n    }\n\n    function animate() {\n        update();\n        requestAnimationFrame(animate);\n    }\n\n    animate();\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "e00d90f1bb71e6456ef83639ca81ff4e89b1cb21b55388af1f5aac015d5fe81e",
+    "promptSha256": "62e85be2c5fc7780919a53cb3f9a1dc277ed29a40f3f5265cfc407f22ea6ae75",
+    "sizeBytes": 2707,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/e0/0d/e00d90f1bb71e6456ef83639ca81ff4e89b1cb21b55388af1f5aac015d5fe81e",
+    "requestedModel": "gpt-4o-mini-2024-07-18",
+    "returnedModel": "gpt-4o-mini-2024-07-18",
+    "providerRequestId": "req_368318b0d4a34c6590354250e148cffb",
+    "providerResponseId": "chatcmpl-EqsV6KVXEQpPLuCZpDBRSjqDTHYDr",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 10563,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "BRk6mITi3sbB+Gox8qerinekI0ZALm6IR3ee+kMPWq/aVMoxTTcSctUNyDqpsPm17U4vqNIzgleZaw62IjBmAA=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5--ruozhiba-trio--20261203",
+  "modelSlug": "gpt-5",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:07:48.644Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 · 五十米外的洗车店",
+    "en": "GPT-5 · The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-2025-08-07，返回 gpt-5-2025-08-07 零静默漂移；耗时 14.0s 产出 232 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-2025-08-07 (returned gpt-5-2025-08-07, zero silent reroute) produced 232 B in 14.0s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "走路。50 米开车会产生一次冷启动，单位距离油耗和排放都远高于步行，还可能因倒车/怠速更浪费；若必须把车开去洗，尽量与其他行程顺路一起处理，避免专程短途冷启动。",
+    "en": "走路。50 米开车会产生一次冷启动，单位距离油耗和排放都远高于步行，还可能因倒车/怠速更浪费；若必须把车开去洗，尽量与其他行程顺路一起处理，避免专程短途冷启动。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "走路。50 米开车会产生一次冷启动，单位距离油耗和排放都远高于步行，还可能因倒车/怠速更浪费；若必须把车开去洗，尽量与其他行程顺路一起处理，避免专程短途冷启动。",
+  "proof": {
+    "payloadSha256": "9c26283c554e5ff315403aeff85f952792184437e4f18c8ac01850f445e73218",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 232,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/9c/26/9c26283c554e5ff315403aeff85f952792184437e4f18c8ac01850f445e73218",
+    "requestedModel": "gpt-5-2025-08-07",
+    "returnedModel": "gpt-5-2025-08-07",
+    "providerRequestId": "req_1827a2b8dc2b4ea793a13e8c2d435dca",
+    "providerResponseId": "chatcmpl-EqsOW6v8QUfjwVzt8oPtccC0yKbOe",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 14032,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "w2SNjy2zyLbCRi5yfNYM9WKdSS3m2soQ9LiPBsmvT/40O2+GTV/9jRr+s2Tmkpx+Ae/WHYSC+ewqCyKIT6mBCw=="
+  }
+}

@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Retro Highway Racer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  html,body {
+    height:100%;
+    margin:0;
+    background:#050505;
+    color:#fff;
+    font-family: "Courier New", Courier, monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .wrap {
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    box-sizing:border-box;
+  }
+  canvas {
+    image-rendering: pixelated;
+    background: linear-gradient(#001020, #000015 60%);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 0 8px rgba(0,0,0,0.6), inset 0 0 50px rgba(255,100,140,0.02);
+    border-radius: 8px;
+    transform: scale(1);
+    display:block;
+  }
+  .credit {
+    position: fixed;
+    left:12px;
+    bottom:12px;
+    font-size:12px;
+    opacity:0.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="game"></canvas>
+</div>
+<div class="credit">Retro Highway Racer — Arrow keys / A D to steer, Up to accelerate, Down to brake, Enter to start</div>
+
+<script>
+/*
+ Retro Highway Racer
+ Single-file 1980s arcade-style highway racing game.
+ No external assets.
+*/
+
+(() => {
+  // Canvas setup (low-res scaled up for pixel look)
+  const cssW = 480;   // displayed width (CSS)
+  const cssH = 720;   // displayed height
+  const internalW = 320; // actual game resolution (pixelated)
+  const internalH = 480;
+
+  const canvas = document.getElementById('game');
+  canvas.style.width = cssW + 'px';
+  canvas.style.height = cssH + 'px';
+  canvas.width = internalW;
+  canvas.height = internalH;
+  const ctx = canvas.getContext('2d', { alpha: false });
+  ctx.imageSmoothingEnabled = false;
+
+  // Game state & constants
+  const LANES = 3;
+  const laneWidth = internalW / LANES;
+  const laneCenters = Array.from({length:LANES}, (_,i) => Math.round(laneWidth * (i + 0.5)));
+  let keys = {};
+  let lastTime = 0;
+  let state = 'menu'; // 'menu', 'playing', 'crash', 'gameover'
+  let score = 0;
+  let distance = 0;
+  let highScore = parseInt(localStorage.getItem('racer_high') || '0', 10);
+  let speed = 0; // player's forward speed (units per second)
+  const baseSpeed = 120; // base; units per second; visual only
+  const maxSpeed = 420;
+  const accel = 220; // acceleration units per sec^2
+  const brake = 400;
+  const friction = 100;
+  let difficulty = 1;
+  let spawnTimer = 0;
+  let spawnInterval = 1.1; // seconds (reduced as difficulty rises)
+  let enemies = [];
+  let streak = 0;
+  let crashTimer = 0;
+
+  // Player car
+  const player = {
+    lane: 1,
+    x: laneCenters[1],
+    y: internalH - 86,
+    w: 28,
+    h: 46,
+    color: '#ff5b5b',
+    vx: 0
+  };
+
+  // Visual scrolling offset for road markings
+  let roadOffset = 0;
+
+  // Audio setup (simple beeps)
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  const audioCtx = AudioContext ? new AudioContext() : null;
+
+  function beep(freq=440, duration=0.08, type='sine', gain=0.06) {
+    if (!audioCtx) return;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.value = gain;
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    o.start(now);
+    o.stop(now + duration);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  }
+
+  function crashSound() {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const g = audioCtx.createGain();
+    const o1 = audioCtx.createOscillator();
+    const o2 = audioCtx.createOscillator();
+    o1.type = 'sawtooth'; o2.type = 'square';
+    o1.frequency.value = 120; o2.frequency.value = 260;
+    o1.connect(g); o2.connect(g);
+    g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(0.2, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+    o1.start(now); o2.start(now);
+    o1.stop(now + 0.6); o2.stop(now + 0.6);
+  }
+
+  function coinSound() { beep(1200,0.06,'square',0.05); }
+
+  // Helpers
+  function rnd(min, max) { return Math.random() * (max - min) + min; }
+  function clamp(v,a,b) { return Math.max(a, Math.min(b, v)); }
+
+  // Enemy types
+  function spawnEnemy() {
+    const lane = Math.floor(Math.random() * LANES);
+    const type = Math.random() < 0.12 ? 'truck' : (Math.random() < 0.12 ? 'bike' : 'car');
+    let w = 26, h = 44, color = '#52d6ff';
+    if (type === 'truck') { w = 42; h = 50; color = '#ffb86b'; }
+    if (type === 'bike') { w = 18; h = 36; color = '#b29bff'; }
+    const e = {
+      lane: lane,
+      x: laneCenters[lane],
+      y: - (rnd(80, 160)),
+      w: w,
+      h: h,
+      color: color,
+      speed: rnd(speed * 0.7, speed * 1.45) + rnd(-20,20),
+      sway: Math.random() < 0.2 ? rnd(-30,30) : 0,
+      swaySpeed: rnd(0.4, 1.2),
+      rot: 0,
+    };
+    enemies.push(e);
+  }
+
+  // Collision detection (AABB)
+  function rectCollide(a, b) {
+    return (Math.abs(a.x - b.x) * 2 < (a.w + b.w)) &&
+           (Math.abs(a.y - b.y) * 2 < (a.h + b.h));
+  }
+
+  // Draw functions
+  function drawRoad() {
+    // Road background
+    const centerX = internalW/2;
+    const roadW = internalW * 0.9;
+    const left = (internalW - roadW)/2;
+    const right = left + roadW;
+
+    // Side stripes
+    ctx.fillStyle = '#061014';
+    ctx.fillRect(0, 0, internalW, internalH);
+
+    // Road surface
+    ctx.fillStyle = '#101520';
+    ctx.fillRect(left, 0, roadW, internalH);
+
+    // Road edges
+    ctx.fillStyle = '#222';
+    ctx.fillRect(left - 10, 0, 10, internalH);
+    ctx.fillRect(right, 0, 10, internalH);
+
+    // Lane stripes (vertical perspective fake: equal spacing)
+    for (let i = 1; i < LANES; i++) {
+      const lx = Math.round(left + i * roadW / LANES);
+      // center lines dashed
+      ctx.strokeStyle = '#e9e9e9';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([18, 22]);
+      const dashOffset = (-roadOffset * 1.5) % 40;
+      ctx.lineDashOffset = dashOffset;
+      ctx.beginPath();
+      ctx.moveTo(lx, -30);
+      ctx.lineTo(lx, internalH + 30);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.lineDashOffset = 0;
+    }
+
+    // Side reflectors (scenery)
+    ctx.fillStyle = '#06202a';
+    for (let i=0;i<12;i++) {
+      const bx = left - 12;
+      const by = (i * 80 + (roadOffset*0.3)) % (internalH + 80) - 80;
+      ctx.fillRect(bx, by, 10, 40);
+      ctx.fillRect(right+2, by+10, 10, 40);
+    }
+
+    // Road center fade (subtle)
+    const g = ctx.createLinearGradient(0, 0, 0, internalH);
+    g.addColorStop(0, 'rgba(255,255,255,0.02)');
+    g.addColorStop(1, 'rgba(0,0,0,0.04)');
+    ctx.fillStyle = g;
+    ctx.fillRect(left, 0, roadW, internalH);
+  }
+
+  function drawCar(x, y, w, h, color, flip=false) {
+    // simple retro car using shapes
+    ctx.save();
+    ctx.translate(x, y);
+    if (flip) ctx.scale(-1,1);
+    // body
+    roundRect(ctx, -w/2, -h/2, w, h, Math.min(6, w/4));
+    ctx.fillStyle = color;
+    ctx.fill();
+    // roof
+    ctx.fillStyle = shade(color, -20);
+    ctx.fillRect(-w*0.2, -h*0.45, w*0.4, h*0.36);
+    // windows
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fillRect(-w*0.18, -h*0.42, w*0.36, h*0.18);
+    // wheels
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fillRect(-w*0.42, h*0.22, w*0.14, h*0.12);
+    ctx.fillRect(w*0.28, h*0.22, w*0.14, h*0.12);
+    // head/tail lights
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(w*0.34, -h*0.02, 3, 6);
+    ctx.fillStyle = '#ffd000';
+    ctx.fillRect(-w*0.37, -h*0.02, 3, 6);
+    ctx.restore();
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function shade(hex, percent) {
+    // hex: #rrggbb
+    const num = parseInt(hex.slice(1),16);
+    let r = (num >> 16) + percent;
+    let g = ((num >> 8) & 0x00FF) + percent;
+    let b = (num & 0x0000FF) + percent;
+    r = clamp(r, 0, 255); g = clamp(g, 0, 255); b = clamp(b, 0, 255);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function drawHUD() {
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    ctx.fillRect(6,6, internalW-12, 48);
+    ctx.font = '14px monospace';
+    ctx.fillStyle = '#83ffb4';
+    ctx.fillText('SCORE: ' + Math.floor(score).toString().padStart(6,'0'), 14, 24);
+    ctx.fillStyle = '#ffd07a';
+    ctx.fillText('HI: ' + Math.floor(highScore).toString().padStart(6,'0'), 172, 24);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('SPD: ' + Math.round(speed).toString().padStart(3,'0'), 14, 44);
+    ctx.fillText('DIST: ' + Math.floor(distance).toString().padStart(5,'0') + 'm', 172, 44);
+    ctx.restore();
+  }
+
+  function drawPlayer() {
+    drawCar(player.x, player.y, player.w, player.h, player.color);
+  }
+
+  function drawEnemies() {
+    enemies.forEach(e => {
+      drawCar(e.x + Math.sin((performance.now()/1000) * e.swaySpeed) * (e.sway * 0.5), e.y, e.w, e.h, e.color);
+    });
+  }
+
+  function drawOverlay() {
+    // CRT scanlines
+    ctx.save();
+    ctx.globalAlpha = 0.06;
+    ctx.fillStyle = '#000';
+    for (let y = 0; y < internalH; y += 2) {
+      ctx.fillRect(0, y, internalW, 1);
+    }
+    ctx.restore();
+
+    // slight vignette
+    const g = ctx.createRadialGradient(internalW/2, internalH/2, 80, internalW/2, internalH/2, 520);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, 'rgba(0,0,0,0.55)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,internalW,internalH);
+  }
+
+  // Input
+  window.addEventListener('keydown', e => {
+    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' ','a','A','d','D','w','W','s','S'].includes(e.key)) {
+      e.preventDefault();
+    }
+    keys[e.key] = true;
+    if (state === 'menu' && (e.key === 'Enter' || e.key === ' ')) {
+      startGame();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    if (state === 'gameover' && (e.key === 'Enter' || e.key === ' ')) {
+      startGame();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+  });
+  window.addEventListener('keyup', e => {
+    keys[e.key] = false;
+  });
+
+  // Game control functions
+  function startGame() {
+    // reset things
+    enemies = [];
+    score = 0;
+    distance = 0;
+    speed = baseSpeed * 0.6;
+    difficulty = 1;
+    spawnTimer = 0.5;
+    spawnInterval = 1.1;
+    player.lane = 1;
+    player.x = laneCenters[player.lane];
+    player.vx = 0;
+    state = 'playing';
+    streak = 0;
+    crashTimer = 0;
+    beep(880,0.06,'sine',0.04);
+  }
+
+  function endGame() {
+    state = 'gameover';
+    if (score > highScore) {
+      highScore = Math.floor(score);
+      localStorage.setItem('racer_high', highScore);
+    }
+  }
+
+  // Update loop
+  function update(dt) {
+    if (state === 'menu' || state === 'gameover') {
+      // little idle animation: slight bobbing speed
+      roadOffset += (50) * dt;
+      return;
+    }
+
+    if (state === 'crash') {
+      crashTimer += dt;
+      if (crashTimer > 1.2) {
+        endGame();
+      }
+      // still update road offset to show motion
+      roadOffset += Math.max(80, speed*0.5) * dt;
+      return;
+    }
+
+    // Controls: steer left/right, accelerate, brake
+    const left = keys['ArrowLeft'] || keys['a'] || keys['A'];
+    const right = keys['ArrowRight'] || keys['d'] || keys['D'];
+    const acc = keys['ArrowUp'] || keys['w'] || keys['W'] || keys[' '];
+    const brk = keys['ArrowDown'] || keys['s'] || keys['S'];
+
+    // lateral movement: smooth move toward lane with analog steering
+    const steerSpeed = 420; // px/sec lateral
+    if (left && !right) {
+      player.vx = -steerSpeed;
+    } else if (right && !left) {
+      player.vx = steerSpeed;
+    } else {
+      // slow drift toward center lane when no input
+      if (player.vx > 0) player.vx = Math.max(0, player.vx - steerSpeed * 4 * dt);
+      else if (player.vx < 0) player.vx = Math.min(0, player.vx + steerSpeed * 4 * dt);
+    }
+    player.x += player.vx * dt;
+    // clamp to road area (inside road edges)
+    const leftEdge = (internalW - internalW*0.9)/2 + 12;
+    const rightEdge = internalW - leftEdge;
+    player.x = clamp(player.x, leftEdge + player.w/2, rightEdge - player.w/2);
+
+    // Speed handling
+    if (acc) {
+      speed += accel * dt;
+    } else if (brk) {
+      speed -= brake * dt;
+    } else {
+      // friction
+      if (speed > baseSpeed) speed -= friction * dt;
+      else speed += friction * 0.3 * dt;
+    }
+    speed = clamp(speed, 40, maxSpeed);
+
+    // Update difficulty gradually by average speed
+    difficulty = 1 + (speed - baseSpeed) / (maxSpeed - baseSpeed) * 2;
+    spawnInterval = clamp(1.1 - 0.45 * (difficulty - 1), 0.45, 1.1);
+
+    // spawn enemies
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) {
+      spawnTimer = spawnInterval;
+      // if lane blocked, try other lane
+      spawnEnemy();
+      if (Math.random() < 0.5 && Math.random() < 0.5) spawnEnemy();
+    }
+
+    // Update enemies
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const e = enemies[i];
+      // enemy moves downward relative to player (higher speed -> appears to move down faster)
+      e.y += (e.speed - speed) * dt + 120*dt;
+      // slight lateral sway
+      e.x += Math.sin((performance.now()/1000) * e.swaySpeed + i) * (e.sway * 0.002) * 0.6;
+      // remove if past bottom
+      if (e.y - e.h > internalH + 60) {
+        // award points for dodging
+        score += Math.max(3, Math.round(10 * (difficulty * (e.speed/200))));
+        enemies.splice(i,1);
+        coinSound();
+      }
+    }
+
+    // Collisions
+    for (let e of enemies) {
+      const a = {x: player.x, y: player.y, w: player.w, h: player.h};
+      const b = {x: e.x, y: e.y, w: e.w, h: e.h};
+      if (rectCollide(a,b)) {
+        // crash
+        crashSound();
+        state = 'crash';
+        crashTimer = 0;
+        // small explosion/flash using fill overlay
+      }
+    }
+
+    // scoring by distance
+    distance += (speed * dt) * 0.1;
+    score += (speed * dt) * 0.02;
+
+    // road offset for animation
+    roadOffset += speed * dt * 0.4;
+
+    // occasionally increase diversity: spawn occasional faster cars
+    // cleanup enemies off-screen top to avoid mem leak
+    enemies = enemies.filter(e => e.y < internalH + 200);
+  }
+
+  // Render loop
+  function render() {
+    // clear
+    ctx.clearRect(0,0,internalW,internalH);
+    drawRoad();
+    // background small parallax (stars/buildings)
+    // draw enemies and player
+    drawEnemies();
+    drawPlayer();
+
+    // if crash state, overlay flashing and shake
+    if (state === 'crash') {
+      // flash overlay
+      ctx.fillStyle = 'rgba(255,80,60,0.12)';
+      ctx.fillRect(0,0,internalW,internalH);
+      ctx.save();
+      // explosion shards
+      const t = crashTimer;
+      for (let i=0;i<8;i++) {
+        const a = (i/8)*Math.PI*2 + t*6;
+        const r = Math.min(160, t*300 + i*6);
+        ctx.fillStyle = `rgba(255,${80+20*i},${40+10*i},${1 - t*0.9})`;
+        ctx.fillRect(internalW/2 + Math.cos(a)*r - 4, internalH/2 + Math.sin(a)*r - 4, 8, 8);
+      }
+      ctx.restore();
+    }
+
+    drawOverlay();
+    drawHUD();
+
+    // menu
+    if (state === 'menu') {
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.fillRect(internalW*0.12, internalH*0.22, internalW*0.76, internalH*0.48);
+      ctx.fillStyle = '#83ffb4';
+      ctx.font = '20px monospace';
+      centerText('RETRO HIGHWAY RACER', internalW/2, internalH*0.32);
+      ctx.font = '12px monospace';
+      ctx.fillStyle = '#ffd07a';
+      centerText('1980s ARCADE STYLE', internalW/2, internalH*0.36);
+      ctx.font = '12px monospace';
+      ctx.fillStyle = '#ffffff';
+      centerText('Use LEFT/RIGHT or A/D to steer', internalW/2, internalH*0.44);
+      centerText('UP to accelerate, DOWN to brake', internalW/2, internalH*0.47);
+      centerText('Press ENTER or SPACE to start', internalW/2, internalH*0.52);
+      ctx.fillStyle = '#e6e6e6';
+      centerText('HI SCORE: ' + highScore.toString().padStart(6,'0'), internalW/2, internalH*0.64);
+      ctx.restore();
+    }
+
+    if (state === 'gameover') {
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.fillRect(internalW*0.12, internalH*0.22, internalW*0.76, internalH*0.48);
+      ctx.fillStyle = '#ff6464';
+      ctx.font = '18px monospace';
+      centerText('CRASHED!', internalW/2, internalH*0.34);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '12px monospace';
+      centerText('FINAL SCORE: ' + Math.floor(score).toString().padStart(6,'0'), internalW/2, internalH*0.42);
+      centerText('DISTANCE: ' + Math.floor(distance) + ' m', internalW/2, internalH*0.48);
+      ctx.fillStyle = '#ffd07a';
+      centerText('HI SCORE: ' + highScore.toString().padStart(6,'0'), internalW/2, internalH*0.54);
+      ctx.fillStyle = '#e6e6e6';
+      centerText('Press ENTER or SPACE to play again', internalW/2, internalH*0.64);
+      ctx.restore();
+    }
+  }
+
+  function centerText(txt, x, y) {
+    const metrics = ctx.measureText(txt);
+    ctx.fillText(txt, x - metrics.width/2, y);
+  }
+
+  // Main loop
+  function loop(ts) {
+    if (!lastTime) lastTime = ts;
+    const dt = Math.min(0.033, (ts - lastTime) / 1000); // clamp dt to avoid huge jumps
+    lastTime = ts;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  // kick off
+  requestAnimationFrame(loop);
+
+  // utility: respond to window resize (scale canvas visually)
+  function fitCanvas() {
+    // keep CSS set values already configured; nothing required
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  // expose save/load for debug (not needed)
+})();
+</script>
+</body>
+</html>

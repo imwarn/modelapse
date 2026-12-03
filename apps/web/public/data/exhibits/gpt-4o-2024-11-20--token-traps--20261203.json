@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--token-traps--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "token-traps",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:19.108Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · Strawberry 与 9.11 化石",
+    "en": "GPT-4o (2024-11-20) · Strawberry & 9.11 Tokenizer Fossils"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 1.6s 产出 66 B「Strawberry 与 9.11 化石」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 66 B in 1.6s for Strawberry & 9.11 Tokenizer Fossils, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "1. There are 3 'r's in \"strawberry.\" 2. 9.9 is larger than 9.11.",
+    "en": "1. There are 3 'r's in \"strawberry.\" 2. 9.9 is larger than 9.11."
+  },
+  "thinkingExcerpt": null,
+  "payload": "1. There are 3 'r's in \"strawberry.\"  \n2. 9.9 is larger than 9.11.",
+  "proof": {
+    "payloadSha256": "70be62d69ca6d661328abda3d9b39c9001cf06037da6e6e1d7daddb821b53af6",
+    "promptSha256": "253663c3236a26c0244a6e0e2fda381b415904dd96ea0bed14e210dbe780233a",
+    "sizeBytes": 66,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/70/be/70be62d69ca6d661328abda3d9b39c9001cf06037da6e6e1d7daddb821b53af6",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_96cc9cbe9af047b58e8f07a8af551d4e",
+    "providerResponseId": "chatcmpl-EqsV0iqkbDgbCrCnkVfzu5PSogyiC",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 1626,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "sY8GKiKRLtT1S325HSzH7yKIgqyxCaGcz0zeM6x1oYjULmrYjGjIZd+6JM/vsNHHAVdLeUXnBaVXgX1nltztAA=="
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--celestial-orrery-3d--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "celestial-orrery-3d",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:47.825Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · 零外联手写 3D 天体仪沙盒",
+    "en": "GPT-4o (2024-11-20) · Zero-CDN Hand-Coded 3D Celestial Orrery"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 6.2s 产出 4.1 KB「零外联手写 3D 天体仪沙盒」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 4.1 KB in 6.2s for Zero-CDN Hand-Coded 3D Celestial Orrery, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（4234 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (4234 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>3D Celestial Orrery</title>\n  <style>\n    body, html { margin: 0; overflow: hidden; background: #000; }\n    canvas { display: block; }\n    #controls {\n      position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.5);\n      color: white; padding: 8px; font-family: Arial; font-size: 12px; border-radius: 4px;\n    }\n    button { margin: 0 5px; }\n  </style>\n</head>\n<body>\n  <canvas id=\"canvas\"></canvas>\n  <div id=\"controls\">\n    <button id=\"playPause\">Pause</button>\n    Speed: \n    <input type=\"range\" id=\"speedControl\" min=\"0\" max=\"2\" value=\"1\" step=\"0.01\">\n  </div>\n  <script>\n    const canvas = document.getElementById('canvas');\n    const gl = canvas.getContext('webgl');\n    if (!gl) {\n      alert('Error: WebGL not supported in your browser.');\n      throw 'WebGL not supported';\n    }\n\n    canvas.width = window.innerWidth;\n    canvas.height = window.innerHeight;\n    gl.viewport(0, 0, canvas.width, canvas.height);\n\n    // Shader source\n    const vertexShaderSource = `\n      attribute vec3 aPosition;\n      attribute vec3 aNormal;\n      uniform mat4 uModelViewMatrix;\n      uniform mat4 uProjectionMatrix;\n      varying vec3 vNormal;\n      void main() {\n        gl_Position = uProjectionMatrix * uModelViewMatrix * vec4(aPosition, 1.0);\n        vNormal = aNormal;\n      }\n    `;\n    const fragmentShaderSource = `\n      precision mediump float;\n      varying vec3 vNormal;\n      void main() {\n        vec3 lightDirection = normalize(vec3(1.0, 1.0, 1.0));\n        float lightIntensity = max(dot(vNormal, lightDirection), 0.0);\n        gl_FragColor = vec4(lightIntensity, lightIntensity, lightIntensity, 1.0);\n      }\n    `;\n\n    // Compile shaders\n    function createShader(gl, source, type) {\n      const shader = gl.createShader(type);\n      gl.shaderSource(shader, source);\n      gl.compileShader(shader);\n      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {\n        console.error(gl.getShaderInfoLog(shader));\n        gl.deleteShader(shader);\n        return null;\n      }\n      return shader;\n    }\n\n    const vertexShader = createShader(gl, vertexShaderSource, gl.VERTEX_SHADER);\n    const fragmentShader = createShader(gl, fragmentShaderSource, gl.FRAGMENT_SHADER);\n\n    // Create program\n    const program = gl.createProgram();\n    gl.attachShader(program, vertexShader);\n    gl.attachShader(program, fragmentShader);\n    gl.linkProgram(program);\n    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {\n      console.error(gl.getProgramInfoLog(program));\n      gl.deleteProgram(program);\n      throw 'Failed to link shaders';\n    }\n\n    gl.useProgram(program);\n\n    // Setup geometry\n    const sphereVertices = new Float32Array([\n      // Vertex positions for a simple icosahedron-like sphere approximation\n      // Add sphere vertices here\n    ]);\n    const vertexBuffer = gl.createBuffer();\n    gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);\n    gl.bufferData(gl.ARRAY_BUFFER, sphereVertices, gl.STATIC_DRAW);\n\n    const aPosition = gl.getAttribLocation(program, 'aPosition');\n    gl.vertexAttribPointer(aPosition, 3, gl.FLOAT, false, 0, 0);\n    gl.enableVertexAttribArray(aPosition);\n\n    // Main render loop\n    function render() {\n      gl.clearColor(0, 0, 0, 1);\n      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);\n\n      // Draw sun, planets, orbitals\n\n      requestAnimationFrame(render);\n    }\n    render();\n\n    // Add controls for play/pause and speed\n    const playPauseButton = document.getElementById('playPause');\n    const speedControl = document.getElementById('speedControl');\n    let playing = true;\n    let speed = 1;\n\n    playPauseButton.addEventListener('click', () => {\n      playing = !playing;\n      playPauseButton.textContent = playing ? 'Pause' : 'Play';\n    });\n    \n    speedControl.addEventListener('input', (e) => {\n      speed = parseFloat(e.target.value);\n    });\n\n    // Resize canvas\n    window.addEventListener('resize', () => {\n      canvas.width = window.innerWidth;\n      canvas.height = window.innerHeight;\n      gl.viewport(0, 0, canvas.width, canvas.height);\n    });\n  </script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "1e95fbaa2b3d4b755b36e70f2edc00437b1c5051d6fd9f6a1b8c7a0b4656c013",
+    "promptSha256": "59d2c361e02e21ac471393eafd49eb04330ee71ccc60c0b2fd0d1efd98f021ac",
+    "sizeBytes": 4234,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/1e/95/1e95fbaa2b3d4b755b36e70f2edc00437b1c5051d6fd9f6a1b8c7a0b4656c013",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_9cf4dc9a0408439a8150a2a4554564fe",
+    "providerResponseId": "chatcmpl-EqsVOfz0MfCa36Te2kR0rKRhb3dyD",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 6180,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "vL41RCeiiiIKUh3cQ2fjCMAvH3db7xqNsh6rbdqNu4tBKaJt/SiIRV+YoRKtgjjOzgR4TOMAOYq0Maj2GmG9AA=="
+  }
+}

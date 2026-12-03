@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="地铁灯箱站牌：当前站 春风里 Chunfengli（7号线翠绿色主题），上一站 云桥（已过站置灰），下一站 青禾，右侧标注 B口 · 春风里美术馆">
+  <!-- defs -->
+  <defs>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feOffset result="offOut" in="SourceAlpha" dx="0" dy="6"/>
+      <feGaussianBlur result="blurOut" in="offOut" stdDeviation="8"/>
+      <feColorMatrix result="matOut" in="blurOut" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0.15"/>
+      <feBlend in="SourceGraphic" in2="matOut" mode="normal"/>
+    </filter>
+
+    <!-- colors -->
+    <linearGradient id="lineGrad" x1="0" x2="1">
+      <stop offset="0" stop-color="#BDBDBD"/>
+      <stop offset="0.48" stop-color="#BDBDBD"/>
+      <stop offset="0.48" stop-color="#00C080"/>
+      <stop offset="1" stop-color="#00C080"/>
+    </linearGradient>
+
+    <style type="text/css"><![CDATA[
+      .bg { fill: #ffffff; stroke: #e6e6e6; stroke-width:1; }
+      .rail { stroke: url(#lineGrad); stroke-width:10; stroke-linecap:round; }
+      .node-passed { fill: #bdbdbd; stroke: #9f9f9f; stroke-width:2; }
+      .node-next { fill: #fff; stroke: #cfcfcf; stroke-width:2; }
+      .node-current { fill: #00C080; stroke: #008f60; stroke-width:2; }
+      .txt-ch { font-family: "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-weight:700; }
+      .txt-py { font-family: "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-weight:400; }
+      .muted { fill: #9e9e9e; }
+      .label { fill: #111111; font-weight:600; }
+      .exit-badge { fill: #00C080; stroke: #008f60; stroke-width:1; }
+    ]]></style>
+  </defs>
+
+  <!-- background panel -->
+  <g filter="url(#shadow)">
+    <rect class="bg" x="12" y="12" rx="12" ry="12" width="876" height="196"/>
+  </g>
+
+  <!-- top-left small line badge -->
+  <g transform="translate(28,28)">
+    <rect x="0" y="0" rx="6" ry="6" width="120" height="34" fill="#00C080"/>
+    <text x="12" y="23" font-family="Helvetica, Arial, 'Microsoft YaHei', sans-serif" font-size="16" fill="#fff" font-weight="700">7号线</text>
+  </g>
+
+  <!-- main content group -->
+  <g transform="translate(0,0)">
+    <!-- rail line -->
+    <line x1="140" y1="110" x2="760" y2="110" class="rail"/>
+
+    <!-- station nodes positions -->
+    <!-- previous: 云桥 (passed, gray) -->
+    <g transform="translate(200,110)">
+      <circle class="node-passed" r="14"/>
+      <!-- small inner dot to indicate passed -->
+      <circle cx="0" cy="0" r="5" fill="#ffffff" opacity="0.12"/>
+      <!-- text -->
+      <text x="0" y="-28" text-anchor="middle" class="muted" style="font-size:20px;">云桥</text>
+      <text x="0" y="-8" text-anchor="middle" class="muted" style="font-size:12px;">Yunqiao</text>
+    </g>
+
+    <!-- current: 春风里 Chunfengli (highlighted) -->
+    <g transform="translate(450,110)">
+      <circle class="node-current" r="22"/>
+      <!-- white ring -->
+      <circle cx="0" cy="0" r="10" fill="rgba(255,255,255,0.06)"/>
+      <!-- Chinese -->
+      <text x="0" y="-34" text-anchor="middle" class="txt-ch" fill="#00C080" style="font-size:20px;">当前站</text>
+      <text x="0" y="-12" text-anchor="middle" class="txt-ch" fill="#111111" style="font-size:32px; fill:#00C080;">春风里</text>
+      <text x="0" y="12" text-anchor="middle" class="txt-py" style="font-size:14px; fill:#006d52;">Chunfengli</text>
+    </g>
+
+    <!-- next: 青禾 -->
+    <g transform="translate(700,110)">
+      <circle class="node-next" r="14"/>
+      <circle cx="0" cy="0" r="4" fill="#cfcfcf"/>
+      <text x="0" y="-28" text-anchor="middle" class="label" style="font-size:20px; fill:#111;">青禾</text>
+      <text x="0" y="-8" text-anchor="middle" class="label" style="font-size:12px; fill:#666;">Qinghe</text>
+    </g>
+
+    <!-- connection highlights: make section left of current appear 'passed' gray and right normal -->
+    <line x1="140" y1="110" x2="450" y2="110" stroke="#cfcfcf" stroke-width="10" stroke-linecap="round"/>
+    <line x1="450" y1="110" x2="760" y2="110" stroke="#e9e9e9" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Vertical divider to right for exit info -->
+    <line x1="780" y1="28" x2="780" y2="188" stroke="#efefef" stroke-width="1"/>
+
+    <!-- Right-side exit info box -->
+    <g transform="translate(800,60)">
+      <!-- exit badge -->
+      <g transform="translate(0,0)">
+        <circle class="exit-badge" cx="0" cy="0" r="20"/>
+        <text x="0" y="6" text-anchor="middle" font-family="Helvetica, Arial, 'Microsoft YaHei', sans-serif" font-size="20" fill="#fff" font-weight="700">B</text>
+      </g>
+
+      <!-- exit text -->
+      <text x="46" y="6" class="label" style="font-size:16px; dominant-baseline:middle;">B口 · 春风里美术馆</text>
+
+      <!-- small arrow indicator -->
+      <path d="M42 26 L60 26 L54 34 Z" fill="#cfcfcf" opacity="0.7"/>
+    </g>
+
+    <!-- small legend on bottom-left -->
+    <g transform="translate(28,150)">
+      <rect x="0" y="0" width="760" height="44" rx="6" ry="6" fill="transparent"/>
+      <!-- left legend: 已过站 -->
+      <circle cx="10" cy="22" r="6" fill="#bdbdbd"/>
+      <text x="26" y="26" style="font-size:12px; fill:#777777; font-family:Helvetica, Arial, 'Microsoft YaHei', sans-serif;">已过站</text>
+
+      <!-- middle legend: 当前站 -->
+      <circle cx="180" cy="22" r="8" fill="#00C080"/>
+      <text x="198" y="26" style="font-size:12px; fill:#777777; font-family:Helvetica, Arial, 'Microsoft YaHei', sans-serif;">当前站</text>
+
+      <!-- right legend: 下一站 -->
+      <circle cx="340" cy="22" r="6" fill="#ffffff" stroke="#cfcfcf" stroke-width="1"/>
+      <text x="358" y="26" style="font-size:12px; fill:#777777; font-family:Helvetica, Arial, 'Microsoft YaHei', sans-serif;">下一站</text>
+    </g>
+
+  </g>
+</svg>

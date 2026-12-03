@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TIME-LAPSE: AI 2022–2026 | 算法延时特展</title>
+  <meta name="viewport" content="width=1280, initial-scale=1.0, maximum-scale=1.0">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #f7f6f2;
+      box-sizing: border-box;
+    }
+    body {
+      width: 100vw;
+      height: 100vh;
+      min-height: 100vh;
+      min-width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .poster {
+      /* 16:10 ratio: 1280 x 800 */
+      width: 80vw;
+      max-width: 1280px;
+      aspect-ratio: 16/10;
+      background: #fcfbf7;
+      border: 1.5px solid #222;
+      box-shadow: 0 0 0 10px #e3e2dc;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: stretch;
+    }
+
+    /* Asymmetric grid: 8 columns, 12 rows (left margin: 48px) */
+    .grid {
+      display: grid;
+      grid-template-columns: 48px repeat(7, 1fr);
+      grid-template-rows: repeat(12, 1fr);
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    /* Geometric grid lines (for Swiss style structure) */
+    .v-rule {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: #222;
+      opacity: 0.12;
+      z-index: 1;
+    }
+    .h-rule {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: #222;
+      opacity: 0.11;
+      z-index: 1;
+    }
+
+    /* Vertical grid lines (8 cols incl margin col) */
+    .v-rule.c0 { left: 48px;       }
+    .v-rule.c1 { left: calc(48px + 1 * (100% - 48px) / 7); }
+    .v-rule.c2 { left: calc(48px + 2 * (100% - 48px) / 7); }
+    .v-rule.c3 { left: calc(48px + 3 * (100% - 48px) / 7); }
+    .v-rule.c4 { left: calc(48px + 4 * (100% - 48px) / 7); }
+    .v-rule.c5 { left: calc(48px + 5 * (100% - 48px) / 7); }
+    .v-rule.c6 { left: calc(48px + 6 * (100% - 48px) / 7); }
+    .v-rule.c7 { left: calc(48px + 7 * (100% - 48px) / 7); }
+
+    /* Horizontal grid lines (12 rows) */
+    .h-rule.r0  { top: 0; }
+    .h-rule.r1  { top: calc(1 * 100% / 12);}
+    .h-rule.r2  { top: calc(2 * 100% / 12);}
+    .h-rule.r3  { top: calc(3 * 100% / 12);}
+    .h-rule.r4  { top: calc(4 * 100% / 12);}
+    .h-rule.r5  { top: calc(5 * 100% / 12);}
+    .h-rule.r6  { top: calc(6 * 100% / 12);}
+    .h-rule.r7  { top: calc(7 * 100% / 12);}
+    .h-rule.r8  { top: calc(8 * 100% / 12);}
+    .h-rule.r9  { top: calc(9 * 100% / 12);}
+    .h-rule.r10 { top: calc(10 * 100% / 12);}
+    .h-rule.r11 { top: calc(11 * 100% / 12);}
+    .h-rule.r12 { top: 100%; }
+
+    /* Main typographic layout */
+    .content {
+      position: absolute;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 48px repeat(7, 1fr);
+      grid-template-rows: repeat(12, 1fr);
+      height: 100%;
+      width: 100%;
+      pointer-events: none;
+    }
+    /* Layout classes for grid positioning */
+    .title {
+      grid-column: 2 / span 5;
+      grid-row: 3 / span 2;
+      align-self: end;
+      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #222;
+      text-transform: uppercase;
+      pointer-events: all;
+    }
+    .subtitle {
+      grid-column: 2 / span 4;
+      grid-row: 5 / span 1;
+      font-size: clamp(1.3rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: #b22d28;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      font-family: "Noto Sans SC", Arial, Helvetica, sans-serif;
+      pointer-events: all;
+    }
+    .years {
+      grid-column: 6 / span 2;
+      grid-row: 3 / span 2;
+      align-self: end;
+      justify-self: end;
+      font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+      font-weight: 800;
+      color: #af8300;
+      letter-spacing: 0.03em;
+      text-align: right;
+      pointer-events: all;
+    }
+    .rulebar {
+      grid-column: 2/8;
+      grid-row: 6;
+      align-self: center;
+      height: 0.25em;
+      background: linear-gradient(90deg, #b22d28 0%, #222 80%);
+      border-radius: 2px;
+      opacity: 0.92;
+      pointer-events: all;
+    }
+    .dates {
+      grid-column: 2 / span 4;
+      grid-row: 8 / span 1;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #222;
+      margin-top: 0.3em;
+      pointer-events: all;
+      text-transform: uppercase;
+    }
+    .desc {
+      grid-column: 2 / span 4;
+      grid-row: 9 / span 2;
+      font-size: clamp(1.02rem, 1.5vw, 1.17rem);
+      font-weight: 400;
+      color: #623214;
+      max-width: 34em;
+      line-height: 1.6;
+      margin-top: 0.2em;
+      pointer-events: all;
+    }
+    .meta {
+      grid-column: 6 / span 2;
+      grid-row: 11 / span 1;
+      justify-self: end;
+      align-self: end;
+      font-size: clamp(0.78rem, 1.5vw, 1.11rem);
+      color: #222;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      text-align: right;
+      pointer-events: all;
+      text-transform: uppercase;
+      line-height: 1.4;
+      /* Tracking coordinates: right, bottom corner */
+    }
+
+    /* Extra geometric highlight: a vertical accent line */
+    .accent {
+      position: absolute;
+      left: calc(48px - 4px);
+      top: 16%;
+      bottom: 28%;
+      width: 4px;
+      background: #b22d28;
+      z-index: 4;
+      border-radius: 3px;
+      pointer-events: none;
+      opacity: 0.96;
+    }
+    @media (max-width: 890px) {
+      .poster { width: 98vw;}
+      .title { font-size: 2.1rem;}
+      .subtitle {font-size: 1.1rem;}
+    }
+    @media (max-width: 620px) {
+      .poster { width: 100vw; border-width: 0.5px; min-width: unset; }
+      .title, .years { font-size: 1.2rem;}
+      .content { font-size: 0.85rem; }
+      .meta, .desc, .subtitle, .dates { font-size: 0.7rem; }
+      .accent { left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <!-- Geometric grid lines for International Typographic Style -->
+    <div class="grid">
+      <div class="v-rule c0"></div>
+      <div class="v-rule c1"></div>
+      <div class="v-rule c2"></div>
+      <div class="v-rule c3"></div>
+      <div class="v-rule c4"></div>
+      <div class="v-rule c5"></div>
+      <div class="v-rule c6"></div>
+      <div class="v-rule c7"></div>
+
+      <div class="h-rule r0"></div>
+      <div class="h-rule r1"></div>
+      <div class="h-rule r2"></div>
+      <div class="h-rule r3"></div>
+      <div class="h-rule r4"></div>
+      <div class="h-rule r5"></div>
+      <div class="h-rule r6"></div>
+      <div class="h-rule r7"></div>
+      <div class="h-rule r8"></div>
+      <div class="h-rule r9"></div>
+      <div class="h-rule r10"></div>
+      <div class="h-rule r11"></div>
+      <div class="h-rule r12"></div>
+    </div>
+    <div class="accent"></div>
+    <div class="content">
+      <div class="title">TIME-LAPSE: AI</div>
+      <div class="years">2022–2026</div>
+      <div class="subtitle">算法延时特展</div>
+      <div class="rulebar"></div>
+      <div class="dates">MARCH 13 – JUNE 22, 2026</div>
+      <div class="desc">
+        A transdisciplinary retrospective tracing the acceleration, divergence, and imprint of artificial intelligence from 2022 to 2026. <br>
+        Featuring prototypes, artifacts, speculative interfaces, datascapes, and curated archives spanning four landmark years of human–algorithm symbiosis.
+      </div>
+      <div class="meta">
+        GALLERY 3<br>
+        THE NEUROTECH MUSEUM<br>
+        155 EIDG.STRASSE · ZURICH
+      </div>
+    </div>
+  </div>
+</body>
+</html>

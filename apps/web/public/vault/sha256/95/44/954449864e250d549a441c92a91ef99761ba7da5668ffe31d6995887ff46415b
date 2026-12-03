@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bouncing Ball in Rotating Hexagon (Canvas)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0f13; color: #cbd5e1; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .overlay {
+    position: fixed; left: 12px; bottom: 12px; background: rgba(0,0,0,0.35);
+    padding: 8px 10px; border-radius: 8px; font-size: 12px; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="overlay" id="info">Drag: 0.12 | Restitution: 0.78 | Friction: 0.28 | Click to reset</div>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  const DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1)); // cap DPI for perf
+  let W = 0, H = 0, CX = 0, CY = 0, Rhex = 0;
+
+  function resize() {
+    W = Math.floor(window.innerWidth);
+    H = Math.floor(window.innerHeight);
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    CX = W / 2;
+    CY = H / 2;
+    Rhex = Math.min(W, H) * 0.36;
+  }
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+
+  // Physics parameters
+  const g = 1200;           // px/s^2 gravity (downward)
+  const drag = 0.12;        // air drag coefficient (per second)
+  const restitution = 0.78; // bounciness
+  const friction = 0.28;    // Coulomb friction at wall
+  const ball = {
+    r: Math.max(10, Math.min(22, Math.round(Math.min(W, H) * 0.02))),
+    p: { x: 0, y: 0 },
+    v: { x: 0, y: 0 },
+    m: 1
+  };
+
+  // Hexagon rotation
+  let angle = 0;            // current rotation angle
+  let omega = 0.55;         // rad/s counterclockwise
+
+  // Utility vector funcs
+  const vec = {
+    add: (a, b) => ({ x: a.x + b.x, y: a.y + b.y }),
+    sub: (a, b) => ({ x: a.x - b.x, y: a.y - b.y }),
+    mul: (a, k) => ({ x: a.x * k, y: a.y * k }),
+    dot: (a, b) => a.x * b.x + a.y * b.y,
+    len: (a) => Math.hypot(a.x, a.y),
+    norm: (a) => {
+      const l = Math.hypot(a.x, a.y) || 1;
+      return { x: a.x / l, y: a.y / l };
+    },
+    perpCCW: (a) => ({ x: -a.y, y: a.x }),  // rotate 90° CCW
+    clamp01: (t) => Math.max(0, Math.min(1, t)),
+  };
+
+  function hexVertices(cx, cy, r, a0) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const th = a0 + i * (Math.PI * 2 / 6);
+      pts.push({ x: cx + r * Math.cos(th), y: cy + r * Math.sin(th) });
+    }
+    return pts; // CCW if a0 increases CCW
+  }
+
+  function closestPointOnSegment(A, B, P) {
+    const AB = vec.sub(B, A);
+    const AP = vec.sub(P, A);
+    const denom = Math.max(1e-8, vec.dot(AB, AB));
+    const t = vec.clamp01(vec.dot(AP, AB) / denom);
+    return { point: vec.add(A, vec.mul(AB, t)), t };
+  }
+
+  function inwardNormalOfEdge(A, B, center) {
+    const e = vec.sub(B, A);
+    let n = vec.norm(vec.perpCCW(e)); // left-hand normal
+    const mid = { x: (A.x + B.x) * 0.5, y: (A.y + B.y) * 0.5 };
+    const toC = vec.sub(center, mid);
+    if (vec.dot(n, toC) < 0) n = vec.mul(n, -1);
+    return n;
+  }
+
+  function wallVelocityAtPoint(P, center, omega) {
+    // v = ω × r ; with r = P - center, ω along +z (screen out), in 2D gives (-ω*ry, ω*rx)
+    const r = vec.sub(P, center);
+    return { x: -omega * r.y, y: omega * r.x };
+  }
+
+  function resetBall(randomize = true) {
+    const rad = Rhex * 0.55;
+    const a = Math.random() * Math.PI * 2;
+    const rr = randomize ? rad * (0.2 + 0.6 * Math.random()) : rad * 0.2;
+    ball.p.x = CX + rr * Math.cos(a);
+    ball.p.y = CY + rr * Math.sin(a);
+    const speed = randomize ? 180 + Math.random() * 240 : 60;
+    const dir = Math.random() * Math.PI * 2;
+    ball.v.x = speed * Math.cos(dir);
+    ball.v.y = speed * Math.sin(dir) - 100;
+  }
+
+  resetBall(false);
+  canvas.addEventListener('pointerdown', () => resetBall(true));
+
+  // Timing
+  let last = performance.now();
+  let acc = 0;
+  const dtFixed = 1 / 120; // fixed-step integrator for stability
+  let fpsClock = 0, frames = 0, fps = 0;
+
+  function step(dt) {
+    // Substep integration
+    acc += dt;
+    const maxAcc = 0.25; // avoid spiral of death on tab switch
+    if (acc > maxAcc) acc = maxAcc;
+    while (acc >= dtFixed) {
+      integrate(dtFixed);
+      acc -= dtFixed;
+    }
+  }
+
+  function integrate(h) {
+    // Continuous rotation
+    angle += omega * h;
+
+    // Air drag (exponential decay) + gravity
+    const dragFactor = Math.exp(-drag * h);
+    ball.v.x *= dragFactor;
+    ball.v.y = ball.v.y * dragFactor + g * h;
+
+    // Integrate position
+    ball.p.x += ball.v.x * h;
+    ball.p.y += ball.v.y * h;
+
+    // Collide against rotating hexagon
+    const verts = hexVertices(CX, CY, Rhex, angle);
+    const center = { x: CX, y: CY };
+
+    // Resolve multiple edges if needed
+    for (let iter = 0; iter < 2; iter++) {
+      for (let i = 0; i < 6; i++) {
+        const A = verts[i];
+        const B = verts[(i + 1) % 6];
+
+        const { point: C, t } = closestPointOnSegment(A, B, ball.p);
+        const d = vec.sub(ball.p, C);
+        let dist = vec.len(d);
+
+        if (dist < ball.r - 0.5) {
+          // Normal at contact
+          let n;
+          if (dist > 1e-6) {
+            n = vec.mul(d, 1 / dist);
+          } else {
+            // If exactly on the edge/vertex, fall back to edge inward normal
+            n = inwardNormalOfEdge(A, B, center);
+            dist = 0;
+          }
+
+          // Positional correction (slop)
+          const penetration = ball.r - dist;
+          const percent = 0.8; // strong correction percentage
+          const slop = 0.5;    // allow tiny overlap
+          const corr = Math.max(0, penetration - slop) * percent;
+          ball.p.x += n.x * corr;
+          ball.p.y += n.y * corr;
+
+          // Relative velocity at contact point, including moving wall
+          const vWall = wallVelocityAtPoint(C, center, omega);
+          let vRel = { x: ball.v.x - vWall.x, y: ball.v.y - vWall.y };
+
+          const vn = vec.dot(vRel, n);
+          if (vn < 0) {
+            // Normal impulse against infinite-mass moving plane
+            const jn = -(1 + restitution) * vn; // m=1
+            vRel = vec.add(vRel, vec.mul(n, jn));
+
+            // Tangent for friction: prefer edge direction if on segment, else any perp to n
+            let tdir;
+            if (t > 1e-3 && t < 1 - 1e-3) {
+              const e = vec.norm(vec.sub(B, A));
+              // Ensure tdir perpendicular to n (it is if e aligned with edge)
+              // But project e to be safe
+              const en = vec.dot(e, n);
+              tdir = vec.norm(vec.sub(e, vec.mul(n, en))) ; // Gram-Schmidt
+              const lenT = Math.hypot(tdir.x, tdir.y);
+              if (lenT < 1e-6) tdir = vec.perpCCW(n);
+            } else {
+              tdir = vec.perpCCW(n);
+              tdir = vec.norm(tdir);
+            }
+
+            const vt = vec.dot(vRel, tdir);
+            const jtMax = friction * jn;
+            const jt = Math.max(-jtMax, Math.min(jtMax, -vt));
+            vRel = vec.add(vRel, vec.mul(tdir, jt));
+
+            // Back to world velocity
+            ball.v.x = vRel.x + vWall.x;
+            ball.v.y = vRel.y + vWall.y;
+          }
+        }
+      }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Background subtle vignette
+    const gradBG = ctx.createRadialGradient(CX, CY, Math.min(W, H) * 0.1, CX, CY, Math.max(W, H) * 0.8);
+    gradBG.addColorStop(0.0, '#0f1218');
+    gradBG.addColorStop(1.0, '#0b0d12');
+    ctx.fillStyle = gradBG;
+    ctx.fillRect(0, 0, W, H);
+
+    // Hexagon path
+    const verts = hexVertices(CX, CY, Rhex, angle);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(verts[0].x, verts[0].y);
+    for (let i = 1; i < 6; i++) ctx.lineTo(verts[i].x, verts[i].y);
+    ctx.closePath();
+
+    // Fill with translucent color
+    ctx.fillStyle = 'rgba(35, 53, 86, 0.15)';
+    ctx.fill();
+
+    // Stroke with dynamic hue
+    ctx.lineWidth = Math.max(2, Math.min(6, Math.round(Math.min(W, H) * 0.006)));
+    ctx.strokeStyle = '#8ab4ff';
+    ctx.shadowColor = 'rgba(138,180,255,0.25)';
+    ctx.shadowBlur = 10;
+    ctx.stroke();
+    ctx.restore();
+
+    // Ball shading
+    const gx = ball.p.x - ball.r * 0.4;
+    const gy = ball.p.y - ball.r * 0.6;
+    const grad = ctx.createRadialGradient(gx, gy, ball.r * 0.2, ball.p.x, ball.p.y, ball.r * 1.1);
+    grad.addColorStop(0.0, '#e9efff');
+    grad.addColorStop(0.25, '#b6ccff');
+    grad.addColorStop(0.6, '#7aa2ff');
+    grad.addColorStop(1.0, '#2a4a9b');
+
+    ctx.beginPath();
+    ctx.arc(ball.p.x, ball.p.y, ball.r, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Small highlight
+    ctx.beginPath();
+    ctx.arc(ball.p.x - ball.r * 0.35, ball.p.y - ball.r * 0.45, Math.max(2, ball.r * 0.12), 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.fill();
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0);
+    last = now;
+    step(dt);
+    draw();
+
+    // FPS counter
+    frames++;
+    fpsClock += dt;
+    if (fpsClock >= 0.5) {
+      fps = Math.round(frames / fpsClock);
+      frames = 0; fpsClock = 0;
+      const e = document.getElementById('info');
+      if (e) e.textContent = `FPS: ${fps} | Gravity: ${g} | Drag: ${drag} | Restitution: ${restitution} | Friction: ${friction} | Click to reset`;
+    }
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // Accessibility: keyboard to tweak rotation
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowLeft') omega -= 0.05;
+    if (ev.key === 'ArrowRight') omega += 0.05;
+    if (ev.key === ' ') resetBall(true);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

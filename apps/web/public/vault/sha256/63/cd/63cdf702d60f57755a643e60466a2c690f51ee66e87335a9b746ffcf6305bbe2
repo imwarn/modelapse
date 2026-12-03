@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIME-LAPSE: AI 2022–2026</title>
+  <style>
+    /* General Reset */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif; /* Use a sans-serif font available on all platforms */
+      line-height: 1.5;
+      background-color: #FDFDF5; /* Light archival paper background */
+      color: #000000; /* Black text */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Poster Container */
+    .poster {
+      width: calc(100vh * 0.625); /* Maintain a 16:10 aspect ratio */
+      height: 100vh;
+      background-color: #FDFDF5;
+      padding: 2rem;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-rows: 30% 60% 10%; /* Strict grid: Header, Content, Footer */
+      grid-template-columns: repeat(16, 1fr); /* Asymmetric 16-column grid */
+    }
+
+    /* Title Section */
+    .title {
+      grid-column: 1 / span 16;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .title .english {
+      font-size: 4rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: -0.05em;
+      margin: 0;
+    }
+
+    .title .chinese {
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin: 0.75rem 0 0 0;
+    }
+
+    /* Exhibition Metadata */
+    .details {
+      grid-column: 2 / span 10;
+      grid-row: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .details-item {
+      font-size: 1.2rem;
+      line-height: 1.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    .details-item .label {
+      font-weight: bold;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Decorative Rules */
+    .decor-line {
+      grid-column: 2 / span 14;
+      grid-row: 2;
+    }
+
+    .horizontal-rule {
+      width: 100%;
+      height: 4px;
+      background: black;
+    }
+
+    /* Footer Section */
+    .footer {
+      grid-column: 1 / span 16;
+      grid-row: 3;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .footer-text {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="poster">
+    <!-- Header Section -->
+    <div class="title">
+      <h1 class="english">Time-Lapse: AI 2022–2026</h1>
+      <p class="chinese">算法延时特展</p>
+    </div>
+
+    <!-- Content Section -->
+    <div class="details">
+      <div class="details-item">
+        <span class="label">Location</span>
+        Algorithmic Arts Hall, Technium City
+      </div>
+      <div class="details-item">
+        <span class="label">Dates</span>
+        December 1, 2023 – March 5, 2024
+      </div>
+      <div class="details-item">
+        <span class="label">Opening Hours</span>
+        10:00 AM – 8:00 PM, Daily
+      </div>
+      <div class="details-item">
+        <span class="label">Curated By</span>
+        Future Human Initiative
+      </div>
+    </div>
+
+    <!-- Decorative Rules -->
+    <div class="decor-line">
+      <div class="horizontal-rule"></div>
+    </div>
+
+    <!-- Footer Section -->
+    <div class="footer">
+      <span class="footer-text">Explore the future. Experience the algorithm.</span>
+    </div>
+  </div>
+</body>
+
+</html>

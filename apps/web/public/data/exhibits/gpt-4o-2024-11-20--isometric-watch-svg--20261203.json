@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--isometric-watch-svg--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "isometric-watch-svg",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:15:26.587Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · 机械表机芯等距剖面图",
+    "en": "GPT-4o (2024-11-20) · Isometric Mechanical Watch Movement"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20（Responses API 直连），返回 gpt-4o-2024-11-20 零静默漂移；耗时 5.4s 产出 2.1 KB「机械表机芯等距剖面图」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 via Responses API (returned gpt-4o-2024-11-20, zero silent reroute) produced 2.1 KB in 5.4s for Isometric Mechanical Watch Movement, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（2139 字节）",
+    "en": "Live-sealed SVG vector exhibit (2139 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\">\n  <!-- Background -->\n  <rect width=\"800\" height=\"500\" fill=\"#f5f5f5\"/>\n\n  <!-- Brass Mainplate -->\n  <path d=\"M150,350 l300,-180 l200,115 l-300,180 z\" fill=\"#b9925a\" stroke=\"#704d2a\" stroke-width=\"2\"/>\n\n  <!-- Steel Bridges -->\n  <path d=\"M260,270 l80,-50 l25,15 l-80,50 z\" fill=\"#c0c0c0\" stroke=\"#808080\" stroke-width=\"1\"/>\n  <path d=\"M380,200 l100,-60 l25,15 l-100,60 z\" fill=\"#c0c0c0\" stroke=\"#808080\" stroke-width=\"1\"/>\n  <path d=\"M220,330 l120,-70 l20,12 l-120,70 z\" fill=\"#c0c0c0\" stroke=\"#808080\" stroke-width=\"1\"/>\n\n  <!-- Slotted Screws -->\n  <circle cx=\"285\" cy=\"250\" r=\"5\" fill=\"#808080\" />\n  <line x1=\"280\" y1=\"250\" x2=\"290\" y2=\"250\" stroke=\"#606060\" stroke-width=\"2\"/>\n  <circle cx=\"400\" cy=\"160\" r=\"5\" fill=\"#808080\" />\n  <line x1=\"395\" y1=\"160\" x2=\"405\" y2=\"160\" stroke=\"#606060\" stroke-width=\"2\"/>\n  <circle cx=\"260\" cy=\"320\" r=\"5\" fill=\"#808080\" />\n  <line x1=\"255\" y1=\"320\" x2=\"265\" y2=\"320\" stroke=\"#606060\" stroke-width=\"2\"/>\n\n  <!-- Gears -->\n  <circle cx=\"220\" cy=\"260\" r=\"40\" fill=\"#d4c5a8\" stroke=\"#917d64\" stroke-width=\"2\"/>\n  <polygon points=\"\n      220,220 230,240 250,240 240,260 250,280 230,280 \n      220,300 210,280 190,280 200,260 190,240 210,240\n      \" fill=\"#bfb59d\"/>\n  <circle cx=\"220\" cy=\"260\" r=\"5\" fill=\"#b31a24\" />\n\n  <circle cx=\"380\" cy=\"180\" r=\"30\" fill=\"#d4c5a8\" stroke=\"#917d64\" stroke-width=\"2\"/>\n  <polygon points=\"\n      380,150 388,165 398,170 388,175 398,190 388,185\n      380,210 372,185 362,190 372,175 362,170 372,165\n      \" fill=\"#bfb59d\"/>\n  <circle cx=\"380\" cy=\"180\" r=\"5\" fill=\"#b31a24\" />\n\n  <circle cx=\"280\" cy=\"320\" r=\"20\" fill=\"#d4c5a8\" stroke=\"#917d64\" stroke-width=\"2\"/>\n  <polygon points=\"\n      280,300 288,308 280,315 272,308\n      \" fill=\"#bfb59d\"/>\n  <circle cx=\"280\" cy=\"320\" r=\"3\" fill=\"#b31a24\" />\n\n  <!-- Balance Wheel with Hairspring -->\n  <circle cx=\"500\" cy=\"100\" r=\"50\" fill=\"#d4c5a8\" stroke=\"#917d64\" stroke-width=\"2\"/>\n  <circle cx=\"500\" cy=\"100\" r=\"3\" fill=\"#b31a24\" />\n  <path d=\"M500,100 m-30,0 a30,30 0 1,1 60,0 a30,30 0 1,1 -60,0\" \n    fill=\"none\" stroke=\"#4d4d4d\" stroke-width=\"1\"/>\n\n</svg>",
+  "proof": {
+    "payloadSha256": "78fba373038fae2fc36506edebbf00f3e40b6522816c7708110694e027f1dd2c",
+    "promptSha256": "322b75bb62c2ca1e2bdd74340c91a271460926862498b6c0f2fac30dbf86aaad",
+    "sizeBytes": 2139,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/78/fb/78fba373038fae2fc36506edebbf00f3e40b6522816c7708110694e027f1dd2c",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_223ed776ddac463a938f43ab8c289090",
+    "providerResponseId": "resp_0dab82d3fc0f5413016b10ecdaf9b887d084a6c24fc98d5c7d",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5358,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "ZYZTqgMZkgLG5LijF8VHtJ/2cdTE7IZVyvuOd7i06XJoypPJ8JlirjhA84CVSiiyCS6ry3JewZ5ZOcAZXgxeAA=="
+  }
+}

@@ -1,32 +1,62 @@
 [
   {
+    "id": "o3-2025-04-16",
+    "modelName": "OpenAI o3 (2025-04-16)",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2026-12-11",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "o3",
+    "note": {
+      "zh": "OpenAI 直连 API 定于 2026-12-11 关停的 o3-2025-04-16；本馆已于 2026-12-03 第六辑直连锁定原版快照，完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 Ed25519 密签抢救。",
+      "en": "Scheduled for OpenAI direct shutdown on 2026-12-11; rescued live on 2026-12-03 with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits sealed from pinned o3-2025-04-16."
+    }
+  },
+  {
+    "id": "gpt-5-2025-08-07",
+    "modelName": "GPT-5 (2025-08-07)",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2026-12-11",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gpt-5",
+    "note": {
+      "zh": "初代 GPT-5 统一旗舰（gpt-5-2025-08-07，同批含 mini/nano/pro）定于 2026-12-11 停服；本馆已于 2026-12-03 第六辑直连锁定原版快照，完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 Ed25519 密签抢救。",
+      "en": "Inaugural GPT-5 flagship (gpt-5-2025-08-07, alongside mini/nano/pro) shuts down 2026-12-11; rescued live on 2026-12-03 with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits sealed."
+    }
+  },
+  {
     "id": "gpt-4o-2024-05-13",
     "modelName": "GPT-4o (2024-05-13)",
     "providerName": "OpenAI",
     "status": "counting_down",
-    "sunsetDate": "2026-12-31",
+    "sunsetDate": "2027-01-14",
     "sourceUrl": "https://platform.openai.com/docs/deprecations",
     "targetTemplatesCount": 10,
-    "capturedTemplatesCount": 4,
+    "capturedTemplatesCount": 6,
     "linkedModelSlug": "gpt-4o-2024-05-13",
     "note": {
-      "zh": "初代 Omni 多模态旗舰的 2024 年 5 月历史快照，已正式立碑入馆并在停服前完成视觉空间与交互沙盒核心 4 道母版抢救封存，其余母版持续补采中。",
-      "en": "Inaugural May 2024 Omni snapshot now monumented in the archive; four core visual and interactive-sandbox templates are sealed ahead of shutdown while remaining prompts continue."
+      "zh": "OpenAI 直连 API 已于 2026-10-23 关停 2024-05-13 快照，目前仅余 Microsoft Azure OpenAI 最终抢救窗运行至 2027-01-14（部署须显式设置 versionUpgradeOption=NoAutoUpgrade 防静默升版）；馆内已封存 6 道核心母版，正抓紧补齐其余 4 道经典母版。",
+      "en": "OpenAI direct API shut down the 2024-05-13 snapshot on 2026-10-23; only the Microsoft Azure OpenAI final rescue window remains open until 2027-01-14 (set versionUpgradeOption=NoAutoUpgrade to prevent auto-upgrade). Six Core templates are sealed while the remaining four are queued."
     }
   },
   {
     "id": "claude-3-7-sonnet",
     "modelName": "Claude 3.7 Sonnet",
     "providerName": "Anthropic",
-    "status": "counting_down",
-    "sunsetDate": "2027-02-24",
+    "status": "rescued",
+    "sunsetDate": "2026-02-19",
     "sourceUrl": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
     "targetTemplatesCount": 10,
-    "capturedTemplatesCount": 4,
+    "capturedTemplatesCount": 6,
     "linkedModelSlug": "claude-3-7-sonnet",
     "note": {
-      "zh": "首款混合扩展思考编码旗舰已列入 2027 年初退役倒计时监控，已完成视觉空间、单文件交互沙盒与工程克制 4 道核心母版抢救，其余母版按计划补齐。",
-      "en": "First hybrid extended-thinking coding flagship on the early-2027 deprecation radar; four core visual, interactive-sandbox, and restraint templates are sealed with the rest queued."
+      "zh": "首款混合扩展思考编码旗舰：Anthropic 直连 API 已于 2026-02-19 正式退役，Amazon Bedrock 亦于 2026-11-13 触及区域 EOL；停服前已封存鹈鹕 SVG、8:47 挂钟、六边形弹球、复古赛车、春风里站牌与甲方像素锁共 6 道核心母版。",
+      "en": "First hybrid extended-thinking coding flagship: Anthropic direct API retired on 2026-02-19 and Amazon Bedrock hit regional EOL on 2026-11-13. Six Core templates—Pelican SVG, 8:47 clock, spinning hexagon, retro racer, Chunfengli sign, and Pixel Lock—are sealed in the vault."
     }
   },
   {
@@ -40,8 +70,8 @@
     "capturedTemplatesCount": 5,
     "linkedModelSlug": "gemini-2-5-pro",
     "note": {
-      "zh": "2026 年 10 月起 Google AI Studio 已对新调用关闭 gemini-2.5-pro（实测返回 HTTP 404 并引导迁移至 Gemini 3.1 Pro 与 Gemini 4 系列）；停服前已抢先封存视觉空间、交互沙盒与春风里灯箱共 5 件核心展品。",
-      "en": "Google AI Studio now returns HTTP 404 for new callers of gemini-2.5-pro (directing migration to Gemini 3.1 Pro and Gemini 4); five core visual, sandbox, and metro-sign exhibits captured ahead of shutdown are permanently sealed."
+      "zh": "Google AI Studio 于 2026-10-01 对新调用封锁 gemini-2.5-pro，并自 2026-12-01 起将其静默重定向至 gemini-3.8-flash（严禁经 AI Studio 补采以防权重污染）；停服前已抢先封存视觉空间、交互沙盒与春风里灯箱共 5 件核心展品。",
+      "en": "Google AI Studio blocked new callers of gemini-2.5-pro on 2026-10-01 and began silently auto-rerouting requests to gemini-3.8-flash on 2026-12-01 (do not capture via AI Studio); five core visual, sandbox, and metro-sign exhibits sealed pre-shutdown remain permanently preserved."
     }
   },
   {
@@ -55,8 +85,8 @@
     "capturedTemplatesCount": 10,
     "linkedModelSlug": "gemini-4-argon",
     "note": {
-      "zh": "Gemini 4 元素周期表早期重惰性气体高推理旗舰已步入下架预警窗口；本馆已在第三辑抢先通过官方接口 E4 真机直连完成全 10 道经典母版抢救与 Ed25519 密签封存。",
-      "en": "Early heavyweight reasoning flagship of the Gemini 4 element series entered its sunset warning window; all 10 signature templates were rescued live via E4 direct capture and sealed with Ed25519 signatures in Wave 3."
+      "zh": "Gemini 4 元素周期表早期重惰性气体高推理旗舰（2027-01-15 为馆方预警观察期，尚无官方硬停服日）；2026-12-02 第五辑补齐全部 3 道前沿加试，已达成 Core 10 + Frontier 3 共 13/13 全满 E4 密签封存。",
+      "en": "Early heavyweight reasoning flagship of the Gemini 4 element series (2027-01-15 is a curator watch horizon); Wave-5 on 2026-12-02 completed all 3 Frontier add-ons for a full 13/13 (10 Core + 3 Frontier) E4 Ed25519 seal."
     }
   },
   {
@@ -70,8 +100,8 @@
     "capturedTemplatesCount": 10,
     "linkedModelSlug": "gemini-3-flash-preview",
     "note": {
-      "zh": "2025 年末登场的初代 Gemini 3 Flash 预览快照已步入 2026 年底退役清理窗口；本馆已通过 E4 真机直连完成全 10 道经典母版抢救与 Ed25519 密签归档。",
-      "en": "Inaugural December 2025 Gemini 3 Flash preview snapshot is entering late-2026 preview cleanup; all 10 signature templates are rescued via E4 live capture with Ed25519 signatures."
+      "zh": "2025 年末登场的初代 Gemini 3 Flash 预览快照（属 Google 两周滚动退役预览通道，2026-12-31 为馆方预警观察期）；本馆已通过 E4 真机直连完成全部 10 道经典母版与 3 道 Wave-4 前沿加试（共 13/13 满配）Ed25519 密签归档。",
+      "en": "Inaugural December 2025 Gemini 3 Flash preview snapshot (under Google's rolling 2-week preview notice policy; 2026-12-31 is a curator watch horizon); all 10 Core templates plus 3 Wave-4 Frontier add-ons (13/13 full) are rescued via E4 live capture with Ed25519 signatures."
     }
   },
   {
@@ -94,14 +124,14 @@
     "modelName": "Claude 3 Opus",
     "providerName": "Anthropic",
     "status": "rescued",
-    "sunsetDate": "2025-06-30",
+    "sunsetDate": "2026-01-05",
     "sourceUrl": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
     "targetTemplatesCount": 10,
-    "capturedTemplatesCount": 2,
+    "capturedTemplatesCount": 3,
     "linkedModelSlug": "claude-3-opus",
     "note": {
-      "zh": "已在 2025 年 6 月退役封存前保留鲁迅笔意短章与三问墓志铭原件；持续向社区征集该模型在 SVG 与 HTML 沙盒母版下的 Tier 3 历史输出。",
-      "en": "Preserved its Lu Xun satire and time-capsule epitaph before the June 2025 sunset; community Tier 3 donations remain open for its SVG and HTML sandbox runs."
+      "zh": "2025-06-30 公告弃用并于 2026-01-05 正式停止官方 API 服务；停服前已封存鹈鹕 SVG、鲁迅笔意短章与三问墓志铭共 3 件核心原件，持续向社区征集其余母版的 Tier 3 历史输出并关注 Anthropic 退役模型保存试点通道。",
+      "en": "Deprecated on 2025-06-30 and officially retired from the Anthropic API on 2026-01-05; three Core exhibits—Pelican SVG, Lu Xun satire, and time-capsule epitaph—are sealed in the vault while community Tier 3 donations and Anthropic's preservation pilot remain tracked."
     }
   },
   {
@@ -127,11 +157,71 @@
     "sunsetDate": "2025-05-28",
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero",
     "targetTemplatesCount": 10,
-    "capturedTemplatesCount": 4,
+    "capturedTemplatesCount": 7,
     "linkedModelSlug": "deepseek-r1-zero",
     "note": {
-      "zh": "纯强化学习涌现科研初代权重已永久开源归档，馆内已收录 4 件含原始思考切片的展品，后续 6 道母版可通过本地权重加载持续补采（Tier 2）。",
-      "en": "Pure-RL scientific checkpoint is permanently preserved as open weights; four exhibits with raw reasoning traces are archived, and the rest remain revivable via Tier 2 local runs."
+      "zh": "纯强化学习涌现科研初代权重已以 MIT 协议永久开源归档于 HuggingFace；馆内已收录 7 件含原始思考切片的核心母版展品，其余 3 道经典母版可通过 Tier 2 本地权重加载持续补采。",
+      "en": "Pure-RL scientific checkpoint is permanently preserved on HuggingFace under MIT open weights; seven Core exhibits with raw reasoning traces are archived, and the remaining three remain revivable via Tier 2 local runs."
+    }
+  },
+  {
+    "id": "gemini-3-6-flash",
+    "modelName": "Gemini 3.6 Flash",
+    "providerName": "Google DeepMind",
+    "status": "rescued",
+    "sunsetDate": "2027-01-31",
+    "sourceUrl": "https://ai.google.dev/gemini-api/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gemini-3-6-flash",
+    "note": {
+      "zh": "Vertex AI 规划于 2027-01-31 分阶段退役的 Gemini 3.6 Flash 中继快照（同时承接已退役 gemini-3.5-flash 的静默迁移流量）；本馆已于 2026-12-02 第五辑直连锁定原生模型，完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。",
+      "en": "Mid-cycle Gemini 3.6 Flash checkpoint scheduled for phased Vertex AI retirement through 2027-01-31 (and silent reroute target for retired gemini-3.5-flash); rescued live on 2026-12-02 with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits."
+    }
+  },
+  {
+    "id": "gpt-5-6-sol",
+    "modelName": "GPT-5.6 Sol",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2026-12-23",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gpt-5-6-sol",
+    "note": {
+      "zh": "连接 GPT-5 与 GPT-6 的百万窗口过渡旗舰 gpt-5.6-sol 将于 2026-12-23 退出通用通道；本馆已于 2026-12-03 第六辑完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。",
+      "en": "Million-token GPT-5.6 Sol bridge scheduled to exit general availability on 2026-12-23; rescued live on 2026-12-03 with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits sealed."
+    }
+  },
+  {
+    "id": "gpt-4-1",
+    "modelName": "GPT-4.1 (2025-04-14)",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2027-01-14",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gpt-4-1",
+    "note": {
+      "zh": "百万窗口非推理代码巅峰 gpt-4.1-2025-04-14 将于 2027-01-14 在 OpenAI 直连停服；本馆已于 2026-12-03 第六辑完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。",
+      "en": "Million-token non-reasoning coding apex gpt-4.1-2025-04-14 shuts down on OpenAI direct on 2027-01-14; rescued live on 2026-12-03 with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits."
+    }
+  },
+  {
+    "id": "gpt-4o-2024-11-20",
+    "modelName": "GPT-4o (2024-11-20)",
+    "providerName": "OpenAI",
+    "status": "rescued",
+    "sunsetDate": "2027-01-14",
+    "sourceUrl": "https://platform.openai.com/docs/deprecations",
+    "targetTemplatesCount": 10,
+    "capturedTemplatesCount": 10,
+    "linkedModelSlug": "gpt-4o-2024-11-20",
+    "note": {
+      "zh": "GPT-4o 写作语感最受赞誉的终极固定快照将于 2027-01-14 停服；本馆已于 2026-12-03 第六辑完成 10/10 经典母版 + 3 道前沿加试共 13/13 全满 E4 密签抢救。",
+      "en": "GPT-4o's most celebrated creative writing snapshot shuts down on 2027-01-14; rescued live on 2026-12-03 with 10/10 Core + 3 Frontier = 13/13 E4 Ed25519 exhibits sealed."
     }
   }
 ]

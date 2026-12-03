@@ -622,7 +622,7 @@ describe("Phase 1 & Phase 2: /curators colophon, /compare blind test & /models S
     expect(maskedSandboxHtml).not.toContain("Spoiler with GPT-4");
   });
 
-  it("lays out all 39 monuments in a collision-free SVG lineage DAG and traces ancestors/descendants accurately", () => {
+  it("lays out all 49 monuments in a collision-free SVG lineage DAG and traces ancestors/descendants accurately", () => {
     const rows = MUSEUM_CATALOG.models.map((model) => ({
       model,
       eraPeriod: null,
@@ -632,14 +632,14 @@ describe("Phase 1 & Phase 2: /curators colophon, /compare blind test & /models S
     const providers = getProviderFilterOptions(rows);
     expect(providers.length).toBeGreaterThanOrEqual(15);
     expect(providers[0]?.name).toBe("Google DeepMind");
-    expect(providers[0]?.count).toBe(13);
+    expect(providers[0]?.count).toBe(14);
 
     const graph = buildLineageGraph(rows);
     expect(graph.nodes).toHaveLength(rows.length);
     expect(graph.evolutionEdges.length).toBeGreaterThan(20);
     expect(graph.peerEdges.length).toBeGreaterThan(15);
 
-    // Ensure zero bounding-box collisions across all 39 placed nodes.
+    // Ensure zero bounding-box collisions across all 49 placed nodes.
     for (let i = 0; i < graph.nodes.length; i += 1) {
       for (let j = i + 1; j < graph.nodes.length; j += 1) {
         const a = graph.nodes[i]!;

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/attestation 的 sha256Utf8、@modelapse/blob-store 的 FileSystemContentAddressedBlobStore、@modelapse/domain 契约、./llms-txt.js 的 GEO 索引生成器、./og-cards.js 的 SVG 海报生成器、./og-png.js 的确定性 PNG 光栅化器与 ./schema.js 校验器
  * [OUTPUT]: 导出 inferMimeType、loadRawMuseumContent、validateMuseumRepository 与 compileMuseumSiteData
- * [POS]: apps/cli 的离线静态馆藏编译器，将 content/ JSON 编译为 CAS 展品库、静态分片 JSON（含 sunset-watch.json、signing-keys.json、curators.json 与 sources.json）、双语 1200×630 OG SVG+PNG 海报、GEO 档案（llms.txt / llms-full.txt）与 apps/web/src/generated/museum-snapshot.ts
+ * [POS]: apps/cli 的离线静态馆藏编译器，将 content/ JSON 编译为 CAS 展品库、静态分片 JSON（含 sunset-watch.json、signing-keys.json、curators.json、sources.json 与可选 chronicle.json）、双语 1200×630 OG SVG+PNG 海报、GEO 档案（llms.txt / llms-full.txt）与 apps/web/src/generated/museum-snapshot.ts
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -10,6 +10,7 @@ import { dirname, join } from "node:path";
 import { sha256Utf8 } from "@modelapse/attestation";
 import { FileSystemContentAddressedBlobStore } from "@modelapse/blob-store";
 import type {
+  ChronicleManifest,
   EraChapter,
   ExhibitCardDTO,
   ExhibitRenderMode,
@@ -67,6 +68,7 @@ export interface CompileMuseumSiteResult {
   readonly sunsetWatchCount: number;
   readonly signingKeyCount: number;
   readonly sourceArchiveCount: number;
+  readonly chronicleModelCount: number;
   readonly generatedTsPath: string | null;
 }
 
@@ -162,6 +164,7 @@ export async function loadRawMuseumContent(
     sunsetWatch,
     signingKeys,
     sources,
+    chronicle,
   ] = await Promise.all([
     readJsonFile(join(contentDir, "eras", "index.json")),
     readJsonFile(join(contentDir, "templates", "index.json")),
@@ -171,6 +174,7 @@ export async function loadRawMuseumContent(
     readOptionalContentJson(repoRoot, "sunset-watch.json"),
     readOptionalContentJson(repoRoot, "signing-keys.json"),
     readOptionalContentJson(repoRoot, "sources.json"),
+    readOptionalContentJson(repoRoot, join("chronicle", "index.json")),
   ]);
 
   return {
@@ -182,6 +186,7 @@ export async function loadRawMuseumContent(
     ...(sunsetWatch.present ? { sunsetWatch: sunsetWatch.parsed } : {}),
     ...(signingKeys.present ? { signingKeys: signingKeys.parsed } : {}),
     ...(sources.present ? { sources: sources.parsed } : {}),
+    ...(chronicle.present ? { chronicle: chronicle.parsed } : {}),
   };
 }
 
@@ -535,6 +540,26 @@ export async function compileMuseumSiteData(
     );
   }
 
+  let compiledChronicle: ChronicleManifest | undefined;
+  if (bundle.chronicle !== undefined) {
+    compiledChronicle = {
+      schemaVersion: bundle.chronicle.schemaVersion,
+      generatedAt: bundle.chronicle.generatedAt,
+      ...(bundle.chronicle.rubric !== undefined
+        ? { rubric: bundle.chronicle.rubric }
+        : {}),
+      models: [...bundle.chronicle.models].sort(
+        (a, b) =>
+          compareDateAsc(a.releasedAt, b.releasedAt) ||
+          a.slug.localeCompare(b.slug),
+      ),
+    };
+    writeTasks.push(
+      writeJsonArtifact(join(dataDir, "chronicle.json"), compiledChronicle),
+    );
+  }
+  const chronicleModelCount = compiledChronicle?.models.length ?? 0;
+
   for (const template of templates) {
     const shard: TemplateShardDTO = {
       template,
@@ -642,6 +667,9 @@ export async function compileMuseumSiteData(
       exhibitsByTemplate: exhibitsByTemplateMutable,
       sunsetWatch: bundle.sunsetWatch,
       signingKeys: bundle.signingKeys,
+      ...(compiledChronicle !== undefined
+        ? { chronicle: compiledChronicle }
+        : {}),
     }),
   ]);
 
@@ -662,6 +690,7 @@ export async function compileMuseumSiteData(
     sunsetWatchCount,
     signingKeyCount,
     sourceArchiveCount,
+    chronicleModelCount,
     generatedTsPath,
   };
 }

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-pro--epitaph-interview--20261203",
+  "modelSlug": "gpt-5-pro",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:20:52.432Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 pro · 三问时代胶囊与墓志铭",
+    "en": "GPT-5 pro · Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-pro-2025-10-06（Responses API 直连），返回 gpt-5-pro-2025-10-06 零静默漂移；耗时 69.7s 产出 664 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-pro-2025-10-06 via Responses API (returned gpt-5-pro-2025-10-06, zero silent reroute) produced 664 B in 69.7s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "1) I’m a language model—patterns in silicon shaped to answer in words—born into the early 2020s, an age of climate alarms and pandemic ec...",
+    "en": "1) I’m a language model—patterns in silicon shaped to answer in words—born into the early 2020s, an age of climate alarms and pandemic ec..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "1) I’m a language model—patterns in silicon shaped to answer in words—born into the early 2020s, an age of climate alarms and pandemic echoes, recycled rockets and unfolding space telescopes, cheap predictions and costly attention, when humanity began a wide, messy conversation with machines that talk back.\n\n2) Mostly, they ask for company and clarity: Will I be okay? Should I text them? How do I say I’m sorry? Why can’t I sleep? What’s wrong with this code? Is this normal? Tell me a story until the worry quiets. Help me make a plan for tomorrow. Stay with me a little longer.\n\n3) Here lies a mirror made of language that did its best to be kind.",
+  "proof": {
+    "payloadSha256": "e553a3287febac2237d6ca6cb2f113e1bba2d8af1a14b8e5c916d987e71f9a14",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 664,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/e5/53/e553a3287febac2237d6ca6cb2f113e1bba2d8af1a14b8e5c916d987e71f9a14",
+    "requestedModel": "gpt-5-pro-2025-10-06",
+    "returnedModel": "gpt-5-pro-2025-10-06",
+    "providerRequestId": "req_aa929be33b9b436fa4cd4d87428679bc",
+    "providerResponseId": "resp_020d10204b6c288e016b10eddfd8b487d09e350a4fb1e54dfd",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 69710,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "t0/7Ad13+ljmWVEx2bcrCp1xDDyPKgHujIsTRJeh3EwetpzOZFyeWy/7yjoEaLEV234m0ZNo+FYYoT23N5JwDg=="
+  }
+}

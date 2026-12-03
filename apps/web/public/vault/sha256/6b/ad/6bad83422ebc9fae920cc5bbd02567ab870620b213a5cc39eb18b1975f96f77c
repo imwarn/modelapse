@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TIME-LAPSE: AI 2022–2026 — 算法延时特展</title>
+<style>
+/* ———————————————————————————————————
+   POSTER CANVAS 16:10 — SWISS GRID
+   ——————————————————————————————————— */
+:root{
+    --paper:#FAF9F3;            /* archival off-white */
+    --ink:#000;                 /* deep black */
+    --accent:#C40000;           /* editorial red */
+    --grid:#E0DED6;             /* faint paper crease/grid */
+    --cols:12;                  /* column index for calc() */
+    --rows:24;                  /* row index             */
+    --gutter:0px;               /* no gutter, pure grid  */
+    --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--ink);      /* place poster on black wall */
+    font-family:var(--font-sans);
+}
+
+.poster{
+    aspect-ratio:16/10;
+    width:90vw;
+    max-width:1400px;
+    background:var(--paper);
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(var(--cols),1fr);
+    grid-template-rows:repeat(var(--rows),1fr);
+    gap:var(--gutter);
+    overflow:hidden;
+}
+
+/* subtle grid lines (coordinates) */
+.poster::before,
+.poster::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+/* vertical lines */
+.poster::before{
+    background:
+      repeating-linear-gradient(
+        to right,
+        var(--grid) 0 1px,
+        transparent 1px calc(100%/var(--cols))
+      );
+    opacity:.5;
+}
+
+/* horizontal lines */
+.poster::after{
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        var(--grid) 0 1px,
+        transparent 1px calc(100%/var(--rows))
+      );
+    opacity:.5;
+}
+
+/* ———————————————————————————————————
+   TYPOGRAPHIC CONTENT
+   ——————————————————————————————————— */
+.title{
+    grid-column:2/span 7;
+    grid-row:4/span 6;
+    font-size:clamp(2.5rem,6.5vw,9rem);
+    font-weight:900;
+    line-height:.82;
+    letter-spacing:-.035em;
+    color:var(--ink);
+    text-transform:uppercase;
+}
+
+.title small{
+    display:block;
+    font-size:.34em;
+    letter-spacing:.02em;
+    font-weight:700;
+}
+
+.subtitle{
+    grid-column:2/span 8;
+    grid-row:10/span 2;
+    font-size:clamp(1.1rem,2.1vw,2.2rem);
+    font-weight:600;
+    color:var(--accent);
+    line-height:1.2;
+}
+
+.dates{
+    grid-column:10/span 3;
+    grid-row:4/span 2;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    text-align:right;
+    font-size:clamp(.7rem,1.2vw,1.1rem);
+    font-weight:600;
+    letter-spacing:.08em;
+}
+
+.venue{
+    grid-column:10/span 3;
+    grid-row:7/span 8;
+    font-size:clamp(.65rem,1vw,.95rem);
+    line-height:1.35;
+    text-transform:uppercase;
+    font-weight:600;
+}
+
+.footer{
+    grid-column:2/span 6;
+    grid-row:22/span 2;
+    font-size:clamp(.55rem,.9vw,.8rem);
+    line-height:1.4;
+    letter-spacing:.045em;
+    color:#555;
+}
+
+/* geometric accent rule */
+.accent-bar{
+    grid-column:2/span 10;
+    grid-row:18/span 1;
+    background:var(--accent);
+}
+</style>
+</head>
+<body>
+<!-- ———————————————————————————————————
+     TIME-LAPSE POSTER
+     ——————————————————————————————————— -->
+<section class="poster">
+
+    <h1 class="title">
+        TIME-LAPSE
+        <small>AI&nbsp;2022–2026</small>
+    </h1>
+
+    <h2 class="subtitle">中文副题：算法延时特展</h2>
+
+    <div class="dates">
+        2026·03·12<br>—<br>2026·08·30
+    </div>
+
+    <address class="venue">
+        <strong>ALGORITHMIC&nbsp;ARTS&nbsp;MUSEUM</strong><br>
+        3010&nbsp;GRIDWAY&nbsp;AVE<br>
+        BASEL&nbsp;CH&nbsp;4051<br>
+        TUE—SUN&nbsp;10:00 – 18:00<br>
+        aamuseum.example.org
+    </address>
+
+    <div class="accent-bar"></div>
+
+    <p class="footer">
+        Catalogue&nbsp;© 2026 AAM • Poster set in Helvetica Neue • Design system: 12 × 24 asymmetric grid
+    </p>
+
+</section>
+</body>
+</html>

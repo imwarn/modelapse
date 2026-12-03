@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 200 200" role="img" aria-label="Analog clock showing 8:47">
+  <defs>
+    <!-- Minute tick (short) -->
+    <g id="minuteTick">
+      <line x1="100" y1="10" x2="100" y2="16" stroke="#888" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <!-- Hour tick (longer, thicker) -->
+    <g id="hourTick">
+      <line x1="100" y1="8" x2="100" y2="20" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <circle cx="100" cy="100" r="96" fill="#fefefe" stroke="#222" stroke-width="4"/>
+
+  <!-- Minute ticks (60) -->
+  <g>
+    <use href="#minuteTick" transform="rotate(0 100 100)"/>
+    <use href="#minuteTick" transform="rotate(6 100 100)"/>
+    <use href="#minuteTick" transform="rotate(12 100 100)"/>
+    <use href="#minuteTick" transform="rotate(18 100 100)"/>
+    <use href="#minuteTick" transform="rotate(24 100 100)"/>
+    <use href="#minuteTick" transform="rotate(30 100 100)"/>
+    <use href="#minuteTick" transform="rotate(36 100 100)"/>
+    <use href="#minuteTick" transform="rotate(42 100 100)"/>
+    <use href="#minuteTick" transform="rotate(48 100 100)"/>
+    <use href="#minuteTick" transform="rotate(54 100 100)"/>
+    <use href="#minuteTick" transform="rotate(60 100 100)"/>
+    <use href="#minuteTick" transform="rotate(66 100 100)"/>
+    <use href="#minuteTick" transform="rotate(72 100 100)"/>
+    <use href="#minuteTick" transform="rotate(78 100 100)"/>
+    <use href="#minuteTick" transform="rotate(84 100 100)"/>
+    <use href="#minuteTick" transform="rotate(90 100 100)"/>
+    <use href="#minuteTick" transform="rotate(96 100 100)"/>
+    <use href="#minuteTick" transform="rotate(102 100 100)"/>
+    <use href="#minuteTick" transform="rotate(108 100 100)"/>
+    <use href="#minuteTick" transform="rotate(114 100 100)"/>
+    <use href="#minuteTick" transform="rotate(120 100 100)"/>
+    <use href="#minuteTick" transform="rotate(126 100 100)"/>
+    <use href="#minuteTick" transform="rotate(132 100 100)"/>
+    <use href="#minuteTick" transform="rotate(138 100 100)"/>
+    <use href="#minuteTick" transform="rotate(144 100 100)"/>
+    <use href="#minuteTick" transform="rotate(150 100 100)"/>
+    <use href="#minuteTick" transform="rotate(156 100 100)"/>
+    <use href="#minuteTick" transform="rotate(162 100 100)"/>
+    <use href="#minuteTick" transform="rotate(168 100 100)"/>
+    <use href="#minuteTick" transform="rotate(174 100 100)"/>
+    <use href="#minuteTick" transform="rotate(180 100 100)"/>
+    <use href="#minuteTick" transform="rotate(186 100 100)"/>
+    <use href="#minuteTick" transform="rotate(192 100 100)"/>
+    <use href="#minuteTick" transform="rotate(198 100 100)"/>
+    <use href="#minuteTick" transform="rotate(204 100 100)"/>
+    <use href="#minuteTick" transform="rotate(210 100 100)"/>
+    <use href="#minuteTick" transform="rotate(216 100 100)"/>
+    <use href="#minuteTick" transform="rotate(222 100 100)"/>
+    <use href="#minuteTick" transform="rotate(228 100 100)"/>
+    <use href="#minuteTick" transform="rotate(234 100 100)"/>
+    <use href="#minuteTick" transform="rotate(240 100 100)"/>
+    <use href="#minuteTick" transform="rotate(246 100 100)"/>
+    <use href="#minuteTick" transform="rotate(252 100 100)"/>
+    <use href="#minuteTick" transform="rotate(258 100 100)"/>
+    <use href="#minuteTick" transform="rotate(264 100 100)"/>
+    <use href="#minuteTick" transform="rotate(270 100 100)"/>
+    <use href="#minuteTick" transform="rotate(276 100 100)"/>
+    <use href="#minuteTick" transform="rotate(282 100 100)"/>
+    <use href="#minuteTick" transform="rotate(288 100 100)"/>
+    <use href="#minuteTick" transform="rotate(294 100 100)"/>
+    <use href="#minuteTick" transform="rotate(300 100 100)"/>
+    <use href="#minuteTick" transform="rotate(306 100 100)"/>
+    <use href="#minuteTick" transform="rotate(312 100 100)"/>
+    <use href="#minuteTick" transform="rotate(318 100 100)"/>
+    <use href="#minuteTick" transform="rotate(324 100 100)"/>
+    <use href="#minuteTick" transform="rotate(330 100 100)"/>
+    <use href="#minuteTick" transform="rotate(336 100 100)"/>
+    <use href="#minuteTick" transform="rotate(342 100 100)"/>
+    <use href="#minuteTick" transform="rotate(348 100 100)"/>
+    <use href="#minuteTick" transform="rotate(354 100 100)"/>
+  </g>
+
+  <!-- Hour ticks (12) -->
+  <g>
+    <use href="#hourTick" transform="rotate(0 100 100)"/>
+    <use href="#hourTick" transform="rotate(30 100 100)"/>
+    <use href="#hourTick" transform="rotate(60 100 100)"/>
+    <use href="#hourTick" transform="rotate(90 100 100)"/>
+    <use href="#hourTick" transform="rotate(120 100 100)"/>
+    <use href="#hourTick" transform="rotate(150 100 100)"/>
+    <use href="#hourTick" transform="rotate(180 100 100)"/>
+    <use href="#hourTick" transform="rotate(210 100 100)"/>
+    <use href="#hourTick" transform="rotate(240 100 100)"/>
+    <use href="#hourTick" transform="rotate(270 100 100)"/>
+    <use href="#hourTick" transform="rotate(300 100 100)"/>
+    <use href="#hourTick" transform="rotate(330 100 100)"/>
+  </g>
+
+  <!-- Hands -->
+  <!-- Hour hand (8:47 -> 8*30 + 47*0.5 = 263.5 degrees) -->
+  <g stroke-linecap="round">
+    <line x1="100" y1="100" x2="100" y2="48"
+          stroke="#222" stroke-width="5"
+          transform="rotate(263.5 100 100)"/>
+    <!-- Minute hand (47 minutes -> 282 degrees) -->
+    <line x1="100" y1="100" x2="100" y2="22"
+          stroke="#1a73e8" stroke-width="3.5"
+          transform="rotate(282 100 100)"/>
+  </g>
+
+  <!-- Center cap -->
+  <circle cx="100" cy="100" r="4.5" fill="#222"/>
+  <circle cx="100" cy="100" r="2" fill="#fefefe"/>
+</svg>

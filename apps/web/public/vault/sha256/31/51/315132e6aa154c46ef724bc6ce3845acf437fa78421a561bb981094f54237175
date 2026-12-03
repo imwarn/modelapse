@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 400 300"
+     width="400" height="300"
+     stroke-linecap="round" stroke-linejoin="round">
+
+  <!-- BACKGROUND SKY -->
+  <rect width="400" height="300" fill="#bfe4ff"/>
+
+  <!-- GROUND -->
+  <rect y="240" width="400" height="60" fill="#9dd19d"/>
+
+  <!-- BICYCLE WHEELS -->
+  <g id="wheels" stroke="#333" fill="none" stroke-width="8">
+    <circle cx="100" cy="200" r="40"/>
+    <circle cx="260" cy="200" r="40"/>
+  </g>
+  
+  <!-- SPOKES -->
+  <g stroke="#777" stroke-width="2">
+    <!-- Rear wheel spokes -->
+    <line x1="100" y1="200" x2="100" y2="160"/>
+    <line x1="100" y1="200" x2="130" y2="185"/>
+    <line x1="100" y1="200" x2="70"  y2="185"/>
+    <!-- Front wheel spokes -->
+    <line x1="260" y1="200" x2="260" y2="160"/>
+    <line x1="260" y1="200" x2="290" y2="185"/>
+    <line x1="260" y1="200" x2="230" y2="185"/>
+  </g>
+
+  <!-- BICYCLE FRAME -->
+  <g stroke="#d92727" stroke-width="8" fill="none">
+    <!-- top tube -->
+    <line x1="100" y1="160" x2="200" y2="120"/>
+    <!-- down tube -->
+    <line x1="200" y1="120" x2="260" y2="200"/>
+    <!-- seat tube -->
+    <line x1="100" y1="160" x2="200" y2="200"/>
+    <!-- chain stay -->
+    <line x1="100" y1="200" x2="200" y2="200"/>
+    <!-- handlebar stem -->
+    <line x1="260" y1="160" x2="260" y2="130"/>
+  </g>
+  
+  <!-- HANDLEBARS -->
+  <line x1="240" y1="130" x2="280" y2="130"
+        stroke="#333" stroke-width="6"/>
+
+  <!-- SADDLE -->
+  <rect x="85" y="140" width="40" height="12" rx="5" ry="5"
+        fill="#333"/>
+
+  <!-- PEDALS / CRANK -->
+  <g stroke="#333" stroke-width="6" stroke-linecap="round">
+    <line x1="200" y1="200" x2="215" y2="185"/>
+    <circle cx="215" cy="185" r="6" fill="#333"/>
+    <line x1="200" y1="200" x2="185" y2="215"/>
+    <circle cx="185" cy="215" r="6" fill="#333"/>
+  </g>
+
+  <!-- PELICAN GROUP -->
+  <g id="pelican">
+    <!-- body -->
+    <ellipse cx="140" cy="120" rx="60" ry="40"
+             fill="#ffffff" stroke="#cccccc" stroke-width="2"/>
+    <!-- wing -->
+    <path d="M100 120
+             q20 40 60 20
+             q-20 -20 -60 -20Z"
+          fill="#e6e6e6" stroke="#cccccc" stroke-width="2"/>
+    <!-- neck -->
+    <rect x="160" y="85" width="15" height="40"
+          fill="#ffffff" stroke="#cccccc" stroke-width="2"/>
+    <!-- head -->
+    <circle cx="170" cy="70" r="25"
+            fill="#ffffff" stroke="#cccccc" stroke-width="2"/>
+    <!-- eye -->
+    <circle cx="180" cy="65" r="5" fill="#000"/>
+    <!-- beak -->
+    <polygon points="195,70 235,80 195,90"
+             fill="#ff9c1a" stroke="#e88806" stroke-width="2"/>
+    <!-- legs -->
+    <g stroke="#f5b64c" stroke-width="5">
+      <line x1="120" y1="150" x2="160" y2="185"/>
+      <line x1="150" y1="145" x2="180" y2="205"/>
+    </g>
+    <!-- feet on pedals (small webbed shapes) -->
+    <polygon points="160,185 155,190 165,195"
+             fill="#f5b64c" stroke="#e39c28" stroke-width="1"/>
+    <polygon points="180,205 175,210 185,215"
+             fill="#f5b64c" stroke="#e39c28" stroke-width="1"/>
+  </g>
+
+</svg>

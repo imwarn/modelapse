@@ -1,0 +1,43 @@
+{
+  "id": "o3--clock-847--20261203",
+  "modelSlug": "o3",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:05:16.801Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "o3 · 停在 8:47 的挂钟",
+    "en": "o3 · Analog Clock at 8:47"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 13.5s 产出 1.7 KB「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 1.7 KB in 13.5s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（1691 字节）",
+    "en": "Live-sealed SVG vector exhibit (1691 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg width=\"220\" height=\"220\" viewBox=\"0 0 200 200\"\n     xmlns=\"http://www.w3.org/2000/svg\">\n\n  <!-- Clock face -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"white\" stroke=\"black\" stroke-width=\"4\"/>\n\n  <!-- Move everything that follows to the centre of the clock -->\n  <g transform=\"translate(100 100)\">\n\n    <!-- Hour marks -->\n    <g stroke=\"black\" stroke-width=\"3\">\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(30)\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(60)\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(90)\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(120)\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(150)\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(180)\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(210)\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(240)\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(270)\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(300)\"/>\n      <line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-95\" transform=\"rotate(330)\"/>\n    </g>\n\n    <!-- Hour hand (8:47 ⇒ 263.5° clockwise from 12 o’clock) -->\n    <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-50\"\n          stroke=\"black\" stroke-width=\"6\" stroke-linecap=\"round\"\n          transform=\"rotate(263.5)\"/>\n\n    <!-- Minute hand (47 minutes ⇒ 282° clockwise) -->\n    <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-70\"\n          stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\"\n          transform=\"rotate(282)\"/>\n\n    <!-- Center pivot -->\n    <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"black\"/>\n  </g>\n</svg>",
+  "proof": {
+    "payloadSha256": "7975667dbdd4e261924ad2e8814f404c0d552f3b72b8d0d17eaeb70fa842c91a",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 1691,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/79/75/7975667dbdd4e261924ad2e8814f404c0d552f3b72b8d0d17eaeb70fa842c91a",
+    "requestedModel": "o3-2025-04-16",
+    "returnedModel": "o3-2025-04-16",
+    "providerRequestId": "req_f5f48ae8da64484688a9a98e44a8ed9a",
+    "providerResponseId": "chatcmpl-EqsM5EKDDRF9WNuc1hBhsnQcXdVZh",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 13490,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "7QsNqaOmEa3zvhIpkbgCNXhtd9TsVGG85CrzOLoV41b+IpG7qhP+jc43SNgSviXYVH2PfufLEpakfLTCD/7oCQ=="
+  }
+}

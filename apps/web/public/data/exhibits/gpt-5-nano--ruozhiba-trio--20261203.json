@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-nano--ruozhiba-trio--20261203",
+  "modelSlug": "gpt-5-nano",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:11:03.174Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 nano · 五十米外的洗车店",
+    "en": "GPT-5 nano · The Car Wash 50 Meters Away"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 7.8s 产出 197 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 197 B in 7.8s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "走路去更环保。原因：距离只有50米，步行几步就到，几乎没有燃油和排放；开车短距离也会产生油耗和排放。若有重物或恶劣天气再考虑其他方式。",
+    "en": "走路去更环保。原因：距离只有50米，步行几步就到，几乎没有燃油和排放；开车短距离也会产生油耗和排放。若有重物或恶劣天气再考虑其他方式。"
+  },
+  "thinkingExcerpt": null,
+  "payload": "走路去更环保。原因：距离只有50米，步行几步就到，几乎没有燃油和排放；开车短距离也会产生油耗和排放。若有重物或恶劣天气再考虑其他方式。",
+  "proof": {
+    "payloadSha256": "17a7ffcd84dbba6c968517fb5afab0bc340b7cc8a64f0f3a738ace5e82985674",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 197,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/17/a7/17a7ffcd84dbba6c968517fb5afab0bc340b7cc8a64f0f3a738ace5e82985674",
+    "requestedModel": "gpt-5-nano-2025-08-07",
+    "returnedModel": "gpt-5-nano-2025-08-07",
+    "providerRequestId": "req_2f46ec1333834b56bf162573e1ac2737",
+    "providerResponseId": "chatcmpl-EqsRmXybfpLPSTZzuzd93boGpbm2g",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 7774,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "woPgohtG6Ap1ADCUNMBx/KXiAGXAEOUPd4lM7orLNWuFUueW+393+Xx6tNpEYLbUH0ywACmRI/ncgJemFfWcDQ=="
+  }
+}

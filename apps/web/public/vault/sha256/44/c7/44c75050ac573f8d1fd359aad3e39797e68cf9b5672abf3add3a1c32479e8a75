@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" aria-labelledby="title">
+  <title id="title">Analog wall clock showing 8:47</title>
+
+  <!-- Clock face -->
+  <defs>
+    <linearGradient id="rimGrad" x1="0" x2="1">
+      <stop offset="0" stop-color="#f6f6f6"/>
+      <stop offset="1" stop-color="#e6e6e6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="100%" height="100%" fill="#ffffff"/>
+
+  <!-- rim and face -->
+  <circle cx="120" cy="120" r="102" fill="url(#rimGrad)" stroke="#bdbdbd" stroke-width="2"/>
+  <circle cx="120" cy="120" r="94" fill="#ffffff" stroke="#dcdcdc" stroke-width="1"/>
+
+  <!-- hour ticks (12) defined once and reused by rotating around center -->
+  <g id="hour-ticks" fill="none" stroke="#555" stroke-linecap="round">
+    <line id="tick" x1="120" y1="24" x2="120" y2="40" stroke-width="4"/>
+    <use href="#tick" transform="rotate(30 120 120)"/>
+    <use href="#tick" transform="rotate(60 120 120)"/>
+    <use href="#tick" transform="rotate(90 120 120)"/>
+    <use href="#tick" transform="rotate(120 120 120)"/>
+    <use href="#tick" transform="rotate(150 120 120)"/>
+    <use href="#tick" transform="rotate(180 120 120)"/>
+    <use href="#tick" transform="rotate(210 120 120)"/>
+    <use href="#tick" transform="rotate(240 120 120)"/>
+    <use href="#tick" transform="rotate(270 120 120)"/>
+    <use href="#tick" transform="rotate(300 120 120)"/>
+    <use href="#tick" transform="rotate(330 120 120)"/>
+  </g>
+
+  <!-- hour numerals -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#333" text-anchor="middle">
+    <text x="120" y="38" dominant-baseline="middle">12</text>
+    <text x="161" y="48.99" dominant-baseline="middle">1</text>
+    <text x="191.01" y="79" dominant-baseline="middle">2</text>
+    <text x="202" y="120" dominant-baseline="middle">3</text>
+    <text x="191.01" y="161" dominant-baseline="middle">4</text>
+    <text x="161" y="191.01" dominant-baseline="middle">5</text>
+    <text x="120" y="202" dominant-baseline="middle">6</text>
+    <text x="79" y="191.01" dominant-baseline="middle">7</text>
+    <text x="48.99" y="161" dominant-baseline="middle">8</text>
+    <text x="38" y="120" dominant-baseline="middle">9</text>
+    <text x="48.99" y="79" dominant-baseline="middle">10</text>
+    <text x="79" y="48.99" dominant-baseline="middle">11</text>
+  </g>
+
+  <!-- clock hands (showing exactly 8:47) -->
+  <!-- center -->
+  <!-- Hour hand: angle = 30*8 + 0.5*47 = 263.5 degrees clockwise from 12 -->
+  <!-- Hour endpoint computed for center (120,120), length 55 -->
+  <line x1="120" y1="120" x2="65.33" y2="126.22" stroke="#222" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Minute hand: angle = 6*47 = 282 degrees clockwise from 12 -->
+  <!-- Minute endpoint computed for center (120,120), length 78 -->
+  <line x1="120" y1="120" x2="43.71" y2="103.79" stroke="#000" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- center hub -->
+  <circle cx="120" cy="120" r="5.5" fill="#222" stroke="#111" stroke-width="1"/>
+
+  <!-- subtle shadow/inner ring to make it look like a wall clock -->
+  <circle cx="120" cy="120" r="94" fill="none" stroke="rgba(0,0,0,0.03)" stroke-width="10"/>
+</svg>

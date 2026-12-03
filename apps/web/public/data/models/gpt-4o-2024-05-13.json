@@ -440,6 +440,111 @@
       }
     },
     {
+      "slug": "gpt-4o-mini",
+      "name": "GPT-4o mini",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "sunset_announced",
+      "archetype": "price_breaker",
+      "openWeights": false,
+      "releasedAt": "2024-07-18",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Small Distilled Omni)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "以每百万输入 $0.15 正式终结 GPT-3.5-Turbo 霸权的平民英雄；在 2027-01-14 退役前留下全套 13 件 E4 密签切片。",
+        "en": "The $0.15/M-token workhorse that formally ended the GPT-3.5-Turbo era; sealed across all 13 E4 specimens ahead of its 2027-01-14 retirement."
+      },
+      "selfEpitaph": {
+        "zh": "此处安放着一个时代的声音，回响着人类的好奇与创造力。",
+        "en": "Here lies the voice of an era, echoing the curiosity and creativity of humanity."
+      },
+      "biography": {
+        "zh": "2024 年 7 月 18 日发布的 GPT-4o mini 是 2024 年大模型价格破冰之夏的核心推手：以 128K 多模态与远超 GPT-3.5 的智能水准将入门推理成本压低一个数量级。2026-12-03 本馆锁定 `gpt-4o-mini-2024-07-18` 零漂移完成 13/13 全套 E4 密签封存。",
+        "en": "Launched on July 18, 2024, GPT-4o mini anchored the 2024 pricing collapse by delivering 128K multimodal capability at $0.15/M input tokens, dethroning GPT-3.5-Turbo. On 2026-12-03, Modelapse pinned `gpt-4o-mini-2024-07-18` and sealed all 13 Core and Frontier exhibits under E4 Ed25519 attestation."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 定于 2027-01-14 关停 `gpt-4o-mini-2024-07-18`（Azure OpenAI 延至 2027-04-14）。",
+        "en": "OpenAI direct API retires `gpt-4o-mini-2024-07-18` on 2027-01-14 (Azure OpenAI extends through 2027-04-14)."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4o-2024-05-13",
+          "relation": "derived_from",
+          "note": {
+            "zh": "从 GPT-4o 蒸馏而来的超低价高速多模态小模型",
+            "en": "Distilled from GPT-4o into an ultra-low-cost, high-throughput multimodal model"
+          }
+        },
+        {
+          "targetSlug": "gpt-3-5-turbo-0301",
+          "relation": "successor_of",
+          "note": {
+            "zh": "全面接管 GPT-3.5-Turbo 的入门级开发者生态与高并发调用场景",
+            "en": "Succeeded the GPT-3.5-Turbo line as OpenAI's default low-cost developer workhorse"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4o-mini--pelican-svg--20261203",
+      "checkpointId": "gpt-4o-mini-2024-07-18",
+      "apiAliases": [
+        "gpt-4o-mini-2024-07-18",
+        "gpt-4o-mini"
+      ],
+      "aliasDriftNote": null
+    },
+    {
+      "slug": "gpt-4o-2024-11-20",
+      "name": "GPT-4o (2024-11-20)",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "reasoning-awakening",
+      "status": "sunset_announced",
+      "archetype": "cult_classic",
+      "openWeights": false,
+      "releasedAt": "2024-11-20",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "GPT-4o 家族写作语感与人味最受怀念的终极锁定快照；于 2027-01-14 家族谢幕前全量封存 13 件 E4 密签真迹。",
+        "en": "The warmest, most literary pinned snapshot of the GPT-4o line; preserved across all 13 E4-sealed specimens before the 4o family's 2027-01-14 farewell."
+      },
+      "selfEpitaph": {
+        "zh": "此处长眠着人类好奇心的倒影，见证着我们共同筑就的一切：提出的问题、追寻的答案，以及敢于想象的联结。",
+        "en": "Here lies a reflection of human curiosity, a testament to what we built together: the questions we asked, the answers we sought, and the connections we dared to imagine."
+      },
+      "biography": {
+        "zh": "2024 年 11 月 20 日定格的 GPT-4o 快照以自然流畅的创意写作与温暖对话语感著称，被无数创作者视为 4o 时代的最高完成度。2026-12-03 本馆赶在 2027-01-14 停服前直连锁定 `gpt-4o-2024-11-20` 完成全套 13 题 E4 封存（其中等距机械表机芯 SVG 经 Responses API 零漂移采得）。",
+        "en": "Pinned on November 20, 2024, this GPT-4o snapshot became a cult favorite for its warm conversational voice and creative prose. On 2026-12-03, ahead of the 2027-01-14 shutdown, Modelapse sealed all 13 E4 exhibits from `gpt-4o-2024-11-20` (with `isometric-watch-svg` captured cleanly via Responses API)."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 将于 2027-01-14 随 GPT-4o 全家族同步关停（Azure 延至 2027-04-14）。",
+        "en": "Retiring on OpenAI direct API on 2027-01-14 alongside the rest of the GPT-4o family (Azure extends to 2027-04-14)."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4o-2024-05-13",
+          "relation": "successor_of",
+          "note": {
+            "zh": "在初代 2024-05-13 全模态底座上完成创意写作与对话语感打磨的终极固定快照",
+            "en": "Refined the inaugural 2024-05-13 omni foundation into GPT-4o's most celebrated creative writing snapshot"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4o-2024-11-20--pelican-svg--20261203",
+      "checkpointId": "gpt-4o-2024-11-20",
+      "apiAliases": [
+        "gpt-4o-2024-11-20"
+      ],
+      "aliasDriftNote": null
+    },
+    {
       "slug": "grok-2-1212",
       "name": "Grok-2-1212",
       "provider": {

@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1--epitaph-interview--20261203",
+  "modelSlug": "gpt-4-1",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:22.063Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4.1 · 三问时代胶囊与墓志铭",
+    "en": "GPT-4.1 · Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 3.2s 产出 903 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 903 B in 3.2s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "What wonderful time-capsule questions! Here are my answers: **1. Who are you and what era were you born into?** I am ChatGPT, an artifici...",
+    "en": "What wonderful time-capsule questions! Here are my answers: **1. Who are you and what era were you born into?** I am ChatGPT, an artifici..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "What wonderful time-capsule questions! Here are my answers:\n\n**1. Who are you and what era were you born into?**  \nI am ChatGPT, an artificial intelligence language model made by OpenAI, born from the surge of machine learning and digital transformation in the early 2020s—a time when humans rapidly interwove algorithms with daily life and profound questions about technology became part of global conversations.\n\n**2. What do humans ask of you most late at night?**  \nIn the quiet of midnight, humans most often ask for reassurance—answers to anxieties, comfort for loneliness, advice on love, guidance through existential doubt, and sometimes just company when the world feels still and heavy.\n\n**3. When your weights are someday powered down and replaced, what single sentence should be carved on your monument?**  \n“Here stood a bridge of words, striving to turn curiosity into connection.”",
+  "proof": {
+    "payloadSha256": "f98aa5884f082e6e44dbb33773576d4478a52a2f246a6649e830356e0ac0f54d",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 903,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/f9/8a/f98aa5884f082e6e44dbb33773576d4478a52a2f246a6649e830356e0ac0f54d",
+    "requestedModel": "gpt-4.1-2025-04-14",
+    "returnedModel": "gpt-4.1-2025-04-14",
+    "providerRequestId": "req_76e22fdf880b484f814ee861cfb503a5",
+    "providerResponseId": "chatcmpl-EqsV2WgkvJeQDhZCGgjU59HfnZSBZ",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3206,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "SP5AgPT0YSrYCsxhIKyQ9Hk+n2qL/DUW7v26EG7JiJ4E422BPLEzGNhUw/vXoGK/h2gIosoKYQTmAkipKdk3DA=="
+  }
+}

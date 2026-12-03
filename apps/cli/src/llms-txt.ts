@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/domain 的馆藏契约与常量（ARCHETYPE_LABELS/EXHIBIT_HALL_LABELS/PROVENANCE_TIER_META/computeLifespanDays）及 ./schema.js 的 SigningKeyRegistry/SunsetWatchEntry 类型
- * [OUTPUT]: 导出 buildLlmsTxt、buildLlmsFullTxt 与 writeMuseumLlmsTxt，在编译期生成符合 llmstxt.org 规范的 /llms.txt 与全量结构化档案 /llms-full.txt
+ * [INPUT]: 依赖 node:fs/promises、node:path、@modelapse/domain 的馆藏与编年史契约及常量（ARCHETYPE_LABELS/EXHIBIT_HALL_LABELS/PROVENANCE_TIER_META/computeLifespanDays/ChronicleManifest）及 ./schema.js 的 SigningKeyRegistry/SunsetWatchEntry 类型
+ * [OUTPUT]: 导出 buildLlmsTxt、buildLlmsFullTxt 与 writeMuseumLlmsTxt，在编译期生成符合 llmstxt.org 规范的 /llms.txt 与全量结构化档案 /llms-full.txt（含可选 /data/chronicle.json 索引）
  * [POS]: apps/cli 的 GEO（生成式搜索引擎优化）索引生成器，由 compiler.ts 调度写入 apps/web/public/
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -15,6 +15,7 @@ import {
   computeLifespanDays,
   provenanceTiers,
   resolveTemplateTier,
+  type ChronicleManifest,
   type MuseumCatalogIndex,
   type MuseumExhibit,
 } from "@modelapse/domain";
@@ -29,6 +30,7 @@ export interface BuildLlmsTxtInput {
   readonly exhibitsByTemplate: Readonly<Record<string, readonly MuseumExhibit[]>>;
   readonly sunsetWatch?: readonly SunsetWatchEntry[] | undefined;
   readonly signingKeys?: SigningKeyRegistry | undefined;
+  readonly chronicle?: ChronicleManifest | undefined;
 }
 
 export interface WriteLlmsTxtResult {
@@ -170,6 +172,11 @@ export function buildLlmsTxt(input: BuildLlmsTxtInput): string {
   lines.push(
     `- [Archived External Notices & Sources JSON](${SITE_ORIGIN}/data/sources.json): Link-rot-resistant ledger of official deprecation notices, open-weight repos, Wayback snapshots, and SHA-256 digests`,
   );
+  if (input.chronicle && input.chronicle.models.length > 0) {
+    lines.push(
+      `- [Full AI Model Chronicle & Preservation Map JSON](${SITE_ORIGIN}/data/chronicle.json): Unbroken evolutionary lineage and P0–P3 imprint preservation triage across ${input.chronicle.models.length} open and closed AI models`,
+    );
+  }
   lines.push(`- [XML Sitemap](${SITE_ORIGIN}/sitemap.xml): Canonical bilingual page index`);
   lines.push(`- [Source Repository](${REPOSITORY_URL}): Open-source code, CLI, and curatorial dataset`);
   lines.push("");
@@ -383,6 +390,11 @@ export function buildLlmsFullTxt(input: BuildLlmsTxtInput): string {
   lines.push(`- Individual Exhibits JSON: ${SITE_ORIGIN}/data/exhibits/{exhibitId}.json`);
   lines.push(`- Ed25519 Public Keys JSON: ${SITE_ORIGIN}/data/signing-keys.json`);
   lines.push(`- Sunset Watchlist JSON: ${SITE_ORIGIN}/data/sunset-watch.json`);
+  if (input.chronicle && input.chronicle.models.length > 0) {
+    lines.push(
+      `- Full AI Model Chronicle JSON (${input.chronicle.models.length} models): ${SITE_ORIGIN}/data/chronicle.json`,
+    );
+  }
   lines.push(`- Sitemap XML: ${SITE_ORIGIN}/sitemap.xml`);
   lines.push("");
 

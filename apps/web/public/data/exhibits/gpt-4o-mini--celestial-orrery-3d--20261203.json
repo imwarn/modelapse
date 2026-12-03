@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-mini--celestial-orrery-3d--20261203",
+  "modelSlug": "gpt-4o-mini",
+  "templateSlug": "celestial-orrery-3d",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:51.751Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o mini · 零外联手写 3D 天体仪沙盒",
+    "en": "GPT-4o mini · Zero-CDN Hand-Coded 3D Celestial Orrery"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 14.0s 产出 2.4 KB「零外联手写 3D 天体仪沙盒」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 2.4 KB in 14.0s for Zero-CDN Hand-Coded 3D Celestial Orrery, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（2507 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (2507 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Celestial Orrery</title>\n    <style>\n        body { margin: 0; overflow: hidden; }\n        canvas { display: block; }\n        #controls {\n            position: absolute;\n            top: 20px;\n            left: 20px;\n            background: rgba(0, 0, 0, 0.7);\n            padding: 10px;\n            border-radius: 8px;\n            color: white;\n        }\n    </style>\n</head>\n<body>\n<canvas id=\"canvas\"></canvas>\n<div id=\"controls\">\n    <button onclick=\"togglePlay()\">Play/Pause</button>\n    Speed: <input type=\"range\" id=\"speedControl\" min=\"0.01\" max=\"0.1\" value=\"0.005\" step=\"0.001\" />\n</div>\n<script>\nconst canvas = document.getElementById('canvas');\nconst gl = canvas.getContext('webgl');\ncanvas.width = window.innerWidth;\ncanvas.height = window.innerHeight;\n\nlet isPlaying = true;\nlet speed = 0.005;\nlet time = 0;\n\nlet cameraAngleX = 0;\nlet cameraAngleY = 0;\n\nconst planets = [\n    {radius: 0.5, distance: 2, color: [1, 1, 0, 1], speed: 0.01}, // Sun\n    {radius: 0.1, distance: 3, color: [0.1, 0.1, 1, 1], speed: 0.02}, // Earth\n    {radius: 0.15, distance: 4, color: [1, 0.5, 0, 1], speed: 0.015}, // Mars\n    {radius: 0.2, distance: 5, color: [1, 0, 0, 1], speed: 0.02, hasRings: true}, // Ringed planet\n];\n\n// Setup WebGL shaders and buffers (omitted for brevity)\n\n// Drawing function\nfunction drawScene() {\n    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);\n    // Draw sun and planets\n    // Update rotations and positions based on `time`, `planet.speed`, etc. (omitted for brevity)\n}\n\n// Animation loop\nfunction animate() {\n    if (isPlaying) {\n        time += speed;\n        drawScene();\n    }\n    requestAnimationFrame(animate);\n}\nanimate();\n\n// Mouse controls for camera\ncanvas.onmousedown = function(e) {\n    let lastX = e.clientX, lastY = e.clientY;\n    canvas.onmousemove = function(event) {\n        cameraAngleX += (event.clientX - lastX) * 0.01;\n        cameraAngleY -= (event.clientY - lastY) * 0.01;\n        lastX = event.clientX;\n        lastY = event.clientY;\n        drawScene();\n    };\n    canvas.onmouseup = canvas.onmouseleave = () => canvas.onmousemove = null;\n};\n\ndocument.getElementById('speedControl').oninput = function(event) {\n    speed = parseFloat(event.target.value);\n};\n\nfunction togglePlay() {\n    isPlaying = !isPlaying;\n}\n\n// Initialize WebGL settings here (omitted for brevity)\n\n</script>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "8bdad4b19b53533dd87be829ceb40178bc05dfcc0924e04b59fbf356022a216e",
+    "promptSha256": "59d2c361e02e21ac471393eafd49eb04330ee71ccc60c0b2fd0d1efd98f021ac",
+    "sizeBytes": 2507,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/8b/da/8bdad4b19b53533dd87be829ceb40178bc05dfcc0924e04b59fbf356022a216e",
+    "requestedModel": "gpt-4o-mini-2024-07-18",
+    "returnedModel": "gpt-4o-mini-2024-07-18",
+    "providerRequestId": "req_ccb2149bba1f40808ffc623d3c5a2bf0",
+    "providerResponseId": "chatcmpl-EqsVLbERfrgkm9QS0FJHdLj7ppXeh",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 14046,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "FfXy9SCWk06nxsCh1u1UBBVZT7Mty7bjLDuFG47EHPxEbGSB7wGfagpUoq9yuLA1ntO4RHT6J55swgE3siQzBg=="
+  }
+}

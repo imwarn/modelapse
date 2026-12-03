@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4-1--literary-persona--20261203",
+  "modelSlug": "gpt-4-1",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:17.879Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4.1 · 深夜改按钮 · 鲁迅笔意",
+    "en": "GPT-4.1 · Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 3.9s 产出 555 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 555 B in 3.9s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "夜已深，灯下人影犹在。屏幕冰冷，钮色又动，已是第十三回。江湖传言，色如得体，用户如见菩萨，流转不歇。初为青，怒为红，忧而灰，挽回一点希望则又作蓝。 产品经理面无表情，双目赤红。鼠标轻点，色盘浮现，天地之间，仿佛只剩下这尺幅边界。有人在群里低语，有人已屏声息气。老板尚未睡，开...",
+    "en": "夜已深，灯下人影犹在。屏幕冰冷，钮色又动，已是第十三回。江湖传言，色如得体，用户如见菩萨，流转不歇。初为青，怒为红，忧而灰，挽回一点希望则又作蓝。 产品经理面无表情，双目赤红。鼠标轻点，色盘浮现，天地之间，仿佛只剩下这尺幅边界。有人在群里低语，有人已屏声息气。老板尚未睡，开..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "夜已深，灯下人影犹在。屏幕冰冷，钮色又动，已是第十三回。江湖传言，色如得体，用户如见菩萨，流转不歇。初为青，怒为红，忧而灰，挽回一点希望则又作蓝。  \n  \n产品经理面无表情，双目赤红。鼠标轻点，色盘浮现，天地之间，仿佛只剩下这尺幅边界。有人在群里低语，有人已屏声息气。老板尚未睡，开发却早已麻木。一枚小小按钮，生死反复，其命不久已胎死后台。按钮不语，只在每夜之中，为理想而殉。",
+  "proof": {
+    "payloadSha256": "ef8a4a2794afd2a9613b36d37215abd1def0e38ecfcc779d2ff6d73f7cf43c8e",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 555,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/ef/8a/ef8a4a2794afd2a9613b36d37215abd1def0e38ecfcc779d2ff6d73f7cf43c8e",
+    "requestedModel": "gpt-4.1-2025-04-14",
+    "returnedModel": "gpt-4.1-2025-04-14",
+    "providerRequestId": "req_a82576100a7f4f159debb8942c087785",
+    "providerResponseId": "chatcmpl-EqsUxDvxbIfts1LkuSBZ7TKZHBPRS",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3886,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "KeQiXNVPnBdj9tlU4ghp1I8qlDzlEuWMgcNkvfnFO5hmZD7zH0FS+seLHVHoeM2RMeP+kMzyxZRCkNX7T4WOAA=="
+  }
+}

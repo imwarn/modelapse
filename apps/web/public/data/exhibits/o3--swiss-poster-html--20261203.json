@@ -1,0 +1,43 @@
+{
+  "id": "o3--swiss-poster-html--20261203",
+  "modelSlug": "o3",
+  "templateSlug": "swiss-poster-html",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:05:39.596Z",
+  "renderMode": "html_sandbox",
+  "verdict": "highlight",
+  "title": {
+    "zh": "o3 · 瑞士网格博物馆特展海报",
+    "en": "o3 · Swiss Grid Exhibition Poster"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 13.9s 产出 4.3 KB「瑞士网格博物馆特展海报」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 4.3 KB in 13.9s for Swiss Grid Exhibition Poster, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 单文件 HTML 沙盒 展品（4413 字节）",
+    "en": "Live-sealed single-file HTML sandbox exhibit (4413 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>TIME-LAPSE: AI 2022–2026 — 算法延时特展</title>\n<style>\n/* ———————————————————————————————————\n   POSTER CANVAS 16:10 — SWISS GRID\n   ——————————————————————————————————— */\n:root{\n    --paper:#FAF9F3;            /* archival off-white */\n    --ink:#000;                 /* deep black */\n    --accent:#C40000;           /* editorial red */\n    --grid:#E0DED6;             /* faint paper crease/grid */\n    --cols:12;                  /* column index for calc() */\n    --rows:24;                  /* row index             */\n    --gutter:0px;               /* no gutter, pure grid  */\n    --font-sans:\"Helvetica Neue\",Helvetica,Arial,sans-serif;\n}\n*{box-sizing:border-box;margin:0;padding:0}\n\nbody{\n    min-height:100vh;\n    display:flex;\n    align-items:center;\n    justify-content:center;\n    background:var(--ink);      /* place poster on black wall */\n    font-family:var(--font-sans);\n}\n\n.poster{\n    aspect-ratio:16/10;\n    width:90vw;\n    max-width:1400px;\n    background:var(--paper);\n    position:relative;\n    display:grid;\n    grid-template-columns:repeat(var(--cols),1fr);\n    grid-template-rows:repeat(var(--rows),1fr);\n    gap:var(--gutter);\n    overflow:hidden;\n}\n\n/* subtle grid lines (coordinates) */\n.poster::before,\n.poster::after{\n    content:\"\";\n    position:absolute;\n    inset:0;\n    pointer-events:none;\n}\n\n/* vertical lines */\n.poster::before{\n    background:\n      repeating-linear-gradient(\n        to right,\n        var(--grid) 0 1px,\n        transparent 1px calc(100%/var(--cols))\n      );\n    opacity:.5;\n}\n\n/* horizontal lines */\n.poster::after{\n    background:\n      repeating-linear-gradient(\n        to bottom,\n        var(--grid) 0 1px,\n        transparent 1px calc(100%/var(--rows))\n      );\n    opacity:.5;\n}\n\n/* ———————————————————————————————————\n   TYPOGRAPHIC CONTENT\n   ——————————————————————————————————— */\n.title{\n    grid-column:2/span 7;\n    grid-row:4/span 6;\n    font-size:clamp(2.5rem,6.5vw,9rem);\n    font-weight:900;\n    line-height:.82;\n    letter-spacing:-.035em;\n    color:var(--ink);\n    text-transform:uppercase;\n}\n\n.title small{\n    display:block;\n    font-size:.34em;\n    letter-spacing:.02em;\n    font-weight:700;\n}\n\n.subtitle{\n    grid-column:2/span 8;\n    grid-row:10/span 2;\n    font-size:clamp(1.1rem,2.1vw,2.2rem);\n    font-weight:600;\n    color:var(--accent);\n    line-height:1.2;\n}\n\n.dates{\n    grid-column:10/span 3;\n    grid-row:4/span 2;\n    writing-mode:vertical-rl;\n    transform:rotate(180deg);\n    text-align:right;\n    font-size:clamp(.7rem,1.2vw,1.1rem);\n    font-weight:600;\n    letter-spacing:.08em;\n}\n\n.venue{\n    grid-column:10/span 3;\n    grid-row:7/span 8;\n    font-size:clamp(.65rem,1vw,.95rem);\n    line-height:1.35;\n    text-transform:uppercase;\n    font-weight:600;\n}\n\n.footer{\n    grid-column:2/span 6;\n    grid-row:22/span 2;\n    font-size:clamp(.55rem,.9vw,.8rem);\n    line-height:1.4;\n    letter-spacing:.045em;\n    color:#555;\n}\n\n/* geometric accent rule */\n.accent-bar{\n    grid-column:2/span 10;\n    grid-row:18/span 1;\n    background:var(--accent);\n}\n</style>\n</head>\n<body>\n<!-- ———————————————————————————————————\n     TIME-LAPSE POSTER\n     ——————————————————————————————————— -->\n<section class=\"poster\">\n\n    <h1 class=\"title\">\n        TIME-LAPSE\n        <small>AI&nbsp;2022–2026</small>\n    </h1>\n\n    <h2 class=\"subtitle\">中文副题：算法延时特展</h2>\n\n    <div class=\"dates\">\n        2026·03·12<br>—<br>2026·08·30\n    </div>\n\n    <address class=\"venue\">\n        <strong>ALGORITHMIC&nbsp;ARTS&nbsp;MUSEUM</strong><br>\n        3010&nbsp;GRIDWAY&nbsp;AVE<br>\n        BASEL&nbsp;CH&nbsp;4051<br>\n        TUE—SUN&nbsp;10:00 – 18:00<br>\n        aamuseum.example.org\n    </address>\n\n    <div class=\"accent-bar\"></div>\n\n    <p class=\"footer\">\n        Catalogue&nbsp;© 2026 AAM • Poster set in Helvetica Neue • Design system: 12 × 24 asymmetric grid\n    </p>\n\n</section>\n</body>\n</html>",
+  "proof": {
+    "payloadSha256": "6bad83422ebc9fae920cc5bbd02567ab870620b213a5cc39eb18b1975f96f77c",
+    "promptSha256": "011041c9b4173c603571bcd75e2750d2beae701132d5b324fd2322ccc2f7416c",
+    "sizeBytes": 4413,
+    "mimeType": "text/html; charset=utf-8",
+    "vaultObjectKey": "sha256/6b/ad/6bad83422ebc9fae920cc5bbd02567ab870620b213a5cc39eb18b1975f96f77c",
+    "requestedModel": "o3-2025-04-16",
+    "returnedModel": "o3-2025-04-16",
+    "providerRequestId": "req_5f1104f6f8f941df93a2849e95e40992",
+    "providerResponseId": "chatcmpl-EqsMRnardTy72HIcHL2krnrjUeUPn",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 13950,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "c6oNOCGIzUXY9+NSXC0eH9atn35wnxSyPXeTDjx7352XWljW5GfV4U/h3IGf/v3ul1X4lYGIGqO61HGt3hCVBQ=="
+  }
+}

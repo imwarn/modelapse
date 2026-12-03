@@ -1,0 +1,374 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Isometric mechanical watch movement cutaway</title>
+  <desc id="desc">A brass mainplate with interlocking gears, balance wheel, hairspring, ruby bearings, steel bridges, and slotted screws in a thirty-degree isometric view.</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20262b"/>
+      <stop offset="1" stop-color="#0d1114"/>
+    </linearGradient>
+
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7df82"/>
+      <stop offset=".28" stop-color="#c99a35"/>
+      <stop offset=".6" stop-color="#f1c95f"/>
+      <stop offset="1" stop-color="#9b6a1e"/>
+    </linearGradient>
+
+    <linearGradient id="brassEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9d6c21"/>
+      <stop offset="1" stop-color="#4d3010"/>
+    </linearGradient>
+
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f8fa"/>
+      <stop offset=".24" stop-color="#98a5ad"/>
+      <stop offset=".5" stop-color="#e6ecef"/>
+      <stop offset=".78" stop-color="#6e7980"/>
+      <stop offset="1" stop-color="#c8d1d5"/>
+    </linearGradient>
+
+    <linearGradient id="steelEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#657078"/>
+      <stop offset="1" stop-color="#252d32"/>
+    </linearGradient>
+
+    <radialGradient id="ruby">
+      <stop offset="0" stop-color="#ffd8e1"/>
+      <stop offset=".22" stop-color="#ff5577"/>
+      <stop offset=".58" stop-color="#bd123b"/>
+      <stop offset="1" stop-color="#4f071b"/>
+    </radialGradient>
+
+    <radialGradient id="screw">
+      <stop offset="0" stop-color="#f9fcfd"/>
+      <stop offset=".55" stop-color="#9ca8af"/>
+      <stop offset="1" stop-color="#3f494f"/>
+    </radialGradient>
+
+    <pattern id="machining" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect width="16" height="16" fill="none"/>
+      <path d="M0 3H16M0 11H16" stroke="#fff4b0" stroke-opacity=".09" stroke-width="1"/>
+      <path d="M0 7H16M0 15H16" stroke="#5f3c10" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="7" result="offset"/>
+      <feColorMatrix in="offset" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 .55 0"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <g id="teeth20">
+      <rect x="-5" y="-64" width="10" height="17" rx="1.5"/>
+      <use href="#tooth20" transform="rotate(18)"/>
+    </g>
+    <rect id="tooth20" x="-5" y="-64" width="10" height="17" rx="1.5"/>
+
+    <g id="gear20">
+      <g fill="currentColor" stroke="#563d16" stroke-width="1">
+        <use href="#tooth20"/>
+        <use href="#tooth20" transform="rotate(18)"/>
+        <use href="#tooth20" transform="rotate(36)"/>
+        <use href="#tooth20" transform="rotate(54)"/>
+        <use href="#tooth20" transform="rotate(72)"/>
+        <use href="#tooth20" transform="rotate(90)"/>
+        <use href="#tooth20" transform="rotate(108)"/>
+        <use href="#tooth20" transform="rotate(126)"/>
+        <use href="#tooth20" transform="rotate(144)"/>
+        <use href="#tooth20" transform="rotate(162)"/>
+        <use href="#tooth20" transform="rotate(180)"/>
+        <use href="#tooth20" transform="rotate(198)"/>
+        <use href="#tooth20" transform="rotate(216)"/>
+        <use href="#tooth20" transform="rotate(234)"/>
+        <use href="#tooth20" transform="rotate(252)"/>
+        <use href="#tooth20" transform="rotate(270)"/>
+        <use href="#tooth20" transform="rotate(288)"/>
+        <use href="#tooth20" transform="rotate(306)"/>
+        <use href="#tooth20" transform="rotate(324)"/>
+        <use href="#tooth20" transform="rotate(342)"/>
+        <circle r="52"/>
+      </g>
+      <circle r="37" fill="#252b2e" stroke="#796022" stroke-width="2"/>
+      <g stroke="currentColor" stroke-width="9" stroke-linecap="round">
+        <path d="M0-42V42"/>
+        <path d="M-36-21L36 21"/>
+        <path d="M-36 21L36-21"/>
+      </g>
+      <circle r="14" fill="currentColor" stroke="#624518" stroke-width="2"/>
+      <circle r="6" fill="#1d2225"/>
+    </g>
+
+    <rect id="tooth16" x="-4.5" y="-51" width="9" height="14" rx="1.5"/>
+    <g id="gear16">
+      <g fill="currentColor" stroke="#4b565d" stroke-width="1">
+        <use href="#tooth16"/>
+        <use href="#tooth16" transform="rotate(22.5)"/>
+        <use href="#tooth16" transform="rotate(45)"/>
+        <use href="#tooth16" transform="rotate(67.5)"/>
+        <use href="#tooth16" transform="rotate(90)"/>
+        <use href="#tooth16" transform="rotate(112.5)"/>
+        <use href="#tooth16" transform="rotate(135)"/>
+        <use href="#tooth16" transform="rotate(157.5)"/>
+        <use href="#tooth16" transform="rotate(180)"/>
+        <use href="#tooth16" transform="rotate(202.5)"/>
+        <use href="#tooth16" transform="rotate(225)"/>
+        <use href="#tooth16" transform="rotate(247.5)"/>
+        <use href="#tooth16" transform="rotate(270)"/>
+        <use href="#tooth16" transform="rotate(292.5)"/>
+        <use href="#tooth16" transform="rotate(315)"/>
+        <use href="#tooth16" transform="rotate(337.5)"/>
+        <circle r="40"/>
+      </g>
+      <circle r="27" fill="#252b2e" stroke="#77838a" stroke-width="2"/>
+      <g stroke="currentColor" stroke-width="7">
+        <path d="M0-33V33"/>
+        <path d="M-29-16L29 16"/>
+        <path d="M-29 16L29-16"/>
+      </g>
+      <circle r="11" fill="currentColor" stroke="#465159" stroke-width="2"/>
+      <circle r="5" fill="#202529"/>
+    </g>
+
+    <rect id="tooth14" x="-4" y="-42" width="8" height="12" rx="1.2"/>
+    <g id="gear14">
+      <g fill="currentColor" stroke="#604313" stroke-width="1">
+        <use href="#tooth14"/>
+        <use href="#tooth14" transform="rotate(25.714)"/>
+        <use href="#tooth14" transform="rotate(51.428)"/>
+        <use href="#tooth14" transform="rotate(77.142)"/>
+        <use href="#tooth14" transform="rotate(102.856)"/>
+        <use href="#tooth14" transform="rotate(128.57)"/>
+        <use href="#tooth14" transform="rotate(154.284)"/>
+        <use href="#tooth14" transform="rotate(180)"/>
+        <use href="#tooth14" transform="rotate(205.714)"/>
+        <use href="#tooth14" transform="rotate(231.428)"/>
+        <use href="#tooth14" transform="rotate(257.142)"/>
+        <use href="#tooth14" transform="rotate(282.856)"/>
+        <use href="#tooth14" transform="rotate(308.57)"/>
+        <use href="#tooth14" transform="rotate(334.284)"/>
+        <circle r="33"/>
+      </g>
+      <circle r="21" fill="#262b2d"/>
+      <g stroke="currentColor" stroke-width="6">
+        <path d="M0-27V27"/>
+        <path d="M-23-13L23 13"/>
+        <path d="M-23 13L23-13"/>
+      </g>
+      <circle r="9" fill="currentColor" stroke="#654716" stroke-width="2"/>
+    </g>
+
+    <g id="slottedScrew">
+      <circle r="10" fill="url(#screw)" stroke="#30383d" stroke-width="2"/>
+      <path d="M-6.5 0H6.5" fill="none" stroke="#30373b" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M-5-3.5A7 7 0 0 1 5-3.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>
+    </g>
+
+    <g id="jewel">
+      <circle r="11" fill="#70112a" stroke="#e9b75d" stroke-width="3"/>
+      <circle r="7.5" fill="url(#ruby)"/>
+      <circle cx="-2.5" cy="-2.5" r="2" fill="#fff" opacity=".8"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#background)"/>
+  <ellipse cx="410" cy="428" rx="327" ry="45" fill="#000" opacity=".36"/>
+
+  <!-- Lower plate and exposed thickness -->
+  <g transform="translate(0 16)" filter="url(#shadow)">
+    <g transform="matrix(.866 .5 -.866 .5 360 60)">
+      <path d="M0 0H500V220H405V350H0Z" fill="url(#brassEdge)" stroke="#3e2910" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- Brass mainplate -->
+  <g transform="matrix(.866 .5 -.866 .5 360 60)">
+    <path d="M0 0H500V220H405V350H0Z" fill="url(#brass)" stroke="#5c3d13" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 0H500V220H405V350H0Z" fill="url(#machining)"/>
+    <path d="M8 9H486V211H395V337H12Z" fill="none" stroke="#ffe891" stroke-opacity=".5" stroke-width="2"/>
+
+    <!-- Cutaway cavities and drilled wells -->
+    <path d="M405 220H500V350H405Z" fill="#11171a" opacity=".9"/>
+    <path d="M416 232H489V337H416Z" fill="#5f4219" stroke="#e0b957" stroke-width="3"/>
+    <circle cx="170" cy="175" r="71" fill="#3a2b18" stroke="#f1cf65" stroke-width="3"/>
+    <circle cx="271" cy="170" r="56" fill="#302b24" stroke="#e7c967" stroke-width="3"/>
+    <circle cx="345" cy="225" r="47" fill="#342919" stroke="#e9c35c" stroke-width="3"/>
+    <circle cx="398" cy="76" r="64" fill="#2a2924" stroke="#e7c45b" stroke-width="3"/>
+
+    <g fill="#161b1d" stroke="#7c581e" stroke-width="3">
+      <circle cx="68" cy="55" r="12"/>
+      <circle cx="455" cy="55" r="12"/>
+      <circle cx="70" cy="300" r="12"/>
+      <circle cx="380" cy="310" r="9"/>
+    </g>
+
+    <g fill="none" stroke="#7b571d" stroke-width="1.4" opacity=".65">
+      <path d="M28 248C105 284 215 303 365 300"/>
+      <path d="M22 266C130 318 255 325 365 315"/>
+      <path d="M31 35C147 61 278 54 470 24"/>
+    </g>
+  </g>
+
+  <!-- Gear lower edges -->
+  <g transform="translate(0 8)">
+    <g transform="matrix(.866 .5 -.866 .5 360 60)">
+      <g transform="translate(170 175)" style="color:#6b4918"><use href="#gear20"/></g>
+      <g transform="translate(271 170) rotate(10)" style="color:#4c575d"><use href="#gear16"/></g>
+      <g transform="translate(345 225) rotate(7)" style="color:#76501a"><use href="#gear14"/></g>
+    </g>
+  </g>
+
+  <!-- Interlocking gear train -->
+  <g transform="matrix(.866 .5 -.866 .5 360 60)">
+    <g transform="translate(170 175)" style="color:#d8a93e">
+      <use href="#gear20"/>
+    </g>
+    <g transform="translate(271 170) rotate(10)" style="color:#b9c3c8">
+      <use href="#gear16"/>
+    </g>
+    <g transform="translate(345 225) rotate(7)" style="color:#e1ad3f">
+      <use href="#gear14"/>
+    </g>
+
+    <!-- Gear pivots and jewel bearings -->
+    <g transform="translate(170 175)"><use href="#jewel" transform="scale(.72)"/></g>
+    <g transform="translate(271 170)"><use href="#jewel" transform="scale(.65)"/></g>
+    <g transform="translate(345 225)"><use href="#jewel" transform="scale(.58)"/></g>
+  </g>
+
+  <!-- Balance wheel lower edge -->
+  <g transform="translate(0 8)">
+    <g transform="matrix(.866 .5 -.866 .5 360 60)">
+      <g transform="translate(398 76)" fill="none" stroke="#704b14">
+        <circle r="57" stroke-width="10"/>
+        <path d="M-49 0H49M0-49V49M-35-35L35 35M-35 35L35-35" stroke-width="5"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Balance wheel and hairspring -->
+  <g transform="matrix(.866 .5 -.866 .5 360 60)">
+    <g transform="translate(398 76)" fill="none">
+      <circle r="57" stroke="#e5b84d" stroke-width="9"/>
+      <circle r="52" stroke="#fff0a0" stroke-opacity=".55" stroke-width="1.5"/>
+      <g stroke="#d5a83c" stroke-width="4.5">
+        <path d="M-49 0H49M0-49V49M-35-35L35 35M-35 35L35-35"/>
+      </g>
+      <circle r="13" fill="#c99832" stroke="#604315" stroke-width="3"/>
+      <circle r="6" fill="url(#ruby)" stroke="#f2c366" stroke-width="2"/>
+
+      <path d="M3 0
+               C5-6 13-7 17-2
+               C23 5 18 16 9 20
+               C-5 26-22 17-25 3
+               C-29-17-12-35 9-36
+               C35-37 54-14 52 11
+               C50 40 24 59-5 55
+               C-37 50-58 20-52-12"
+            stroke="#d8e0e4" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M-52-12C-47-33-32-47-13-53" stroke="#eef4f6" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Bridge thickness -->
+  <g transform="translate(0 9)">
+    <g transform="matrix(.866 .5 -.866 .5 360 60)">
+      <path d="M64 92
+               Q75 72 99 76
+               L221 91
+               Q244 94 247 115
+               L246 127
+               Q244 142 227 144
+               L196 140
+               Q181 137 170 128
+               L105 117
+               Q89 124 75 116
+               Q62 108 64 92Z"
+            fill="url(#steelEdge)" stroke="#252c30" stroke-width="3"/>
+      <path d="M340 25
+               Q365 9 395 17
+               L453 35
+               Q469 41 462 56
+               Q455 68 438 62
+               L418 56
+               Q410 48 399 47
+               Q385 45 376 55
+               L355 49
+               Q335 43 340 25Z"
+            fill="url(#steelEdge)" stroke="#252c30" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Steel bridges -->
+  <g transform="matrix(.866 .5 -.866 .5 360 60)">
+    <path d="M64 92
+             Q75 72 99 76
+             L221 91
+             Q244 94 247 115
+             L246 127
+             Q244 142 227 144
+             L196 140
+             Q181 137 170 128
+             L105 117
+             Q89 124 75 116
+             Q62 108 64 92Z"
+          fill="url(#steel)" stroke="#394249" stroke-width="3"/>
+    <path d="M73 92Q82 82 98 84L220 99Q233 101 236 113"
+          fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+
+    <path d="M340 25
+             Q365 9 395 17
+             L453 35
+             Q469 41 462 56
+             Q455 68 438 62
+             L418 56
+             Q410 48 399 47
+             Q385 45 376 55
+             L355 49
+             Q335 43 340 25Z"
+          fill="url(#steel)" stroke="#394249" stroke-width="3"/>
+    <path d="M349 27Q370 17 393 24L449 41"
+          fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/>
+
+    <!-- Slotted bridge screws -->
+    <g transform="translate(87 98) rotate(-12)"><use href="#slottedScrew"/></g>
+    <g transform="translate(224 113) rotate(18)"><use href="#slottedScrew"/></g>
+    <g transform="translate(356 34) rotate(-20)"><use href="#slottedScrew"/></g>
+    <g transform="translate(446 48) rotate(24)"><use href="#slottedScrew"/></g>
+
+    <!-- Bridge jewels -->
+    <g transform="translate(170 111)"><use href="#jewel"/></g>
+    <g transform="translate(399 47)"><use href="#jewel" transform="scale(.86)"/></g>
+
+    <!-- Additional plate screws -->
+    <g transform="translate(68 55) rotate(15)"><use href="#slottedScrew"/></g>
+    <g transform="translate(455 55) rotate(-18)"><use href="#slottedScrew"/></g>
+    <g transform="translate(70 300) rotate(28)"><use href="#slottedScrew"/></g>
+    <g transform="translate(380 310) rotate(-8)"><use href="#slottedScrew" transform="scale(.85)"/></g>
+  </g>
+
+  <!-- Exposed cutaway pinion and stacked arbor -->
+  <g transform="matrix(.866 .5 -.866 .5 360 60)">
+    <g transform="translate(454 274)">
+      <ellipse cy="12" rx="24" ry="24" fill="#151a1d"/>
+      <circle r="22" fill="#a9b4ba" stroke="#3c464b" stroke-width="3"/>
+      <g stroke="#3e494f" stroke-width="4">
+        <path d="M0-19V19M-16-10L16 10M-16 10L16-10"/>
+      </g>
+      <circle r="7" fill="url(#ruby)" stroke="#e5b957" stroke-width="2"/>
+    </g>
+    <path d="M454 246V302" stroke="#d7e0e3" stroke-width="5"/>
+    <path d="M459 246V302" stroke="#424c52" stroke-width="2"/>
+  </g>
+
+  <!-- Crisp rim highlights -->
+  <path d="M360 60L793 310" fill="none" stroke="#fff4a3" stroke-opacity=".65" stroke-width="1.5"/>
+  <path d="M57 235L57 251M57 251L407 453" fill="none" stroke="#3a240c" stroke-width="2"/>
+</svg>

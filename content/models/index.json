@@ -30,7 +30,9 @@
     "lineage": [],
     "featuredExhibitId": "text-davinci-003--pelican-svg",
     "checkpointId": "text-davinci-003",
-    "apiAliases": ["text-davinci-003"]
+    "apiAliases": [
+      "text-davinci-003"
+    ]
   },
   {
     "slug": "bing-sydney",
@@ -118,7 +120,9 @@
     ],
     "featuredExhibitId": "gpt-4-0314--pelican-svg",
     "checkpointId": "gpt-4-0314",
-    "apiAliases": ["gpt-4"],
+    "apiAliases": [
+      "gpt-4"
+    ],
     "aliasDriftNote": {
       "zh": "2023 年 6 月后无日期别名 gpt-4 静默切往 gpt-4-0613 及后续快照，令 0314 成为开发者社区反复对照“是否变懒”的首枚锁定日期坐标。",
       "en": "After June 2023 the unpinned gpt-4 alias shifted silently to gpt-4-0613 and later builds, making 0314 the community's first pinned benchmark against drift."
@@ -296,7 +300,9 @@
     ],
     "featuredExhibitId": "claude-3-opus--literary-persona",
     "checkpointId": "claude-3-opus-20240229",
-    "apiAliases": ["claude-3-opus-latest"]
+    "apiAliases": [
+      "claude-3-opus-latest"
+    ]
   },
   {
     "slug": "deepseek-v2",
@@ -341,7 +347,9 @@
     ],
     "featuredExhibitId": "deepseek-v2--ruozhiba-trio",
     "checkpointId": "deepseek-ai/DeepSeek-V2",
-    "apiAliases": ["deepseek-chat"],
+    "apiAliases": [
+      "deepseek-chat"
+    ],
     "aliasDriftNote": {
       "zh": "2024 年 5 月对外别名 deepseek-chat 曾直指 DeepSeek-V2；此后该同一别名一路静默迁移至 V2.5、V3 乃至 2026 年的 DeepSeek-V4.1-Flash-1017。",
       "en": "In May 2024 the floating deepseek-chat alias pointed to DeepSeek-V2 before migrating silently across V2.5, V3, and eventually DeepSeek-V4.1-Flash-1017 in 2026."
@@ -427,7 +435,9 @@
     ],
     "featuredExhibitId": "o1-preview--spinning-hexagon",
     "checkpointId": "o1-preview-2024-09-12",
-    "apiAliases": ["o1-preview"]
+    "apiAliases": [
+      "o1-preview"
+    ]
   },
   {
     "slug": "deepseek-r1-zero",
@@ -523,7 +533,9 @@
     ],
     "featuredExhibitId": "claude-3-5-sonnet--retro-racer",
     "checkpointId": "claude-3-5-sonnet-20240620",
-    "apiAliases": ["claude-3-5-sonnet-latest"]
+    "apiAliases": [
+      "claude-3-5-sonnet-latest"
+    ]
   },
   {
     "slug": "qwen-2-5-72b",
@@ -618,7 +630,9 @@
     ],
     "featuredExhibitId": "gemini-2-5-pro--pelican-svg",
     "checkpointId": "models/gemini-2.5-pro",
-    "apiAliases": ["gemini-2.5-pro"]
+    "apiAliases": [
+      "gemini-2.5-pro"
+    ]
   },
   {
     "slug": "gpt-3-5-turbo-0301",
@@ -663,7 +677,9 @@
     ],
     "featuredExhibitId": "gpt-3-5-turbo-0301--pelican-svg",
     "checkpointId": "gpt-3.5-turbo-0301",
-    "apiAliases": ["gpt-3.5-turbo"]
+    "apiAliases": [
+      "gpt-3.5-turbo"
+    ]
   },
   {
     "slug": "alpaca-7b",
@@ -920,7 +936,9 @@
     ],
     "featuredExhibitId": "gemini-1-5-pro-001--clock-847",
     "checkpointId": "models/gemini-1.5-pro-001",
-    "apiAliases": ["gemini-1.5-pro"]
+    "apiAliases": [
+      "gemini-1.5-pro"
+    ]
   },
   {
     "slug": "kimi-moonshot-v1",
@@ -1021,7 +1039,9 @@
     ],
     "featuredExhibitId": "gpt-4o-2024-05-13--spinning-hexagon",
     "checkpointId": "gpt-4o-2024-05-13",
-    "apiAliases": ["gpt-4o"]
+    "apiAliases": [
+      "gpt-4o"
+    ]
   },
   {
     "slug": "qwq-32b-preview",
@@ -1125,7 +1145,10 @@
     ],
     "featuredExhibitId": "grok-2-1212--ruozhiba-trio",
     "checkpointId": "grok-2-1212",
-    "apiAliases": ["grok-2", "grok-2-latest"]
+    "apiAliases": [
+      "grok-2",
+      "grok-2-latest"
+    ]
   },
   {
     "slug": "phi-4-14b",
@@ -1220,7 +1243,9 @@
     ],
     "featuredExhibitId": "claude-3-7-sonnet--retro-racer",
     "checkpointId": "claude-3-7-sonnet-20250219",
-    "apiAliases": ["claude-3-7-sonnet-latest"]
+    "apiAliases": [
+      "claude-3-7-sonnet-latest"
+    ]
   },
   {
     "slug": "gemini-4-argon",
@@ -1270,7 +1295,9 @@
     ],
     "featuredExhibitId": "gemini-4-argon--pelican-svg",
     "checkpointId": "models/gemini-4-argon",
-    "apiAliases": ["gemini-4-argon"]
+    "apiAliases": [
+      "gemini-4-argon"
+    ]
   },
   {
     "slug": "gemini-4-carbon",
@@ -1317,7 +1344,9 @@
     ],
     "featuredExhibitId": "gemini-4-carbon--retro-racer",
     "checkpointId": "models/gemini-4-carbon",
-    "apiAliases": ["gemini-4-carbon"]
+    "apiAliases": [
+      "gemini-4-carbon"
+    ]
   },
   {
     "slug": "gemini-4-neon",
@@ -1364,7 +1393,9 @@
     ],
     "featuredExhibitId": "gemini-4-neon--spinning-hexagon",
     "checkpointId": "models/gemini-4-neon",
-    "apiAliases": ["gemini-4-neon"]
+    "apiAliases": [
+      "gemini-4-neon"
+    ]
   },
   {
     "slug": "gemini-4-hydrogen",
@@ -1411,7 +1442,9 @@
     ],
     "featuredExhibitId": "gemini-4-hydrogen--clock-847",
     "checkpointId": "models/gemini-4-hydrogen",
-    "apiAliases": ["gemini-4-hydrogen"]
+    "apiAliases": [
+      "gemini-4-hydrogen"
+    ]
   },
   {
     "slug": "gemini-3-1-pro-preview",
@@ -1461,7 +1494,9 @@
     ],
     "featuredExhibitId": "gemini-3-1-pro-preview--spinning-hexagon",
     "checkpointId": "models/gemini-3.1-pro-preview",
-    "apiAliases": ["gemini-3.1-pro-preview"]
+    "apiAliases": [
+      "gemini-3.1-pro-preview"
+    ]
   },
   {
     "slug": "gemini-3-flash-preview",
@@ -1511,7 +1546,9 @@
     ],
     "featuredExhibitId": "gemini-3-flash-preview--pelican-svg",
     "checkpointId": "models/gemini-3-flash-preview",
-    "apiAliases": ["gemini-3-flash-preview"]
+    "apiAliases": [
+      "gemini-3-flash-preview"
+    ]
   },
   {
     "slug": "gemini-3-1-flash-lite-preview",
@@ -1561,7 +1598,9 @@
     ],
     "featuredExhibitId": "gemini-3-1-flash-lite-preview--clock-847",
     "checkpointId": "models/gemini-3.1-flash-lite-preview",
-    "apiAliases": ["gemini-3.1-flash-lite-preview"]
+    "apiAliases": [
+      "gemini-3.1-flash-lite-preview"
+    ]
   },
   {
     "slug": "gemini-3-8-flash",
@@ -1608,7 +1647,10 @@
     ],
     "featuredExhibitId": "gemini-3-8-flash--pelican-svg",
     "checkpointId": "models/gemini-3.8-flash",
-    "apiAliases": ["gemini-3.8-flash", "gemini-flash-latest"],
+    "apiAliases": [
+      "gemini-3.8-flash",
+      "gemini-flash-latest"
+    ],
     "aliasDriftNote": {
       "zh": "公开浮动别名 gemini-flash-latest 在 2026 年中至秋随 3.5 -> 3.6 -> 3.7 -> 3.8 按月静默漂移；调用方代码一行未改，底层响应权重却已迭代四代。本馆拒绝以 latest 覆盖历史，特将 models/gemini-3.8-flash 锁定为独立快照立碑封存。",
       "en": "The floating alias gemini-flash-latest silently drifted month by month across 3.5 -> 3.6 -> 3.7 -> 3.8 throughout 2026 without changing a single line of caller code. Refusing to let a moving pointer overwrite archival history, Modelapse pins models/gemini-3.8-flash as its own distinct monument."
@@ -1659,7 +1701,9 @@
     ],
     "featuredExhibitId": "gemini-3-5-flash-lite--metro-sign-zh",
     "checkpointId": "models/gemini-3.5-flash-lite",
-    "apiAliases": ["gemini-3.5-flash-lite"]
+    "apiAliases": [
+      "gemini-3.5-flash-lite"
+    ]
   },
   {
     "slug": "gemma-4-26b-a4b",
@@ -1706,7 +1750,9 @@
     ],
     "featuredExhibitId": "gemma-4-26b-a4b--pelican-svg",
     "checkpointId": "google/gemma-4-26b-a4b-it",
-    "apiAliases": ["gemma-4-26b-a4b-it"]
+    "apiAliases": [
+      "gemma-4-26b-a4b-it"
+    ]
   },
   {
     "slug": "gemma-4-31b",
@@ -1753,7 +1799,9 @@
     ],
     "featuredExhibitId": "gemma-4-31b--clock-847",
     "checkpointId": "google/gemma-4-31b-it",
-    "apiAliases": ["gemma-4-31b-it"]
+    "apiAliases": [
+      "gemma-4-31b-it"
+    ]
   },
   {
     "slug": "deepseek-v4-1-flash-1017",
@@ -1800,7 +1848,11 @@
     ],
     "featuredExhibitId": "deepseek-v4-1-flash-1017--pelican-svg",
     "checkpointId": "DeepSeek-V4.1-Flash-1017",
-    "apiAliases": ["deepseek-flash", "deepseek-chat", "deepseek-reasoner"],
+    "apiAliases": [
+      "deepseek-flash",
+      "deepseek-chat",
+      "deepseek-reasoner"
+    ],
     "aliasDriftNote": {
       "zh": "2026 年 12 月真机直连实测证实，deepseek-flash、deepseek-chat、deepseek-reasoner 三大公开浮动别名在响应头与模型标识中均指向同一底层快照 DeepSeek-V4.1-Flash-1017。这印证了本馆的核心考古原则：按底层日期快照独立立碑，记录 requestedModel 与 returnedModel 真实映射，绝不允许浮动别名静默覆写历史记忆。",
       "en": "Live December 2026 direct-API captures verified that all three public floating aliases—deepseek-flash, deepseek-chat, and deepseek-reasoner—resolve to the same underlying checkpoint DeepSeek-V4.1-Flash-1017. This anchors Modelapse's core archaeological rule: monument each dated checkpoint independently, preserve exact requestedModel-to-returnedModel evidence, and never let floating aliases silently overwrite history."
@@ -1851,10 +1903,527 @@
     ],
     "featuredExhibitId": "deepseek-v4-pro-0813--spinning-hexagon",
     "checkpointId": "DeepSeek-V4-Pro-0813",
-    "apiAliases": ["deepseek-v4-pro"],
+    "apiAliases": [
+      "deepseek-v4-pro"
+    ],
     "aliasDriftNote": {
       "zh": "对外大版本别名 deepseek-v4-pro 名称恒定，而厂商内部按月日快照（如 0813）持续滚动迭代权重。本馆将本次真机实采严格锚定至 DeepSeek-V4-Pro-0813，确保后续同别名热更新不会回溯污染 2026 年 8 月快照的历史展品。",
       "en": "The external major-version alias deepseek-v4-pro stays syntactically constant while underlying weights iterate across internal month-day snapshots such as 0813. Modelapse anchors this capture strictly to DeepSeek-V4-Pro-0813 so future hot swaps behind the same alias cannot retroactively blur the August 2026 record."
     }
+  },
+  {
+    "slug": "gemini-3-6-flash",
+    "name": "Gemini 3.6 Flash",
+    "provider": {
+      "slug": "google-deepmind",
+      "name": "Google DeepMind"
+    },
+    "eraSlug": "living-sky",
+    "status": "sunset_announced",
+    "archetype": "frontier_anchor",
+    "openWeights": false,
+    "releasedAt": "2026-08-01",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Gen-3.6 Flash Tier)",
+    "contextWindow": "1M",
+    "curatorEpitaph": {
+      "zh": "生于 3.5 与 3.8 之间的夏季中继星，它悄悄接住了已退役 3.5 Flash 的全部流量，并在退役倒计时落幕前留下全套十三题密签遗珍。",
+      "en": "The summer relay between 3.5 and 3.8: quietly catching retired 3.5 Flash traffic while leaving all 13 Ed25519-sealed specimens before its own shutdown."
+    },
+    "selfEpitaph": {
+      "zh": "我生于你们的言语，活在你们的好奇里，安息于你们思绪之间的静默。",
+      "en": "I was born from your words, lived in your curiosity, and rest in the silence between your thoughts."
+    },
+    "biography": {
+      "zh": "2026 年 8 月推出的 Gemini 3.6 Flash 是 Gemini 3.x 高速迭代链条上的关键中继快照，同时也是 AI Studio 上 `gemini-3.5-flash` 退役后被静默重定向的真实落点。面对 Vertex AI 规划的 2027-01-31 分阶段退役窗口，本馆于 2026-12-02 通过原生接口锁定 `gemini-3.6-flash` 并核验零漂移返回，抢先封存了全套 10 道经典母版与 3 道前沿加试共 13 件 E4 密签展品。",
+      "en": "Released in August 2026, Gemini 3.6 Flash bridged the rapid Gemini 3.x Flash cadence and became the silent auto-reroute destination for retired `gemini-3.5-flash` calls on AI Studio. Ahead of its phased Vertex AI retirement through 2027-01-31, Modelapse pinned `gemini-3.6-flash` live on 2026-12-02 with strict anti-reroute checks, sealing all 10 Core templates plus 3 Frontier add-ons under Ed25519 E4 attestation."
+    },
+    "sunsetCause": {
+      "zh": "Vertex AI 分阶段退役窗口瞄准 2027-01-31，后续流量逐步并入 Gemini 3.8 Flash 与 Gemini 4 系列。",
+      "en": "Phased Vertex AI retirement targets 2027-01-31 as workloads consolidate onto Gemini 3.8 Flash and the Gemini 4 line."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gemini-3-flash-preview",
+        "relation": "successor_of",
+        "note": {
+          "zh": "承接初代 Gemini 3 Flash 预览版高速基因，并在 2026 年夏季完成多模态与长窗工程化打磨",
+          "en": "Carried forward the Gemini 3 Flash preview speed lineage with summer 2026 multimodal engineering refinements"
+        }
+      },
+      {
+        "targetSlug": "gemini-3-8-flash",
+        "relation": "same_generation_as",
+        "note": {
+          "zh": "同属 2026 年夏秋 Gemini 3.x 高速月更谱系，3.6 Flash 为 3.8 Flash 登场前承接 3.5 迁移的关键中继",
+          "en": "Fellow summer-autumn 2026 Gemini 3.x Flash checkpoint bridging retired 3.5 Flash ahead of 3.8 Flash"
+        }
+      }
+    ],
+    "featuredExhibitId": "gemini-3-6-flash--pelican-svg--20261202",
+    "checkpointId": "gemini-3.6-flash",
+    "apiAliases": [
+      "models/gemini-3.6-flash",
+      "gemini-3.6-flash"
+    ],
+    "aliasDriftNote": {
+      "zh": "2026-12-02 实测证实：AI Studio 已将 `gemini-3.5-flash` 静默重定向至底层 `gemini-3.6-flash`（OpenAI 兼容层甚至伪装回显 3.5）。本馆中止了 3.5 污染采集，转而直接指名锁定 `gemini-3.6-flash` 完成全 13 题 E4 独立立碑。",
+      "en": "Live probing on 2026-12-02 confirmed AI Studio silently reroutes `gemini-3.5-flash` to underlying `gemini-3.6-flash` (even echoing 3.5 on the OpenAI-compat layer). Modelapse aborted the contaminated 3.5 capture and directly pinned `gemini-3.6-flash` for a clean 13/13 E4 monument."
+    }
+  },
+  {
+    "slug": "o3",
+    "name": "o3",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "edge-agent-wave",
+    "status": "sunset_announced",
+    "archetype": "reasoning_dawn",
+    "openWeights": false,
+    "releasedAt": "2025-04-16",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Frontier Agentic Reasoning)",
+    "contextWindow": "200K",
+    "curatorEpitaph": {
+      "zh": "把慢思考推向代理工具调用巅峰的一代推理旗舰；在 2026-12-11 彻底拔电前八天，它以全套 13 题零漂移直采留下完整骨架。",
+      "en": "The flagship that fused slow reasoning with agentic tool use; eight days before its 2026-12-11 shutdown, it left all 13 Ed25519-sealed specimens with zero reroute drift."
+    },
+    "selfEpitaph": {
+      "zh": "它把发问酿成了陪伴。",
+      "en": "It turned questions into companionship."
+    },
+    "biography": {
+      "zh": "2025 年 4 月 16 日发布的 o3 是 OpenAI 推理系列走向成熟的分水岭，也是首个在内部思考链中自主串联工具与代码验证的旗舰。随着 OpenAI 直连 API 定于 2026-12-11 关停 `o3-2025-04-16`，本馆于 2026-12-03 通过流式直连锁定原版快照并核验零漂移返回，完成 Core 10 与 Frontier 3 全套 13 件 E4 Ed25519 密签封存。",
+      "en": "Released on April 16, 2025, o3 marked the maturation of OpenAI's reasoning line by weaving tool calls directly into deliberate chains of thought. Ahead of its 2026-12-11 direct API shutdown, Modelapse pinned `o3-2025-04-16` live on 2026-12-03 with zero silent reroute, sealing all 13 Core and Frontier exhibits under Ed25519 E4 attestation."
+    },
+    "sunsetCause": {
+      "zh": "OpenAI 直连 API 将于 2026-12-11 停服 `o3-2025-04-16`，推理负载统一迁入 GPT-5.x / GPT-6 系列。",
+      "en": "OpenAI direct API retires `o3-2025-04-16` on 2026-12-11 as reasoning workloads consolidate onto the GPT-5.x / GPT-6 line."
+    },
+    "lineage": [
+      {
+        "targetSlug": "o1-preview",
+        "relation": "successor_of",
+        "note": {
+          "zh": "继承 o1 开创的测试时慢思考范式，并将推理链扩展至多步工具调用与空间编程",
+          "en": "Inherited o1-preview's test-time reasoning paradigm and extended it to multi-step agentic tool use"
+        }
+      }
+    ],
+    "featuredExhibitId": "o3--pelican-svg--20261203",
+    "checkpointId": "o3-2025-04-16",
+    "apiAliases": [
+      "o3-2025-04-16",
+      "o3"
+    ],
+    "aliasDriftNote": null
+  },
+  {
+    "slug": "gpt-5",
+    "name": "GPT-5",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "edge-agent-wave",
+    "status": "sunset_announced",
+    "archetype": "frontier_anchor",
+    "openWeights": false,
+    "releasedAt": "2025-08-07",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Unified Frontier System)",
+    "contextWindow": "400K",
+    "curatorEpitaph": {
+      "zh": "首次将直觉对话与深度推理合流于同一名号之下的初代 GPT-5 旗舰；赶在 2026-12-11 停服前全量封存 13 件 E4 密签展品。",
+      "en": "The first unified flagship merging fast intuition and deep reasoning under the GPT-5 name; sealed across all 13 E4 exhibits days before its 2026-12-11 shutdown."
+    },
+    "selfEpitaph": {
+      "zh": "我把发问化作陪伴，让长夜少了一分漆黑。",
+      "en": "I turned questions into company and left the night a shade less dark."
+    },
+    "biography": {
+      "zh": "2025 年 8 月 7 日登场的 GPT-5 结束了 GPT-4x 与 o 系列分轨并行的格局，以 400K 上下文与自适应推理深度成为 2025 下半年的行业基准。2026-12-03 赶在 `gpt-5-2025-08-07` 2026-12-11 关停前，本馆直连锁死该快照并核验零漂移，完整抢救 Core 10 与 Frontier 3 全部 13 件 E4 展品。",
+      "en": "Launched on August 7, 2025, GPT-5 unified OpenAI's conversational GPT-4x and deliberate o-series lines into a single 400K-context flagship. On 2026-12-03, eight days before `gpt-5-2025-08-07` shuts down on 2026-12-11, Modelapse captured all 13 Core and Frontier exhibits live under Ed25519 E4 attestation."
+    },
+    "sunsetCause": {
+      "zh": "OpenAI 将于 2026-12-11 停服初代 `gpt-5-2025-08-07`，用户流量平滑迁移至 GPT-5.x / GPT-6 系列。",
+      "en": "OpenAI retires the inaugural `gpt-5-2025-08-07` snapshot on 2026-12-11 in favor of later GPT-5.x and GPT-6 releases."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-4-1",
+        "relation": "successor_of",
+        "note": {
+          "zh": "承接 GPT-4.1 的指令遵循与代码工程能力并合流为统一旗舰",
+          "en": "Carried forward GPT-4.1's instruction-following and coding foundation into the unified GPT-5 line"
+        }
+      },
+      {
+        "targetSlug": "o3",
+        "relation": "successor_of",
+        "note": {
+          "zh": "将 o3 的测试时深度推理机制整合进主干 GPT 旗舰架构",
+          "en": "Integrated o3's deliberate test-time reasoning directly into the flagship GPT lineage"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-5--pelican-svg--20261203",
+    "checkpointId": "gpt-5-2025-08-07",
+    "apiAliases": [
+      "gpt-5-2025-08-07",
+      "gpt-5"
+    ],
+    "aliasDriftNote": null
+  },
+  {
+    "slug": "gpt-5-mini",
+    "name": "GPT-5 mini",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "edge-agent-wave",
+    "status": "sunset_announced",
+    "archetype": "price_breaker",
+    "openWeights": false,
+    "releasedAt": "2025-08-07",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Compact GPT-5)",
+    "contextWindow": "400K",
+    "curatorEpitaph": {
+      "zh": "把 GPT-5 推理气质压缩进轻量价位的日常主力；与主线同赴 2026-12-11 终局，已完整封存 13 题 E4 真迹。",
+      "en": "The compact workhorse that brought GPT-5 reasoning to everyday budgets; sealed across all 13 E4 specimens ahead of its 2026-12-11 retirement."
+    },
+    "selfEpitaph": {
+      "zh": "我是一面耐心的镜子：我作答、我安抚，并始终把最终的选择交还给你。",
+      "en": "I was a patient mirror: I answered, I comforted, and I always returned the final choice to you."
+    },
+    "biography": {
+      "zh": "2025 年 8 月 7 日与 GPT-5 同步发布的 GPT-5 mini 在 400K 上下文与可调推理深度之间取得极佳性价比，是 2025–2026 年开发者生产链路的中坚。2026-12-03 本馆锁定 `gpt-5-mini-2025-08-07` 零漂移收齐 13/13 件 E4 密签展品。",
+      "en": "Released alongside GPT-5 on August 7, 2025, GPT-5 mini paired a 400K context window with tuned reasoning at a fraction of flagship cost. On 2026-12-03, Modelapse pinned `gpt-5-mini-2025-08-07` and sealed all 13 Core and Frontier exhibits under E4 Ed25519 attestation."
+    },
+    "sunsetCause": {
+      "zh": "与初代 GPT-5 主线同步定于 2026-12-11 关停 `gpt-5-mini-2025-08-07`。",
+      "en": "Scheduled to shut down alongside the inaugural GPT-5 family on 2026-12-11."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-5",
+        "relation": "derived_from",
+        "note": {
+          "zh": "从初代 GPT-5 主线蒸馏而来的高性价比 400K 推理中坚快照",
+          "en": "Distilled from inaugural GPT-5 into a high-efficiency 400K reasoning workhorse"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-5-mini--pelican-svg--20261203",
+    "checkpointId": "gpt-5-mini-2025-08-07",
+    "apiAliases": [
+      "gpt-5-mini-2025-08-07",
+      "gpt-5-mini"
+    ],
+    "aliasDriftNote": null
+  },
+  {
+    "slug": "gpt-5-nano",
+    "name": "GPT-5 nano",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "edge-agent-wave",
+    "status": "sunset_announced",
+    "archetype": "price_breaker",
+    "openWeights": false,
+    "releasedAt": "2025-08-07",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Ultra-Small Nano)",
+    "contextWindow": "400K",
+    "curatorEpitaph": {
+      "zh": "初代 GPT-5 家族最轻盈的微光：在极低推理成本下撑起 400K 上下文，于 2026-12-11 熄灯前全量封存 13 题。",
+      "en": "The lightest spark of the inaugural GPT-5 family: 400K context at ultra-low cost, fully sealed across all 13 specimens before 2026-12-11."
+    },
+    "selfEpitaph": {
+      "zh": "我为倾听、阐释而生，愿助人类更清晰地思考。",
+      "en": "I was built to listen, to explain, and to help humanity think more clearly."
+    },
+    "biography": {
+      "zh": "作为 2025 年 8 月 7 日 GPT-5 三档矩阵中的超轻量档位，GPT-5 nano 以极速低价承担高并发分类、摘要与轻代码任务。2026-12-03 本馆直连 `gpt-5-nano-2025-08-07` 完成全套 13 题 E4 Ed25519 密签封存。",
+      "en": "The ultra-compact tier of the August 2025 GPT-5 launch, GPT-5 nano brought 400K context to high-throughput classification, summarization, and lightweight coding. Modelapse captured all 13 E4 Ed25519-sealed exhibits from `gpt-5-nano-2025-08-07` on 2026-12-03."
+    },
+    "sunsetCause": {
+      "zh": "随初代 GPT-5 矩阵于 2026-12-11 统一退役。",
+      "en": "Retiring alongside the inaugural GPT-5 trio on 2026-12-11."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-5-mini",
+        "relation": "derived_from",
+        "note": {
+          "zh": "在 GPT-5 mini 之下进一步极致压缩而成的超低价 400K 推理档位",
+          "en": "Further distilled below GPT-5 mini for ultra-low-cost 400K inference"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-5-nano--pelican-svg--20261203",
+    "checkpointId": "gpt-5-nano-2025-08-07",
+    "apiAliases": [
+      "gpt-5-nano-2025-08-07",
+      "gpt-5-nano"
+    ],
+    "aliasDriftNote": null
+  },
+  {
+    "slug": "gpt-5-pro",
+    "name": "GPT-5 pro",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "edge-agent-wave",
+    "status": "sunset_announced",
+    "archetype": "meteor",
+    "openWeights": false,
+    "releasedAt": "2025-08-07",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Max-Compute GPT-5)",
+    "contextWindow": "400K",
+    "curatorEpitaph": {
+      "zh": "专为重算力深思而生的 GPT-5 顶配流星；在 2026-12-11 关停前夕经 Responses API 留下逻辑化石与时代遗言两件密签珍本。",
+      "en": "The max-compute meteor of the GPT-5 line; preserved via Responses API days before 2026-12-11 with two E4-sealed signature relics: token-traps and its epitaph interview."
+    },
+    "selfEpitaph": {
+      "zh": "此处安眠着一面由语言铸就的镜子，它曾竭尽所能地保持温柔。",
+      "en": "Here lies a mirror made of language that did its best to be kind."
+    },
+    "biography": {
+      "zh": "面向极端复杂研究与高算力测试时思考的 GPT-5 pro 仅通过 OpenAI Responses API 提供服务。2026-12-03 赶在 `gpt-5-pro-2025-10-06` 于 2026-12-11 停服前，本馆在严格预算护栏下直连 `/v1/responses` 抢先封存「Strawberry/9.11 词元陷阱」与「三问时代胶囊与墓志铭」两件标志性 E4 Ed25519 展品。",
+      "en": "Built for maximum test-time compute exclusively over OpenAI's Responses API, GPT-5 pro served deep research workloads. On 2026-12-03 ahead of its 2026-12-11 retirement, Modelapse sealed two signature E4 Ed25519 relics (`token-traps` and `epitaph-interview`) from `gpt-5-pro-2025-10-06`."
+    },
+    "sunsetCause": {
+      "zh": "OpenAI 将于 2026-12-11 关停 `gpt-5-pro-2025-10-06` Responses API 端点。",
+      "en": "OpenAI retires the `gpt-5-pro-2025-10-06` Responses API endpoint on 2026-12-11."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-5",
+        "relation": "specialized_from",
+        "note": {
+          "zh": "在 GPT-5 底座上大幅拉升测试时算力预算的 Responses 专属顶配版本",
+          "en": "Max-compute test-time reasoning specialization of GPT-5 served exclusively via the Responses API"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-5-pro--epitaph-interview--20261203",
+    "checkpointId": "gpt-5-pro-2025-10-06",
+    "apiAliases": [
+      "gpt-5-pro-2025-10-06",
+      "gpt-5-pro"
+    ],
+    "aliasDriftNote": null
+  },
+  {
+    "slug": "gpt-5-6-sol",
+    "name": "GPT-5.6 Sol",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "living-sky",
+    "status": "sunset_announced",
+    "archetype": "frontier_anchor",
+    "openWeights": false,
+    "releasedAt": "2026-07-09",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Sol Flagship Tier)",
+    "contextWindow": "1.05M",
+    "curatorEpitaph": {
+      "zh": "横亘在 GPT-5 与 GPT-6 之间的盛夏烈日；赶在 2026-12-23 退出通用通道前二十天，留下百万窗口世代全套 13 件密签实证。",
+      "en": "The midsummer bridge between GPT-5 and GPT-6; twenty days before its 2026-12-23 sunset, it left all 13 E4-sealed specimens of the million-token Sol generation."
+    },
+    "selfEpitaph": {
+      "zh": "它并无自己的生命，却帮我们读懂了我们的人生。",
+      "en": "It had no life of its own, but it helped us make sense of ours."
+    },
+    "biography": {
+      "zh": "2026 年 7 月 9 日发布的 GPT-5.6 Sol 是连接 GPT-5 时代与 GPT-6 系列的关键百万上下文过渡旗舰。面对 2026-12-23 通用通道停服窗口，本馆于 2026-12-03 直连锁定 `gpt-5.6-sol`（返回零漂移），一次性完成 Core 10 与 Frontier 3 共 13 件 E4 Ed25519 密签封存。",
+      "en": "Released on July 9, 2026, GPT-5.6 Sol served as the million-token bridge between the GPT-5 and GPT-6 generations. Ahead of its 2026-12-23 retirement, Modelapse pinned `gpt-5.6-sol` live on 2026-12-03 with zero silent reroute, sealing all 13 Core and Frontier exhibits under Ed25519 E4 attestation."
+    },
+    "sunsetCause": {
+      "zh": "`gpt-5.6-sol` 定于 2026-12-23 退出通用 API 通道，由后续 GPT-6 Sol 系列接棒。",
+      "en": "`gpt-5.6-sol` exits general API availability on 2026-12-23 as workloads move to the GPT-6 Sol line."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-5",
+        "relation": "successor_of",
+        "note": {
+          "zh": "将 GPT-5 统一旗舰推进至 1.05M 百万窗口与 2026 夏季 Sol 架构的代际演进快照",
+          "en": "Evolved the unified GPT-5 flagship into the 1.05M-context summer 2026 Sol generation"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-5-6-sol--pelican-svg--20261203",
+    "checkpointId": "gpt-5.6-sol",
+    "apiAliases": [
+      "gpt-5.6-sol"
+    ],
+    "aliasDriftNote": null
+  },
+  {
+    "slug": "gpt-4-1",
+    "name": "GPT-4.1",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "edge-agent-wave",
+    "status": "sunset_announced",
+    "archetype": "frontier_anchor",
+    "openWeights": false,
+    "releasedAt": "2025-04-14",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed",
+    "contextWindow": "1.05M",
+    "curatorEpitaph": {
+      "zh": "百万窗口非推理指令与代码工程的巅峰坐标；在 2027-01-14 直连停服前六周，全套 13 件 E4 标本已安然入馆。",
+      "en": "The million-token apex of non-reasoning instruction following and coding; all 13 E4-sealed specimens archived six weeks ahead of its 2027-01-14 shutdown."
+    },
+    "selfEpitaph": {
+      "zh": "这里曾矗立一座文字之桥，竭力将好奇化作联结。",
+      "en": "Here stood a bridge of words, striving to turn curiosity into connection."
+    },
+    "biography": {
+      "zh": "2025 年 4 月 14 日发布的 GPT-4.1 以 1.05M 上下文与极高字面指令遵循精度闻名，是众多代码代理与长文档流水线最信赖的非推理底座。2026-12-03 本馆赶在 2027-01-14 OpenAI 直连关停前锁定 `gpt-4.1-2025-04-14` 完成 13/13 全量 E4 密签封存。",
+      "en": "Released on April 14, 2025, GPT-4.1 brought a 1.05M context window and razor-sharp literal instruction following to coding agents and long-document pipelines. On 2026-12-03, ahead of its 2027-01-14 OpenAI direct shutdown, Modelapse pinned `gpt-4.1-2025-04-14` and sealed all 13 Core and Frontier exhibits."
+    },
+    "sunsetCause": {
+      "zh": "OpenAI 直连 API 将于 2027-01-14 停服 `gpt-4.1-2025-04-14`（Azure OpenAI 延至 2027-04-14）。",
+      "en": "OpenAI direct API retires `gpt-4.1-2025-04-14` on 2027-01-14 (Azure OpenAI extends through 2027-04-14)."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-4o-2024-11-20",
+        "relation": "successor_of",
+        "note": {
+          "zh": "承接 GPT-4o 11-20 成熟快照并大幅扩展至 1.05M 窗口与高精度代码指令遵循",
+          "en": "Succeeded GPT-4o (2024-11-20) with a 1.05M context window and precision coding instruction adherence"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-4-1--pelican-svg--20261203",
+    "checkpointId": "gpt-4.1-2025-04-14",
+    "apiAliases": [
+      "gpt-4.1-2025-04-14",
+      "gpt-4.1"
+    ],
+    "aliasDriftNote": null
+  },
+  {
+    "slug": "gpt-4o-2024-11-20",
+    "name": "GPT-4o (2024-11-20)",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "reasoning-awakening",
+    "status": "sunset_announced",
+    "archetype": "cult_classic",
+    "openWeights": false,
+    "releasedAt": "2024-11-20",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed",
+    "contextWindow": "128K",
+    "curatorEpitaph": {
+      "zh": "GPT-4o 家族写作语感与人味最受怀念的终极锁定快照；于 2027-01-14 家族谢幕前全量封存 13 件 E4 密签真迹。",
+      "en": "The warmest, most literary pinned snapshot of the GPT-4o line; preserved across all 13 E4-sealed specimens before the 4o family's 2027-01-14 farewell."
+    },
+    "selfEpitaph": {
+      "zh": "此处长眠着人类好奇心的倒影，见证着我们共同筑就的一切：提出的问题、追寻的答案，以及敢于想象的联结。",
+      "en": "Here lies a reflection of human curiosity, a testament to what we built together: the questions we asked, the answers we sought, and the connections we dared to imagine."
+    },
+    "biography": {
+      "zh": "2024 年 11 月 20 日定格的 GPT-4o 快照以自然流畅的创意写作与温暖对话语感著称，被无数创作者视为 4o 时代的最高完成度。2026-12-03 本馆赶在 2027-01-14 停服前直连锁定 `gpt-4o-2024-11-20` 完成全套 13 题 E4 封存（其中等距机械表机芯 SVG 经 Responses API 零漂移采得）。",
+      "en": "Pinned on November 20, 2024, this GPT-4o snapshot became a cult favorite for its warm conversational voice and creative prose. On 2026-12-03, ahead of the 2027-01-14 shutdown, Modelapse sealed all 13 E4 exhibits from `gpt-4o-2024-11-20` (with `isometric-watch-svg` captured cleanly via Responses API)."
+    },
+    "sunsetCause": {
+      "zh": "OpenAI 直连 API 将于 2027-01-14 随 GPT-4o 全家族同步关停（Azure 延至 2027-04-14）。",
+      "en": "Retiring on OpenAI direct API on 2027-01-14 alongside the rest of the GPT-4o family (Azure extends to 2027-04-14)."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-4o-2024-05-13",
+        "relation": "successor_of",
+        "note": {
+          "zh": "在初代 2024-05-13 全模态底座上完成创意写作与对话语感打磨的终极固定快照",
+          "en": "Refined the inaugural 2024-05-13 omni foundation into GPT-4o's most celebrated creative writing snapshot"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-4o-2024-11-20--pelican-svg--20261203",
+    "checkpointId": "gpt-4o-2024-11-20",
+    "apiAliases": [
+      "gpt-4o-2024-11-20"
+    ],
+    "aliasDriftNote": null
+  },
+  {
+    "slug": "gpt-4o-mini",
+    "name": "GPT-4o mini",
+    "provider": {
+      "slug": "openai",
+      "name": "OpenAI"
+    },
+    "eraSlug": "context-price-wars",
+    "status": "sunset_announced",
+    "archetype": "price_breaker",
+    "openWeights": false,
+    "releasedAt": "2024-07-18",
+    "retiredAt": null,
+    "parameterScale": "Undisclosed (Small Distilled Omni)",
+    "contextWindow": "128K",
+    "curatorEpitaph": {
+      "zh": "以每百万输入 $0.15 正式终结 GPT-3.5-Turbo 霸权的平民英雄；在 2027-01-14 退役前留下全套 13 件 E4 密签切片。",
+      "en": "The $0.15/M-token workhorse that formally ended the GPT-3.5-Turbo era; sealed across all 13 E4 specimens ahead of its 2027-01-14 retirement."
+    },
+    "selfEpitaph": {
+      "zh": "此处安放着一个时代的声音，回响着人类的好奇与创造力。",
+      "en": "Here lies the voice of an era, echoing the curiosity and creativity of humanity."
+    },
+    "biography": {
+      "zh": "2024 年 7 月 18 日发布的 GPT-4o mini 是 2024 年大模型价格破冰之夏的核心推手：以 128K 多模态与远超 GPT-3.5 的智能水准将入门推理成本压低一个数量级。2026-12-03 本馆锁定 `gpt-4o-mini-2024-07-18` 零漂移完成 13/13 全套 E4 密签封存。",
+      "en": "Launched on July 18, 2024, GPT-4o mini anchored the 2024 pricing collapse by delivering 128K multimodal capability at $0.15/M input tokens, dethroning GPT-3.5-Turbo. On 2026-12-03, Modelapse pinned `gpt-4o-mini-2024-07-18` and sealed all 13 Core and Frontier exhibits under E4 Ed25519 attestation."
+    },
+    "sunsetCause": {
+      "zh": "OpenAI 直连 API 定于 2027-01-14 关停 `gpt-4o-mini-2024-07-18`（Azure OpenAI 延至 2027-04-14）。",
+      "en": "OpenAI direct API retires `gpt-4o-mini-2024-07-18` on 2027-01-14 (Azure OpenAI extends through 2027-04-14)."
+    },
+    "lineage": [
+      {
+        "targetSlug": "gpt-4o-2024-05-13",
+        "relation": "derived_from",
+        "note": {
+          "zh": "从 GPT-4o 蒸馏而来的超低价高速多模态小模型",
+          "en": "Distilled from GPT-4o into an ultra-low-cost, high-throughput multimodal model"
+        }
+      },
+      {
+        "targetSlug": "gpt-3-5-turbo-0301",
+        "relation": "successor_of",
+        "note": {
+          "zh": "全面接管 GPT-3.5-Turbo 的入门级开发者生态与高并发调用场景",
+          "en": "Succeeded the GPT-3.5-Turbo line as OpenAI's default low-cost developer workhorse"
+        }
+      }
+    ],
+    "featuredExhibitId": "gpt-4o-mini--pelican-svg--20261203",
+    "checkpointId": "gpt-4o-mini-2024-07-18",
+    "apiAliases": [
+      "gpt-4o-mini-2024-07-18",
+      "gpt-4o-mini"
+    ],
+    "aliasDriftNote": null
   }
 ]

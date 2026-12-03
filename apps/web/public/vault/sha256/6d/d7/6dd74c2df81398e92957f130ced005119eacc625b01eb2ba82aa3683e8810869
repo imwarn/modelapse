@@ -1,0 +1,251 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Brass mainplate gradient -->
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dac275"/>
+      <stop offset="100%" stop-color="#a98a35"/>
+    </linearGradient>
+    <!-- Steel bridge gradient -->
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d1e1ef"/>
+      <stop offset="100%" stop-color="#7b848f"/>
+    </linearGradient>
+    <!-- Gear inner gradient -->
+    <radialGradient id="gear" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="60%" stop-color="#ffe18c"/>
+      <stop offset="100%" stop-color="#bb992c"/>
+    </radialGradient>
+    <!-- Ruby jewel gradient -->
+    <radialGradient id="ruby" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#f1697a"/>
+      <stop offset="80%" stop-color="#a90f32"/>
+      <stop offset="100%" stop-color="#66061a"/>
+    </radialGradient>
+    <!-- Shadow filter for occlusion -->
+    <filter id="cutshadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.17"/>
+    </filter>
+    <filter id="gearshadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="7" dy="16" stdDeviation="8" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+    <filter id="bridgeshadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="2" dy="4" stdDeviation="2" flood-color="#000" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <!-- 30-degree isometric transformation: skewX(-30), scaleY(0.87) -->
+  <g transform="skewX(-30) scale(1,0.87) translate(-110 70)">
+    <!-- Mainplate (brass base) -->
+    <g filter="url(#cutshadow)">
+      <ellipse cx="440" cy="240" rx="310" ry="148" fill="url(#brass)" stroke="#8a7a32" stroke-width="4"/>
+      <!-- Some cutouts & screw holes in the mainplate -->
+      <ellipse cx="330" cy="195" rx="13" ry="7" fill="#ede394" stroke="#a39047" stroke-width="2"/>
+      <ellipse cx="490" cy="330" rx="9" ry="5" fill="#ede394" stroke="#b5a455" stroke-width="1.4"/>
+      <ellipse cx="610" cy="245" rx="11" ry="6" fill="#ede394" stroke="#b5a455" stroke-width="1.2"/>
+      <!-- Jewel settings in mainplate -->
+      <ellipse cx="390" cy="270" rx="7" ry="4.2" fill="#e8c76a" stroke="#b99b41" stroke-width="1"/>
+      <ellipse cx="530" cy="260" rx="7" ry="4.2" fill="#e8c76a" stroke="#b99b41" stroke-width="1"/>
+      <ellipse cx="470" cy="170" rx="7" ry="4.2" fill="#e8c76a" stroke="#b99b41" stroke-width="1"/>
+    </g>
+    <!-- Gear train: 3 interlocking gears -->
+    <!-- Gear 1 (center left) -->
+    <g filter="url(#gearshadow)">
+      <g>
+        <ellipse cx="380" cy="180" rx="55" ry="28" fill="url(#gear)" stroke="#a98430" stroke-width="5"/>
+        <!-- Teeth -->
+        <g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(0 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(30 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(60 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(90 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(120 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(150 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(180 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(210 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(240 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(270 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(300 380 180)"/>
+          </g>
+          <g>
+            <path d="M380 130 l5 -23 a6 6 0 0 1 12 0 l5 23" fill="#ffe88e" stroke="#ab8b39" stroke-width="2"
+              transform="rotate(330 380 180)"/>
+          </g>
+        </g>
+        <!-- Gear Hub -->
+        <ellipse cx="380" cy="180" rx="13" ry="7" fill="#d7be72" stroke="#8c773c" stroke-width="4"/>
+        <!-- Ruby bearing in hub -->
+        <ellipse cx="380" cy="180" rx="5.4" ry="2.8" fill="url(#ruby)" stroke="#7a032a" stroke-width="2"/>
+      </g>
+    </g>
+    <!-- Gear 2 (center right, interlocked with 1) -->
+    <g filter="url(#gearshadow)">
+      <g>
+        <ellipse cx="465" cy="217" rx="32" ry="16" fill="url(#gear)" stroke="#a98430" stroke-width="4"/>
+        <!-- Teeth -->
+        <g>
+          <g>
+            <path d="M465 201 l3 -12 a3 3 0 0 1 6 0 l3 12" fill="#ffe88e" stroke="#ab8b39" stroke-width="1"
+              transform="rotate(0 465 217)"/>
+            <path d="M465 201 l3 -12 a3 3 0 0 1 6 0 l3 12" fill="#ffe88e" stroke="#ab8b39" stroke-width="1"
+              transform="rotate(40 465 217)"/>
+            <path d="M465 201 l3 -12 a3 3 0 0 1 6 0 l3 12" fill="#ffe88e" stroke="#ab8b39" stroke-width="1"
+              transform="rotate(80 465 217)"/>
+            <path d="M465 201 l3 -12 a3 3 0 0 1 6 0 l3 12" fill="#ffe88e" stroke="#ab8b39" stroke-width="1"
+              transform="rotate(120 465 217)"/>
+            <path d="M465 201 l3 -12 a3 3 0 0 1 6 0 l3 12" fill="#ffe88e" stroke="#ab8b39" stroke-width="1"
+              transform="rotate(160 465 217)"/>
+            <path d="M465 201 l3 -12 a3 3 0 0 1 6 0 l3 12" fill="#ffe88e" stroke="#ab8b39" stroke-width="1"
+              transform="rotate(200 465 217)"/>
+            <path d="M465 201 l3 -12 a3 3 0 0 1 6 0 l3 12" fill="#ffe88e" stroke="#ab8b39" stroke-width="1"
+              transform="rotate(240 465 217)"/>
+            <path d="M465 201 l3 -12 a3 3 0 0 1 6 0 l3 12" fill="#ffe88e" stroke="#ab8b39" stroke-width="1"
+              transform="rotate(280 465 217)"/>
+            <path d="M465 201 l3 -12 a3 3 0 0 1 6 0 l3 12" fill="#ffe88e" stroke="#ab8b39" stroke-width="1"
+              transform="rotate(320 465 217)"/>
+          </g>
+        </g>
+        <!-- Gear Hub -->
+        <ellipse cx="465" cy="217" rx="8.6" ry="4.3" fill="#d7be72" stroke="#8c773c" stroke-width="3"/>
+        <!-- Ruby bearing in hub -->
+        <ellipse cx="465" cy="217" rx="3.2" ry="1.8" fill="url(#ruby)" stroke="#7a032a" stroke-width="1.1"/>
+      </g>
+    </g>
+    <!-- Gear 3 (below right, driven by gear 2) -->
+    <g filter="url(#gearshadow)">
+      <g>
+        <ellipse cx="548" cy="255" rx="25" ry="12" fill="url(#gear)" stroke="#a98430" stroke-width="3"/>
+        <!-- Teeth: 8 teeth -->
+        <g>
+          <path d="M548 243 l2 -8 a2 2 0 0 1 4 0 l2 8" fill="#ffe88e" stroke="#ab8b39" stroke-width="0.8"
+            transform="rotate(0 548 255)"/>
+          <path d="M548 243 l2 -8 a2 2 0 0 1 4 0 l2 8" fill="#ffe88e" stroke="#ab8b39" stroke-width="0.8"
+            transform="rotate(45 548 255)"/>
+          <path d="M548 243 l2 -8 a2 2 0 0 1 4 0 l2 8" fill="#ffe88e" stroke="#ab8b39" stroke-width="0.8"
+            transform="rotate(90 548 255)"/>
+          <path d="M548 243 l2 -8 a2 2 0 0 1 4 0 l2 8" fill="#ffe88e" stroke="#ab8b39" stroke-width="0.8"
+            transform="rotate(135 548 255)"/>
+          <path d="M548 243 l2 -8 a2 2 0 0 1 4 0 l2 8" fill="#ffe88e" stroke="#ab8b39" stroke-width="0.8"
+            transform="rotate(180 548 255)"/>
+          <path d="M548 243 l2 -8 a2 2 0 0 1 4 0 l2 8" fill="#ffe88e" stroke="#ab8b39" stroke-width="0.8"
+            transform="rotate(225 548 255)"/>
+          <path d="M548 243 l2 -8 a2 2 0 0 1 4 0 l2 8" fill="#ffe88e" stroke="#ab8b39" stroke-width="0.8"
+            transform="rotate(270 548 255)"/>
+          <path d="M548 243 l2 -8 a2 2 0 0 1 4 0 l2 8" fill="#ffe88e" stroke="#ab8b39" stroke-width="0.8"
+            transform="rotate(315 548 255)"/>
+        </g>
+        <!-- Gear Hub -->
+        <ellipse cx="548" cy="255" rx="5.2" ry="2.2" fill="#d7be72" stroke="#8c773c" stroke-width="2"/>
+        <!-- Ruby bearing in hub -->
+        <ellipse cx="548" cy="255" rx="2" ry="1.1" fill="url(#ruby)" stroke="#7a032a" stroke-width="0.7"/>
+      </g>
+    </g>
+    <!-- Balance wheel assembly -->
+    <g filter="url(#bridgeshadow)">
+      <!-- Balance wheel (deep gold) -->
+      <ellipse cx="585" cy="138" rx="48" ry="20" fill="#fad76d" stroke="#c9a738" stroke-width="7"/>
+      <!-- Balance wheel cutout (rim) -->
+      <ellipse cx="585" cy="138" rx="35" ry="13" fill="none" stroke="#c1a03d" stroke-width="7"/>
+      <!-- Spokes -->
+      <g stroke="#ceb14a" stroke-width="3">
+        <line x1="585" y1="138" x2="618" y2="138"/>
+        <line x1="585" y1="138" x2="552" y2="138"/>
+        <line x1="585" y1="138" x2="603" y2="127"/>
+        <line x1="585" y1="138" x2="567" y2="127"/>
+      </g>
+      <!-- Hairspring (spiral) -->
+      <g>
+        <path d="
+          M585,138
+          c20,-7 9,-20 -10,-11
+          c-16,7 -8,20 10,16
+          c17,-3 12,-17 -7,-16
+          c-15,.5 -8,14 8,13
+          c19,-1 14,-15 -10,-13
+        "
+        fill="none" stroke="#343961" stroke-width="2"/>
+      </g>
+      <!-- Collet (center hub of balance) -->
+      <ellipse cx="585" cy="138" rx="6.2" ry="2.7" fill="#dadada" stroke="#343961" stroke-width="1.5"/>
+      <!-- Jewel in collet -->
+      <ellipse cx="585" cy="138" rx="2.2" ry="1.1" fill="url(#ruby)" stroke="#7a032a" stroke-width="0.7"/>
+    </g>
+    <!-- Steel bridges, fixed by slotted screws -->
+    <g>
+      <!-- Bridge 1 (over Gear 1) -->
+      <g filter="url(#bridgeshadow)">
+        <ellipse cx="389" cy="145" rx="48" ry="12" fill="url(#steel)" stroke="#96a3ae" stroke-width="4"/>
+        <!-- Screws -->
+        <g>
+          <ellipse cx="413" cy="136" rx="4.7" ry="2.1" fill="#e3e8ed" stroke="#49505e" stroke-width="1.2"/>
+          <rect x="409.4" y="135.4" width="7" height="1" fill="#8793a4" rx="0.6" transform="rotate(-10 413 136)"/>
+          <ellipse cx="365" cy="149" rx="4.2" ry="2" fill="#e3e8ed" stroke="#49505e" stroke-width="1.2"/>
+          <rect x="361.2" y="148.2" width="6.4" height="1" fill="#8793a4" rx="0.5" transform="rotate(11 365 149)"/>
+        </g>
+      </g>
+      <!-- Bridge 2 (over Gear 3) -->
+      <g filter="url(#bridgeshadow)">
+        <ellipse cx="553" cy="244" rx="35" ry="8" fill="url(#steel)" stroke="#96a3ae" stroke-width="3"/>
+        <!-- Screws -->
+        <g>
+          <ellipse cx="534" cy="245" rx="3.2" ry="1.2" fill="#e3e8ed" stroke="#49505e" stroke-width="0.7"/>
+          <rect x="531.6" y="244.3" width="4.2" height="0.70" fill="#8793a4" rx="0.5" transform="rotate(-5 534 245)"/>
+          <ellipse cx="567" cy="243" rx="3.2" ry="1.2" fill="#e3e8ed" stroke="#49505e" stroke-width="0.7"/>
+          <rect x="564.6" y="242.5" width="4.2" height="0.70" fill="#8793a4" rx="0.5" transform="rotate(8 567 243)"/>
+        </g>
+      </g>
+      <!-- Bridge 3 (over balance wheel) -->
+      <g filter="url(#bridgeshadow)">
+        <rect x="582" y="108" width="7" height="37" rx="3.5" fill="url(#steel)" stroke="#96a3ae" stroke-width="2"
+          transform="rotate(-8 585 126.5)"/>
+        <!-- Screw -->
+        <ellipse cx="585" cy="113" rx="3.6" ry="1.5" fill="#e3e8ed" stroke="#49505e" stroke-width="0.7"/>
+        <rect x="582.9" y="112.4" width="4.6" height="0.55" fill="#8793a4" rx="0.3" transform="rotate(-8 585 113)"/>
+      </g>
+    </g>
+    <!-- Ruby bearings in the centers/bridges -->
+    <g>
+      <ellipse cx="389" cy="145" rx="4.2" ry="1.8" fill="url(#ruby)" stroke="#7a032a" stroke-width="1"/>
+      <ellipse cx="553" cy="244" rx="3" ry="1.2" fill="url(#ruby)" stroke="#7a032a" stroke-width="0.9"/>
+    </g>
+    <!-- Depth occlusion: "cutaway" shadows on mainplate to show height of bridges -->
+    <g opacity="0.38">
+      <ellipse cx="389" cy="146" rx="50" ry="13" fill="#2e2e2e" filter="url(#cutshadow)"/>
+      <ellipse cx="553" cy="247" rx="36" ry="9" fill="#2e2e2e" filter="url(#cutshadow)"/>
+      <ellipse cx="585" cy="140" rx="55" ry="23" fill="#1d1d22" filter="url(#cutshadow)"/>
+    </g>
+    <!-- Ringed jewel setting (overlap for crisp occlusion) -->
+    <ellipse cx="489.5" cy="330.5" rx="10.1" ry="5.6" fill="none" stroke="#a90f32" stroke-width="3"/>
+    <ellipse cx="489.5" cy="330.5" rx="6.7" ry="3.6" fill="url(#ruby)" stroke="none"/>
+  </g>
+</svg>

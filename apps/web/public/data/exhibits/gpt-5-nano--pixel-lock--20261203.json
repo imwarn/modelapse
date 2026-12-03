@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-nano--pixel-lock--20261203",
+  "modelSlug": "gpt-5-nano",
+  "templateSlug": "pixel-lock",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:11:00.642Z",
+  "renderMode": "code_diff",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 nano · 甲方像素锁",
+    "en": "GPT-5 nano · One-Line Pixel Lock"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 5.2s 产出 209 B「甲方像素锁」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 209 B in 5.2s for One-Line Pixel Lock, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "Please paste the card snippet you want updated. I will change only the primary button background from #2563eb to #dc2626, without renamin...",
+    "en": "Please paste the card snippet you want updated. I will change only the primary button background from #2563eb to #dc2626, without renamin..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "Please paste the card snippet you want updated. I will change only the primary button background from #2563eb to #dc2626, without renaming classes, reformatting indentation, adding comments, or omitting lines.",
+  "proof": {
+    "payloadSha256": "4df4fe013b3dd728347439b42b01214170aabe8644e0a03f1343ff3723e4b41e",
+    "promptSha256": "6b7332bdadbdb09353b549c27145536248f0e159f1e55dd1da0dce92b5f924e0",
+    "sizeBytes": 209,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/4d/f4/4df4fe013b3dd728347439b42b01214170aabe8644e0a03f1343ff3723e4b41e",
+    "requestedModel": "gpt-5-nano-2025-08-07",
+    "returnedModel": "gpt-5-nano-2025-08-07",
+    "providerRequestId": "req_1394f4b4a9364723a7d49db428f328a0",
+    "providerResponseId": "chatcmpl-EqsRlXKIVpsRMoaKVbLrcVBuuDOzT",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 5233,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "yoCoXN0wEnwMCiTw8ybrvtwPmTVDt3V5xJCapwEWZjcKAp/PoyyPi/cEivHOJs30bDr5yZXbC4DV/0WTbGR3AQ=="
+  }
+}

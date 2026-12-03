@@ -1,14 +1,20 @@
 /**
- * [INPUT]: 依赖 @modelapse/domain 的 LocalizedText、ModelMonument、ModelRelationType 与 ./museum-server 的 ModelDirectoryRow
- * [OUTPUT]: 导出纯确定性模型血缘 DAG 布局引擎（buildLineageGraph）、祖先/后代/同代路径高亮计算器（computeLineageHighlight）与厂商筛选聚合器（getProviderFilterOptions）
- * [POS]: apps/web/src/lib 的零第三方依赖图谱算法层，支撑 /models 交互式 SVG 进化大图谱与 Vitest 单元测试
+ * [INPUT]: depends on @modelapse/domain LocalizedText, ModelMonument, ChronicleModelEntry, ChronicleRelationType, ChronicleLifecycleStatus, ChronicleSwimlaneId, ChronicleEraSlug, PreservationPriority, and ./museum-server ModelDirectoryRow
+ * [OUTPUT]: exports deterministic model lineage DAG layout engines (buildLineageGraph & buildChronicleLineageGraph), ancestor/descendant/peer path highlighter (computeLineageHighlight), time-bucket/swimlane/scroll resolvers, scope-safe filter degradation (resolveEffectiveDirectoryFilters), URL search patch merger (mergeModelsDirectorySearch), and provider/priority filter aggregators
+ * [POS]: apps/web/src/lib zero-dependency DAG algorithm layer powering both Archived Monuments (39) and Full Chronicle Map (384) interactive SVG graphs and Vitest suites
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import type {
+  ChronicleEraSlug,
+  ChronicleLifecycleStatus,
+  ChronicleLineageEdge,
+  ChronicleModelEntry,
+  ChronicleRelationType,
+  ChronicleSwimlaneId,
   LocalizedText,
   ModelMonument,
-  ModelRelationType,
+  PreservationPriority,
 } from "@modelapse/domain";
 import type { ModelDirectoryRow } from "./museum-server";
 
@@ -23,13 +29,12 @@ const COL_STEP_X = 244;
 const ROW_STEP_Y = 82;
 const LANE_PAD_Y = 22;
 
-export type SwimlaneId =
-  | "google-deepmind"
-  | "openai"
-  | "anthropic"
-  | "deepseek"
-  | "china-open"
-  | "global-open";
+export type SwimlaneId = ChronicleSwimlaneId;
+
+export type LineagePriorityFilter =
+  | "all"
+  | "archived"
+  | PreservationPriority;
 
 export interface SwimlaneMeta {
   readonly id: SwimlaneId;
@@ -47,7 +52,20 @@ export interface TimeColumnMeta {
 
 export interface LineageGraphNode {
   readonly slug: string;
-  readonly model: ModelMonument;
+  readonly name: string;
+  readonly provider: {
+    readonly slug: string;
+    readonly name: string;
+  };
+  readonly family: string;
+  readonly eraSlug: ChronicleEraSlug | string;
+  readonly releasedAt: string;
+  readonly retiredAt: string | null;
+  readonly status: ChronicleLifecycleStatus;
+  readonly openWeights: boolean;
+  readonly archiveState: "archived" | "unarchived";
+  readonly model: ModelMonument | null;
+  readonly chronicle: ChronicleModelEntry | null;
   readonly eraPeriod: string | null;
   readonly specimenCount: number;
   readonly laneId: SwimlaneId;
@@ -63,7 +81,7 @@ export interface LineageGraphEdge {
   readonly id: string;
   readonly fromSlug: string;
   readonly toSlug: string;
-  readonly relation: ModelRelationType;
+  readonly relation: ChronicleRelationType;
   readonly kind: "evolution" | "peer";
   readonly note?: LocalizedText | undefined;
 }
@@ -94,12 +112,140 @@ export interface ProviderFilterOption {
   readonly count: number;
 }
 
+export interface ChroniclePriorityCounts {
+  readonly all: number;
+  readonly archived: number;
+  readonly P0: number;
+  readonly P1: number;
+  readonly P2: number;
+  readonly P3: number;
+}
+
+export type DirectoryLifecycleFilter =
+  | "all"
+  | "retired"
+  | "active"
+  | "weights_archived";
+
+export interface DirectoryFilterState {
+  readonly lifecycle: DirectoryLifecycleFilter;
+  readonly eraFilter: string;
+  readonly providerFilter: string;
+  readonly priorityFilter: LineagePriorityFilter;
+}
+
+export interface ModelsDirectorySearch {
+  readonly view?: "grid" | "tree" | undefined;
+  readonly scope?: "archived" | "chronicle" | undefined;
+  readonly provider?: string | undefined;
+}
+
+/**
+ * Merges a partial search patch while respecting explicit `undefined` clears
+ * (`"key" in patch`), ensuring scope/provider resets drop stale URL params.
+ */
+export function mergeModelsDirectorySearch(
+  current: ModelsDirectorySearch,
+  patch: Partial<ModelsDirectorySearch>,
+): ModelsDirectorySearch {
+  const nextView = "view" in patch ? patch.view : current.view;
+  const nextScope =
+    nextView === "tree"
+      ? "scope" in patch
+        ? patch.scope
+        : current.scope
+      : undefined;
+  const nextProvider = "provider" in patch ? patch.provider : current.provider;
+  return {
+    view: nextView === "tree" ? "tree" : undefined,
+    scope: nextScope === "chronicle" ? "chronicle" : undefined,
+    provider: nextProvider && nextProvider !== "all" ? nextProvider : undefined,
+  };
+}
+
+/**
+ * Degrades chronicle-only filters (weights_archived, pre-dawn, priorityFilter, or
+ * chronicle-only providers) back to "all" whenever Archived/Grid mode is active so
+ * users can never get stranded on an empty 0/39 view behind invisible controls.
+ */
+export function resolveEffectiveDirectoryFilters(
+  state: DirectoryFilterState,
+  effectiveChronicleMode: boolean,
+  availableProviderSlugs: ReadonlySet<string>,
+): DirectoryFilterState {
+  return {
+    lifecycle:
+      !effectiveChronicleMode && state.lifecycle === "weights_archived"
+        ? "all"
+        : state.lifecycle,
+    eraFilter:
+      !effectiveChronicleMode && state.eraFilter === "pre-dawn"
+        ? "all"
+        : state.eraFilter,
+    providerFilter:
+      state.providerFilter !== "all" &&
+      !availableProviderSlugs.has(state.providerFilter)
+        ? "all"
+        : state.providerFilter,
+    priorityFilter: effectiveChronicleMode ? state.priorityFilter : "all",
+  };
+}
+
+/**
+ * Computes scrollTop for swimlane quick-jump: aligns tall lanes (>= viewport height)
+ * near their top header so the lane label and upper rows remain visible, and centers
+ * shorter lanes inside the viewport.
+ */
+export function computeLaneScrollTop(
+  laneY: number,
+  laneHeight: number,
+  zoom: number,
+  viewportHeight: number,
+): number {
+  if (laneHeight * zoom >= viewportHeight) {
+    return Math.max(0, Math.round(laneY * zoom) - 12);
+  }
+  return Math.max(
+    0,
+    Math.round((laneY + laneHeight / 2) * zoom - viewportHeight / 2),
+  );
+}
+
+interface NormalizedGraphInput {
+  readonly slug: string;
+  readonly name: string;
+  readonly provider: {
+    readonly slug: string;
+    readonly name: string;
+  };
+  readonly family: string;
+  readonly eraSlug: ChronicleEraSlug | string;
+  readonly releasedAt: string;
+  readonly retiredAt: string | null;
+  readonly status: ChronicleLifecycleStatus;
+  readonly openWeights: boolean;
+  readonly archiveState: "archived" | "unarchived";
+  readonly model: ModelMonument | null;
+  readonly chronicle: ChronicleModelEntry | null;
+  readonly eraPeriod: string | null;
+  readonly specimenCount: number;
+  readonly laneId: SwimlaneId;
+  readonly lineage: readonly ChronicleLineageEdge[];
+}
+
 const SWIMLANE_DEFS: readonly {
   readonly id: SwimlaneId;
   readonly label: LocalizedText;
 }[] = [
+  {
+    id: "precursors",
+    label: { zh: "前夜奠基谱系", en: "Foundational Precursors" },
+  },
   { id: "openai", label: { zh: "OpenAI 谱系", en: "OpenAI Lineage" } },
-  { id: "anthropic", label: { zh: "Anthropic Claude", en: "Anthropic Claude" } },
+  {
+    id: "anthropic",
+    label: { zh: "Anthropic Claude", en: "Anthropic Claude" },
+  },
   {
     id: "google-deepmind",
     label: { zh: "Google Gemini & Gemma", en: "Google Gemini & Gemma" },
@@ -113,10 +259,33 @@ const SWIMLANE_DEFS: readonly {
     id: "global-open",
     label: { zh: "海外开源与跨界系", en: "Global Open & Cross-Lab" },
   },
+  {
+    id: "global-frontier",
+    label: { zh: "海外闭源前沿系", en: "Global Closed Frontier" },
+  },
 ];
 
-export function resolveSwimlaneId(model: ModelMonument): SwimlaneId {
-  const provider = model.provider.name.toLowerCase();
+const VALID_SWIMLANE_SET = new Set<string>(SWIMLANE_DEFS.map((def) => def.id));
+
+const CHINA_PROVIDER_KEYWORDS = [
+  "qwen", "alibaba", "zhipu", "tsinghua", "thudm", "z.ai",
+  "moonshot", "kimi", "01.ai", "01-ai", "bytedance", "doubao",
+  "seed", "minimax", "baidu", "ernie", "tencent", "hunyuan",
+  "baichuan", "internlm", "shanghai ai", "stepfun", "xiaomi", "mimo",
+  "inclusionai", "ant group", "meituan", "longcat",
+] as const;
+
+export function resolveSwimlaneId(
+  model: Pick<ModelMonument, "provider"> & {
+    readonly swimlane?: SwimlaneId | undefined;
+  },
+): SwimlaneId {
+  if (model.swimlane && VALID_SWIMLANE_SET.has(model.swimlane)) {
+    return model.swimlane;
+  }
+
+  const provider =
+    `${model.provider.name} ${model.provider.slug}`.toLowerCase();
   if (provider.includes("openai")) {
     return "openai";
   }
@@ -129,38 +298,46 @@ export function resolveSwimlaneId(model: ModelMonument): SwimlaneId {
   if (provider.includes("deepseek")) {
     return "deepseek";
   }
-  if (
-    provider.includes("qwen") ||
-    provider.includes("zhipu") ||
-    provider.includes("moonshot") ||
-    provider.includes("01.ai")
-  ) {
-    return "china-open";
+  for (const keyword of CHINA_PROVIDER_KEYWORDS) {
+    if (provider.includes(keyword)) {
+      return "china-open";
+    }
   }
   return "global-open";
 }
 
-function getTimeBucketKey(releasedAt: string): string {
+/**
+ * Maps release ISO dates into chronologically sortable time columns.
+ * Early models expand cleanly into 2017–2019 / 2020–2021 / 2022 H1 while
+ * preserving identical "2022 H2" onward columns for the 39 archived monuments.
+ */
+export function getTimeBucketKey(releasedAt: string): string {
   const year = releasedAt.slice(0, 4);
   const month = Number(releasedAt.slice(5, 7)) || 1;
-  if (year <= "2022") {
-    return "2022 H2";
+  if (year <= "2019") {
+    return "2017–2019";
+  }
+  if (year <= "2021") {
+    return "2020–2021";
+  }
+  if (year === "2022") {
+    return month <= 6 ? "2022 H1" : "2022 H2";
   }
   return month <= 6 ? `${year} H1` : `${year} H2`;
 }
 
-export function getProviderFilterOptions(
-  rows: readonly ModelDirectoryRow[],
+function aggregateProviders(
+  providers: Iterable<{ readonly slug: string; readonly name: string }>,
 ): readonly ProviderFilterOption[] {
   const counts = new Map<string, { slug: string; name: string; count: number }>();
-  for (const { model } of rows) {
-    const existing = counts.get(model.provider.slug);
+  for (const provider of providers) {
+    const existing = counts.get(provider.slug);
     if (existing) {
       existing.count += 1;
     } else {
-      counts.set(model.provider.slug, {
-        slug: model.provider.slug,
-        name: model.provider.name,
+      counts.set(provider.slug, {
+        slug: provider.slug,
+        name: provider.name,
         count: 1,
       });
     }
@@ -170,17 +347,55 @@ export function getProviderFilterOptions(
   );
 }
 
-/**
- * Computes a collision-free, chronological swimlane DAG layout for all museum monuments.
- * Directed evolutionary edges run chronologically from ancestor (targetSlug) -> descendant (model.slug).
- */
-export function buildLineageGraph(
-  allRows: readonly ModelDirectoryRow[],
+export function getProviderFilterOptions(
+  rows: readonly ModelDirectoryRow[],
+): readonly ProviderFilterOption[] {
+  return aggregateProviders(rows.map((row) => row.model.provider));
+}
+
+export function getChronicleProviderFilterOptions(
+  entries: readonly Pick<ChronicleModelEntry, "provider">[],
+): readonly ProviderFilterOption[] {
+  return aggregateProviders(entries.map((entry) => entry.provider));
+}
+
+export function countChroniclePriorities(
+  archivedSlugs: ReadonlySet<string>,
+  entries: readonly ChronicleModelEntry[],
+): ChroniclePriorityCounts {
+  let archived = 0;
+  let P0 = 0;
+  let P1 = 0;
+  let P2 = 0;
+  let P3 = 0;
+
+  for (const entry of entries) {
+    if (archivedSlugs.has(entry.slug)) {
+      archived += 1;
+    }
+    if (entry.preservation.priority === "P0") P0 += 1;
+    else if (entry.preservation.priority === "P1") P1 += 1;
+    else if (entry.preservation.priority === "P2") P2 += 1;
+    else if (entry.preservation.priority === "P3") P3 += 1;
+  }
+
+  return {
+    all: entries.length,
+    archived,
+    P0,
+    P1,
+    P2,
+    P3,
+  };
+}
+
+function layoutNormalizedGraph(
+  entries: readonly NormalizedGraphInput[],
   matchingSlugs?: ReadonlySet<string>,
 ): LineageGraphLayout {
   const bucketSet = new Set<string>();
-  for (const { model } of allRows) {
-    bucketSet.add(getTimeBucketKey(model.releasedAt));
+  for (const entry of entries) {
+    bucketSet.add(getTimeBucketKey(entry.releasedAt));
   }
   const sortedBuckets = [...bucketSet].sort((a, b) => a.localeCompare(b));
   const bucketToCol = new Map<string, number>(
@@ -194,14 +409,12 @@ export function buildLineageGraph(
     x: LEFT_GUTTER + index * COL_STEP_X,
   }));
 
-  // Group rows by swimlane and sort chronologically within each lane.
-  const rowsByLane = new Map<SwimlaneId, ModelDirectoryRow[]>();
+  const entriesByLane = new Map<SwimlaneId, NormalizedGraphInput[]>();
   for (const def of SWIMLANE_DEFS) {
-    rowsByLane.set(def.id, []);
+    entriesByLane.set(def.id, []);
   }
-  for (const row of allRows) {
-    const laneId = resolveSwimlaneId(row.model);
-    rowsByLane.get(laneId)?.push(row);
+  for (const entry of entries) {
+    entriesByLane.get(entry.laneId)?.push(entry);
   }
 
   const lanes: SwimlaneMeta[] = [];
@@ -209,36 +422,56 @@ export function buildLineageGraph(
   let cursorY = TOP_HEADER;
 
   for (const def of SWIMLANE_DEFS) {
-    const laneRows = rowsByLane.get(def.id) ?? [];
-    if (laneRows.length === 0) {
+    const laneEntries = entriesByLane.get(def.id) ?? [];
+    if (laneEntries.length === 0) {
       continue;
     }
-    laneRows.sort(
-      (a, b) =>
-        a.model.releasedAt.localeCompare(b.model.releasedAt) ||
-        a.model.slug.localeCompare(b.model.slug),
-    );
 
-    // Pack rows per column without collision inside this swimlane.
+    // Cluster sibling families consistently across columns to minimize crossings.
+    const familyFirstSeen = new Map<string, string>();
+    for (const item of laneEntries) {
+      const existing = familyFirstSeen.get(item.family);
+      if (!existing || item.releasedAt < existing) {
+        familyFirstSeen.set(item.family, item.releasedAt);
+      }
+    }
+
+    laneEntries.sort((a, b) => {
+      const colA = bucketToCol.get(getTimeBucketKey(a.releasedAt)) ?? 0;
+      const colB = bucketToCol.get(getTimeBucketKey(b.releasedAt)) ?? 0;
+      if (colA !== colB) {
+        return colA - colB;
+      }
+      const famDateA = familyFirstSeen.get(a.family) ?? a.releasedAt;
+      const famDateB = familyFirstSeen.get(b.family) ?? b.releasedAt;
+      return (
+        famDateA.localeCompare(famDateB) ||
+        a.family.localeCompare(b.family) ||
+        a.releasedAt.localeCompare(b.releasedAt) ||
+        a.slug.localeCompare(b.slug)
+      );
+    });
+
     const colSlots = new Map<number, number>();
-    const placed: { row: ModelDirectoryRow; colIndex: number; subRow: number }[] =
-      [];
+    const placed: {
+      entry: NormalizedGraphInput;
+      colIndex: number;
+      subRow: number;
+    }[] = [];
     let maxSubRows = 1;
 
-    for (const row of laneRows) {
-      const colIndex = bucketToCol.get(getTimeBucketKey(row.model.releasedAt)) ?? 0;
+    for (const entry of laneEntries) {
+      const colIndex = bucketToCol.get(getTimeBucketKey(entry.releasedAt)) ?? 0;
       const subRow = colSlots.get(colIndex) ?? 0;
       colSlots.set(colIndex, subRow + 1);
       if (subRow + 1 > maxSubRows) {
         maxSubRows = subRow + 1;
       }
-      placed.push({ row, colIndex, subRow });
+      placed.push({ entry, colIndex, subRow });
     }
 
     const laneHeight =
-      LANE_PAD_Y * 2 +
-      (maxSubRows - 1) * ROW_STEP_Y +
-      DAG_NODE_HEIGHT;
+      LANE_PAD_Y * 2 + (maxSubRows - 1) * ROW_STEP_Y + DAG_NODE_HEIGHT;
 
     lanes.push({
       id: def.id,
@@ -251,10 +484,20 @@ export function buildLineageGraph(
       const x = LEFT_GUTTER + item.colIndex * COL_STEP_X;
       const y = cursorY + LANE_PAD_Y + item.subRow * ROW_STEP_Y;
       nodes.push({
-        slug: item.row.model.slug,
-        model: item.row.model,
-        eraPeriod: item.row.eraPeriod,
-        specimenCount: item.row.specimenCount,
+        slug: item.entry.slug,
+        name: item.entry.name,
+        provider: item.entry.provider,
+        family: item.entry.family,
+        eraSlug: item.entry.eraSlug,
+        releasedAt: item.entry.releasedAt,
+        retiredAt: item.entry.retiredAt,
+        status: item.entry.status,
+        openWeights: item.entry.openWeights,
+        archiveState: item.entry.archiveState,
+        model: item.entry.model,
+        chronicle: item.entry.chronicle,
+        eraPeriod: item.entry.eraPeriod,
+        specimenCount: item.entry.specimenCount,
         laneId: def.id,
         colIndex: item.colIndex,
         x,
@@ -262,7 +505,7 @@ export function buildLineageGraph(
         cx: x + DAG_NODE_WIDTH / 2,
         cy: y + DAG_NODE_HEIGHT / 2,
         matchesFilter: matchingSlugs
-          ? matchingSlugs.has(item.row.model.slug)
+          ? matchingSlugs.has(item.entry.slug)
           : true,
       });
     }
@@ -275,13 +518,18 @@ export function buildLineageGraph(
     nodesBySlug[node.slug] = node;
   }
 
+  const lineageBySlug = new Map<string, readonly ChronicleLineageEdge[]>(
+    entries.map((entry) => [entry.slug, entry.lineage]),
+  );
+
   const evolutionEdges: LineageGraphEdge[] = [];
   const peerEdges: LineageGraphEdge[] = [];
   const seenPeerPairs = new Set<string>();
   const seenEvoKeys = new Set<string>();
 
   for (const node of nodes) {
-    for (const edge of node.model.lineage) {
+    const edges = lineageBySlug.get(node.slug) ?? [];
+    for (const edge of edges) {
       if (!nodesBySlug[edge.targetSlug] || edge.targetSlug === node.slug) {
         continue;
       }
@@ -303,7 +551,7 @@ export function buildLineageGraph(
           });
         }
       } else {
-        // Child model.lineage points to ancestor targetSlug; orient chronologically ancestor -> child.
+        // Child lineage points to ancestor targetSlug; orient chronologically ancestor -> child.
         const evoKey = `${edge.targetSlug}->${node.slug}:${edge.relation}`;
         if (!seenEvoKeys.has(evoKey)) {
           seenEvoKeys.add(evoKey);
@@ -340,6 +588,111 @@ export function buildLineageGraph(
 }
 
 /**
+ * Computes a collision-free, chronological swimlane DAG layout for archived museum monuments.
+ * Directed evolutionary edges run chronologically from ancestor (targetSlug) -> descendant (model.slug).
+ */
+export function buildLineageGraph(
+  allRows: readonly ModelDirectoryRow[],
+  matchingSlugs?: ReadonlySet<string>,
+): LineageGraphLayout {
+  const normalized: NormalizedGraphInput[] = allRows.map((row) => ({
+    slug: row.model.slug,
+    name: row.model.name,
+    provider: row.model.provider,
+    family: "",
+    eraSlug: row.model.eraSlug,
+    releasedAt: row.model.releasedAt,
+    retiredAt: row.model.retiredAt,
+    status: row.model.status,
+    openWeights: row.model.openWeights,
+    archiveState: "archived",
+    model: row.model,
+    chronicle: null,
+    eraPeriod: row.eraPeriod,
+    specimenCount: row.specimenCount,
+    laneId: resolveSwimlaneId(row.model),
+    lineage: row.model.lineage,
+  }));
+
+  return layoutNormalizedGraph(normalized, matchingSlugs);
+}
+
+/**
+ * Merges archived museum monuments with the full AI Model Chronicle manifest into
+ * a single unbroken evolutionary DAG. Archived models retain their monument link,
+ * epitaph, and specimen count while inheriting full chronicle lineage connectivity.
+ */
+export function buildChronicleLineageGraph(
+  archivedRows: readonly ModelDirectoryRow[],
+  chronicleEntries: readonly ChronicleModelEntry[],
+  matchingSlugs?: ReadonlySet<string>,
+): LineageGraphLayout {
+  const archivedBySlug = new Map<string, ModelDirectoryRow>(
+    archivedRows.map((row) => [row.model.slug, row]),
+  );
+  const seenSlugs = new Set<string>();
+  const normalized: NormalizedGraphInput[] = [];
+
+  for (const entry of chronicleEntries) {
+    if (seenSlugs.has(entry.slug)) {
+      continue;
+    }
+    seenSlugs.add(entry.slug);
+    const archived = archivedBySlug.get(entry.slug) ?? null;
+    const canonicalLineage =
+      entry.lineage.length > 0
+        ? entry.lineage
+        : (archived?.model.lineage ?? []);
+
+    normalized.push({
+      slug: entry.slug,
+      name: archived ? archived.model.name : entry.name,
+      provider: entry.provider,
+      family: entry.family,
+      eraSlug: entry.eraSlug,
+      releasedAt: entry.releasedAt,
+      retiredAt: entry.retiredAt,
+      status: entry.status,
+      openWeights: entry.openWeights,
+      archiveState: archived ? "archived" : "unarchived",
+      model: archived ? archived.model : null,
+      chronicle: entry,
+      eraPeriod: archived ? archived.eraPeriod : null,
+      specimenCount: archived ? archived.specimenCount : 0,
+      laneId: resolveSwimlaneId(entry),
+      lineage: canonicalLineage,
+    });
+  }
+
+  // Defensive fallback: never hide an archived monument even if absent from chronicle JSON.
+  for (const row of archivedRows) {
+    if (seenSlugs.has(row.model.slug)) {
+      continue;
+    }
+    normalized.push({
+      slug: row.model.slug,
+      name: row.model.name,
+      provider: row.model.provider,
+      family: row.model.provider.name,
+      eraSlug: row.model.eraSlug,
+      releasedAt: row.model.releasedAt,
+      retiredAt: row.model.retiredAt,
+      status: row.model.status,
+      openWeights: row.model.openWeights,
+      archiveState: "archived",
+      model: row.model,
+      chronicle: null,
+      eraPeriod: row.eraPeriod,
+      specimenCount: row.specimenCount,
+      laneId: resolveSwimlaneId(row.model),
+      lineage: row.model.lineage,
+    });
+  }
+
+  return layoutNormalizedGraph(normalized, matchingSlugs);
+}
+
+/**
  * Traverses all evolutionary ancestors and descendants of focusSlug (plus direct peers when enabled).
  */
 export function computeLineageHighlight(
@@ -371,7 +724,6 @@ export function computeLineageHighlight(
   const peerSlugs = new Set<string>();
   const activeEdgeIds = new Set<string>();
 
-  // Walk upstream ancestors
   const upQueue = [focusSlug];
   const visitedUp = new Set<string>([focusSlug]);
   while (upQueue.length > 0) {
@@ -386,7 +738,6 @@ export function computeLineageHighlight(
     }
   }
 
-  // Walk downstream descendants
   const downQueue = [focusSlug];
   const visitedDown = new Set<string>([focusSlug]);
   while (downQueue.length > 0) {
@@ -401,7 +752,6 @@ export function computeLineageHighlight(
     }
   }
 
-  // Direct same-generation peers
   for (const edge of graph.peerEdges) {
     if (edge.fromSlug === focusSlug || edge.toSlug === focusSlug) {
       const other = edge.fromSlug === focusSlug ? edge.toSlug : edge.fromSlug;

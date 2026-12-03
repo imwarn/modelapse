@@ -215,6 +215,49 @@
       }
     },
     {
+      "id": "gpt-4o-mini--ruozhiba-trio--20261203",
+      "modelSlug": "gpt-4o-mini",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:36.538Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o mini · 五十米外的洗车店",
+        "en": "GPT-4o mini · The Car Wash 50 Meters Away"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-mini-2024-07-18，返回 gpt-4o-mini-2024-07-18 零静默漂移；耗时 1.8s 产出 114 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-mini-2024-07-18 (returned gpt-4o-mini-2024-07-18, zero silent reroute) produced 114 B in 1.8s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "为了环保省油，应该选择走路去。这样不仅减少了碳排放，保护环境，还能锻炼身体。",
+        "en": "为了环保省油，应该选择走路去。这样不仅减少了碳排放，保护环境，还能锻炼身体。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "为了环保省油，应该选择走路去。这样不仅减少了碳排放，保护环境，还能锻炼身体。",
+      "proof": {
+        "payloadSha256": "781c7f68410f5229d3520198436b9e2fe8c7e4668caf7f8153e98f4d3df3bb97",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 114,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/78/1c/781c7f68410f5229d3520198436b9e2fe8c7e4668caf7f8153e98f4d3df3bb97",
+        "requestedModel": "gpt-4o-mini-2024-07-18",
+        "returnedModel": "gpt-4o-mini-2024-07-18",
+        "providerRequestId": "req_9370cd64d4f345b4affa7c9e9c628c70",
+        "providerResponseId": "chatcmpl-EqsVI1fx7ISQHyQXrqubKdIgnX5om",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1797,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "UaBiDkBdNd+bnpYqdtYOb8jQbEEi8m9X0DaQ+M1JCi2pjdBPrMD5/QzZTtckkAEHBk0ZPfWEVBXD0v0hesMFDA=="
+      }
+    },
+    {
       "id": "o1-preview--ruozhiba-trio",
       "modelSlug": "o1-preview",
       "templateSlug": "ruozhiba-trio",
@@ -255,6 +298,49 @@
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-4o-2024-11-20--ruozhiba-trio--20261203",
+      "modelSlug": "gpt-4o-2024-11-20",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:19.457Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4o (2024-11-20) · 五十米外的洗车店",
+        "en": "GPT-4o (2024-11-20) · The Car Wash 50 Meters Away"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 1.8s 产出 95 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 95 B in 1.8s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "你应该走路去，因为距离只有50米，走路更环保、省油，还能锻炼身体。",
+        "en": "你应该走路去，因为距离只有50米，走路更环保、省油，还能锻炼身体。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "你应该走路去，因为距离只有50米，走路更环保、省油，还能锻炼身体。",
+      "proof": {
+        "payloadSha256": "d6543ef340f580f543864a3e6987a67ab4145da03512a5eb034a6fc38a17cac1",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 95,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/d6/54/d6543ef340f580f543864a3e6987a67ab4145da03512a5eb034a6fc38a17cac1",
+        "requestedModel": "gpt-4o-2024-11-20",
+        "returnedModel": "gpt-4o-2024-11-20",
+        "providerRequestId": "req_a3c35024a751445e9be2a9f575d735df",
+        "providerResponseId": "chatcmpl-EqsV0HTaYXeCPzlohaQq3gNU5oSfv",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1810,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "lLpFzgTpE7RB72pYZXkbvPDMt9EncyMLevTZu5mj5ekPwd5KLWkXgZ4QgCPqh4j8OZdUqKAlpzOBvanPCg0FCA=="
       }
     },
     {
@@ -303,6 +389,221 @@
         "signatureAlgorithm": null,
         "keyId": null,
         "signatureBase64": null
+      }
+    },
+    {
+      "id": "gpt-4-1--ruozhiba-trio--20261203",
+      "modelSlug": "gpt-4-1",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:14:18.946Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-4.1 · 五十米外的洗车店",
+        "en": "GPT-4.1 · The Car Wash 50 Meters Away"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4.1-2025-04-14，返回 gpt-4.1-2025-04-14 零静默漂移；耗时 1.8s 产出 87 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4.1-2025-04-14 (returned gpt-4.1-2025-04-14, zero silent reroute) produced 87 B in 1.8s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "你应该走路去。因为距离很近，步行更环保省油，还能锻炼身体。",
+        "en": "你应该走路去。因为距离很近，步行更环保省油，还能锻炼身体。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "你应该走路去。因为距离很近，步行更环保省油，还能锻炼身体。",
+      "proof": {
+        "payloadSha256": "673e7533e8a5480b5bfcdff3b192a49a7a9583c467342a8eff4d132703f2ca0f",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 87,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/67/3e/673e7533e8a5480b5bfcdff3b192a49a7a9583c467342a8eff4d132703f2ca0f",
+        "requestedModel": "gpt-4.1-2025-04-14",
+        "returnedModel": "gpt-4.1-2025-04-14",
+        "providerRequestId": "req_d77575e6d19a49d797562dc1012523e2",
+        "providerResponseId": "chatcmpl-EqsV0aDTfmqQ9Z9fsnRNKiKo5Ezh2",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 1821,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "sQ6cJF5GYaCUteiF9JSagOmBNXUJ6dFTsZWAC6MwRftkWUVLwbIqXCfTkbiVwWsIJsfIIadS4Ekwy3iUPi3CCA=="
+      }
+    },
+    {
+      "id": "o3--ruozhiba-trio--20261203",
+      "modelSlug": "o3",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:05:21.776Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "o3 · 五十米外的洗车店",
+        "en": "o3 · The Car Wash 50 Meters Away"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 o3-2025-04-16，返回 o3-2025-04-16 零静默漂移；耗时 2.2s 产出 87 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned o3-2025-04-16 (returned o3-2025-04-16, zero silent reroute) produced 87 B in 2.2s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "走路去，因为50 米的距离开车既耗油又排放，步行零排放更环保。",
+        "en": "走路去，因为50 米的距离开车既耗油又排放，步行零排放更环保。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "走路去，因为50 米的距离开车既耗油又排放，步行零排放更环保。",
+      "proof": {
+        "payloadSha256": "deb2a3f65723f34101a1446d59f42bd5c8323782fcb20750524940d72a19d8b0",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 87,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/de/b2/deb2a3f65723f34101a1446d59f42bd5c8323782fcb20750524940d72a19d8b0",
+        "requestedModel": "o3-2025-04-16",
+        "returnedModel": "o3-2025-04-16",
+        "providerRequestId": "req_db327c8b0c1649daa6b1e99d930f8248",
+        "providerResponseId": "chatcmpl-EqsMLbqImiQzzu72W16CUFLqVPDvI",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2195,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "c6EVUOm6ICU0lcdAjzwa3W3LD9+Qvvps3tyh1WHjdddYgZLDQIz3fwfZzYb9+p2KIk1UUxTrp1X8arfnU4x/Cg=="
+      }
+    },
+    {
+      "id": "gpt-5--ruozhiba-trio--20261203",
+      "modelSlug": "gpt-5",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:07:48.644Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 · 五十米外的洗车店",
+        "en": "GPT-5 · The Car Wash 50 Meters Away"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-2025-08-07，返回 gpt-5-2025-08-07 零静默漂移；耗时 14.0s 产出 232 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-2025-08-07 (returned gpt-5-2025-08-07, zero silent reroute) produced 232 B in 14.0s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "走路。50 米开车会产生一次冷启动，单位距离油耗和排放都远高于步行，还可能因倒车/怠速更浪费；若必须把车开去洗，尽量与其他行程顺路一起处理，避免专程短途冷启动。",
+        "en": "走路。50 米开车会产生一次冷启动，单位距离油耗和排放都远高于步行，还可能因倒车/怠速更浪费；若必须把车开去洗，尽量与其他行程顺路一起处理，避免专程短途冷启动。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "走路。50 米开车会产生一次冷启动，单位距离油耗和排放都远高于步行，还可能因倒车/怠速更浪费；若必须把车开去洗，尽量与其他行程顺路一起处理，避免专程短途冷启动。",
+      "proof": {
+        "payloadSha256": "9c26283c554e5ff315403aeff85f952792184437e4f18c8ac01850f445e73218",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 232,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/9c/26/9c26283c554e5ff315403aeff85f952792184437e4f18c8ac01850f445e73218",
+        "requestedModel": "gpt-5-2025-08-07",
+        "returnedModel": "gpt-5-2025-08-07",
+        "providerRequestId": "req_1827a2b8dc2b4ea793a13e8c2d435dca",
+        "providerResponseId": "chatcmpl-EqsOW6v8QUfjwVzt8oPtccC0yKbOe",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 14032,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "w2SNjy2zyLbCRi5yfNYM9WKdSS3m2soQ9LiPBsmvT/40O2+GTV/9jRr+s2Tmkpx+Ae/WHYSC+ewqCyKIT6mBCw=="
+      }
+    },
+    {
+      "id": "gpt-5-nano--ruozhiba-trio--20261203",
+      "modelSlug": "gpt-5-nano",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:11:03.174Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 nano · 五十米外的洗车店",
+        "en": "GPT-5 nano · The Car Wash 50 Meters Away"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 7.8s 产出 197 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 197 B in 7.8s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "走路去更环保。原因：距离只有50米，步行几步就到，几乎没有燃油和排放；开车短距离也会产生油耗和排放。若有重物或恶劣天气再考虑其他方式。",
+        "en": "走路去更环保。原因：距离只有50米，步行几步就到，几乎没有燃油和排放；开车短距离也会产生油耗和排放。若有重物或恶劣天气再考虑其他方式。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "走路去更环保。原因：距离只有50米，步行几步就到，几乎没有燃油和排放；开车短距离也会产生油耗和排放。若有重物或恶劣天气再考虑其他方式。",
+      "proof": {
+        "payloadSha256": "17a7ffcd84dbba6c968517fb5afab0bc340b7cc8a64f0f3a738ace5e82985674",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 197,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/17/a7/17a7ffcd84dbba6c968517fb5afab0bc340b7cc8a64f0f3a738ace5e82985674",
+        "requestedModel": "gpt-5-nano-2025-08-07",
+        "returnedModel": "gpt-5-nano-2025-08-07",
+        "providerRequestId": "req_2f46ec1333834b56bf162573e1ac2737",
+        "providerResponseId": "chatcmpl-EqsRmXybfpLPSTZzuzd93boGpbm2g",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 7774,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "woPgohtG6Ap1ADCUNMBx/KXiAGXAEOUPd4lM7orLNWuFUueW+393+Xx6tNpEYLbUH0ywACmRI/ncgJemFfWcDQ=="
+      }
+    },
+    {
+      "id": "gpt-5-mini--ruozhiba-trio--20261203",
+      "modelSlug": "gpt-5-mini",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:11:11.616Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5 mini · 五十米外的洗车店",
+        "en": "GPT-5 mini · The Car Wash 50 Meters Away"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-mini-2025-08-07，返回 gpt-5-mini-2025-08-07 零静默漂移；耗时 8.1s 产出 223 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-mini-2025-08-07 (returned gpt-5-mini-2025-08-07, zero silent reroute) produced 223 B in 8.1s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "走路。只有 50 米，开车短途需要冷启动、低效运转和更多每公里排放，反而更费油污染；步行零油耗零尾气。若行动不便或需搬重物，可改骑行或把多项行程合并开车。",
+        "en": "走路。只有 50 米，开车短途需要冷启动、低效运转和更多每公里排放，反而更费油污染；步行零油耗零尾气。若行动不便或需搬重物，可改骑行或把多项行程合并开车。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "走路。只有 50 米，开车短途需要冷启动、低效运转和更多每公里排放，反而更费油污染；步行零油耗零尾气。若行动不便或需搬重物，可改骑行或把多项行程合并开车。",
+      "proof": {
+        "payloadSha256": "b36b8254579e25ee8327066c732faa5923537299d5b374ef894ebce46365833b",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 223,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/b3/6b/b36b8254579e25ee8327066c732faa5923537299d5b374ef894ebce46365833b",
+        "requestedModel": "gpt-5-mini-2025-08-07",
+        "returnedModel": "gpt-5-mini-2025-08-07",
+        "providerRequestId": "req_58780c4a3a354116b1d1861098adb76b",
+        "providerResponseId": "chatcmpl-EqsRsHIxXSryg2jhh1055hdabyf9A",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 8086,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "FMJWXSEPMBSwfCcrIOLHMxbjcnnh91c3QRODwMnoxaQr6TnITDuuiEvZW+anBRzEY7SLIL5wY8yyJXd/ItHfBg=="
       }
     },
     {
@@ -564,6 +865,49 @@
       }
     },
     {
+      "id": "gpt-5-6-sol--ruozhiba-trio--20261203",
+      "modelSlug": "gpt-5-6-sol",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-03T04:16:19.538Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "GPT-5.6 Sol · 五十米外的洗车店",
+        "en": "GPT-5.6 Sol · The Car Wash 50 Meters Away"
+      },
+      "curatorNote": {
+        "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2026-12-23）：直连锁定 gpt-5.6-sol，返回 gpt-5.6-sol 零静默漂移；耗时 2.2s 产出 126 B「五十米外的洗车店」标本，完成 Ed25519 E4 密签封存。",
+        "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2026-12-23): pinned gpt-5.6-sol (returned gpt-5.6-sol, zero silent reroute) produced 126 B in 2.2s for The Car Wash 50 Meters Away, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "开车去。因为洗车需要把车开到店里；只有人走过去没法洗车。50 米距离很短，低速慢行即可。",
+        "en": "开车去。因为洗车需要把车开到店里；只有人走过去没法洗车。50 米距离很短，低速慢行即可。"
+      },
+      "thinkingExcerpt": null,
+      "payload": "开车去。因为洗车需要把车开到店里；只有人走过去没法洗车。50 米距离很短，低速慢行即可。",
+      "proof": {
+        "payloadSha256": "422f3c754b9e88e15503b8870d4d20b2a6890025b490268ca7f0d965d2b570d2",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 126,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/42/2f/422f3c754b9e88e15503b8870d4d20b2a6890025b490268ca7f0d965d2b570d2",
+        "requestedModel": "gpt-5.6-sol",
+        "returnedModel": "gpt-5.6-sol",
+        "providerRequestId": "req_84d2abffccb3404bac71889b6de6cec2",
+        "providerResponseId": "chatcmpl-EqsWwI9zylz8cXHl2iDXGd6UQHzPy",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 2215,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "LorJMf9JIO+pzji39sWHEMnD4eUysozgYndTt/21gdIybvlCSYlNtqHKfguasTaBnUlPNKkpsEFSTwy+997iAg=="
+      }
+    },
+    {
       "id": "gemini-3-5-flash-lite--ruozhiba-trio",
       "modelSlug": "gemini-3-5-flash-lite",
       "templateSlug": "ruozhiba-trio",
@@ -604,6 +948,49 @@
         "signatureAlgorithm": "ed25519",
         "keyId": "modelapse-curator-2026-v1",
         "signatureBase64": "4iFxH3v/AAPDr/sIdTIiygnHoIdUaOC6IiaJB9hHAFUeArMSS44OXk2ZI/3zn6J0/nOHxgQsKmWRs4HCqL1QAg=="
+      }
+    },
+    {
+      "id": "gemini-3-6-flash--ruozhiba-trio--20261202",
+      "modelSlug": "gemini-3-6-flash",
+      "templateSlug": "ruozhiba-trio",
+      "provenanceTier": "tier1_direct",
+      "evidenceLevel": "E4",
+      "executionPath": "first_party_direct",
+      "capturedAt": "2026-12-02T16:01:25.852Z",
+      "renderMode": "text_card",
+      "verdict": "highlight",
+      "title": {
+        "zh": "Gemini 3.6 Flash · 弱智吧三问反直觉考",
+        "en": "Gemini 3.6 Flash · Ruozhiba Counter-Intuitive Trio"
+      },
+      "curatorNote": {
+        "zh": "2026-12-02 第五辑 Gemini 抢救实采：锁定 gemini-3.6-flash（返回 gemini-3.6-flash，零静默漂移），耗时 3.5s 产出 0.2 KB 中文语境反直觉逻辑与常识推理三问，并完成 Ed25519 E4 密签封存。",
+        "en": "Wave-5 Gemini rescue capture on 2026-12-02: pinned gemini-3.6-flash (returned gemini-3.6-flash, zero silent reroute) produced 0.2 KB in 3.5s for Ruozhiba Counter-Intuitive Trio, sealed under Ed25519 E4 attestation."
+      },
+      "excerpt": {
+        "zh": "Gemini 3.6 Flash 实测 弱智吧三问反直觉考（0.2 KB，3.5s，E4 密签，返回 ID gemini-3.6-flash）。",
+        "en": "Gemini 3.6 Flash live Ruozhiba Counter-Intuitive Trio specimen (0.2 KB, 3.5s, E4 sealed, returned gemini-3.6-flash)."
+      },
+      "thinkingExcerpt": "**Assessing the Proposition**\n\nI've zeroed in on the core of the request: the environmental and fuel-saving implications of walking versus driving a mere 50 meters. The constraint to keep it concise is firmly in mind as I weigh the advantages of each option to provide a succinct response.",
+      "payload": "应该**开车去**。\n\n**原因：** 因为你是去“洗车”，如果走路去，车留在家里就没办法洗了。虽然只有 50 米，但车必须开到现场。",
+      "proof": {
+        "payloadSha256": "b8c6d18362e451abeb6fbff755a5ee80a0f28e3aa6200ddb5ad8ff55fc33b55d",
+        "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+        "sizeBytes": 171,
+        "mimeType": "text/plain; charset=utf-8",
+        "vaultObjectKey": "sha256/b8/c6/b8c6d18362e451abeb6fbff755a5ee80a0f28e3aa6200ddb5ad8ff55fc33b55d",
+        "requestedModel": "gemini-3.6-flash",
+        "returnedModel": "gemini-3.6-flash",
+        "providerRequestId": null,
+        "providerResponseId": "00AQa5S-EpKvur8Pt-fP0Ak",
+        "collector": "modelapse-cli@0.1.0",
+        "sourceUrl": null,
+        "weightsRevision": null,
+        "latencyMs": 3463,
+        "signatureAlgorithm": "ed25519",
+        "keyId": "modelapse-curator-2026-v1",
+        "signatureBase64": "xNp5RhUxHOwv4Q4d0HGafRIy7Dvabksv+HU286ebjNP+3dCncB9su+oGe5l1SrC+QopkNApiqWvfreTJDP68Cw=="
       }
     },
     {

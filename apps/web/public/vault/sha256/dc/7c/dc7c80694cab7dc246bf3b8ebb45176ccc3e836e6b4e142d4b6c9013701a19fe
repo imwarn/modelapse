@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TIME-LAPSE: AI 2022–2026 — Poster</title>
+<style>
+  :root{
+    /* Palette: archival warm paper + high-contrast ink + sepia accent */
+    --paper: #f6efe0;        /* warm ivory */
+    --paper-deep: #efe6d6;   /* subtle variation */
+    --ink: #111111;          /* near-black ink */
+    --sepia: #8b4f2a;        /* sepia accent */
+    --muted: #6a5a4d;        /* secondary type color */
+    --grid-opacity: 0.12;
+    --frame-w: 1000px;      /* base frame width (scales with viewport) */
+  }
+
+  /* Reset / base */
+  html,body{height:100%;margin:0;background:var(--paper-deep);font-family:"Helvetica Neue", Arial, "Segoe UI", Roboto, system-ui, sans-serif;color:var(--ink);}
+  .wrap{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:4vmin;
+    box-sizing:border-box;
+  }
+
+  /* Poster container constrained to a 16:10 aspect ratio */
+  .poster{
+    width:min(92vmin, 1200px);
+    aspect-ratio: 16 / 10;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.02) 0%, transparent 6%),
+      radial-gradient(800px 200px at 10% 10%, rgba(0,0,0,0.02), transparent 10%),
+      var(--paper);
+    border:1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    position:relative;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns: 10% 28% 6% 30% 12%; /* strict asymmetric columns */
+    grid-template-rows: 12% 28% 6% 28% 26%;   /* strict asymmetric rows */
+    gap:0;
+    padding:4% 4.2%;
+    box-sizing:border-box;
+  }
+
+  /* Subtle paper texture line near bottom edge */
+  .poster::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:6%;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(0,0,0,0.03), transparent);
+    opacity:0.6;
+  }
+
+  /* Visible geometric grid rules (thin lines) positioned by the designer */
+  .rule{
+    position:absolute;
+    background:var(--ink);
+    opacity:var(--grid-opacity);
+  }
+  /* vertical rules at specific asymmetric coordinates (percentages chosen to match column breaks) */
+  .v-1{ left:14.8%; top:6%; bottom:6%; width:1px; }
+  .v-2{ left:37.6%; top:6%; bottom:6%; width:1px; }
+  .v-3{ left:53.8%; top:6%; bottom:6%; width:1px; }
+  .v-4{ left:82.6%; top:6%; bottom:6%; width:1px; }
+
+  /* horizontal rules at row breaks */
+  .h-1{ top:16.5%; left:6%; right:6%; height:1px; }
+  .h-2{ top:44.2%; left:6%; right:6%; height:1px; }
+  .h-3{ top:73.5%; left:6%; right:6%; height:1px; }
+
+  /* Intersection nodes (small circles) showing coordinates */
+  .node{
+    position:absolute;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--sepia);
+    border:1px solid rgba(0,0,0,0.08);
+    box-sizing:border-box;
+  }
+  /* place nodes at chosen intersections (matching column/row rules) */
+  .node.n-a1{ left:14.8%; top:16.5%; transform:translate(-50%,-50%); }
+  .node.n-b2{ left:37.6%; top:44.2%; transform:translate(-50%,-50%); }
+  .node.n-c3{ left:53.8%; top:73.5%; transform:translate(-50%,-50%); }
+  .node.n-d1{ left:82.6%; top:16.5%; transform:translate(-50%,-50%); }
+
+  /* Coordinate labels (small, strict positions) */
+  .coords-top{
+    position:absolute;
+    top:3.5%;
+    left:6%;
+    right:6%;
+    display:flex;
+    justify-content:space-between;
+    pointer-events:none;
+  }
+  .coords-top span{font-size:10px;color:var(--muted);letter-spacing:1px;}
+  .coords-left{
+    position:absolute;
+    top:6%;
+    bottom:6%;
+    left:1.5%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    pointer-events:none;
+    align-items:flex-start;
+  }
+  .coords-left span{font-size:10px;color:var(--muted);transform:translateY(2px);}
+
+  /* Title block: strong editorial hierarchy, occupying a large area */
+  .title{
+    grid-column: 2 / span 3; /* sits across central and right columns, creating asymmetry */
+    grid-row: 2 / span 2;
+    align-self:start;
+    justify-self:start;
+    margin:0;
+    font-size:8.2vmin; /* large modular scale */
+    line-height:.9;
+    letter-spacing: -0.02em;
+    font-weight:700;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+
+  .title .sub{
+    display:block;
+    font-size:2.2vmin;
+    letter-spacing:0.18em;
+    margin-top:0.6vmin;
+    color:var(--muted);
+    font-weight:600;
+    text-transform:uppercase;
+  }
+
+  /* Chinese subtitle block, placed with precision to balance asymmetry */
+  .zh{
+    grid-column: 2 / 3;
+    grid-row: 4 / 5;
+    align-self:end;
+    justify-self:start;
+    margin:0;
+    font-size:1.8vmin;
+    color:var(--sepia);
+    font-weight:700;
+    letter-spacing: 0.06em;
+    transform: translateY(-8%);
+  }
+
+  /* Dates panel: bold and editorial */
+  .dates{
+    grid-column: 4 / 6;
+    grid-row:1 / 2;
+    align-self:start;
+    justify-self:end;
+    text-align:right;
+    color:var(--ink);
+  }
+  .dates .range{
+    font-size:2.4vmin;
+    font-weight:700;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+  .dates .note{
+    font-size:1.2vmin;
+    color:var(--muted);
+    margin-top:0.6vmin;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+  }
+
+  /* Descriptive paragraph (small editorial copy) */
+  .desc{
+    grid-column: 2 / 4;
+    grid-row: 3 / 4;
+    align-self:start;
+    justify-self:start;
+    margin-top:1vmin;
+    font-size:1.3vmin;
+    color:var(--muted);
+    line-height:1.45;
+    max-width:54ch;
+  }
+
+  /* Gallery metadata block in bottom-right */
+  .meta{
+    grid-column: 4 / 6;
+    grid-row: 4 / 6;
+    align-self:end;
+    justify-self:end;
+    text-align:right;
+    color:var(--ink);
+    font-size:1.05vmin;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .meta .line{ margin-bottom:0.6vmin; color:var(--muted); font-weight:700; }
+  .meta a{ color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(0,0,0,0.06); padding-bottom:2px; }
+
+  /* Accent block: rotated geometric shape to anchor composition */
+  .accent{
+    position:absolute;
+    right:6%;
+    top:34%;
+    width:86px;height:28px;
+    background:var(--sepia);
+    transform: rotate(-14deg);
+    opacity:0.96;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--paper);
+    font-weight:700;
+    letter-spacing:0.14em;
+    font-size:11px;
+  }
+
+  /* Small typographic note / coordinates legend */
+  .legend{
+    position:absolute;
+    left:6%;
+    bottom:6%;
+    font-size:0.95vmin;
+    color:var(--muted);
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:700;
+  }
+
+  /* Responsive tweaks for small screens */
+  @media (max-width:520px){
+    .title{ font-size:9.6vmin; }
+    .zh{ font-size:2.6vmin; }
+  }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="poster" role="img" aria-label="Poster for TIME-LAPSE: AI 2022–2026 exhibition">
+      <!-- Geometric rules -->
+      <div class="rule v-1" aria-hidden="true"></div>
+      <div class="rule v-2" aria-hidden="true"></div>
+      <div class="rule v-3" aria-hidden="true"></div>
+      <div class="rule v-4" aria-hidden="true"></div>
+      <div class="rule h-1" aria-hidden="true"></div>
+      <div class="rule h-2" aria-hidden="true"></div>
+      <div class="rule h-3" aria-hidden="true"></div>
+
+      <!-- Intersection nodes -->
+      <div class="node n-a1" aria-hidden="true"></div>
+      <div class="node n-b2" aria-hidden="true"></div>
+      <div class="node n-c3" aria-hidden="true"></div>
+      <div class="node n-d1" aria-hidden="true"></div>
+
+      <!-- Coordinate labels -->
+      <div class="coords-top" aria-hidden="true">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+      </div>
+      <div class="coords-left" aria-hidden="true">
+        <span>A</span><span>B</span><span>C</span><span>D</span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="title">TIME-LAPSE: AI 2022–2026
+        <span class="sub">A retrospective on algorithmic emergence</span>
+      </h1>
+
+      <!-- Chinese subtitle -->
+      <p class="zh">中文副题：算法延时特展</p>
+
+      <!-- Dates -->
+      <div class="dates" aria-hidden="false">
+        <div class="range">01 May — 31 Dec 2026</div>
+        <div class="note">Opening 30 Apr 2026, 18:00</div>
+      </div>
+
+      <!-- Description -->
+      <div class="desc">
+        TIME-LAPSE surveys four years of accelerated research, art and public experimentation in machine intelligence.
+        Through archives, installations and process documentation, the exhibition traces temporal layers of algorithmic decision-making — from speculative models to institutional deployments.
+      </div>
+
+      <!-- Accent shape -->
+      <div class="accent">ARCHIVE</div>
+
+      <!-- Metadata -->
+      <div class="meta">
+        <div class="line">Modern Archive • Beijing</div>
+        <div>Curator: L. Chen</div>
+        <div>Hours: Tue–Sun 10:00 — 18:00</div>
+        <div>Admission: ¥40 / Free for students</div>
+        <div style="margin-top:0.6vmin"><a href="#" aria-hidden="true">modernarchive.cn</a> · info@modernarchive.cn</div>
+      </div>
+
+      <!-- Legend / coordinates -->
+      <div class="legend" aria-hidden="true">Grid coordinates shown — rules at columns 1·2·3·4</div>
+
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIME-LAPSE: AI 2022–2026 Poster</title>
+    <style>
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-paper: #f2f0e9;
+            --ink: #1a1a1a;
+            --accent: #e63946; /* Minimalist red accent for emphasis */
+            --grid-line: rgba(26, 26, 26, 0.1);
+        }
+
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* THE FRAME (16:10 Aspect Ratio) */
+        .poster {
+            width: 90vw;
+            max-width: 1200px;
+            aspect-ratio: 16 / 10;
+            background-color: var(--bg-paper);
+            position: relative;
+            padding: 4% 5%;
+            overflow: hidden;
+            display: grid;
+            /* 12-Column Swiss Grid */
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(12, 1fr);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+        }
+
+        /* GEOMETRIC RULES & COORDINATES */
+        .grid-decor {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border: 1px solid var(--ink);
+            padding: 10px;
+        }
+
+        .coord {
+            position: absolute;
+            font-size: 0.6rem;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .c-tl { top: 20px; left: 20px; }
+        .c-tr { top: 20px; right: 20px; }
+        .c-bl { bottom: 20px; left: 20px; }
+        .c-br { bottom: 20px; right: 20px; }
+
+        .rule-v {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: var(--grid-line);
+        }
+
+        /* TYPOGRAPHIC HIERARCHY */
+
+        /* Main Title Block */
+        .title-block {
+            grid-column: 1 / 11;
+            grid-row: 2 / 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 0.85;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2.5rem);
+            font-weight: 400;
+            margin-top: 1rem;
+            border-top: 4px solid var(--ink);
+            padding-top: 0.5rem;
+            display: inline-block;
+            width: max-content;
+        }
+
+        /* Date & Period Block */
+        .date-block {
+            grid-column: 1 / 5;
+            grid-row: 8 / 10;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-left: 8px solid var(--ink);
+            padding-left: 15px;
+        }
+
+        /* Metadata Block (Bottom Right) */
+        .metadata {
+            grid-column: 8 / 13;
+            grid-row: 10 / 12;
+            text-align: right;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Gallery Info Block */
+        .gallery {
+            grid-column: 8 / 13;
+            grid-row: 4 / 7;
+            text-align: right;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        /* Decorative Geometric element */
+        .accent-box {
+            grid-column: 11 / 12;
+            grid-row: 1 / 4;
+            background-color: var(--accent);
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Technical labels */
+        .label {
+            font-size: 0.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            opacity: 0.6;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        /* RESPONSIVE ADJUSTMENTS */
+        @media (max-width: 768px) {
+            .poster {
+                aspect-ratio: auto;
+                height: 100vh;
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                padding: 20px;
+            }
+            h1 { font-size: 3.5rem; }
+            .grid-decor, .rule-v, .coord { display: none; }
+            .title-block, .date-block, .metadata, .gallery, .accent-box {
+                grid-column: 1 / -1 !important;
+                grid-row: auto !important;
+                text-align: left !important;
+                border: none !important;
+                padding: 0 !important;
+                margin-bottom: 2rem;
+            }
+            .accent-box { height: 10px; width: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster">
+        <!-- Decorative Grid Elements -->
+        <div class="grid-decor"></div>
+        <div class="rule-v"></div>
+        <div class="accent-box"></div>
+        
+        <!-- Coordinates -->
+        <div class="coord c-tl">LOC: 37.7749° N<br>REF: 002-A</div>
+        <div class="coord c-tr">SCALE: 1:1.0</div>
+        <div class="coord c-bl">v.2026.04</div>
+        <div class="coord c-br">SYS_TIME_LAPSE</div>
+
+        <!-- Title Section -->
+        <section class="title-block">
+            <span class="label">Exhibition Retrospective</span>
+            <h1>TIME<br>LAPSE</h1>
+            <div class="subtitle">AI 2022–2026<br>算法延时特展</div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery">
+            <span class="label">Venue</span>
+            MUSEUM OF<br>SYNTHETIC<br>INTELLIGENCE<br>
+            <span style="font-weight: 300; font-size: 0.8rem;">HALL B / LEVEL 04</span>
+        </section>
+
+        <!-- Date Section -->
+        <section class="date-block">
+            2025.11.12<br>—<br>2026.01.04
+        </section>
+
+        <!-- Metadata Section -->
+        <section class="metadata">
+            <span class="label">Registry Information</span>
+            Dataset: Neural_Latent_v4<br>
+            Curated by: A. Turing / J. McCarthy<br>
+            © 2026 Synthetic Arts Foundation
+        </section>
+    </div>
+
+</body>
+</html>

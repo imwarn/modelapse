@@ -59,4 +59,70 @@ describe("OpenAIResponsesAdapter", () => {
     expect(normalized.returnedModel).toBe("gpt-test-2026-09-01");
     expect(normalized.content[0]).toEqual({ type: "text", text: "hello" });
   });
+
+  it("supports SSE streaming, reasoning summary extraction, and omits temperature on o3-pro/gpt-5-pro", () => {
+    const adapter = new OpenAIResponsesAdapter({ stream: true });
+    const prepared = adapter.prepare({
+      model: "o3-pro-2025-06-10",
+      messages: [{ role: "user", content: [{ type: "text", text: "Draw SVG" }] }],
+      config: { maxOutputTokens: 4096, temperature: 0.7, reasoningEffort: "high" },
+    });
+    const parsedBody = JSON.parse(prepared.body ?? "{}") as Record<string, unknown>;
+    expect(parsedBody.stream).toBe(true);
+    expect(parsedBody.max_output_tokens).toBe(4096);
+    expect(parsedBody.reasoning).toEqual({ effort: "high" });
+    expect(parsedBody.temperature).toBeUndefined();
+    expect(prepared.headers.accept).toBe("text/event-stream");
+
+    const sseBody = [
+      "event: response.reasoning_summary_text.delta",
+      `data: ${JSON.stringify({ type: "response.reasoning_summary_text.delta", delta: "Plan wheel geometry." })}`,
+      "",
+      "event: response.output_text.delta",
+      `data: ${JSON.stringify({ type: "response.output_text.delta", delta: "<svg><circle r='3'/></svg>" })}`,
+      "",
+      "event: response.completed",
+      `data: ${JSON.stringify({
+        type: "response.completed",
+        response: {
+          id: "resp_o3pro_1",
+          model: "o3-pro-2025-06-10",
+          status: "completed",
+          usage: { input_tokens: 15, output_tokens: 40, total_tokens: 55 },
+        },
+      })}`,
+      "",
+    ].join("\n");
+
+    const normalized = adapter.parse(
+      {
+        url: prepared.url,
+        method: "POST",
+        status: 200,
+        requestHeaders: { authorization: "[REDACTED]" },
+        responseHeaders: {
+          "content-type": "text/event-stream; charset=utf-8",
+          "x-request-id": "req_o3pro_1",
+        },
+        requestBody: prepared.body ?? "",
+        responseBody: sseBody,
+        startedAt: "2026-12-02T00:00:00.000Z",
+        completedAt: "2026-12-02T00:00:02.000Z",
+      },
+      {
+        model: "o3-pro-2025-06-10",
+        messages: [{ role: "user", content: [{ type: "text", text: "Draw SVG" }] }],
+      },
+    );
+
+    expect(normalized.returnedModel).toBe("o3-pro-2025-06-10");
+    expect(normalized.providerResponseId).toBe("resp_o3pro_1");
+    expect(normalized.content[0]).toEqual({
+      type: "text",
+      text: "<svg><circle r='3'/></svg>",
+    });
+    expect(normalized.providerMetadata?.reasoningContent).toBe("Plan wheel geometry.");
+    expect(normalized.providerMetadata?.finishReason).toBe("stop");
+    expect(normalized.usage?.totalTokens).toBe(55);
+  });
 });

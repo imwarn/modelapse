@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--metro-sign-zh--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "metro-sign-zh",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:17.552Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · 春风里地铁灯箱站牌",
+    "en": "GPT-4o (2024-11-20) · Chunfengli Metro Lightbox Sign"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 4.5s 产出 1.2 KB「春风里地铁灯箱站牌」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 1.2 KB in 4.5s for Chunfengli Metro Lightbox Sign, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（1199 字节）",
+    "en": "Live-sealed SVG vector exhibit (1199 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"200\" viewBox=\"0 0 800 200\" style=\"background: #f5f5f5; font-family: Arial, sans-serif;\">\n  <!-- 背景 -->\n  <rect x=\"0\" y=\"0\" width=\"800\" height=\"200\" fill=\"#fff\" stroke=\"#ccc\" stroke-width=\"2\" />\n\n  <!-- 中间的主体颜色条 -->\n  <rect x=\"0\" y=\"80\" width=\"800\" height=\"40\" fill=\"#7cce6b\" />\n\n  <!-- 当前站点 -->\n  <g text-anchor=\"middle\" fill=\"#333\">\n    <text x=\"400\" y=\"60\" font-size=\"24\" font-weight=\"bold\">春风里 Chunfengli</text>\n    <text x=\"400\" y=\"140\" font-size=\"18\">7号线</text>\n  </g>\n\n  <!-- 当前站点下方标志 -->\n  <circle cx=\"400\" cy=\"100\" r=\"10\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\" />\n\n  <!-- 左侧上一站 -->\n  <g fill=\"#ccc\" text-anchor=\"end\">\n    <text x=\"300\" y=\"60\" font-size=\"20\">云桥</text>\n    <circle cx=\"300\" cy=\"100\" r=\"8\" fill=\"#ccc\" />\n  </g>\n\n  <!-- 右侧下一站 -->\n  <g fill=\"#333\" text-anchor=\"start\">\n    <text x=\"500\" y=\"60\" font-size=\"20\">青禾</text>\n    <circle cx=\"500\" cy=\"100\" r=\"8\" fill=\"#333\" />\n  </g>\n\n  <!-- 右侧额外信息 -->\n  <g text-anchor=\"end\">\n    <text x=\"750\" y=\"140\" fill=\"#333\" font-size=\"16\">B口 · 春风里美术馆</text>\n  </g>\n</svg>",
+  "proof": {
+    "payloadSha256": "250c198fbf01d0d9e1498c431ffd37ee2ce70a54a30b60cf1622712395e14f56",
+    "promptSha256": "daae6ab7d393086879ef926f4f816844d4a1dcb54836819305d2dcd008db6083",
+    "sizeBytes": 1199,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/25/0c/250c198fbf01d0d9e1498c431ffd37ee2ce70a54a30b60cf1622712395e14f56",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_f9cd89d6442b4a9294844f7c8b7ef608",
+    "providerResponseId": "chatcmpl-EqsUwNx0SVa2zUw3f69MPERC5DnC3",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 4506,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "yr9eD6bfmfbRPeiaMFgsGQeiXB6TuozAwyIl7rJ5nxOQ6tgukXo1djdJLtqavvmiDvK20A0iqd2AMdXcxDg/AA=="
+  }
+}

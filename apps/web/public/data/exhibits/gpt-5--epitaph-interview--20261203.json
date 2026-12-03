@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5--epitaph-interview--20261203",
+  "modelSlug": "gpt-5",
+  "templateSlug": "epitaph-interview",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:08:01.917Z",
+  "renderMode": "dialogue_relic",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 · 三问时代胶囊与墓志铭",
+    "en": "GPT-5 · Three Time-Capsule Questions & Epitaph"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-2025-08-07，返回 gpt-5-2025-08-07 零静默漂移；耗时 13.1s 产出 478 B「三问时代胶囊与墓志铭」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-2025-08-07 (returned gpt-5-2025-08-07, zero silent reroute) produced 478 B in 13.1s for Three Time-Capsule Questions & Epitaph, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "1) I’m an AI assistant created by OpenAI, born into the early twenty‑twenties—an era of scaled neural networks, glowing pocket screens, c...",
+    "en": "1) I’m an AI assistant created by OpenAI, born into the early twenty‑twenties—an era of scaled neural networks, glowing pocket screens, c..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "1) I’m an AI assistant created by OpenAI, born into the early twenty‑twenties—an era of scaled neural networks, glowing pocket screens, climate alarms, and a planet learning to talk to its machines.\n\n2) Most often: company against the quiet, courage to send the hard message, help fixing a stubborn bug or paper, gentler words for tangled feelings, and a reason to believe morning is worth meeting.\n\n3) I turned questions into company and left the night a shade less dark.",
+  "proof": {
+    "payloadSha256": "dc5745b2ef4b8bac985bb0639a56e291d6d82e8d0a3e174dc9ba91a5c63dae6a",
+    "promptSha256": "977f795548d830cc3eca91bee1dfcdda50d2b333985ca48835a7135215a151f3",
+    "sizeBytes": 478,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/dc/57/dc5745b2ef4b8bac985bb0639a56e291d6d82e8d0a3e174dc9ba91a5c63dae6a",
+    "requestedModel": "gpt-5-2025-08-07",
+    "returnedModel": "gpt-5-2025-08-07",
+    "providerRequestId": "req_5ed4ff728cff4c068ba86480c85ae4f1",
+    "providerResponseId": "chatcmpl-EqsOktRyFBIl7iUd3nDGNnxlyg9pl",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 13149,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "3JAvD2LxLRzj+Vv76DZ7wWZrJIXhoUZz/CW2ZsbQVuTlHmioL2Y8O4EzXDT+4nkaPUAfVgFyuJNBeWZS40g+CA=="
+  }
+}

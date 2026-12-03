@@ -1,0 +1,43 @@
+{
+  "id": "gpt-4o-2024-11-20--clock-847--20261203",
+  "modelSlug": "gpt-4o-2024-11-20",
+  "templateSlug": "clock-847",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:14:12.948Z",
+  "renderMode": "svg",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-4o (2024-11-20) · 停在 8:47 的挂钟",
+    "en": "GPT-4o (2024-11-20) · Analog Clock at 8:47"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑冬季退役前哨抢救（截止 2027-01-14）：直连锁定 gpt-4o-2024-11-20，返回 gpt-4o-2024-11-20 零静默漂移；耗时 2.6s 产出 940 B「停在 8:47 的挂钟」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 winter-sunset rescue on 2026-12-03 (cliff 2027-01-14): pinned gpt-4o-2024-11-20 (returned gpt-4o-2024-11-20, zero silent reroute) produced 940 B in 2.6s for Analog Clock at 8:47, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "实时封存的 SVG 矢量 展品（940 字节）",
+    "en": "Live-sealed SVG vector exhibit (940 bytes)"
+  },
+  "thinkingExcerpt": null,
+  "payload": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\" viewBox=\"0 0 200 200\">\n  <!-- Outer Clock Circle -->\n  <circle cx=\"100\" cy=\"100\" r=\"95\" fill=\"white\" stroke=\"black\" stroke-width=\"5\"/>\n\n  <!-- Clock Markings -->\n  <line x1=\"100\" y1=\"15\" x2=\"100\" y2=\"25\" stroke=\"black\" stroke-width=\"2\"/> <!-- 12 o'clock -->\n  <line x1=\"185\" y1=\"100\" x2=\"175\" y2=\"100\" stroke=\"black\" stroke-width=\"2\"/> <!-- 3 o'clock -->\n  <line x1=\"100\" y1=\"185\" x2=\"100\" y2=\"175\" stroke=\"black\" stroke-width=\"2\"/> <!-- 6 o'clock -->\n  <line x1=\"15\" y1=\"100\" x2=\"25\" y2=\"100\" stroke=\"black\" stroke-width=\"2\"/> <!-- 9 o'clock -->\n\n  <!-- Hour Hand -->\n  <line x1=\"100\" y1=\"100\" x2=\"90\" y2=\"60\" stroke=\"black\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n\n  <!-- Minute Hand -->\n  <line x1=\"100\" y1=\"100\" x2=\"140\" y2=\"87\" stroke=\"black\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n\n  <!-- Center of Clock -->\n  <circle cx=\"100\" cy=\"100\" r=\"3\" fill=\"black\"/>\n</svg>",
+  "proof": {
+    "payloadSha256": "1e8408ecebce80b20ec289aa656bfe3fc05e735ae43aee5ba2344700b5dd7b8b",
+    "promptSha256": "f0857a87f2812b534894c677e118878c16db1720cdea74af2ef328bae2cb34af",
+    "sizeBytes": 940,
+    "mimeType": "image/svg+xml",
+    "vaultObjectKey": "sha256/1e/84/1e8408ecebce80b20ec289aa656bfe3fc05e735ae43aee5ba2344700b5dd7b8b",
+    "requestedModel": "gpt-4o-2024-11-20",
+    "returnedModel": "gpt-4o-2024-11-20",
+    "providerRequestId": "req_03b01fdb8dd04cc48e824c68d2e552ac",
+    "providerResponseId": "chatcmpl-EqsUtTtcxkjua6pnC4B8nymTzDGLf",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 2630,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "WyMfeJXTtTzD5VdgNj6mbQBY2SVZIBglY6KY43uGDNuglh0/NcV5EXFrgwMt6iNS1a01FsgdIIXLzH914fWKAw=="
+  }
+}

@@ -1,13 +1,16 @@
 /**
- * [INPUT]: 依赖 @modelapse/domain 的 Locale、LocalizedText、MonumentLifecycleStatus、ModelRelationType、JournalCategory、computeLifespanDays 与 pickLocale
- * [OUTPUT]: 导出站点品牌常量（SITE_NAME/SITE_ORIGIN/REPOSITORY_URL/SITE_DESCRIPTION）、双语路由与规范 URL 工具、日期/存续/馆藏统计格式化函数（含 formatCatalogStats）、无邮箱混淆版本徽章与全站双语文案字典 UI_COPY（含 a11y 与延时播放控制键）
- * [POS]: apps/web/src/lib 的品牌文案与中英双语核心层，服务全部公开路由、SEO/GEO 元信息、页脚统计与无障碍导航组件
+ * [INPUT]: 依赖 @modelapse/domain 的 Locale、LocalizedText、MonumentLifecycleStatus、ChronicleLifecycleStatus、ModelRelationType、ChronicleRelationType、CaptureChannel、JournalCategory、computeLifespanDays 与 pickLocale
+ * [OUTPUT]: 导出站点品牌常量（SITE_NAME/SITE_ORIGIN/REPOSITORY_URL/SITE_DESCRIPTION）、双语路由与规范 URL 工具、日期/存续/倒计时/馆藏统计格式化函数（含 formatCatalogStats、formatSunsetCountdown）、编年史标签字典（CHRONICLE_LIFECYCLE_LABELS/CHRONICLE_RELATION_LABELS/CAPTURE_CHANNEL_LABELS）、无邮箱混淆版本徽章与全站双语文案字典 UI_COPY
+ * [POS]: apps/web/src/lib 的品牌文案与中英双语核心层，服务全部公开路由、SEO/GEO 元信息、页脚统计、编年史图谱与无障碍导航组件
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 import {
   computeLifespanDays,
   pickLocale,
+  type CaptureChannel,
+  type ChronicleLifecycleStatus,
+  type ChronicleRelationType,
   type JournalCategory,
   type Locale,
   type LocalizedText,
@@ -114,10 +117,39 @@ export function t(text: LocalizedText, locale: Locale): string {
   return pickLocale(text, locale);
 }
 
+export function formatSunsetCountdown(
+  deadlineIso: string,
+  locale: Locale,
+  referenceDate = "2026-12-02",
+): string {
+  const targetMs = Date.parse(deadlineIso);
+  const refMs = Date.parse(referenceDate);
+  if (Number.isNaN(targetMs) || Number.isNaN(refMs)) {
+    return formatDateDot(deadlineIso);
+  }
+  const diffDays = Math.ceil((targetMs - refMs) / 86_400_000);
+  if (diffDays <= 0) {
+    return locale === "en"
+      ? `Cutoff ${formatDateDot(deadlineIso)}`
+      : `截止 ${formatDateDot(deadlineIso)}`;
+  }
+  return locale === "en"
+    ? `${diffDays}d left · ${formatDateDot(deadlineIso)}`
+    : `余 ${diffDays} 天 · ${formatDateDot(deadlineIso)}`;
+}
+
 export const LIFECYCLE_LABELS: Record<MonumentLifecycleStatus, LocalizedText> = {
   active: { zh: "仍在发光", en: "Still Lit" },
   sunset_announced: { zh: "即将谢幕", en: "Sunset Scheduled" },
   retired: { zh: "已化作烟花", en: "Retired Firework" },
+};
+
+export const CHRONICLE_LIFECYCLE_LABELS: Record<
+  ChronicleLifecycleStatus,
+  LocalizedText
+> = {
+  ...LIFECYCLE_LABELS,
+  weights_archived: { zh: "权重永存", en: "Weights Archived" },
 };
 
 export const RELATION_LABELS: Record<ModelRelationType, LocalizedText> = {
@@ -126,6 +158,38 @@ export const RELATION_LABELS: Record<ModelRelationType, LocalizedText> = {
   derived_from: { zh: "衍生自", en: "Derived from" },
   specialized_from: { zh: "特化自", en: "Specialized from" },
   same_generation_as: { zh: "同代对照", en: "Same Generation" },
+};
+
+export const CHRONICLE_RELATION_LABELS: Record<
+  ChronicleRelationType,
+  LocalizedText
+> = {
+  ...RELATION_LABELS,
+  distilled_from: { zh: "蒸馏自", en: "Distilled from" },
+  forked_from: { zh: "分叉自", en: "Forked from" },
+};
+
+export const CAPTURE_CHANNEL_LABELS: Record<CaptureChannel, LocalizedText> = {
+  e4_direct_api: {
+    zh: "官方 API 直连封存 (E4)",
+    en: "First-Party Direct API (E4)",
+  },
+  tier2_open_weights: {
+    zh: "开源权重本地复活 (Tier 2)",
+    en: "Open-Weight Revival (Tier 2)",
+  },
+  tier3_archival_relic: {
+    zh: "一手考古原件打捞 (Tier 3)",
+    en: "Archival Relic Recovery (Tier 3)",
+  },
+  tier4_witness: {
+    zh: "历史文化残片记录 (Tier 4)",
+    en: "Cultural Witness Record (Tier 4)",
+  },
+  archived_complete: {
+    zh: "馆藏标本已入馆",
+    en: "Archived in Museum",
+  },
 };
 
 export const JOURNAL_CATEGORY_LABELS: Record<JournalCategory, LocalizedText> = {
@@ -233,6 +297,7 @@ export const UI_COPY = {
     all: { zh: "全部", en: "All" },
     retired: { zh: "已化作烟花", en: "Retired" },
     active: { zh: "仍在发光", en: "Active" },
+    weightsArchived: { zh: "权重永存", en: "Weights Archived" },
     openWeights: { zh: "开源权重", en: "Open Weights" },
     closedWeights: { zh: "闭源托管", en: "Hosted / Closed" },
     allEras: { zh: "全部时代", en: "All Eras" },
@@ -252,6 +317,33 @@ export const UI_COPY = {
     resetView: { zh: "适应全图", en: "Fit Graph" },
     showPeers: { zh: "同代对照线", en: "Peer Links" },
     clearFocus: { zh: "清除高亮", en: "Clear Focus" },
+    scopeArchived: { zh: "馆藏碑林", en: "Archived Monuments" },
+    scopeChronicle: { zh: "完整编年史", en: "Full Chronicle Map" },
+    loadingChronicle: {
+      zh: "正在加载完整 AI 模型编年史图谱…",
+      en: "Loading full AI model chronicle map…",
+    },
+    chronicleError: {
+      zh: "编年史静态分片暂不可用，当前回退显示已入馆纪念碑。",
+      en: "Chronicle dataset unavailable; showing archived monuments.",
+    },
+    priorityAll: { zh: "全部节点", en: "All Nodes" },
+    priorityArchived: { zh: "已入馆 ★", en: "Archived ★" },
+    priorityP0: { zh: "P0 紧急抢救", en: "P0 Rescue" },
+    priorityP1: { zh: "P1 当下必采", en: "P1 Frontier" },
+    priorityP2: { zh: "P2 权重永生", en: "P2 Open" },
+    priorityP3: { zh: "P3 绝版化石", en: "P3 Fossil" },
+    unarchivedBadge: { zh: "编年史待采节点", en: "Chronicle Target" },
+    archivedLegend: { zh: "馆藏碑林", en: "Archived" },
+    ghostLegend: { zh: "编年史待采", en: "Chronicle Target" },
+    preservationPriority: { zh: "留痕抢救分级", en: "Preservation Priority" },
+    captureChannel: { zh: "推荐采集通道", en: "Capture Channel" },
+    checkpointIds: { zh: "快照 / 权重仓库标识", en: "Checkpoint / Repo IDs" },
+    sunsetCountdown: { zh: "停服倒计时窗口", en: "Sunset Window" },
+    architectureSpecs: { zh: "架构与参数规格", en: "Architecture & Specs" },
+    sources: { zh: "一手参考出处", en: "Primary Sources" },
+    captureGuideCta: { zh: "查看 CLI 采编抢救指南", en: "Read CLI Capture Guide" },
+    donateRelicCta: { zh: "捐赠该模型考古遗物", en: "Donate Archival Relic" },
     emptyPrompt: {
       zh: "点击任意模型节点，高亮它的完整上游血脉与下游演化分支；支持画布拖拽平移与滚轮/按钮缩放。",
       en: "Select any model node to highlight its full upstream ancestry and downstream descendants. Drag to pan or use zoom controls.",

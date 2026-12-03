@@ -374,6 +374,63 @@
         }
       ],
       "featuredExhibitId": "mixtral-8x7b--pelican-svg"
+    },
+    {
+      "slug": "gpt-4o-mini",
+      "name": "GPT-4o mini",
+      "provider": {
+        "slug": "openai",
+        "name": "OpenAI"
+      },
+      "eraSlug": "context-price-wars",
+      "status": "sunset_announced",
+      "archetype": "price_breaker",
+      "openWeights": false,
+      "releasedAt": "2024-07-18",
+      "retiredAt": null,
+      "parameterScale": "Undisclosed (Small Distilled Omni)",
+      "contextWindow": "128K",
+      "curatorEpitaph": {
+        "zh": "以每百万输入 $0.15 正式终结 GPT-3.5-Turbo 霸权的平民英雄；在 2027-01-14 退役前留下全套 13 件 E4 密签切片。",
+        "en": "The $0.15/M-token workhorse that formally ended the GPT-3.5-Turbo era; sealed across all 13 E4 specimens ahead of its 2027-01-14 retirement."
+      },
+      "selfEpitaph": {
+        "zh": "此处安放着一个时代的声音，回响着人类的好奇与创造力。",
+        "en": "Here lies the voice of an era, echoing the curiosity and creativity of humanity."
+      },
+      "biography": {
+        "zh": "2024 年 7 月 18 日发布的 GPT-4o mini 是 2024 年大模型价格破冰之夏的核心推手：以 128K 多模态与远超 GPT-3.5 的智能水准将入门推理成本压低一个数量级。2026-12-03 本馆锁定 `gpt-4o-mini-2024-07-18` 零漂移完成 13/13 全套 E4 密签封存。",
+        "en": "Launched on July 18, 2024, GPT-4o mini anchored the 2024 pricing collapse by delivering 128K multimodal capability at $0.15/M input tokens, dethroning GPT-3.5-Turbo. On 2026-12-03, Modelapse pinned `gpt-4o-mini-2024-07-18` and sealed all 13 Core and Frontier exhibits under E4 Ed25519 attestation."
+      },
+      "sunsetCause": {
+        "zh": "OpenAI 直连 API 定于 2027-01-14 关停 `gpt-4o-mini-2024-07-18`（Azure OpenAI 延至 2027-04-14）。",
+        "en": "OpenAI direct API retires `gpt-4o-mini-2024-07-18` on 2027-01-14 (Azure OpenAI extends through 2027-04-14)."
+      },
+      "lineage": [
+        {
+          "targetSlug": "gpt-4o-2024-05-13",
+          "relation": "derived_from",
+          "note": {
+            "zh": "从 GPT-4o 蒸馏而来的超低价高速多模态小模型",
+            "en": "Distilled from GPT-4o into an ultra-low-cost, high-throughput multimodal model"
+          }
+        },
+        {
+          "targetSlug": "gpt-3-5-turbo-0301",
+          "relation": "successor_of",
+          "note": {
+            "zh": "全面接管 GPT-3.5-Turbo 的入门级开发者生态与高并发调用场景",
+            "en": "Succeeded the GPT-3.5-Turbo line as OpenAI's default low-cost developer workhorse"
+          }
+        }
+      ],
+      "featuredExhibitId": "gpt-4o-mini--pelican-svg--20261203",
+      "checkpointId": "gpt-4o-mini-2024-07-18",
+      "apiAliases": [
+        "gpt-4o-mini-2024-07-18",
+        "gpt-4o-mini"
+      ],
+      "aliasDriftNote": null
     }
   ]
 }

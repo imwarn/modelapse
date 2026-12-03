@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIME-LAPSE: AI 2022–2026 / 算法延时特展</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg-paper: #f2efe9;
+    --bg-paper-warm: #eae6de;
+    --ink-black: #111111;
+    --ink-light: #555552;
+    --swiss-red: #e63312;
+    --rule-hairline: 1px solid #111111;
+    --rule-heavy: 4px solid #111111;
+    --rule-red: 2px solid #e63312;
+  }
+
+  body {
+    background-color: #080808;
+    color: var(--ink-black);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5vw;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 16:10 Aspect Ratio Framing with Container Query Context */
+  .frame-viewport {
+    width: min(95vw, 152vh);
+    aspect-ratio: 16 / 10;
+    position: relative;
+    container-type: size;
+    container-name: poster;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .poster {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-paper);
+    background-image: 
+      linear-gradient(to right, rgba(17,17,17,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17,17,17,0.03) 1px, transparent 1px);
+    background-size: 2cqw 2cqw;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 3cqw 3.5cqw 2.8cqw;
+    overflow: hidden;
+  }
+
+  /* Technical Registration Marks */
+  .crosshair {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+  }
+  .crosshair::before, .crosshair::after {
+    content: "";
+    position: absolute;
+    background-color: var(--ink-black);
+  }
+  .crosshair::before { top: 5px; left: 0; width: 12px; height: 1px; }
+  .crosshair::after { top: 0; left: 5px; width: 1px; height: 12px; }
+  .ch-tl { top: 1.2cqw; left: 1.2cqw; }
+  .ch-tr { top: 1.2cqw; right: 1.2cqw; }
+  .ch-bl { bottom: 1.2cqw; left: 1.2cqw; }
+  .ch-br { bottom: 1.2cqw; right: 1.2cqw; }
+
+  /* ----------------- HEADER ----------------- */
+  header {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr 1fr 1.6fr;
+    gap: 1.5cqw;
+    padding-bottom: 1cqw;
+    border-bottom: var(--rule-hairline);
+    font-size: 0.72cqw;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .org-title {
+    font-size: 0.82cqw;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .header-meta {
+    color: var(--ink-light);
+  }
+  .sys-badge {
+    text-align: right;
+    color: var(--swiss-red);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ----------------- MAIN LAYOUT ----------------- */
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 3.8fr 5.2fr;
+    gap: 3.5cqw;
+    padding-top: 1.6cqw;
+    min-height: 0;
+  }
+
+  /* Left Editorial Column */
+  .editorial-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .title-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .super-title {
+    font-size: 0.85cqw;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--swiss-red);
+    text-transform: uppercase;
+    margin-bottom: 0.4cqw;
+  }
+
+  .main-title {
+    font-size: 5.6cqw;
+    font-weight: 900;
+    line-height: 0.84;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    color: var(--ink-black);
+  }
+
+  .main-title span.hyphen {
+    letter-spacing: -0.08em;
+  }
+
+  .date-span {
+    display: inline-block;
+    color: var(--swiss-red);
+    letter-spacing: -0.05em;
+  }
+
+  .chinese-subhead {
+    margin-top: 1.2cqw;
+    display: flex;
+    align-items: baseline;
+    gap: 0.8cqw;
+    border-top: var(--rule-heavy);
+    padding-top: 0.8cqw;
+  }
+
+  .zh-main {
+    font-size: 2.2cqw;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .zh-meta {
+    font-size: 0.72cqw;
+    font-weight: 700;
+    color: var(--ink-light);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .curatorial-statement {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2cqw;
+    padding-top: 1.2cqw;
+    border-top: var(--rule-hairline);
+  }
+
+  .statement-block {
+    font-size: 0.68cqw;
+    line-height: 1.38;
+    color: var(--ink-black);
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+  .statement-block strong {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.62cqw;
+    display: block;
+    margin-bottom: 0.4cqw;
+    color: var(--ink-light);
+    letter-spacing: 0.08em;
+  }
+
+  /* Right Graphic Column: Time-Lapse Latent Chronogram */
+  .visual-col {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    border-left: var(--rule-hairline);
+    padding-left: 2.5cqw;
+  }
+
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.65cqw;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-bottom: 0.5cqw;
+    border-bottom: var(--rule-hairline);
+    color: var(--ink-light);
+  }
+  .diagram-header .active-param {
+    color: var(--swiss-red);
+  }
+
+  .chronogram-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.8cqw;
+    margin: 1.2cqw 0 0.8cqw 0;
+    position: relative;
+  }
+
+  .tempo-strip {
+    background: var(--bg-paper-warm);
+    border: var(--rule-hairline);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .strip-index {
+    padding: 0.5cqw 0.5cqw;
+    font-size: 0.72cqw;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(17,17,17,0.15);
+  }
+
+  .strip-canvas {
+    flex: 1;
+    position: relative;
+    margin: 0.4cqw;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(17,17,17,0.1);
+  }
+
+  /* CSS-Only Synthetic Representation of Year Stages */
+  /* 2022: Noise & Latent Genesis */
+  .strip-2022 {
+    background: 
+      repeating-radial-gradient(circle at 50% 50%, #111 0, #111 1px, transparent 2px, transparent 4px),
+      repeating-linear-gradient(45deg, #eee 0, #eee 2px, #111 3px, #fff 5px);
+    background-size: 8px 8px, 12px 12px;
+  }
+
+  /* 2023: Diffusion Vectors */
+  .strip-2023 {
+    background: 
+      repeating-linear-gradient(0deg, #111 0, #111 2px, transparent 2px, transparent 8px),
+      linear-gradient(180deg, #ffffff 0%, var(--swiss-red) 70%, #111111 100%);
+    background-blend-mode: multiply;
+  }
+
+  /* 2024: Agentic Coherence */
+  .strip-2024 {
+    background:
+      linear-gradient(90deg, #111 1px, transparent 1px) 0 0 / 12px 12px,
+      linear-gradient(0deg, #111 1px, transparent 1px) 0 0 / 12px 12px,
+      radial-gradient(circle at 50% 50%, var(--swiss-red) 0%, var(--swiss-red) 25%, #ffffff 26%);
+  }
+
+  /* 2025: Embodied Synthesis */
+  .strip-2025 {
+    background:
+      repeating-linear-gradient(-45deg, #111 0, #111 4px, transparent 4px, transparent 8px),
+      radial-gradient(ellipse at 70% 30%, #ffffff 0%, var(--swiss-red) 50%, #111 90%);
+    background-blend-mode: screen;
+  }
+
+  /* 2026: The Black Horizon / Autonomous */
+  .strip-2026 {
+    background: var(--ink-black);
+    position: relative;
+  }
+  .strip-2026::after {
+    content: "";
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background: var(--swiss-red);
+    box-shadow: 0 0 0 0.8cqw #ffffff;
+  }
+
+  .strip-footer {
+    padding: 0.5cqw;
+    font-size: 0.58cqw;
+    border-top: 1px solid rgba(17,17,17,0.15);
+    background: var(--bg-paper);
+    line-height: 1.25;
+  }
+
+  .strip-footer .tag {
+    font-weight: 800;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .strip-footer .zh {
+    color: var(--ink-light);
+    font-weight: 500;
+  }
+
+  /* Timeline Coordinate Overlay Rule */
+  .vector-axis {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: var(--rule-heavy);
+    padding-top: 0.5cqw;
+    font-size: 0.65cqw;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .axis-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5cqw;
+  }
+  .axis-bar {
+    width: 3.5cqw;
+    height: 3px;
+    background-color: var(--swiss-red);
+    display: inline-block;
+  }
+
+  /* ----------------- FOOTER ----------------- */
+  footer {
+    margin-top: 1.4cqw;
+    padding-top: 1cqw;
+    border-top: var(--rule-hairline);
+    display: grid;
+    grid-template-columns: 2.2fr 1.6fr 2.6fr 1.6fr;
+    gap: 1.5cqw;
+    align-items: end;
+  }
+
+  .foot-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2cqw;
+  }
+
+  .foot-heading {
+    font-size: 0.6cqw;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-light);
+  }
+
+  .foot-data {
+    font-size: 1.15cqw;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .foot-data-sub {
+    font-size: 0.68cqw;
+    font-weight: 600;
+    color: var(--ink-light);
+    margin-top: 0.2cqw;
+  }
+
+  /* Pure CSS Matrix / Barcode Signature */
+  .barcode-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3cqw;
+  }
+  .barcode {
+    width: 100%;
+    height: 2.4cqw;
+    background: repeating-linear-gradient(
+      90deg,
+      #111 0, #111 2px,
+      transparent 2px, transparent 3px,
+      #111 3px, #111 7px,
+      transparent 7px, transparent 8px,
+      #111 8px, #111 9px,
+      transparent 9px, transparent 12px,
+      #111 12px, #111 15px,
+      transparent 15px, transparent 17px,
+      #111 17px, #111 20px,
+      transparent 20px, transparent 21px,
+      #111 21px, #111 22px,
+      transparent 22px, transparent 25px,
+      #111 25px, #111 28px,
+      transparent 28px, transparent 30px
+    );
+  }
+  .code-str {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    font-size: 0.58cqw;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="frame-viewport">
+  <div class="poster">
+    
+    <!-- Precision Corner Registrations -->
+    <div class="crosshair ch-tl"></div>
+    <div class="crosshair ch-tr"></div>
+    <div class="crosshair ch-bl"></div>
+    <div class="crosshair ch-br"></div>
+
+    <!-- Header System -->
+    <header>
+      <div class="org-title">
+        MUSEUM FÜR GESTALTUNG UND SYNTHETISCHE FORM
+      </div>
+      <div class="header-meta">
+        SEKTION ARCHIV<br>
+        ABTEILUNG 04 / BERECHNUNG
+      </div>
+      <div class="header-meta">
+        KOORDINATEN:<br>
+        47°23′02″ N · 08°32′11″ E
+      </div>
+      <div class="sys-badge">
+        CAT. NO. ZH-AI-2026<br>
+        EDITION INTERNATIONALE
+      </div>
+    </header>
+
+    <!-- Main Asymmetric Workspace -->
+    <main>
+      
+      <!-- Editorial & Title Side -->
+      <section class="editorial-col">
+        <div class="title-group">
+          <div class="super-title">Sonderausstellung · Fünf Jahre Modelltheorie</div>
+          <h1 class="main-title">
+            TIME<span class="hyphen">-</span><br>
+            LAPSE:<br>
+            AI <span class="date-span">2022</span><br>
+            <span class="date-span">—2026</span>
+          </h1>
+
+          <div class="chinese-subhead">
+            <span class="zh-main">算法延时特展</span>
+            <span class="zh-meta">潜空间编年回顾 · 人工智能四年演化全景</span>
+          </div>
+        </div>
+
+        <div class="curatorial-statement">
+          <div class="statement-block">
+            <strong>Chronopolitik / Kuratierung</strong>
+            Vier Kalenderjahre markieren den Übergang der synthetischen Bildwerdung von statistischer Kuriosität zur allgegenwärtigen epistemischen Infrastruktur. Die Retrospektive untersucht latente Gewichte als historische Dokumente und zeigt Artefakte der algorithmischen Verdichtung.
+          </div>
+          <div class="statement-block">
+            <strong>策展纪要 / Curatorial Note</strong>
+            从2022年扩散模型的初次拟元，到2026年自主智能体的封闭闭环，人类视觉与语义经验在1,461天内完成了彻底的重置。本展以严格年代纪构筑微观向量步进，重现机器想象力的延时析出过程。
+          </div>
+        </div>
+      </section>
+
+      <!-- Structural / Diagrammatic Visualization -->
+      <section class="visual-col">
+        <div class="diagram-header">
+          <span>Abb. 01: Latente Tiefenprojektion (2022–2026)</span>
+          <span>Sampling-Frequenz: <strong class="active-param">Δt = 86,400s</strong></span>
+          <span>Dimension: 4096-D</span>
+        </div>
+
+        <!-- 5-Stage Chronogram Grid -->
+        <div class="chronogram-grid">
+          
+          <!-- Column 2022 -->
+          <div class="tempo-strip">
+            <div class="strip-index">
+              <span>01</span>
+              <span>'22</span>
+            </div>
+            <div class="strip-canvas strip-2022"></div>
+            <div class="strip-footer">
+              <span class="tag">Emergence</span>
+              <span class="zh">隐空间涌现</span>
+            </div>
+          </div>
+
+          <!-- Column 2023 -->
+          <div class="tempo-strip">
+            <div class="strip-index">
+              <span>02</span>
+              <span>'23</span>
+            </div>
+            <div class="strip-canvas strip-2023"></div>
+            <div class="strip-footer">
+              <span class="tag">Diffusion</span>
+              <span class="zh">参数消歧</span>
+            </div>
+          </div>
+
+          <!-- Column 2024 -->
+          <div class="tempo-strip">
+            <div class="strip-index">
+              <span>03</span>
+              <span>'24</span>
+            </div>
+            <div class="strip-canvas strip-2024"></div>
+            <div class="strip-footer">
+              <span class="tag">Agency</span>
+              <span class="zh">意图自主</span>
+            </div>
+          </div>
+
+          <!-- Column 2025 -->
+          <div class="tempo-strip">
+            <div class="strip-index">
+              <span>04</span>
+              <span>'25</span>
+            </div>
+            <div class="strip-canvas strip-2025"></div>
+            <div class="strip-footer">
+              <span class="tag">Physical</span>
+              <span class="zh">具身时空</span>
+            </div>
+          </div>
+
+          <!-- Column 2026 -->
+          <div class="tempo-strip">
+            <div class="strip-index">
+              <span>05</span>
+              <span>'26</span>
+            </div>
+            <div class="strip-canvas strip-2026"></div>
+            <div class="strip-footer">
+              <span class="tag">Closure</span>
+              <span class="zh">奇点闭环</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Coordinate Ruler -->
+        <div class="vector-axis">
+          <div class="axis-label">
+            <span class="axis-bar"></span>
+            <span>VECTOR HORIZON / CHRONO-REGISTER</span>
+          </div>
+          <div>T_0: NOV 2022 · T_MAX: OKT 2026</div>
+          <div>RESOLVING ACCURACY: 99.98%</div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Lower Information Matrix -->
+    <footer>
+      <div class="foot-block">
+        <span class="foot-heading">Dauer der Ausstellung / Dates</span>
+        <span class="foot-data">18.09.2026 — 31.01.2027</span>
+        <span class="foot-data-sub">Eröffnung: Donnerstag, 17.09.2026, 18:30 Uhr</span>
+      </div>
+
+      <div class="foot-block">
+        <span class="foot-heading">Ort / Location</span>
+        <span class="foot-data">HALLE 4G · PAVILLON B</span>
+        <span class="foot-data-sub">Ausstellungsstrasse 60, Zürich</span>
+      </div>
+
+      <div class="foot-block">
+        <span class="foot-heading">Öffnungszeiten &amp; Kolophon</span>
+        <span class="foot-data" style="font-size: 0.95cqw;">DI–SO 10:00–20:00 · MO GESCHLOSSEN</span>
+        <span class="foot-data-sub">Kuratiert von Prof. M. Stamm &amp; Dr. H. Chen / ZHdK &amp; Stiftung Algoritmik</span>
+      </div>
+
+      <div class="barcode-container">
+        <div class="barcode"></div>
+        <div class="code-str">9 783906 700267</div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>

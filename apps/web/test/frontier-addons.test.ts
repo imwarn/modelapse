@@ -68,9 +68,9 @@ describe("Phase 4 two-tier templates & 2025+ Frontier Add-ons", () => {
     const watchExhibits = MUSEUM_EXHIBITS_BY_TEMPLATE["isometric-watch-svg"] ?? [];
     const orreryExhibits = MUSEUM_EXHIBITS_BY_TEMPLATE["celestial-orrery-3d"] ?? [];
 
-    expect(posterExhibits).toHaveLength(7);
-    expect(watchExhibits).toHaveLength(7);
-    expect(orreryExhibits).toHaveLength(7);
+    expect(posterExhibits).toHaveLength(21);
+    expect(watchExhibits).toHaveLength(20);
+    expect(orreryExhibits).toHaveLength(21);
 
     for (const exhibit of [...posterExhibits, ...watchExhibits, ...orreryExhibits]) {
       expect(exhibit.provenanceTier).toBe("tier1_direct");

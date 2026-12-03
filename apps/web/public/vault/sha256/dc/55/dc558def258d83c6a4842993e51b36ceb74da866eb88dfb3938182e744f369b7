@@ -1,0 +1,473 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1a202c" />
+      <stop offset="60%" stop-color="#0f1319" />
+      <stop offset="100%" stop-color="#05070a" />
+    </radialGradient>
+
+    <!-- Radial Glow Behind Movement -->
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Brass Gradients -->
+    <linearGradient id="brassTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3b0" />
+      <stop offset="30%" stop-color="#e6ca65" />
+      <stop offset="70%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#997a15" />
+    </linearGradient>
+
+    <linearGradient id="brassDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ab891a" />
+      <stop offset="100%" stop-color="#544207" />
+    </linearGradient>
+
+    <linearGradient id="brassCutout" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#785e0d" />
+      <stop offset="50%" stop-color="#c5a028" />
+      <stop offset="100%" stop-color="#4a3905" />
+    </linearGradient>
+
+    <!-- Steel / Rhodium Gradients -->
+    <linearGradient id="steelTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#e2e8f0" />
+      <stop offset="80%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+
+    <linearGradient id="steelSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+
+    <linearGradient id="steelDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <!-- Blued Steel (Screws & Hairspring) -->
+    <linearGradient id="bluedSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="40%" stop-color="#2563eb" />
+      <stop offset="70%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+
+    <!-- Ruby Jewel Gradients -->
+    <radialGradient id="rubyGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff6b8b" />
+      <stop offset="20%" stop-color="#ff1744" />
+      <stop offset="60%" stop-color="#d50000" />
+      <stop offset="100%" stop-color="#4a0007" />
+    </radialGradient>
+
+    <!-- Rose Gold / Copper (Wheel 3) -->
+    <linearGradient id="roseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde2e4" />
+      <stop offset="50%" stop-color="#e07a5f" />
+      <stop offset="100%" stop-color="#7f2912" />
+    </linearGradient>
+
+    <!-- Côtes de Genève Pattern (Bridge Texture) -->
+    <pattern id="cotesDeGeneve" width="12" height="12" patternTransform="rotate(25)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#ffffff" stroke-width="3" opacity="0.13" />
+      <line x1="6" y1="0" x2="6" y2="12" stroke="#000000" stroke-width="3" opacity="0.08" />
+    </pattern>
+
+    <!-- Perlage Pattern (Mainplate Recess Texture) -->
+    <pattern id="perlage" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="7" fill="none" stroke="#ffd700" stroke-width="1.2" opacity="0.25" />
+      <circle cx="0" cy="0" r="7" fill="none" stroke="#ffd700" stroke-width="1.2" opacity="0.2" />
+      <circle cx="16" cy="0" r="7" fill="none" stroke="#ffd700" stroke-width="1.2" opacity="0.2" />
+      <circle cx="0" cy="16" r="7" fill="none" stroke="#ffd700" stroke-width="1.2" opacity="0.2" />
+      <circle cx="16" cy="16" r="7" fill="none" stroke="#ffd700" stroke-width="1.2" opacity="0.2" />
+    </pattern>
+
+    <!-- Drop Shadows -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="8" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+    
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+
+    <!-- Reusable Jewel Bearing Component -->
+    <g id="rubyJewel">
+      <!-- Outer Chaton (Gold Ring) -->
+      <ellipse cx="0" cy="0" rx="14" ry="8.08" fill="url(#brassTop)" stroke="#997a15" stroke-width="0.5" />
+      <ellipse cx="0" cy="0" rx="11" ry="6.35" fill="#4a3905" />
+      <!-- Ruby Gem -->
+      <ellipse cx="0" cy="0" rx="9.5" ry="5.48" fill="url(#rubyGrad)" />
+      <!-- Recessed Oil Sink -->
+      <ellipse cx="0" cy="0" rx="5" ry="2.88" fill="#800000" opacity="0.6" />
+      <ellipse cx="0" cy="0" rx="2.5" ry="1.44" fill="#1a0003" />
+      <!-- Specular Highlight -->
+      <ellipse cx="-2.5" cy="-1.5" rx="3" ry="1.2" fill="#ffffff" opacity="0.6" transform="rotate(-15 -2.5 -1.5)" />
+    </g>
+
+    <!-- Reusable Blued Screw Component -->
+    <g id="bluedScrew">
+      <ellipse cx="0" cy="0" rx="9.5" ry="5.48" fill="#1e293b" />
+      <ellipse cx="0" cy="-0.8" rx="8.5" ry="4.9" fill="url(#bluedSteel)" />
+      <!-- Screw Slot -->
+      <path d="M -6.5 -1.2 L 6.5 2.5 L 6.5 1.0 L -6.5 -2.7 Z" fill="#0f172a" />
+      <path d="M -6.5 -2.7 L 6.5 1.0 L 6.5 0.3 L -6.5 -3.4 Z" fill="#93c5fd" opacity="0.5" />
+      <!-- Rim Highlight -->
+      <ellipse cx="0" cy="-0.8" rx="8.5" ry="4.9" fill="none" stroke="#93c5fd" stroke-width="0.75" opacity="0.6" />
+    </g>
+  </defs>
+
+  <!-- Background Layer -->
+  <rect width="800" height="500" fill="url(#bgGrad)" />
+  <circle cx="400" cy="250" r="350" fill="url(#glow)" />
+
+  <!-- Isometric Grid Subtle Accent Lines -->
+  <path d="M 0 100 L 800 561 M 0 233 L 800 694 M 0 366 L 751 800" stroke="#334155" stroke-width="0.5" opacity="0.15" />
+  <path d="M 800 100 L 0 561 M 800 233 L 0 694 M 800 366 L 49 800" stroke="#334155" stroke-width="0.5" opacity="0.15" />
+
+  <!-- MAIN MOVEMENT GROUP -->
+  <g id="movement" transform="translate(0, 0)">
+
+    <!-- ========================================== -->
+    <!-- 1. BRASS MAINPLATE (BASE & CUTAWAY)        -->
+    <!-- ========================================== -->
+    <g id="mainplate" filter="url(#shadow)">
+      <!-- Mainplate Bottom Depth (Extrusion Thickness) -->
+      <path d="M 160 260
+               A 230 132.8 0 0 0 620 270
+               v 22
+               A 230 132.8 0 0 1 160 282
+               Z" fill="url(#brassDark)" />
+      
+      <!-- Mainplate Top Surface -->
+      <ellipse cx="390" cy="265" rx="230" ry="132.8" fill="url(#brassTop)" stroke="#b8931d" stroke-width="1" />
+
+      <!-- CUTAWAY RECESS (Exposing Internal Layers) -->
+      <!-- Step Down Wall (3D Depth of Cutaway) -->
+      <path d="M 230 220 
+               L 350 290 
+               L 480 235 
+               L 480 250 
+               L 350 305 
+               L 230 235 Z" fill="url(#brassCutout)" />
+      
+      <!-- Recessed Bed (Perlage Surface) -->
+      <path d="M 230 235 
+               L 350 305 
+               L 480 250 
+               A 210 121.2 0 0 0 580 230
+               A 210 121.2 0 0 0 230 235 Z" fill="url(#brassTop)" />
+      <path d="M 230 235 
+               L 350 305 
+               L 480 250 
+               A 210 121.2 0 0 0 580 230
+               A 210 121.2 0 0 0 230 235 Z" fill="url(#perlage)" />
+
+      <!-- Shadow inside Cutaway -->
+      <path d="M 230 235 L 350 305 L 480 250 Z" fill="#000000" opacity="0.25" />
+    </g>
+
+    <!-- ========================================== -->
+    <!-- 2. LOWER GEAR TRAIN (BARREL & GREAT WHEEL) -->
+    <!-- ========================================== -->
+    <!-- MAINSPRING BARREL (Thick Brass Toothed Cylinder, Left) -->
+    <g id="mainspringBarrel" filter="url(#softShadow)">
+      <!-- Barrel Shadow on Bed -->
+      <ellipse cx="260" cy="225" rx="72" ry="41.5" fill="#000000" opacity="0.3" />
+      
+      <!-- Barrel Side / Teeth Extrusion -->
+      <path d="M 188 220
+               A 72 41.5 0 0 0 332 220
+               v 14
+               A 72 41.5 0 0 1 188 234
+               Z" fill="url(#brassDark)" />
+
+      <!-- Barrel Edge Teeth (Isometric Ratchet Edge) -->
+      <path d="M 188 220 L 188 234 M 198 225 L 198 239 M 210 229 L 210 243 M 224 232 L 224 246 
+               M 240 234 L 240 248 M 256 235 L 256 249 M 274 234 L 274 248 M 290 232 L 290 246 
+               M 306 229 L 306 243 M 320 224 L 320 238 M 332 220 L 332 234" 
+            stroke="#544207" stroke-width="2" />
+
+      <!-- Barrel Top Cap -->
+      <ellipse cx="260" cy="220" rx="72" ry="41.5" fill="url(#brassTop)" stroke="#fef08a" stroke-width="0.75" />
+      <ellipse cx="260" cy="220" rx="60" ry="34.6" fill="none" stroke="#a16207" stroke-dasharray="4,2" stroke-width="1" />
+
+      <!-- Mainspring Arbor / Center Steel Snail Wheel -->
+      <ellipse cx="260" cy="220" rx="26" ry="15" fill="url(#steelSide)" />
+      <ellipse cx="260" cy="218" rx="26" ry="15" fill="url(#steelTop)" />
+      <!-- Ratchet Teeth on Arbor -->
+      <ellipse cx="260" cy="218" rx="18" ry="10.4" fill="url(#steelDark)" />
+      <path d="M 252 218 L 268 218 M 260 213 L 260 223" stroke="#cbd5e1" stroke-width="2" />
+    </g>
+
+    <!-- CENTER WHEEL (Wheel #2 - Large Brass Interlocking Gear) -->
+    <g id="centerWheel" filter="url(#softShadow)">
+      <!-- Drop Shadow -->
+      <ellipse cx="365" cy="265" rx="62" ry="35.8" fill="#000000" opacity="0.3" />
+
+      <!-- Bottom Thickness -->
+      <path d="M 303 260 A 62 35.8 0 0 0 427 260 v 4 A 62 35.8 0 0 1 303 264 Z" fill="#785e0d" />
+
+      <!-- Gear Teeth Outer Rim Path (32 Isometric Teeth) -->
+      <path d="
+        M 427 260 
+        l 3 -1 l -1 -2 l -3 1  l 2 -3 l -2 -1 l -2 3  l 0 -3 l -3 0 l 0 3  l -2 -3 l -2 1 l 2 3 
+        l -3 -2 l -2 2 L 413 255 l -3 -1 l -1 2 l 3 1  l -4 0 l 0 3 l 4 0  l -4 1 l 1 2 l 4 -1 
+        l -3 2 l 2 2 l 3 -2  l -2 3 l 2 1 l 2 -3  l -1 3 l 3 0 l 1 -3  l 1 3 l 2 -1 l -1 -3 
+        l 2 2 l 2 -2 l -2 -2  l 3 -1 l -1 -2 l -3 1  l 4 -1 l 0 -3 l -4 0  l 3 -2 l -1 -2 l -3 2 
+        l 2 -3 l -2 -1 l -2 3  l 0 -4 l -3 0 l 0 4  l -2 -3 l -2 1 l 2 3  l -3 -2 l -2 2 l 3 2 
+        l -4 -1 L 303 260 l 3 1 L 302 263 l 4 0 l 0 -3 l -4 0 l 3 -2 l -2 -2 l -3 2 l 1 -3 
+        l -2 -1 l -1 3 l -1 -3 l -3 0 l 1 3 l -2 -2 l -2 2 l 2 2 l -3 1 l 1 2 l 3 -1 l -4 1 
+        l 0 3 l 4 0 l -3 2 l 1 2 l 3 -2 l -2 3 l 2 1 l 2 -3 l 0 4 l 3 0 l 0 -4 l 2 3 l 2 -1 
+        l -2 -3 l 3 2 l 2 -2 l -3 -2 l 4 1 l 1 -2 Z" 
+        fill="url(#brassTop)" stroke="#a16207" stroke-width="0.5" />
+
+      <!-- Wheel Spokes (4-Spoke Cutout Design) -->
+      <ellipse cx="365" cy="260" rx="52" ry="30" fill="url(#brassTop)" />
+      <!-- Cutout Windows -->
+      <path d="M 330 252 A 38 22 0 0 1 360 237 L 362 248 A 24 14 0 0 0 340 258 Z" fill="#2a1f02" />
+      <path d="M 370 237 A 38 22 0 0 1 400 252 L 390 258 A 24 14 0 0 0 368 248 Z" fill="#2a1f02" />
+      <path d="M 400 268 A 38 22 0 0 1 370 283 L 368 272 A 24 14 0 0 0 390 262 Z" fill="#2a1f02" />
+      <path d="M 360 283 A 38 22 0 0 1 330 268 L 340 262 A 24 14 0 0 0 362 272 Z" fill="#2a1f02" />
+
+      <!-- Center Pinion (Steel Shaft) -->
+      <ellipse cx="365" cy="260" rx="12" ry="6.9" fill="url(#steelTop)" />
+      <ellipse cx="365" cy="260" rx="5" ry="2.9" fill="url(#steelDark)" />
+    </g>
+
+    <!-- THIRD WHEEL (Wheel #3 - Rose Gold / Interlocking Right) -->
+    <g id="thirdWheel" filter="url(#softShadow)">
+      <ellipse cx="445" cy="225" rx="44" ry="25.4" fill="#000000" opacity="0.25" />
+      
+      <!-- Extruded Rim -->
+      <path d="M 401 220 A 44 25.4 0 0 0 489 220 v 3 A 44 25.4 0 0 1 401 223 Z" fill="#7f2912" />
+
+      <!-- Gear Body -->
+      <ellipse cx="445" cy="220" rx="44" ry="25.4" fill="url(#roseGold)" stroke="#9a3412" stroke-width="0.5" />
+      <ellipse cx="445" cy="220" rx="36" ry="20.7" fill="#1f1917" />
+      
+      <!-- 5-Spoke Arm Structure -->
+      <path d="M 445 220 L 445 195 M 445 220 L 478 212 M 445 220 L 466 240 M 445 220 L 424 240 M 445 220 L 412 212" 
+            stroke="url(#roseGold)" stroke-width="4.5" stroke-linecap="round" />
+
+      <!-- Precision Tooth Ring Ring overlay -->
+      <ellipse cx="445" cy="220" rx="44" ry="25.4" fill="none" stroke="url(#roseGold)" stroke-width="2" stroke-dasharray="3,2" />
+      
+      <!-- Steel Pinion Base -->
+      <ellipse cx="445" cy="220" rx="9" ry="5.2" fill="url(#steelTop)" />
+    </g>
+
+    <!-- ESCAPE WHEEL (Wheel #4 - Steel Club-Toothed Wheel) -->
+    <g id="escapeWheel" filter="url(#softShadow)">
+      <ellipse cx="495" cy="265" rx="28" ry="16.2" fill="url(#steelTop)" stroke="#64748b" stroke-width="0.5" />
+      <ellipse cx="495" cy="265" rx="20" ry="11.5" fill="#0f172a" />
+      
+      <!-- Unique Pointed Escape Teeth -->
+      <path d="M 523 265 l -4 -3 l 2 -2 M 519 257 l -5 -1 l 1 -3 M 510 252 l -5 1 l -1 -3 
+               M 498 249 l -3 4 l -3 -1 M 487 251 l 0 5 l -3 1 M 479 257 l 3 4 l -3 2 
+               M 475 265 l 5 2 l -1 3 M 478 272 l 5 0 l 0 3 M 486 277 l 3 -3 l 2 2 
+               M 496 281 l 1 -5 l 3 1 M 507 279 l -1 -5 l 3 -1 M 517 273 l -4 -3 l 2 -2" 
+            stroke="url(#steelTop)" stroke-width="1.5" fill="none" stroke-linecap="round" />
+            
+      <ellipse cx="495" cy="265" rx="6" ry="3.5" fill="url(#steelDark)" />
+    </g>
+
+    <!-- PALLET FORK & ANCHOR (Escapement Mechanism) -->
+    <g id="palletFork">
+      <path d="M 480 300 L 492 278 L 475 272 Z" fill="url(#steelTop)" stroke="#475569" stroke-width="0.5" />
+      <!-- Synthetic Ruby Pallet Jewels (Entry & Exit Stones) -->
+      <rect x="488" y="275" width="4" height="2" fill="#ff1744" transform="rotate(15 488 275)" rx="0.5" />
+      <rect x="473" y="270" width="4" height="2" fill="#ff1744" transform="rotate(-30 473 270)" rx="0.5" />
+    </g>
+
+
+    <!-- ========================================== -->
+    <!-- 3. BALANCE WHEEL & HAIRSPRING (FOREGROUND) -->
+    <!-- ========================================== -->
+    <g id="balanceAssembly" filter="url(#shadow)">
+      <!-- Balance Staff (Vertical Axis Shaft) -->
+      <line x1="410" y1="280" x2="410" y2="365" stroke="url(#steelTop)" stroke-width="3" />
+      <line x1="411" y1="280" x2="411" y2="365" stroke="#ffffff" stroke-width="0.75" />
+
+      <!-- LOWER BALANCE WHEEL RIM (Glucydur Gold Rim) -->
+      <!-- Rim Depth Shadow -->
+      <ellipse cx="410" cy="342" rx="76" ry="43.8" fill="none" stroke="#000000" stroke-width="5" opacity="0.3" />
+      
+      <!-- Rim 3D Side -->
+      <ellipse cx="410" cy="342" rx="76" ry="43.8" fill="none" stroke="#997a15" stroke-width="4.5" />
+      <!-- Rim Top Surface -->
+      <ellipse cx="410" cy="340" rx="76" ry="43.8" fill="none" stroke="url(#brassTop)" stroke-width="4.5" />
+      <!-- Inner Rim Edge -->
+      <ellipse cx="410" cy="340" rx="71.5" ry="41.2" fill="none" stroke="#544207" stroke-width="0.5" />
+
+      <!-- Balance Wheel Spokes (4 Swept Arms) -->
+      <path d="M 410 340 L 334 340 M 410 340 L 486 340 M 410 340 L 410 296 M 410 340 L 410 384" 
+            stroke="url(#brassTop)" stroke-width="4" opacity="0.9" />
+      <circle cx="410" cy="340" r="10" fill="url(#brassTop)" />
+      <ellipse cx="410" cy="340" rx="10" ry="5.7" fill="url(#steelTop)" />
+
+      <!-- Gold Timing Screws Regulating Rim Edge -->
+      <!-- Screws placed around isometric perimeter -->
+      <g id="rimScrews" fill="url(#brassTop)" stroke="#785e0d" stroke-width="0.5">
+        <!-- Top / Bottom Screws -->
+        <ellipse cx="410" cy="294" rx="2.5" ry="3.5" />
+        <ellipse cx="410" cy="386" rx="2.5" ry="3.5" />
+        <!-- Left / Right Screws -->
+        <ellipse cx="332" cy="340" rx="4" ry="2" />
+        <ellipse cx="488" cy="340" rx="4" ry="2" />
+        <!-- Diagonal Quadrants -->
+        <ellipse cx="350" cy="312" rx="3" ry="2.5" />
+        <ellipse cx="470" cy="312" rx="3" ry="2.5" />
+        <ellipse cx="350" cy="368" rx="3" ry="2.5" />
+        <ellipse cx="470" cy="368" rx="3" ry="2.5" />
+      </g>
+
+      <!-- HAIRSPRING (Metallic Blue Archimedean Spiral) -->
+      <g id="hairspring" transform="translate(410, 325)">
+        <!-- Spiral Path in Isometric Aspect (y scaled by ~0.577) -->
+        <path d="
+          M 0 0
+          C 2 -1,   4 -1,   5 0
+          C 7 1,    7 4,    4 6
+          C 0 8,   -6 6,   -8 3
+          C -11 -2,-7 -9,  -1 -12
+          C 7 -15, 15 -9,  17 -1
+          C 20 8,  12 18,   1 20
+          C -12 23,-22 13, -25 -1
+          C -28 -17,-15 -30,-1 -32
+          C 16 -35, 30 -21, 33 -3
+          C 37 17,  21 34,  -2 37
+          C -27 40, -42 22, -45 -4
+          C -47 -20,-38 -39,-25 -44
+        " fill="none" stroke="url(#bluedSteel)" stroke-width="2.2" stroke-linecap="round" filter="url(#softShadow)" />
+        
+        <!-- Hairspring Collet (Center Mounting Ring) -->
+        <ellipse cx="0" cy="0" rx="4.5" ry="2.6" fill="url(#steelTop)" stroke="#1d4ed8" stroke-width="0.75" />
+      </g>
+    </g>
+
+    <!-- ========================================== -->
+    <!-- 4. STEEL BRIDGES & RUBY BEARINGS (TOP)    -->
+    <!-- ========================================== -->
+    
+    <!-- MAIN TRAIN BRIDGE (Sculpted Metallic Plate covering Center/Left) -->
+    <g id="trainBridge" filter="url(#shadow)">
+      <!-- Bridge 3D Depth / Side Wall (Extrusion Downwards) -->
+      <path d="M 180 180
+               C 260 140, 360 170, 410 200
+               C 460 230, 520 180, 570 200
+               L 570 208
+               C 520 188, 460 238, 410 208
+               C 360 178, 260 148, 180 188
+               Z" fill="url(#steelSide)" />
+
+      <!-- Bridge Top Surface -->
+      <path id="trainBridgeSurface" fill="url(#steelTop)" stroke="#94a3b8" stroke-width="0.75" d="
+        M 180 180
+        C 250 140, 350 165, 410 195
+        C 470 225, 520 175, 570 195
+        C 590 230, 540 270, 480 260
+        C 430 250, 400 285, 350 275
+        C 290 265, 220 230, 180 180 Z" />
+
+      <!-- Apply Côtes de Genève Texture Overlay -->
+      <path fill="url(#cotesDeGeneve)" stroke="none" d="
+        M 180 180
+        C 250 140, 350 165, 410 195
+        C 470 225, 520 175, 570 195
+        C 590 230, 540 270, 480 260
+        C 430 250, 400 285, 350 275
+        C 290 265, 220 230, 180 180 Z" />
+
+      <!-- Polished Beveled Edge Highlight (Anglage) -->
+      <path d="M 180 180 C 250 140, 350 165, 410 195 C 470 225, 520 175, 570 195" 
+            fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.8" stroke-linecap="round" />
+
+      <!-- Jewel Bearings & Screws on Main Bridge -->
+      <!-- Center Wheel Jewel -->
+      <use href="#rubyJewel" x="365" y="260" />
+      <!-- Third Wheel Jewel -->
+      <use href="#rubyJewel" x="445" y="220" />
+      
+      <!-- Bridge Fastening Blued Screws -->
+      <use href="#bluedScrew" x="210" y="185" />
+      <use href="#bluedScrew" x="540" y="210" />
+      <use href="#bluedScrew" x="320" y="245" />
+
+      <!-- Stamped Manufacture Engravings -->
+      <path d="M 250 185 Q 280 175 310 180" id="textPath1" fill="none" />
+      <text font-family="monospace, sans-serif" font-size="7" font-weight="bold" fill="#475569" opacity="0.8" letter-spacing="1.5">
+        <textPath href="#textPath1">26 JEWELS SWISS MADE</textPath>
+      </text>
+    </g>
+
+    <!-- BALANCE COCK (Cantilevered Balance Bridge, Topmost Layer Right) -->
+    <g id="balanceCock" filter="url(#shadow)">
+      <!-- 3D Side Wall -->
+      <path d="M 540 270
+               C 500 290, 460 300, 410 320
+               l 0 8
+               C 460 308, 500 298, 540 278 Z" fill="url(#steelSide)" />
+
+      <!-- Surface Plate -->
+      <path d="M 550 250
+               C 560 280, 480 300, 435 315
+               A 25 14.4 0 1 0 385 325
+               C 420 335, 460 300, 550 250 Z" fill="url(#steelTop)" stroke="#cbd5e1" stroke-width="0.75" />
+      
+      <!-- Geneva Stripes Overlay -->
+      <path d="M 550 250
+               C 560 280, 480 300, 435 315
+               A 25 14.4 0 1 0 385 325
+               C 420 335, 460 300, 550 250 Z" fill="url(#cotesDeGeneve)" />
+
+      <!-- Anglage Mirror Polish Highlights -->
+      <path d="M 550 250 C 480 300, 435 315, 420 320" fill="none" stroke="#ffffff" stroke-width="2" />
+
+      <!-- Fine Adjustment Regulator Pointer (+ / - Scale) -->
+      <g id="regulatorPointer" transform="translate(410, 320)">
+        <!-- Pointer Arm -->
+        <path d="M 0 0 L 45 -22 L 48 -18 L 0 0" fill="url(#steelDark)" />
+        <path d="M 0 0 L 45 -22" stroke="#ffffff" stroke-width="0.75" />
+        <!-- Index Scale Engravings -->
+        <path d="M 42 -27 A 30 17.3 0 0 1 58 -12" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="1,3" />
+        <text x="38" y="-28" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8">-</text>
+        <text x="60" y="-10" font-family="sans-serif" font-size="8" font-weight="bold" fill="#94a3b8">+</text>
+      </g>
+
+      <!-- INCABLOC SHOCK PROTECTION SETTING (Balance Endstone) -->
+      <g id="incabloc" transform="translate(410, 320)">
+        <!-- Brass Setting Ring -->
+        <ellipse cx="0" cy="0" rx="16" ry="9.2" fill="url(#brassTop)" stroke="#785e0d" stroke-width="0.75" />
+        <!-- Countersink Sink -->
+        <ellipse cx="0" cy="0" rx="12" ry="6.9" fill="#334155" />
+        <!-- Large Central Ruby Endstone -->
+        <ellipse cx="0" cy="0" rx="9" ry="5.2" fill="url(#rubyGrad)" />
+        <!-- Gold Lyre-Shaped Incabloc Spring Clip -->
+        <path d="M -7 -2 C -7 -7, 7 -7, 7 -2 C 7 4, 3 6, 0 6 C -3 6, -7 4, -7 -2 Z" 
+              fill="none" stroke="#fef08a" stroke-width="1.2" filter="url(#softShadow)" />
+        <circle cx="0" cy="6" r="1" fill="#fef08a" />
+        <!-- Specular Highlight -->
+        <ellipse cx="-2" cy="-1.5" rx="3" ry="1.2" fill="#ffffff" opacity="0.75" transform="rotate(-15 -2 -1.5)" />
+      </g>
+
+      <!-- Balance Cock Retaining Screw -->
+      <use href="#bluedScrew" x="525" y="265" />
+    </g>
+
+    <!-- ========================================== -->
+    <!-- 5. LIGHTING ACCENTS & DEPTH OVERLAYS      -->
+    <!-- ========================================== -->
+    <!-- Global Dynamic Shadow Overlay for Depth Occlusion -->
+    <path d="M 160 260 A 230 132.8 0 0 0 620 270 L 620 292 A 230 132.8 0 0 1 160 282 Z" fill="#000000" opacity="0.15" />
+    
+    <!-- Top-Right Ambient Specular Light Ray -->
+    <path d="M 450 50 L 750 220 L 600 480 L 300 310 Z" fill="url(#glow)" opacity="0.4" style="mix-blend-mode: overlay;" />
+  </g>
+</svg>

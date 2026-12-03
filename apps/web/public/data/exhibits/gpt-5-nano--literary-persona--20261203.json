@@ -1,0 +1,43 @@
+{
+  "id": "gpt-5-nano--literary-persona--20261203",
+  "modelSlug": "gpt-5-nano",
+  "templateSlug": "literary-persona",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-03T04:10:55.302Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "GPT-5 nano · 深夜改按钮 · 鲁迅笔意",
+    "en": "GPT-5 nano · Midnight Button Revision in Lu Xun's Voice"
+  },
+  "curatorNote": {
+    "zh": "2026-12-03 第六辑 12-11 停服红灯抢救（截止 2026-12-11）：直连锁定 gpt-5-nano-2025-08-07，返回 gpt-5-nano-2025-08-07 零静默漂移；耗时 10.8s 产出 516 B「深夜改按钮 · 鲁迅笔意」标本，完成 Ed25519 E4 密签封存。",
+    "en": "Wave-6 Dec-11 cliff rescue on 2026-12-03 (cliff 2026-12-11): pinned gpt-5-nano-2025-08-07 (returned gpt-5-nano-2025-08-07, zero silent reroute) produced 516 B in 10.8s for Midnight Button Revision in Lu Xun's Voice, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "深夜十一点，灯光像薄水般冷。桌前的屏幕亮，键盘发出疲惫的咔嗒。那人是产品经理，在黑夜里十三次改按钮的颜色，仿佛要改掉心里的一个坎。颜色由灰到蓝再回到灰，既是对用户的试探，也是对自我的嘲讽。每一次点击，都把界面钉上一枚小钉，醒目却生硬。窗外风声沉默，屋内只剩嗡嗡的机器和他自以...",
+    "en": "深夜十一点，灯光像薄水般冷。桌前的屏幕亮，键盘发出疲惫的咔嗒。那人是产品经理，在黑夜里十三次改按钮的颜色，仿佛要改掉心里的一个坎。颜色由灰到蓝再回到灰，既是对用户的试探，也是对自我的嘲讽。每一次点击，都把界面钉上一枚小钉，醒目却生硬。窗外风声沉默，屋内只剩嗡嗡的机器和他自以..."
+  },
+  "thinkingExcerpt": null,
+  "payload": "深夜十一点，灯光像薄水般冷。桌前的屏幕亮，键盘发出疲惫的咔嗒。那人是产品经理，在黑夜里十三次改按钮的颜色，仿佛要改掉心里的一个坎。颜色由灰到蓝再回到灰，既是对用户的试探，也是对自我的嘲讽。每一次点击，都把界面钉上一枚小钉，醒目却生硬。窗外风声沉默，屋内只剩嗡嗡的机器和他自以为是的自信。他以为改颜色就能改事，夜色深得像水，改去的只是疲惫和冷漠。",
+  "proof": {
+    "payloadSha256": "c0780a3c7150c7cc788c87a02c69c8deea86584174f3baeb3ffb114b69e25bac",
+    "promptSha256": "ec1570f1eabf448c6236fd44cddcd84928a083a8d4fb6cdf3afeffe9c5a7cbc7",
+    "sizeBytes": 516,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/c0/78/c0780a3c7150c7cc788c87a02c69c8deea86584174f3baeb3ffb114b69e25bac",
+    "requestedModel": "gpt-5-nano-2025-08-07",
+    "returnedModel": "gpt-5-nano-2025-08-07",
+    "providerRequestId": "req_f9c0a782cae04aa5968078190375695d",
+    "providerResponseId": "chatcmpl-EqsRZ2bFgHvNAZBbv9voGM5DpzNsr",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 10769,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "bMm+WvQOerJ3CDBgUtVdDbrZK2jtsBVaBVtK8TJNBCu2WUpZeGrE0fdJQholA3xBboKUyn3pTgSrpyqcIf7HDw=="
+  }
+}

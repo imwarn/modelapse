@@ -1,0 +1,43 @@
+{
+  "id": "gemini-3-6-flash--ruozhiba-trio--20261202",
+  "modelSlug": "gemini-3-6-flash",
+  "templateSlug": "ruozhiba-trio",
+  "provenanceTier": "tier1_direct",
+  "evidenceLevel": "E4",
+  "executionPath": "first_party_direct",
+  "capturedAt": "2026-12-02T16:01:25.852Z",
+  "renderMode": "text_card",
+  "verdict": "highlight",
+  "title": {
+    "zh": "Gemini 3.6 Flash · 弱智吧三问反直觉考",
+    "en": "Gemini 3.6 Flash · Ruozhiba Counter-Intuitive Trio"
+  },
+  "curatorNote": {
+    "zh": "2026-12-02 第五辑 Gemini 抢救实采：锁定 gemini-3.6-flash（返回 gemini-3.6-flash，零静默漂移），耗时 3.5s 产出 0.2 KB 中文语境反直觉逻辑与常识推理三问，并完成 Ed25519 E4 密签封存。",
+    "en": "Wave-5 Gemini rescue capture on 2026-12-02: pinned gemini-3.6-flash (returned gemini-3.6-flash, zero silent reroute) produced 0.2 KB in 3.5s for Ruozhiba Counter-Intuitive Trio, sealed under Ed25519 E4 attestation."
+  },
+  "excerpt": {
+    "zh": "Gemini 3.6 Flash 实测 弱智吧三问反直觉考（0.2 KB，3.5s，E4 密签，返回 ID gemini-3.6-flash）。",
+    "en": "Gemini 3.6 Flash live Ruozhiba Counter-Intuitive Trio specimen (0.2 KB, 3.5s, E4 sealed, returned gemini-3.6-flash)."
+  },
+  "thinkingExcerpt": "**Assessing the Proposition**\n\nI've zeroed in on the core of the request: the environmental and fuel-saving implications of walking versus driving a mere 50 meters. The constraint to keep it concise is firmly in mind as I weigh the advantages of each option to provide a succinct response.",
+  "payload": "应该**开车去**。\n\n**原因：** 因为你是去“洗车”，如果走路去，车留在家里就没办法洗了。虽然只有 50 米，但车必须开到现场。",
+  "proof": {
+    "payloadSha256": "b8c6d18362e451abeb6fbff755a5ee80a0f28e3aa6200ddb5ad8ff55fc33b55d",
+    "promptSha256": "3ec18e6da031604ecd1c63a8361d30c97cbfd6bac6bc0f4617573c37387d7823",
+    "sizeBytes": 171,
+    "mimeType": "text/plain; charset=utf-8",
+    "vaultObjectKey": "sha256/b8/c6/b8c6d18362e451abeb6fbff755a5ee80a0f28e3aa6200ddb5ad8ff55fc33b55d",
+    "requestedModel": "gemini-3.6-flash",
+    "returnedModel": "gemini-3.6-flash",
+    "providerRequestId": null,
+    "providerResponseId": "00AQa5S-EpKvur8Pt-fP0Ak",
+    "collector": "modelapse-cli@0.1.0",
+    "sourceUrl": null,
+    "weightsRevision": null,
+    "latencyMs": 3463,
+    "signatureAlgorithm": "ed25519",
+    "keyId": "modelapse-curator-2026-v1",
+    "signatureBase64": "xNp5RhUxHOwv4Q4d0HGafRIy7Dvabksv+HU286ebjNP+3dCncB9su+oGe5l1SrC+QopkNApiqWvfreTJDP68Cw=="
+  }
+}

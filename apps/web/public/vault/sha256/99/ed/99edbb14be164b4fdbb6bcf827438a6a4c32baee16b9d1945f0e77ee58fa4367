@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Retro Highway Racer 1984</title>
+  <meta name="viewport" content="width=480,initial-scale=1">
+  <style>
+    html, body {
+      background: #111;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      margin: 0 auto;
+      background: #222;
+      box-shadow: 0 0 32px #0008;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+<canvas id="game" width="480" height="640"></canvas>
+<script>
+const WIDTH = 480, HEIGHT = 640;
+const ROAD_W = 0.7, ROAD_MARK_W = 0.08, ROAD_SIDE_W = 0.01;
+const N_SEG = 230; // how many road segments are visible ahead
+const SEG_LEN = 25; // length of each segment
+const CAM_DIST = 1.3; // camera height factor
+const MAX_SPEED = 550; // px/sec
+const ACCEL = 450, BRAKE = 620, DECEL = 480;
+const OFF_ROAD_DECEL = 610;
+const TURN_SPEED = 300; // lateral pixels/sec - how fast you can steer
+const PLAYER_W = 38, PLAYER_H = 70;
+const OBSTACLE_W = 38, OBSTACLE_H = 68;
+const SPAWN_DIST = 800; // Min distance between traffic spawn
+const SPAWN_RATE = 0.75; // chance for car every X meters
+const SKY_COL1 = "#204080", SKY_COL2 = "#4090d0";
+const ROAD_COL = "#444";
+const ROAD_MARK_COL = "#fd0";
+const SIDE_COL = "#fff";
+const GRASS_COL1 = "#188042", GRASS_COL2 = "#156a38";
+const OBST_COLORS = ["#c44", "#cfc", "#ceb", "#cc4", "#ccc"];
+
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d');
+let keys = {};
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function clamp(v, mn, mx) { return Math.max(mn, Math.min(mx, v)); }
+
+document.addEventListener('keydown', e => {
+  if (!e.repeat) keys[e.code] = true;
+  // Restart
+  if (gameState === "GAMEOVER" && e.code === "Space") startGame();
+});
+document.addEventListener('keyup', e => keys[e.code] = false);
+
+let segments, traffic, player, camera, score, highScore, gameState, timer;
+
+function resetRoad() {
+  // Build the projection logic for the track: straight road, some gentle curves.
+  segments = [];
+  let curve = 0;
+  let curveDir = 1;
+  for (let i=0; i < 1400; ++i) {
+    // Wavy simple curve
+    if (i>220 && i<410) curve = 0.5 * Math.sin(i/50);
+    else if (i>410 && i<850) curve = 1.1 * Math.sin(i/65);
+    else if (i>900 && i<1200) curve = 0.8*Math.cos(i/33);
+    else curve = 0;
+    segments.push({
+      i,
+      curve,
+      y: Math.sin(i/150)*16 // gentle vertical undulation
+    });
+  }
+}
+
+function spawnTraffic(z) {
+  // Place obstacle cars ahead in random lanes
+  let lastSpawn = 0;
+  let t = [];
+  for (let d=350; d<segments.length*SEG_LEN; d += SPAWN_DIST) {
+    if (Math.random() > SPAWN_RATE) continue;
+    // 4 lanes possible (-1.1, -0.35, 0.35, 1.1)
+    let lane = [-1.1, -0.35, 0.35, 1.1][Math.floor(Math.random()*4)];
+    let color = OBST_COLORS[Math.floor(Math.random()*OBST_COLORS.length)];
+    t.push({
+      lane: lane,
+      z: d + z + 350 + Math.random()*90,
+      color: color,
+      speed: lerp(120, 260, Math.random()), // px/sec
+      passed: false
+    });
+  }
+  return t;
+}
+
+function resetPlayer() {
+  player = {
+    x: 0, // lateral (-1.5 to 1.5)
+    lane: 0,
+    speed: 0,
+    z: 0, // distance along road
+    y: 0
+  };
+}
+
+function startGame() {
+  resetRoad();
+  resetPlayer();
+  traffic = spawnTraffic(0);
+  score = 0;
+  timer = 0;
+  camera = {z:0, y:0};
+  gameState = "PLAY";
+}
+
+function drawSky() {
+  let grad = ctx.createLinearGradient(0,0,0,HEIGHT*0.4);
+  grad.addColorStop(0, SKY_COL2);
+  grad.addColorStop(1, SKY_COL1);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,WIDTH,HEIGHT*0.45);
+}
+
+function drawGrass(yh, i) {
+  // Alternating bands for a retro effect
+  ctx.fillStyle = (i % 2 === 0) ? GRASS_COL1 : GRASS_COL2;
+  ctx.fillRect(0, yh, WIDTH, HEIGHT / N_SEG + 1);
+}
+
+function drawRoad(yh, yb, roadw_top, roadw_bot, mark=false, sidew_top=0, sidew_bot=0) {
+  // Road body
+  ctx.beginPath();
+  ctx.moveTo(WIDTH/2 - roadw_top/2, yh);
+  ctx.lineTo(WIDTH/2 + roadw_top/2, yh);
+  ctx.lineTo(WIDTH/2 + roadw_bot/2, yb);
+  ctx.lineTo(WIDTH/2 - roadw_bot/2, yb);
+  ctx.closePath();
+  ctx.fillStyle = ROAD_COL;
+  ctx.fill();
+
+  // Side white lines
+  ctx.beginPath();
+  ctx.moveTo(WIDTH/2-roadw_top/2-sidew_top, yh);
+  ctx.lineTo(WIDTH/2-roadw_top/2, yh);
+  ctx.lineTo(WIDTH/2-roadw_bot/2, yb);
+  ctx.lineTo(WIDTH/2-roadw_bot/2-sidew_bot, yb);
+  ctx.closePath();
+  ctx.fillStyle = SIDE_COL;
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(WIDTH/2+roadw_top/2, yh);
+  ctx.lineTo(WIDTH/2+roadw_top/2+sidew_top, yh);
+  ctx.lineTo(WIDTH/2+roadw_bot/2+sidew_bot, yb);
+  ctx.lineTo(WIDTH/2+roadw_bot/2, yb);
+  ctx.closePath();
+  ctx.fillStyle = SIDE_COL;
+  ctx.fill();
+
+  // Road center mark
+  if (mark) {
+    let mark_size_top = roadw_top * ROAD_MARK_W, mark_size_bot = roadw_bot * ROAD_MARK_W;
+    ctx.beginPath();
+    ctx.moveTo(WIDTH/2-mark_size_top/2, yh);
+    ctx.lineTo(WIDTH/2+mark_size_top/2, yh);
+    ctx.lineTo(WIDTH/2+mark_size_bot/2, yb);
+    ctx.lineTo(WIDTH/2-mark_size_bot/2, yb);
+    ctx.closePath();
+    ctx.fillStyle = ROAD_MARK_COL;
+    ctx.fill();
+  }
+}
+
+function project(pos, camz, camy, dx=0) {
+  // Road perspective formula: project along z axis from camera
+  let dz = (pos.z - camz), ey = pos.y - camy;
+  let scale = CAM_DIST / dz;
+  let x = (WIDTH/2) + ((pos.x+dx)*WIDTH/2)*scale;
+  let y = HEIGHT/2 + ey*scale*HEIGHT/3;
+  return {x, y, scale};
+}
+
+function drawPlayerCar() {
+  // Center screen at bottom; simple rectangle + shape
+  let carX = WIDTH/2 + player.x*WIDTH*0.23 - PLAYER_W/2;
+  let carY = HEIGHT*0.84;
+  // Body
+  ctx.save();
+  ctx.translate(carX + PLAYER_W/2, carY + PLAYER_H/2);
+  ctx.rotate(lerp(-0.15,0.15, (player.x+1)/2)); // slight turn with steering
+  ctx.translate(-PLAYER_W/2, -PLAYER_H/2);
+  ctx.fillStyle = "#1cf";
+  ctx.fillRect(0,0, PLAYER_W, PLAYER_H);
+  // Cockpit
+  ctx.fillStyle = "#fff8";
+  ctx.fillRect(8,12, PLAYER_W-16, 22);
+  // Hood
+  ctx.fillStyle = "#09d";
+  ctx.fillRect(8,38, PLAYER_W-16, 18);
+  // Side stripes
+  ctx.fillStyle="#fff";
+  ctx.fillRect(3,34,6,14);
+  ctx.fillRect(PLAYER_W-9,34,6,14);
+  // Tail
+  ctx.fillStyle="#d04";
+  ctx.fillRect(10,PLAYER_H-17,PLAYER_W-20,9);
+  ctx.restore();
+}
+
+function drawObstacleCar(seg, pos) {
+  // Use `pos` for projection, seg for color
+  let {x, y, scale} = pos;
+  const w = OBSTACLE_W * scale * 1.6;
+  const h = OBSTACLE_H * scale * 1.45;
+
+  ctx.save();
+  ctx.translate(x, y-h/2);
+  ctx.fillStyle = seg.color;
+  ctx.fillRect(-w/2,0,w,h);
+
+  ctx.fillStyle="#fff9";
+  ctx.fillRect(-w/3,7,h/2.5,h/4.2);
+
+  ctx.fillStyle="#3338";
+  ctx.fillRect(-w/2+4,h-15,w-8,10);
+
+  ctx.fillStyle="#888";
+  ctx.fillRect(w/6-h/16,11,w/6,9);
+
+  // red rear lights for depth
+  ctx.fillStyle = "#d00"; 
+  ctx.fillRect(-w/2+5, h-10, 9, 7);
+  ctx.fillRect(w/2-15, h-10, 9, 7);
+
+  ctx.restore();
+}
+
+function drawHUD() {
+  ctx.save();
+  ctx.font = "bold 23px monospace";
+  ctx.fillStyle = "#000c";
+  ctx.fillRect(0,0,WIDTH,42);
+  ctx.fillStyle = "#fff";
+  ctx.textAlign = "left";
+  ctx.fillText("SCORE "+ score.toString().padStart(6,'0'), 18, 32);
+  ctx.textAlign = "right";
+  ctx.fillStyle="#ffd066";
+  ctx.fillText("HI "+ highScore.toString().padStart(6,'0'), WIDTH-12, 32);
+
+  ctx.font="bold 18px monospace";
+  ctx.fillStyle="#8cf";
+  ctx.textAlign="center";
+  ctx.fillText("SPEED "+Math.floor(player.speed)+' kph', WIDTH/2, 32);
+  ctx.restore();
+}
+
+function drawGameOver() {
+  ctx.save();
+  ctx.globalAlpha=0.93;
+  ctx.fillStyle="#000d"; ctx.fillRect(0,HEIGHT/4,WIDTH, HEIGHT/2.2);
+  ctx.globalAlpha=1;
+  ctx.font="bold 42px monospace";
+  ctx.fillStyle="#fc1";
+  ctx.textAlign="center";
+  ctx.fillText("GAME OVER", WIDTH/2, HEIGHT/2-44);
+  ctx.font="24px monospace";
+  ctx.fillStyle="#fff";
+  ctx.fillText("Score: "+score, WIDTH/2, HEIGHT/2-8);
+  ctx.fillStyle="#adf";
+  ctx.fillText("Press SPACE to Restart", WIDTH/2, HEIGHT/2+46);
+  ctx.restore();
+}
+
+function update(dt) {
+  // Controls
+  let acc = 0;
+  if (keys["ArrowUp"]) acc += ACCEL;
+  if (keys["ArrowDown"]) acc -= BRAKE;
+  if (!keys["ArrowUp"] && !keys["ArrowDown"]) acc -= DECEL*0.61;
+
+  // Off-road slows car dramatically
+  let offroad = Math.abs(player.x) > 1.25;
+  if (offroad) acc -= OFF_ROAD_DECEL, player.speed *= 0.996;
+  player.speed = clamp(player.speed + acc * dt, 0, MAX_SPEED);
+
+  // Lateral steering
+  if (keys["ArrowLeft"]) player.x -= TURN_SPEED*dt*Math.max(0.46, player.speed/MAX_SPEED);
+  if (keys["ArrowRight"]) player.x += TURN_SPEED*dt*Math.max(0.46, player.speed/MAX_SPEED);
+  player.x = clamp(player.x, -1.5, 1.5);
+  // Find which lane (approx value)
+  //player.lane = Math.round(clamp((player.x+1.4)/0.85, 0, 3)); // not used
+
+  // Move ahead
+  player.z += player.speed * dt;
+  timer += dt;
+
+  // Obstacle movement
+  for (let o of traffic) {
+    if (o.z < player.z-150) o.passed = true;
+    else if (o.speed < player.speed) o.z += (player.speed-o.speed)*dt*0.15; // tiny gain so you overtake
+  }
+
+  // Score
+  score += Math.floor(player.speed/15 * dt);
+
+  // Camera - follow player's segment
+  let seg_i = Math.floor(player.z / SEG_LEN);
+  camera.z = player.z;
+  camera.y = segments[seg_i].y;
+
+  // Collision check (simplified rectangle overlap)
+  for (let o of traffic) {
+    if (o.z < player.z+5  && o.z > player.z-62) {
+      if (Math.abs(player.x - o.lane) < 0.28) {
+        // Crash!
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+// MAIN LOOP
+let lastTime = 0;
+
+function gameLoop(ts) {
+  let dt = Math.min((ts-lastTime)/1000, 0.045);
+  lastTime = ts;
+  ctx.clearRect(0,0,WIDTH,HEIGHT);
+
+  // 1. Draw sky
+  drawSky();
+
+  // 2. Draw ground and road as projected strips from farthest to closest
+  let baseSegIdx = Math.floor(player.z / SEG_LEN);
+  let basePercent = (player.z % SEG_LEN) / SEG_LEN;
+  let offx = 0;
+
+  for (let n = N_SEG; n > 0; --n) {
+    let currIdx = (baseSegIdx + n)%segments.length, prevIdx = (baseSegIdx + n -1)%segments.length;
+    let curr = segments[currIdx], prev = segments[prevIdx];
+    let k = n / N_SEG;
+
+    // Road curve: accumulate left/right offset (simulate turns)
+    offx += prev.curve * k * 0.81;
+    // Perspective projection
+    let proj1z = (n  ) * SEG_LEN - basePercent*SEG_LEN;
+    let proj2z = (n-1) * SEG_LEN - basePercent*SEG_LEN;
+    let proj1 = {x:offx, y:curr.y, z:player.z + proj1z};
+    let proj2 = {x:offx, y:prev.y, z:player.z + proj2z};
+
+    let roadw1 = (WIDTH * ROAD_W) / (k*2 + 2);
+    let roadw2 = (WIDTH * ROAD_W) / ((k+1)*2 + 2);
+
+    let sidew1 = (WIDTH * ROAD_W * ROAD_SIDE_W) / (k*2 + 2);
+    let sidew2 = (WIDTH * ROAD_W * ROAD_SIDE_W) / ((k+1)*2 + 2);
+
+    let p1 = project(proj1, player.z, camera.y, player.x*0.34);
+    let p2 = project(proj2, player.z, camera.y, player.x*0.34);
+
+    // Draw grass
+    drawGrass(p2.y, n);
+
+    // Road
+    let mark = (Math.floor((currIdx)/3)%6===0);
+    drawRoad(p2.y, p1.y, roadw2, roadw1, mark, sidew2, sidew1);
+  }
+
+  // 3. Draw traffic (render objects in road order, farthest first)
+  let visibleTraffic = traffic.filter(o=>
+    o.z > player.z && o.z-player.z < N_SEG*SEG_LEN*0.97 && !o.passed
+  ).sort((a,b)=>b.z-a.z);
+  for (let o of visibleTraffic) {
+    // Project its position
+    let dz = (o.z-player.z);
+    let k = dz / (N_SEG*SEG_LEN);
+    let baseIdx = (baseSegIdx + Math.floor(dz/SEG_LEN))%segments.length;
+    let seg = segments[baseIdx];
+    let pos = project({x: o.lane+seg.curve*k*0.6, y: seg.y, z: o.z}, player.z, camera.y, player.x*0.34);
+    if (pos.y > HEIGHT*0.75) continue;
+    drawObstacleCar(o, pos);
+  }
+
+  // 4. Draw player car
+  drawPlayerCar();
+
+  // 5. HUD
+  drawHUD();
+
+  // states
+  if (gameState === "PLAY") {
+    let alive = update(dt);
+    // Game Over
+    if (!alive) {
+      gameState="GAMEOVER";
+      if (score > highScore) highScore = score;
+    }
+  } else if (gameState==="GAMEOVER") {
+    drawGameOver();
+  }
+
+  requestAnimationFrame(gameLoop);
+}
+
+// Highscore in localStorage
+highScore = parseInt(localStorage.retroHiScore||"0",10)||0;
+window.addEventListener("beforeunload",()=>localStorage.retroHiScore=highScore);
+
+startGame();
+requestAnimationFrame(gameLoop);
+
+// --- Instructions Overlay
+setTimeout(() => {
+  ctx.save();
+  ctx.font = "bold 20px monospace";
+  ctx.globalAlpha=0.85;
+  ctx.fillStyle="#000";
+  ctx.fillRect(0, HEIGHT-104, WIDTH, 104);
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#fff";
+  ctx.textAlign="center";
+  ctx.fillText("← LEFT    → RIGHT   ↑ ACCEL   ↓ BRAKE", WIDTH/2, HEIGHT-36);
+  ctx.font="14px monospace";
+  ctx.fillStyle="#dae";
+  ctx.fillText("Classic 1980s Racing • Avoid cars, stay on road! ", WIDTH/2, HEIGHT-20);
+  ctx.restore();
+}, 580);
+</script>
+</body>
+</html>
