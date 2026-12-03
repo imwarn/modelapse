@@ -63,11 +63,15 @@ export const Route = createFileRoute("/{-$locale}/compare")({
       locale === "en"
         ? "Side-by-Side AI Model Comparison Arena"
         : "AI 模型跨代同题横评对决台";
+    const description =
+      locale === "en"
+        ? "Compare 2–3 AI models across eras side by side on the same frozen prompt—with curated matchup presets, blind-test shuffling, and verifiable runnable specimens."
+        : "在同一道冻结经典测试母版下并置对比两至三座跨代 AI 模型，支持精选对决预设、随机洗牌盲测模式与零外联可运行标本的实时横评检验。";
     return buildRouteHead({
       locale,
       path: "/compare",
       title,
-      description: t(UI_COPY.compare.lead, locale),
+      description,
       keywords:
         locale === "en"
           ? [

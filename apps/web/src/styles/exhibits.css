@@ -68,6 +68,9 @@
 }
 
 .plate-card__template-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
   transition: color var(--dur-quick) var(--ease-archival);
 }
 

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @tanstack/react-router、../styles/app.css?url、../components/SiteShell、../lib/i18n 与 ../lib/theme
- * [OUTPUT]: 导出 TanStack Router 根路由 Route，提供文档外壳、Favicon/Manifest/自托管字体 preload、theme-color、color-scheme 防闪烁内联脚本、单文件打包双主题样式与全站 404 视图
+ * [OUTPUT]: 导出 TanStack Router 根路由 Route，提供文档外壳、Favicon/Manifest/自托管字体 preload（含低优先级 JetBrains Mono 500 消除 CSS 三跳链）、theme-color、color-scheme 防闪烁内联脚本、单文件打包双主题样式与全站 404 视图
  * [POS]: apps/web/src/pages 的 HTML 文档根壳，严格遵守 HeadContent 与 Scripts 渲染规范
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -46,6 +46,14 @@ export const Route = createRootRoute({
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/jetbrains-mono-latin-500.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+        fetchPriority: "low",
       },
       { rel: "stylesheet", href: appCss },
     ],

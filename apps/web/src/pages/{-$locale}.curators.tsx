@@ -22,6 +22,7 @@ import {
   buildCollectionPageJsonLd,
   buildGraphJsonLd,
   buildRouteHead,
+  truncateSeoText,
 } from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/curators")({
@@ -33,7 +34,19 @@ export const Route = createFileRoute("/{-$locale}/curators")({
       locale,
       path: "/curators",
       title,
-      description: t(UI_COPY.curators.lead, locale),
+      description: truncateSeoText(
+        t(UI_COPY.curators.lead, locale),
+        locale === "en" ? 165 : 135,
+      ),
+      keywords:
+        locale === "en"
+          ? [
+              "Modelapse curators",
+              "AI build colophon",
+              "AI coding architect relay",
+              "digital museum provenance",
+            ]
+          : ["Modelapse 策展人", "AI 建馆接力录", "数字博物馆编年史", "开源建馆架构师"],
       ogImagePath: `/og/curators-${locale}.png`,
       ogImageAlt: `${title} · Modelapse`,
     });
@@ -82,10 +95,7 @@ function CuratorsColophonPage() {
         </div>
       </header>
 
-      <section
-        className="section-block"
-        aria-label={t(UI_COPY.curators.humanHeading, locale)}
-      >
+      <section className="section-block">
         <div className="section-head">
           <h2 className="section-title">
             {t(UI_COPY.curators.humanHeading, locale)}
@@ -123,10 +133,7 @@ function CuratorsColophonPage() {
         </article>
       </section>
 
-      <section
-        className="section-block"
-        aria-label={t(UI_COPY.curators.relayHeading, locale)}
-      >
+      <section className="section-block">
         <div className="section-head">
           <h2 className="section-title">
             {t(UI_COPY.curators.relayHeading, locale)}

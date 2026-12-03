@@ -80,9 +80,11 @@ export function SunsetRadar({
       return;
     }
     let cancelled = false;
-    void fetch("/data/sunset-watch.json", {
+    const init: RequestInit & { priority?: "high" | "low" | "auto" } = {
       headers: { Accept: "application/json" },
-    })
+      priority: "low",
+    };
+    void fetch("/data/sunset-watch.json", init)
       .then((res) => (res.ok ? res.json() : []))
       .then((payload) => {
         if (cancelled) {
@@ -103,10 +105,7 @@ export function SunsetRadar({
   }, [entries.length]);
 
   return (
-    <section
-      className="section-block"
-      aria-label={t(UI_COPY.radar.title, locale)}
-    >
+    <section className="section-block home-deferred-section">
       <div className="section-head">
         <div>
           <h2 className="section-title">{t(UI_COPY.radar.title, locale)}</h2>

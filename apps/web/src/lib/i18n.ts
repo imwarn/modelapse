@@ -218,7 +218,7 @@ export const UI_COPY = {
   },
   a11y: {
     skipToMain: { zh: "跳至主要内容", en: "Skip to main content" },
-    primaryNav: { zh: "主导航", en: "Primary navigation" },
+    primaryNav: { zh: "主导航", en: "Primary" },
     toggleTheme: { zh: "切换明暗主题", en: "Toggle light and dark theme" },
     switchLanguage: { zh: "切换至英文版", en: "Switch to Chinese" },
     breadcrumb: { zh: "面包屑导航", en: "Breadcrumb" },

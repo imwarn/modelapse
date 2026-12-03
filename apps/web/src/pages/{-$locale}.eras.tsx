@@ -39,13 +39,22 @@ export const Route = createFileRoute("/{-$locale}/eras")({
         : "AI 六章断代史时间长廊";
     const description =
       locale === "en"
-        ? "Walk through the six chapters of modern AI checkpoints, from early sparks to open-weight reasoning."
-        : "按时间纵览现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑与标本。";
+        ? "Walk through six chapters of AI model evolution (2022–2026), from early GPT sparks and closed flagships to open-weight reasoning checkpoints and archived specimens."
+        : "按时间纵览 2022–2026 现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑、技术拐点与可复现同题实测标本。";
     return buildRouteHead({
       locale,
       path: "/eras",
       title,
       description,
+      keywords:
+        locale === "en"
+          ? [
+              "AI model timeline",
+              "LLM history 2022 2026",
+              "AI evolution eras",
+              "retired AI models chronology",
+            ]
+          : ["AI 模型发展史", "大模型断代史", "2022-2026 AI 演进时间线", "退役模型编年"],
       ogImagePath: `/og/eras-${locale}.png`,
       ogImageAlt: `${title} · Modelapse`,
     });
@@ -55,7 +64,7 @@ export const Route = createFileRoute("/{-$locale}/eras")({
 
 function ErasChronologyPage() {
   const { locale } = Route.useParams();
-  const { eras, modelsByEra, exhibitsByEra, modelsBySlug, templatesBySlug } =
+  const { eras, modelSlugsByEra, exhibitsByEra, modelsBySlug, templatesBySlug } =
     Route.useLoaderData();
   const railRef = useRef<HTMLElement | null>(null);
   const chaptersRef = useRef<HTMLDivElement | null>(null);
@@ -131,8 +140,8 @@ function ErasChronologyPage() {
     locale === "en" ? "Six-Chapter AI Chronology" : "AI 六章断代史时间长廊";
   const pageDescription =
     locale === "en"
-      ? "Walk through the six chapters of modern AI checkpoints, from early sparks to open-weight reasoning."
-      : "按时间纵览现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑与标本。";
+      ? "Walk through six chapters of AI model evolution (2022–2026), from early GPT sparks and closed flagships to open-weight reasoning checkpoints and archived specimens."
+      : "按时间纵览 2022–2026 现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑、技术拐点与可复现同题实测标本。";
   const jsonLd = buildGraphJsonLd(
     buildCollectionPageJsonLd({
       locale,
@@ -185,7 +194,9 @@ function ErasChronologyPage() {
 
         <div ref={chaptersRef}>
           {eras.map((era) => {
-            const models = modelsByEra[era.slug] ?? [];
+            const models = (modelSlugsByEra[era.slug] ?? [])
+              .map((slug) => modelsBySlug[slug])
+              .filter((item): item is NonNullable<typeof item> => Boolean(item));
             const eraExhibits = exhibitsByEra[era.slug] ?? [];
 
             return (
@@ -256,7 +267,7 @@ function ErasChronologyPage() {
                           </div>
                           <h3 className="plate-title">{model.name}</h3>
                           <span className="mono-stamp">
-                            {model.provider.name} ·{" "}
+                            {model.providerName} ·{" "}
                             {formatLifespanStamp(
                               model.releasedAt,
                               model.retiredAt,

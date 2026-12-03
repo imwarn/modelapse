@@ -13,7 +13,7 @@ import {
 } from "@modelapse/domain";
 import { formatDateDot, t } from "./i18n";
 import type { HomeTemplateBrief, StageExhibitDTO } from "./museum-types";
-import type { FaqJsonLdItem } from "./seo";
+import { truncateSeoText, type FaqJsonLdItem } from "./seo";
 
 export interface ModelSeoProfile {
   readonly title: string;
@@ -46,22 +46,22 @@ export function buildModelSeoTitle(
 ): string {
   if (model.status === "retired") {
     return locale === "en"
-      ? `${model.name} (${model.provider.name}) — Retired Checkpoint & Specimens`
-      : `${model.name}（${model.provider.name}）— 已退役快照档案与实测标本`;
+      ? `${model.name} (${model.provider.name}) — Retired Checkpoint`
+      : `${model.name}（${model.provider.name}）— 已退役快照档案`;
   }
   if (model.status === "sunset_announced") {
     return locale === "en"
-      ? `${model.name} (${model.provider.name}) — Sunset Rescue & Specimens`
-      : `${model.name}（${model.provider.name}）— 即将停服快照抢救与实测标本`;
+      ? `${model.name} (${model.provider.name}) — Sunset Rescue`
+      : `${model.name}（${model.provider.name}）— 停服抢救档案`;
   }
   if (model.openWeights) {
     return locale === "en"
-      ? `${model.name} (${model.provider.name}) — Open-Weight Monument & Specimens`
-      : `${model.name}（${model.provider.name}）— 开源权重纪念碑与实测标本`;
+      ? `${model.name} (${model.provider.name}) — Open-Weight Archive`
+      : `${model.name}（${model.provider.name}）— 开源权重档案`;
   }
   return locale === "en"
-    ? `${model.name} (${model.provider.name}) — Checkpoint Archive & Specimens`
-    : `${model.name}（${model.provider.name}）— 权重快照档案与经典实测标本`;
+    ? `${model.name} (${model.provider.name}) — Checkpoint Archive`
+    : `${model.name}（${model.provider.name}）— 权重快照档案`;
 }
 
 export function buildModelSeoKeywords(input: {
@@ -158,50 +158,41 @@ export function buildModelSeoDescription(input: {
     .map((exhibit) => templatesBySlug[exhibit.templateSlug])
     .filter((tpl): tpl is HomeTemplateBrief => Boolean(tpl))
     .map((tpl) => t(tpl.title, locale))
-    .slice(0, 3);
-  const epitaph = t(model.curatorEpitaph, locale);
+    .slice(0, 2);
 
   if (locale === "en") {
     const statusFact =
       model.status === "retired" && retired
-        ? `released ${released} and retired ${retired} (${days}d)`
+        ? `released ${released}, retired ${retired} (${days}d)`
         : model.status === "sunset_announced"
-          ? `released ${released}, scheduled sunset${retired ? ` (${retired})` : ""}`
-          : `released ${released}, active checkpoint`;
-    const weightsLabel = model.openWeights ? "open weights" : "proprietary weights";
-    const checkpointPart = model.checkpointId
-      ? `; checkpoint ${model.checkpointId}`
-      : "";
-    const aliasPart =
-      model.apiAliases && model.apiAliases.length > 0
-        ? ` (${model.apiAliases.slice(0, 2).join(", ")})`
-        : "";
+          ? `released ${released}, sunset${retired ? ` ${retired}` : ""}`
+          : `released ${released}, active`;
+    const weightsLabel = model.openWeights ? "open weights" : "proprietary";
     const specimenPart =
       testedNames.length > 0
-        ? ` Includes ${exhibits.length} archived tests: ${testedNames.join(", ")}.`
+        ? ` ${exhibits.length} archived tests incl. ${testedNames.join(", ")}.`
         : "";
-    return `${model.name} by ${model.provider.name}: ${statusFact}; ${model.parameterScale}, ${model.contextWindow} context, ${weightsLabel}${checkpointPart}${aliasPart}.${specimenPart} ${epitaph}`;
+    return truncateSeoText(
+      `${model.name} (${model.provider.name}): ${statusFact}; ${model.parameterScale}, ${model.contextWindow}, ${weightsLabel}.${specimenPart}`,
+      185,
+    );
   }
 
   const statusFact =
     model.status === "retired" && retired
-      ? `发布于 ${released}，已于 ${retired} 退役（存续 ${days} 天）`
+      ? `发布于 ${released}，${retired} 退役（${days}天）`
       : model.status === "sunset_announced"
-        ? `发布于 ${released}，已公布停服计划${retired ? `（${retired}）` : ""}`
+        ? `发布于 ${released}，已公布停服${retired ? `（${retired}）` : ""}`
         : `发布于 ${released}，现役在馆`;
   const weightsLabel = model.openWeights ? "开源权重" : "闭源权重";
-  const checkpointPart = model.checkpointId
-    ? `，底层快照 ${model.checkpointId}`
-    : "";
-  const aliasPart =
-    model.apiAliases && model.apiAliases.length > 0
-      ? `（API 别名 ${model.apiAliases.slice(0, 2).join(" / ")}）`
-      : "";
   const specimenPart =
     testedNames.length > 0
-      ? `；收录 ${exhibits.length} 件可运行标本（含${testedNames.join("、")}）。`
+      ? `；收录 ${exhibits.length} 件实测标本（含${testedNames.join("、")}）。`
       : "。";
-  return `${model.name}（${model.provider.name}）${statusFact}，${model.parameterScale}，${model.contextWindow} 上下文，${weightsLabel}${checkpointPart}${aliasPart}${specimenPart}${epitaph}`;
+  return truncateSeoText(
+    `${model.name}（${model.provider.name}）${statusFact}，${model.parameterScale}，${model.contextWindow} 上下文，${weightsLabel}${specimenPart}`,
+    140,
+  );
 }
 
 export function buildModelFaqItems(input: {

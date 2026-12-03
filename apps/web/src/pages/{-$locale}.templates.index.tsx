@@ -37,13 +37,22 @@ export const Route = createFileRoute("/{-$locale}/templates/")({
       locale === "en" ? "Signature Test Templates" : "经典测试母版展厅";
     const description =
       locale === "en"
-        ? "Explore the shared prompt templates that reveal spatial geometry, physics intuition, typography, and reasoning leaps."
-        : "浏览跨越五座主题展厅的经典测试母版，以同一道考题照见各代 AI 模型的空间、物理与审美演进。";
+        ? "Explore immutable Core 10 longitudinal prompts (2022–2026) and 2025+ Frontier Add-ons testing SVG spatial geometry, physics, Swiss typography, and zero-CDN 3D."
+        : "浏览跨越五座主题展厅的经典 10 题纵贯基准与 2025+ 前沿加试测试母版，以同一道冻结考题照见历代 AI 模型的空间几何、物理直觉、排版与推理演进。";
     return buildRouteHead({
       locale,
       path: "/templates",
       title,
       description,
+      keywords:
+        locale === "en"
+          ? [
+              "LLM benchmark prompts",
+              "Pelican on a Bicycle SVG",
+              "AI signature test templates",
+              "zero-CDN 3D LLM test",
+            ]
+          : ["AI 经典测试母版", "鹈鹕骑自行车 SVG", "旋转六边形物理测试", "大模型实测考题"],
       ogImagePath: `/og/templates-${locale}.png`,
       ogImageAlt: `${title} · Modelapse`,
     });
@@ -116,7 +125,10 @@ function TemplatesHallPage() {
 
       <section className="directory-shell">
         <div className="filter-bar-sticky-wrap">
-          <div className="filter-bar">
+          <search
+            className="filter-bar"
+            aria-label={locale === "en" ? "Template filters" : "测试母版筛选"}
+          >
             <div
               className="filter-group"
               role="group"
@@ -173,7 +185,7 @@ function TemplatesHallPage() {
                 {filtered.length} / {rows.length}
               </span>
             </div>
-          </div>
+          </search>
         </div>
 
         <div className="grid-2 gallery-grid--deferred">

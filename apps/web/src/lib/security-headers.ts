@@ -87,7 +87,7 @@ export function applyPublicSecurityHeaders(response: Response): Response {
   if (!headers.has("Content-Security-Policy")) {
     headers.set(
       "Content-Security-Policy",
-      "frame-ancestors 'none'; object-src 'none'; base-uri 'none'",
+      "frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'",
     );
   }
   headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");

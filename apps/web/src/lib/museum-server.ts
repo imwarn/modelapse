@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @tanstack/react-start 的 createServerFn、@modelapse/domain 类型、./content-json-server、./museum-types 与服务端专用的 ./museum-data
- * [OUTPUT]: 导出覆盖全部公开路由的 GET createServerFn 查询函数（按语言单语投影并返回精简 StageExhibitDTO、防 404 外链留档裁剪、模型反向谱系 incomingLineage 与 /curators 建馆接力档案）
+ * [OUTPUT]: 导出覆盖全部公开路由的 GET createServerFn 查询函数与精简路由 DTO（ModelDirectoryModelDTO、ExhibitDetailModelDTO、ExhibitDetailTemplateDTO、按 modelSlugsByEra 去重的 ErasPageData、首屏下离屏 SVG 投影、防 404 外链留档裁剪、模型反向谱系 incomingLineage 与 /curators 建馆接力档案）
  * [POS]: apps/web/src/lib 的服务端数据隔离层，确保浏览器首包零静态打包 museum-snapshot.ts，预渲染与 SSR 仅交付当前路由最小 DTO
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -61,20 +61,36 @@ export interface HomePageData {
 
 export interface ErasPageData {
   readonly eras: readonly EraChapter[];
-  readonly modelsByEra: Readonly<Record<string, readonly ModelMonument[]>>;
+  readonly modelSlugsByEra: Readonly<Record<string, readonly string[]>>;
   readonly exhibitsByEra: Readonly<Record<string, readonly StageExhibitDTO[]>>;
   readonly modelsBySlug: Readonly<Record<string, ModelBrief>>;
   readonly templatesBySlug: Readonly<Record<string, HomeTemplateBrief>>;
 }
 
+export type ModelDirectoryModelDTO = Pick<
+  ModelMonument,
+  | "slug"
+  | "name"
+  | "provider"
+  | "eraSlug"
+  | "releasedAt"
+  | "retiredAt"
+  | "status"
+  | "openWeights"
+  | "archetype"
+  | "curatorEpitaph"
+  | "biography"
+  | "lineage"
+>;
+
 export interface ModelDirectoryRow {
-  readonly model: ModelMonument;
+  readonly model: ModelDirectoryModelDTO;
   readonly eraPeriod: string | null;
   readonly specimenCount: number;
 }
 
 export interface ModelsIndexData {
-  readonly eras: readonly EraChapter[];
+  readonly eras: readonly HomeEraBrief[];
   readonly rows: readonly ModelDirectoryRow[];
 }
 
@@ -109,10 +125,33 @@ export interface TemplateDetailData {
   readonly originSource: SourceArchiveEntry | null;
 }
 
+export type ExhibitDetailModelDTO = Pick<
+  ModelMonument,
+  "slug" | "name" | "provider" | "status" | "releasedAt" | "retiredAt" | "checkpointId"
+>;
+
+export type ExhibitDetailTemplateDTO = Pick<
+  ExhibitTemplate,
+  | "slug"
+  | "order"
+  | "tier"
+  | "baselineEra"
+  | "hall"
+  | "renderMode"
+  | "runtimePolicy"
+  | "version"
+  | "title"
+  | "curatorialNote"
+  | "prompt"
+  | "promptLanguage"
+  | "promptTranslation"
+  | "origin"
+>;
+
 export interface ExhibitDetailData {
   readonly exhibit: MuseumExhibit;
-  readonly model: ModelMonument | null;
-  readonly template: ExhibitTemplate | null;
+  readonly model: ExhibitDetailModelDTO | null;
+  readonly template: ExhibitDetailTemplateDTO | null;
   readonly sourceArchive: SourceArchiveEntry | null;
 }
 
@@ -160,7 +199,11 @@ function projectText(
   return text;
 }
 
-function toModelBrief(model: ModelMonument, locale?: Locale): ModelBrief {
+function toModelBrief(
+  model: ModelMonument,
+  locale?: Locale,
+  options?: { readonly includeEpitaph?: boolean | undefined },
+): ModelBrief {
   return {
     slug: model.slug,
     name: model.name,
@@ -171,7 +214,77 @@ function toModelBrief(model: ModelMonument, locale?: Locale): ModelBrief {
     retiredAt: model.retiredAt,
     archetype: model.archetype,
     openWeights: model.openWeights,
+    curatorEpitaph:
+      options?.includeEpitaph === false
+        ? { zh: "", en: "" }
+        : projectText(model.curatorEpitaph, locale),
+  };
+}
+
+function toModelDirectoryDTO(
+  model: ModelMonument,
+  locale?: Locale,
+): ModelDirectoryModelDTO {
+  return {
+    slug: model.slug,
+    name: model.name,
+    provider: model.provider,
+    eraSlug: model.eraSlug,
+    releasedAt: model.releasedAt,
+    retiredAt: model.retiredAt,
+    status: model.status,
+    openWeights: model.openWeights,
+    archetype: model.archetype,
     curatorEpitaph: projectText(model.curatorEpitaph, locale),
+    biography: projectText(model.biography, locale),
+    lineage: model.lineage.map((edge) => ({
+      ...edge,
+      ...(edge.note !== undefined ? { note: projectText(edge.note, locale) } : {}),
+    })),
+  };
+}
+
+function toExhibitDetailModelDTO(
+  model: ModelMonument,
+): ExhibitDetailModelDTO {
+  return {
+    slug: model.slug,
+    name: model.name,
+    provider: model.provider,
+    status: model.status,
+    releasedAt: model.releasedAt,
+    retiredAt: model.retiredAt,
+    ...(model.checkpointId !== undefined
+      ? { checkpointId: model.checkpointId }
+      : {}),
+  };
+}
+
+function toExhibitDetailTemplateDTO(
+  template: ExhibitTemplate,
+  locale?: Locale,
+): ExhibitDetailTemplateDTO {
+  return {
+    slug: template.slug,
+    order: template.order,
+    ...(template.tier !== undefined ? { tier: template.tier } : {}),
+    ...(template.baselineEra !== undefined
+      ? { baselineEra: template.baselineEra }
+      : {}),
+    hall: template.hall,
+    renderMode: template.renderMode,
+    runtimePolicy: template.runtimePolicy,
+    version: template.version,
+    title: projectText(template.title, locale),
+    curatorialNote: projectText(template.curatorialNote, locale),
+    prompt: template.prompt,
+    ...(template.promptLanguage !== undefined
+      ? { promptLanguage: template.promptLanguage }
+      : {}),
+    ...(template.promptTranslation !== undefined
+      ? { promptTranslation: projectText(template.promptTranslation, locale) }
+      : {}),
+    origin: template.origin,
   };
 }
 
@@ -485,7 +598,7 @@ export const getHomePageDataFn = createServerFn({ method: "GET" })
       return {
         model: toModelBrief(model, locale),
         featuredExhibit: featuredRaw
-          ? toExhibitPreviewDTO(featuredRaw, locale)
+          ? toExhibitPreviewDTO(featuredRaw, locale, { inlineSvg: false })
           : null,
         specimenCount: modelExhibits.length,
       };
@@ -493,7 +606,9 @@ export const getHomePageDataFn = createServerFn({ method: "GET" })
 
     const modelsBySlug: Record<string, ModelBrief> = {};
     for (const model of getModelsChronological()) {
-      modelsBySlug[model.slug] = toModelBrief(model, locale);
+      modelsBySlug[model.slug] = toModelBrief(model, locale, {
+        includeEpitaph: false,
+      });
     }
 
     const [rawSunsetWatch, sourcesManifest] = await Promise.all([
@@ -557,16 +672,14 @@ export const getErasPageDataFn = createServerFn({ method: "GET" })
     } = await import("./museum-data");
 
     const eras = getSortedEras().map((era) => projectEraChapter(era, locale));
-    const modelsByEra: Record<string, readonly ModelMonument[]> = {};
+    const modelSlugsByEra: Record<string, readonly string[]> = {};
     const exhibitsByEra: Record<string, readonly StageExhibitDTO[]> = {};
     const modelsBySlug: Record<string, ModelBrief> = {};
     const templatesBySlug: Record<string, HomeTemplateBrief> = {};
 
     for (const era of eras) {
-      const models = getModelsForEra(era.slug).map((model) =>
-        projectModelMonument(model, locale),
-      );
-      modelsByEra[era.slug] = models;
+      const models = getModelsForEra(era.slug);
+      modelSlugsByEra[era.slug] = models.map((model) => model.slug);
 
       for (const model of models) {
         modelsBySlug[model.slug] = toModelBrief(model, locale);
@@ -607,7 +720,7 @@ export const getErasPageDataFn = createServerFn({ method: "GET" })
 
     return {
       eras,
-      modelsByEra,
+      modelSlugsByEra,
       exhibitsByEra,
       modelsBySlug,
       templatesBySlug,
@@ -627,9 +740,9 @@ export const getModelsIndexDataFn = createServerFn({ method: "GET" })
       getSortedEras,
     } = await import("./museum-data");
 
-    const eras = getSortedEras().map((era) => projectEraChapter(era, locale));
+    const eras = getSortedEras().map((era) => toHomeEraBrief(era, locale));
     const rows: ModelDirectoryRow[] = getModelsChronological().map((model) => ({
-      model: projectModelMonument(model, locale),
+      model: toModelDirectoryDTO(model, locale),
       eraPeriod: getEraBySlug(model.eraSlug)?.period ?? null,
       specimenCount: getExhibitsForModel(model.slug).length,
     }));
@@ -809,8 +922,10 @@ export const getExhibitDetailDataFn = createServerFn({ method: "GET" })
 
     return {
       exhibit: projectMuseumExhibit(rawExhibit, locale),
-      model: rawModel ? projectModelMonument(rawModel, locale) : null,
-      template: rawTemplate ? projectExhibitTemplate(rawTemplate, locale) : null,
+      model: rawModel ? toExhibitDetailModelDTO(rawModel) : null,
+      template: rawTemplate
+        ? toExhibitDetailTemplateDTO(rawTemplate, locale)
+        : null,
       sourceArchive: rawSourceArchive
         ? projectSourceArchiveEntry(rawSourceArchive, locale)
         : null,
@@ -880,7 +995,9 @@ export const getJournalDetailDataFn = createServerFn({ method: "GET" })
       if (!exhibit) {
         continue;
       }
-      spotlightExhibitsById[exhibit.id] = toStageExhibitDTO(exhibit, locale);
+      spotlightExhibitsById[exhibit.id] = toStageExhibitDTO(exhibit, locale, {
+        inlineSvg: false,
+      });
       if (!modelsBySlug[exhibit.modelSlug]) {
         const model = getModelBySlug(exhibit.modelSlug);
         if (model) {
@@ -924,7 +1041,9 @@ export const getCompareBootstrapFn = createServerFn({ method: "GET" })
     const templates = stageTemplates.map((tpl) => toTemplateBrief(tpl, locale));
     const modelsBySlug: Record<string, ModelBrief> = {};
     for (const model of getModelsChronological()) {
-      modelsBySlug[model.slug] = toModelBrief(model, locale);
+      modelsBySlug[model.slug] = toModelBrief(model, locale, {
+        includeEpitaph: false,
+      });
     }
 
     const templateModelIndex: Record<string, readonly string[]> = {};

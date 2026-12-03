@@ -25,6 +25,7 @@ import {
   buildGraphJsonLd,
   buildRouteHead,
   buildTemplateJsonLd,
+  truncateSeoText,
 } from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/templates/$templateSlug")({
@@ -58,12 +59,14 @@ export const Route = createFileRoute("/{-$locale}/templates/$templateSlug")({
     const exhibitCount = loaderData.exhibits.length;
     const title =
       locale === "en"
-        ? `${titleBase} — ${hallLabel} Benchmark (${exhibitCount} Models)`
-        : `${titleBase} — ${hallLabel}经典测试母版（${exhibitCount} 模型跨代标本）`;
-    const description =
+        ? truncateSeoText(`${titleBase} (${exhibitCount} Models)`, 64)
+        : truncateSeoText(`${titleBase}（${exhibitCount} 模型跨代实测）`, 44);
+    const description = truncateSeoText(
       locale === "en"
         ? `${t(template.curatorialNote, locale)} Compare ${exhibitCount} model specimens across generations using one canonical prompt.`
-        : `${t(template.curatorialNote, locale)} 共收录 ${exhibitCount} 座模型同题实测标本，可在线跨代对比。`;
+        : `${t(template.curatorialNote, locale)} 共收录 ${exhibitCount} 座模型同题实测标本，可在线跨代对比。`,
+      locale === "en" ? 165 : 135,
+    );
     return buildRouteHead({
       locale,
       path: `/templates/${template.slug}`,

@@ -3,24 +3,31 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), geolocation=(), microphone=()
   X-Frame-Options: DENY
-  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'none'
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Cross-Origin-Resource-Policy: same-origin
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 /assets/*
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+  Cloudflare-CDN-Cache-Control: public, max-age=31536000, immutable
 
 /vault/*
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+  Cloudflare-CDN-Cache-Control: public, max-age=31536000, immutable
 
 /sandbox/*.svg
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Content-Security-Policy
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=31536000, immutable
+  Cloudflare-CDN-Cache-Control: public, max-age=31536000, immutable
   Content-Type: image/svg+xml; charset=utf-8
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:
   X-Robots-Tag: noindex, nofollow
@@ -28,69 +35,94 @@
 
 /fonts/*
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=31536000, immutable
+  Cloudflare-CDN-Cache-Control: public, max-age=31536000, immutable
   Cross-Origin-Resource-Policy: cross-origin
 
 /data/*
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
+  ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cross-Origin-Resource-Policy: cross-origin
+  Content-Type: application/json; charset=utf-8
 
 /favicon.ico
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cloudflare-CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Cross-Origin-Resource-Policy: cross-origin
 
 /favicon.svg
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cloudflare-CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Cross-Origin-Resource-Policy: cross-origin
   Content-Type: image/svg+xml; charset=utf-8
 
 /apple-touch-icon.png
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cloudflare-CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Cross-Origin-Resource-Policy: cross-origin
 
 /icon-*.png
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cloudflare-CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Cross-Origin-Resource-Policy: cross-origin
 
 /site.webmanifest
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cloudflare-CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Cross-Origin-Resource-Policy: cross-origin
   Content-Type: application/manifest+json; charset=utf-8
 
 /og/*
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cloudflare-CDN-Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Cross-Origin-Resource-Policy: cross-origin
 
 /llms.txt
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Cross-Origin-Resource-Policy: cross-origin
   Content-Type: text/plain; charset=utf-8
 
 /llms-full.txt
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Cross-Origin-Resource-Policy: cross-origin
   Content-Type: text/plain; charset=utf-8
 
 /sitemap.xml
   ! Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   ! Cross-Origin-Resource-Policy
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cloudflare-CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Cross-Origin-Resource-Policy: cross-origin
   Content-Type: application/xml; charset=utf-8

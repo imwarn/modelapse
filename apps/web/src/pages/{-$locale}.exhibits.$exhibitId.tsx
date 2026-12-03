@@ -32,6 +32,7 @@ import {
   buildExhibitJsonLd,
   buildGraphJsonLd,
   buildRouteHead,
+  truncateSeoText,
 } from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/exhibits/$exhibitId")({
@@ -66,7 +67,33 @@ export const Route = createFileRoute("/{-$locale}/exhibits/$exhibitId")({
     const templateLabel = template
       ? t(template.title, locale)
       : exhibit.templateSlug;
-    const title = `${t(exhibit.title, locale)} — ${modelLabel} | ${templateLabel}`;
+    const title =
+      locale === "en"
+        ? (() => {
+            const full = `${modelLabel}: ${templateLabel}`;
+            if (full.length <= 64) return full;
+            const tplBudget = Math.max(18, 64 - modelLabel.length - 2);
+            return `${modelLabel}: ${truncateSeoText(templateLabel, tplBudget)}`;
+          })()
+        : (() => {
+            const full = `${modelLabel} 实测「${templateLabel}」`;
+            if (full.length <= 58) return full;
+            const compact = `${modelLabel} · ${templateLabel}`;
+            if (compact.length <= 58) return compact;
+            const tplBudget = Math.max(12, 58 - modelLabel.length - 3);
+            return `${modelLabel} · ${truncateSeoText(templateLabel, tplBudget)}`;
+          })();
+    const rawNote = t(exhibit.curatorNote, locale).trim();
+    const enrichedNote =
+      rawNote.length < 55
+        ? locale === "en"
+          ? `${modelLabel} specimen for ${templateLabel} (${formatDateDot(exhibit.capturedAt)}): ${rawNote}`
+          : `${modelLabel} 在「${templateLabel}」母版下的封存实测标本（${formatDateDot(exhibit.capturedAt)}）：${rawNote}`
+        : rawNote;
+    const description = truncateSeoText(
+      enrichedNote,
+      locale === "en" ? 165 : 135,
+    );
     const keywords = [
       modelLabel,
       templateLabel,
@@ -77,7 +104,7 @@ export const Route = createFileRoute("/{-$locale}/exhibits/$exhibitId")({
       locale,
       path: `/exhibits/${exhibit.id}`,
       title,
-      description: t(exhibit.curatorNote, locale),
+      description,
       keywords,
       ogImagePath: `/og/models/${exhibit.modelSlug}-${locale}.png`,
       ogImageAlt: `${title} · Modelapse`,
@@ -214,13 +241,10 @@ function ExhibitDetailPage() {
         allowSandboxScripts={
           template?.runtimePolicy !== "html-static-no-network"
         }
+        imagePriority="high"
       />
 
-      <section
-        className="plate-card"
-        style={{ marginTop: "1.5rem" }}
-        aria-label={locale === "en" ? "Curatorial commentary" : "策展人评注"}
-      >
+      <section className="plate-card" style={{ marginTop: "1.5rem" }}>
         <div className="plate-card__body">
           <h2
             className="section-title"

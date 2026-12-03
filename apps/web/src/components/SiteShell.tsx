@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on react, @tanstack/react-router Link & useLocation, @modelapse/domain Locale, ./BrandMark, ../lib/i18n, ../lib/museum-types, and ../lib/theme
- * [OUTPUT]: exports SiteShell shared layout with skip link, BrandMark lockup, responsive single-nav mobile drawer (compositor-only transition + inert focus guard), query/hash-preserving locale switcher, SVG icon theme toggle, and localized archival footer
+ * [OUTPUT]: exports SiteShell shared layout with skip link, BrandMark lockup, responsive single-nav mobile drawer (compositor-only transition + inert focus guard), WCAG 2.5.3 Label-in-Name compliant query/hash-preserving locale switcher and SVG icon theme toggle, and localized archival footer
  * [POS]: apps/web/src/components global document chrome wrapping every public bilingual museum route with zero operator routes and zero full-snapshot imports
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -285,32 +285,42 @@ export function SiteShell({
               href={switchHref}
               className="ctrl-btn ctrl-btn--locale"
               hrefLang={targetLocale === "en" ? "en" : "zh-CN"}
-              aria-label={t(UI_COPY.a11y.switchLanguage, locale)}
               title={t(UI_COPY.a11y.switchLanguage, locale)}
               translate="no"
             >
-              <span aria-hidden="true">{locale === "zh" ? "EN" : "中文"}</span>
+              <span>{locale === "zh" ? "EN" : "中文"}</span>
+              <span className="sr-only">
+                {" — "}
+                {t(UI_COPY.a11y.switchLanguage, locale)}
+              </span>
             </a>
 
             <button
               type="button"
               className="ctrl-btn ctrl-btn--theme"
-              aria-label={t(UI_COPY.a11y.toggleTheme, locale)}
               title={t(UI_COPY.a11y.toggleTheme, locale)}
               onClick={() => {
                 toggleColorScheme();
               }}
             >
-              <span className="theme-label-to-light" aria-hidden="true">
+              <span className="theme-label-to-light">
                 <SunIcon />
                 <span className="ctrl-btn__label">
                   {t(UI_COPY.theme.toLight, locale)}
                 </span>
+                <span className="sr-only">
+                  {" — "}
+                  {t(UI_COPY.a11y.toggleTheme, locale)}
+                </span>
               </span>
-              <span className="theme-label-to-dark" aria-hidden="true">
+              <span className="theme-label-to-dark">
                 <MoonIcon />
                 <span className="ctrl-btn__label">
                   {t(UI_COPY.theme.toDark, locale)}
+                </span>
+                <span className="sr-only">
+                  {" — "}
+                  {t(UI_COPY.a11y.toggleTheme, locale)}
                 </span>
               </span>
             </button>

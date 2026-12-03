@@ -10,7 +10,7 @@
 /* ========================================================================== */
 
 .display-title--exhibit {
-  font-size: clamp(1.65rem, 2.75vw, 2.4rem);
+  font-size: clamp(1.65rem, 1.05rem + 1.5vw, 2.4rem);
   line-height: 1.22;
   max-width: 36ch;
   text-wrap: balance;
@@ -370,7 +370,7 @@
 /* Long Gallery Off-Screen Deferral & Unified Desktop Sticky Filter Bar       */
 /* ========================================================================== */
 
-/* Apply strictly below the initial fold (cards 7+) with intrinsic size hints */
+/* Apply strictly below the initial fold (cards 7+, later era chapters, lower home bands) with intrinsic size hints */
 .gallery-grid--deferred > .plate-card:nth-child(n + 7) {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 380px;
@@ -378,6 +378,21 @@
 
 .gallery-grid--specimens > .plate-card:nth-child(n + 7) {
   contain-intrinsic-size: auto none auto 480px;
+}
+
+.era-chapter:nth-child(n + 2) a.plate-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 220px;
+}
+
+.era-chapter:nth-child(n + 2) article.plate-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 560px;
+}
+
+.home-deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 620px;
 }
 
 .directory-shell {
@@ -544,7 +559,7 @@
 }
 
 .ledger-row.ledger-row--journal .ledger-row__arrow {
-  color: var(--ink-subtle);
+  color: var(--ink-muted);
   font-size: 0.85rem;
   transition:
     transform var(--dur-quick) var(--ease-archival),
@@ -663,7 +678,7 @@
 
 .breadcrumb > ol > li + li::before {
   content: "/" / "";
-  color: var(--ink-subtle);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.74rem;
 }

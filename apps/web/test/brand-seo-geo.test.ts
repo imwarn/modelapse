@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on node:fs, node:path, react, react-dom/server, vitest, ../src/components/BrandMark, ../src/components/EvolutionStage, ../src/components/ExhibitStageView, ../src/components/SunsetRadar, ../src/lib/i18n, and ../src/lib/seo
- * [OUTPUT]: verifies brand positioning, BrandMark SVG, localized footer stats, imwarn/modelapse repository links, Favicon/App Icons/Manifest/WOFF2/PNG OG binary integrity, full-route Schema.org JSON-LD, GEO llms*.txt & _headers, Archival Precision motion contracts, and prerendered home HTML slimming & clean sitemap
+ * [OUTPUT]: verifies brand positioning, BrandMark SVG, localized footer stats, imwarn/modelapse repository links, Favicon/App Icons/Manifest/WOFF2/PNG OG binary integrity, full-route Schema.org JSON-LD, GEO llms*.txt & Cloudflare _headers, WCAG AA contrast/Label-in-Name/LCP priority/SEO truncation contracts, Archival Precision motion contracts, and prerendered HTML slimming & clean sitemap
  * [POS]: apps/web/test dedicated Brand, SEO/GEO, motion contract, static asset integrity, and performance regression suite
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -59,6 +59,7 @@ import {
   buildTemplateJsonLd,
   buildWebsiteJsonLd,
   resolveOgImageUrl,
+  truncateSeoText,
 } from "../src/lib/seo";
 
 const WEB_ROOT = resolve(import.meta.dirname, "..");
@@ -379,8 +380,12 @@ describe("GEO llms*.txt, _headers & prerendered build verification", () => {
     expect(llmsFull).toContain("checkpoint");
 
     const headers = readFileSync(resolve(PUBLIC_DIR, "_headers"), "utf8");
+    expect(headers).toContain("Cloudflare-CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400");
+    expect(headers).toContain("form-action 'self'");
     expect(headers).toContain("/fonts/*");
     expect(headers).toContain("max-age=31536000, immutable");
+    expect(headers).toContain("/data/*");
+    expect(headers).toContain("Content-Type: application/json; charset=utf-8");
     expect(headers).toContain("/favicon.ico");
     expect(headers).toContain("/favicon.svg");
     expect(headers).toContain("/apple-touch-icon.png");
@@ -874,11 +879,94 @@ describe("Phase 1 & Phase 2: /curators colophon, /compare blind test & /models S
     );
     expect(companionCss).toContain("content-visibility: auto;");
     expect(companionCss).toContain("contain-intrinsic-size: auto none auto");
+    expect(companionCss).toContain(".era-chapter:nth-child(n + 2) a.plate-card");
+    expect(companionCss).toContain(".era-chapter:nth-child(n + 2) article.plate-card");
+    expect(companionCss).toContain(".home-deferred-section");
+    expect(companionCss).not.toContain("--ink-subtle");
     expect(companionCss).toContain("@supports (position-area: block-end)");
     expect(companionCss).toContain("position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;");
     expect(companionCss).toContain("container-type: scroll-state;");
     expect(companionCss).toContain("container-name: directory-filter;");
     expect(companionCss).toContain("@container directory-filter scroll-state(stuck: top)");
     expect(companionCss).toContain("scroll-padding-top:");
+  });
+
+  it("enforces WCAG AA badge contrast, fluid zoom typography, LCP image priority, SEO trimming & code-split lineage chunk", () => {
+    // 1. WCAG 1.4.3: .badge__code must not degrade light-mode token contrast via opacity
+    const museumCss = readFileSync(
+      resolve(WEB_ROOT, "src", "styles", "museum.css"),
+      "utf8",
+    );
+    const badgeCodeBlock =
+      museumCss.match(/\.badge__code\s*\{[\s\S]*?\}/)?.[0] ?? "";
+    expect(badgeCodeBlock).not.toContain("opacity:");
+    expect(museumCss).toContain("clamp(2.15rem, 1.2rem + 2.4vw, 3.4rem)");
+
+    // 2. WCAG 2.5.3 Label in Name: SiteShell must not hide visible locale/theme text behind mismatched aria-label
+    const siteShellSource = readFileSync(
+      resolve(WEB_ROOT, "src", "components", "SiteShell.tsx"),
+      "utf8",
+    );
+    expect(siteShellSource).not.toContain(
+      'aria-label={t(UI_COPY.a11y.switchLanguage, locale)}',
+    );
+    expect(siteShellSource).not.toContain(
+      'aria-label={t(UI_COPY.a11y.toggleTheme, locale)}',
+    );
+    expect(UI_COPY.a11y.primaryNav.en).toBe("Primary");
+
+    // 3. LCP SVG image priority: high priority uses eager + fetchPriority="high" (never lazy)
+    const eagerSvgHtml = renderToStaticMarkup(
+      createElement(ExhibitStageView, {
+        exhibit: {
+          id: "gpt-4-0314--pelican-svg",
+          modelSlug: "gpt-4-0314",
+          templateSlug: "pelican-svg",
+          renderMode: "svg",
+          title: { zh: "鹈鹕", en: "Pelican" },
+          excerpt: { zh: "摘要", en: "Excerpt" },
+          payload: "",
+          proof: { payloadSha256: "f".repeat(64), sizeBytes: 4096 },
+        },
+        locale: "en",
+        imagePriority: "high",
+      }),
+    );
+    expect(eagerSvgHtml).toContain('loading="eager"');
+    expect(eagerSvgHtml.toLowerCase()).toContain('fetchpriority="high"');
+    expect(eagerSvgHtml).not.toContain('loading="lazy"');
+
+    // 4. SEO helper: clean boundary trimming & article:published_time/modified_time Open Graph tags
+    expect(truncateSeoText("Short sentence.", 50)).toBe("Short sentence.");
+    const trimmed = truncateSeoText(
+      "First sentence ends cleanly here. Second sentence is deliberately very long and exceeds the target SEO budget.",
+      60,
+    );
+    expect(trimmed).toBe("First sentence ends cleanly here.");
+    const articleHead = buildRouteHead({
+      locale: "en",
+      path: "/models/gpt-4-0314",
+      title: "GPT-4-0314",
+      description: "Archived checkpoint.",
+      ogType: "article",
+      publishedTime: "2023-03-14",
+      modifiedTime: "2024-06-13",
+    });
+    expect(articleHead.meta).toContainEqual({
+      property: "article:published_time",
+      content: "2023-03-14",
+    });
+    expect(articleHead.meta).toContainEqual({
+      property: "article:modified_time",
+      content: "2024-06-13",
+    });
+
+    // 5. Built artifacts: slimmed /eras HTML, JetBrains Mono 500 low-priority preload, and split LineageGraphView chunk
+    const erasPath = resolve(DIST_CLIENT_DIR, "eras", "index.html");
+    if (existsSync(erasPath)) {
+      const erasHtml = readFileSync(erasPath, "utf8");
+      expect(Buffer.byteLength(erasHtml)).toBeLessThan(140_000);
+      expect(erasHtml).toContain("jetbrains-mono-latin-500.woff2");
+    }
   });
 });

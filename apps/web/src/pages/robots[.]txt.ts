@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @tanstack/react-router 的 createFileRoute、../lib/i18n 的 SITE_ORIGIN 与 ../lib/request-guard 的 isNonCanonicalPublicHost
- * [OUTPUT]: 导出 buildRobotsTxt 与 /robots.txt 服务端路由，对正式域输出规范 Sitemap 与 GEO llms.txt 入口，对非规范预览域（如 *.workers.dev）返回 Disallow: / 防止重复索引
+ * [OUTPUT]: 导出 buildRobotsTxt 与 /robots.txt 服务端路由，对正式域输出规范 Sitemap、GEO llms.txt 入口与允许爬取离屏 SVG 标本（Allow: /sandbox/*.svg）同时屏蔽交互沙盒，对非规范预览域（如 *.workers.dev）返回 Disallow: / 防止重复索引
  * [POS]: apps/web/src/pages 的爬虫与生成式搜索索引策略端点，兼顾正式域开放抓取与预览域防重复收录
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -26,6 +26,7 @@ export function buildRobotsTxt(hostname?: string): string {
     `# Full archival markdown: ${SITE_ORIGIN}/llms-full.txt`,
     "User-agent: *",
     "Allow: /",
+    "Allow: /sandbox/*.svg",
     "Disallow: /sandbox/",
     `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
     "",

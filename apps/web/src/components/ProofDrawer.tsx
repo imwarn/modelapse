@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on @modelapse/domain ExhibitTemplate, Locale, MuseumExhibit, SourceArchiveEntry & PROVENANCE_TIER_META, ./SourceArchiveBadge, and ../lib/i18n
- * [OUTPUT]: exports ProofDrawer native accessible disclosure panel (with semantic h2 section heading and accessible <pre><code> blocks) for reasoning trace, prompt with cross-locale companion translation, raw payload, external notice anti-404 archive, and cryptographic provenance verification
+ * [OUTPUT]: exports ProofDrawer & ProofDrawerTemplate native accessible disclosure panel (with semantic h2 section heading and accessible <pre><code> blocks) for reasoning trace, prompt with cross-locale companion translation, raw payload, external notice anti-404 archive, and cryptographic provenance verification
  * [POS]: apps/web/src/components verifiable evidence drawer used on ExhibitDetailPage following native details/summary Find-in-Page semantics
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -15,6 +15,11 @@ import {
 import { UI_COPY, formatDateDot, t } from "../lib/i18n";
 import { SourceArchiveBadge } from "./SourceArchiveBadge";
 
+export type ProofDrawerTemplate = Pick<
+  ExhibitTemplate,
+  "prompt" | "promptLanguage" | "promptTranslation"
+>;
+
 export function ProofDrawer({
   exhibit,
   template,
@@ -22,7 +27,7 @@ export function ProofDrawer({
   sourceArchive,
 }: Readonly<{
   exhibit: MuseumExhibit;
-  template: ExhibitTemplate | null;
+  template: ProofDrawerTemplate | null;
   locale: Locale;
   sourceArchive?: SourceArchiveEntry | null | undefined;
 }>) {
@@ -40,10 +45,7 @@ export function ProofDrawer({
   ].filter((part): part is string => part !== null);
 
   return (
-    <section
-      className="proof-drawer-stack"
-      aria-label={t(UI_COPY.proof.drawerTitle, locale)}
-    >
+    <section className="proof-drawer-stack">
       <h2
         className="section-title"
         style={{ marginBottom: "0.2rem", fontSize: "1.35rem" }}

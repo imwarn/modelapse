@@ -23,6 +23,7 @@ import {
   buildGraphJsonLd,
   buildJournalArticleJsonLd,
   buildRouteHead,
+  truncateSeoText,
 } from "../lib/seo";
 
 export const Route = createFileRoute("/{-$locale}/journal/$slug")({
@@ -52,7 +53,10 @@ export const Route = createFileRoute("/{-$locale}/journal/$slug")({
       });
     }
     const title = t(article.title, locale);
-    const summary = t(article.summary, locale);
+    const summary = truncateSeoText(
+      t(article.summary, locale),
+      locale === "en" ? 165 : 135,
+    );
     const ogImagePath = `/og/journal/${article.slug}-${locale}.png`;
     return buildRouteHead({
       locale,
@@ -60,6 +64,7 @@ export const Route = createFileRoute("/{-$locale}/journal/$slug")({
       title,
       description: summary,
       ogType: "article",
+      publishedTime: article.publishedAt,
       ogImagePath,
       ogImageAlt: `${title} · Modelapse`,
     });

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on react, @modelapse/domain Locale, ../lib/i18n, ../lib/museum-types ExhibitPreviewDTO & inferTextArtifactLanguage, and ../lib/theme
- * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG or lazy `/sandbox/:sha256.svg` image plates, zero-network isolated iframe sandbox, literary/dialogue text with cross-locale bilingual companion reading toggle, and syntax-highlighted code diff with optional fixed-tripod opacity reveal
+ * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG or priority-aware `/sandbox/:sha256.svg` image plates (`imagePriority: "high" | "lazy"`), zero-network isolated iframe sandbox, literary/dialogue text with cross-locale bilingual companion reading toggle, and syntax-highlighted code diff with optional fixed-tripod opacity reveal
  * [POS]: apps/web/src/components core specimen canvas reused by EvolutionStage, ExhibitCard, ModelMonumentPage, ExhibitDetailPage, and CompareStagePage
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -26,6 +26,7 @@ export interface ExhibitStageViewProps {
   readonly allowSandboxScripts?: boolean | undefined;
   readonly revealOnChange?: boolean;
   readonly blindLabel?: string | undefined;
+  readonly imagePriority?: "high" | "lazy" | undefined;
 }
 
 export function ExhibitStageView({
@@ -36,6 +37,7 @@ export function ExhibitStageView({
   allowSandboxScripts = true,
   revealOnChange = false,
   blindLabel,
+  imagePriority = "lazy",
 }: ExhibitStageViewProps) {
   const [sandboxActive, setSandboxActive] = useState(autoLaunchSandbox);
   const [reloadNonce, setReloadNonce] = useState(0);
@@ -87,8 +89,9 @@ export function ExhibitStageView({
             alt={accessibleTitle}
             width={800}
             height={500}
-            loading="lazy"
-            decoding="async"
+            loading={imagePriority === "high" ? "eager" : "lazy"}
+            decoding={imagePriority === "high" ? "sync" : "async"}
+            {...(imagePriority === "high" ? { fetchPriority: "high" as const } : {})}
           />
         </div>
       </div>

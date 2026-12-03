@@ -36,6 +36,8 @@ import {
 } from "../src/lib/museum-types";
 import {
   getHttpsRedirectUrl,
+  getLegacyGoneResponse,
+  getLiteralParamNotFoundResponse,
   getScanBlockResponse,
 } from "../src/lib/request-guard";
 import { handleSandboxRequest } from "../src/lib/sandbox";
@@ -110,6 +112,74 @@ describe("request-guard", () => {
     );
     expect(edgeRes.status).toBe(308);
     expect(edgeRes.headers.get("Location")).toBe("https://modelapse.com/models");
+  });
+
+  it("returns 410 Gone with noindex for permanently retired v0.28 routes without invoking SSR", async () => {
+    const legacyUrls = [
+      "https://modelapse.com/research?provider=deepseek&evidence=E4%2B&cost=unknown",
+      "https://modelapse.com/research/collections",
+      "https://modelapse.com/history/$modelId/$testCaseId",
+      "https://modelapse.com/runs/some-run-id",
+      "https://modelapse.com/tests/some-test-id",
+      "https://modelapse.com/catalog-coverage",
+      "https://modelapse.com/changes",
+    ];
+
+    for (const url of legacyUrls) {
+      expect(getLegacyGoneResponse(new Request(url))?.status).toBe(410);
+
+      let ssrCalled = false;
+      const edgeRes = await handleEdgeRequest(
+        new Request(url),
+        undefined,
+        async () => {
+          ssrCalled = true;
+          return new Response("should not invoke SSR", { status: 200 });
+        },
+      );
+      expect(ssrCalled).toBe(false);
+      expect(edgeRes.status).toBe(410);
+      expect(edgeRes.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+      expect(edgeRes.headers.get("Cloudflare-CDN-Cache-Control")).toContain(
+        "max-age=86400",
+      );
+    }
+
+    // Active museum routes must pass through untouched.
+    for (const activeUrl of [
+      "https://modelapse.com/",
+      "https://modelapse.com/en/models/gpt-4-0314",
+      "https://modelapse.com/templates/pelican-svg",
+      "https://modelapse.com/exhibits/gpt-4-0314--pelican-svg",
+      "https://modelapse.com/compare?template=pelican-svg",
+    ]) {
+      expect(getLegacyGoneResponse(new Request(activeUrl))).toBeNull();
+      expect(getLiteralParamNotFoundResponse(new Request(activeUrl))).toBeNull();
+    }
+  });
+
+  it("blocks malformed literal $param paths with 404 before TanStack Router can 307 redirect to /undefined", async () => {
+    const literalUrls = [
+      "https://modelapse.com/foo/$bar",
+      "https://modelapse.com/foo/%24bar",
+      "https://modelapse.com/models/$modelSlug",
+    ];
+
+    for (const url of literalUrls) {
+      let ssrCalled = false;
+      const edgeRes = await handleEdgeRequest(
+        new Request(url),
+        undefined,
+        async () => {
+          ssrCalled = true;
+          return new Response("should not invoke SSR", { status: 307 });
+        },
+      );
+      expect(ssrCalled).toBe(false);
+      expect(edgeRes.status).toBe(404);
+      expect(edgeRes.headers.get("Location")).toBeNull();
+      expect(edgeRes.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+    }
   });
 });
 
@@ -593,7 +663,11 @@ describe("compare presets, shard client & sunset radar normalization", () => {
   it("emits canonical https://modelapse.com sitemap and llms.txt references in robots.txt and disallows preview hosts", async () => {
     const robotsTxt = buildRobotsTxt("modelapse.com");
     expect(robotsTxt).toContain("Allow: /");
+    expect(robotsTxt).toContain("Allow: /sandbox/*.svg");
     expect(robotsTxt).toContain("Disallow: /sandbox/");
+    expect(robotsTxt.indexOf("Allow: /sandbox/*.svg")).toBeLessThan(
+      robotsTxt.indexOf("Disallow: /sandbox/"),
+    );
     expect(robotsTxt).toContain("Sitemap: https://modelapse.com/sitemap.xml");
     expect(robotsTxt).toContain("https://modelapse.com/llms.txt");
     expect(robotsTxt).toContain("https://modelapse.com/llms-full.txt");

@@ -249,7 +249,7 @@ function MuseumHallPage() {
         sourcesByUrl={sourcesByUrl}
       />
 
-      <section className="section-block">
+      <section className="section-block home-deferred-section">
         <div className="section-head">
           <h2 className="section-title">
             {t(UI_COPY.home.templatesTitle, locale)}
@@ -299,7 +299,7 @@ function MuseumHallPage() {
         </div>
       </section>
 
-      <section className="section-block">
+      <section className="section-block home-deferred-section">
         <div className="section-head">
           <h2 className="section-title">{t(UI_COPY.home.erasTitle, locale)}</h2>
           <Link to="/{-$locale}/eras" params={{ locale }} className="text-link">
@@ -337,7 +337,7 @@ function MuseumHallPage() {
       </section>
 
       {journals.length > 0 ? (
-        <section className="section-block">
+        <section className="section-block home-deferred-section">
           <div className="section-head">
             <h2 className="section-title">
               {t(UI_COPY.home.journalTitle, locale)}

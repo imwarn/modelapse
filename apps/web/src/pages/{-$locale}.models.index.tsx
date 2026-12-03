@@ -1,6 +1,6 @@
 /**
- * [INPUT]: depends on react, @tanstack/react-router, @modelapse/domain PRE_DAWN_ERA & ChronicleModelEntry, ../components/JsonLdScript, ../components/LineageGraphView, ../components/LineageToolbar, ../components/SpecimenBadges, ../lib/chronicle-client, ../lib/i18n, ../lib/lineage-graph, ../lib/museum-server, and ../lib/seo
- * [OUTPUT]: exports /{-$locale}/models/ route with archived monument cards, interactive Archived vs Full Chronicle SVG lineage graph, lazy /data/chronicle.json loading, and URL-synced scope/provider filters
+ * [INPUT]: depends on react (including lazy/Suspense), @tanstack/react-router, @modelapse/domain PRE_DAWN_ERA & ChronicleModelEntry, ../components/JsonLdScript, dynamic ../components/LineageGraphView, ../components/LineageToolbar, ../components/SpecimenBadges, ../lib/chronicle-client, ../lib/i18n, ../lib/lineage-graph, ../lib/museum-server, and ../lib/seo
+ * [OUTPUT]: exports /{-$locale}/models/ route with archived monument cards, semantic <search> filter bar, code-split interactive Archived vs Full Chronicle SVG lineage graph, lazy /data/chronicle.json loading, and URL-synced scope/provider filters
  * [POS]: apps/web/src/pages model directory & lineage index route keeping Grid View and initial SSR strictly scoped to archived monuments while unlocking Full Chronicle Map on demand
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -10,13 +10,18 @@ import {
   type ChronicleModelEntry,
 } from "@modelapse/domain";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { JsonLdScript } from "../components/JsonLdScript";
-import { LineageGraphView } from "../components/LineageGraphView";
 import type {
   ChronicleLoadState,
   LineageScopeMode,
 } from "../components/LineageToolbar";
+
+const LazyLineageGraphView = lazy(() =>
+  import("../components/LineageGraphView").then((mod) => ({
+    default: mod.LineageGraphView,
+  })),
+);
 import {
   ArchetypeBadge,
   LifecycleBadge,
@@ -425,9 +430,8 @@ function ModelsDirectoryPage() {
         <div
           className={viewMode === "grid" ? "filter-bar-sticky-wrap" : undefined}
         >
-          <div
+          <search
             className="filter-bar"
-            role="region"
             aria-label={locale === "en" ? "Model filters" : "模型筛选器"}
           >
             <div
@@ -564,22 +568,38 @@ function ModelsDirectoryPage() {
                 {matchedScopeCount} / {totalScopeCount}
               </span>
             </div>
-          </div>
+          </search>
         </div>
 
         {viewMode === "tree" ? (
-          <LineageGraphView
-            locale={locale}
-            allRows={rows}
-            matchingSlugs={matchingSlugs}
-            hasActiveFilter={hasActiveFilter}
-            scope={graphScope}
-            chronicleEntries={chronicleEntries}
-            chronicleLoadState={chronicleLoadState}
-            priorityFilter={effectivePriorityFilter}
-            onChangeScope={handleChangeScope}
-            onChangePriorityFilter={setPriorityFilter}
-          />
+          <Suspense
+            fallback={
+              <div
+                className="specimen-frame stage-loading-frame"
+                role="status"
+                aria-busy="true"
+              >
+                <span className="mono-stamp">
+                  {locale === "en"
+                    ? "Loading interactive lineage graph…"
+                    : "正在加载交互式模型进化图谱…"}
+                </span>
+              </div>
+            }
+          >
+            <LazyLineageGraphView
+              locale={locale}
+              allRows={rows}
+              matchingSlugs={matchingSlugs}
+              hasActiveFilter={hasActiveFilter}
+              scope={graphScope}
+              chronicleEntries={chronicleEntries}
+              chronicleLoadState={chronicleLoadState}
+              priorityFilter={effectivePriorityFilter}
+              onChangeScope={handleChangeScope}
+              onChangePriorityFilter={setPriorityFilter}
+            />
+          </Suspense>
         ) : (
           <div className="grid-2 gallery-grid--deferred">
             {filteredArchived.map(({ model, eraPeriod, specimenCount }) => (

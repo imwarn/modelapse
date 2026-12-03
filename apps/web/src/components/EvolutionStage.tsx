@@ -466,6 +466,7 @@ export function EvolutionStage({
                 activeTemplate.runtimePolicy !== "html-static-no-network"
               }
               revealOnChange={hasStepped}
+              imagePriority="high"
             />
           ) : failedSlug === activeSlug ? (
             <div className="specimen-frame stage-loading-frame" role="status">

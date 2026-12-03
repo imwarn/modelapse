@@ -32,13 +32,22 @@ export const Route = createFileRoute("/{-$locale}/journal/")({
     const title = t(UI_COPY.home.journalTitle, locale);
     const description =
       locale === "en"
-        ? "Obituaries for retired frontier checkpoints, longitudinal prompt studies, and archival notes."
-        : "为退役模型写下的时代悼词、跨代演化考据与数字博物馆策展手记。";
+        ? "Long-form obituaries for retired frontier AI checkpoints, longitudinal prompt evolution studies, and archival curation essays anchored to verifiable specimens."
+        : "为已退役前沿大模型写下的时代悼词、跨代同题演化考据长文与数字博物馆策展手记，每篇均锚定可运行、可验真的封存标本。";
     return buildRouteHead({
       locale,
       path: "/journal",
       title,
       description,
+      keywords:
+        locale === "en"
+          ? [
+              "AI model obituaries",
+              "retired LLM essays",
+              "LLM evolution studies",
+              "Modelapse curatorial journal",
+            ]
+          : ["AI 模型退役悼词", "大模型演化考据", "策展手记", "退役模型特展"],
       ogImagePath: `/og/journal-${locale}.png`,
       ogImageAlt: `${title} · Modelapse`,
     });
@@ -107,7 +116,10 @@ function JournalIndexPage() {
 
       <section className="directory-shell">
         <div className="filter-bar-sticky-wrap">
-          <div className="filter-bar">
+          <search
+            className="filter-bar"
+            aria-label={locale === "en" ? "Journal filters" : "策展志专栏筛选"}
+          >
             <div
               className="filter-group"
               role="group"
@@ -149,7 +161,7 @@ function JournalIndexPage() {
                 {filtered.length} / {articles.length}
               </span>
             </div>
-          </div>
+          </search>
         </div>
 
         <div className="ledger-list">

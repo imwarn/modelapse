@@ -78,6 +78,8 @@ export const Route = createFileRoute("/{-$locale}/models/$modelSlug")({
       description: seoProfile.description,
       keywords: seoProfile.keywords,
       ogType: "article",
+      publishedTime: model.releasedAt,
+      modifiedTime: model.retiredAt,
       ogImagePath,
       ogImageAlt: `${seoProfile.title} · Modelapse`,
     });
@@ -423,7 +425,7 @@ function ModelMonumentPage() {
           ) : null}
         </div>
 
-        <div className="grid-2">
+        <div className="grid-2 gallery-grid--deferred gallery-grid--specimens">
           {exhibits.map((exhibit) => (
             <ExhibitCard
               key={exhibit.id}
@@ -530,10 +532,7 @@ function ModelMonumentPage() {
         </section>
       ) : null}
 
-      <section
-        className="section-block"
-        aria-label={t(UI_COPY.monument.qaSectionTitle, locale)}
-      >
+      <section className="section-block">
         <div className="section-head">
           <h2 className="section-title">
             {t(UI_COPY.monument.qaSectionTitle, locale)}

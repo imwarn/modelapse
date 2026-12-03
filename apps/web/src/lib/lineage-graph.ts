@@ -1,5 +1,5 @@
 /**
- * [INPUT]: depends on @modelapse/domain LocalizedText, ModelMonument, ChronicleModelEntry, ChronicleRelationType, ChronicleLifecycleStatus, ChronicleSwimlaneId, ChronicleEraSlug, PreservationPriority, and ./museum-server ModelDirectoryRow
+ * [INPUT]: depends on @modelapse/domain LocalizedText, ChronicleModelEntry, ChronicleRelationType, ChronicleLifecycleStatus, ChronicleSwimlaneId, ChronicleEraSlug, PreservationPriority, and ./museum-server ModelDirectoryModelDTO & ModelDirectoryRow
  * [OUTPUT]: exports deterministic model lineage DAG layout engines (buildLineageGraph & buildChronicleLineageGraph), ancestor/descendant/peer path highlighter (computeLineageHighlight), time-bucket/swimlane/scroll resolvers, scope-safe filter degradation (resolveEffectiveDirectoryFilters), URL search patch merger (mergeModelsDirectorySearch), and provider/priority filter aggregators
  * [POS]: apps/web/src/lib zero-dependency DAG algorithm layer powering both Archived Monuments (39) and Full Chronicle Map (384) interactive SVG graphs and Vitest suites
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
@@ -13,10 +13,12 @@ import type {
   ChronicleRelationType,
   ChronicleSwimlaneId,
   LocalizedText,
-  ModelMonument,
   PreservationPriority,
 } from "@modelapse/domain";
-import type { ModelDirectoryRow } from "./museum-server";
+import type {
+  ModelDirectoryModelDTO,
+  ModelDirectoryRow,
+} from "./museum-server";
 
 export const DAG_NODE_WIDTH = 196;
 export const DAG_NODE_HEIGHT = 64;
@@ -64,7 +66,7 @@ export interface LineageGraphNode {
   readonly status: ChronicleLifecycleStatus;
   readonly openWeights: boolean;
   readonly archiveState: "archived" | "unarchived";
-  readonly model: ModelMonument | null;
+  readonly model: ModelDirectoryModelDTO | null;
   readonly chronicle: ChronicleModelEntry | null;
   readonly eraPeriod: string | null;
   readonly specimenCount: number;
@@ -225,7 +227,7 @@ interface NormalizedGraphInput {
   readonly status: ChronicleLifecycleStatus;
   readonly openWeights: boolean;
   readonly archiveState: "archived" | "unarchived";
-  readonly model: ModelMonument | null;
+  readonly model: ModelDirectoryModelDTO | null;
   readonly chronicle: ChronicleModelEntry | null;
   readonly eraPeriod: string | null;
   readonly specimenCount: number;
@@ -276,7 +278,7 @@ const CHINA_PROVIDER_KEYWORDS = [
 ] as const;
 
 export function resolveSwimlaneId(
-  model: Pick<ModelMonument, "provider"> & {
+  model: Pick<ModelDirectoryModelDTO, "provider"> & {
     readonly swimlane?: SwimlaneId | undefined;
   },
 ): SwimlaneId {

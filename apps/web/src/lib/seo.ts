@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 依赖 @modelapse/domain 的 Locale，依赖 ./i18n 的 REPOSITORY_URL、SITE_NAME、SITE_ORIGIN、canonicalUrl 与 localizePath
- * [OUTPUT]: 导出 OG 常量、resolveOgImageUrl、buildRouteHead（含 keywords 与别名 buildSeoHead）、serializeJsonLd、buildGraphJsonLd 及 WebSite+Organization/BreadcrumbList/CollectionPage/Dataset/CreativeWork/TechArticle/FAQPage/Article 结构化数据构造器
+ * [OUTPUT]: 导出 OG 常量、truncateSeoText、resolveOgImageUrl、buildRouteHead（含 keywords、article:published_time/modified_time 与别名 buildSeoHead）、serializeJsonLd、buildGraphJsonLd 及 WebSite+Organization/BreadcrumbList/CollectionPage/Dataset/CreativeWork/TechArticle/FAQPage/Article 结构化数据构造器
  * [POS]: apps/web/src/lib 的路由 SEO、PNG Open Graph 海报、Twitter Card、x-default 指向 /en 的 hreflang 与全站 Schema.org JSON-LD 元信息工厂
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -30,6 +30,8 @@ export interface RouteSeoInput {
   readonly description: string;
   readonly keywords?: string | readonly string[];
   readonly ogType?: "website" | "article";
+  readonly publishedTime?: string | null;
+  readonly modifiedTime?: string | null;
   readonly ogImagePath?: string;
   readonly ogImageAlt?: string;
   readonly ogImageType?: string;
@@ -52,6 +54,45 @@ export interface BreadcrumbItem {
 function stripQueryAndHash(path: string): string {
   const clean = path.split(/[?#]/)[0] ?? "/";
   return clean.startsWith("/") ? clean : `/${clean}`;
+}
+
+/**
+ * Trims SEO titles or meta descriptions cleanly at sentence/clause/word boundaries
+ * so SERP snippets stay concise without mid-word cuts.
+ */
+export function truncateSeoText(text: string, maxLength: number): string {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) {
+    return normalized;
+  }
+  const budget = Math.max(16, maxLength - 1);
+  const slice = normalized.slice(0, budget);
+  const minClauseIndex = Math.floor(budget * 0.55);
+
+  // Prefer ending on a complete sentence boundary when available.
+  const sentenceBreaks = [
+    slice.lastIndexOf("。"),
+    slice.lastIndexOf("！"),
+    slice.lastIndexOf("？"),
+    slice.lastIndexOf(". "),
+  ];
+  const bestSentence = Math.max(...sentenceBreaks);
+  if (bestSentence >= minClauseIndex) {
+    return slice.slice(0, bestSentence + 1).trim();
+  }
+
+  // Otherwise break cleanly on clause punctuation or whitespace.
+  const clauseBreaks = [
+    slice.lastIndexOf("；"),
+    slice.lastIndexOf("，"),
+    slice.lastIndexOf("; "),
+    slice.lastIndexOf(", "),
+    slice.lastIndexOf(" "),
+  ];
+  const bestClause = Math.max(...clauseBreaks);
+  const cut =
+    bestClause >= minClauseIndex ? slice.slice(0, bestClause) : slice;
+  return `${cut.replace(/[，,；;：:·\-—\s]+$/u, "").trim()}…`;
 }
 
 export function inferOgImageMimeType(url: string): string {
@@ -502,6 +543,12 @@ export function buildRouteHead(input: RouteSeoInput) {
     { name: "robots", content: robots },
     { property: "og:site_name", content: SITE_NAME },
     { property: "og:type", content: input.ogType ?? "website" },
+    ...(input.ogType === "article" && input.publishedTime
+      ? [{ property: "article:published_time", content: input.publishedTime }]
+      : []),
+    ...(input.ogType === "article" && input.modifiedTime
+      ? [{ property: "article:modified_time", content: input.modifiedTime }]
+      : []),
     { property: "og:title", content: fullTitle },
     { property: "og:description", content: input.description },
     { property: "og:url", content: canonical },
