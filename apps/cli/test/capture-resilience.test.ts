@@ -254,6 +254,7 @@ describe("Stage 1 adapter headers, Gemini thinking & resilience retries", () => 
     };
     fixture.exhibits[0] = {
       ...fixture.exhibits[0]!,
+      keyId: "modelapse-curator-2026-v1",
       providerRequestId: "ds-trace-001",
       providerResponseId: "resp-001",
     };

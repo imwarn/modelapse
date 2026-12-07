@@ -47,6 +47,7 @@ import type {
 import { executeProviderRun, type SealedProviderRun } from "@modelapse/runner";
 import {
   buildCompatFallbackAdapter,
+  checkKnownSilentRerouteTrap,
   checkReturnedModelConsistency,
   escalateCaptureRunConfig,
   extractExhibitPayload,
@@ -61,6 +62,7 @@ import { isLoopbackHostname } from "./openai-compatible.js";
 import { museumExhibitSourceSchema } from "./schema.js";
 
 export {
+  checkKnownSilentRerouteTrap,
   checkReturnedModelConsistency,
   extractExhibitPayload,
   validateExhibitPayload,
@@ -395,6 +397,16 @@ function makeDefaultExcerpt(payload: string, renderMode: ExhibitRenderMode): Loc
 export async function captureLiveExhibit(
   input: CaptureLiveExhibitInput,
 ): Promise<CaptureLiveExhibitResult> {
+  if (input.strictModelMatch !== false) {
+    const trapCheck = checkKnownSilentRerouteTrap(
+      input.adapter.descriptor.allowedHosts,
+      input.requestedModel,
+    );
+    if (!trapCheck.ok) {
+      throw new Error(trapCheck.reason);
+    }
+  }
+
   const signer = resolveSigner({
     privateKeyPem: input.privateKeyPem,
     keyId: input.keyId,

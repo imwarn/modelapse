@@ -8,13 +8,16 @@
 import {
   artifactTypes,
   evidenceLevels,
+  evidenceRank,
   executionPaths,
   exhibitHalls,
   exhibitRenderModes,
   exhibitVerdicts,
   fireworkArchetypes,
+  isEvidenceCompatible,
   modelRelationTypes,
   provenanceTiers,
+  resolveTemplateTier,
   sourceArchiveHealthStatuses,
   supportedLocales,
   templateTiers,
@@ -431,6 +434,18 @@ export function validateMuseumContentBundle(
     errors,
   );
 
+  const templatesBySlug = new Map(templates.map((item) => [item.slug, item]));
+  const exhibitsById = new Map(exhibits.map((item) => [item.id, item]));
+  const coreTemplateSlugs = new Set(
+    templates
+      .filter((item) => resolveTemplateTier(item) === "core")
+      .map((item) => item.slug),
+  );
+  const signingKeyIds = signingKeys
+    ? new Set(signingKeys.keys.map((item) => item.keyId))
+    : null;
+  const staticHtmlScriptTagRe = /<script\b/i;
+
   for (const model of models) {
     if (!eraSlugs.has(model.eraSlug)) {
       errors.push(
@@ -438,13 +453,17 @@ export function validateMuseumContentBundle(
       );
     }
 
-    if (
-      model.featuredExhibitId !== null &&
-      !exhibitIds.has(model.featuredExhibitId)
-    ) {
-      errors.push(
-        `Model "${model.slug}" references unknown featuredExhibitId "${model.featuredExhibitId}"`,
-      );
+    if (model.featuredExhibitId !== null) {
+      const featured = exhibitsById.get(model.featuredExhibitId);
+      if (!featured) {
+        errors.push(
+          `Model "${model.slug}" references unknown featuredExhibitId "${model.featuredExhibitId}"`,
+        );
+      } else if (featured.modelSlug !== model.slug) {
+        errors.push(
+          `Model "${model.slug}" featuredExhibitId "${model.featuredExhibitId}" belongs to model "${featured.modelSlug}"`,
+        );
+      }
     }
 
     for (const edge of model.lineage) {
@@ -464,9 +483,87 @@ export function validateMuseumContentBundle(
         `Exhibit "${exhibit.id}" references unknown modelSlug "${exhibit.modelSlug}"`,
       );
     }
-    if (!templateSlugs.has(exhibit.templateSlug)) {
+    const template = templatesBySlug.get(exhibit.templateSlug);
+    if (!template) {
       errors.push(
         `Exhibit "${exhibit.id}" references unknown templateSlug "${exhibit.templateSlug}"`,
+      );
+    } else {
+      if (exhibit.renderMode !== template.renderMode) {
+        errors.push(
+          `Exhibit "${exhibit.id}" renderMode "${exhibit.renderMode}" does not match template "${template.slug}" renderMode "${template.renderMode}"`,
+        );
+      }
+      if (
+        template.runtimePolicy === "html-static-no-network" &&
+        staticHtmlScriptTagRe.test(exhibit.payload)
+      ) {
+        errors.push(
+          `Exhibit "${exhibit.id}" violates static HTML template "${template.slug}" (html-static-no-network forbids <script>)`,
+        );
+      }
+    }
+
+    if (!isEvidenceCompatible(exhibit.executionPath, exhibit.evidenceLevel)) {
+      errors.push(
+        `Exhibit "${exhibit.id}" has incompatible executionPath "${exhibit.executionPath}" and evidenceLevel "${exhibit.evidenceLevel}"`,
+      );
+    }
+
+    if (
+      exhibit.provenanceTier === "tier1_direct" &&
+      (exhibit.executionPath === "community_claimed" ||
+        exhibit.executionPath === "routed_provider")
+    ) {
+      errors.push(
+        `Exhibit "${exhibit.id}" cannot claim provenanceTier "tier1_direct" with executionPath "${exhibit.executionPath}"`,
+      );
+    }
+
+    if (exhibit.provenanceTier === "tier2_revival") {
+      if (!exhibit.weightsRevision || !exhibit.weightsRevision.trim()) {
+        errors.push(
+          `Exhibit "${exhibit.id}" with provenanceTier "tier2_revival" must record a non-empty weightsRevision`,
+        );
+      }
+      if (evidenceRank(exhibit.evidenceLevel) >= evidenceRank("E4")) {
+        errors.push(
+          `Exhibit "${exhibit.id}" with provenanceTier "tier2_revival" cannot claim evidenceLevel "${exhibit.evidenceLevel}"`,
+        );
+      }
+    }
+
+    if (
+      exhibit.provenanceTier === "tier3_relic" &&
+      evidenceRank(exhibit.evidenceLevel) >= evidenceRank("E4")
+    ) {
+      errors.push(
+        `Exhibit "${exhibit.id}" with provenanceTier "tier3_relic" cannot claim evidenceLevel "${exhibit.evidenceLevel}"`,
+      );
+    }
+
+    if (
+      exhibit.provenanceTier === "tier4_witness" &&
+      (exhibit.executionPath === "first_party_direct" ||
+        evidenceRank(exhibit.evidenceLevel) > evidenceRank("E2"))
+    ) {
+      errors.push(
+        `Exhibit "${exhibit.id}" with provenanceTier "tier4_witness" cannot claim executionPath "${exhibit.executionPath}" / evidenceLevel "${exhibit.evidenceLevel}"`,
+      );
+    }
+
+    const hasSigAlg = Boolean(exhibit.signatureAlgorithm);
+    const hasKeyId = Boolean(exhibit.keyId);
+    const hasSigB64 = Boolean(exhibit.signatureBase64);
+    if ((hasSigAlg || hasKeyId || hasSigB64) && !(hasSigAlg && hasKeyId && hasSigB64)) {
+      errors.push(
+        `Exhibit "${exhibit.id}" has partial cryptographic signature fields (signatureAlgorithm, keyId, signatureBase64 must be all-or-none)`,
+      );
+    }
+
+    if (signingKeyIds !== null && exhibit.keyId && !signingKeyIds.has(exhibit.keyId)) {
+      errors.push(
+        `Exhibit "${exhibit.id}" references unregistered signing keyId "${exhibit.keyId}"`,
       );
     }
   }
@@ -506,14 +603,42 @@ export function validateMuseumContentBundle(
       "sunset-watch id",
       errors,
     );
+    const coreTemplatesByModel = new Map<string, Set<string>>();
+    for (const exhibit of exhibits) {
+      if (!coreTemplateSlugs.has(exhibit.templateSlug)) {
+        continue;
+      }
+      let seen = coreTemplatesByModel.get(exhibit.modelSlug);
+      if (!seen) {
+        seen = new Set<string>();
+        coreTemplatesByModel.set(exhibit.modelSlug, seen);
+      }
+      seen.add(exhibit.templateSlug);
+    }
+
     for (const entry of sunsetWatch) {
-      if (
-        entry.linkedModelSlug !== null &&
-        !modelSlugs.has(entry.linkedModelSlug)
-      ) {
+      if (entry.capturedTemplatesCount > entry.targetTemplatesCount) {
         errors.push(
-          `Sunset-watch "${entry.id}" references unknown linkedModelSlug "${entry.linkedModelSlug}"`,
+          `Sunset-watch "${entry.id}" capturedTemplatesCount (${entry.capturedTemplatesCount}) exceeds targetTemplatesCount (${entry.targetTemplatesCount})`,
         );
+      }
+      if (entry.linkedModelSlug !== null) {
+        if (!modelSlugs.has(entry.linkedModelSlug)) {
+          errors.push(
+            `Sunset-watch "${entry.id}" references unknown linkedModelSlug "${entry.linkedModelSlug}"`,
+          );
+        } else if (
+          coreTemplateSlugs.size > 0 &&
+          entry.targetTemplatesCount === coreTemplateSlugs.size
+        ) {
+          const actualCore =
+            coreTemplatesByModel.get(entry.linkedModelSlug)?.size ?? 0;
+          if (entry.capturedTemplatesCount !== actualCore) {
+            errors.push(
+              `Sunset-watch "${entry.id}" capturedTemplatesCount (${entry.capturedTemplatesCount}) drifts from actual core templates captured for "${entry.linkedModelSlug}" (${actualCore})`,
+            );
+          }
+        }
       }
     }
   }

@@ -249,4 +249,36 @@ describe("rescue capture hardening", () => {
     expect(stdout).toHaveLength(0);
     expect(stderr.join("\n")).toMatch(/o3-2025-04-16|gpt-4o-mini|mismatch|rerout/i);
   });
+
+  it("blocks known silent-reroute direct API traps pre-flight before issuing any network request", async () => {
+    const root = await makeTempRepo();
+    let networkCalled = false;
+    const mockFetch: FetchLike = async () => {
+      networkCalled = true;
+      return jsonResponse({});
+    };
+
+    const stderr: string[] = [];
+    const code = await runCli(
+      [
+        "capture",
+        "--root", root,
+        "--provider", "xai",
+        "--base-url", "https://api.x.ai/v1",
+        "--api-key-env", "XAI_API_KEY",
+        "--model", "grok-4-0709",
+        "--template", "token-traps",
+      ],
+      {
+        stdout: () => {},
+        stderr: (line) => stderr.push(line),
+        fetch: mockFetch,
+        env: { XAI_API_KEY: "xai-test-key" },
+      },
+    );
+
+    expect(code).toBe(1);
+    expect(networkCalled).toBe(false);
+    expect(stderr.join("\n")).toMatch(/silent-reroute trap|grok-4\.3|Azure AI Foundry/i);
+  });
 });

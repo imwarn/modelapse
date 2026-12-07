@@ -43,6 +43,11 @@ describe("OG PNG rasterizer & GEO llms*.txt compilation", () => {
       },
     };
 
+    fixture.exhibits[0] = {
+      ...fixture.exhibits[0]!,
+      keyId: "modelapse-curator-2026-v1",
+    };
+
     const repoRoot = await writeFixtureRepo(tempDirs, fixture);
     const pair = generateKeyPairSync("ed25519");
     const pubPem = pair.publicKey

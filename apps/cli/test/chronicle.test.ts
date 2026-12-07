@@ -486,5 +486,31 @@ describe("domain chronicle contracts & CLI chronicle validation/compilation", ()
     expect(eraRes.errors.some((e) => e.includes("chronicle.models.0.eraSlug"))).toBe(
       true,
     );
+
+    // 6. Directed lineage cycle & duplicate edge are rejected
+    const cyclic = {
+      ...base,
+      models: base.models.map((item) => {
+        if (item.slug === "deepseek-v3") {
+          return {
+            ...item,
+            lineage: [
+              ...item.lineage,
+              { targetSlug: "deepseek-r1", relation: "successor_of" as const },
+              { targetSlug: "deepseek-r1", relation: "successor_of" as const },
+            ],
+          };
+        }
+        return item;
+      }),
+    };
+    const cyclicRes = validateChronicleManifest(cyclic);
+    expect(cyclicRes.ok).toBe(false);
+    expect(
+      cyclicRes.errors.some((e) => e.includes("Chronicle directed lineage cycle detected")),
+    ).toBe(true);
+    expect(
+      cyclicRes.errors.some((e) => e.includes("has duplicate lineage edge")),
+    ).toBe(true);
   });
 });

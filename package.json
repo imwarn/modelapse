@@ -23,6 +23,7 @@
   ],
   "scripts": {
     "build:packages": "npm run build -w @modelapse/domain && npm run build -w @modelapse/provider-adapter && npm run build -w @modelapse/attestation && npm run build -w @modelapse/blob-store && npm run build -w @modelapse/evidence-transport && npm run build -w @modelapse/provider-openai && npm run build -w @modelapse/provider-deepseek && npm run build -w @modelapse/provider-anthropic && npm run build -w @modelapse/evaluation && npm run build -w @modelapse/runner && npm run build -w @modelapse/testpack-sdk && npm run build -w @modelapse/cli",
+    "lint": "node ./scripts/lint-architecture.mjs",
     "content:validate": "npm run build:packages && npm run validate -w @modelapse/cli",
     "content:compile": "npm run build:packages && npm run compile -w @modelapse/cli",
     "build:web": "npm run build -w @modelapse/web",

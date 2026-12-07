@@ -352,3 +352,54 @@ export function checkReturnedModelConsistency(
     reason: `Silent model reroute/mismatch detected: requested "${requestedModel}" but provider returned "${returnedModel}"`,
   };
 }
+
+/* ========================================================================== */
+/* Known Silent-Reroute Endpoint Trap Registry (Pre-Flight Fail-Closed Guard) */
+/* ========================================================================== */
+
+export interface SilentRerouteTrap {
+  readonly host: string;
+  readonly modelPattern: RegExp;
+  readonly reroutesTo: string;
+  readonly guidance: string;
+}
+
+export const KNOWN_SILENT_REROUTE_TRAPS: readonly SilentRerouteTrap[] = [
+  {
+    host: "api.x.ai",
+    modelPattern:
+      /^(?:grok-3|grok-4-0709|grok-4-fast-(?:non-)?reasoning|grok-4-1-fast-(?:non-)?reasoning|grok-code-fast-1)$/i,
+    reroutesTo: "grok-4.3",
+    guidance:
+      "Do not capture retired pre-4.3 Grok IDs on api.x.ai; rescue via Azure AI Foundry (NoAutoUpgrade) with executionPath=cloud_hosted.",
+  },
+  {
+    host: "generativelanguage.googleapis.com",
+    modelPattern: /^(?:models\/)?(?:gemini-2\.5-pro|gemini-3\.5-flash|gemini-3\.7-flash)$/i,
+    reroutesTo: "newer Gemini 3.6/3.8 snapshot",
+    guidance:
+      "Direct AI Studio aliases silently reroute or 404; pin an active dated/native snapshot and verify modelVersion.",
+  },
+];
+
+export function checkKnownSilentRerouteTrap(
+  allowedHosts: readonly string[],
+  requestedModel: string,
+): ModelIdentityCheckResult {
+  const normalizedHosts = new Set(
+    allowedHosts.map((host) => host.trim().toLowerCase()),
+  );
+  const trimmedModel = requestedModel.trim();
+  for (const trap of KNOWN_SILENT_REROUTE_TRAPS) {
+    if (
+      normalizedHosts.has(trap.host) &&
+      trap.modelPattern.test(trimmedModel)
+    ) {
+      return {
+        ok: false,
+        reason: `Blocked known silent-reroute trap on ${trap.host}: "${trimmedModel}" silently reroutes to ${trap.reroutesTo}. ${trap.guidance}`,
+      };
+    }
+  }
+  return { ok: true };
+}

@@ -19,6 +19,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Architectural & config lint
+        run: npm run lint
+
       - name: Validate curatorial content and compile museum vault
         run: npm run content:compile
 

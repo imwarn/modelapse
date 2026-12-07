@@ -149,8 +149,19 @@ export function validateChronicleManifest(
     chronicleSlugs.add(model.slug);
   }
 
+  const directedAdj = new Map<string, string[]>();
   for (const model of manifest.models) {
+    const seenEdges = new Set<string>();
+    const targets: string[] = [];
     for (const edge of model.lineage) {
+      const edgeKey = `${edge.relation}::${edge.targetSlug}`;
+      if (seenEdges.has(edgeKey)) {
+        errors.push(
+          `Chronicle model "${model.slug}" has duplicate lineage edge (${edge.relation} -> "${edge.targetSlug}")`,
+        );
+      }
+      seenEdges.add(edgeKey);
+
       if (edge.targetSlug === model.slug) {
         errors.push(
           `Chronicle model "${model.slug}" cannot link lineage to itself`,
@@ -159,7 +170,35 @@ export function validateChronicleManifest(
         errors.push(
           `Chronicle model "${model.slug}" lineage references unknown targetSlug "${edge.targetSlug}"`,
         );
+      } else if (edge.relation !== "same_generation_as") {
+        targets.push(edge.targetSlug);
       }
+    }
+    directedAdj.set(model.slug, targets);
+  }
+
+  // Enforce directed lineage DAG acyclicity (excluding symmetric same_generation_as edges)
+  const visitState = new Map<string, 0 | 1 | 2>();
+  const detectCycle = (slug: string, trail: string[]): void => {
+    visitState.set(slug, 1);
+    for (const next of directedAdj.get(slug) ?? []) {
+      const state = visitState.get(next) ?? 0;
+      if (state === 1) {
+        const cycleStart = trail.indexOf(next);
+        const cyclePath = [...trail.slice(Math.max(0, cycleStart)), next].join(
+          " -> ",
+        );
+        errors.push(`Chronicle directed lineage cycle detected: ${cyclePath}`);
+      } else if (state === 0) {
+        detectCycle(next, [...trail, next]);
+      }
+    }
+    visitState.set(slug, 2);
+  };
+
+  for (const slug of directedAdj.keys()) {
+    if ((visitState.get(slug) ?? 0) === 0) {
+      detectCycle(slug, [slug]);
     }
   }
 

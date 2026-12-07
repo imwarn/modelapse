@@ -94,6 +94,89 @@ describe("validateMuseumContentBundle", () => {
     expect(result.ok).toBe(false);
     expect(result.errors.some((err) => err.includes("eras.0.title.zh"))).toBe(true);
   });
+
+  it("enforces provenance compatibility, tier contracts, renderMode parity, featuredExhibit ownership, static HTML no-script, signature completeness, and sunset-watch parity", () => {
+    const fixture = createFixtureContent();
+    fixture.templates.push({
+      ...fixture.templates[1]!,
+      slug: "swiss-poster-html",
+      order: 4,
+      runtimePolicy: "html-static-no-network",
+    });
+
+    // 1. Incompatible executionPath + E4 & tier1_direct + routed_provider
+    fixture.exhibits[0] = {
+      ...fixture.exhibits[0]!,
+      provenanceTier: "tier1_direct",
+      evidenceLevel: "E4",
+      executionPath: "routed_provider",
+      signatureAlgorithm: "ed25519",
+      keyId: "unregistered-key",
+      signatureBase64: null,
+    };
+    // 2. renderMode mismatch & tier2_revival missing weightsRevision
+    fixture.exhibits[1] = {
+      ...fixture.exhibits[1]!,
+      provenanceTier: "tier2_revival",
+      evidenceLevel: "E4",
+      executionPath: "first_party_direct",
+      renderMode: "text_card",
+      weightsRevision: null,
+    };
+    // 3. html-static-no-network with <script>
+    fixture.exhibits[2] = {
+      ...fixture.exhibits[2]!,
+      templateSlug: "swiss-poster-html",
+      payload: "<!DOCTYPE html><html><body><script>alert(1)</script></body></html>",
+    };
+    // 4. featuredExhibitId owned by a different model
+    fixture.models[1] = {
+      ...fixture.models[1]!,
+      featuredExhibitId: "deepseek-r1--pelican-svg",
+    };
+
+    const result = validateMuseumContentBundle({
+      ...fixture,
+      signingKeys: {
+        schemaVersion: "1",
+        keys: [
+          {
+            keyId: "registered-key",
+            algorithm: "ed25519",
+            status: "active",
+            createdAt: "2026-12-01T00:00:00.000Z",
+            holder: "Test Desk",
+            publicKeyPem: "-----BEGIN PUBLIC KEY-----\nTEST\n-----END PUBLIC KEY-----",
+          },
+        ],
+      },
+      sunsetWatch: [
+        {
+          id: "watch-over",
+          modelName: "DeepSeek-R1",
+          providerName: "DeepSeek",
+          status: "counting_down",
+          sunsetDate: "2027-01-01",
+          sourceUrl: null,
+          targetTemplatesCount: 4,
+          capturedTemplatesCount: 5,
+          linkedModelSlug: "deepseek-r1",
+          note: { zh: "测试越界", en: "Overflow test" },
+        },
+      ],
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.errors.some((e) => e.includes('incompatible executionPath "routed_provider"'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('cannot claim provenanceTier "tier1_direct"'))).toBe(true);
+    expect(result.errors.some((e) => e.includes("partial cryptographic signature fields"))).toBe(true);
+    expect(result.errors.some((e) => e.includes('unregistered signing keyId "unregistered-key"'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('does not match template "pelican-svg" renderMode'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('must record a non-empty weightsRevision'))).toBe(true);
+    expect(result.errors.some((e) => e.includes("html-static-no-network forbids <script>"))).toBe(true);
+    expect(result.errors.some((e) => e.includes('belongs to model "deepseek-r1"'))).toBe(true);
+    expect(result.errors.some((e) => e.includes("exceeds targetTemplatesCount"))).toBe(true);
+  });
 });
 
 /* ========================================================================== */
