@@ -27,6 +27,8 @@ import {
   SITE_NAME,
   UI_COPY,
   formatCatalogStats,
+  formatVersionBadge,
+  stripAtHazard,
 } from "../src/lib/i18n";
 import {
   DAG_NODE_HEIGHT,
@@ -133,6 +135,15 @@ describe("brand positioning, BrandMark, localized stats & SunsetRadar links", ()
       "https://github.com/imwarn/modelapse/blob/main/CONTRIBUTING.md",
     );
     expect(html).not.toContain("github.com/modelapse");
+  });
+
+  it("neutralizes leading and interior '@' hazards in version badges and visible copy", () => {
+    expect(formatVersionBadge("1.0.0")).toBe("v1.0.0");
+    expect(formatVersionBadge("@1.2.0")).toBe("v1.2.0");
+    expect(formatVersionBadge("exact-text@2.1.0")).toBe("v2.1.0");
+    expect(formatVersionBadge("exact-text@2.1.0")).not.toContain("@");
+    expect(stripAtHazard("GPT-4o @ OpenAI")).toBe("GPT-4o OpenAI");
+    expect(stripAtHazard("foo@bar.com")).not.toContain("@");
   });
 });
 

@@ -13,6 +13,7 @@ import {
   chronicleLifecycleStatuses,
   chronicleRelationTypes,
   chronicleSwimlaneIds,
+  isValidStrictIsoDate,
   preservationPriorities,
   type ChronicleManifest,
 } from "@modelapse/domain";
@@ -33,8 +34,8 @@ const slugSchema = z
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "must be lowercase kebab-case slug");
 
 const isoDateStringSchema = nonEmptyTextSchema.refine(
-  (value) => !Number.isNaN(Date.parse(value)),
-  { message: "must be a valid ISO date or timestamp" },
+  (value) => isValidStrictIsoDate(value),
+  { message: "must be a valid strict ISO-8601 date or timestamp (YYYY-MM-DD)" },
 );
 
 const localizedTextSchema = z.object({

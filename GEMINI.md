@@ -1,22 +1,12 @@
-# Modelapse - AI 模型演化与经典实测数字博物馆
-React 19.0.0 + TanStack Start 1.168.34 + TanStack Router 1.170.18 + Vite 8.4.0 + TypeScript 5.8.3 + Cloudflare Workers Static Assets + Cloudflare R2 + @resvg/resvg-js + Vitest 4.1.8 + npm
+# Modelapse
 
-<directory>
-apps/ - 应用入口层，承载离线采编 CLI 与双语边缘博物馆门户 (2 subdirectories: cli, web)
-content/ - 双语馆藏策展源数据，收纳时代章节、模型纪念碑、测试母版、展品切片、策展志、全量 AI 模型编年史与退役抢救雷达 (6 subdirectories: eras, models, templates, exhibits, journal, chronicle)
-docs/ - 架构决策记录、产品策展规范、全量 AI 模型编年史抢救手册与 Cloudflare Workers 生产切流手册 (2 subdirectories: adr, catalog)
-examples/ - 原始版本化 TestPack 样例定义 (1 subdirectories: testpacks)
-packages/ - 零数据库依赖的核心领域模型、内容寻址、签名取证与模型调用适配器 (11 active subdirectories: domain, attestation, blob-store, provider-adapter, evidence-transport, provider-openai, provider-deepseek, provider-anthropic, testpack-sdk, evaluation, runner)
-schemas/ - 测试母版、封存清单与证据契约的 JSON Schema
-</directory>
+Bilingual (`zh`/`en`) zero-database edge digital museum of AI models and signature tests (Cloudflare Workers Static Assets + offline `@modelapse/cli` compiler).
 
-<config>
-.node-version - Workers Builds 与本地开发的 Node.js 22 版本锁定文件
-wrangler.jsonc - 仓库根级 Cloudflare Workers 部署入口，对齐 apps/web 预渲染产物并支持根目录直接执行 npx wrangler deploy
-package.json - 工作区定义、核心包构建、内容编译与全量测试流水线
-tsconfig.base.json - 全局严格 TypeScript 编译基线配置
-apps/web/vite.config.ts - TanStack Start、Cloudflare Workers 插件与静态预渲染配置
-apps/web/wrangler.jsonc - Cloudflare Workers Static Assets、R2 展品库绑定与缓存配置
-</config>
+## Irreducible Editorial & Operational Guardrails
 
-[PROTOCOL]: Update this header on change, then check GEMINI.md
+- **Product priority**: `Artifact > Time > Evidence > Score`. This is a longitudinal museum, never a leaderboard; never frame a single weak output as model "degradation / 降智".
+- **Preserve imperfections & immutable prompts**: Never hand-fix archived model SVG/HTML/text glitches—flaws are valid historical specimens. Published template prompts are immutable; behavioral changes require a new version, and external template authorship stays attributed.
+- **Provenance epistemology**: Never infer `first_party_direct` / `E4` from outputs, screenshots, or request IDs alone. Third-party gateways remain `routed_provider`; cloud backdoors (Azure/Bedrock/Foundry with `NoAutoUpgrade`) must be tagged `cloud_hosted`. Pin dated checkpoint IDs instead of floating `-latest` aliases.
+- **Active vs retired boundaries**: Active web routes live in `apps/web/src/pages/`. `apps/web/src/routes/`, `apps/web/src/modelapse.ts`, `apps/api/`, `apps/runner/`, and `packages/{database,persistence,control-plane,catalog-admin}` are retired v0.28 legacy code.
+- **Cloudflare Dashboard note**: Keep Scrape Shield Email Address Obfuscation disabled on `modelapse.com` and avoid `@` in visible version badges.
+- **Verification gate**: Run `npm run lint && npm run content:validate && npm run typecheck && npm test` (and `npm run content:compile` after editing `content/`).

@@ -177,6 +177,17 @@ describe("validateMuseumContentBundle", () => {
     expect(result.errors.some((e) => e.includes('belongs to model "deepseek-r1"'))).toBe(true);
     expect(result.errors.some((e) => e.includes("exceeds targetTemplatesCount"))).toBe(true);
   });
+
+  it("rejects impossible calendar rollover dates and non-ISO locale dates", () => {
+    const fixture = createFixtureContent();
+    fixture.models[0] = { ...fixture.models[0]!, releasedAt: "2026-02-30" };
+    fixture.exhibits[0] = { ...fixture.exhibits[0]!, capturedAt: "Dec 7 2026" };
+
+    const result = validateMuseumContentBundle(fixture);
+    expect(result.ok).toBe(false);
+    expect(result.errors.some((e) => e.includes("models.0.releasedAt"))).toBe(true);
+    expect(result.errors.some((e) => e.includes("exhibits.0.capturedAt"))).toBe(true);
+  });
 });
 
 /* ========================================================================== */

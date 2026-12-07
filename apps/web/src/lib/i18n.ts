@@ -105,11 +105,22 @@ export function formatCatalogStats(
 }
 
 /**
+ * Removes or neutralizes `@` characters from visible metadata strings so
+ * Cloudflare Scrape Shield Email Obfuscation cannot corrupt rendered badges.
+ */
+export function stripAtHazard(text: string): string {
+  return text.replace(/@+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+/**
  * Formats a template version cleanly as a standalone badge (e.g. "v1.0.0"),
- * strictly avoiding "slug@version" strings that trigger Cloudflare Email Obfuscation.
+ * strictly avoiding any `@` character that can trigger Cloudflare Email Obfuscation.
  */
 export function formatVersionBadge(version: string): string {
-  const trimmed = version.trim().replace(/^@+/, "");
+  const afterAt = version.includes("@")
+    ? version.slice(version.lastIndexOf("@") + 1)
+    : version;
+  const trimmed = afterAt.trim().replace(/@+/g, "");
   return trimmed.startsWith("v") ? trimmed : `v${trimmed}`;
 }
 

@@ -56,9 +56,11 @@ describe("architecture lint", () => {
       ),
       writeFile(
         join(dir, "apps/cli/src/og-png.ts"),
-        "export const opts = { font: { loadSystemFonts: true } };\n",
+        'export const opts = { font: { loadSystemFonts: true } };\nexport const sorted = (xs: string[]) => xs.sort((a, b) => a.localeCompare(b));\n',
         "utf8",
       ),
+      writeFile(join(dir, "GEMINI.md"), "x".repeat(3000), "utf8"),
+      writeFile(join(dir, "apps/web/GEMINI.md"), "# nested\n", "utf8"),
       writeFile(
         join(dir, "wrangler.jsonc"),
         '{"name":"wrong","workers_dev":true,"assets":{"html_handling":"auto-trailing-slash"}}\n',
@@ -94,5 +96,8 @@ describe("architecture lint", () => {
     expect(rules.has("wrangler-config-invariant")).toBe(true);
     expect(rules.has("node-version-alignment")).toBe(true);
     expect(rules.has("active-workspace-no-legacy-deps")).toBe(true);
+    expect(rules.has("no-locale-compare-in-cli")).toBe(true);
+    expect(rules.has("root-instruction-byte-budget")).toBe(true);
+    expect(rules.has("no-nested-agent-instruction-files")).toBe(true);
   });
 });

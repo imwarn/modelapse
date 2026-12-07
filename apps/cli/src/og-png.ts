@@ -9,6 +9,7 @@ import { existsSync } from "node:fs";
 import { mkdir, open, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { compareCodePoint } from "@modelapse/domain";
 import { Resvg, renderAsync, type ResvgRenderOptions } from "@resvg/resvg-js";
 import type { OgCardArtifact } from "./og-cards.js";
 import { OG_HEIGHT, OG_WIDTH } from "./og-svg.js";
@@ -213,7 +214,7 @@ export async function writeMuseumOgPngCardsWithStats(
 
   await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
   return {
-    paths: writtenPaths.sort((a, b) => a.localeCompare(b)),
+    paths: writtenPaths.sort(compareCodePoint),
     rasterizedCount,
     skippedCount,
   };

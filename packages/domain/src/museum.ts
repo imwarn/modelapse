@@ -475,3 +475,53 @@ export interface MuseumCatalogIndex {
   readonly exhibitCards: readonly ExhibitCardDTO[];
   readonly journals: readonly JournalArticle[];
 }
+
+/* ========================================================================== */
+/* Strict ISO Calendar Date Validation & Deterministic Code-Point Sorting     */
+/* ========================================================================== */
+
+const STRICT_ISO_DATE_RE =
+  /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2}))?$/;
+
+/**
+ * Validates strict ISO-8601 date (`YYYY-MM-DD`) or full timestamp strings
+ * with real calendar round-trip verification (rejecting silent Date.parse
+ * rollovers such as `2026-02-30` and locale-dependent formats like `Dec 7 2026`).
+ */
+export function isValidStrictIsoDate(value: string): boolean {
+  const match = STRICT_ISO_DATE_RE.exec(value);
+  if (!match) {
+    return false;
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) {
+    return false;
+  }
+  const probe = new Date(Date.UTC(year, month - 1, day));
+  if (
+    probe.getUTCFullYear() !== year ||
+    probe.getUTCMonth() !== month - 1 ||
+    probe.getUTCDate() !== day
+  ) {
+    return false;
+  }
+  if (match[4] !== undefined) {
+    const hour = Number(match[4]);
+    const minute = Number(match[5]);
+    const second = Number(match[6]);
+    if (hour > 23 || minute > 59 || second > 59) {
+      return false;
+    }
+  }
+  return !Number.isNaN(Date.parse(value));
+}
+
+/**
+ * Locale-independent UTF-16 code-unit comparator for deterministic sorting of
+ * slugs, IDs, URLs, and file paths across OS/ICU environments.
+ */
+export function compareCodePoint(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}

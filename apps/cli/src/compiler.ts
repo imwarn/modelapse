@@ -9,17 +9,18 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { sha256Utf8 } from "@modelapse/attestation";
 import { FileSystemContentAddressedBlobStore } from "@modelapse/blob-store";
-import type {
-  ChronicleManifest,
-  EraChapter,
-  ExhibitCardDTO,
-  ExhibitRenderMode,
-  ExhibitTemplate,
-  JournalArticle,
-  ModelMonument,
-  MuseumCatalogIndex,
-  MuseumExhibit,
-  TemplateShardDTO,
+import {
+  compareCodePoint,
+  type ChronicleManifest,
+  type EraChapter,
+  type ExhibitCardDTO,
+  type ExhibitRenderMode,
+  type ExhibitTemplate,
+  type JournalArticle,
+  type ModelMonument,
+  type MuseumCatalogIndex,
+  type MuseumExhibit,
+  type TemplateShardDTO,
 } from "@modelapse/domain";
 import { writeMuseumLlmsTxt } from "./llms-txt.js";
 import { buildMuseumOgCards, writeMuseumOgCardsWithDiff } from "./og-cards.js";
@@ -98,7 +99,7 @@ async function loadExhibitFiles(exhibitsDir: string): Promise<unknown[]> {
   const jsonFiles = entries
     .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
     .map((entry) => entry.name)
-    .sort((a, b) => a.localeCompare(b));
+    .sort(compareCodePoint);
 
   const merged: unknown[] = [];
   for (const filename of jsonFiles) {
@@ -271,7 +272,7 @@ function renderGeneratedSnapshotTs(input: {
 
 function compareDateAsc(a: string, b: string): number {
   const diff = Date.parse(a) - Date.parse(b);
-  return diff !== 0 ? diff : a.localeCompare(b);
+  return diff !== 0 ? diff : compareCodePoint(a, b);
 }
 
 /* ========================================================================== */
@@ -297,17 +298,17 @@ export async function compileMuseumSiteData(
   const bundle = assertValidMuseumContent(raw);
 
   const eras: readonly EraChapter[] = [...bundle.eras].sort(
-    (a, b) => a.order - b.order || a.slug.localeCompare(b.slug),
+    (a, b) => a.order - b.order || compareCodePoint(a.slug, b.slug),
   );
   const templates: readonly ExhibitTemplate[] = [...bundle.templates].sort(
-    (a, b) => a.order - b.order || a.slug.localeCompare(b.slug),
+    (a, b) => a.order - b.order || compareCodePoint(a.slug, b.slug),
   );
   const models: readonly ModelMonument[] = [...bundle.models].sort(
-    (a, b) => compareDateAsc(a.releasedAt, b.releasedAt) || a.slug.localeCompare(b.slug),
+    (a, b) => compareDateAsc(a.releasedAt, b.releasedAt) || compareCodePoint(a.slug, b.slug),
   );
   const journals: readonly JournalArticle[] = [...bundle.journals].sort(
     (a, b) =>
-      compareDateAsc(b.publishedAt, a.publishedAt) || a.slug.localeCompare(b.slug),
+      compareDateAsc(b.publishedAt, a.publishedAt) || compareCodePoint(a.slug, b.slug),
   );
 
   const eraBySlug = new Map(eras.map((era) => [era.slug, era]));
@@ -436,7 +437,7 @@ export async function compileMuseumSiteData(
       return (
         releaseDiff ||
         compareDateAsc(a.capturedAt, b.capturedAt) ||
-        a.id.localeCompare(b.id)
+        compareCodePoint(a.id, b.id)
       );
     });
     exhibitsByTemplateMutable[template.slug] = list;
@@ -450,7 +451,7 @@ export async function compileMuseumSiteData(
       const templateA = templateBySlug.get(a.templateSlug);
       const templateB = templateBySlug.get(b.templateSlug);
       const orderDiff = (templateA?.order ?? 999) - (templateB?.order ?? 999);
-      return orderDiff || a.id.localeCompare(b.id);
+      return orderDiff || compareCodePoint(a.id, b.id);
     });
     exhibitsByModelMutable[model.slug] = list;
   }
@@ -463,7 +464,7 @@ export async function compileMuseumSiteData(
     return (
       orderDiff ||
       compareDateAsc(a.modelReleasedAt, b.modelReleasedAt) ||
-      a.id.localeCompare(b.id)
+      compareCodePoint(a.id, b.id)
     );
   });
 
@@ -551,7 +552,7 @@ export async function compileMuseumSiteData(
       models: [...bundle.chronicle.models].sort(
         (a, b) =>
           compareDateAsc(a.releasedAt, b.releasedAt) ||
-          a.slug.localeCompare(b.slug),
+          compareCodePoint(a.slug, b.slug),
       ),
     };
     writeTasks.push(

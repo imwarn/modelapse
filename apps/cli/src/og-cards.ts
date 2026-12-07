@@ -11,6 +11,7 @@ import {
   ARCHETYPE_LABELS,
   EXHIBIT_HALL_LABELS,
   TEMPLATE_TIER_LABELS,
+  compareCodePoint,
   computeLifespanDays,
   pickLocale,
   resolveTemplateTier,
@@ -424,7 +425,7 @@ export async function writeMuseumOgCardsWithDiff(
   );
 
   return {
-    writtenPaths: writtenPaths.sort((a, b) => a.localeCompare(b)),
+    writtenPaths: writtenPaths.sort(compareCodePoint),
     unchangedRelativePaths,
   };
 }

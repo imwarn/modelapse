@@ -61,6 +61,14 @@ const LOCAL_MACHINE_PATH_RE =
 const RAW_SECRET_RE =
   /(?:sk-ant-[A-Za-z0-9_-]{20,}|sk-proj-[A-Za-z0-9_-]{20,}|AIzaSy[A-Za-z0-9_-]{25,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)/;
 
+const ROOT_INSTRUCTION_MAX_BYTES = 2_500;
+const AGENT_INSTRUCTION_BASENAMES = new Set([
+  "GEMINI.md",
+  "AGENTS.md",
+  "CLAUDE.md",
+  ".cursorrules",
+]);
+
 function walkFiles(dir, predicate) {
   if (!existsSync(dir)) return [];
   const results = [];
@@ -507,6 +515,7 @@ export function runArchitectureLint(repoRoot) {
     join(root, "apps/web/scripts"),
     join(root, "scripts"),
     join(root, "content"),
+    join(root, "docs"),
     join(root, ".github"),
   ];
   const scanFiles = [
@@ -543,6 +552,59 @@ export function runArchitectureLint(repoRoot) {
         rule: "no-committed-secrets",
         file: rel,
         message: "File appears to contain a raw API key or private key PEM block",
+      });
+    }
+  }
+
+  // Rule 11 (from ablation failure mode #3): Deterministic code-point sorting in apps/cli/src (no localeCompare)
+  const cliSrcFiles = walkFiles(join(root, "apps/cli/src"), isTsLike);
+  for (const filePath of cliSrcFiles) {
+    const rel = toPosixRel(root, filePath);
+    const sf = parseTsFile(filePath, readFileSync(filePath, "utf8"));
+    let usesLocaleCompare = false;
+    const visitLc = (node) => {
+      if (usesLocaleCompare) return;
+      if (
+        ts.isCallExpression(node) &&
+        ts.isPropertyAccessExpression(node.expression) &&
+        node.expression.name.text === "localeCompare"
+      ) {
+        usesLocaleCompare = true;
+        return;
+      }
+      ts.forEachChild(node, visitLc);
+    };
+    visitLc(sf);
+    if (usesLocaleCompare) {
+      violations.push({
+        rule: "no-locale-compare-in-cli",
+        file: rel,
+        message: "Use deterministic compareCodePoint from @modelapse/domain instead of locale-sensitive localeCompare()",
+      });
+    }
+  }
+
+  // Rule 12 (from ablation failure mode #4): Forbid nested agent-instruction files & bound root GEMINI.md size
+  const allAgentDocs = walkFiles(root, (f) => {
+    const base = f.split(/[\\/]/).pop() ?? "";
+    return AGENT_INSTRUCTION_BASENAMES.has(base) || base.toLowerCase().endsWith(".mdc");
+  });
+  for (const filePath of allAgentDocs) {
+    const rel = toPosixRel(root, filePath);
+    if (rel === "GEMINI.md") {
+      const sizeBytes = Buffer.byteLength(readFileSync(filePath, "utf8"), "utf8");
+      if (sizeBytes > ROOT_INSTRUCTION_MAX_BYTES) {
+        violations.push({
+          rule: "root-instruction-byte-budget",
+          file: rel,
+          message: `Root GEMINI.md is ${sizeBytes} bytes (budget <= ${ROOT_INSTRUCTION_MAX_BYTES} bytes); move enforceable rules into lint/tests`,
+        });
+      }
+    } else {
+      violations.push({
+        rule: "no-nested-agent-instruction-files",
+        file: rel,
+        message: "Nested agent instruction/rule files cause doc churn without quality gain; enforce invariants in code/tests instead",
       });
     }
   }

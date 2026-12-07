@@ -8,10 +8,11 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { sha256Utf8 } from "@modelapse/attestation";
-import type {
-  SourceArchiveEntry,
-  SourceArchiveHealth,
-  SourcesArchiveManifest,
+import {
+  compareCodePoint,
+  type SourceArchiveEntry,
+  type SourceArchiveHealth,
+  type SourcesArchiveManifest,
 } from "@modelapse/domain";
 import { loadRawMuseumContent } from "./compiler.js";
 import {
@@ -82,10 +83,10 @@ export async function discoverExternalSourceUrls(
   }
 
   return [...map.entries()]
-    .sort(([a], [b]) => a.localeCompare(b))
+    .sort(([a], [b]) => compareCodePoint(a, b))
     .map(([url, locs]) => ({
       url,
-      locations: [...locs].sort((a, b) => a.localeCompare(b)),
+      locations: [...locs].sort(compareCodePoint),
     }));
 }
 
@@ -277,7 +278,7 @@ export async function archiveMuseumSources(
     }
   }
 
-  archivedEntries.sort((a, b) => a.url.localeCompare(b.url));
+  archivedEntries.sort((a, b) => compareCodePoint(a.url, b.url));
 
   const manifest: SourcesArchiveManifest = {
     schemaVersion: "1",

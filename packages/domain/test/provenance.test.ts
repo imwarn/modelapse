@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { evidenceRank, isEvidenceCompatible } from "../src/index.js";
+import {
+  compareCodePoint,
+  evidenceRank,
+  isEvidenceCompatible,
+  isValidStrictIsoDate,
+} from "../src/index.js";
 
 describe("provenance rules", () => {
   it("keeps community claims below verified runner levels", () => {
@@ -14,5 +19,26 @@ describe("provenance rules", () => {
 
   it("orders evidence monotonically", () => {
     expect(evidenceRank("E5")).toBeGreaterThan(evidenceRank("E0"));
+  });
+});
+
+describe("strict ISO calendar validation & deterministic code-point sorting", () => {
+  it("accepts real ISO dates/timestamps and rejects rollovers or non-ISO formats", () => {
+    expect(isValidStrictIsoDate("2024-02-29")).toBe(true);
+    expect(isValidStrictIsoDate("2026-12-07")).toBe(true);
+    expect(isValidStrictIsoDate("2026-12-07T08:47:00.000Z")).toBe(true);
+    expect(isValidStrictIsoDate("2026-12-07T08:47:00+08:00")).toBe(true);
+
+    // Calendar rollovers & non-ISO formats that Date.parse wrongly accepts
+    expect(isValidStrictIsoDate("2026-02-30")).toBe(false);
+    expect(isValidStrictIsoDate("2025-02-29")).toBe(false);
+    expect(isValidStrictIsoDate("2026-13-01")).toBe(false);
+    expect(isValidStrictIsoDate("Dec 7 2026")).toBe(false);
+    expect(isValidStrictIsoDate("2026/12/07")).toBe(false);
+    expect(isValidStrictIsoDate("not-a-date")).toBe(false);
+  });
+
+  it("sorts strings deterministically by code unit independent of runtime locale", () => {
+    expect(["b", "A", "a", "B"].sort(compareCodePoint)).toEqual(["A", "B", "a", "b"]);
   });
 });
