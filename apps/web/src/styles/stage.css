@@ -17,21 +17,23 @@
 
 .stage-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 1.25rem;
-  padding: 1.05rem 1.35rem;
+  gap: 0.65rem 1rem;
+  padding: 0.65rem 1.15rem;
   border-bottom: 1px solid var(--border);
   background: var(--surface-alt);
 }
 
 .stage-toolbar__heading {
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .stage-toolbar__title {
-  font-size: clamp(1.38rem, 1.1rem + 0.75vw, 1.62rem);
+  font-size: clamp(1.22rem, 1rem + 0.55vw, 1.45rem);
+  white-space: nowrap;
 }
 
 .stage-toolbar__hint {
@@ -43,20 +45,29 @@
 
 .stage-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.stage-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-btn {
   display: inline-flex;
   align-items: center;
-  min-block-size: 36px;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.84rem;
+  flex-shrink: 0;
+  min-block-size: 34px;
+  padding: 0.28rem 0.68rem;
+  font-size: 0.82rem;
   background: var(--surface);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
   color: var(--ink-muted);
+  white-space: nowrap;
   cursor: pointer;
   transition:
     border-color var(--dur-quick) var(--ease-archival),
@@ -84,11 +95,11 @@
 }
 
 .stage-canvas-col {
-  padding: 1.3rem;
+  padding: 0.9rem 1.1rem;
   border-inline-end: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.6rem;
   min-width: 0;
 }
 
@@ -150,19 +161,19 @@
 }
 
 .stage-plaque-col {
-  padding: 1.4rem 1.45rem;
+  padding: 1rem 1.25rem;
   background: var(--surface-elevated);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 0.85rem;
   min-width: 0;
 }
 
 .stage-plaque__content {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.65rem;
   min-width: 0;
 }
 
@@ -202,12 +213,12 @@
 }
 
 .stage-timeline {
-  padding: 1rem 1.35rem 1.25rem;
+  padding: 0.68rem 1.15rem 0.85rem;
   border-top: 1px solid var(--border);
   background: var(--surface-alt);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.45rem;
 }
 
 .filmstrip-bar {
@@ -323,7 +334,7 @@
   scroll-snap-type: x proximity;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
-  padding: 0.85rem 0.65rem;
+  padding: 0.58rem 0.55rem;
   background-color: var(--bg);
   background-image:
     repeating-linear-gradient(
@@ -353,10 +364,10 @@
   position: relative;
   flex: 0 0 auto;
   scroll-snap-align: center;
-  min-inline-size: 138px;
-  max-inline-size: 196px;
-  min-block-size: 54px;
-  padding: 0.45rem 0.72rem;
+  min-inline-size: 132px;
+  max-inline-size: 192px;
+  min-block-size: 46px;
+  padding: 0.36rem 0.66rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -504,16 +515,21 @@
 
 .specimen-frame {
   position: relative;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   background: var(--bg);
-  min-height: 300px;
+  min-height: 245px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
+.stage-canvas-col .specimen-frame {
+  border-color: transparent;
+  background: transparent;
+}
+
 .specimen-frame--compact {
-  min-height: 215px;
+  min-height: 205px;
 }
 
 .specimen-frame--tall {
@@ -525,22 +541,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.1rem;
+  padding: 0.75rem;
   overflow: hidden;
+}
+
+.svg-plate--mat {
+  padding: 0.5rem;
+}
+
+.svg-plate--mat > svg,
+.svg-plate--mat > .svg-plate__img {
+  width: auto;
+  max-width: 100%;
+  background: var(--mat-board);
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--border-strong) 45%, transparent);
 }
 
 .svg-plate svg,
 .svg-plate__img {
   width: 100%;
   height: auto;
-  max-height: 360px;
+  max-height: 265px;
   display: block;
   object-fit: contain;
 }
 
 .specimen-frame--compact .svg-plate svg,
 .specimen-frame--compact .svg-plate__img {
-  max-height: 215px;
+  max-height: 200px;
 }
 
 .specimen-frame--tall .svg-plate svg,
@@ -618,13 +648,14 @@
   justify-content: center;
   gap: 0.45rem;
   min-block-size: 40px;
-  padding: 0.48rem 1rem;
+  padding: 0.48rem 1.05rem;
   font-size: 0.87rem;
   font-weight: 500;
-  background: var(--surface-elevated);
-  border: 1px solid var(--accent);
+  background: var(--btn-primary-bg);
+  border: 1px solid var(--btn-primary-bg);
   border-radius: var(--radius-sm);
-  color: var(--ink);
+  color: var(--btn-primary-ink);
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--dur-quick) var(--ease-archival),
@@ -633,13 +664,19 @@
 }
 
 .action-btn:hover {
-  background: var(--accent-soft);
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
 }
 
 .action-btn--confirmed {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--ink);
+}
+
+.action-btn--confirmed:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
 }
 
 .action-btn--subtle {
@@ -709,9 +746,11 @@
   @keyframes archivalPlateReveal {
     from {
       opacity: 0.35;
+      transform: translateY(3px);
     }
     to {
       opacity: 1;
+      transform: translateY(0);
     }
   }
 
@@ -789,6 +828,12 @@
 
   .filmstrip-btn--icon {
     min-inline-size: 44px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .stage-toolbar {
+    flex-wrap: wrap;
   }
 }
 

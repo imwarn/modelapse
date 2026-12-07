@@ -117,7 +117,7 @@ function JournalArticlePage() {
           },
         ]}
       />
-      <header style={{ marginBottom: "2rem" }}>
+      <header className="article-header">
         <div className="badge-row">
           <span className="badge badge--amber">
             {t(JOURNAL_CATEGORY_LABELS[article.category], locale)}
@@ -128,13 +128,13 @@ function JournalArticlePage() {
           </span>
         </div>
 
-        <h1 className="display-title" style={{ marginTop: "0.75rem" }}>
+        <h1 className="display-title monument-title">
           {t(article.title, locale)}
         </h1>
         <p className="lead-copy">{t(article.summary, locale)}</p>
 
         {featuredModels.length > 0 || featuredTemplate ? (
-          <div className="badge-row" style={{ marginTop: "1rem" }}>
+          <div className="badge-row article-tags">
             {featuredModels.map((model) => (
               <Link
                 key={model.slug}
@@ -173,7 +173,7 @@ function JournalArticlePage() {
                 </p>
               ))}
               {spotlight ? (
-                <div style={{ margin: "1.5rem 0 2rem" }}>
+                <div className="article-spotlight">
                   <ExhibitCard
                     exhibit={spotlight}
                     locale={locale}
@@ -187,13 +187,7 @@ function JournalArticlePage() {
         })}
       </div>
 
-      <div
-        style={{
-          marginTop: "3rem",
-          paddingTop: "1.5rem",
-          borderTop: "1px solid var(--border)",
-        }}
-      >
+      <div className="article-footer">
         <Link to="/{-$locale}/journal" params={{ locale }} className="text-link">
           {t(UI_COPY.home.viewAllJournal, locale)}
         </Link>

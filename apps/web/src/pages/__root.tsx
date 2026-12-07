@@ -35,7 +35,7 @@ export const Route = createRootRoute({
       { rel: "manifest", href: "/site.webmanifest" },
       {
         rel: "preload",
-        href: "/fonts/instrument-serif-latin-400.woff2",
+        href: "/fonts/source-serif-4-latin-400.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
@@ -79,7 +79,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
         />
         <meta
           name="theme-color"
-          content="#f6f4ee"
+          content="#f7f7f5"
           media="(prefers-color-scheme: light)"
         />
         <meta
@@ -108,10 +108,10 @@ function RootNotFound() {
 
   return (
     <SiteShell locale={locale}>
-      <section style={{ padding: "3rem 0" }}>
+      <section className="not-found-section">
         <h1 className="display-title">{t(UI_COPY.notFound.title, locale)}</h1>
         <p className="lead-copy">{t(UI_COPY.notFound.body, locale)}</p>
-        <div style={{ marginTop: "1.5rem" }}>
+        <div className="not-found-actions">
           <Link to="/{-$locale}" params={{ locale }} className="action-btn">
             {t(UI_COPY.notFound.backHome, locale)}
           </Link>

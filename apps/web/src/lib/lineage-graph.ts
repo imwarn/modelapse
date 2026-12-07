@@ -310,17 +310,17 @@ export function resolveSwimlaneId(
 
 /**
  * Maps release ISO dates into chronologically sortable time columns.
- * Early models expand cleanly into 2017–2019 / 2020–2021 / 2022 H1 while
+ * Early models expand cleanly into 2017-2019 / 2020-2021 / 2022 H1 while
  * preserving identical "2022 H2" onward columns for the 39 archived monuments.
  */
 export function getTimeBucketKey(releasedAt: string): string {
   const year = releasedAt.slice(0, 4);
   const month = Number(releasedAt.slice(5, 7)) || 1;
   if (year <= "2019") {
-    return "2017–2019";
+    return "2017-2019";
   }
   if (year <= "2021") {
-    return "2020–2021";
+    return "2020-2021";
   }
   if (year === "2022") {
     return month <= 6 ? "2022 H1" : "2022 H2";

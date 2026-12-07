@@ -39,17 +39,19 @@
 ## 博物馆视觉样式 (`src/styles/` & `public/`)
 - `public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `public/site.webmanifest`: 延时叠影切片（Time-Lapse Frames）全套 Favicon、App Icons 与 Web App Manifest 资产
 - `public/llms.txt`, `public/llms-full.txt`: 编译期生成的 llmstxt.org GEO 索引与全量结构化 Markdown 馆藏档案
-- `public/fonts/`: 零追踪自托管 OFL 拉丁展示与等宽字体子集（`instrument-serif-latin-400{,-italic}.woff2`、`jetbrains-mono-latin-{400,500}.woff2`）
-- `src/styles/tokens.css`: 自托管 `@font-face` 声明、WCAG AA 校准暗夜天文台（`#0c1017`）× 暖棉档案纸（`#f6f4ee`）双主题令牌、`Archival Precision` 精简动效令牌（`--ease-archival`/`--ease-exit`/`--dur-quick`/`--dur-standard`/`--motion-sheen`/`--motion-pulse-min`）、`light-dark()` + `prefers-color-scheme` + `forced-colors` 回退及 CSS 驱动的主题切换分支
-- `src/styles/museum.css`: 全局重置、无障碍 `skip-link`、桌面单行（7 项顶栏 `<960px` 收折）与移动端无布局合成层平滑抽屉顶栏（含三杠变叉与按压触感）、三栏馆藏页脚、中英混排排版层级、非纯色几何状态徽章与首页精密统计铭牌样式
-- `src/styles/stage.css`: `EvolutionStage` 延时胶片时间轴（`scroll-snap` 胶片齿孔轨道、消除 1px 抖动的激活帧与同步 GPU `scaleX` 节拍条）、锁高异步骨架微光、`ExhibitStageView` 标本画框（含交互态固定机位轻显影）与操作/确认按钮样式，由 `exhibits.css` 顶部 `@import` 串联
-- `src/styles/features.css`: `/curators` 建馆模型接力档案、`/compare` 纯前端盲测模式与 `/models` 原生 2D 滚动交互式 SVG 进化大图谱（含馆藏碑林/完整编年史切换条、P0–P3 优先级筛选、幽灵虚线节点、蒸馏/分叉边样式与编年史检视栏）及泳道直达条样式，由 `exhibits.css` 顶部 `@import` 串联
+- `public/fonts/`: 零追踪自托管 OFL 拉丁展示与等宽字体子集（`source-serif-4-latin-400{,-italic}.woff2`、`jetbrains-mono-latin-{400,500}.woff2`）
+- `src/styles/tokens.css`: 自托管 `@font-face` 声明（`Source Serif 4` + `JetBrains Mono`）、WCAG AA 校准暗夜天文台（`#0c1017`）× 美术馆石灰白（`#f7f7f5`）双主题令牌、高对比实心主 CTA 令牌（`--btn-primary-*`）、SVG 展板卡纸衬底（`--mat-board`）、集中 `z-index` 层级令牌（`--z-*`）、`Archival Precision` 精简动效令牌、`light-dark()` + `prefers-color-scheme` + `forced-colors` 回退及 CSS 驱动的主题切换分支
+- `src/styles/museum.css`: 全局重置、无障碍 `skip-link`、桌面单行（7 项顶栏 `<960px` 收折）与移动端无布局合成层平滑抽屉顶栏（含三杠变叉与按压触感）、三栏馆藏页脚、中英混排排版层级（含 `.display-title--hero`）、非纯色几何状态徽章与等宽 `tabular-nums` 首页精密统计铭牌样式
+- `src/styles/stage.css`: `EvolutionStage` 单行紧凑工具栏与延时胶片时间轴（`scroll-snap` 胶片齿孔轨道、同步 GPU `scaleX` 节拍条）、锁高异步骨架微光、`ExhibitStageView` 标本画框（含暗夜 SVG 卡纸衬底 `.svg-plate--mat` 与固定机位轻显影）及实心主 CTA / 次级描边操作按钮样式，由 `exhibits.css` 顶部 `@import` 串联
+- `src/styles/features.css`: `/curators` 建馆模型接力档案、`/compare` 紧凑首屏对决工作台（单行预设条、分组模板下拉、可折叠模型/Prompt 抽屉与纯前端盲测模式）与 `/models` 原生 2D 滚动交互式 SVG 进化大图谱及泳道直达条样式，由 `exhibits.css` 顶部 `@import` 串联
 - `src/styles/app.css`: 统一样式入口（导入 `tokens.css`、`museum.css` 与 `exhibits.css`），让 `__root.tsx` 仅发起单次样式请求消除渲染阻塞瀑布流
-- `src/styles/companion.css`: 展品展签标题比例、跨语种原件/双语伴读切换栏、防 404 外链 Top-Layer 锚定 Popover 浮层（含非锚定居中回退）、首屏以下 `content-visibility: auto` 延后渲染、桌面单行吸顶筛选栏（`@container directory-filter scroll-state(stuck: top)`）、`font-size-adjust: from-font`、`text-wrap` 排版、无障碍面包屑及模型规格表/档案 Q&A 网格样式，由 `exhibits.css` 顶部 `@import` 串联
-- `src/styles/exhibits.css`: 串联 `./stage.css`、`./features.css` 与 `./companion.css`，提供网格展板卡、经典母版账本、断代粘性导航（含原生 `scroll-target-group` + `:is(:target-current, [aria-current="location"])` Scroll-Spy 高亮）、纪念碑生命条与快照流、原生可检索 `<details>` 抽屉、对决预设胶囊与锁高加载骨架、拔电抢救雷达倒计时轻柔纯透明度呼吸点与响应式断点
+- `src/styles/companion.css`: 展品展签标题比例、跨语种原件/双语伴读切换栏、防 404 外链 Top-Layer 锚定 Popover 浮层（统一复用 `--shadow-popover` 与 `--z-popover-fallback`）、首屏以下 `content-visibility: auto` 延后渲染、桌面单行吸顶筛选栏（`@container directory-filter scroll-state(stuck: top)`）、`font-size-adjust: from-font`、`text-wrap` 排版、无障碍面包屑、模型规格表/档案 Q&A 网格及全站子页排版工具类，由 `exhibits.css` 顶部 `@import` 串联
+- `src/styles/home.css`: 首页非重复策展版式模块（`SunsetRadar` 不对称焦点与双栏归档列表、精选母版 2 栏编辑索引、无卡片断代时间带、非对称杂志策展志版式与移动端单列收折），由 `exhibits.css` 顶部 `@import` 串联
+- `src/styles/exhibits.css`: 串联 `./stage.css`、`./features.css`、`./companion.css` 与 `./home.css`，提供网格展板卡、经典母版账本、断代粘性导航（含原生 `scroll-target-group` + `:is(:target-current, [aria-current="location"])` Scroll-Spy 高亮）、纪念碑生命条与快照流、原生可检索 `<details>` 抽屉、对决预设胶囊与锁高加载骨架及响应式断点
 
 ## UI 组件 (`src/components/`)
 - `src/components/BrandMark.tsx`: 3 层对角“延时叠影切片”内联 SVG 品牌徽标组件，通过 CSS 变量自适应暗夜/纸本双主题
+- `src/components/Icons.tsx`: 零依赖统一 20×20 栅格与 `strokeWidth="1.5"` 矢量图标原语集（`SunIcon`、`MoonIcon`、`MenuIcon`、`PrevIcon`、`NextIcon`、`PlayIcon`、`PauseIcon`、`LinkIcon`、`CheckIcon`），供顶栏、延时舞台与对决台共享
 - `src/components/SiteShell.tsx`: 全站共享外壳，含 `skip-link`、`<BrandMark />` 锁合、单 `<nav aria-label="Primary">` 7 项桌面单行/移动端（`<960px`）合成层平滑抽屉（`>=44px` 热区 + 客户端 `inert` 焦点防穿透守卫）、符合 WCAG 2.5.3 Label-in-Name 的双语与 SVG 主题切换控件及本地化三栏页脚
 - `src/components/JsonLdScript.tsx`: 确定性 `key` 的正文内 Schema.org `application/ld+json` 脚本组件，消除 `<HeadContent />` 动态增删 `<head>` 脚本风险
 - `src/components/EvolutionStage.tsx`: “一题观四年”延时胶片时间轴与一键延时播放主舞台（兼容首页瘦身 DTO `initialCheckpoints` + 单件 `initialExhibit` 按需拉取静态分片与母版页全量 `initialExhibits`，首屏主标本启用 `imagePriority="high"`，含 `380ms`/`1450ms` 步进与 GPU 节拍条 1:1 同步、锁高骨架加载态，尊重 `prefers-reduced-motion` 并支持切标签页/手动操作自动暂停与纯水平 `scrollLeft` 对齐）

@@ -135,14 +135,13 @@ export function LineageInspector({
             </div>
 
             <h3
-              className="section-title"
-              style={{ fontSize: "1.45rem", marginTop: "0.55rem" }}
+              className="section-title lineage-inspector__title"
               translate="no"
             >
               {focusedNode.name}
             </h3>
 
-            <div className="mono-stamp" style={{ marginTop: "0.2rem" }}>
+            <div className="mono-stamp lineage-inspector__meta">
               <span translate="no">{focusedNode.provider.name}</span>
               {" · "}
               <span>
@@ -163,7 +162,7 @@ export function LineageInspector({
               ) : null}
             </div>
 
-            <p className="plate-card__note" style={{ marginTop: "0.6rem" }}>
+            <p className="plate-card__note lineage-inspector__note">
               {archivedModel
                 ? t(archivedModel.curatorEpitaph, locale)
                 : chronicle
@@ -214,7 +213,7 @@ export function LineageInspector({
                       locale,
                     )}
                   </span>
-                  {" — "}
+                  {" - "}
                   <span>{t(chronicle.preservation.reason, locale)}</span>
                 </p>
 
@@ -321,7 +320,7 @@ export function LineageInspector({
                   )}
                 </div>
               ) : (
-                <span className="mono-stamp">—</span>
+                <span className="mono-stamp">-</span>
               )}
             </div>
 

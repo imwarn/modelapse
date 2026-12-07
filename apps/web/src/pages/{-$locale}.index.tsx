@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 依赖 @tanstack/react-router、@modelapse/domain、../components/EvolutionStage、../components/ExhibitStageView、../components/JsonLdScript、../components/SpecimenBadges、../components/SunsetRadar、../lib/i18n、../lib/museum-server、../lib/museum-types 与 ../lib/seo
  * [OUTPUT]: 导出博物馆大厅首页路由 /{-$locale}/
- * [POS]: apps/web/src/pages 的主展厅入口，消费精简水合 DTO，集成镇馆演化舞台、已谢幕烟花墙、拔电抢救雷达、经典母版走廊、六章断代导览、策展志入口与正文内 WebSite+Organization JSON-LD
+ * [POS]: apps/web/src/pages 的主展厅入口，消费精简水合 DTO，集成镇馆演化舞台、已谢幕烟花墙、拔电抢救雷达、精选母版索引、无卡片断代时间带、非对称策展志版式与正文内 WebSite+Organization JSON-LD
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
@@ -14,7 +14,6 @@ import {
   ArchetypeBadge,
   LifecycleBadge,
   TemplateTierBadge,
-  VersionBadge,
 } from "../components/SpecimenBadges";
 import { SunsetRadar } from "../components/SunsetRadar";
 import {
@@ -22,7 +21,6 @@ import {
   SITE_DESCRIPTION,
   UI_COPY,
   formatDateDot,
-  formatLifespanDuration,
   formatLifespanStamp,
   resolveLocale,
   t,
@@ -39,8 +37,8 @@ export const Route = createFileRoute("/{-$locale}/")({
     const description = t(SITE_DESCRIPTION, locale);
     const title =
       locale === "en"
-        ? "Modelapse — The Time-Lapse Museum of AI Models & Signature Tests"
-        : "Modelapse — AI 模型演化与经典实测数字博物馆";
+        ? "Modelapse - The Time-Lapse Museum of AI Models & Signature Tests"
+        : "Modelapse - AI 模型演化与经典实测数字博物馆";
     return buildRouteHead({
       locale,
       path: "/",
@@ -74,6 +72,8 @@ function MuseumHallPage() {
   const stageTemplates = stageTemplateSlugs
     .map((slug) => templatesBySlug.get(slug))
     .filter((tpl): tpl is HomeTemplateBrief => tpl !== undefined);
+  const featuredTemplates = templates.slice(0, 5);
+  const [leadJournal, ...restJournals] = journals;
 
   const websiteJsonLd = buildWebsiteJsonLd(
     locale,
@@ -85,16 +85,11 @@ function MuseumHallPage() {
       <JsonLdScript id={`jsonld-website-${locale}`} data={websiteJsonLd} />
       <section className="hero-band">
         <div>
-          <h1 className="display-title">{t(UI_COPY.home.headline, locale)}</h1>
+          <h1 className="display-title display-title--hero">
+            {t(UI_COPY.home.headline, locale)}
+          </h1>
           <p className="lead-copy">{t(UI_COPY.home.lead, locale)}</p>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "0.75rem",
-              marginTop: "1.4rem",
-            }}
-          >
+          <div className="hero-actions">
             <Link
               to="/{-$locale}/compare"
               params={{ locale }}
@@ -161,7 +156,7 @@ function MuseumHallPage() {
               <h2 className="section-title">
                 {t(UI_COPY.home.sunsetTitle, locale)}
               </h2>
-              <p className="lead-copy" style={{ marginTop: "0.35rem" }}>
+              <p className="lead-copy section-lead">
                 {t(UI_COPY.home.sunsetLead, locale)}
               </p>
             </div>
@@ -192,16 +187,9 @@ function MuseumHallPage() {
                       archetype={model.archetype}
                       locale={locale}
                     />
-                    <span className="badge badge--mono">
-                      {formatLifespanDuration(
-                        model.releasedAt,
-                        model.retiredAt,
-                        locale,
-                      )}
-                    </span>
                   </div>
 
-                  <h3 className="section-title" style={{ fontSize: "1.5rem" }}>
+                  <h3 className="section-title sunset-model-title">
                     <Link
                       to="/{-$locale}/models/$modelSlug"
                       params={{ locale, modelSlug: model.slug }}
@@ -259,43 +247,39 @@ function MuseumHallPage() {
             params={{ locale }}
             className="text-link"
           >
-            {t(UI_COPY.home.viewAllTemplates, locale)}
+            {`${t(UI_COPY.home.viewAllTemplates, locale)} (${templates.length})`}
           </Link>
         </div>
 
-        <div className="ledger-list">
-          {templates.map((template) => (
-            <Link
-              key={template.slug}
-              to="/{-$locale}/templates/$templateSlug"
-              params={{ locale, templateSlug: template.slug }}
-              className="ledger-row"
-            >
-              <span className="mono-stamp">
-                No.{String(template.order).padStart(2, "0")}
-              </span>
-              <div>
+        <div className="templates-curated-grid">
+          {featuredTemplates.map((template) => {
+            const tier = resolveTemplateTier(template);
+            return (
+              <Link
+                key={template.slug}
+                to="/{-$locale}/templates/$templateSlug"
+                params={{ locale, templateSlug: template.slug }}
+                className="template-curated-item"
+              >
                 <div className="plate-title">{t(template.title, locale)}</div>
-                <div
-                  style={{ fontSize: "0.84rem", color: "var(--ink-muted)" }}
-                >
+                <p className="card-summary template-curated-item__sub">
                   {t(template.subtitle, locale)}
+                </p>
+                <div className="badge-row">
+                  <span className="badge">
+                    {t(EXHIBIT_HALL_LABELS[template.hall], locale)}
+                  </span>
+                  {tier === "frontier" ? (
+                    <TemplateTierBadge
+                      tier={tier}
+                      baselineEra={template.baselineEra}
+                      locale={locale}
+                    />
+                  ) : null}
                 </div>
-              </div>
-              <div className="badge-row">
-                <TemplateTierBadge
-                  tier={resolveTemplateTier(template)}
-                  baselineEra={template.baselineEra}
-                  locale={locale}
-                />
-                <span className="badge">
-                  {t(EXHIBIT_HALL_LABELS[template.hall], locale)}
-                </span>
-                <VersionBadge version={template.version} />
-              </div>
-              <span className="mono-stamp">{template.renderMode}</span>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -307,36 +291,24 @@ function MuseumHallPage() {
           </Link>
         </div>
 
-        <div className="grid-3">
+        <div className="eras-timeline-band">
           {eras.map((era) => (
             <Link
               key={era.slug}
               to="/{-$locale}/eras"
               params={{ locale }}
               hash={era.slug}
-              className="plate-card"
+              className="era-timeline-item"
             >
-              <div className="plate-card__body">
-                <span className="mono-stamp">
-                  {String(era.order).padStart(2, "0")} · {era.period}
-                </span>
-                <h3 className="plate-title">{t(era.title, locale)}</h3>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "0.86rem",
-                    color: "var(--ink-muted)",
-                  }}
-                >
-                  {t(era.definingShift, locale)}
-                </p>
-              </div>
+              <span className="mono-stamp">{era.period}</span>
+              <h3 className="plate-title">{t(era.title, locale)}</h3>
+              <p className="card-summary">{t(era.definingShift, locale)}</p>
             </Link>
           ))}
         </div>
       </section>
 
-      {journals.length > 0 ? (
+      {leadJournal ? (
         <section className="section-block home-deferred-section">
           <div className="section-head">
             <h2 className="section-title">
@@ -351,36 +323,54 @@ function MuseumHallPage() {
             </Link>
           </div>
 
-          <div className="grid-3">
-            {journals.map((article) => (
-              <Link
-                key={article.slug}
-                to="/{-$locale}/journal/$slug"
-                params={{ locale, slug: article.slug }}
-                className="plate-card"
-              >
-                <div className="plate-card__body">
-                  <div className="badge-row">
-                    <span className="badge">
-                      {t(JOURNAL_CATEGORY_LABELS[article.category], locale)}
-                    </span>
-                    <span className="mono-stamp">
-                      {formatDateDot(article.publishedAt)}
-                    </span>
-                  </div>
-                  <h3 className="plate-title">{t(article.title, locale)}</h3>
-                  <p
-                    style={{
-                      margin: 0,
-                      fontSize: "0.86rem",
-                      color: "var(--ink-muted)",
-                    }}
+          <div className="journal-editorial-grid">
+            <Link
+              to="/{-$locale}/journal/$slug"
+              params={{ locale, slug: leadJournal.slug }}
+              className="journal-feature"
+            >
+              <div className="badge-row">
+                <span className="badge">
+                  {t(JOURNAL_CATEGORY_LABELS[leadJournal.category], locale)}
+                </span>
+                <span className="mono-stamp">
+                  {formatDateDot(leadJournal.publishedAt)}
+                </span>
+              </div>
+              <h3 className="section-title journal-feature__title">
+                {t(leadJournal.title, locale)}
+              </h3>
+              <p className="card-summary journal-feature__summary">
+                {t(leadJournal.summary, locale)}
+              </p>
+              <span className="text-link journal-feature__cta">
+                {locale === "en" ? "Read essay" : "阅读全文"}
+              </span>
+            </Link>
+
+            {restJournals.length > 0 ? (
+              <div className="journal-stack">
+                {restJournals.map((article) => (
+                  <Link
+                    key={article.slug}
+                    to="/{-$locale}/journal/$slug"
+                    params={{ locale, slug: article.slug }}
+                    className="journal-stack-item"
                   >
-                    {t(article.summary, locale)}
-                  </p>
-                </div>
-              </Link>
-            ))}
+                    <div className="badge-row">
+                      <span className="badge">
+                        {t(JOURNAL_CATEGORY_LABELS[article.category], locale)}
+                      </span>
+                      <span className="mono-stamp">
+                        {formatDateDot(article.publishedAt)}
+                      </span>
+                    </div>
+                    <h3 className="plate-title">{t(article.title, locale)}</h3>
+                    <p className="card-summary">{t(article.summary, locale)}</p>
+                  </Link>
+                ))}
+              </div>
+            ) : null}
           </div>
         </section>
       ) : null}

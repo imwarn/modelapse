@@ -183,14 +183,10 @@ function ModelMonumentPage() {
           ) : null}
         </div>
 
-        <h1
-          className="display-title"
-          style={{ marginTop: "0.75rem" }}
-          translate="no"
-        >
+        <h1 className="display-title monument-title" translate="no">
           {model.name}
         </h1>
-        <p className="lead-copy" style={{ marginTop: "0.45rem" }}>
+        <p className="lead-copy monument-lead">
           <span translate="no">{model.provider.name}</span>
           {" · "}
           <span>{t(model.biography, locale)}</span>
@@ -214,13 +210,7 @@ function ModelMonumentPage() {
         </div>
 
         {model.sunsetCause ? (
-          <p
-            style={{
-              margin: "0.95rem 0 0",
-              fontSize: "0.88rem",
-              color: "var(--ember)",
-            }}
-          >
+          <p className="monument-sunset-note">
             <span>{`${t(UI_COPY.monument.sunsetNote, locale)}${locale === "en" ? ": " : "："}`}</span>
             <span>{t(model.sunsetCause, locale)}</span>
           </p>
@@ -336,7 +326,7 @@ function ModelMonumentPage() {
               </div>
             </div>
           ) : (
-            <dl className="proof-grid" style={{ marginTop: "0.75rem" }}>
+            <dl className="proof-grid">
               {model.checkpointId ? (
                 <div className="proof-item">
                   <dt>{t(UI_COPY.monument.checkpointIdLabel, locale)}</dt>
@@ -376,8 +366,7 @@ function ModelMonumentPage() {
       ) : null}
 
       <section
-        className="grid-2"
-        style={{ marginTop: "1.5rem" }}
+        className="grid-2 monument-epitaphs"
         aria-label={locale === "en" ? "Epitaphs" : "双声道墓志铭"}
       >
         <div className="plate-card">
@@ -473,13 +462,7 @@ function ModelMonumentPage() {
                       <span className="mono-stamp">{edge.targetSlug}</span>
                     )}
                     {edge.note ? (
-                      <p
-                        style={{
-                          margin: 0,
-                          fontSize: "0.86rem",
-                          color: "var(--ink-muted)",
-                        }}
-                      >
+                      <p className="card-copy">
                         {t(edge.note, locale)}
                       </p>
                     ) : null}
@@ -514,13 +497,7 @@ function ModelMonumentPage() {
                       <span className="mono-stamp">{edge.sourceSlug}</span>
                     )}
                     {edge.note ? (
-                      <p
-                        style={{
-                          margin: 0,
-                          fontSize: "0.86rem",
-                          color: "var(--ink-muted)",
-                        }}
-                      >
+                      <p className="card-copy">
                         {t(edge.note, locale)}
                       </p>
                     ) : null}

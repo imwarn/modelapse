@@ -10,7 +10,6 @@ import { useEffect, useRef, useState } from "react";
 import { ExhibitCard } from "../components/ExhibitCard";
 import { JsonLdScript } from "../components/JsonLdScript";
 import {
-  ArchetypeBadge,
   LifecycleBadge,
   OpenWeightsBadge,
 } from "../components/SpecimenBadges";
@@ -39,8 +38,8 @@ export const Route = createFileRoute("/{-$locale}/eras")({
         : "AI 六章断代史时间长廊";
     const description =
       locale === "en"
-        ? "Walk through six chapters of AI model evolution (2022–2026), from early GPT sparks and closed flagships to open-weight reasoning checkpoints and archived specimens."
-        : "按时间纵览 2022–2026 现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑、技术拐点与可复现同题实测标本。";
+        ? "Walk through six chapters of AI model evolution (2022-2026), from early GPT sparks and closed flagships to open-weight reasoning checkpoints and archived specimens."
+        : "按时间纵览 2022-2026 现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑、技术拐点与可复现同题实测标本。";
     return buildRouteHead({
       locale,
       path: "/eras",
@@ -140,8 +139,8 @@ function ErasChronologyPage() {
     locale === "en" ? "Six-Chapter AI Chronology" : "AI 六章断代史时间长廊";
   const pageDescription =
     locale === "en"
-      ? "Walk through six chapters of AI model evolution (2022–2026), from early GPT sparks and closed flagships to open-weight reasoning checkpoints and archived specimens."
-      : "按时间纵览 2022–2026 现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑、技术拐点与可复现同题实测标本。";
+      ? "Walk through six chapters of AI model evolution (2022-2026), from early GPT sparks and closed flagships to open-weight reasoning checkpoints and archived specimens."
+      : "按时间纵览 2022-2026 现代 AI 模型的六章断代史，记录每个时代升空与谢幕的代表性权重纪念碑、技术拐点与可复现同题实测标本。";
   const jsonLd = buildGraphJsonLd(
     buildCollectionPageJsonLd({
       locale,
@@ -160,7 +159,7 @@ function ErasChronologyPage() {
   return (
     <div>
       <JsonLdScript id={`jsonld-eras-${locale}`} data={jsonLd} />
-      <header style={{ marginBottom: "2.25rem" }}>
+      <header className="page-header">
         <h1 className="display-title">{pageTitle}</h1>
         <p className="lead-copy">
           {locale === "en"
@@ -182,12 +181,8 @@ function ErasChronologyPage() {
               aria-current={activeEraSlug === era.slug ? "location" : undefined}
               onClick={() => setActiveEraSlug(era.slug)}
             >
-              <div className="mono-stamp">
-                {String(era.order).padStart(2, "0")} · {era.period}
-              </div>
-              <div style={{ marginTop: "0.15rem", color: "var(--ink)" }}>
-                {t(era.title, locale)}
-              </div>
+              <div className="mono-stamp">{era.period}</div>
+              <div className="era-rail__title">{t(era.title, locale)}</div>
             </a>
           ))}
         </nav>
@@ -206,43 +201,25 @@ function ErasChronologyPage() {
                 className="era-chapter"
                 tabIndex={-1}
               >
-                <div className="mono-stamp">
-                  {String(era.order).padStart(2, "0")} · {era.period}
-                </div>
-                <h2
-                  className="section-title"
-                  style={{ fontSize: "2rem", marginTop: "0.25rem" }}
-                >
+                <div className="mono-stamp">{era.period}</div>
+                <h2 className="section-title section-title--chapter">
                   {t(era.title, locale)}
                 </h2>
-                <p
-                  style={{
-                    margin: "0.35rem 0 0",
-                    fontFamily: "var(--font-serif)",
-                    fontSize: "1.12rem",
-                    color: "var(--accent)",
-                  }}
-                >
+                <p className="era-chapter__subtitle">
                   {t(era.subtitle, locale)}
                 </p>
                 <p className="lead-copy">{t(era.summary, locale)}</p>
-                <p
-                  style={{
-                    marginTop: "0.85rem",
-                    fontSize: "0.88rem",
-                    color: "var(--ink-muted)",
-                  }}
-                >
+                <p className="era-chapter__shift">
                   <span>
                     {locale === "en" ? "Defining shift: " : "时代拐点："}
                   </span>
-                  <span style={{ color: "var(--ink)" }}>
+                  <span className="era-chapter__shift-value">
                     {t(era.definingShift, locale)}
                   </span>
                 </p>
 
                 {models.length > 0 ? (
-                  <div className="grid-2" style={{ marginTop: "1.4rem" }}>
+                  <div className="grid-2 era-chapter__group">
                     {models.map((model) => (
                       <Link
                         key={model.slug}
@@ -254,10 +231,6 @@ function ErasChronologyPage() {
                           <div className="badge-row">
                             <LifecycleBadge
                               status={model.status}
-                              locale={locale}
-                            />
-                            <ArchetypeBadge
-                              archetype={model.archetype}
                               locale={locale}
                             />
                             <OpenWeightsBadge
@@ -274,13 +247,7 @@ function ErasChronologyPage() {
                               locale,
                             )}
                           </span>
-                          <p
-                            style={{
-                              margin: 0,
-                              fontSize: "0.86rem",
-                              color: "var(--ink-muted)",
-                            }}
-                          >
+                          <p className="card-copy">
                             {t(model.curatorEpitaph, locale)}
                           </p>
                         </div>
@@ -290,11 +257,8 @@ function ErasChronologyPage() {
                 ) : null}
 
                 {eraExhibits.length > 0 ? (
-                  <div style={{ marginTop: "1.5rem" }}>
-                    <div
-                      className="mono-stamp"
-                      style={{ marginBottom: "0.75rem" }}
-                    >
+                  <div className="era-chapter__group">
+                    <div className="mono-stamp">
                       {locale === "en"
                         ? "Representative specimens from this chapter"
                         : "本断代代表展品"}
@@ -318,7 +282,7 @@ function ErasChronologyPage() {
         </div>
       </div>
 
-      <div style={{ marginTop: "1rem" }}>
+      <div className="era-chapter__cta">
         <Link
           to="/{-$locale}/compare"
           params={{ locale }}

@@ -32,7 +32,7 @@ const FALLBACK_CURATORS_MANIFEST: CuratorsManifest = {
     repositoryUrl: "https://github.com/imwarn/modelapse",
     statement: {
       zh: "Modelapse 记录 AI 模型的代际跃迁与静默谢幕，也记录历代参与共建的 AI 建筑师。",
-      en: "Modelapse preserves the leaps and sunsets of AI models—including the successive AI architects that built it.",
+      en: "Modelapse preserves the leaps and sunsets of AI models, including the successive AI architects that built it.",
     },
   },
   relay: [],

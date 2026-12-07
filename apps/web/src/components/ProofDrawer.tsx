@@ -46,10 +46,7 @@ export function ProofDrawer({
 
   return (
     <section className="proof-drawer-stack">
-      <h2
-        className="section-title"
-        style={{ marginBottom: "0.2rem", fontSize: "1.35rem" }}
-      >
+      <h2 className="section-title proof-drawer-heading">
         {t(UI_COPY.proof.drawerTitle, locale)}
       </h2>
 
@@ -158,12 +155,12 @@ export function ProofDrawer({
             </div>
             <div className="proof-item">
               <dt>{t(UI_COPY.proof.observedCheckpoint, locale)}</dt>
-              <dd translate="no">{proof.returnedModel ?? "—"}</dd>
+              <dd translate="no">{proof.returnedModel ?? "-"}</dd>
             </div>
             <div className="proof-item">
               <dt>{t(UI_COPY.proof.providerTrace, locale)}</dt>
               <dd translate="no">
-                {traceParts.length > 0 ? traceParts.join(" · ") : "—"}
+                {traceParts.length > 0 ? traceParts.join(" · ") : "-"}
               </dd>
             </div>
             <div className="proof-item">
@@ -186,12 +183,12 @@ export function ProofDrawer({
             </div>
             <div className="proof-item">
               <dt>{t(UI_COPY.proof.weightsRevision, locale)}</dt>
-              <dd translate="no">{proof.weightsRevision ?? "—"}</dd>
+              <dd translate="no">{proof.weightsRevision ?? "-"}</dd>
             </div>
             <div className="proof-item">
               <dt>{t(UI_COPY.proof.latency, locale)}</dt>
               <dd translate="no">
-                {proof.latencyMs !== null ? `${proof.latencyMs} ms` : "—"}
+                {proof.latencyMs !== null ? `${proof.latencyMs} ms` : "-"}
               </dd>
             </div>
             {proof.sourceUrl ? (

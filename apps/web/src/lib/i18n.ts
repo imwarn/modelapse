@@ -23,8 +23,8 @@ export const SITE_NAME = "Modelapse";
 export const REPOSITORY_URL = "https://github.com/imwarn/modelapse";
 
 export const SITE_DESCRIPTION: LocalizedText = {
-  zh: "Modelapse 是 AI 模型演化与经典实测数字博物馆，用同一套测试母版延时记录 2022—2026 年间各代前沿与退役模型的可运行、可验真数字标本。",
-  en: "Modelapse is the time-lapse museum of AI models and signature tests, preserving runnable, verifiable specimens across flagship and retired eras (2022–2026).",
+  zh: "Modelapse 是 AI 模型演化与经典实测数字博物馆，用同一套测试母版延时记录 2022-2026 年间各代前沿与退役模型的可运行、可验真数字标本。",
+  en: "Modelapse is the time-lapse museum of AI models and signature tests, preserving runnable, verifiable specimens across flagship and retired eras (2022-2026).",
 };
 
 export interface CatalogStatsSummary {
@@ -79,7 +79,7 @@ export function formatLifespanStamp(
     : locale === "en"
       ? "Active"
       : "现役";
-  return `${start} — ${end} · ${days}d`;
+  return `${start} - ${end} · ${days}d`;
 }
 
 export function formatLifespanDuration(
@@ -231,11 +231,11 @@ export const UI_COPY = {
   home: {
     headline: {
       zh: "延时见证 AI 模型的代际跃迁，为每一代高光与谢幕留痕。",
-      en: "Watch AI models evolve in time-lapse—from early sparks to quiet sunsets.",
+      en: "Watch AI models evolve in time-lapse, from spark to sunset.",
     },
     lead: {
       zh: "我们用同一套版本化经典测试母版，为 2022 至 2026 年间每一次能力跃迁与 API 下线封存可运行、可验真的数字标本。",
-      en: "Using shared, versioned signature test templates, we preserve runnable, cryptographically verifiable specimens for every leap and sunset from 2022 to 2026.",
+      en: "Shared, versioned test templates preserve runnable, verifiable specimens for every AI leap and sunset from 2022 to 2026.",
     },
     stageTitle: {
       zh: "一题观四年",
@@ -250,7 +250,7 @@ export const UI_COPY = {
       en: "Sunset Monuments",
     },
     sunsetLead: {
-      zh: "有些模型如烟花升空，照亮一个季节便静默下线——官方 API 已停止响应，但它们当年的高光、稚拙与时代遗言仍在此陈列。",
+      zh: "有些模型如烟花升空，照亮一个季节便静默下线：官方 API 已停止响应，但它们当年的高光、稚拙与时代遗言仍在此陈列。",
       en: "Some models rise like fireworks, light a season, and vanish in silence. Their APIs have gone dark, yet their highlights, quirks, and final notes remain on display.",
     },
     templatesTitle: {
@@ -269,7 +269,7 @@ export const UI_COPY = {
     viewAllTemplates: { zh: "进入全部母版展厅", en: "Explore All Templates" },
     viewAllEras: { zh: "阅读完整断代史", en: "Read Full Chronology" },
     viewAllJournal: { zh: "阅读全部策展志", en: "Read All Essays" },
-    openCompare: { zh: "进入跨代对决台", en: "Open Side-by-Side Compare" },
+    openCompare: { zh: "跨代同题对决", en: "Compare Across Eras" },
   },
   stage: {
     launchSandbox: { zh: "启动零外联沙盒", en: "Launch Zero-Network Sandbox" },
@@ -285,7 +285,7 @@ export const UI_COPY = {
     },
     inspectMonument: { zh: "查看模型档案", en: "View Model Monument" },
     inspectExhibit: { zh: "鉴赏展品与存证", en: "Inspect Specimen & Proof" },
-    compareTemplate: { zh: "同题跨代对决", en: "Compare Across Eras" },
+    compareTemplate: { zh: "跨代同题对决", en: "Compare Across Eras" },
     sliderLabel: { zh: "按发布年代切换模型标本", en: "Scrub specimens by release era" },
     playTimelapse: { zh: "播放延时", en: "Play Time-Lapse" },
     pauseTimelapse: { zh: "暂停延时", en: "Pause Time-Lapse" },
@@ -605,8 +605,8 @@ export const UI_COPY = {
   },
   templates: {
     coreGroupLabel: {
-      zh: "经典 10 题 · 2022–2026 四年纵贯基准",
-      en: "Core 10 · 2022–2026 Longitudinal Baseline",
+      zh: "经典 10 题 · 2022-2026 四年纵贯基准",
+      en: "Core 10 · 2022-2026 Longitudinal Baseline",
     },
     frontierGroupLabel: {
       zh: "2025+ 前沿加试 · 高审美与零外联进阶考题",

@@ -1,6 +1,6 @@
 /**
- * [INPUT]: depends on react, @tanstack/react-router Link, @modelapse/domain Locale & MuseumExhibit, ./ExhibitStageView, ./SpecimenBadges, ../lib/i18n, ../lib/museum-types, and ../lib/template-shard-client
- * [OUTPUT]: exports EvolutionStage interactive time-lapse filmstrip showcase (with synchronized GPU beat bar, locked shard loading skeleton, and fixed-tripod specimen reveal) plus timelapse step timing helpers
+ * [INPUT]: depends on react, @tanstack/react-router Link, @modelapse/domain Locale & MuseumExhibit, ./ExhibitStageView, ./Icons, ./SpecimenBadges, ../lib/i18n, ../lib/museum-types, and ../lib/template-shard-client
+ * [OUTPUT]: exports EvolutionStage interactive time-lapse filmstrip showcase (single-row desktop toolbar, trimmed 2-badge plaque, guarded epitaph quote, synchronized GPU beat bar, locked shard loading skeleton, and fixed-tripod specimen reveal) plus timelapse step timing helpers
  * [POS]: apps/web/src/components flagship centerpiece on the homepage and template gallery, rendering immediate frame 0 plus full filmstrip metadata while lazy-loading /data/templates/:slug.json on demand
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -29,10 +29,10 @@ import {
   seedTemplateShardCache,
 } from "../lib/template-shard-client";
 import { ExhibitStageView } from "./ExhibitStageView";
+import { NextIcon, PauseIcon, PlayIcon, PrevIcon } from "./Icons";
 import {
   LifecycleBadge,
   ProvenanceBadge,
-  VerdictBadge,
   VersionBadge,
 } from "./SpecimenBadges";
 
@@ -71,39 +71,6 @@ function formatFrameNumber(index: number): string {
   return String(index + 1).padStart(2, "0");
 }
 
-function PrevIcon() {
-  return (
-    <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-      <path d="M10.5 3.5L6 8l4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function NextIcon() {
-  return (
-    <svg width={15} height={15} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-      <path d="M5.5 3.5L10 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function PlayIcon() {
-  return (
-    <svg width={14} height={14} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-      <path d="M4.5 3.2L13 8l-8.5 4.8V3.2z" fill="currentColor" />
-    </svg>
-  );
-}
-
-function PauseIcon() {
-  return (
-    <svg width={14} height={14} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-      <rect x="4" y="3.2" width="2.8" height="9.6" rx="0.6" fill="currentColor" />
-      <rect x="9.2" y="3.2" width="2.8" height="9.6" rx="0.6" fill="currentColor" />
-    </svg>
-  );
-}
-
 export function EvolutionStage({
   locale,
   templates,
@@ -115,6 +82,7 @@ export function EvolutionStage({
   lockedTemplateSlug,
 }: EvolutionStageProps) {
   const sliderId = useId();
+  const stageHintId = useId();
   const filmstripTrackRef = useRef<HTMLDivElement | null>(null);
   const frameButtonRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
   const hasInteractedRef = useRef(false);
@@ -412,6 +380,9 @@ export function EvolutionStage({
   const currentModel = activeModelSlug
     ? (modelsBySlug[activeModelSlug] ?? null)
     : null;
+  const curatorEpitaphText = currentModel
+    ? t(currentModel.curatorEpitaph, locale).trim()
+    : "";
   const progressPercent =
     maxIndex > 0 ? Math.round((clampedIndex / maxIndex) * 100) : 100;
   const activeReleaseStamp = currentModel
@@ -422,15 +393,19 @@ export function EvolutionStage({
     <section
       className="evolution-stage"
       aria-label={t(UI_COPY.home.stageTitle, locale)}
+      aria-describedby={stageHintId}
     >
       <div className="stage-toolbar">
-        <div className="stage-toolbar__heading">
+        <div
+          className="stage-toolbar__heading"
+          title={t(UI_COPY.home.stageHint, locale)}
+        >
           <h2 className="section-title stage-toolbar__title">
             {lockedTemplateSlug
               ? t(activeTemplate.title, locale)
               : t(UI_COPY.home.stageTitle, locale)}
           </h2>
-          <p className="stage-toolbar__hint">
+          <p id={stageHintId} className="sr-only">
             {t(UI_COPY.home.stageHint, locale)}
           </p>
         </div>
@@ -517,17 +492,11 @@ export function EvolutionStage({
                 <LifecycleBadge status={currentModel.status} locale={locale} />
               ) : null}
               {currentExhibit ? (
-                <>
-                  <VerdictBadge
-                    verdict={currentExhibit.verdict}
-                    locale={locale}
-                  />
-                  <ProvenanceBadge
-                    tier={currentExhibit.provenanceTier}
-                    evidenceLevel={currentExhibit.evidenceLevel}
-                    locale={locale}
-                  />
-                </>
+                <ProvenanceBadge
+                  tier={currentExhibit.provenanceTier}
+                  evidenceLevel={currentExhibit.evidenceLevel}
+                  locale={locale}
+                />
               ) : null}
             </div>
 
@@ -579,9 +548,9 @@ export function EvolutionStage({
               </div>
             )}
 
-            {currentModel ? (
+            {curatorEpitaphText.length > 0 ? (
               <blockquote className="epitaph-quote">
-                {t(currentModel.curatorEpitaph, locale)}
+                {curatorEpitaphText}
               </blockquote>
             ) : null}
           </div>
@@ -684,7 +653,7 @@ export function EvolutionStage({
           value={clampedIndex}
           aria-valuetext={
             currentModel
-              ? `${formatFrameNumber(clampedIndex)} / ${checkpoints.length} — ${currentModel.name} (${activeReleaseStamp})`
+              ? `${formatFrameNumber(clampedIndex)} / ${checkpoints.length} - ${currentModel.name} (${activeReleaseStamp})`
               : undefined
           }
           style={{ "--progress": `${progressPercent}%` } as CSSProperties}

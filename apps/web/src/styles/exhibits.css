@@ -1,6 +1,6 @@
 /**
- * [INPUT]: imports ./stage.css, ./features.css, and ./companion.css and depends on CSS custom properties declared in ./tokens.css and shell primitives in ./museum.css
- * [OUTPUT]: provides gallery grids, specimen plate cards, signature template ledger, chronology sticky rail with scroll-spy, monument header & checkpoint flow, native searchable proof drawer, compare stage presets & loading skeleton, sunset rescue radar with countdown dot, and gallery responsive rules
+ * [INPUT]: imports ./stage.css, ./features.css, ./companion.css, and ./home.css and depends on CSS custom properties declared in ./tokens.css and shell primitives in ./museum.css
+ * [OUTPUT]: provides gallery grids, specimen plate cards, signature template ledger, chronology sticky rail with scroll-spy, monument header & checkpoint flow, native searchable proof drawer, compare stage presets & loading skeleton, and gallery responsive rules
  * [POS]: apps/web/src/styles exhibition page layouts stylesheet loaded after museum.css in __root.tsx
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -8,6 +8,7 @@
 @import "./stage.css";
 @import "./features.css";
 @import "./companion.css";
+@import "./home.css";
 
 /* ========================================================================== */
 /* Grids, Ledgers, Monument Cards & Epitaphs                                  */
@@ -597,60 +598,6 @@
 .compare-skeleton-card__stage {
   margin: 1rem 1.15rem;
   min-block-size: 270px;
-}
-
-/* ========================================================================== */
-/* Sunset Rescue Radar & Relic Donation Callout                               */
-/* ========================================================================== */
-
-.radar-card {
-  position: relative;
-}
-
-.badge__dot--countdown {
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.radar-progress {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin-top: 0.3rem;
-}
-
-.radar-progress__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.radar-note {
-  margin: 0.2rem 0 0;
-  font-size: 0.87rem;
-  line-height: 1.65;
-  color: var(--ink-muted);
-}
-
-.relic-callout {
-  margin-top: 1.6rem;
-  padding: 1.5rem 1.7rem;
-  border: 1px solid var(--border-strong);
-  border-inline-start: 3px solid var(--accent);
-  background: var(--surface);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  box-shadow: var(--shadow-card);
-}
-
-.relic-callout__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
 }
 
 /* ========================================================================== */

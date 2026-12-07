@@ -46,22 +46,22 @@ export function buildModelSeoTitle(
 ): string {
   if (model.status === "retired") {
     return locale === "en"
-      ? `${model.name} (${model.provider.name}) — Retired Checkpoint`
-      : `${model.name}（${model.provider.name}）— 已退役快照档案`;
+      ? `${model.name} (${model.provider.name}) - Retired Checkpoint`
+      : `${model.name}（${model.provider.name}）- 已退役快照档案`;
   }
   if (model.status === "sunset_announced") {
     return locale === "en"
-      ? `${model.name} (${model.provider.name}) — Sunset Rescue`
-      : `${model.name}（${model.provider.name}）— 停服抢救档案`;
+      ? `${model.name} (${model.provider.name}) - Sunset Rescue`
+      : `${model.name}（${model.provider.name}）- 停服抢救档案`;
   }
   if (model.openWeights) {
     return locale === "en"
-      ? `${model.name} (${model.provider.name}) — Open-Weight Archive`
-      : `${model.name}（${model.provider.name}）— 开源权重档案`;
+      ? `${model.name} (${model.provider.name}) - Open-Weight Archive`
+      : `${model.name}（${model.provider.name}）- 开源权重档案`;
   }
   return locale === "en"
-    ? `${model.name} (${model.provider.name}) — Checkpoint Archive`
-    : `${model.name}（${model.provider.name}）— 权重快照档案`;
+    ? `${model.name} (${model.provider.name}) - Checkpoint Archive`
+    : `${model.name}（${model.provider.name}）- 权重快照档案`;
 }
 
 export function buildModelSeoKeywords(input: {

@@ -175,7 +175,7 @@ function ExhibitDetailPage() {
           },
         ]}
       />
-      <header style={{ marginBottom: "1.5rem" }}>
+      <header className="exhibit-header">
         <div className="badge-row">
           <VerdictBadge verdict={exhibit.verdict} locale={locale} />
           <ProvenanceBadge
@@ -196,22 +196,11 @@ function ExhibitDetailPage() {
           {template ? <VersionBadge version={template.version} /> : null}
         </div>
 
-        <h1
-          className="display-title display-title--exhibit"
-          style={{ marginTop: "0.7rem" }}
-        >
+        <h1 className="display-title display-title--exhibit monument-title">
           {t(exhibit.title, locale)}
         </h1>
 
-        <div
-          className="mono-stamp"
-          style={{
-            marginTop: "0.55rem",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "0.65rem 1.25rem",
-          }}
-        >
+        <div className="mono-stamp exhibit-meta-row">
           {model ? (
             <Link
               to="/{-$locale}/models/$modelSlug"
@@ -244,25 +233,15 @@ function ExhibitDetailPage() {
         imagePriority="high"
       />
 
-      <section className="plate-card" style={{ marginTop: "1.5rem" }}>
+      <section className="plate-card exhibit-commentary">
         <div className="plate-card__body">
-          <h2
-            className="section-title"
-            style={{ fontSize: "1.35rem", margin: 0 }}
-          >
+          <h2 className="section-title section-title--sub">
             {locale === "en" ? "Curatorial Commentary" : "策展人评注"}
           </h2>
-          <p style={{ margin: 0, fontSize: "1rem", lineHeight: 1.75 }}>
+          <p className="exhibit-commentary__body">
             {t(exhibit.curatorNote, locale)}
           </p>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "0.75rem 1.25rem",
-              marginTop: "0.5rem",
-            }}
-          >
+          <div className="exhibit-commentary__links">
             {model ? (
               <Link
                 to="/{-$locale}/models/$modelSlug"

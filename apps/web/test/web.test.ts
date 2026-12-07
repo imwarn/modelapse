@@ -342,7 +342,7 @@ describe("bilingual utilities & compare defaults", () => {
 
   it("formats lifespan stamps and standalone version badges without @ symbols", () => {
     expect(formatLifespanStamp("2023-03-14", "2024-06-13", "zh")).toBe(
-      "2023.03.14 — 2024.06.13 · 457d",
+      "2023.03.14 - 2024.06.13 · 457d",
     );
     expect(formatLifespanStamp("2025-05-28", null, "en")).toContain("Active");
     expect(formatVersionBadge("1.0.0")).toBe("v1.0.0");

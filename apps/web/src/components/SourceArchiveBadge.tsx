@@ -140,7 +140,7 @@ export function SourceArchiveBadge({
         ref={popoverRef}
         id={popoverId}
         role="region"
-        aria-label={`${triggerLabel} — ${t(archive.title, locale)}`}
+        aria-label={`${triggerLabel} - ${t(archive.title, locale)}`}
         className={`source-archive__popover${fallbackOpen ? " is-fallback-open" : ""}`}
         popover="auto"
       >

@@ -23,7 +23,6 @@ const LazyLineageGraphView = lazy(() =>
   })),
 );
 import {
-  ArchetypeBadge,
   LifecycleBadge,
   OpenWeightsBadge,
 } from "../components/SpecimenBadges";
@@ -602,25 +601,18 @@ function ModelsDirectoryPage() {
           </Suspense>
         ) : (
           <div className="grid-2 gallery-grid--deferred">
-            {filteredArchived.map(({ model, eraPeriod, specimenCount }) => (
+            {filteredArchived.map(({ model, specimenCount }) => (
               <article key={model.slug} className="plate-card">
                 <div className="plate-card__body">
                   <div className="badge-row">
                     <LifecycleBadge status={model.status} locale={locale} />
-                    <ArchetypeBadge
-                      archetype={model.archetype}
-                      locale={locale}
-                    />
                     <OpenWeightsBadge
                       openWeights={model.openWeights}
                       locale={locale}
                     />
                   </div>
 
-                  <h2
-                    className="section-title"
-                    style={{ fontSize: "1.55rem" }}
-                  >
+                  <h2 className="section-title section-title--card">
                     <Link
                       to="/{-$locale}/models/$modelSlug"
                       params={{ locale, modelSlug: model.slug }}
@@ -642,13 +634,7 @@ function ModelsDirectoryPage() {
                     {t(model.curatorEpitaph, locale)}
                   </blockquote>
 
-                  <p
-                    style={{
-                      margin: 0,
-                      fontSize: "0.86rem",
-                      color: "var(--ink-muted)",
-                    }}
-                  >
+                  <p className="card-copy">
                     {t(model.biography, locale)}
                   </p>
                 </div>
@@ -666,8 +652,8 @@ function ModelsDirectoryPage() {
                       model.releasedAt,
                       model.retiredAt,
                       locale,
-                    )}
-                    {eraPeriod ? ` · ${eraPeriod}` : ""} · {specimenCount}{" "}
+                    )}{" "}
+                    · {specimenCount}{" "}
                     {locale === "en" ? "specimens" : "件展品"}
                   </span>
                 </div>

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: depends on react, @modelapse/domain Locale, ../lib/i18n, ../lib/museum-types ExhibitPreviewDTO & inferTextArtifactLanguage, and ../lib/theme
- * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG or priority-aware `/sandbox/:sha256.svg` image plates (`imagePriority: "high" | "lazy"`), zero-network isolated iframe sandbox, literary/dialogue text with cross-locale bilingual companion reading toggle, and syntax-highlighted code diff with optional fixed-tripod opacity reveal
+ * [OUTPUT]: exports ExhibitStageView specimen canvas rendering inline SVG (with opaque-canvas archival mat framing) or priority-aware `/sandbox/:sha256.svg` image plates (`imagePriority: "high" | "lazy"`), zero-network isolated iframe sandbox, literary/dialogue text with cross-locale bilingual companion reading toggle, and syntax-highlighted code diff with optional fixed-tripod opacity reveal
  * [POS]: apps/web/src/components core specimen canvas reused by EvolutionStage, ExhibitCard, ModelMonumentPage, ExhibitDetailPage, and CompareStagePage
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
@@ -27,6 +27,21 @@ export interface ExhibitStageViewProps {
   readonly revealOnChange?: boolean;
   readonly blindLabel?: string | undefined;
   readonly imagePriority?: "high" | "lazy" | undefined;
+}
+
+function hasOpaqueSvgCanvas(payload: string): boolean {
+  if (payload.includes("currentColor")) {
+    return false;
+  }
+  return (
+    /<rect\b[^>]*\b(?:width|height)\s*=\s*["'](?:100%|\d{3,})["'][^>]*\bfill\s*=\s*["'](?!none\b|transparent\b)/i.test(
+      payload,
+    ) ||
+    /<rect\b[^>]*\bfill\s*=\s*["'](?:#(?:fff|ffffff|f[0-9a-f]{5}|e[0-9a-f]{5})|white|rgb\(2[345]\d)/i.test(
+      payload,
+    ) ||
+    /<svg\b[^>]*\bstyle\s*=\s*["'][^"']*background/i.test(payload)
+  );
 }
 
 export function ExhibitStageView({
@@ -66,11 +81,14 @@ export function ExhibitStageView({
 
   if (exhibit.renderMode === "svg") {
     if (exhibit.payload.trim().length > 0) {
+      const matSuffix = hasOpaqueSvgCanvas(exhibit.payload)
+        ? " svg-plate--framed svg-plate--mat"
+        : "";
       return (
         <div key={`${exhibit.id}-svg`} className={frameClass}>
           <div
             key={exhibit.id}
-            className={`svg-plate${revealSuffix}`}
+            className={`svg-plate${revealSuffix}${matSuffix}`}
             role="img"
             aria-label={accessibleTitle}
             translate="no"
@@ -82,7 +100,10 @@ export function ExhibitStageView({
 
     return (
       <div key={`${exhibit.id}-svg`} className={frameClass}>
-        <div key={exhibit.id} className={`svg-plate${revealSuffix}`}>
+        <div
+          key={exhibit.id}
+          className={`svg-plate${revealSuffix} svg-plate--offloaded svg-plate--mat`}
+        >
           <img
             className="svg-plate__img"
             src={`/sandbox/${exhibit.proof.payloadSha256}.svg`}

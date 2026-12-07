@@ -1,27 +1,17 @@
 /**
  * [INPUT]: depends on CSS custom properties (including Archival Precision motion tokens) declared in ./tokens.css and base primitives in ./museum.css
- * [OUTPUT]: provides styles for /curators Build Colophon, /compare Blind Test mode, and /models interactive Archived & Full Chronicle SVG Lineage DAG (scope switch, P0–P3 priority filters, ghost nodes, distilled/forked edges, inspector, mobile summary)
+ * [OUTPUT]: provides styles for /curators Build Colophon, /compare compact workbench & Blind Test mode, and /models interactive Archived & Full Chronicle SVG Lineage DAG (scope switch, P0-P3 priority filters, ghost nodes, distilled/forked edges, inspector, mobile summary)
  * [POS]: apps/web/src/styles modular feature stylesheet imported at the top of exhibits.css to keep stylesheet files compact (<=800 lines)
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
  */
 
 /* ========================================================================== */
-/* /curators — Build Colophon & AI Architect Relay Archive                    */
+/* /curators: Build Colophon & AI Architect Relay Archive                     */
 /* ========================================================================== */
 
-.curators-hero {
-  padding-bottom: 0.5rem;
-}
-
-.curators-hero__eyebrow {
-  color: var(--accent);
-  margin-bottom: 0.45rem;
-  letter-spacing: 0.08em;
-}
-
-.curators-hero__stats {
-  margin-top: 1rem;
-}
+.curators-hero { padding-bottom: 0.5rem; }
+.curators-hero__eyebrow { color: var(--accent); margin-bottom: 0.45rem; letter-spacing: 0.04em; }
+.curators-hero__stats { margin-top: 1rem; }
 
 .curator-founder-card {
   border: 1px solid var(--border-strong);
@@ -113,8 +103,90 @@
 }
 
 /* ========================================================================== */
-/* /compare — Client-Side Blind Test Mode                                     */
+/* /compare: Compact Above-the-Fold Workbench & Blind Test Mode               */
 /* ========================================================================== */
+
+.compare-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.preset-strip--compact {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding-block: 0.1rem;
+}
+
+.preset-strip--compact::-webkit-scrollbar { display: none; }
+
+.preset-chip {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-block-size: 38px;
+  padding: 0.35rem 0.72rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-quick) var(--ease-archival),
+    background-color var(--dur-quick) var(--ease-archival),
+    color var(--dur-quick) var(--ease-archival);
+}
+
+.preset-chip:hover { border-color: var(--accent); background: var(--surface-alt); }
+.preset-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.preset-chip__title { font-weight: 500; color: var(--ink); }
+.preset-chip__meta { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
+
+.compare-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 0.9rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.compare-template-select {
+  flex: 1 1 260px;
+  min-width: 210px;
+  max-width: 440px;
+  min-block-size: 38px;
+}
+
+.compare-drawer > summary {
+  min-block-size: 40px;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.84rem;
+}
+
+.compare-drawer__summary-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.compare-drawer__count { margin-inline-start: auto; flex-shrink: 0; }
+.compare-drawer__body { display: flex; flex-direction: column; gap: 1rem; padding-top: 0.9rem; }
+.compare-drawer__section { display: flex; flex-direction: column; gap: 0.5rem; }
+.compare-drawer__note { margin: 0; font-size: 0.82rem; color: var(--ink-muted); }
 
 .compare-actions-row__buttons {
   display: flex;
@@ -129,59 +201,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.25rem;
-  padding: 0.85rem 1rem;
+  padding: 0.75rem 0.95rem;
   border: 1px solid var(--accent);
   background: var(--accent-soft);
   border-radius: var(--radius-sm);
-  margin-bottom: 0.85rem;
 }
 
-.compare-blind-bar.is-revealed {
-  border-color: var(--border-strong);
-  background: var(--surface-alt);
-}
-
-.compare-blind-bar__copy {
-  margin: 0;
-  font-size: 0.86rem;
-  color: var(--ink);
-  max-width: 64ch;
-}
-
-.compare-blind-bar__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.compare-blind-card {
-  border-color: var(--border-strong);
-}
-
-.compare-card__head {
-  padding: 0.95rem 1.15rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-alt);
-}
-
-.compare-card__title {
-  font-size: 1.45rem;
-  margin-top: 0.55rem;
-}
-
-.compare-card__exhibit-title {
-  margin: 0;
-  font-weight: 500;
-  font-size: 0.92rem;
-}
-
-.compare-card__exhibit-note {
-  margin: 0;
-  font-size: 0.86rem;
-  color: var(--ink-muted);
-}
-
+.compare-blind-bar.is-revealed { border-color: var(--border-strong); background: var(--surface-alt); }
+.compare-blind-bar__copy { margin: 0; font-size: 0.86rem; color: var(--ink); max-width: 64ch; }
+.compare-blind-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.compare-blind-card { border-color: var(--border-strong); }
+.compare-card__head { padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--border); background: var(--surface-alt); }
+.compare-card__title { font-size: 1.45rem; margin-top: 0.55rem; }
+.compare-card__exhibit-title { margin: 0; font-weight: 500; font-size: 0.92rem; }
+.compare-card__exhibit-note { margin: 0; font-size: 0.86rem; color: var(--ink-muted); }
 .compare-blind-reveal-bar {
   margin-top: 1.25rem;
   padding: 1rem 1.25rem;
@@ -195,7 +228,7 @@
 }
 
 /* ========================================================================== */
-/* /models — Interactive SVG Lineage Evolution DAG                            */
+/* /models: Interactive SVG Lineage Evolution DAG                             */
 /* ========================================================================== */
 
 .lineage-dag-shell {
@@ -243,51 +276,14 @@
   gap: 0.35rem;
 }
 
-.lineage-legend-line {
-  display: inline-block;
-  inline-size: 18px;
-  block-size: 0;
-  border-top: 2px solid var(--accent);
-}
-
-.lineage-legend-line--derived {
-  border-top-style: dashed;
-  border-top-color: var(--cobalt);
-}
-
-.lineage-legend-line--replacement {
-  border-top-color: var(--ember);
-}
-
-.lineage-legend-line--specialized {
-  border-top-style: dotted;
-  border-top-color: var(--accent);
-}
-
-.lineage-legend-line--distilled {
-  border-top-style: dashed;
-  border-top-color: var(--cobalt);
-}
-
-.lineage-legend-line--forked {
-  border-top-style: dotted;
-  border-top-color: var(--cobalt);
-}
-
-.lineage-legend-node {
-  display: inline-block;
-  inline-size: 13px;
-  block-size: 9px;
-  border-radius: 2px;
-  background: var(--surface);
-  border: 1.4px solid var(--border-strong);
-}
-
-.lineage-legend-node--ghost {
-  border-style: dashed;
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
+.lineage-legend-line { display: inline-block; inline-size: 18px; block-size: 0; border-top: 2px solid var(--accent); }
+.lineage-legend-line--derived { border-top-style: dashed; border-top-color: var(--cobalt); }
+.lineage-legend-line--replacement { border-top-color: var(--ember); }
+.lineage-legend-line--specialized { border-top-style: dotted; border-top-color: var(--accent); }
+.lineage-legend-line--distilled { border-top-style: dashed; border-top-color: var(--cobalt); }
+.lineage-legend-line--forked { border-top-style: dotted; border-top-color: var(--cobalt); }
+.lineage-legend-node { display: inline-block; inline-size: 13px; block-size: 9px; border-radius: 2px; background: var(--surface); border: 1.4px solid var(--border-strong); }
+.lineage-legend-node--ghost { border-style: dashed; border-color: var(--accent); background: var(--accent-soft); }
 
 .lineage-scope-switch {
   display: inline-flex;
@@ -744,6 +740,7 @@
 }
 
 @media (forced-colors: active) {
+  .preset-chip[aria-pressed="true"],
   .compare-blind-bar,
   .lineage-node.is-focused .lineage-node__box,
   .lineage-priority-pill.is-active {
@@ -763,5 +760,23 @@
 
   .lineage-dag-viewport {
     height: 430px;
+  }
+}
+
+@media (max-width: 768px) {
+  .compare-control-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .compare-template-select {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+  }
+
+  .compare-actions-row__buttons {
+    width: 100%;
+    justify-content: space-between;
   }
 }

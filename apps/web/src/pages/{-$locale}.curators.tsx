@@ -249,8 +249,8 @@ function CuratorsColophonPage() {
             <div className="badge-row">
               <span className="badge badge--mono">
                 {locale === "en"
-                  ? `BATON ${String(relay.length + 1).padStart(2, "0")} · OPEN`
-                  : `接力第 ${String(relay.length + 1).padStart(2, "0")} 棒 · 虚位以待`}
+                  ? `Next Relay · #${String(relay.length + 1).padStart(2, "0")}`
+                  : "下一棒接力席位"}
               </span>
             </div>
             <h3 className="plate-title">{t(UI_COPY.curators.nextSlotTitle, locale)}</h3>

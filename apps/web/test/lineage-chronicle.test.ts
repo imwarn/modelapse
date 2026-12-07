@@ -82,10 +82,10 @@ function makeChronicleEntry(
 
 describe("Chronicle time bucketing, swimlane routing & 150-node collision-free DAG", () => {
   it("expands pre-2022 time buckets chronologically while keeping archived-mode 2022 H2+ buckets identical", () => {
-    expect(getTimeBucketKey("2017-06-12")).toBe("2017–2019");
-    expect(getTimeBucketKey("2019-10-23")).toBe("2017–2019");
-    expect(getTimeBucketKey("2020-06-11")).toBe("2020–2021");
-    expect(getTimeBucketKey("2021-08-10")).toBe("2020–2021");
+    expect(getTimeBucketKey("2017-06-12")).toBe("2017-2019");
+    expect(getTimeBucketKey("2019-10-23")).toBe("2017-2019");
+    expect(getTimeBucketKey("2020-06-11")).toBe("2020-2021");
+    expect(getTimeBucketKey("2021-08-10")).toBe("2020-2021");
     expect(getTimeBucketKey("2022-03-29")).toBe("2022 H1");
     expect(getTimeBucketKey("2022-11-28")).toBe("2022 H2");
     expect(getTimeBucketKey("2026-10-17")).toBe("2026 H2");

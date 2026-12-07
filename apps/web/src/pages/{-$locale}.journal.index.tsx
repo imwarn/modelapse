@@ -103,7 +103,7 @@ function JournalIndexPage() {
   return (
     <div>
       <JsonLdScript id={`jsonld-journal-${locale}`} data={journalJsonLd} />
-      <header style={{ marginBottom: "2rem" }}>
+      <header className="page-header">
         <h1 className="display-title">
           {t(UI_COPY.home.journalTitle, locale)}
         </h1>

@@ -1,5 +1,5 @@
 /**
- * [INPUT]: depends on react, @tanstack/react-router Link & useLocation, @modelapse/domain Locale, ./BrandMark, ../lib/i18n, ../lib/museum-types, and ../lib/theme
+ * [INPUT]: depends on react, @tanstack/react-router Link & useLocation, @modelapse/domain Locale, ./BrandMark, ./Icons, ../lib/i18n, ../lib/museum-types, and ../lib/theme
  * [OUTPUT]: exports SiteShell shared layout with skip link, BrandMark lockup, responsive single-nav mobile drawer (compositor-only transition + inert focus guard), WCAG 2.5.3 Label-in-Name compliant query/hash-preserving locale switcher and SVG icon theme toggle, and localized archival footer
  * [POS]: apps/web/src/components global document chrome wrapping every public bilingual museum route with zero operator routes and zero full-snapshot imports
  * [PROTOCOL]: Update this header on change, then check GEMINI.md
@@ -20,90 +20,7 @@ import {
 import type { SiteStatsDTO } from "../lib/museum-types";
 import { toggleColorScheme } from "../lib/theme";
 import { BrandMark } from "./BrandMark";
-
-function SunIcon() {
-  return (
-    <svg
-      width={15}
-      height={15}
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <circle cx="10" cy="10" r="3.6" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M10 2.2v2.1M10 15.7v2.1M2.2 10h2.1M15.7 10h2.1M4.5 4.5l1.5 1.5M14 14l1.5 1.5M15.5 4.5L14 6M6 14l-1.5 1.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg
-      width={15}
-      height={15}
-      viewBox="0 0 20 20"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.9 6.9 0 1 0 8.8 8.8Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function MenuIcon({ open }: Readonly<{ open: boolean }>) {
-  return (
-    <svg
-      width={18}
-      height={18}
-      viewBox="0 0 20 20"
-      fill="none"
-      className={open ? "menu-icon is-open" : "menu-icon"}
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect
-        className="menu-icon__line menu-icon__line--top"
-        x="3.5"
-        y="4.65"
-        width="13"
-        height="1.7"
-        rx="0.85"
-        fill="currentColor"
-      />
-      <rect
-        className="menu-icon__line menu-icon__line--mid"
-        x="3.5"
-        y="9.15"
-        width="13"
-        height="1.7"
-        rx="0.85"
-        fill="currentColor"
-      />
-      <rect
-        className="menu-icon__line menu-icon__line--bot"
-        x="3.5"
-        y="13.65"
-        width="13"
-        height="1.7"
-        rx="0.85"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
+import { MenuIcon, MoonIcon, SunIcon } from "./Icons";
 
 export function SiteShell({
   locale,
@@ -290,7 +207,7 @@ export function SiteShell({
             >
               <span>{locale === "zh" ? "EN" : "中文"}</span>
               <span className="sr-only">
-                {" — "}
+                {": "}
                 {t(UI_COPY.a11y.switchLanguage, locale)}
               </span>
             </a>
@@ -309,7 +226,7 @@ export function SiteShell({
                   {t(UI_COPY.theme.toLight, locale)}
                 </span>
                 <span className="sr-only">
-                  {" — "}
+                  {": "}
                   {t(UI_COPY.a11y.toggleTheme, locale)}
                 </span>
               </span>
@@ -319,7 +236,7 @@ export function SiteShell({
                   {t(UI_COPY.theme.toDark, locale)}
                 </span>
                 <span className="sr-only">
-                  {" — "}
+                  {": "}
                   {t(UI_COPY.a11y.toggleTheme, locale)}
                 </span>
               </span>

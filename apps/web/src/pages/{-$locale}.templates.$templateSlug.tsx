@@ -152,7 +152,7 @@ function TemplateGalleryPage() {
           },
         ]}
       />
-      <header style={{ marginBottom: "1.75rem" }}>
+      <header className="page-header--compact">
         <div className="badge-row">
           <span className="mono-stamp" translate="no">
             {`No.${String(template.order).padStart(2, "0")}`}
@@ -171,22 +171,14 @@ function TemplateGalleryPage() {
           </span>
         </div>
 
-        <h1 className="display-title" style={{ marginTop: "0.7rem" }}>
+        <h1 className="display-title monument-title">
           {t(template.title, locale)}
         </h1>
         <p className="lead-copy">{t(template.curatorialNote, locale)}</p>
       </header>
 
-      <section className="prompt-plate" style={{ marginBottom: "1.75rem" }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "0.75rem",
-          }}
-        >
+      <section className="prompt-plate prompt-plate--spaced">
+        <div className="prompt-plate__head">
           <div className="badge-row">
             <span className="mono-stamp">
               {locale === "en" ? "Canonical Test Prompt" : "公开完整 Prompt 全文"}
@@ -237,16 +229,8 @@ function TemplateGalleryPage() {
             </p>
           </details>
         ) : null}
-        <p
-          style={{
-            margin: "0.9rem 0 0",
-            paddingTop: "0.85rem",
-            borderTop: "1px solid var(--border)",
-            fontSize: "0.88rem",
-            color: "var(--ink-muted)",
-          }}
-        >
-          <strong style={{ color: "var(--ink)", fontWeight: 500 }}>
+        <p className="prompt-plate__watch">
+          <strong>
             {locale === "en" ? "What to watch for: " : "鉴赏看点："}
           </strong>
           <span>{t(template.watchFor, locale)}</span>

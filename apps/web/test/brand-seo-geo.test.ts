@@ -182,8 +182,8 @@ describe("Favicon, App Icons, Manifest, self-hosted fonts & PNG OG assets", () =
 
   it("ships valid self-hosted WOFF2 fonts with zero external CDN dependencies", () => {
     const fontFiles = [
-      "instrument-serif-latin-400.woff2",
-      "instrument-serif-latin-400-italic.woff2",
+      "source-serif-4-latin-400.woff2",
+      "source-serif-4-latin-400-italic.woff2",
       "jetbrains-mono-latin-400.woff2",
       "jetbrains-mono-latin-500.woff2",
     ];
@@ -415,7 +415,7 @@ describe("GEO llms*.txt, _headers & prerendered build verification", () => {
     expect(zhHtml).toContain('href="/favicon.svg"');
     expect(zhHtml).toContain('href="/apple-touch-icon.png"');
     expect(zhHtml).toContain('href="/site.webmanifest"');
-    expect(zhHtml).toContain('href="/fonts/instrument-serif-latin-400.woff2"');
+    expect(zhHtml).toContain('href="/fonts/source-serif-4-latin-400.woff2"');
     expect(zhHtml).toContain("https://modelapse.com/og/home-zh.png");
     expect(zhHtml).toContain('property="og:image:type" content="image/png"');
     expect(zhHtml).toContain(
@@ -637,6 +637,10 @@ describe("Archival Precision motion tokens, beat sync & UI a11y contracts", () =
     expect(tokensCss).toContain("--dur-standard: 220ms;");
     expect(tokensCss).toContain("--motion-sheen: transparent;");
     expect(tokensCss).toContain("--motion-pulse-min: 1;");
+    expect(tokensCss).toContain("--btn-primary-bg-light:");
+    expect(tokensCss).toContain("--z-header: 40;");
+    expect(tokensCss).toContain('"Source Serif 4"');
+    expect(tokensCss).not.toContain('"Instrument Serif"');
 
     // No scattered legacy timings or global smooth scroll that interferes with scrollRestoration / Cmd+F.
     expect(allCss).not.toContain("0.16s ease");

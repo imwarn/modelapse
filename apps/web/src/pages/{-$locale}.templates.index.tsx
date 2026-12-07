@@ -37,7 +37,7 @@ export const Route = createFileRoute("/{-$locale}/templates/")({
       locale === "en" ? "Signature Test Templates" : "经典测试母版展厅";
     const description =
       locale === "en"
-        ? "Explore immutable Core 10 longitudinal prompts (2022–2026) and 2025+ Frontier Add-ons testing SVG spatial geometry, physics, Swiss typography, and zero-CDN 3D."
+        ? "Explore immutable Core 10 longitudinal prompts (2022-2026) and 2025+ Frontier Add-ons testing SVG spatial geometry, physics, Swiss typography, and zero-CDN 3D."
         : "浏览跨越五座主题展厅的经典 10 题纵贯基准与 2025+ 前沿加试测试母版，以同一道冻结考题照见历代 AI 模型的空间几何、物理直觉、排版与推理演进。";
     return buildRouteHead({
       locale,
@@ -70,7 +70,7 @@ function TemplatesHallPage() {
     locale === "en" ? "Signature Test Templates" : "经典测试母版展厅";
   const pageDescription =
     locale === "en"
-      ? "Explore the shared prompt templates—Core 10 longitudinal baselines (2022–2026) and 2025+ Frontier Add-ons—that reveal spatial geometry, typography, physics, and reasoning leaps."
+      ? "Explore the shared prompt templates, Core 10 longitudinal baselines (2022-2026) and 2025+ Frontier Add-ons, that reveal spatial geometry, typography, physics, and reasoning leaps."
       : "浏览冻结的经典 10 题纵贯基准与 2025+ 前沿加试母版，以统一考题照见各代 AI 模型的空间、排版、物理与审美演进。";
   const jsonLd = buildGraphJsonLd(
     buildCollectionPageJsonLd({
@@ -118,7 +118,7 @@ function TemplatesHallPage() {
         <h1 className="display-title">{pageTitle}</h1>
         <p className="lead-copy">
           {locale === "en"
-            ? "Core 10 immutable prompts form the 2022–2026 longitudinal baseline, complemented by 2025+ Frontier Add-ons targeting editorial design, isometric geometry, and zero-CDN 3D projection."
+            ? "Core 10 immutable prompts form the 2022-2026 longitudinal baseline, complemented by 2025+ Frontier Add-ons targeting editorial design, isometric geometry, and zero-CDN 3D projection."
             : "经典 10 题锁定 2022 至 2026 年的四年纵贯基线，并辅以 2025+ 前沿加试母版，专项检验瑞士网格排版、等距机械结构与零外联手写 3D 能力。"}
         </p>
       </header>
@@ -193,9 +193,6 @@ function TemplatesHallPage() {
           <article key={template.slug} className="plate-card">
             <div className="plate-card__body">
               <div className="badge-row">
-                <span className="mono-stamp">
-                  No.{String(template.order).padStart(2, "0")}
-                </span>
                 <TemplateTierBadge
                   tier={resolveTemplateTier(template)}
                   baselineEra={template.baselineEra}
@@ -207,7 +204,7 @@ function TemplatesHallPage() {
                 <VersionBadge version={template.version} />
               </div>
 
-              <h2 className="section-title" style={{ fontSize: "1.5rem" }}>
+              <h2 className="section-title section-title--card">
                 <Link
                   to="/{-$locale}/templates/$templateSlug"
                   params={{ locale, templateSlug: template.slug }}
@@ -216,19 +213,12 @@ function TemplatesHallPage() {
                 </Link>
               </h2>
 
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: "0.9rem",
-                  color: "var(--ink-muted)",
-                }}
-              >
+              <p className="card-copy">
                 {t(template.curatorialNote, locale)}
               </p>
 
               <pre
-                className="code-block"
-                style={{ maxHeight: "110px" }}
+                className="code-block code-block--preview"
                 tabIndex={0}
                 role="region"
                 aria-label={t(template.title, locale)}

@@ -1,0 +1,294 @@
+/**
+ * [INPUT]: depends on CSS custom properties declared in ./tokens.css and base shell primitives in ./museum.css
+ * [OUTPUT]: provides curated homepage section layouts: SunsetRadar asymmetric spotlight & archival expand list, curated 2-column Signature Templates index, cardless open Chronology timeline band, asymmetric magazine Curatorial Journal grid, and responsive mobile collapse
+ * [POS]: apps/web/src/styles modular homepage curation stylesheet imported at the top of ./exhibits.css to keep stylesheet modules <= 800 lines
+ * [PROTOCOL]: Update this header on change, then check GEMINI.md
+ */
+
+/* ========================================================================== */
+/* Homepage Section Lead, Sunset Radar Spotlight & Relic Callout              */
+/* ========================================================================== */
+
+.section-lead {
+  margin-top: 0.35rem;
+}
+
+.sunset-model-title {
+  font-size: 1.46rem;
+}
+
+.card-summary {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+  line-height: 1.62;
+}
+
+.radar-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.radar-spotlight__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.radar-card {
+  position: relative;
+}
+
+.radar-card--urgent {
+  border-inline-start: 3px solid var(--ember);
+}
+
+.radar-card--compact {
+  flex: 1;
+}
+
+.radar-card__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.radar-lead-title {
+  font-size: clamp(1.38rem, 1.1rem + 0.7vw, 1.68rem);
+}
+
+.badge__dot--countdown {
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.radar-ratio {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding-top: 0.15rem;
+}
+
+.radar-ratio__num {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.radar-ratio__num--urgent {
+  color: var(--ember);
+}
+
+.radar-ratio__pct {
+  color: var(--ink-muted);
+}
+
+.radar-note {
+  margin: 0.2rem 0 0;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.radar-archive-grid {
+  margin-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.75rem;
+}
+
+.radar-archive-item {
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.radar-archive-item__top,
+.radar-archive-item__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+}
+
+.radar-archive-item__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  font-size: 1.14rem;
+}
+
+.radar-expand-wrap {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.relic-callout {
+  margin-top: 1.5rem;
+  padding: 1.35rem 1.55rem;
+  border: 1px solid var(--border-strong);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  box-shadow: var(--shadow-card);
+}
+
+.relic-callout__body {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.relic-callout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* ========================================================================== */
+/* Curated Templates, Cardless Chronology Band & Asymmetric Magazine Journal  */
+/* ========================================================================== */
+
+.templates-curated-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.template-curated-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.05rem 0.2rem;
+  border-bottom: 1px solid var(--border);
+  transition: border-color var(--dur-quick) var(--ease-archival);
+}
+
+.template-curated-item:hover {
+  border-bottom-color: var(--accent);
+}
+
+.template-curated-item:hover .plate-title {
+  color: var(--accent);
+}
+
+.template-curated-item__sub {
+  margin-bottom: 0.15rem;
+}
+
+.eras-timeline-band {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem 1.85rem;
+}
+
+.era-timeline-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-strong);
+  transition: border-color var(--dur-quick) var(--ease-archival);
+}
+
+.era-timeline-item:hover {
+  border-top-color: var(--accent);
+}
+
+.era-timeline-item:hover .plate-title {
+  color: var(--accent);
+}
+
+.journal-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.75rem 2.25rem;
+  align-items: start;
+}
+
+.journal-feature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface);
+  transition: border-color var(--dur-quick) var(--ease-archival);
+}
+
+.journal-feature:hover {
+  border-color: var(--border-control);
+  border-inline-start-color: var(--accent);
+}
+
+.journal-feature__title {
+  font-size: clamp(1.42rem, 1.12rem + 0.8vw, 1.78rem);
+}
+
+.journal-feature__summary {
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.journal-feature__cta {
+  margin-top: 0.25rem;
+  align-self: flex-start;
+}
+
+.journal-stack {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.journal-stack-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.journal-stack-item:hover .plate-title {
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .radar-spotlight,
+  .journal-editorial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .eras-timeline-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .radar-archive-grid,
+  .templates-curated-grid,
+  .eras-timeline-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .relic-callout {
+    padding: 1.25rem;
+  }
+}
